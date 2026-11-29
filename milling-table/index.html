@@ -2953,6 +2953,8 @@ const LEARN = {
     sK1: ['Most of the families on the Hector were forced off their land to make way for sheep.', false, 'Historians say most Hector families were tenant farmers leaving high rents and poor harvests. The great forced clearances, like the one on Rum in 1826, came mostly later.'],
     sK2: ['Piktuk, the Mi’kmaw name for Pictou, describes something about the place.', true, 'It means something like “the explosive place,” because of gas that bubbles up from the ground.'],
     sA1: ['After the clearances, the Isle of Rum was full of new farming families.', false, 'Afterward, almost the only people left were a few shepherds and one family of islanders. The land was used for 8,000 sheep.'],
+    sA2: ['Mi’kmaw basket makers cut black ash into strips with a saw.', false, 'A log is pounded until the wood separates along its yearly rings into strips called splints. Mi’kmaw artists still make, sell and teach basket making today.'],
+    sM1: ['Witley Camp, in England, was a training camp for Canadian soldiers in the First World War.', true, 'It was in Surrey. No. 9 Stationary Hospital cared for soldiers from Witley.'],
     sM2: ['Songs printed for the Cape Breton Highlanders in 1916 were all in English.', false, 'The songbook of the 185th Battalion had songs in English and Gaelic.'],
   },
   places: [
@@ -10727,6 +10729,19 @@ const CHAPTERS29 = {};
 @media print { .chapter29 { border-left-color: #000; background: none; } }
 `;
   document.head.appendChild(st);
+})();
+
+// ================= HEAR THE GAELIC (29 Nov 2026) =================
+// Each Gaelic word's pop-up now links to Cainnt mo Mhàthar, recordings of Nova Scotia Gaelic speakers (the site on the Today page).
+(() => {
+  const GD = new Set(['gaidhlig', 'gaidheil', 'albanuadh', 'ceapbreatainn', 'failte', 'tapadhleat', 'duthchas', 'choille', 'cumha', 'moladh', 'beinnbhreagh', 'ciamar', 'beannachd', 'seanmhair', 'seanair', 'ceilidh', 'luadh', 'oranluadhaidh', 'seanachas', 'sgeulaiche', 'cobathair']);
+  if (typeof hearRow !== 'function') return;
+  const h0 = hearRow;
+  hearRow = function (key) {
+    if (!GD.has(key) || !GLOSSARY[key]) return h0.apply(this, arguments);
+    const link = el('a', { class: 'wp-src', href: 'https://www.cainntmomhathar.com/', target: '_blank', rel: 'noopener', text: '🔊 Hear Nova Scotia Gaelic speakers at Cainnt mo Mhàthar ↗' });
+    return [el('span', { class: 'wp-hear' }, [link, el('span', { class: 'wp-note', text: 'Recordings of native Gaelic speakers from Nova Scotia. The spelled pronunciation here is only a rough guide.' })])];
+  };
 })();
 </script>
 </body>
