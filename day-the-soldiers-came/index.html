@@ -13331,6 +13331,8 @@ function todayPage(back) {
     ['CTV Atlantic: Congrès mondial acadien 2024', 'https://atlantic.ctvnews.ca/vive-l-acadie-thousands-expected-to-gather-in-southwest-n-s-for-congr%c3%a9s-mondial-acadien-1.6968532'],
     ['Parks Canada: Kejimkujik petroglyphs', 'https://parks.canada.ca/pn-np/ns/kejimkujik/culture/autochtone-indigenous/petroglyphes-petroglyphs'],
     ['Le Village historique acadien de la Nouvelle-Écosse', 'https://levillage.novascotia.ca/node/14'],
+    ['Wikipedia: 165th Battalion (Acadiens), CEF', 'https://en.wikipedia.org/wiki/165th_Battalion_(Acadiens),_CEF'],
+    ['Nova Scotia Archives: members of the 165th Battalion at D’Escousse', 'https://archives.novascotia.ca/communityalbums/islemadame/archives/?ID=314'],
   ];
   show([
     el('div', { class: 'row tight noprint' }, [
@@ -13338,7 +13340,7 @@ function todayPage(back) {
       ...(back ? [el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })] : []),
     ]),
     el('h1', { text: 'Acadie and Mi’kma’ki Today' }),
-    el('p', { class: 'readable', text: 'The game’s story ends in the 1700s, but Mi’kmaw and Acadian history keeps going. Today, Mi’kmaw and Acadian people lead their own communities, schools and organizations, keep their languages strong, and help shape Nova Scotia and places far beyond it.' }),
+    el('p', { class: 'readable', text: 'Three of the stories in this game begin in 1755 and Émile’s begins in 1916, but Mi’kmaw and Acadian history keeps going. Today, Mi’kmaw and Acadian people lead their own communities, schools and organizations, keep their languages strong, and help shape Nova Scotia and places far beyond it.' }),
     el('section', { class: 'grow' }, [
       el('h2', { class: 'readable', text: '🌿 The Mi’kmaq today' }),
       li([
@@ -13361,6 +13363,14 @@ function todayPage(back) {
       ]),
       nsCommunityMap('🗺️ Some Acadian communities in Nova Scotia', ACADIAN_NS, '#2C5266', 'Map of some Acadian communities in Nova Scotia'),
       el('p', { class: 'hint', text: 'Acadians live both in these communities and outside them: in towns and cities across Nova Scotia, including Halifax, throughout Canada and around the world. These are some of the places where Acadian French is spoken most.' }),
+    ]),
+    el('section', { class: 'grow' }, [
+      el('h2', { class: 'readable', text: '🎖️ Remembering Acadian soldiers' }),
+      li([
+        [b('An Acadian battalion: '), tx('In the First World War, the 165th Battalion (Acadiens), based in Moncton, began recruiting in late 1915 all across the Maritime provinces. It sailed to England in March 1917, and in April 1917 it became part of the 13th Reserve Battalion.')],
+        [b('In Nova Scotia: '), tx('A photograph in the Nova Scotia Archives shows members of the 165th Battalion on the church steps in D’Escousse, on Isle Madame.')],
+        [b('Émile’s war: '), tx('In this game, Émile Landry of West Pubnico hears about the Acadian battalion in May 1916, and you choose what he does next. You can follow four more Nova Scotians through the same war in World War I: Nova Scotians at War.')],
+      ]),
     ]),
     el('h2', { text: '📅 Dates to remember' }),
     el('div', { class: 'jgrid' }, DATES.map(([d, n, t]) => el('div', { class: 'jitem' }, [el('div', { class: 'ic dateic', text: d }), el('strong', { text: n }), el('div', { text: t })]))),
@@ -13386,6 +13396,8 @@ const SRC_LIST = [
     ['The Treaty of 1760', 'A Peace and Friendship Treaty between the Mi’kmaq and the British. Courts still use it today.', 'https://www.rcaanc-cirnac.gc.ca/eng/1100100028596'],
   ] },
   { g: '🏛️ Acadian history', items: [
+    ['Wikipedia: 165th Battalion (Acadiens), CEF', 'The Acadian battalion of the First World War: based in Moncton, recruiting across the Maritimes from late 1915, in England from March 1917.', 'https://en.wikipedia.org/wiki/165th_Battalion_(Acadiens),_CEF'],
+    ['Nova Scotia Archives: Isle Madame community album', 'A photograph, about 1915, of members of the 165th Battalion (French Acadian) on the church steps in D’Escousse.', 'https://archives.novascotia.ca/communityalbums/islemadame/archives/?ID=314'],
     ['Parks Canada: Grand-Pré', 'The history of Grand-Pré and the deportation from the people who care for the site.', 'https://parks.canada.ca/lhn-nhs/ns/grandpre/culture/histoire-history'],
     ['Parks Canada: Dykeland agriculture', 'How the dykes and aboiteaux worked: earth walls, sods and branches, and a wooden valve that the tide pushes shut.', 'https://parks.canada.ca/lhn-nhs/ns/melanson/culture/agriculture'],
     ['Nova Scotia Department of Agriculture: Maritime Dykelands', 'The story of the dykelands, from the first Acadian dykes to the storm of 1759 and after.', 'https://novascotia.ca/agri/documents/MARITIME-DYKELANDS.pdf'],
