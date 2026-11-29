@@ -12044,6 +12044,214 @@ function quizBox(id) {
   intro();
   return box;
 }
+// ================= KEEP YOUR PLACE =================
+// Keeps the scene a student is on, the path so far and what the character carries, on this
+// Chromebook and in the class save, so a story can be finished another day. The start page
+// shows "▶ Continue"; choosing a character whose story is in progress asks whether to continue
+// or start again. Reaching an ending marks that character's story as finished.
+const PLACE = { key: KEY_GAME + '-place', skip: false };
+function placeAll() {
+  const p = load(PLACE.key, null);
+  return (p && typeof p === 'object' && p.h && typeof p.h === 'object') ? p : { h: {}, last: '' };
+}
+function placeHeroKey(id) {
+  if (!STORY[id]) return '';
+  let h = null;
+  try { h = heroOf(id); } catch (e) { return ''; }
+  return Object.keys(HEROES).find((k) => HEROES[k] === h) || '';
+}
+function placeLiveIn(P, k) {
+  const s = P.h[k];
+  return (s && !s.done && s.at && STORY[s.at] && !STORY[s.at].end) ? s : null;
+}
+function placeLive(k) { return placeLiveIn(placeAll(), k); }
+function placeNewest(P) {
+  const live = Object.keys(HEROES).filter((k) => placeLiveIn(P, k));
+  if (P.last && live.includes(P.last)) return P.last;
+  return live.sort((a, b) => (P.h[b].t || 0) - (P.h[a].t || 0))[0] || '';
+}
+function placeWhere(s) {
+  const w = String((STORY[s.at] && STORY[s.at].place) || '').replace(/\s+/g, ' ').replace(/[.\s]+$/, '').trim();
+  return w.length > 90 ? w.slice(0, 88).replace(/\s+\S*$/, '') + '…' : w;
+}
+function placeKeep(id) {
+  id = String(id || '');
+  if (!id || id !== String(current)) return;
+  const k = placeHeroKey(id);
+  if (!k) return;
+  const P = placeAll();
+  if (!STORY[id].end && !trail.length && HEROES[k].start === id) {
+    // Still on the first page: nothing to come back to yet (a finished story stays finished).
+    if (P.h[k] && !P.h[k].done) { delete P.h[k]; if (P.last === k) P.last = ''; save(PLACE.key, P); }
+    return;
+  }
+  let next;
+  if (STORY[id].end) next = { done: 1 };
+  else next = {
+    at: id, tr: trail.map(String).filter((x) => STORY[x]), ru: RUN, fa: FIRST_AT,
+    pk: [...PACK], se: [...SEARCHED], gl: [...GLINTED], st: [...SECRET_TAKEN], fd: [...FOREST_DONE],
+    tt: TRAITS, rp: RUNPATH, qs: typeof quizSeen === 'function' ? [...quizSeen()] : [],
+  };
+  const old = P.h[k];
+  if (old) {
+    const { t, ...rest } = old;
+    if (JSON.stringify(rest) === JSON.stringify(next) && P.last === k) return;   // nothing new: keep the time as it was
+  }
+  next.t = Date.now();
+  P.h[k] = next;
+  P.last = k;
+  save(PLACE.key, P);
+}
+function placeDrop(k) {
+  const P = placeAll();
+  delete P.h[k];
+  if (P.last === k) P.last = '';
+  save(PLACE.key, P);
+}
+function placeResume(k) {
+  const s = placeLive(k);
+  if (!s) { cover(); return; }
+  newRun();
+  Object.assign(RUN, s.ru || {});
+  Object.assign(FIRST_AT, s.fa || {});
+  Object.assign(TRAITS, s.tt || {});
+  (s.pk || []).forEach((v) => { if (GAME.items && GAME.items[v]) PACK.add(v); });
+  (s.se || []).forEach((v) => SEARCHED.add(v));
+  (s.gl || []).forEach((v) => GLINTED.add(v));
+  (s.st || []).forEach((v) => SECRET_TAKEN.add(v));
+  (s.fd || []).forEach((v) => FOREST_DONE.add(v));
+  (s.rp || []).forEach((e) => { if (e && e.from) RUNPATH.push(e); });
+  if (typeof quizSeen === 'function') (s.qs || []).forEach((v) => quizSeen().add(v));
+  trail = (s.tr || []).map(String).filter((x) => STORY[x]);
+  current = String(s.at);
+  render(current);
+}
+function placeAsk(k, startId) {
+  const s = placeLive(k), where = placeWhere(s);
+  show([
+    el('div', { class: 'cover' }, [el('h1', { text: `📌 Story in progress: ${HEROES[k].name}` })]),
+    el('section', { class: 'fact placebox' }, [
+      el('p', { class: 'readable', text: 'You stopped partway through this story last time.' }),
+      ...(where ? [el('p', { class: 'readable' }, [el('strong', { text: 'Where you were: ' }), document.createTextNode(where + '.')])] : []),
+      el('div', { class: 'row' }, [
+        el('button', { class: 'primary', type: 'button', text: '▶ Continue where you left off', onclick: () => placeResume(k) }),
+        el('button', { class: 'secondary', type: 'button', text: '↺ Start again from the beginning', onclick: () => { placeDrop(k); PLACE.skip = true; go(startId, false); } }),
+      ]),
+    ]),
+    el('div', { class: 'row' }, [el('button', { class: 'secondary', type: 'button', text: '👥 Choose a different character', onclick: () => cover() })]),
+  ]);
+  undoBtn.hidden = true;
+}
+function placeHomeButton() {
+  const play = sheet.querySelector('.hp-hero .hp-play');
+  if (!play || sheet.querySelector('.place-go')) return;
+  const P = placeAll(), k = placeNewest(P);
+  if (!k) return;
+  const where = placeWhere(P.h[k]);
+  const btn = el('button', { class: 'primary hp-play place-go', type: 'button', text: `▶ Continue: ${HEROES[k].name}`, onclick: () => placeResume(k) });
+  const note = el('p', { class: 'hint place-note', text: where ? `You stopped at: ${where}.` : 'You stopped partway through this story.' });
+  play.classList.remove('primary');
+  play.classList.add('secondary');
+  play.before(btn, note);
+}
+// The class save carries the newest story in progress (and which stories are finished), so a
+// student who signs in on another Chromebook can carry on. Choice labels are rebuilt from the story.
+function placeCloud() {
+  const P = placeAll(), h = {};
+  Object.entries(P.h).forEach(([k, s]) => {
+    if (!s || !HEROES[k]) return;
+    if (s.done) { h[k] = { t: s.t || 0, d: 1 }; return; }
+    if (k !== P.last || !s.at) return;
+    h[k] = {
+      t: s.t || 0, at: s.at, tr: s.tr || [], pk: s.pk || [], ru: s.ru || {}, tt: s.tt || {},
+      se: s.se || [], gl: s.gl || [], st: s.st || [], fd: s.fd || [],
+      rp: (s.rp || []).map((e) => [e.from, e.to, e.door ? (e.label || 1) : 0, e.idx]),
+    };
+  });
+  return Object.keys(h).length ? { l: P.last || '', h } : null;
+}
+function placeLabel(from, to) {
+  const c = ((STORY[from] || {}).c || []).find((x) => String(x[1]) === String(to));
+  return c ? c[0] : '';
+}
+function placeMerge(bm) {
+  if (!bm || typeof bm !== 'object' || !bm.h || typeof bm.h !== 'object') return false;
+  const P = placeAll();
+  let changed = false;
+  Object.entries(bm.h).forEach(([k, c]) => {
+    if (!HEROES[k] || !c || typeof c !== 'object') return;
+    const mine = P.h[k];
+    if (mine && (mine.t || 0) >= (c.t || 0)) return;
+    if (c.d) { P.h[k] = { done: 1, t: c.t || 0 }; changed = true; return; }
+    if (!c.at || !STORY[c.at] || STORY[c.at].end) return;
+    P.h[k] = {
+      at: String(c.at), tr: (c.tr || []).map(String).filter((x) => STORY[x]), ru: c.ru || {}, fa: {},
+      pk: c.pk || [], se: c.se || [], gl: c.gl || [], st: c.st || [], fd: c.fd || [], tt: c.tt || {}, qs: [],
+      rp: (c.rp || []).map((e) => (Array.isArray(e)
+        ? { from: String(e[0]), to: String(e[1]), label: typeof e[2] === 'string' ? e[2] : placeLabel(e[0], e[1]), door: !!e[2], idx: e[3] }
+        : e)),
+      t: c.t || 0,
+    };
+    changed = true;
+  });
+  if (changed) {
+    P.last = '';
+    P.last = placeNewest(P);
+    save(PLACE.key, P);
+  }
+  return changed;
+}
+function placeFromRows() {
+  if (!CLOUD_ME || !CLOUD.rows) return;
+  const mine = CLOUD.rows.find((r) => r.player === CLOUD_ME.id && r.kind === CLOUD.game);
+  if (mine && mine.d && placeMerge(mine.d.bm) && !current) placeHomeButton();
+}
+(function () {
+  const baseRender = render, baseHome = homePage, baseGo = go, basePacket = cloudPacket, basePull = cloudPull;
+  render = function (id) {
+    try { placeKeep(id); } catch (e) { /* keep playing even if the place can't be kept */ }
+    return baseRender.apply(this, arguments);
+  };
+  homePage = function () {
+    const r = baseHome.apply(this, arguments);
+    try { placeHomeButton(); } catch (e) { /* the start page works without it */ }
+    return r;
+  };
+  go = function (id, record = true) {
+    const sid = String(id);
+    if (record === false && !PLACE.skip) {
+      const k = Object.keys(HEROES).find((kk) => HEROES[kk].start === sid);
+      if (k && placeLive(k)) { placeAsk(k, sid); return; }
+    }
+    PLACE.skip = false;
+    return baseGo.apply(this, arguments);
+  };
+  cloudPacket = function () {
+    const p = basePacket.apply(this, arguments);
+    try { if (current) placeKeep(current); const b = placeCloud(); if (b) p.bm = b; } catch (e) { /* save without the place */ }
+    return p;
+  };
+  cloudPull = async function () {
+    const n = await basePull.apply(this, arguments);
+    try { placeFromRows(); } catch (e) { /* nothing to carry over */ }
+    return n;
+  };
+  const keepNow = () => { try { if (current) placeKeep(current); } catch (e) { /* storage blocked */ } };
+  window.addEventListener('pagehide', keepNow);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepNow(); });
+  document.getElementById('home').onclick = homePage;
+  document.getElementById('startBtn').onclick = homePage;
+  document.head.appendChild(el('style', { id: 'placecss', text: '.place-note{margin:.35rem 0 .9rem}.hp-text .place-go{margin-bottom:.15rem}.placebox .row{margin-top:.8rem}' }));
+  // The start page and the first class-save read happened before this code ran.
+  if (!current) placeHomeButton();
+  if (CLOUD_ME) {
+    const t0 = Date.now(), seen = CLOUD.rowsAt || 0;
+    const wait = setInterval(() => {
+      if ((CLOUD.rowsAt || 0) > seen) { clearInterval(wait); try { placeFromRows(); } catch (e) { /* ignore */ } }
+      else if (Date.now() - t0 > 30000) clearInterval(wait);
+    }, 500);
+  }
+})();
 </script>
 </body>
 </html>
