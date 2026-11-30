@@ -905,6 +905,17 @@
   @keyframes a-flap { from { transform: scaleY(1); } to { transform: scaleY(0.3); } }
   @keyframes a-glide { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -3px); } }
 </style>
+<style id="freecss">
+  .freerow { margin: 0.1rem 0 1.1rem; }
+  .freerow .freelbl { margin: 0 0 0.35rem; font-weight: 700; }
+  .freebox h2 { margin-top: 0; }
+  .note.freebox p { margin: 0 0 0.6rem; }
+  .note.freebox p:last-child { margin-bottom: 0; }
+  .freebox .freesafe { font-size: 0.92rem; margin-bottom: 0; }
+  .checklist li.chg > span:not(.box):not(.chgtag):not(.growtag) { font-weight: 700; }
+  .chgtag { font-weight: 700; font-size: 0.85rem; color: var(--sea); white-space: nowrap; }
+  @media print { .chgtag { color: #000 !important; } .freebox { border: 1px solid #000 !important; background: #fff !important; } }
+</style>
 <style id="quizcss">
   .quizbox .quizcount { font-size: 0.9rem; opacity: 0.85; margin: 0.2rem 0; }
   .quizbox .quizq { font-weight: 700; font-size: 1.1rem; margin: 0.3rem 0 0.6rem; }
@@ -11138,6 +11149,17 @@ const SRC_LIST = [
     ['Barn swallow', 'Recording XC1091716 from xeno-canto, a library of bird sounds shared by the people who record them. Its page names the recordist and the licence. Shortened for this game.', 'https://xeno-canto.org/1091716'],
     ['Wind, rain, distant guns, church bells, a hall, a typewriter, a telegraph key, mill machinery and a bicycle bell', 'From Pixabay, shared under the Pixabay Content Licence by soundreality, enternalrainsounds, mountaindweller, traian1984, freesound_community and others.', 'https://pixabay.com/sound-effects/'],
   ] },
+  { g: '🍽️ Gluten-free and dairy-free recipes', intro: 'The gluten-free, dairy-free, and gluten-free and dairy-free versions of the recipes use these pages. Product names are examples only.', items: [
+    ["Health Canada: Gluten, a group of proteins that people with gluten-related disorders should avoid", "Gluten is found in wheat, barley and rye; why ordinary oats can carry it; malt vinegar; reading labels every time.", "https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/gluten-pamphlet.html"],
+    ["Health Canada: Milk, a priority food allergen", "Foods that contain or may contain milk, such as margarine, broth and bouillon, crackers and some processed meats.", "https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/milk-priority-food-allergen.html"],
+    ["Alberta Health Services: Gluten-free diet", "Flours and cornmeal labelled gluten-free, gluten-free oats, baking powder, broth, spice mixes and prepared meats, malt vinegar, and keeping a kitchen gluten-free.", "https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-gluten-free-diet.pdf"],
+    ["UBC Food Services: I know I have celiac disease. What’s next?", "Grains with no gluten, such as buckwheat, corn and rice, and making gluten-free food first in a shared kitchen.", "https://food.ubc.ca/i-know-i-have-celiac-disease-whats-next/"],
+    ["Government of Québec: Allergens and other names for them", "Foods that may contain wheat or milk, including baking powder, broth and bouillon cubes, spice mixes, deli meats and maple syrup.", "https://www.quebec.ca/en/health/nutrition/food-allergies/allergens-and-other-names-for-them"],
+    ["Ontario Dietitians in Public Health: Common food allergen substitutions", "Dairy-free swaps for butter and yogurt, soy milk with vinegar in place of buttermilk, and cornstarch for thickening.", "https://swpublichealth-011-ca.govstack.com/media/rvylnf3u/common-food-allergen-substitutions-1.pdf"],
+    ["Metro: Milk allergy and plant-based beverages", "Dairy-free swaps for butter, cream, evaporated milk and ice cream, and why lactose-free milk is still milk.", "https://metro.ca/en/recipes-occasions/special-features/special-diets/milk-allergy-plant-based-beverages"],
+    ["FARE (Food Allergy Research & Education): Substitutions for common allergens", "Margarine in sticks for baking, and coconut milk.", "https://www.foodallergy.org/resources/substitutions-common-allergens"],
+    ["Bob’s Red Mill: Gluten Free 1-to-1 Baking Flour", "An example of a gluten-free flour blend with xanthan gum that replaces wheat flour cup for cup in recipes without yeast. Named as an example only.", "https://www.bobsredmill.com/product/gluten-free-1-to-1-baking-flour"],
+  ] },
 ];
 function sourcesPage(back) {
   clearKitchenTimers();
@@ -11205,16 +11227,64 @@ function mikmawKitchen() {
     el('div', { class: 'doors' }, RECIPES.filter(r => r.group === 'mikmaw' && r.kind === 'ration').map(recipeCard)),
   ]);
 }
-function recipePage(id, back) {
+// ================= RECIPE VERSIONS: GLUTEN-FREE, DAIRY-FREE, AND BOTH (30 Nov 2026) =================
+// Every recipe page links to three versions of the recipe. FREE_VER lists, by recipe id, only what each version changes:
+// ingredient rows by index, step texts by index, tips, a short note and the allergy line ('from' on gfdf = start from the
+// gluten-free and dairy-free changes). freeVersion() builds the changed recipe; a star marks each changed line. The same code
+// is in all five games; only FREE_VER differs. Facts are from the pages in the Sources page group "Gluten-free and dairy-free".
+const FREE_VER = {"warcake":{"gf":{"ing":{"8":[2,"cup","1-to-1 gluten-free baking flour (one with xanthan gum in it)"]},"note":"A 1-to-1 gluten-free flour replaces the wheat flour cup for cup. War cake has no eggs, milk or butter, so nothing else changes. Baking soda and plain spices have no gluten.","allergy":"No wheat, barley, rye or oats. No eggs, milk or butter. Check the oil or shortening if anyone has a soy or other allergy."},"df":{"note":"War cake was made without milk, butter or eggs, so it is already dairy-free.","allergy":"No milk, butter or eggs. Contains wheat (gluten). Check the oil or shortening if anyone has a soy or other allergy."},"gfdf":{"from":1,"note":"War cake is already dairy-free, so the only change is the gluten-free flour.","allergy":"No wheat, barley, rye, oats, eggs or milk."}},"hardtack":{"gf":{"ing":{"0":[2,"cup","1-to-1 gluten-free baking flour (one with xanthan gum in it), plus a little for dusting"]},"steps":{"2":"Press or roll the dough out between two sheets of parchment paper until it is about 1/2 inch thick."},"note":"A 1-to-1 gluten-free flour replaces the wheat flour. Rolling the dough between sheets of parchment paper keeps it from sticking. Gluten-free biscuits may be more crumbly than the wheat ones soldiers ate.","allergy":"No wheat, barley, rye or oats. Just gluten-free flour, salt and water."},"df":{"steps":{"6":"Let them cool completely. They will be very hard. Dip one in tea or soup to soften it before you bite."},"note":"Hardtack is only flour, salt and water, so it is already dairy-free. Dip it in tea or soup instead of milk.","allergy":"No milk. Contains wheat (gluten)."},"gfdf":{"from":1,"note":"Gluten-free flour, and tea or soup for dipping.","allergy":"No wheat, barley, rye, oats or milk."}},"trenchcake":{"gf":{"ing":{"0":[1.75,"cup","1-to-1 gluten-free baking flour (one with xanthan gum in it)"]},"note":"A 1-to-1 gluten-free flour replaces the wheat flour cup for cup. Baking soda and plain spices have no gluten.","allergy":"No wheat, barley, rye or oats. Contains milk. No eggs."},"df":{"ing":{"1":[0.5,"cup","dairy-free margarine in a stick (no milk on the label), cold"],"10":[0.67,"cup","unsweetened soy or oat milk"]},"steps":{"1":"Put the flour in a bowl. Cut the dairy-free margarine into small pieces and rub it into the flour with your fingertips, until it looks like breadcrumbs.","3":"In a cup, stir the baking soda into the vinegar. It will fizz. Then stir in the soy or oat milk."},"note":"Trench cake already uses margarine, but some margarines have milk in them, so choose one with no milk on the label. Soy or oat milk replaces the milk. Vinegar with soy milk is how you make dairy-free buttermilk, so the fizz still works.","allergy":"No milk or eggs. Contains wheat (gluten). Check the margarine and soy milk if anyone has a soy allergy."},"gfdf":{"from":1,"ing":{"10":[0.67,"cup","unsweetened soy milk, or an oat milk labelled gluten-free"]},"note":"Gluten-free flour, margarine with no milk on the label, and soy milk (or an oat milk labelled gluten-free).","allergy":"No wheat, barley, rye, oats, eggs or milk."}},"chowder":{"gf":{"note":"Fish chowder has no flour, so it is already gluten-free, as the recipe’s tip says: no wheat in the pot.","allergy":"No wheat, barley, rye or oats. Contains fish and milk."},"df":{"ing":{"3":[1,"tbsp","vegetable oil, or dairy-free butter"],"5":[2,"cup","unsweetened, unflavoured soy or oat milk"]},"steps":{"0":"With an adult, heat the oil (or melt the dairy-free butter) in a large pot over medium heat. Add the onion and cook it gently, stirring, until it is soft.","4":"Pour in the soy or oat milk and add the pepper. Heat it until it steams. Do not let it boil."},"note":"Use unsweetened, unflavoured soy or oat milk in place of the milk (not a sweetened or vanilla one), and cook the onion in oil.","allergy":"No milk. Contains fish. Soy milk contains soy."},"gfdf":{"from":1,"ing":{"5":[2,"cup","unsweetened, unflavoured soy milk, or an oat milk labelled gluten-free"]},"note":"The chowder is already gluten-free, so the changes are the dairy-free ones: oil for the onion, and soy milk (or an oat milk labelled gluten-free) in place of milk.","allergy":"No gluten or milk. Contains fish. Soy milk contains soy."}},"maconochie":{"gf":{"note":"Beef, vegetables, beans and water have no gluten, so this stew is already gluten-free.","allergy":"No wheat, barley, rye or oats. No eggs or milk."},"df":{"note":"There is no milk in this stew, so it is already dairy-free.","allergy":"No milk or eggs."},"gfdf":{"note":"This stew is already gluten-free and dairy-free.","allergy":"No wheat, barley, rye, oats, eggs or milk."}},"trenchpudding":{"gf":{"ing":{"0":[2,"cup","crushed gluten-free crackers, or gluten-free army biscuits"]},"steps":{"0":"Put the gluten-free crackers or biscuits in a clean bag or a clean cloth, and pound them with a rolling pin until they are crumbs. Measure 2 cups."},"note":"Army biscuits and ordinary crackers are made of wheat. Use gluten-free crackers, or make the gluten-free version of the Army Biscuit first. Check the jam label too.","allergy":"No wheat, barley, rye or oats. Contains milk. Check the crackers and the jam for other allergens."},"df":{"ing":{"1":[1,"cup","unsweetened soy or oat milk"],"2":[0.25,"cup","water"]},"steps":{"1":"With an adult, put the crumbs, the soy or oat milk and the water in a pot. Stir over low heat until it is thick, like porridge."},"tips":["If it gets too thick, stir in a little more water.","For a richer pudding, make dairy-free “evaporated milk” first: an adult simmers 3 cups of soy milk until only 1 cup is left.","Hot jam burns. Let the pudding cool a little before you taste it."],"note":"Evaporated milk is the dairy here. Soy or oat milk is thinner, so this version uses less water. Crackers can have milk in them too, so check the label.","allergy":"No milk. Contains wheat (gluten). Check the crackers and the jam for milk and other allergens."},"gfdf":{"from":1,"ing":{"1":[1,"cup","unsweetened soy milk, or an oat milk labelled gluten-free"]},"note":"Gluten-free crackers or biscuits, and soy milk (or an oat milk labelled gluten-free) instead of evaporated milk.","allergy":"No wheat, barley, rye, oats or milk."}}};
+const FREE_NAMES = { gf: 'Gluten-free', df: 'Dairy-free', gfdf: 'Gluten-free and dairy-free' };
+const FREE_TITLE = { gf: 'Gluten-free version', df: 'Dairy-free version', gfdf: 'Gluten-free and dairy-free version' };
+const FREE_SAFE = {
+  gf: 'Gluten is found in wheat, barley and rye. Cooking for someone with celiac disease? Make this before anything with wheat flour, on a clean counter with clean bowls, pans and spoons, and check every label, every time.',
+  df: 'Dairy-free means no milk, butter, cream, yogurt or cheese. Lactose-free milk is still milk. Cooking for someone with a milk allergy? Check every label, every time: milk can hide in foods such as margarine, broth and crackers.',
+  gfdf: 'No gluten (wheat, barley and rye) and no dairy (milk, butter, cream, yogurt or cheese). Lactose-free milk is still milk. Cooking for someone with celiac disease or a milk allergy? Make this before anything with wheat flour, with clean bowls, pans and spoons, and check every label, every time.',
+};
+function freeVersion(base, ver) {
+  const T = base && FREE_VER[base.id], own = T && ver && T[ver];
+  if (!own) return null;
+  const parts = ver === 'gfdf' && own.from ? [T.gf || {}, T.df || {}, own] : [own];
+  const ing = {}, steps = {}; let tips = null;
+  parts.forEach((p) => { Object.assign(ing, p.ing || {}); Object.assign(steps, p.steps || {}); if (p.tips) tips = p.tips; });
+  const has = (o, i) => Object.prototype.hasOwnProperty.call(o, String(i));
+  const ic = base.ing.map((row, i) => has(ing, i));
+  const rows = base.ing.map((row, i) => (ic[i] ? ing[i] : row));
+  const st = base.steps.map((s, i) => (has(steps, i) ? Object.assign({}, s, typeof steps[i] === 'string' ? { t: steps[i] } : steps[i], { chg: true }) : s));
+  const r = Object.assign({}, base, { ing: rows, steps: st, tips: tips || base.tips, allergy: own.allergy || base.allergy });
+  return { r, ic, note: own.note || '', changed: ic.some(Boolean) || st.some((s) => s.chg) };
+}
+function freeParts(id, back, ver, V) {
+  if (!FREE_VER[id]) return [];
+  const cur = V ? ver : '';
+  const opts = [['', 'Original'], ['gf', FREE_NAMES.gf], ['df', FREE_NAMES.df], ['gfdf', FREE_NAMES.gfdf]];
+  const out = [el('div', { class: 'freerow noprint' }, [
+    el('p', { class: 'freelbl', id: 'freelbl', text: 'Other versions of this recipe:' }),
+    el('div', { class: 'row tight seggroup', role: 'group', 'aria-labelledby': 'freelbl' }, opts.map(([v, label]) => el('button', {
+      class: 'seg', type: 'button', 'aria-pressed': String(cur === v), text: label,
+      onclick: () => { if (cur !== v) recipePage(id, back, v || undefined); },
+    }))),
+  ])];
+  if (V) out.push(el('section', { class: 'note freebox' }, [
+    el('h2', { class: 'readable', text: FREE_TITLE[ver] }),
+    el('p', { class: 'readable', text: V.note }),
+    el('p', { class: 'readable', text: V.changed ? '✱ marks each change from the original recipe.' : 'Nothing in the ingredients or steps needs to change.' }),
+    el('p', { class: 'readable freesafe', text: FREE_SAFE[ver] }),
+  ]));
+  return out;
+}
+function recipePage(id, back, ver) {
   clearKitchenTimers();
-  const r = RECIPES.find(x => x.id === id);
+  const base = RECIPES.find(x => x.id === id);
+  const V = freeVersion(base, ver);
+  const r = V ? V.r : base;
   let mult = 1;
   const ingList = el('ul', { class: 'checklist' });
   const drawIng = () => {
-    ingList.replaceChildren(...r.ing.map((row) => {
+    ingList.replaceChildren(...r.ing.map((row, ii) => {
       if (!Array.isArray(row)) return el('li', { class: 'subhead', text: row.h });
       const li = el('li', { role: 'checkbox', 'aria-checked': 'false', tabindex: '0' }, [el('span', { class: 'box', 'aria-hidden': 'true', text: '☐' }), el('span', { text: ingText(row, mult) })]);
       if (row[3]) li.appendChild(el('span', { class: 'growtag', text: ` 🌱 grow it (${GROW[row[3]].weeks} weeks)` }));
+      if (V && V.ic[ii]) { li.classList.add('chg'); li.appendChild(el('span', { class: 'chgtag', text: ' ✱ changed' })); }
       return li;
     }));
   };
@@ -11234,6 +11304,7 @@ function recipePage(id, back) {
   });
   const stepList = el('ol', { class: 'checklist steps' }, r.steps.map((s) => {
     const li = el('li', { role: 'checkbox', 'aria-checked': 'false', tabindex: '0' }, [el('span', { class: 'box', 'aria-hidden': 'true', text: '☐' }), el('span', { text: s.t })]);
+    if (s.chg) { li.classList.add('chg'); li.appendChild(el('span', { class: 'chgtag', text: ' ✱ changed' })); }
     if (s.min) {
       const tb = el('button', { class: 'gamebtn timerbtn noprint', type: 'button', text: `⏱ Start ${s.min}-minute timer` });
       tb.onclick = (e) => {
@@ -11265,6 +11336,7 @@ function recipePage(id, back) {
     el('h1', { text: r.fr }),
     el('p', { class: 'where', text: r.sayLine ? `${r.name === r.fr ? '' : r.name + ' · '}${r.sayLine}` : `${r.name} · say it: ${r.say}` }),
     el('p', { class: 'chips' }, [el('span', { text: `⏱ ${r.time}` }), el('span', { text: `🍽 Makes ${r.yields}` }), el('span', { text: heatText }), ...(r.season ? [el('span', { class: 'growchip', text: `🍂 In season: ${r.season}` })] : [])]),
+    ...freeParts(id, back, ver, V),
     el('section', { class: 'fact' }, [el('h2', { class: 'readable', text: 'History bite' }), el('p', { class: 'readable', text: r.story })]),
     ...(herbKeys.length ? [el('section', { class: 'grow' }, [
       el('h2', { class: 'readable', text: '🌱 From our grow lights' }),
@@ -11280,7 +11352,7 @@ function recipePage(id, back) {
     el('section', { class: 'note' }, [el('h2', { class: 'readable', text: 'Tips' }), el('ul', {}, r.tips.map(t => el('li', { text: t })))]),
     el('p', { class: 'hint', text: `Allergy check: ${r.allergy} Salt amounts are for coarse kosher salt. If you use table salt, use about half as much.` }),
     el('div', { class: 'printonly' }, [el('h2', { text: 'My notes: How did it go? How did it taste?' }), ...[1, 2, 3, 4, 5].map(() => el('div', { class: 'ruled' }))]),
-    el('div', { class: 'row noprint' }, [el('button', { class: 'secondary', type: 'button', text: '🎮 Kitchen mix-up', onclick: () => playGame('kitchen', () => recipePage(id, back), id) }), el('button', { class: 'secondary', type: 'button', text: '🖨️ Print this recipe', onclick: () => { try { window.print(); } catch (e) { toast('Printing isn’t available here. Ask your teacher for a printed copy.'); } } })]),
+    el('div', { class: 'row noprint' }, [...(V ? [] : [el('button', { class: 'secondary', type: 'button', text: '🎮 Kitchen mix-up', onclick: () => playGame('kitchen', () => recipePage(id, back), id) })]), el('button', { class: 'secondary', type: 'button', text: '🖨️ Print this recipe', onclick: () => { try { window.print(); } catch (e) { toast('Printing isn’t available here. Ask your teacher for a printed copy.'); } } })]),
   ]);
 }
 
@@ -11324,6 +11396,13 @@ function recipeWindowHTML(r) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const herbs = [...new Set(r.ing.filter(x => Array.isArray(x) && x[3]).map(x => x[3]))];
   const heat = r.heat === 'none' ? '❄️ No cooking' : r.heat === 'oven' ? '🍪 Oven: an adult must help' : '🔥 Stove: an adult must help';
+  // the original and its gluten-free, dairy-free and both versions, so the window has the same links as the recipe page
+  const vers = (typeof FREE_VER !== 'undefined' && FREE_VER[r.id]) ? ['', 'gf', 'df', 'gfdf'] : [''];
+  const VD = {};
+  vers.forEach((v) => { const x = v ? freeVersion(r, v) : null, rr = x ? x.r : r;
+    VD[v] = { ing: rr.ing, ic: x ? x.ic.map((b) => (b ? 1 : 0)) : [], st: rr.steps.map((s) => [s.t, s.min || 0, s.chg ? 1 : 0]), tips: rr.tips, al: rr.allergy,
+      title: v ? FREE_TITLE[v] : '', note: x ? x.note : '', chg: x && x.changed ? 1 : 0, safe: v ? FREE_SAFE[v] : '' }; });
+  const bar = vers.length > 1 ? `<div class="np vers"><p class="vl">Other versions of this recipe:</p><p>${vers.map((v) => `<button type="button" data-v="${v}" aria-pressed="${v ? 'false' : 'true'}">${esc(v ? FREE_NAMES[v] : 'Original')}</button>`).join('')}</p></div><div id="vbox"></div>` : '';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(r.name === r.fr ? r.fr : r.fr + ': ' + r.name)}</title>
 <style>
 body{margin:0;background:#EDF1EF;color:#1D2428;font:18px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif}
@@ -11336,29 +11415,41 @@ ul.check,ol.check{list-style:none;padding:0}ol.check{counter-reset:s}ol.check li
 .check input:checked + span{text-decoration:line-through;color:#55626A}.sh{font-weight:700;border:0!important;padding-top:.8rem!important}
 .g{color:#56693A;font-weight:700;font-size:.85rem}button{font:inherit;padding:.4rem .9rem;border-radius:999px;border:2px solid #2C5266;background:#FAFBFA;color:#2C5266;cursor:pointer;margin:.2rem .3rem .2rem 0}
 button[aria-pressed=true]{background:#2C5266;color:#fff}.hint{font-size:.85rem;color:#55626A}.ruled{border-bottom:1px solid #000;height:2em}.po{display:none}
-@media print{.np{display:none!important}body,main{background:#fff;color:#000;font-size:12pt}.box,.grow,.chips span{border:1px solid #000;background:#fff}.po{display:block}.check input:checked + span{text-decoration:none;color:#000}.g,.sub,.hint{color:#000}}
+.vl{margin:.8rem 0 0;font-weight:700}#vbox .box .hint{display:block;margin-top:.5rem;font-size:.9rem}.ct{font-weight:700;font-size:.85rem;color:#2C5266;white-space:nowrap}
+@media print{.np{display:none!important}body,main{background:#fff;color:#000;font-size:12pt}.box,.grow,.chips span{border:1px solid #000;background:#fff}.po{display:block}.check input:checked + span{text-decoration:none;color:#000}.g,.sub,.hint,.ct{color:#000}}
 </style></head><body><main>
 <p class="np"><button type="button" onclick="window.close()">✖ Close this recipe</button><button type="button" onclick="window.print()">🖨️ Print</button></p>
 <div class="np" style="margin:.6rem 0">${dishSVG(r)}</div><h1>${esc(r.fr)}</h1><p class="sub">${esc(r.sayLine ? (r.name === r.fr ? '' : r.name + ' · ') + r.sayLine : r.name + ' · say it: ' + r.say)}</p>
 <p class="chips"><span>⏱ ${esc(r.time)}</span><span>🍽 Makes ${esc(r.yields)}</span><span>${heat}</span>${r.season ? `<span>🍂 In season: ${esc(r.season)}</span>` : ''}</p>
+${bar}
 <div class="box"><strong>History bite</strong><br>${esc(r.story)}</div>
 ${herbs.length ? `<div class="grow"><strong>🌱 From our grow lights</strong><ul>${herbs.map(k => `<li>${esc(GROW[k].name)}: start ${GROW[k].weeks} weeks before cooking day${GROW[k].quick ? ` (or ${GROW[k].quick} weeks with the regrowing shortcut)` : ''}.</li>`).join('')}</ul></div>` : ''}
 <h2>Ingredients</h2><p class="np"><button type="button" data-m="0.5" aria-pressed="false">Half</button><button type="button" data-m="1" aria-pressed="true">Normal</button><button type="button" data-m="2" aria-pressed="false">Double</button></p>
 <ul class="check" id="ing"></ul>
-<h2>Steps</h2><ol class="check">${r.steps.map(s => `<li><label><input type="checkbox"><span>${esc(s.t)}${s.min ? ` (about ${s.min} minutes)` : ''}</span></label></li>`).join('')}</ol>
-<h2>Tips</h2><ul>${r.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-<p class="hint">Allergy check: ${esc(r.allergy)} Wash your hands, and have an adult help with knives, the stove and the oven. Salt amounts are for coarse kosher salt; if you use table salt, use about half as much.</p>
+<h2>Steps</h2><ol class="check" id="st"></ol>
+<h2>Tips</h2><ul id="tips"></ul>
+<p class="hint"><span id="al"></span> Wash your hands, and have an adult help with knives, the stove and the oven. Salt amounts are for coarse kosher salt; if you use table salt, use about half as much.</p>
 <div class="po"><h2>My notes: How did it go? How did it taste?</h2><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div></div>
 </main><script>
-const R = ${JSON.stringify({ ing: r.ing, grow: Object.fromEntries(herbs.map(k => [k, GROW[k].weeks])) })};
+const V = ${JSON.stringify(VD).replace(/</g, '\\u003c')};
+const G = ${JSON.stringify(Object.fromEntries(herbs.map(k => [k, GROW[k].weeks])))};
 ${fmtAmt.toString()}
 ${ingText.toString()}
 const esc = ${esc.toString()};
-function draw(m){document.getElementById('ing').innerHTML=R.ing.map(row=>Array.isArray(row)?'<li><label><input type="checkbox"><span>'+esc(ingText(row,m))+'</span>'+(row[3]?' <span class="g">🌱 grow it ('+R.grow[row[3]]+' weeks)</span>':'')+'</label></li>':'<li class="sh">'+esc(row.h)+'</li>').join('');}
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw(+b.dataset.m);});
-draw(1);
+let cur = '', m = 1;
+function draw(){const D=V[cur];document.getElementById('ing').innerHTML=D.ing.map((row,i)=>Array.isArray(row)?'<li><label><input type="checkbox"><span>'+esc(ingText(row,m))+'</span>'+(row[3]?' <span class="g">🌱 grow it ('+G[row[3]]+' weeks)</span>':'')+(D.ic[i]?' <span class="ct">✱ changed</span>':'')+'</label></li>':'<li class="sh">'+esc(row.h)+'</li>').join('');}
+function page(){const D=V[cur];
+document.getElementById('st').innerHTML=D.st.map(s=>'<li><label><input type="checkbox"><span>'+esc(s[0])+(s[1]?' (about '+s[1]+' minutes)':'')+'</span>'+(s[2]?' <span class="ct">✱ changed</span>':'')+'</label></li>').join('');
+document.getElementById('tips').innerHTML=D.tips.map(x=>'<li>'+esc(x)+'</li>').join('');
+document.getElementById('al').textContent='Allergy check: '+D.al;
+const b=document.getElementById('vbox');if(b)b.innerHTML=cur?'<div class="box"><strong>'+esc(D.title)+'</strong><br>'+esc(D.note)+'<br>'+esc(D.chg?'✱ marks each change from the original recipe.':'Nothing in the ingredients or steps needs to change.')+'<br><span class="hint">'+esc(D.safe)+'</span></div>':'';
+draw();}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));m=+b.dataset.m;draw();});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cur=b.dataset.v;page();});
+page();
 <\/script></body></html>`;
 }
+
 function openRecipeWindow(rid, sceneId) {
   const r = RECIPES.find(x => x.id === rid);
   let w = null;

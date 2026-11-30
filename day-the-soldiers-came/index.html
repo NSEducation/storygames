@@ -50,6 +50,17 @@
   @keyframes a-flap { from { transform: scaleY(1); } to { transform: scaleY(0.3); } }
   @keyframes a-glide { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -3px); } }
 </style>
+<style id="freecss">
+  .freerow { margin: 0.1rem 0 1.1rem; }
+  .freerow .freelbl { margin: 0 0 0.35rem; font-weight: 700; }
+  .freebox h2 { margin-top: 0; }
+  .note.freebox p { margin: 0 0 0.6rem; }
+  .note.freebox p:last-child { margin-bottom: 0; }
+  .freebox .freesafe { font-size: 0.92rem; margin-bottom: 0; }
+  .checklist li.chg > span:not(.box):not(.chgtag):not(.growtag) { font-weight: 700; }
+  .chgtag { font-weight: 700; font-size: 0.85rem; color: var(--sea); white-space: nowrap; }
+  @media print { .chgtag { color: #000 !important; } .freebox { border: 1px solid #000 !important; background: #fff !important; } }
+</style>
 <style id="critcss">
   /* woodland animals in the pictures, and birds that fly across them */
   .art .critter { cursor: pointer; }
@@ -13505,6 +13516,19 @@ const SRC_LIST = [
     ['GeoNames', 'The positions of today’s towns and cities. Shared under a Creative Commons Attribution 4.0 licence.', 'https://www.geonames.org/'],
     ['Statistics Canada, through geoBoundaries', 'Census boundaries, used to draw today’s county lines in Nova Scotia. Adapted from Statistics Canada boundary files. This does not constitute an endorsement by Statistics Canada of this product.', 'https://www.geoboundaries.org/'],
   ] },
+  { g: '🍽️ Gluten-free and dairy-free recipes', intro: 'The gluten-free, dairy-free, and gluten-free and dairy-free versions of the recipes use these pages. Product names are examples only.', items: [
+    ["Health Canada: Gluten, a group of proteins that people with gluten-related disorders should avoid", "Gluten is found in wheat, barley and rye; why ordinary oats can carry it; malt vinegar; reading labels every time.", "https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/gluten-pamphlet.html"],
+    ["Health Canada: Milk, a priority food allergen", "Foods that contain or may contain milk, such as margarine, broth and bouillon, crackers and some processed meats.", "https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/milk-priority-food-allergen.html"],
+    ["Alberta Health Services: Gluten-free diet", "Flours and cornmeal labelled gluten-free, gluten-free oats, baking powder, broth, spice mixes and prepared meats, malt vinegar, and keeping a kitchen gluten-free.", "https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-gluten-free-diet.pdf"],
+    ["UBC Food Services: I know I have celiac disease. What’s next?", "Grains with no gluten, such as buckwheat, corn and rice, and making gluten-free food first in a shared kitchen.", "https://food.ubc.ca/i-know-i-have-celiac-disease-whats-next/"],
+    ["Government of Québec: Allergens and other names for them", "Foods that may contain wheat or milk, including baking powder, broth and bouillon cubes, spice mixes, deli meats and maple syrup.", "https://www.quebec.ca/en/health/nutrition/food-allergies/allergens-and-other-names-for-them"],
+    ["Ontario Dietitians in Public Health: Common food allergen substitutions", "Dairy-free swaps for butter and yogurt, soy milk with vinegar in place of buttermilk, and cornstarch for thickening.", "https://swpublichealth-011-ca.govstack.com/media/rvylnf3u/common-food-allergen-substitutions-1.pdf"],
+    ["Metro: Milk allergy and plant-based beverages", "Dairy-free swaps for butter, cream, evaporated milk and ice cream, and why lactose-free milk is still milk.", "https://metro.ca/en/recipes-occasions/special-features/special-diets/milk-allergy-plant-based-beverages"],
+    ["FARE (Food Allergy Research & Education): Substitutions for common allergens", "Margarine in sticks for baking, and coconut milk.", "https://www.foodallergy.org/resources/substitutions-common-allergens"],
+    ["Bob’s Red Mill: Gluten Free 1-to-1 Baking Flour", "An example of a gluten-free flour blend with xanthan gum that replaces wheat flour cup for cup in recipes without yeast. Named as an example only.", "https://www.bobsredmill.com/product/gluten-free-1-to-1-baking-flour"],
+    ["Becel: Sucre à la crème", "A dairy-free sucre à la crème made with plant-based whipping cream, used for the dairy-free brown sugar fudge.", "https://www.becel.ca/en-ca/recipe/sucre-a-la-creme-234234"],
+    ["Sam Turnbull: Old-Fashioned Vegan Sugar Cream Pie (VegNews)", "A dairy-free sugar cream pie made with full-fat canned coconut milk, used for the dairy-free sugar pie.", "https://vegnews.com/vegan-recipes/vegan-old-fashioned-sugar-cream-pie"],
+  ] },
 ];
 
 function sourcesPage(back) {
@@ -13605,16 +13629,64 @@ function mikmawKitchen() {
   ]);
 }
 
-function recipePage(id, back) {
+// ================= RECIPE VERSIONS: GLUTEN-FREE, DAIRY-FREE, AND BOTH (30 Nov 2026) =================
+// Every recipe page links to three versions of the recipe. FREE_VER lists, by recipe id, only what each version changes:
+// ingredient rows by index, step texts by index, tips, a short note and the allergy line ('from' on gfdf = start from the
+// gluten-free and dairy-free changes). freeVersion() builds the changed recipe; a star marks each changed line. The same code
+// is in all five games; only FREE_VER differs. Facts are from the pages in the Sources page group "Gluten-free and dairy-free".
+const FREE_VER = {"rapure":{"gf":{"note":"Rappie pie has no flour, and this recipe makes its own broth, so it is already gluten-free. If you use broth or salted herbs from a store, choose ones labelled gluten-free: broth and bouillon cubes can have wheat in them.","allergy":"No wheat, barley, rye or oats. Contains milk (butter)."},"df":{"ing":{"7":[3,"tbsp","dairy-free butter or margarine (no milk on the label), or vegetable oil, plus more for the pan"]},"steps":{"3":"Heat the oven to 400°F. Grease a large roasting pan, about 12 by 16 inches, with dairy-free butter or oil.","7":"Spread half the potato in the pan. Spread the chicken on top. Cover it with the rest of the potato, and dot the top with dairy-free butter or drizzle it with a little oil.","9":"Let it stand for 10 minutes before you cut it. Serve with molasses, the way many Acadian families do."},"note":"Butter is the only milk in rappie pie. This version greases the pan and tops the pie with dairy-free butter or oil, and serves it with molasses. If you use store-bought broth, check its label: broth can have milk in it.","allergy":"No milk. Check the labels on the dairy-free butter and on any store-bought broth."},"gfdf":{"from":1,"note":"Rappie pie has no flour, so it only needs the dairy-free swaps: dairy-free butter or oil, and molasses on top. Any store-bought broth or salted herbs should be labelled gluten-free, with no milk.","allergy":"No wheat, barley, rye, oats or milk."}},"herbes":{"gf":{"note":"Salted herbs are only herbs, carrot and salt, so this recipe is already gluten-free.","allergy":"No common allergens, and no gluten."},"df":{"note":"There is no milk in salted herbs, so this recipe is already dairy-free.","allergy":"No common allergens, and no milk."},"gfdf":{"note":"Herbs, carrot and salt: this recipe is already gluten-free and dairy-free.","allergy":"No common allergens. No gluten or milk."}},"fricot":{"gf":{"ing":{"3":[6,"cup","water, or chicken broth labelled gluten-free"],"11":[1,"cup","1-to-1 gluten-free baking flour (one with xanthan gum in it)"],"12":[1.5,"tsp","baking powder labelled gluten-free"]},"note":"The dumplings are the only gluten. Here they are made with a 1-to-1 gluten-free baking flour, which replaces wheat flour cup for cup in recipes without yeast. Baking powder and broth can have wheat in them, so choose ones labelled gluten-free.","allergy":"No wheat, barley, rye or oats. Contains milk (butter and milk)."},"df":{"ing":{"0":[2,"tbsp","vegetable oil, or dairy-free butter"],"14":[0.5,"cup","unsweetened soy or oat milk"]},"steps":{"1":"Heat the oil (or melt the dairy-free butter) in a large pot over medium heat. Add the onion and cook, stirring, until soft.","5":"Make the dumplings: in a bowl, stir together the flour, baking powder and salt. Stir in the soy or oat milk just until mixed. The dough will be sticky."},"note":"Butter and milk are the only dairy in fricot. Cook the onion in oil, and make the dumplings with soy or oat milk. If you use store-bought broth, check the label for milk.","allergy":"No milk. Contains wheat (flour). Soy milk contains soy."},"gfdf":{"from":1,"ing":{"14":[0.5,"cup","unsweetened soy milk, or an oat milk labelled gluten-free"]},"note":"Gluten-free flour and baking powder in the dumplings, oil for the onion, and soy milk (or an oat milk labelled gluten-free) instead of milk. Ordinary oat milk can have gluten in it from the oats.","allergy":"No wheat, barley, rye, oats or milk. Soy milk contains soy."}},"pois":{"gf":{"note":"Split peas, vegetables and herbs have no gluten, so this soup is already gluten-free. If you add ham, check the label: deli meats can have wheat in them.","allergy":"No wheat, barley, rye or oats. Check the ham label if you use ham."},"df":{"note":"There is no milk in this soup, so it is already dairy-free. If you add ham, check the label: some deli meats have milk in them.","allergy":"No milk. Check the ham label if you use ham."},"gfdf":{"note":"This soup is already gluten-free and dairy-free. If you add ham, check its label for wheat and milk.","allergy":"No wheat, barley, rye, oats or milk. Check the ham label if you use ham."}},"ployes":{"gf":{"ing":{"0":[1,"cup","buckwheat flour labelled gluten-free"],"1":[0.5,"cup","1-to-1 gluten-free baking flour (one with xanthan gum in it)"],"2":[2,"tsp","baking powder labelled gluten-free"]},"steps":{"0":"In a bowl, whisk together the buckwheat flour, gluten-free flour, baking powder and salt."},"note":"Buckwheat is not wheat, and it has no gluten. Ployes also use some wheat flour, so here it is swapped for a 1-to-1 gluten-free flour. Choose buckwheat flour and baking powder labelled gluten-free, so you know no wheat got mixed in.","allergy":"No wheat, barley, rye or oats. Chive butter contains milk."},"df":{"ing":{"7":[0.25,"cup","soft dairy-free butter or margarine (no milk on the label)"]},"steps":{"6":"While the ployes cook, mash the chives into the soft dairy-free butter. Spread on a warm ploye and roll it up."},"tips":["Ployes are also eaten with molasses or brown sugar, or used to scoop up stew. Maple syrup can have milk in it, so check the label.","Stack cooked ployes under a clean towel to keep them soft."],"note":"Ployes are made with water, so the only milk is in the chive butter. Make it with dairy-free butter, or eat your ployes with molasses.","allergy":"No milk. Contains wheat (flour)."},"gfdf":{"from":1,"note":"Buckwheat flour and baking powder labelled gluten-free, a 1-to-1 gluten-free flour instead of the wheat flour, and dairy-free butter for the chive butter.","allergy":"No wheat, barley, rye, oats or milk."}},"galettes":{"gf":{"ing":{"4":[2.5,"cup","1-to-1 gluten-free baking flour (one with xanthan gum in it)"]},"note":"A 1-to-1 gluten-free baking flour replaces the wheat flour cup for cup. Baking soda and plain spices have no gluten.","allergy":"No wheat, barley, rye or oats. Contains milk (butter) and egg."},"df":{"ing":{"0":[0.5,"cup","dairy-free butter or margarine in a stick (no milk on the label), softened"]},"steps":{"1":"In a big bowl, beat the dairy-free butter and brown sugar together until creamy. Beat in the egg, then the molasses."},"note":"Butter is the only milk in these cookies. Use a dairy-free butter or margarine that comes in a stick: sticks have less water than tubs, so they work best for baking.","allergy":"No milk. Contains wheat (flour) and egg."},"gfdf":{"from":1,"note":"Gluten-free flour and dairy-free butter, each swapped in cup for cup.","allergy":"No wheat, barley, rye, oats or milk. Contains egg."}},"sucre":{"gf":{"ing":{"0":[1,"",["unbaked 9-inch gluten-free pie shell (store-bought, or made with gluten-free flour)","unbaked 9-inch gluten-free pie shells (store-bought, or made with gluten-free flour)"]],"2":[2,"tbsp","1-to-1 gluten-free baking flour (or half as much cornstarch)"]},"note":"The pie shell and the flour in the filling are the only gluten. Use a gluten-free pie shell, and thicken the filling with gluten-free flour or with half as much cornstarch.","allergy":"No wheat, barley, rye or oats. Contains milk (cream). Check the pie shell label for milk and egg."},"df":{"ing":{"0":[1,"",["unbaked 9-inch pie shell with no milk or butter on its label","unbaked 9-inch pie shells with no milk or butter on their labels"]],"3":[1,"cup","plant-based whipping cream, or full-fat canned coconut milk (stir it well)"]},"steps":{"2":"Whisk in the plant-based cream (or coconut milk) and the vanilla until smooth.","5":{"t":"Let the pie cool completely, then chill it in the fridge until the filling is set, about 3 hours.","min":180}},"note":"Cream is the milk in sugar pie. This version uses plant-based whipping cream, or full-fat canned coconut milk, which is used in dairy-free sugar cream pies (it tastes a little of coconut). Chilling the pie helps the filling set. Some pie shells are made with butter, so check the label.","allergy":"No milk. Contains wheat (pie shell and flour). Check the cream and pie shell labels for other allergens, such as soy or coconut."},"gfdf":{"from":1,"ing":{"0":[1,"",["unbaked 9-inch gluten-free pie shell with no milk or butter on its label","unbaked 9-inch gluten-free pie shells with no milk or butter on their labels"]]},"note":"A gluten-free pie shell with no milk or butter, gluten-free flour or cornstarch in the filling, and plant-based cream or coconut milk instead of cream.","allergy":"No wheat, barley, rye, oats or milk. Check the labels for other allergens, such as soy or coconut."}},"poutines":{"gf":{"ing":{"1":[2,"cup","1-to-1 gluten-free baking flour (one with xanthan gum in it), plus more for rolling"],"2":[4,"tsp","baking powder labelled gluten-free"]},"steps":{"3":"Roll each piece into a circle about 5 inches across, between two sheets of parchment paper dusted with gluten-free flour. Lift the circles gently."},"note":"A 1-to-1 gluten-free flour replaces the wheat flour, and the baking powder should be labelled gluten-free. Rolling the dough between sheets of parchment paper keeps it from sticking.","allergy":"No wheat, barley, rye or oats. Contains milk (butter and milk)."},"df":{"ing":{"5":[0.5,"cup","cold dairy-free butter or margarine in a stick (no milk on the label), cut in small pieces"],"6":[0.75,"cup","unsweetened soy or oat milk"]},"steps":{"1":"In a bowl, stir together the flour, baking powder, sugar and salt. Rub in the dairy-free butter with your fingertips until it looks like coarse crumbs.","2":"Stir in the soy or oat milk to make a soft dough. Divide it into 12 pieces."},"note":"Cold dairy-free butter and soy or oat milk take the place of the butter and milk in the dough.","allergy":"No milk. Contains wheat (flour). Soy milk contains soy."},"gfdf":{"from":1,"ing":{"6":[0.75,"cup","unsweetened soy milk, or an oat milk labelled gluten-free"]},"note":"Gluten-free flour and baking powder, cold dairy-free butter, and soy milk (or an oat milk labelled gluten-free) instead of milk.","allergy":"No wheat, barley, rye, oats or milk."}},"fudge":{"gf":{"note":"Brown sugar, cream, butter and vanilla have no gluten, so this fudge is already gluten-free.","allergy":"No wheat, barley, rye or oats. Contains milk (cream and butter)."},"df":{"ing":{"1":[1,"cup","plant-based whipping cream"],"2":[2,"tbsp","dairy-free butter (no milk on the label), plus a little for the pan"]},"steps":{"0":"Line an 8-inch square pan or a loaf pan with parchment paper, and grease it with a little dairy-free butter.","1":"In a heavy pot, stir the brown sugar and plant-based cream over medium heat until the sugar melts.","3":{"t":"Take the pot off the heat. Add the dairy-free butter and vanilla, but don’t stir. Let it cool until it is just warm, about 110°F (43°C). This can take up to an hour.","min":60},"4":"Beat with a wooden spoon (or with an electric mixer and an adult) until the fudge gets thick and loses its shine. This can take several minutes.","5":{"t":"Quickly spread it in the pan. Chill it in the fridge for at least 2 hours, then cut into small squares. Keep it in the fridge.","min":120}},"note":"Cream and butter are the milk in sucre à la crème. This version follows a dairy-free sucre à la crème from Becel, a Canadian company: plant-based whipping cream and dairy-free butter, cooled until just warm before beating, then chilled to set.","allergy":"No milk. Check the plant-based cream label for other allergens, such as soy or coconut."},"gfdf":{"from":1,"note":"Fudge has no flour, so this is the same as the dairy-free version: plant-based whipping cream and dairy-free butter.","allergy":"No wheat, barley, rye, oats or milk. Check the labels for other allergens, such as soy or coconut."}},"lusgnign":{"gf":{"ing":{"0":[3,"cup","1-to-1 gluten-free baking flour (one with xanthan gum in it)"],"1":[2,"tbsp","baking powder labelled gluten-free"]},"steps":{"3":"Pat the dough into the pan, about 1 inch thick. If it sticks to your hands, wet them a little."},"note":"A 1-to-1 gluten-free flour replaces the wheat flour cup for cup, and the baking powder should be labelled gluten-free. The dough will be a little stickier.","allergy":"No wheat, barley, rye or oats. Contains milk if you use butter (use oil for no milk)."},"df":{"ing":{"3":[0.25,"cup","vegetable oil"]},"steps":{"2":"Pour in the oil and the water. Stir with a fork just until a soft dough forms. Don’t overmix.","5":"Cut into squares and serve warm, with molasses, jam or blueberry sauce."},"note":"The recipe lets you use butter or oil. This version uses oil, so it has no milk.","allergy":"No milk. Contains wheat (flour)."},"gfdf":{"from":1,"note":"Gluten-free flour and baking powder, and oil instead of butter.","allergy":"No wheat, barley, rye, oats or milk."}},"moose":{"gf":{"ing":{"1":[3,"tbsp","1-to-1 gluten-free baking flour"],"4":[6,"cup","water, or beef broth labelled gluten-free"]},"tips":["Moose meat is not sold in stores. It is shared by hunters, so use stewing beef if you don’t have any.","If you drop dumplings on top, make them with gluten-free flour and baking powder, like the gluten-free version of the fricot dumplings."],"note":"The flour that coats the meat is the only gluten. Use a 1-to-1 gluten-free flour instead. If you use broth, choose one labelled gluten-free: broth and bouillon cubes can have wheat in them.","allergy":"No wheat, barley, rye or oats. No milk."},"df":{"tips":["Moose meat is not sold in stores. It is shared by hunters, so use stewing beef if you don’t have any.","If you drop dumplings on top, make them with soy or oat milk, like the dairy-free version of the fricot dumplings."],"note":"There is no milk in this stew, so it is already dairy-free. If you use store-bought broth, check the label for milk.","allergy":"No milk. Contains wheat (flour)."},"gfdf":{"from":1,"tips":["Moose meat is not sold in stores. It is shared by hunters, so use stewing beef if you don’t have any.","If you drop dumplings on top, use the gluten-free and dairy-free version of the fricot dumplings."],"note":"The stew has no milk, so the only change is gluten-free flour for the meat (and broth labelled gluten-free, if you use broth).","allergy":"No wheat, barley, rye, oats or milk."}},"bleuets":{"gf":{"note":"Blueberries, water, maple syrup or sugar and lemon juice have no gluten, so this sauce is already gluten-free. The cornstarch in the tip has no gluten either.","allergy":"No common allergens, and no gluten."},"df":{"ing":{"2":[2,"tbsp","sugar, or maple syrup with no milk on the label"]},"steps":{"0":"Put the blueberries, water and sugar (or maple syrup) in a small pot over medium heat.","3":"Spoon over warm lusgnign, pancakes or dairy-free yogurt."},"note":"Maple syrup can have milk in it, so check the label, or use sugar. Serve the sauce on dairy-free yogurt instead of yogurt.","allergy":"No milk."},"gfdf":{"from":1,"note":"This is the same as the dairy-free version: sugar or maple syrup with no milk on the label, and dairy-free yogurt to serve.","allergy":"No gluten or milk."}},"fiddleheads":{"gf":{"ing":{"3":[1,"tsp","lemon juice, or cider or white vinegar (optional; not malt vinegar)"]},"note":"Fiddleheads, butter, salt and lemon juice have no gluten. If you use vinegar, don’t use malt vinegar: it is made from barley.","allergy":"No wheat, barley, rye or oats. Contains milk (butter)."},"df":{"ing":{"1":[1,"tbsp","olive oil, or dairy-free butter"]},"steps":{"3":"Toss with the oil (or dairy-free butter) and salt, and add a splash of lemon juice or vinegar if you like."},"note":"Butter is the only milk. Toss the fiddleheads in olive oil or dairy-free butter instead. Still boil them for the full 15 minutes.","allergy":"No milk."},"gfdf":{"from":1,"note":"Olive oil or dairy-free butter instead of butter, and lemon juice or a vinegar that is not malt vinegar.","allergy":"No gluten or milk."}}};
+const FREE_NAMES = { gf: 'Gluten-free', df: 'Dairy-free', gfdf: 'Gluten-free and dairy-free' };
+const FREE_TITLE = { gf: 'Gluten-free version', df: 'Dairy-free version', gfdf: 'Gluten-free and dairy-free version' };
+const FREE_SAFE = {
+  gf: 'Gluten is found in wheat, barley and rye. Cooking for someone with celiac disease? Make this before anything with wheat flour, on a clean counter with clean bowls, pans and spoons, and check every label, every time.',
+  df: 'Dairy-free means no milk, butter, cream, yogurt or cheese. Lactose-free milk is still milk. Cooking for someone with a milk allergy? Check every label, every time: milk can hide in foods such as margarine, broth and crackers.',
+  gfdf: 'No gluten (wheat, barley and rye) and no dairy (milk, butter, cream, yogurt or cheese). Lactose-free milk is still milk. Cooking for someone with celiac disease or a milk allergy? Make this before anything with wheat flour, with clean bowls, pans and spoons, and check every label, every time.',
+};
+function freeVersion(base, ver) {
+  const T = base && FREE_VER[base.id], own = T && ver && T[ver];
+  if (!own) return null;
+  const parts = ver === 'gfdf' && own.from ? [T.gf || {}, T.df || {}, own] : [own];
+  const ing = {}, steps = {}; let tips = null;
+  parts.forEach((p) => { Object.assign(ing, p.ing || {}); Object.assign(steps, p.steps || {}); if (p.tips) tips = p.tips; });
+  const has = (o, i) => Object.prototype.hasOwnProperty.call(o, String(i));
+  const ic = base.ing.map((row, i) => has(ing, i));
+  const rows = base.ing.map((row, i) => (ic[i] ? ing[i] : row));
+  const st = base.steps.map((s, i) => (has(steps, i) ? Object.assign({}, s, typeof steps[i] === 'string' ? { t: steps[i] } : steps[i], { chg: true }) : s));
+  const r = Object.assign({}, base, { ing: rows, steps: st, tips: tips || base.tips, allergy: own.allergy || base.allergy });
+  return { r, ic, note: own.note || '', changed: ic.some(Boolean) || st.some((s) => s.chg) };
+}
+function freeParts(id, back, ver, V) {
+  if (!FREE_VER[id]) return [];
+  const cur = V ? ver : '';
+  const opts = [['', 'Original'], ['gf', FREE_NAMES.gf], ['df', FREE_NAMES.df], ['gfdf', FREE_NAMES.gfdf]];
+  const out = [el('div', { class: 'freerow noprint' }, [
+    el('p', { class: 'freelbl', id: 'freelbl', text: 'Other versions of this recipe:' }),
+    el('div', { class: 'row tight seggroup', role: 'group', 'aria-labelledby': 'freelbl' }, opts.map(([v, label]) => el('button', {
+      class: 'seg', type: 'button', 'aria-pressed': String(cur === v), text: label,
+      onclick: () => { if (cur !== v) recipePage(id, back, v || undefined); },
+    }))),
+  ])];
+  if (V) out.push(el('section', { class: 'note freebox' }, [
+    el('h2', { class: 'readable', text: FREE_TITLE[ver] }),
+    el('p', { class: 'readable', text: V.note }),
+    el('p', { class: 'readable', text: V.changed ? '✱ marks each change from the original recipe.' : 'Nothing in the ingredients or steps needs to change.' }),
+    el('p', { class: 'readable freesafe', text: FREE_SAFE[ver] }),
+  ]));
+  return out;
+}
+function recipePage(id, back, ver) {
   clearKitchenTimers();
-  const r = RECIPES.find(x => x.id === id);
+  const base = RECIPES.find(x => x.id === id);
+  const V = freeVersion(base, ver);
+  const r = V ? V.r : base;
   let mult = 1;
   const ingList = el('ul', { class: 'checklist' });
   const drawIng = () => {
-    ingList.replaceChildren(...r.ing.map((row) => {
+    ingList.replaceChildren(...r.ing.map((row, ii) => {
       if (!Array.isArray(row)) return el('li', { class: 'subhead', text: row.h });
       const li = el('li', { role: 'checkbox', 'aria-checked': 'false', tabindex: '0' }, [el('span', { class: 'box', 'aria-hidden': 'true', text: '☐' }), el('span', { text: ingText(row, mult) })]);
       if (row[3]) li.appendChild(el('span', { class: 'growtag', text: ` 🌱 grow it (${GROW[row[3]].weeks} weeks)` }));
+      if (V && V.ic[ii]) { li.classList.add('chg'); li.appendChild(el('span', { class: 'chgtag', text: ' ✱ changed' })); }
       return li;
     }));
   };
@@ -13634,6 +13706,7 @@ function recipePage(id, back) {
   });
   const stepList = el('ol', { class: 'checklist steps' }, r.steps.map((s) => {
     const li = el('li', { role: 'checkbox', 'aria-checked': 'false', tabindex: '0' }, [el('span', { class: 'box', 'aria-hidden': 'true', text: '☐' }), el('span', { text: s.t })]);
+    if (s.chg) { li.classList.add('chg'); li.appendChild(el('span', { class: 'chgtag', text: ' ✱ changed' })); }
     if (s.min) {
       const tb = el('button', { class: 'gamebtn timerbtn noprint', type: 'button', text: `⏱ Start ${s.min}-minute timer` });
       tb.onclick = (e) => {
@@ -13665,6 +13738,7 @@ function recipePage(id, back) {
     el('h1', { text: r.fr }),
     el('p', { class: 'where', text: r.sayLine ? `${r.name === r.fr ? '' : r.name + ' · '}${r.sayLine}` : `${r.name} · say it: ${r.say}` }),
     el('p', { class: 'chips' }, [el('span', { text: `⏱ ${r.time}` }), el('span', { text: `🍽 Makes ${r.yields}` }), el('span', { text: heatText }), ...(r.season ? [el('span', { class: 'growchip', text: `🍂 In season: ${r.season}` })] : [])]),
+    ...freeParts(id, back, ver, V),
     el('section', { class: 'fact' }, [el('h2', { class: 'readable', text: 'History bite' }), el('p', { class: 'readable', text: r.story })]),
     ...(herbKeys.length ? [el('section', { class: 'grow' }, [
       el('h2', { class: 'readable', text: '🌱 From our grow lights' }),
@@ -13680,7 +13754,7 @@ function recipePage(id, back) {
     el('section', { class: 'note' }, [el('h2', { class: 'readable', text: 'Tips' }), el('ul', {}, r.tips.map(t => el('li', { text: t })))]),
     el('p', { class: 'hint', text: `Allergy check: ${r.allergy} Salt amounts are for coarse kosher salt. If you use table salt, use about half as much.` }),
     el('div', { class: 'printonly' }, [el('h2', { text: 'My notes: How did it go? How did it taste?' }), ...[1, 2, 3, 4, 5].map(() => el('div', { class: 'ruled' }))]),
-    el('div', { class: 'row noprint' }, [el('button', { class: 'secondary', type: 'button', text: '🎮 Kitchen mix-up', onclick: () => playGame('kitchen', () => recipePage(id, back), id) }), el('button', { class: 'secondary', type: 'button', text: '🖨️ Print this recipe', onclick: () => { try { window.print(); } catch (e) { toast('Printing isn’t available here. Ask your teacher for a printed copy.'); } } })]),
+    el('div', { class: 'row noprint' }, [...(V ? [] : [el('button', { class: 'secondary', type: 'button', text: '🎮 Kitchen mix-up', onclick: () => playGame('kitchen', () => recipePage(id, back), id) })]), el('button', { class: 'secondary', type: 'button', text: '🖨️ Print this recipe', onclick: () => { try { window.print(); } catch (e) { toast('Printing isn’t available here. Ask your teacher for a printed copy.'); } } })]),
   ]);
 }
 
@@ -13751,6 +13825,13 @@ function recipeWindowHTML(r) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const herbs = [...new Set(r.ing.filter(x => Array.isArray(x) && x[3]).map(x => x[3]))];
   const heat = r.heat === 'none' ? '❄️ No cooking' : r.heat === 'oven' ? '🍪 Oven: an adult must help' : '🔥 Stove: an adult must help';
+  // the original and its gluten-free, dairy-free and both versions, so the window has the same links as the recipe page
+  const vers = (typeof FREE_VER !== 'undefined' && FREE_VER[r.id]) ? ['', 'gf', 'df', 'gfdf'] : [''];
+  const VD = {};
+  vers.forEach((v) => { const x = v ? freeVersion(r, v) : null, rr = x ? x.r : r;
+    VD[v] = { ing: rr.ing, ic: x ? x.ic.map((b) => (b ? 1 : 0)) : [], st: rr.steps.map((s) => [s.t, s.min || 0, s.chg ? 1 : 0]), tips: rr.tips, al: rr.allergy,
+      title: v ? FREE_TITLE[v] : '', note: x ? x.note : '', chg: x && x.changed ? 1 : 0, safe: v ? FREE_SAFE[v] : '' }; });
+  const bar = vers.length > 1 ? `<div class="np vers"><p class="vl">Other versions of this recipe:</p><p>${vers.map((v) => `<button type="button" data-v="${v}" aria-pressed="${v ? 'false' : 'true'}">${esc(v ? FREE_NAMES[v] : 'Original')}</button>`).join('')}</p></div><div id="vbox"></div>` : '';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(r.name === r.fr ? r.fr : r.fr + ': ' + r.name)}</title>
 <style>
 body{margin:0;background:#EDF1EF;color:#1D2428;font:18px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif}
@@ -13763,29 +13844,41 @@ ul.check,ol.check{list-style:none;padding:0}ol.check{counter-reset:s}ol.check li
 .check input:checked + span{text-decoration:line-through;color:#55626A}.sh{font-weight:700;border:0!important;padding-top:.8rem!important}
 .g{color:#56693A;font-weight:700;font-size:.85rem}button{font:inherit;padding:.4rem .9rem;border-radius:999px;border:2px solid #2C5266;background:#FAFBFA;color:#2C5266;cursor:pointer;margin:.2rem .3rem .2rem 0}
 button[aria-pressed=true]{background:#2C5266;color:#fff}.hint{font-size:.85rem;color:#55626A}.ruled{border-bottom:1px solid #000;height:2em}.po{display:none}
-@media print{.np{display:none!important}body,main{background:#fff;color:#000;font-size:12pt}.box,.grow,.chips span{border:1px solid #000;background:#fff}.po{display:block}.check input:checked + span{text-decoration:none;color:#000}.g,.sub,.hint{color:#000}}
+.vl{margin:.8rem 0 0;font-weight:700}#vbox .box .hint{display:block;margin-top:.5rem;font-size:.9rem}.ct{font-weight:700;font-size:.85rem;color:#2C5266;white-space:nowrap}
+@media print{.np{display:none!important}body,main{background:#fff;color:#000;font-size:12pt}.box,.grow,.chips span{border:1px solid #000;background:#fff}.po{display:block}.check input:checked + span{text-decoration:none;color:#000}.g,.sub,.hint,.ct{color:#000}}
 </style></head><body><main>
 <p class="np"><button type="button" onclick="window.close()">✖ Close this recipe</button><button type="button" onclick="window.print()">🖨️ Print</button></p>
 <div class="np" style="margin:.6rem 0">${dishSVG(r)}</div><h1>${esc(r.fr)}</h1><p class="sub">${esc(r.sayLine ? (r.name === r.fr ? '' : r.name + ' · ') + r.sayLine : r.name + ' · say it: ' + r.say)}</p>
 <p class="chips"><span>⏱ ${esc(r.time)}</span><span>🍽 Makes ${esc(r.yields)}</span><span>${heat}</span>${r.season ? `<span>🍂 In season: ${esc(r.season)}</span>` : ''}</p>
+${bar}
 <div class="box"><strong>History bite</strong><br>${esc(r.story)}</div>
 ${herbs.length ? `<div class="grow"><strong>🌱 From our grow lights</strong><ul>${herbs.map(k => `<li>${esc(GROW[k].name)}: start ${GROW[k].weeks} weeks before cooking day${GROW[k].quick ? ` (or ${GROW[k].quick} weeks with the regrowing shortcut)` : ''}.</li>`).join('')}</ul></div>` : ''}
 <h2>Ingredients</h2><p class="np"><button type="button" data-m="0.5" aria-pressed="false">Half</button><button type="button" data-m="1" aria-pressed="true">Normal</button><button type="button" data-m="2" aria-pressed="false">Double</button></p>
 <ul class="check" id="ing"></ul>
-<h2>Steps</h2><ol class="check">${r.steps.map(s => `<li><label><input type="checkbox"><span>${esc(s.t)}${s.min ? ` (about ${s.min} minutes)` : ''}</span></label></li>`).join('')}</ol>
-<h2>Tips</h2><ul>${r.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-<p class="hint">Allergy check: ${esc(r.allergy)} Wash your hands, and have an adult help with knives, the stove and the oven. Salt amounts are for coarse kosher salt; if you use table salt, use about half as much.</p>
+<h2>Steps</h2><ol class="check" id="st"></ol>
+<h2>Tips</h2><ul id="tips"></ul>
+<p class="hint"><span id="al"></span> Wash your hands, and have an adult help with knives, the stove and the oven. Salt amounts are for coarse kosher salt; if you use table salt, use about half as much.</p>
 <div class="po"><h2>My notes: How did it go? How did it taste?</h2><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div><div class="ruled"></div></div>
 </main><script>
-const R = ${JSON.stringify({ ing: r.ing, grow: Object.fromEntries(herbs.map(k => [k, GROW[k].weeks])) })};
+const V = ${JSON.stringify(VD).replace(/</g, '\\u003c')};
+const G = ${JSON.stringify(Object.fromEntries(herbs.map(k => [k, GROW[k].weeks])))};
 ${fmtAmt.toString()}
 ${ingText.toString()}
 const esc = ${esc.toString()};
-function draw(m){document.getElementById('ing').innerHTML=R.ing.map(row=>Array.isArray(row)?'<li><label><input type="checkbox"><span>'+esc(ingText(row,m))+'</span>'+(row[3]?' <span class="g">🌱 grow it ('+R.grow[row[3]]+' weeks)</span>':'')+'</label></li>':'<li class="sh">'+esc(row.h)+'</li>').join('');}
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw(+b.dataset.m);});
-draw(1);
+let cur = '', m = 1;
+function draw(){const D=V[cur];document.getElementById('ing').innerHTML=D.ing.map((row,i)=>Array.isArray(row)?'<li><label><input type="checkbox"><span>'+esc(ingText(row,m))+'</span>'+(row[3]?' <span class="g">🌱 grow it ('+G[row[3]]+' weeks)</span>':'')+(D.ic[i]?' <span class="ct">✱ changed</span>':'')+'</label></li>':'<li class="sh">'+esc(row.h)+'</li>').join('');}
+function page(){const D=V[cur];
+document.getElementById('st').innerHTML=D.st.map(s=>'<li><label><input type="checkbox"><span>'+esc(s[0])+(s[1]?' (about '+s[1]+' minutes)':'')+'</span>'+(s[2]?' <span class="ct">✱ changed</span>':'')+'</label></li>').join('');
+document.getElementById('tips').innerHTML=D.tips.map(x=>'<li>'+esc(x)+'</li>').join('');
+document.getElementById('al').textContent='Allergy check: '+D.al;
+const b=document.getElementById('vbox');if(b)b.innerHTML=cur?'<div class="box"><strong>'+esc(D.title)+'</strong><br>'+esc(D.note)+'<br>'+esc(D.chg?'✱ marks each change from the original recipe.':'Nothing in the ingredients or steps needs to change.')+'<br><span class="hint">'+esc(D.safe)+'</span></div>':'';
+draw();}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));m=+b.dataset.m;draw();});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cur=b.dataset.v;page();});
+page();
 <\/script></body></html>`;
 }
+
 function openRecipeWindow(rid, sceneId) {
   const r = RECIPES.find(x => x.id === rid);
   let w = null;
