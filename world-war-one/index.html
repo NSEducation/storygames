@@ -12565,6 +12565,291 @@ const ROLES29 = {
     return out;
   };
 })();
+// ================= READ ALOUD, IN ORDER (1 Dec 2026) =================
+// Read aloud reads what is on the page, in order: the "Your story" box, the place, the story,
+// "What do you do?" and then each choice ("Choice 1: ..."). A closed pop-up box is never read;
+// every pop-up box has its own "Read this box" button. The part being read is highlighted.
+// The top-bar button pauses and carries on. A pause stops the voice and remembers the
+// paragraph, because speechSynthesis.pause() does nothing on some phones. On a phone, where
+// the button is folded into the Menu, a small bar at the bottom of the screen does the same.
+// The voice, its language (en-CA) and its speed (0.95) are unchanged.
+(() => {
+  if (typeof canSpeak === 'undefined' || !canSpeak || typeof speakBtn === 'undefined' || !speakBtn) return;
+  const RA = { state: 'idle', list: [], i: 0, p: 0, parts: [], run: 0, u: null, scope: null };
+  let PICTO;
+  try { PICTO = new RegExp('[\\p{Extended_Pictographic}\\uFE0F\\u200D\\u20E3]', 'gu'); }
+  catch (e) { PICTO = new RegExp('[\\u2190-\\u21FF\\u2300-\\u27BF\\u2B00-\\u2BFF\\uFE0F\\u200D]|[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]', 'g'); }
+  const clean = (t) => String(t || '').replace(PICTO, ' ').replace(/\s+/g, ' ').trim();
+  const vis = (n) => !!(n && (n.offsetParent || n.getClientRects().length));
+  const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+
+  const css = document.createElement('style'); css.id = 'racss';
+  css.textContent = [
+    '.ra-now { background: #FFF1A8 !important; box-shadow: 0 0 0 0.35em #FFF1A8; border-radius: 0.3em; }',
+    'button.choice.ra-now { color: #1F1B16 !important; outline: 3px solid #8A6A00; outline-offset: 3px; box-shadow: none; }',
+    '.ra-box { display: inline-block; margin: 0.7rem 0 0; font: inherit; font-size: 0.92rem; font-weight: 700; min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 999px; border: 2px solid currentColor; background: #fff; color: inherit; cursor: pointer; }',
+    '#raPill { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 90; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: #1F2A37; box-shadow: 0 4px 14px rgba(0,0,0,0.3); }',
+    '#raPill[hidden] { display: none; }',
+    '#raPill button { font: inherit; font-weight: 700; font-size: 1rem; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 0; background: #fff; color: #1F2A37; cursor: pointer; white-space: nowrap; }',
+    '#raPill .ra-stop { background: #E7EAEE; }',
+    '@media print { .ra-box, #raPill { display: none !important; } .ra-now { background: none !important; box-shadow: none !important; outline: none !important; } }',
+  ].join('\n');
+  document.head.appendChild(css);
+
+  // what to read on the page, in the order it is shown
+  const pageList = () => {
+    const out = [];
+    const ch = [...sheet.querySelectorAll('button.choice')].filter(vis);
+    sheet.querySelectorAll('.hero-intro, .readable, button.choice').forEach((n) => {
+      if (!vis(n) || n.closest('.poppanel')) return;
+      if (n.parentElement && n.parentElement.closest('.readable, .hero-intro')) return;
+      let t = clean(n.textContent); if (!t) return;
+      if (n.matches('button.choice')) {
+        if (ch.length > 1) t = 'Choice ' + (ch.indexOf(n) + 1) + ': ' + t;
+        if (!/[.!?…]["”’)]*$/.test(t)) t += '.';
+      }
+      out.push({ n, t });
+    });
+    return out;
+  };
+  // what to read in one open pop-up box
+  const boxList = (panel) => {
+    const out = [];
+    const title = clean(panel.getAttribute('aria-label')); if (title) out.push({ n: null, t: title + '.' });
+    const blocks = [...panel.querySelectorAll('h3, h4, p, li, blockquote, figcaption, dt, dd')].filter((n) => vis(n) && !n.closest('button, .ra-box'));
+    const top = blocks.filter((n) => !blocks.some((m) => m !== n && m.contains(n)));
+    top.forEach((n) => { const t = clean(n.textContent); if (t) out.push({ n, t }); });
+    if (out.length < 2) {
+      const c = panel.cloneNode(true); c.querySelectorAll('button, input, select, textarea').forEach((b) => b.remove());
+      const t = clean(c.textContent); if (t) out.push({ n: panel, t });
+    }
+    return out;
+  };
+  // keep each spoken piece short: some browsers cut off a very long one
+  const ABBR = /^(Mr|Mrs|Ms|Dr|St|Ste|No|Nos|Sgt|Pte|Lt|Col|Capt|Cpl|Maj|Gen|Rev|Fr|Mt|Jr|Sr|vs|etc|a\.m|p\.m|e\.g|i\.e|[A-Z](\.[A-Z])*)$/;
+  const parts = (t) => {
+    const words = t.split(' '); if (words.length <= 45) return [t];
+    const sents = []; let cur = [];
+    words.forEach((w, k) => {
+      cur.push(w);
+      if (k < words.length - 1 && /[.!?…]["”’)\]]*$/.test(w) && !ABBR.test(w.replace(/[.!?…"”’)\]]+$/, '').replace(/^[“"‘(\[]+/, ''))) { sents.push(cur.join(' ')); cur = []; }
+    });
+    if (cur.length) sents.push(cur.join(' '));
+    const out = []; let buf = '';
+    sents.forEach((s) => { if (buf && (buf + ' ' + s).split(' ').length > 45) { out.push(buf); buf = s; } else buf = buf ? buf + ' ' + s : s; });
+    if (buf) out.push(buf);
+    // one very long sentence: break it at commas, semicolons, colons and dashes
+    const fin = [];
+    out.forEach((piece) => {
+      const w = piece.split(' '); if (w.length <= 45) { fin.push(piece); return; }
+      let b = [];
+      w.forEach((x, k) => { b.push(x); if (k < w.length - 1 && b.length >= 12 && (/[,;:]["”’)]*$/.test(x) || /^[—–]$/.test(w[k + 1])) && w.length - k - 1 >= 6) { fin.push(b.join(' ')); b = []; } else if (b.length >= 45) { fin.push(b.join(' ')); b = []; } });
+      if (b.length) fin.push(b.join(' '));
+    });
+    return fin;
+  };
+
+  const clearMark = () => document.querySelectorAll('.ra-now').forEach((n) => n.classList.remove('ra-now'));
+  const mark = (n) => {
+    clearMark(); if (!n || !n.isConnected) return;
+    n.classList.add('ra-now');
+    const r = n.getBoundingClientRect();
+    const bar = document.querySelector('header.bar'); const top = (bar ? bar.offsetHeight : 0) + 10;
+    if (r.top >= top && r.bottom <= innerHeight - 70) return;
+    if (n.closest('.poppanel')) { try { n.scrollIntoView({ block: 'nearest' }); } catch (e) { /* stays put */ } return; }
+    try { window.scrollTo({ top: Math.max(0, scrollY + r.top - Math.max(top, innerHeight * 0.22)), behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, scrollY + r.top - top)); }
+  };
+
+  let pillEl = null;
+  const pill = () => setTimeout(() => {
+    const need = RA.state !== 'idle' && !vis(speakBtn);
+    if (!need) { if (pillEl) pillEl.hidden = true; return; }
+    if (!pillEl) {
+      pillEl = el('div', { id: 'raPill' }, [
+        el('button', { type: 'button', class: 'ra-main', onclick: () => toggle() }),
+        el('button', { type: 'button', class: 'ra-stop', 'aria-label': 'Stop reading', text: '✕', onclick: () => stopSpeaking() }),
+      ]);
+      document.body.appendChild(pillEl);
+    }
+    pillEl.firstChild.textContent = RA.state === 'reading' ? '⏸ Pause reading' : '▶ Keep reading';
+    pillEl.hidden = false;
+  }, 80);
+  const setState = (s) => {
+    RA.state = s;
+    speakBtn.setAttribute('aria-pressed', s === 'idle' ? 'false' : 'true');
+    speakBtn.textContent = s === 'reading' ? 'Pause reading' : s === 'paused' ? 'Keep reading' : 'Read aloud';
+    try { if (typeof SND !== 'undefined') SND.duck(s === 'reading'); } catch (e) { /* no sound engine */ }
+    document.querySelectorAll('.ra-box').forEach((b) => { b.textContent = (RA.scope && RA.scope.contains(b) && s !== 'idle') ? '⏹ Stop reading' : '🔊 Read this box'; });
+    pill();
+  };
+  const speakPart = () => {
+    const my = RA.run, item = RA.list[RA.i];
+    if (!item) { stopSpeaking(); return; }
+    if (RA.p === 0) { RA.parts = parts(item.t); mark(item.n); }
+    const next = () => {
+      if (my !== RA.run || RA.state !== 'reading') return;
+      RA.p++; if (RA.p >= RA.parts.length) { RA.p = 0; RA.i++; }
+      speakPart();
+    };
+    try {
+      const u = new SpeechSynthesisUtterance(RA.parts[RA.p]);
+      u.lang = 'en-CA'; u.rate = 0.95;
+      u.onend = next;
+      u.onerror = (e) => { if (my !== RA.run) return; if (e && e.error === 'not-allowed') { stopSpeaking(); return; } next(); };
+      RA.u = u; // kept so the browser does not drop it before it ends
+      speechSynthesis.speak(u);
+    } catch (e) { stopSpeaking(); }
+  };
+  const begin = () => { const my = ++RA.run; try { speechSynthesis.cancel(); } catch (e) { /* nothing to cancel */ } setTimeout(() => { if (my === RA.run && RA.state === 'reading') speakPart(); }, 60); };
+  const start = (list, scope) => {
+    clearMark(); RA.list = list; RA.i = 0; RA.p = 0; RA.scope = scope || null;
+    if (!list.length) { stopSpeaking(); return; }
+    setState('reading'); begin();
+  };
+  const pause = () => { RA.run++; try { speechSynthesis.cancel(); } catch (e) { /* quiet already */ } RA.p = 0; setState('paused'); };
+  const resume = () => { setState('reading'); begin(); };
+  const toggle = () => { if (RA.state === 'reading') pause(); else if (RA.state === 'paused') resume(); else start(pageList(), null); };
+
+  stopSpeaking = function () {
+    RA.run++;
+    try { speechSynthesis.cancel(); } catch (e) { /* quiet already */ }
+    clearMark(); RA.list = []; RA.i = 0; RA.p = 0; RA.u = null;
+    setState('idle'); RA.scope = null;
+  };
+  speakBtn.onclick = toggle;
+
+  // a "Read this box" button in every pop-up box (History Note, Did you know?, riddle, real document)
+  const addBoxButtons = () => {
+    sheet.querySelectorAll('.poppanel').forEach((p) => {
+      if ([...p.children].some((c) => c.classList && c.classList.contains('ra-box'))) return;
+      p.appendChild(el('button', { class: 'ra-box', type: 'button', text: '🔊 Read this box', onclick: (e) => {
+        e.stopPropagation();
+        if (RA.scope === p && RA.state !== 'idle') { stopSpeaking(); return; }
+        const w = p.closest('.popwrap'); if (w) w.dataset.pinned = '1';
+        start(boxList(p), p);
+      } }));
+    });
+  };
+  const soon = () => setTimeout(() => { try { addBoxButtons(); } catch (e) { /* the box keeps working without it */ } }, 0);
+  sheet.addEventListener('mouseover', (e) => { if (e.target.closest && e.target.closest('.popwrap')) soon(); });
+  sheet.addEventListener('focusin', soon);
+  sheet.addEventListener('click', soon, true);
+  if (typeof closePop === 'function') {
+    const c0 = closePop;
+    closePop = function () {
+      if (RA.scope && RA.state !== 'idle' && typeof POP_OPEN !== 'undefined' && POP_OPEN && POP_OPEN.contains(RA.scope)) stopSpeaking();
+      return c0.apply(this, arguments);
+    };
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && RA.state !== 'idle') stopSpeaking(); });
+  window.addEventListener('resize', pill);
+  window.__ra = { RA, pageList, boxList, parts, clean };
+})();
+// ================= HALIFAX EXPLOSION VIDEOS (1 Dec 2026) =================
+// A "🎬 Video" pop-up box on the pages where a character meets the Halifax Explosion (VIDEO_AT).
+// Nothing is asked of YouTube until a student presses Play. The player (youtube-nocookie.com)
+// then opens over the page, with a line saying what kind of video it is and a Close button, so
+// students stay in the game. Closing it, pressing Escape or leaving the page takes the player
+// away, so the video stops. Both videos were made in our time, and the box says so. They are
+// also listed on the Sources page.
+(() => {
+  const VIDEO_AT = ['327', '424'];
+  const VIDS = [
+    { id: 'WYDK7JL-IIA', tall: true, loop: true,
+      title: '“I time travelled to Halifax, Canada, December 1917”', by: 'Julia Ray – Out of Time',
+      what: 'Made with AI tools. A made-up time traveller visits Halifax on the day of the Explosion. It is not film from 1917. As you watch, look for anything that does not fit 1917.',
+      tag: 'Made with AI tools by Julia Ray – Out of Time. Not film from 1917.',
+      src: 'A short video made with AI tools: a made-up time traveller visits Halifax on the day of the Explosion. A modern re-creation, not a record from the time.' },
+    { id: 'rw-FbwmzPKo', tall: false, loop: false,
+      title: 'Heritage Minutes: Halifax Explosion', by: 'Historica Canada',
+      what: 'Made with actors. It tells the story of Vincent Coleman, a train dispatcher in Halifax.',
+      tag: 'Made with actors by Historica Canada. Not film from 1917.',
+      src: 'A short film made with actors, about Vincent Coleman, a train dispatcher in Halifax. A modern re-creation, not a record from the time.' },
+  ];
+  if (typeof makePop !== 'function' || typeof render !== 'function' || typeof el !== 'function') return;
+
+  const css = document.createElement('style'); css.id = 'vidcss';
+  css.textContent = [
+    '.pop-video .popchip { background: #EEF1F4; border-color: #3A4756; color: #26313D; }',
+    '.pop-video .poppanel { background: #F4F6F9; border-color: #3A4756; color: var(--ink, #1F1B16); max-height: 80vh; }',
+    '.vidcard { margin: 0.7rem 0 0; padding: 0.65rem 0.9rem 0.75rem; border: 2px solid #C9D1DA; border-radius: 12px; background: #fff; }',
+    '.vidcard h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }',
+    '.vidcard p { margin: 0.3rem 0; }',
+    '.vidplay { font: inherit; font-weight: 700; min-height: 44px; padding: 0.45rem 1rem; margin-top: 0.4rem; border-radius: 999px; border: 2px solid #26313D; background: #26313D; color: #fff; cursor: pointer; }',
+    '#vidOverlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 200; box-sizing: border-box; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.8rem; background: rgba(15, 20, 26, 0.94); }',
+    '#vidOverlay .vidbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.8rem; max-width: 56rem; }',
+    '#vidOverlay .vidcap { margin: 0; color: #fff; font-size: 0.95rem; line-height: 1.35; text-align: center; }',
+    '#vidOverlay .vidhelp { margin: 0; color: #C9D1DA; font-size: 0.85rem; line-height: 1.3; text-align: center; max-width: 34rem; }',
+    '#vidOverlay .vidclose { font: inherit; font-weight: 700; min-height: 44px; padding: 0.4rem 1rem; border-radius: 999px; border: 0; background: #fff; color: #1F2A37; cursor: pointer; white-space: nowrap; }',
+    '.vidframe { display: block; flex: none; border: 0; border-radius: 10px; background: #000; height: auto; aspect-ratio: 16 / 9; width: min(92vw, 960px, calc((100vh - 12rem) * 16 / 9)); }',
+    '.vidframe.tall { aspect-ratio: 9 / 16; width: min(92vw, calc((100vh - 12rem) * 9 / 16)); }',
+    'html.vid-open { overflow: hidden; }',
+    '@media (max-width: 480px) { .vidcard { padding: 0.55rem 0.6rem; } }',
+    '@media print { .pop-video, #vidOverlay { display: none !important; } }',
+  ].join('\n');
+  document.head.appendChild(css);
+
+  const quiet = (on) => { try { if (typeof SND !== 'undefined') SND.duck(on); } catch (e) { /* no sound engine */ } };
+  let opener = null;
+  const closePlayer = () => {
+    const ov = document.getElementById('vidOverlay'); if (!ov) return;
+    ov.remove(); document.documentElement.classList.remove('vid-open'); quiet(false);
+    if (opener && opener.isConnected && opener.offsetParent) { try { opener.focus(); } catch (e) { /* focus stays where it is */ } }
+    opener = null;
+  };
+  const openPlayer = (v, btn) => {
+    closePlayer();
+    try { stopSpeaking(); } catch (e) { /* nothing was being read */ }
+    quiet(true); opener = btn || null;
+    const close = el('button', { class: 'vidclose', type: 'button', text: '✕ Close video', onclick: closePlayer });
+    const ov = el('div', { id: 'vidOverlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': v.title + ', by ' + v.by }, [
+      el('div', { class: 'vidbar' }, [el('p', { class: 'vidcap', text: v.tag }), close]),
+      el('iframe', { class: 'vidframe' + (v.tall ? ' tall' : ''), title: v.title + ', by ' + v.by,
+        src: 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1' + (v.loop ? '&loop=1&playlist=' + v.id : ''),
+        allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin' }),
+      el('p', { class: 'vidhelp', text: 'If the video does not load, your school may block YouTube. Tell your teacher.' }),
+    ]);
+    ov.addEventListener('click', (e) => { e.stopPropagation(); if (e.target === ov) closePlayer(); });
+    document.documentElement.classList.add('vid-open');
+    document.body.appendChild(ov);
+    try { close.focus(); } catch (e) { /* the button still works */ }
+  };
+  const card = (v) => {
+    const play = el('button', { class: 'vidplay', type: 'button', text: '▶ Play this video', onclick: (e) => { e.stopPropagation(); openPlayer(v, play); } });
+    return el('div', { class: 'vidcard' }, [el('h3', { text: v.title }), el('p', { text: 'By ' + v.by + '. ' + v.what }), play]);
+  };
+  const addVideo = (id) => {
+    if (VIDEO_AT.indexOf(id) < 0 || sheet.querySelector('.pop-video')) return;
+    const sec = el('section', { class: 'videobox' }, [
+      el('h2', { text: '🎬 Video' }),
+      el('p', { text: 'Two short videos about the Halifax Explosion. Both were made in our time, and neither is film from 1917. You can skip them: the story goes on without them.' }),
+      ...VIDS.map(card),
+    ]);
+    let row = sheet.querySelector('.poprow') || sheet.querySelector('.gamebar');
+    if (!row) { const first = sheet.querySelector('.hero-intro, .place, .story'); if (!first) return; row = el('div', { class: 'poprow' }); first.before(row); }
+    row.classList.add('poprow');
+    row.appendChild(sec);
+    makePop(sec, 'video');
+  };
+
+  const r0 = render;
+  render = function (id) {
+    const out = r0.apply(this, arguments);
+    try { addVideo(String(id)); } catch (e) { /* the page works without the video box */ }
+    return out;
+  };
+  if (typeof show === 'function') { const s0 = show; show = function () { closePlayer(); return s0.apply(this, arguments); }; }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('vidOverlay')) { e.stopPropagation(); closePlayer(); } }, true);
+  document.addEventListener('focusin', (e) => { const ov = document.getElementById('vidOverlay'); if (ov && !ov.contains(e.target)) { const c = ov.querySelector('.vidclose'); if (c) c.focus(); } });
+  try {
+    if (typeof SRC_LIST !== 'undefined' && !SRC_LIST.some((g) => /Videos about the Halifax Explosion/.test(g.g))) {
+      SRC_LIST.push({ g: '🎬 Videos about the Halifax Explosion',
+        intro: 'These open from the “🎬 Video” button on the pages where the Explosion happens. Both were made in our time. Neither is film from 1917.',
+        items: VIDS.map((v) => [v.title + ', by ' + v.by, v.src, 'https://www.youtube.com/watch?v=' + v.id]) });
+    }
+  } catch (e) { /* the Sources page works without this group */ }
+  window.__vid = { VIDEO_AT, VIDS, addVideo, openPlayer, closePlayer };
+})();
 </script>
 </body>
 </html>
