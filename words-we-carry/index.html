@@ -1610,7 +1610,10 @@ const ART = (() => {
       if (st === 'topknot' && !hat) s += C(cx - r * 0.3, cy - r * 1.08, r * 0.36, H) + LN([[cx - r * 0.62, cy - r * 0.9], [cx - r * 0.02, cy - r * 0.98]], tie, r * 0.13);   // long hair knotted at the crown with a leather lace
       if (hat !== 'kerchief' && st !== 'bob' && st !== 'long' && st !== 'topknot') s += EL(cx - r * 0.12, cy + r * 0.14, r * 0.17, r * 0.25, sh(Sk, 0.88));   // ear
       s += o.sleep ? LN([[cx + r * 0.28, cy - r * 0.08], [cx + r * 0.62, cy - r * 0.08]], L.ink, r * 0.1) : C(cx + r * 0.45, cy - r * 0.1, r * 0.13, L.ink);   // eye
-      s += `<path d="M${X(0.52)},${Y(0.5)} q${fx(r * 0.2)},${fx(r * 0.12)} ${fx(r * 0.36)},${fx(-r * 0.04)}" stroke="${sh(Sk, 0.55)}" stroke-width="${fx(r * 0.09)}" stroke-linecap="round" fill="none"/>`;   // a small smile
+      { const md = !window.__faceMood ? 'glad' : ('musket' in L) ? 'plain' : window.__faceMood, ma = `stroke="${sh(Sk, 0.55)}" stroke-width="${fx(r * 0.09)}" stroke-linecap="round" fill="none"/>`;
+        s += md === 'plain' ? `<path d="M${X(0.56)},${Y(0.54)} l${fx(r * 0.3)},${fx(r * 0.01)}" ` + ma
+          : md === 'sad' ? `<path d="M${X(0.54)},${Y(0.6)} q${fx(r * 0.17)},${fx(-r * 0.1)} ${fx(r * 0.34)},${fx(r * 0.01)}" ` + ma + `<path d="M${X(0.27)},${Y(-0.36)} l${fx(r * 0.36)},${fx(-r * 0.1)}" stroke="${L.ink}" stroke-width="${fx(r * 0.07)}" stroke-linecap="round" fill="none" opacity="0.7"/>`
+          : `<path d="M${X(0.52)},${Y(0.5)} q${fx(r * 0.2)},${fx(r * 0.12)} ${fx(r * 0.36)},${fx(-r * 0.04)}" ` + ma; }   // the mouth follows the scene: a small smile, a plain mouth, or a sad one
       if (L.beard) s += P(`M${X(0.05)},${Y(0.45)} Q${X(0.2)},${Y(1.5)} ${X(0.95)},${Y(1.0)} L${X(1.0)},${Y(0.42)} Q${X(0.6)},${Y(0.8)} ${X(0.05)},${Y(0.45)} Z`, L.beard);
       if (!hat) return s;
       if (hat === 'veil') s += P(`M${X(0.5)},${Y(-0.95)} Q${X(-1.6)},${Y(-1.05)} ${X(-1.45)},${Y(1.9)} L${X(-0.25)},${Y(1.7)} L${X(0.05)},${Y(-0.35)} Z`, L.adj('#F7F5EE')) + LN([[cx + r * 0.6, cy - r * 0.7], [cx - r * 0.6, cy - r * 0.95]], L.adj('#F7F5EE'), r * 0.35);
@@ -1905,8 +1908,14 @@ const ART = (() => {
         LN([[17, -9], [26, -5], [33.4, -1.6]], L.top, 4.4) + C(34.4, -1.4, 2.3, L.skin) + head(30, -20, 7, L);
     }
     function lie(L) {
-      const bl = L.adj('#8E9A9E');
-      return `<g transform="rotate(-90 -42 -12)">${head(-42, -12, 8.6, Object.assign({}, L, { hat: '' }), { sleep: 1 })}</g>` + P('M-34,-18 Q0,-28 44,-14 L46,0 L-36,0 Z', bl) + LN([[-30, -15], [40, -9]], sh(bl, 1.2), 1.2);
+      // a person lying on their back under a blanket: the face turned up, a shoulder and one arm showing, the feet making a bump
+      const bl = L.adj('#8E9A9E'), fold = sh(bl, 1.2), crease = sh(bl, 0.84);
+      return `<g transform="rotate(-90 -42 -8.4)">${head(-42, -8.4, 8.2, Object.assign({}, L, { hat: '' }), { sleep: 1 })}</g>` +
+        P('M-35,0 L-35,-10.5 Q-33,-16.6 -26,-17.4 L-20,-17.4 L-20,0 Z', L.top) +
+        P('M-22,0 L-22,-17.6 Q-12,-20.6 2,-17 Q16,-13.6 28,-14.6 Q36,-15.4 40,-19.6 Q43.6,-19.6 44.6,-14 L46,0 Z', bl) +
+        P('M-22,0 L-22,-17.6 L-17.6,-18.7 L-17,0 Z', fold) +
+        LN([[-6, -16.4], [1, -7]], crease, 0.9) + LN([[13, -13.2], [18, -5]], crease, 0.9) + LN([[30, -13.8], [33, -6]], crease, 0.8) +
+        LN([[-28, -15.6], [-10.5, -13.4]], L.sleeveC || L.top, 4.2) + C(-8.6, -13.2, 2.2, L.skin);
     }
     function draw(L) {
       switch (L.pose) {
@@ -13425,6 +13434,21 @@ const CHAPTERS29 = {"900": [1, 4, "Signing up"], "918": [2, 4, "In the trenches"
       return before(v);
     };
   } catch (e) { /* sound works as before */ }
+})();
+// ================= FACES FOLLOW THE SCENE (1 Dec 2026) =================
+// People used to smile in every picture. Now the mouth follows the scene: a small smile in the scenes listed as
+// glad, a sad mouth in the scenes listed as sad, a plain mouth in all the others. Soldiers on duty keep a plain
+// mouth. Each list was made from the scene's own words and then checked by hand. Faces outside the story
+// pictures (the start page, the games) are as before.
+(() => {
+  try {
+    const MOOD = {};
+    '28 104 201 511 531 541 613 702 714 719 733 736 801 804 912 922 1007'.split(' ').forEach((k) => { MOOD[k] = 'glad'; });
+    '109 212 290'.split(' ').forEach((k) => { MOOD[k] = 'sad'; });
+    const draw = ART.forPassage;
+    ART.forPassage = (n) => { const was = window.__faceMood; window.__faceMood = MOOD[String(n)] || 'plain'; try { return draw(n); } finally { window.__faceMood = was; } };
+    window.__faces = { MOOD };
+  } catch (e) { /* the pictures draw as before */ }
 })();
 </script>
 </body>

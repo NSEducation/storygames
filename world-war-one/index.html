@@ -1914,8 +1914,14 @@ const ART = (() => {
       return s.join('');
     }
     function lying(L) {
-      const blanket = mix(L.blanketC || '#7A3A30', '#1E150F', ctx.tint);
-      return head(-42, -12, 8.6, Object.assign({}, L, { hat: '' })) + P('M-34,-18 Q0,-28 44,-14 L46,0 L-36,0 Z', blanket) + LN([[-30, -15], [40, -9]], sh(blanket, 1.25), 1.2);
+      // a person lying on their back under a blanket: the face turned up, a shoulder and one arm showing, the feet making a bump
+      const blanket = mix(L.blanketC || '#7A3A30', '#1E150F', ctx.tint), fold = sh(blanket, 1.22), crease = sh(blanket, 0.84);
+      return `<g transform="rotate(-90 -42 -8.4)">${head(-42, -8.4, 8.2, Object.assign({}, L, { hat: '' }))}</g>` +
+        P('M-35,0 L-35,-10.5 Q-33,-16.6 -26,-17.4 L-20,-17.4 L-20,0 Z', L.top) +
+        P('M-22,0 L-22,-17.6 Q-12,-20.6 2,-17 Q16,-13.6 28,-14.6 Q36,-15.4 40,-19.6 Q43.6,-19.6 44.6,-14 L46,0 Z', blanket) +
+        P('M-22,0 L-22,-17.6 L-17.6,-18.7 L-17,0 Z', fold) +
+        LN([[-6, -16.4], [1, -7]], crease, 0.9) + LN([[13, -13.2], [18, -5]], crease, 0.9) + LN([[30, -13.8], [33, -6]], crease, 0.8) +
+        LN([[-28, -15.6], [-10.5, -13.4]], L.sleeveC || L.top, 4.2) + C(-8.6, -13.2, 2.2, L.skin);
     }
 
     // ---------- the figure function the pictures call ----------
