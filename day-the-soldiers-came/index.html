@@ -1106,6 +1106,14 @@ const ART = (() => {
       (o.bayonet ? `<path d="M${X(0.86)},${Y(0.86)} L${X(1)},${Y(1)}" stroke="${K('#C4CACE')}" stroke-width="${(w * 0.36).toFixed(1)}" stroke-linecap="round" fill="none"/>` : '') +
       (o.hands || []).map((t) => `<circle cx="${X(t)}" cy="${Y(t)}" r="${(w * 0.62).toFixed(1)}" fill="${K('#D2A27E')}"/>`).join('');
   };
+  // an open door seen from inside: daylight, far trees and a strip of ground, in a timber frame (it used to be a plain pale box)
+  const doorView = (x, y, w, h) => {
+    const gy = y + h * 0.64;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#D5DDDA"/><rect x="${x}" y="${y}" width="${w}" height="${(h * 0.3).toFixed(0)}" fill="#C4CFCE"/>` +
+      `<path d="M${x},${gy} L${x},${gy - 12} Q${x + w * 0.2},${gy - 28} ${x + w * 0.42},${gy - 14} Q${x + w * 0.62},${gy - 32} ${x + w * 0.8},${gy - 16} Q${x + w * 0.92},${gy - 22} ${x + w},${gy - 10} L${x + w},${gy} Z" fill="#93A69A"/>` +
+      `<rect x="${x}" y="${gy}" width="${w}" height="${(y + h - gy).toFixed(0)}" fill="#76845A"/><path d="M${x},${gy + 1} L${x + w},${gy + 1}" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" fill="none"/>` +
+      `<path d="M${x - 3},${y + h} L${x - 3},${y - 3} L${x + w + 3},${y - 3} L${x + w + 3},${y + h}" stroke="#3A2C22" stroke-width="6" fill="none"/>`;
+  };
   const GROUND = { '': '#6E7B4C', morning: '#6E7B4C', grey: '#66704E', fog: '#74806A', dusk: '#5F5A3E', winter: '#AEB9BA', night: '#1D2A2B', fire: '#2A211C', room: '#3B2F27', hold: '#1E2327' };
   const GRASS2 = '#56693A';
   const GLOW = '#F2B24C', FLAME = '#E0662B', APPLE = '#A8432F', SNOW = '#F4F6F7', PAPER = '#E9E1CC';
@@ -1999,7 +2007,21 @@ const ART = (() => {
     // Scenes where the person lying down has no blanket: knocked down, hurt, caught, hiding, or asleep on bare boards.
     // They are drawn in their own clothes, laid on their back.
     const LIE_BARE = { 7: 1, 14: 1, 39: 1, 61: 1, 65: 1, 74: 1, 211: 1, 228: 1, 240: 1, 243: 1, 251: 1, 254: 1, 264: 1, 402: 1, 409: 1, 502: 1, 508: 1, 509: 1, 514: 1 };
+    // Scenes where the person lies on their front, propped on their elbows with the head up: watching from hiding, or
+    // firing from the top of a dyke. 'l' = head at the left end looking left, 'r' = the other way round.
+    const LIE_PRONE = { 240: 'r', 251: 'r', 502: 'l', 509: 'l', 514: 'l' };
+    function prone(L) {
+      const Gm = L.kind === 'CHILD' ? GEO.kid : L.kind === 'GIRL' ? GEO.girl : GEO.adult, H = Object.assign({}, L, { hat: '' });
+      const sl = L.sleeveC || L.top, sx = Gm.sh + 42;   // where the shoulders come to rest
+      // the legs and body of the standing figure, laid down: feet at the right, shoulders at the left, back upward
+      return `<g transform="matrix(0 1 1 0 42 -11)">${leg(Gm, L, Gm.lf[0], Gm.lf[1], true)}${leg(Gm, L, Gm.ln[0], Gm.ln[1], false)}${bodyOf(Gm, L)}</g>` +
+        LN([[sx + 3, -15], [sx - 2, -19]], L.skin, 5) +
+        `<g transform="translate(${fx(2 * (sx - 9))} 0) scale(-1 1)">${head(sx - 9, -23, Gm.hr, H)}</g>` +
+        LN([[sx + 2, -14], [sx - 4, -2.6]], sl, 4.4) + LN([[sx - 4, -2.6], [sx - 17, -3]], L.sleeve === 'long' ? sl : L.skin, 4) + C(sx - 18.5, -3, 2.3, L.skin);
+    }
     function lying(L) {
+      const pr = L.prone != null ? L.prone : LIE_PRONE[ctx.key];
+      if (pr) return pr === 'r' ? `<g transform="scale(-1 1)">${prone(L)}</g>` : prone(L);
       if (L.bare != null ? L.bare : LIE_BARE[ctx.key]) {
         const wide = /^(gown|mikdress|blouse|nurse|dress|top)$/.test(L.outfit || '');
         return `<g transform="translate(48 ${wide ? -19 : -12}) rotate(${wide ? -95 : -90})">${standing(Object.assign({}, L, { hat: '' }))}</g>`;
@@ -2121,7 +2143,7 @@ const ART = (() => {
     'Anne kneeling to hide the wooden box under a loose floorboard');
 
   S.doorway = (poker = false) => frame(SKY.room, room(
-    `<rect x="300" y="40" width="132" height="168" fill="#D3D8D3"/>` +
+    doorView(300, 40, 132, 168) +
     `<path d="M300,208 L432,208 L520,250 L240,250 Z" fill="#D3D8D3" opacity="0.14"/>` +
     fig('S', 342, 210, 150) + fig('S', 398, 210, 140, { flip: true }) +
     fig('SEAT', 130, 210, 112) + fig('W', 228, 212, 120) +
@@ -2284,10 +2306,10 @@ const ART = (() => {
 
   S.maryland = (wagon = false) => frame(SKY.grey,
     `<path d="M0,250 L0,196 Q300,188 600,198 L600,250 Z" fill="${INK}"/>` +
-    g(150, 200, 1.4, `<rect x="-36" y="-34" width="72" height="34"/><path d="M-44,-30 L4,-64 L40,-38 Z"/><rect x="-26" y="-26" width="12" height="11" fill="#5E6B70"/><path d="M-12,-26 L-6,-14" stroke="#5E6B70" stroke-width="3"/>`) +
+    g(150, 200, 1.4, `<rect x="-36" y="-34" width="72" height="34" fill="${K('#8A7458')}"/><path d="M-36,-26 L36,-26 M-36,-18 L36,-18 M-36,-10 L36,-10" stroke="${K('#5E4A38')}" stroke-width="0.8" fill="none"/><path d="M-44,-30 L4,-64 L40,-38 Z" fill="${K('#4F4238')}"/><rect x="-26" y="-26" width="12" height="11" fill="#5E6B70"/><path d="M-12,-26 L-6,-14" stroke="#5E6B70" stroke-width="3"/><rect x="8" y="-22" width="12" height="22" fill="${K('#3A2C22')}"/>`) +
     (wagon
       ? g(420, 228, 1.1, '<g transform="translate(0 -30)">' + horseK() + `<rect x="-50" y="-56" width="70" height="18" fill="${K('#7A5E40')}"/><path d="M-50,-47 L20,-47" stroke="${K('#4A382A')}" stroke-width="1" fill="none"/><circle cx="-34" cy="-16" r="16" fill="none" stroke="${K('#4A382A')}" stroke-width="4"/><circle cx="6" cy="-16" r="16" fill="none" stroke="${K('#4A382A')}" stroke-width="4"/><path d="M-34,-32 L-34,0 M-50,-16 L-18,-16 M6,-32 L6,0 M-10,-16 L22,-16" stroke="${K('#4A382A')}" stroke-width="1.6" fill="none"/><path d="M20,-48 L50,-50" stroke="${K('#4A382A')}" stroke-width="3" fill="none"/><path d="M-26,-64 L-14,-64 L-12,-56 L-28,-56 Z" fill="${K('#4A4038')}"/><circle cx="-20" cy="-70" r="6" fill="${K('#D2A27E')}"/><path d="M-26,-71 Q-20,-80 -14,-71 Z" fill="${K('#2E241C')}"/>` + '</g>') +
-        fig('W', 270, 232, 100) + fig('W', 228, 234, 90) + `<path d="M278,150 L292,128" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
+        fig('W', 270, 232, 100) + fig('W', 228, 234, 90) + `<path d="M278,150 L292,128" stroke="${K('#6B5038')}" stroke-width="4" stroke-linecap="round"/>`
       : `<path d="M260,140 L560,150" stroke="${INK}" stroke-width="2"/><rect x="300" y="142" width="22" height="30" fill="${PAPER}"/><rect x="350" y="144" width="30" height="24" fill="#B7BDB6"/><rect x="420" y="146" width="20" height="34" fill="${PAPER}"/>` +
         fig('W', 330, 232, 104) + `<rect x="344" y="176" width="30" height="16" fill="${INK}"/>` + fig('W', 410, 232, 66) + fig('M', 450, 232, 62)),
     wagon ? 'Jean-Baptiste leaving in a farm wagon while Maman and Anne watch'
@@ -2423,10 +2445,10 @@ const ART = (() => {
     'Anne at the edge of the fast Gaspereau River, with a fallen tree reaching partway across');
 
   S.struggle = () => frame(SKY.room, room(
-    `<rect x="330" y="40" width="132" height="168" fill="#D3D8D3"/>` + glow(300, 40, 70, '#FFF4D6', 0.9) +
+    doorView(330, 40, 132, 168) + glow(300, 40, 70, '#FFF4D6', 0.9) +
     `<path d="M280,30 l10,16 M320,28 l-6,18 M300,20 l0,20" stroke="#E8E2D2" stroke-width="2"/>` +
-    fig('SEAT', 110, 210, 112) + fig('W', 230, 212, 120) + fig('S', 360, 210, 146, { flip: true }) +
-    `<path d="M240,124 L330,64" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` +
+    fig('SEAT', 110, 210, 112) + fig('W', 230, 212, 120) + fig('S', 360, 210, 146, { flip: true, spec: { nogun: 1 } }) +
+    musketLine(240, 124, 330, 64, { w: 4.4, hands: [0.12, 0.55] }) +
     smoke(320, 56, 0.45, '#BFC3C2', 0.6)),
     'Anne struggling with a soldier for his musket as it fires into the ceiling');
 
@@ -2439,7 +2461,7 @@ const ART = (() => {
 
   S.bayou = () => frame(['#B9BFA6', '#E6E2C9'],
     water(176, ['#6E7A62', '#9AA58A']) + cypress(80, 200, 160) + cypress(520, 196, 180) + cypress(430, 180, 110, MID) +
-    g(250, 186, 1.1, `<rect x="-40" y="-40" width="80" height="34"/><path d="M-46,-38 L0,-66 L46,-38 Z"/><rect x="-36" y="-6" width="5" height="30"/><rect x="30" y="-6" width="5" height="30"/><rect x="-4" y="-6" width="5" height="30"/>`) +
+    g(250, 186, 1.1, `<rect x="-36" y="-6" width="5" height="30" fill="${K('#5A4636')}"/><rect x="30" y="-6" width="5" height="30" fill="${K('#5A4636')}"/><rect x="-4" y="-6" width="5" height="30" fill="${K('#5A4636')}"/><rect x="-40" y="-40" width="80" height="34" fill="${K('#8A7458')}"/><path d="M-40,-30 L40,-30 M-40,-20 L40,-20 M-40,-11 L40,-11" stroke="${K('#5E4A38')}" stroke-width="0.8" fill="none"/><path d="M-46,-38 L0,-66 L46,-38 Z" fill="${K('#5B4A3A')}"/><rect x="-7" y="-28" width="12" height="22" fill="${K('#3A2C22')}"/>`) +
     canoe(360, 226, 1.1) + fig('BACK', 360, 220, 28) +
     `<path d="M150,140 q10,-6 20,0 q-4,-10 6,-16" stroke="${INK}" stroke-width="2.5" fill="none"/>`,
     'A house on posts beside a bayou in Louisiana, with moss hanging from cypress trees');
@@ -2639,10 +2661,13 @@ const ART = (() => {
 
     // rowboats
     handsrow: () => frame(SKY.grey, water(90, SEA.grey) + ship(520, 130, 1.1, { furled: true }) +
-      g(270, 224, 2.3, `<path d="M-44,-10 L44,-10 L34,5 L-34,5 Z"/><circle cx="-18" cy="-27" r="5.5"/><path d="M-25,-11 L-11,-11 L-12,-21 L-24,-21 Z"/><circle cx="-6" cy="-25" r="5"/><path d="M-12,-11 L0,-11 L-1,-20 L-11,-20 Z"/><circle cx="22" cy="-27" r="5.5"/><path d="M15,-11 L29,-11 L28,-21 L16,-21 Z"/><path d="M22,-13 L4,8 M22,-13 L40,8" stroke-width="2.5" fill="none"/>`),
+      g(270, 224, 2.3, PC.boat(-18, 0, { cy: -27, r: 5.5, bot: -9, sex: 'f', cloth: '#6E5A52' }) + PC.boat(-6, 1, { cy: -25, r: 5, bot: -9, sex: 'f', cloth: '#3F5F8A' }) + PC.boat(22, 2, { cy: -27, r: 5.5, bot: -9, sex: 'm', cloth: '#5E4A3A' }) +
+        `<path d="M-44,-10 L44,-10 L34,5 L-34,5 Z" fill="${K('#6B5038')}"/><path d="M-43,-8.5 L43,-8.5 L41.5,-5.5 L-41.5,-5.5 Z" fill="${K('#9A7C58')}"/><path d="M22,-13 L4,8 M22,-13 L40,8" stroke="${K('#8A6F4F')}" stroke-width="2.5" fill="none"/>`),
       'Anne holding Grand-mère’s hand in a rowboat heading out to a ship'),
     barrels: () => frame(SKY.dusk, water(120, SEA.dusk) + ship(160, 160, 0.7, { furled: true }) + ship(470, 156, 0.75, { furled: true }) +
-      g(310, 214, 1.7, `<path d="M-44,-10 L44,-10 L34,5 L-34,5 Z"/><rect x="-30" y="-24" width="14" height="14" rx="3"/><rect x="-14" y="-24" width="14" height="14" rx="3"/><circle cx="12" cy="-27" r="5.5"/><path d="M5,-11 L19,-11 L18,-21 L6,-21 Z"/><circle cx="30" cy="-25" r="5"/><path d="M24,-11 L36,-11 L35,-20 L25,-20 Z"/><path d="M12,-13 L-6,8 M12,-13 L30,8" stroke-width="2.5" fill="none"/>`),
+      g(310, 214, 1.7, `<rect x="-30" y="-24" width="14" height="14" rx="3" fill="${K('#8A6A45')}"/><rect x="-14" y="-24" width="14" height="14" rx="3" fill="${K('#8A6A45')}"/><path d="M-30,-20 L-16,-20 M-30,-14 L-16,-14 M-14,-20 L0,-20 M-14,-14 L0,-14" stroke="${K('#4A382A')}" stroke-width="1" fill="none"/>` +
+        PC.boat(12, 0, { cy: -27, r: 5.5, bot: -9, sex: 'm', cloth: '#4A5560' }) + PC.boat(30, 1, { cy: -25, r: 5, bot: -9, sex: 'f', cloth: '#3F5F8A' }) +
+        `<path d="M-44,-10 L44,-10 L34,5 L-34,5 Z" fill="${K('#6B5038')}"/><path d="M-43,-8.5 L43,-8.5 L41.5,-5.5 L-41.5,-5.5 Z" fill="${K('#9A7C58')}"/><path d="M12,-13 L-6,8 M12,-13 L30,8" stroke="${K('#8A6F4F')}" stroke-width="2.5" fill="none"/>`),
       'The ship’s mate rowing Anne and some barrels over to another ship'),
     lookback: () => frame(SKY.grey, `<path d="M0,150 L0,96 Q160,84 330,104 L360,150 Z" fill="${MID}"/>` + church(150, 104, 0.45, { c: INK }) + house(250, 108, 0.32, { c: INK }) +
       water(140, SEA.grey) + rowboat(420, 214, 1.6, 3),
@@ -2699,9 +2724,9 @@ const ART = (() => {
       `<path d="M0,250 L0,200 Q100,190 200,204 L220,250 Z" fill="${INK}"/>` + rowboat(370, 214, 1.4, 6) + fig('M', 140, 208, 80) + fig('W', 100, 208, 76),
       'A boat full of Acadians arriving at a bayou in Louisiana'),
     bayoufamily: () => frame(['#C6C9AE', '#ECE8D0'], water(196, ['#6E7A62', '#9AA58A']) + cypress(540, 200, 170) + cypress(60, 204, 140, MID) +
-      g(280, 196, 1.6, `<rect x="-40" y="-40" width="80" height="34"/><path d="M-46,-38 L0,-66 L46,-38 Z"/><rect x="-36" y="-6" width="5" height="26"/><rect x="30" y="-6" width="5" height="26"/><rect x="-4" y="-6" width="5" height="26"/><rect x="-50" y="-8" width="100" height="4"/>`) +
+      g(280, 196, 1.6, `<rect x="-36" y="-6" width="5" height="26" fill="${K('#5A4636')}"/><rect x="30" y="-6" width="5" height="26" fill="${K('#5A4636')}"/><rect x="-4" y="-6" width="5" height="26" fill="${K('#5A4636')}"/><rect x="-40" y="-40" width="80" height="34" fill="${K('#8A7458')}"/><path d="M-40,-30 L40,-30 M-40,-20 L40,-20 M-40,-11 L40,-11" stroke="${K('#5E4A38')}" stroke-width="0.8" fill="none"/><path d="M-46,-38 L0,-66 L46,-38 Z" fill="${K('#5B4A3A')}"/><rect x="-50" y="-8" width="100" height="4" fill="${K('#6E563F')}"/>`) +
       fig('W', 244, 183, 44, { c: MID }) + fig('M', 304, 183, 48, { c: MID }) + fig('W', 272, 183, 28, { c: MID }) +
-      `<path d="M380,222 L470,220 L480,216 L470,214 L430,214 L420,210 L400,214 Z" fill="${INK}"/>`,
+      `<path d="M380,222 L470,220 L480,216 L470,214 L430,214 L420,210 L400,214 Z" fill="${K('#4E5A3C')}"/>`,
       'An Acadian family on the porch of their house on posts, with an alligator on the bank'),
 
     // storms
@@ -2716,8 +2741,8 @@ const ART = (() => {
       'A small sailboat with a broken mast tossed by huge waves'),
 
     // pairs
-    fallen: () => frame(SKY.room, room(`<rect x="300" y="40" width="132" height="168" fill="#D3D8D3"/>` + fig('SEAT', 120, 210, 112) + fig('S', 380, 210, 150, { flip: true }) +
-      g(260, 210, 1.3, FIG.LIE) + `<path d="M150,206 L210,196" stroke="${INK}" stroke-width="5"/><path d="M134,140 L176,150" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`),
+    fallen: () => frame(SKY.room, room(doorView(300, 40, 132, 168) + fig('SEAT', 120, 210, 112) + fig('S', 380, 210, 150, { flip: true }) +
+      g(260, 210, 1.3, FIG.LIE) + `<path d="M150,206 L210,196" stroke="${INK}" stroke-width="5"/><path d="M134,140 L172,149" stroke="#7A6A62" stroke-width="5" stroke-linecap="round"/><circle cx="176" cy="150" r="3" fill="#D2A27E"/>`),
       'Anne knocked to the floor by the soldier while Grand-mère reaches for her'),
     bundle: () => frame(SKY.room, room(windowL(60, 58, '#E3DCC6') +
       `<path d="M60,142 L134,142 L196,206 L36,206 Z" fill="#F2E8CC" opacity="0.16"/>` +
@@ -2921,7 +2946,7 @@ const ART = (() => {
       'A wool cap lying in the grass of the orchard at dawn, with soldiers in the distance'),
     p228: () => frame(SKY.fog, forest(180, 110, 46, FAR, 0) + gr(214) + g(300, 236, 1.5, FIG.LIE, { c: MID }) + g(310, 222, 1.2, FIG.KNEEL, { flip: true }) + musketLine(262, 150, 372, 160, { w: 4.2, bayonet: true, hands: [0.28, 0.5] }),
       'Pierre kneeling over a fallen soldier, holding the soldier’s own musket'),
-    p229: () => frame(['#2A211C', '#4A3A2E'], `<rect x="430" y="40" width="110" height="176" fill="#C9D0CC"/><rect x="0" y="214" width="600" height="36" fill="${INK}"/>` + dsW('hay', `<path d="M0,214 Q60,60 260,90 Q380,110 420,214 Z" fill="#A88E58"/>`) +
+    p229: () => frame(['#2A211C', '#4A3A2E'], doorView(430, 40, 110, 176) + `<rect x="0" y="214" width="600" height="36" fill="${INK}"/>` + dsW('hay', `<path d="M0,214 Q60,60 260,90 Q380,110 420,214 Z" fill="#A88E58"/>`) +
       `<circle cx="180" cy="140" r="4" fill="${INK}"/><circle cx="198" cy="140" r="4" fill="${INK}"/>` + fig('S', 470, 216, 136, { flip: true }) + stk('M434,214 L444,112', 3, K('#6B5038')) + stk('M444,112 l-7,-9 M444,112 l1,-12 M444,112 l8,-8', 2.2, K('#4A4F54')),
       'The young soldier looking straight at Pierre’s eyes in the hay, then turning away toward the barn door'),
     p230: () => frame(SKY.grey, water(96, SEA.grey) + [[90, 0.3], [200, 0.36], [320, 0.3], [440, 0.38], [550, 0.3]].map(([x, s], i) => ship(x, 124 + (i % 2) * 8, s, { furled: true, c: MID })).join('') + rowboat(200, 160, 0.6, 4) + rowboat(380, 170, 0.7, 4) + rowboat(300, 148, 0.5, 3, { c: MID }) +
@@ -3004,12 +3029,12 @@ const ART = (() => {
     p324: () => frame(SKY.blue, `<path d="M0,120 Q120,100 260,112 T600,104 L600,132 L0,132 Z" fill="#7E8F86"/>` + water(128) + ship(300, 200, 1.5) + rw('BACK', [230, 262, 294, 326, 358], 184, 36, { c: MID }),
       'The ship Pitt carrying Acadians north past the coast of Nova Scotia'),
     p325: () => frame(SKY.morning, `<path d="M0,150 Q150,90 320,140 T600,110 L600,180 L0,180 Z" fill="#8E9A78"/><path d="M0,200 Q200,150 380,190 Q480,210 600,170 L600,250 L0,250 Z" fill="#7C929C"/>` + `<path d="M0,250 L0,196 Q160,186 300,206 L330,250 Z" fill="${INK}"/>` +
-      g(140, 200, 1.5, `<rect x="-30" y="-30" width="60" height="30"/><path d="M-36,-28 L0,-52 L36,-28 Z"/><rect x="10" y="-60" width="10" height="20"/>`, { c: '#3A3530' }) + smoke(160, 100, 0.5, '#9A9E9E', 0.6) + fig('M', 250, 214, 80) + fig('W', 60, 212, 60, { c: MID }) + fig('M', 40, 212, 64, { c: MID }),
+      g(140, 200, 1.5, `<rect x="10" y="-60" width="10" height="22" fill="${K('#6E675E')}"/><rect x="-30" y="-30" width="60" height="30" fill="${K('#8D8478')}"/><path d="M-30,-20 L30,-20 M-30,-10 L30,-10 M-15,-30 L-15,-20 M5,-30 L5,-20 M-5,-20 L-5,-10 M18,-20 L18,-10 M-18,-10 L-18,0 M10,-10 L10,0" stroke="${K('#6E675E')}" stroke-width="0.7" fill="none"/><path d="M-36,-28 L0,-52 L36,-28 Z" fill="${K('#5B4A3A')}"/><path d="M-8,0 L-8,-15 Q0,-21 8,-15 L8,0 Z" fill="${K('#2A211A')}"/><circle cx="0" cy="-5" r="3.2" fill="#E0662B" fill-opacity="0.85"/>`, { c: '#3A3530' }) + smoke(160, 100, 0.5, '#9A9E9E', 0.6) + fig('M', 250, 214, 80) + fig('W', 60, 212, 60, { c: MID }) + fig('M', 40, 212, 64, { c: MID }),
       'Pierre’s stone forge at the bend of the river in the Memramcook valley'),
     p326: () => frame(SKY.white, forest(180, 110, 60, '#C3CDD3', 10) + gr(200, SNOW) + spruce(360, 214, 190, '#3A474E') + fig('SIT', 330, 216, 70, { c: '#3A474E' }) + stk('M40,236 l10,-3 M70,232 l10,-3 M100,236 l10,-3 M130,232 l10,-3 M160,234 l10,-3 M190,230 l10,-3 M220,232 l10,-3 M250,228 l10,-3 M280,226 l10,-3', 3, '#B9C5CC') +
       stars(Array.from({ length: 40 }, (_, i) => [(i * 97) % 600, (i * 53) % 190, 2])).replace('#DCE3EA', '#FFFFFF'),
       'A line of footprints in deep snow leading to a pine tree, where Pierre has sat down to rest'),
-    p327: () => frame(['#2A211C', '#4A3A2E'], `<rect x="440" y="40" width="110" height="176" fill="#D8DEDC"/><rect x="0" y="214" width="600" height="36" fill="${INK}"/><path d="M0,214 Q100,170 240,196 L260,214 Z" fill="#A88E58"/>` + cow(130, 204, 1.4, { c: '#17100E' }) + cow(330, 208, 1.3, { c: '#17100E', flip: true }) +
+    p327: () => frame(['#2A211C', '#4A3A2E'], doorView(440, 40, 110, 176) + `<rect x="0" y="214" width="600" height="36" fill="${INK}"/><path d="M0,214 Q100,170 240,196 L260,214 Z" fill="#A88E58"/>` + cow(130, 204, 1.4, { c: '#17100E' }) + cow(330, 208, 1.3, { c: '#17100E', flip: true }) +
       fig('SIT', 230, 216, 84, { c: '#0B0807' }) + fig('W', 470, 216, 124, { flip: true }) + `<path d="M430,150 L446,150 L442,164 L434,164 Z" fill="#8C7A64"/>`,
       'A farm woman bringing a bowl of porridge to Pierre, who is sheltering in the straw between two cows'),
 
@@ -3294,7 +3319,7 @@ const ART = (() => {
       'Two surveyors with a chain driving stakes into the meadow beside the family’s drying racks, as Muin watches'),
     q501: () => frame(SKY.night, stars(STARS) + moon(520, 40) + church(120, 132, 0.45, { c: '#0B1114' }) + glow(96, 120, 18, GLOW, 0.7) + glow(150, 124, 14, GLOW, 0.6) + gr(132, '#1C2622', 4) + water(146, SEA.night) + weir(330, 214, 16, 16) + Qf(250, 230, 116) + `<rect x="200" y="214" width="120" height="36" fill="#203040" opacity="0.85"/>` + torch(236, 120) + stk('M262,128 L292,236', 2.5, '#5A4636') + fig('AMU', 120, 206, 70, { c: '#0B1114' }) + `<ellipse cx="146" cy="196" rx="14" ry="7" fill="#3A2E26"/>`,
       'Muin standing in the river at night with a torch and an eel spear beside the eel weir, with Kloqoej holding a basket on the bank'),
-    q502: () => frame(SKY.dusk, hill('#6E7350', 150, 14) + church(300, 150, 0.8, { c: MID }) + stockade(232, 370, 160, 22, '#3E4D54') + crowd(234, 168, 6, 30, '#3E4D54') + gr(200, INK, 4) + forest(205, 80, 46, INK, -10).replace(/<path/g, '<path opacity="0.95"') + g(220, 236, 1.1, FIG.LIE) + g(330, 238, 1.1, FIG.LIE, { flip: true }),
+    q502: () => frame(SKY.dusk, hill('#6E7350', 150, 14) + church(300, 150, 0.8, { c: MID }) + stockade(232, 370, 160, 22, '#3E4D54') + crowd(234, 168, 6, 30, '#3E4D54') + gr(200, INK, 4) + forest(205, 80, 46, INK, -10).replace(/<path/g, '<path opacity="0.95"') + g(176, 236, 1.1, FIG.LIE, { flip: true }) + g(388, 238, 1.1, FIG.LIE),
       'Muin and Kitpu lying at the forest edge above Grand-Pré, watching the guarded church at dusk'),
     q503: () => frame(SKY.morning, gr(196, '#6E7350') + forest(196, 120, 60, MID, 20) + dsW('wikframe', stk('M300,196 L340,94 L380,196 M320,196 L340,94 L360,196', 3, '#5A4636')) + dsW('birchrolls', [[150, 214], [190, 218], [480, 216]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="26" ry="12" fill="#C9B48A"/><ellipse cx="${x - 22}" cy="${y}" rx="5" ry="12" fill="#A8946A"/>`).join('')) + fig('KNEEL', 250, 222, 96) + Qf(420, 222, 104),
       'Nukumi rolling up birchbark covers from the wikuom frame while Muin helps pack'),
@@ -3324,7 +3349,7 @@ const ART = (() => {
       'Musket flashes from the dark ships as escaped young men run through the marsh past Muin’s hidden canoe'),
     q513: () => frame(SKY.winter, forest(160, 110, 46, '#7A8A86', 0) + snowfield(190) + bark(130, 210, 1.3) + bark(470, 214, 1.1) + fire(300, 218, 0.7) + crowd(200, 222, 4, 70, INK) + Qf(380, 224, 96) + fig('AMU', 420, 224, 72),
       'Bark shelters hidden in a snowy valley where Acadians and Mi’kmaq share a small fire'),
-    q514: () => frame(SKY.night, moon(90, 50) + hill('#1C2622', 176) + `<path d="M0,190 L600,180" stroke="#3A3A2E" stroke-width="14"/>` + [300, 340, 380, 420].map((x) => fig('S', x, 186, 70, { c: '#3A1E1A' })).join('') + bush(100, 250, 1.6) + bush(520, 252, 1.8) + g(160, 244, 0.9, FIG.LIE, { c: '#0B1114' }) + g(470, 246, 0.9, FIG.LIE, { c: '#0B1114' }),
+    q514: () => frame(SKY.night, moon(90, 50) + hill('#1C2622', 176) + `<path d="M0,190 L600,180" stroke="#3A3A2E" stroke-width="14"/>` + [300, 340, 380, 420].map((x) => fig('S', x, 186, 70, { c: '#3A1E1A' })).join('') + bush(100, 250, 1.6) + bush(520, 252, 1.8) + g(160, 244, 0.9, FIG.LIE, { c: '#0B1114', flip: true }) + g(470, 246, 0.9, FIG.LIE, { c: '#0B1114' }),
       'Muin and the young Acadians lying flat in the bushes as a red-coated patrol marches past at night'),
     q515: () => frame(SKY.grey, smoke2(200, 140, 1.1) + gr(190, '#5A5A48') + stk('M140,190 L140,120 L200,96 L260,120 L260,190 M160,190 L160,128 M200,190 L200,104 M240,190 L240,128', 4, '#1C1517') + appleTree(470, 200, 1) + cow(330, 222, 0.9, { c: '#3E3A34' }) + cow(390, 226, 0.8, { c: '#4A443C' }) + Qf(530, 226, 100) + fig('AMU', 290, 226, 76),
       'Muin and Kloqoej leading loose cows away from the burned Landry barn and the untouched orchard'),
