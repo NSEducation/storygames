@@ -12002,6 +12002,100 @@ const CHAPTERS29 = {};
   } catch (e) { /* the Sources page works without this group */ }
   window.__vid = { VIDEO_AT, VIDS, addVideo, openPlayer, closePlayer };
 })();
+// ================= QUIZ FOR THE TEACHER (1 Dec 2026) =================
+// 1. On ending pages the quick quiz now sits just under "The End" and Fact or Fiction. It used
+//    to be the last box on the page.
+// 2. PRIV_MORE holds the entry numbers of four extra questions on Mark's private Google Form
+//    (Quiz, Fact or Fiction, Boxes opened, Minutes). While they are empty, nothing more is sent
+//    and the quiz says what it always said. Once they are filled in:
+//    - every private row for an ending also carries Fact or Fiction (right of answered, in this
+//      game), Boxes opened (Did you know? and History Note boxes opened, of those on this path)
+//      and Minutes (time on this path with the tab in view, at most 3 minutes a page);
+//    - the first time a signed-in student finishes the quiz on an ending page, one more row is
+//      sent with the quiz score ("4 of 6"). Later tries are not sent;
+//    - the quiz tells students that their teacher sees the score from their first try.
+//    These go only to the private form. Nothing is added to the public class save.
+(() => {
+  const PRIV_MORE = { quiz: 'entry.879191207', ff: 'entry.1346474579', boxes: 'entry.1292009022', mins: 'entry.1495537967' };
+  const ON = [PRIV_MORE.quiz, PRIV_MORE.ff, PRIV_MORE.boxes, PRIV_MORE.mins].every((v) => /^entry\.\d+$/.test(v));
+  if (typeof render !== 'function' || typeof el !== 'function' || typeof STORY === 'undefined') return;
+  const OLD = 'Your score is not saved or sent to anyone.';
+  const signedIn = () => { try { return !!(CLOUD_ME && CLOUD_ME.real); } catch (e) { return false; } };
+
+  // ---- minutes on this path ----
+  const KEY_MIN = (typeof KEY_GAME !== 'undefined' ? KEY_GAME : 'storygames') + '-minutes';
+  const CAP = 180;
+  const T = { hero: '', secs: 0, last: Date.now(), vis: true };
+  const readT = () => { try { return JSON.parse(localStorage.getItem(KEY_MIN) || '{}') || {}; } catch (e) { return {}; } };
+  const writeT = () => { if (!T.hero) return; try { const o = readT(); o[T.hero] = Math.round(T.secs); localStorage.setItem(KEY_MIN, JSON.stringify(o)); } catch (e) { /* storage blocked: kept for this visit only */ } };
+  const tick = () => { const now = Date.now(); if (T.vis && T.hero) T.secs += Math.min(CAP, Math.max(0, (now - T.last) / 1000)); T.last = now; };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { tick(); T.vis = false; writeT(); } else { T.vis = true; T.last = Date.now(); } });
+  window.addEventListener('pagehide', () => { tick(); writeT(); });
+  let fresh = false, runN = 0;
+  if (typeof newRun === 'function') { const n0 = newRun; newRun = function () { fresh = true; runN++; return n0.apply(this, arguments); }; }
+  const onScene = (id) => {
+    let h = null; try { h = heroOf(id); } catch (e) { /* not a story page */ }
+    const key = h && h.start != null ? String(h.start) : '';
+    if (!key) { fresh = false; return; }
+    if (key !== T.hero) { tick(); writeT(); T.hero = key; T.secs = Number(readT()[key]) || 0; T.last = Date.now(); } else tick();
+    if (fresh) { if (id === key) T.secs = 0; fresh = false; }
+    writeT();
+  };
+  const mins = () => { tick(); return String(Math.max(1, Math.round(T.secs / 60))); };
+  const ffScore = () => { try { const v = Object.values(PROG.ff || {}); return v.filter(Boolean).length + ' of ' + v.length; } catch (e) { return ''; } };
+  const boxScore = () => {
+    let all = 0, open = 0;
+    try { const saw = quizSeen(); trail.forEach((p) => { const s = STORY[p]; if (!s) return; [['fact', 'f'], ['hnote', 'h']].forEach(([k, c]) => { if (s[k]) { all++; if (saw.has(String(p) + c)) open++; } }); }); } catch (e) { return ''; }
+    return open + ' of ' + all;
+  };
+
+  // ---- the private row, with the extra columns ----
+  let QUIZ_TXT = '';
+  if (ON && typeof cloudPrivate === 'function') {
+    cloudPrivate = function (hero, ending) {
+      if (!signedIn()) return;
+      const st = cloudStats(), body = new URLSearchParams(), e = CLOUD.pe;
+      body.append(e.name, CLOUD_ME.real); body.append(e.klass, CLOUD_ME.klass || '');
+      body.append(e.animal, CLOUD_ME.name); body.append(e.game, document.title);
+      body.append(e.hero, hero || ''); body.append(e.ending, ending || '');
+      body.append(e.endings, String(st.e)); body.append(e.clues, String(st.c));
+      if (hero !== '(signed in)') { body.append(PRIV_MORE.ff, ffScore()); body.append(PRIV_MORE.boxes, boxScore()); body.append(PRIV_MORE.mins, mins()); }
+      if (QUIZ_TXT) body.append(PRIV_MORE.quiz, QUIZ_TXT);
+      try { fetch(CLOUD.priv, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {}); } catch (x) { /* offline */ }
+    };
+  }
+
+  // ---- the quiz on an ending page ----
+  const sent = new Set();
+  const hookQuiz = (id) => {
+    const q = sheet.querySelector('.quizbox'); if (!q) return;
+    const anchor = sheet.querySelector('.ffbox') || sheet.querySelector('.end-name') || sheet.querySelector('.the-end') || sheet.querySelector('.story');
+    if (anchor && anchor.parentNode === q.parentNode && anchor.nextElementSibling !== q) anchor.after(q);
+    if (!ON) return;
+    const told = signedIn(), key = runN + '|' + id;
+    q.querySelectorAll('p.kind').forEach((p) => { if (p.textContent.indexOf(OLD) > -1) p.textContent = p.textContent.replace(OLD, told ? 'Your teacher can see the score from your first try. Other students cannot.' : 'You are not signed in, so your score is not saved.'); });
+    const body = q.querySelector('.quizbody'); if (!body || typeof MutationObserver === 'undefined') return;
+    new MutationObserver(() => {
+      const res = body.querySelector('p.quizq'); const m = res && /^You got (\d+) of (\d+)\.$/.exec(res.textContent.trim());
+      if (!m || sent.has(key) || body.querySelector('.quizsent')) return;
+      sent.add(key);
+      if (!told || !signedIn()) return;
+      let h = null; try { h = heroOf(id); } catch (e) { /* sent without a name */ }
+      QUIZ_TXT = m[1] + ' of ' + m[2];
+      try { cloudPrivate(h ? h.name : '', STORY[id] && STORY[id].end ? STORY[id].end : ''); } finally { QUIZ_TXT = ''; }
+      body.appendChild(el('p', { class: 'kind quizsent', text: 'Sent to your teacher: ' + m[1] + ' of ' + m[2] + '.' }));
+    }).observe(body, { childList: true });
+  };
+
+  const r0 = render;
+  render = function (id) {
+    const out = r0.apply(this, arguments);
+    try { onScene(String(id)); } catch (e) { /* timing never breaks the page */ }
+    try { if (STORY[id] && STORY[id].end) hookQuiz(String(id)); } catch (e) { /* the quiz still works where it was */ }
+    return out;
+  };
+  window.__quizT = { ON, T, mins, ffScore, boxScore, PRIV_MORE };
+})();
 </script>
 </body>
 </html>
