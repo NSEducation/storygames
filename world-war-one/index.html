@@ -4618,7 +4618,7 @@ const SND = (() => {
   const SOUND_FIX = {};
   function layersFor(id, sky) {
     const s = STORY[id]; if (!s) return [['waves', 0.7]];
-    if (s.snd) { const sadS = (typeof CHICK_SAD !== 'undefined' && CHICK_SAD.test((s.place || '') + ' ' + s.p.join(' '))) || s.death; const out = s.snd.map((l) => [l[0] === 'forest' ? 'wind' : l[0], (l[1] || 0.6) * (sadS ? 0.6 : 1), l[2]]); if (!sadS && out.every((l) => ['wind', 'roomtone', 'fire', 'swell', 'sea', 'lap', 'bikebell'].includes(l[0])) && typeof lookSongs === 'function' && lookSongs(id).length) out.push(['birdcall', 0.4]); return out; }
+    if (s.snd) { const sadS = (typeof CHICK_SAD !== 'undefined' && CHICK_SAD.test((s.place || '') + ' ' + s.p.join(' '))) || s.death; const out = s.snd.map((l) => [l[0] === 'forest' ? 'wind' : l[0], (l[1] || 0.6) * (sadS ? 0.6 : 1), l[2]]); if (!sadS && typeof lookSongs === 'function' && lookSongs(id).length && !out.some((l) => ['birds', 'gulls', 'sparrow', 'chickSong'].includes(l[0]))) out.push(['birdcall', out.every((l) => ['wind', 'roomtone', 'fire', 'swell', 'sea', 'lap', 'bikebell'].includes(l[0])) ? 0.4 : 0.32]); return out; }
     const txt = (s.place || '') + ' ' + s.p.join(' ');
     // Water and fire follow where the character is NOW (the end of the scene), not places mentioned along the way.
     // A river's name on its own ("a camp on the Miramichi River") doesn't mean you can hear it.
@@ -10412,7 +10412,7 @@ try { new MutationObserver(() => document.querySelectorAll('.art .anim-fly, .art
   const show = (g, x, y) => {
     if (!tip) { tip = el('div', { id: 'looktip', role: 'tooltip' }); document.body.appendChild(tip); }
     const [name, note] = (g.getAttribute('data-tip') || '').split('|');
-    tip.replaceChildren(el('strong', { text: name }), ...(note ? [el('span', { text: note })] : []));
+    tip.replaceChildren(el('strong', { text: name }), ...(note ? [el('span', { text: note })] : []), ...(g.dataset.call && typeof SND !== 'undefined' && !SND.on ? [el('span', { class: 'lookmute', text: '🔇 To hear it sing, turn on Sound in the Menu.' })] : []));
     tip.hidden = false;
     if (g.dataset.call && typeof SND !== 'undefined') SND.call(g.dataset.call);
     const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -12957,6 +12957,18 @@ const ROLES29 = {
     const k = HEROES[m[1]] ? m[1] : (typeof placeNewest === 'function' && typeof placeAll === 'function' ? placeNewest(placeAll()) : '');
     if (k && placeLive(k)) placeResume(k);
   } catch (e) { /* the start page is already showing */ }
+})();
+// ================= SOUND ON AN iPHONE OR iPAD SET TO SILENT (1 Dec 2026) =================
+// The games make their sound with Web Audio, which an iPhone or iPad mutes when its ring switch
+// is on silent. Once a student turns Sound on, ask the device to treat it like a video's sound.
+(() => {
+  try {
+    const before = setSound;
+    setSound = function (v) {
+      if (v) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older devices: as before */ } }
+      return before(v);
+    };
+  } catch (e) { /* sound works as before */ }
 })();
 </script>
 </body>

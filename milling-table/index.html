@@ -11269,6 +11269,18 @@ const CHAPTERS29 = {};
     if (k && placeLive(k)) placeResume(k);
   } catch (e) { /* the start page is already showing */ }
 })();
+// ================= SOUND ON AN iPHONE OR iPAD SET TO SILENT (1 Dec 2026) =================
+// The games make their sound with Web Audio, which an iPhone or iPad mutes when its ring switch
+// is on silent. Once a student turns Sound on, ask the device to treat it like a video's sound.
+(() => {
+  try {
+    const before = setSound;
+    setSound = function (v) {
+      if (v) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older devices: as before */ } }
+      return before(v);
+    };
+  } catch (e) { /* sound works as before */ }
+})();
 </script>
 </body>
 </html>
