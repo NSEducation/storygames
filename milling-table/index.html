@@ -1210,7 +1210,7 @@ const ART = (() => {
     if (Object.values(SKY).indexOf(sky) < 0 && !/anim-(mote|rain|blow)|snowfall/.test(body)) { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(sky[0] || ''); if (m && (parseInt(m[1], 16) * 3 + parseInt(m[2], 16) * 6 + parseInt(m[3], 16)) / 10 < 62) body += ambientFront(SKY.room, seed); }
     const skyName = Object.keys(SKY).find((k) => SKY[k] === sky) || '';
     const dark = ['night', 'hold', 'room', 'storm', 'fire'].includes(skyName);
-    const bands = `<rect width="600" height="250" fill="${sky[2]}"/><rect width="600" height="112" fill="${sky[1]}"/><rect width="600" height="52" fill="${sky[0]}"/>`;
+    const bands = `<rect width="600" height="250" fill="${sky[2] || sky[1] || sky[0]}"/><rect width="600" height="112" fill="${sky[1]}"/><rect width="600" height="52" fill="${sky[0]}"/>`;   // a sky given with two colours used to leave a black band (scenes 15 and 35)
     const defs = `<defs><pattern id="${pid}c" width="600" height="9" patternUnits="userSpaceOnUse"><path d="M0,5 Q75,2.6 150,5 T300,5 T450,5 T600,5" stroke="${dark ? '#8C96A8' : '#FFFFFF'}" stroke-width="0.9" fill="none"/></pattern><pattern id="${pid}g" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="0.75" fill="#1E2430"/><circle cx="5" cy="4.6" r="0.55" fill="#FFFFFF"/></pattern></defs>`;
     const carve = `<rect width="600" height="150" fill="url(#${pid}c)" opacity="${dark ? 0.18 : 0.5}"/>`;
     const grain = `<rect width="600" height="250" fill="url(#${pid}g)" opacity="0.14" pointer-events="none"/>`;

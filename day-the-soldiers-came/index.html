@@ -1922,7 +1922,14 @@ const ART = (() => {
       s.push(`<rect x="1.8" y="-54.5" width="4.6" height="4" fill="${L.skin}"/>`, head(4, -60, 7.9, L));
       return s.join('');
     }
+    // Scenes where the person lying down has no blanket: knocked down, hurt, caught, hiding, or asleep on bare boards.
+    // They are drawn in their own clothes, laid on their back.
+    const LIE_BARE = { 7: 1, 14: 1, 39: 1, 61: 1, 65: 1, 74: 1, 211: 1, 228: 1, 240: 1, 243: 1, 251: 1, 254: 1, 264: 1, 402: 1, 409: 1, 502: 1, 508: 1, 509: 1, 514: 1 };
     function lying(L) {
+      if (L.bare != null ? L.bare : LIE_BARE[ctx.key]) {
+        const wide = /^(gown|mikdress|blouse|nurse|dress|top)$/.test(L.outfit || '');
+        return `<g transform="translate(48 ${wide ? -19 : -12}) rotate(${wide ? -95 : -90})">${standing(Object.assign({}, L, { hat: '' }))}</g>`;
+      }
       // a person lying on their back under a blanket: the face turned up, a shoulder and one arm showing, the feet making a bump
       const blanket = mix(L.blanketC || '#7A3A30', '#1E150F', ctx.tint), fold = sh(blanket, 1.22), crease = sh(blanket, 0.84);
       return `<g transform="rotate(-90 -42 -8.4)">${head(-42, -8.4, 8.2, Object.assign({}, L, { hat: '' }))}</g>` +
@@ -2813,7 +2820,7 @@ const ART = (() => {
       'Soldiers wading through the tall wheat, searching, while Pierre crawls away unseen'),
     p264: () => frame(SKY.grey, water(120, ['#7C756A', '#A39A88']) + `<path d="M0,180 L600,150 L600,168 L0,204 Z" fill="${INK}"/><path d="M0,250 L0,204 L600,168 L600,250 Z" fill="#5E6B4A"/>` + g(320, 176, 1, FIG.LIE) + rw('S', [250, 380, 440], 176, 84),
       'Three soldiers catching Pierre on the open dyke'),
-    p265: () => frame(SKY.grey, gr(200) + rw('W', [330, 366, 402, 438, 474, 510], 238, 104, (i) => ({ c: i % 2 ? MID : INK })) + fig('UP', 420, 226, 124) + fig('S', 130, 238, 116) + fig('S', 200, 238, 116) + stk('M144,168 L290,170 M214,166 L300,162', 3.5),
+    p265: () => frame(SKY.grey, gr(200) + rw('W', [330, 366, 402, 438, 474, 510], 238, 104, (i) => ({ c: i % 2 ? MID : INK })) + fig('UP', 420, 226, 124) + fig('S', 96, 238, 116, { spec: { L: { level: 1 } } }) + fig('S', 206, 238, 116, { spec: { L: { level: 1 } } }),
       'Pierre standing up with his hands raised among the women as soldiers aim their muskets'),
 
     // ---- the ship at anchor and the escape ----
@@ -2967,7 +2974,7 @@ const ART = (() => {
       'Pierre kneeling in the ashes of his burned house, holding his grandfather’s wooden box'),
     p260: () => frame(SKY.grey, `<path d="M0,170 L0,140 Q100,130 200,150 L230,170 Z" fill="#7C929C"/>` + mud(170, 30) + `<path d="M380,170 Q480,90 600,100 L600,170 Z" fill="${MID}"/>` + forest(150, 60, 22, INK, 440) + gr(196) + fig('RUNM', 330, 236, 112) + rw('S', [60, 110, 160, 210], 232, 92, (i) => ({ c: i % 2 ? MID : INK })),
       'Pierre running from four soldiers, with the river, the mudflats and the wooded ridge ahead'),
-    p267: () => frame(SKY.fog, forest(130, 100, 40, FAR, 0) + `<rect x="0" y="140" width="600" height="110" fill="#7C929C"/>` + `<path d="M0,250 L0,150 Q80,146 160,158 L190,250 Z" fill="${INK}"/>` + rw('S', [50, 110], 156, 80) + stk('M124,100 L190,120', 3) + `<circle cx="420" cy="206" r="9" fill="${INK}"/>` + stk('M380,214 q20,-14 40,0 t40,0 M360,228 q20,-10 40,0 t40,0 t40,0', 2.5, '#DDE5E8'),
+    p267: () => frame(SKY.fog, forest(130, 100, 40, FAR, 0) + `<rect x="0" y="140" width="600" height="110" fill="#7C929C"/>` + `<path d="M0,250 L0,150 Q80,146 160,158 L190,250 Z" fill="${INK}"/>` + fig('S', 50, 156, 80) + fig('S', 110, 156, 80, { spec: { L: { level: 1 } } }) + `<circle cx="420" cy="206" r="9" fill="${INK}"/>` + stk('M380,214 q20,-14 40,0 t40,0 M360,228 q20,-10 40,0 t40,0 t40,0', 2.5, '#DDE5E8'),
       'Pierre swept downstream in the cold river while soldiers stop at the bank'),
     p268: () => frame(SKY.grey, water(120, SEA.grey) + mud(140, 110) + `<path d="M0,170 Q200,160 400,172 T600,166" stroke="#C7B9A8" stroke-width="3" fill="none"/>` + `<path d="M0,250 L0,200 L120,210 L140,250 Z" fill="${INK}"/>` + rw('S', [40, 90], 206, 84) + g(360, 236, 1.1, FIG.UP.replace('<rect x="-8" y="-40" width="6" height="40"/><rect x="2" y="-40" width="6" height="40"/>', '')) + `<ellipse cx="360" cy="194" rx="26" ry="6" fill="#5A2E24"/>`,
       'Pierre stuck knee-deep in the mud with his hands up as the tide slides toward him'),
