@@ -1097,6 +1097,15 @@ const ART = (() => {
     const sk = K_SKY[SKYNOW]; if (sk) v = kMix(v, sk[0], sk[1]);
     return v;
   };
+  // a musket drawn along a line from the butt to the muzzle: wooden stock, iron barrel, a bayonet if asked, and the hands that hold it
+  const musketLine = (x1, y1, x2, y2, o = {}) => {
+    const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, w = o.w || 3.4;
+    const X = (t) => (x1 + ux * L * t).toFixed(1), Y = (t) => (y1 + uy * L * t).toFixed(1);
+    return `<path d="M${X(0)},${Y(0)} L${X(0.62)},${Y(0.62)}" stroke="${K('#5A3E2A')}" stroke-width="${w}" stroke-linecap="round" fill="none"/>` +
+      `<path d="M${X(0.5)},${Y(0.5)} L${X(o.bayonet ? 0.86 : 1)},${Y(o.bayonet ? 0.86 : 1)}" stroke="${K('#7F868B')}" stroke-width="${(w * 0.55).toFixed(1)}" stroke-linecap="round" fill="none"/>` +
+      (o.bayonet ? `<path d="M${X(0.86)},${Y(0.86)} L${X(1)},${Y(1)}" stroke="${K('#C4CACE')}" stroke-width="${(w * 0.36).toFixed(1)}" stroke-linecap="round" fill="none"/>` : '') +
+      (o.hands || []).map((t) => `<circle cx="${X(t)}" cy="${Y(t)}" r="${(w * 0.62).toFixed(1)}" fill="${K('#D2A27E')}"/>`).join('');
+  };
   const GROUND = { '': '#6E7B4C', morning: '#6E7B4C', grey: '#66704E', fog: '#74806A', dusk: '#5F5A3E', winter: '#AEB9BA', night: '#1D2A2B', fire: '#2A211C', room: '#3B2F27', hold: '#1E2327' };
   const GRASS2 = '#56693A';
   const GLOW = '#F2B24C', FLAME = '#E0662B', APPLE = '#A8432F', SNOW = '#F4F6F7', PAPER = '#E9E1CC';
@@ -1188,7 +1197,18 @@ const ART = (() => {
         return `<path d="${d}" fill="${gc}"/><path d="M0,250 L0,${(y + h * 0.52).toFixed(0)} Q300,${(y + h * 0.52 - 5).toFixed(0)} 600,${(y + h * 0.52).toFixed(0)} L600,250 Z" fill="#000000" fill-opacity="0.13"/>` + (dark ? '' : `<path d="${t}" stroke="#000000" stroke-width="1.2" stroke-opacity="${kName === 'winter' ? 0.1 : 0.2}" fill="none"/>`);
       });
       body = body.replace(/<path d="(M0,250 L0,[\d.]+ [^"]*L600,250 Z)" fill="#3E4D54"\/>/g, (all, d) => `<path d="${d}" fill="${kMix(gc, sky[1], 0.45)}"/>`);
+      // a big ink shape that stands on the bottom edge is a headland, a bank or a cliff: darker earth than the meadow
+      const land = kMix(gc, '#4A4336', 0.32);
+      body = body.replace(/<path d="([^"]+)" fill="#1B2529"\/>/g, (all, d) => {
+        if (/[a-zA-Z]/.test(d.replace(/[MLQTZ]/g, ''))) return all;
+        const n = (d.match(/-?\d+\.?\d*/g) || []).map(Number); let xa = 1e9, xb = -1e9, yb = -1e9;
+        for (let i = 0; i + 1 < n.length; i += 2) { xa = Math.min(xa, n[i]); xb = Math.max(xb, n[i]); yb = Math.max(yb, n[i + 1]); }
+        return yb >= 246 && xb - xa >= 110 ? `<path d="${d}" fill="${land}"/>` : all;
+      });
     }
+    // a full-width ink bar along the bottom is a floor or a deck indoors, and ground outdoors
+    { const boards = dark || /\b(deck|hold|wharf|pier|docks?|harbour|rail|pump|ship’s)\b/i.test(String(alt || ''));   // indoors is known from the dark sky
+      body = body.replace(/<rect x="0" y="(\d+)" width="600" height="(\d+)" fill="#1B2529"\/>/g, (all, y0, h0) => (+y0 + +h0 >= 248 && +h0 <= 70) ? `<rect x="0" y="${y0}" width="600" height="${h0}" fill="${boards ? (dark ? '#2F261F' : '#4A3B2E') : (GROUND[kName] || GROUND[''])}"/>` : all); }
     return `<svg class="art" data-sky="${skyName}" data-ksky="${kName}" viewBox="0 0 600 250" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">${defs}${bands}${carve}${body}${weather(sky)}${grain}</svg>`;
   };
 
@@ -1278,7 +1298,7 @@ const ART = (() => {
     (s >= 0.45 ? `<path d="M-17,-16 Q0,-11 17,-16 M-10,-32 Q0,-28 10,-32 M-21,-7 Q0,-2 21,-7" stroke="${seam}" stroke-width="1" fill="none"/>` : '') +
     `<path d="M-6,0 L-6,-12 Q0,-18 6,-12 L6,0 Z" fill="${o.door || K('#2A211A', o.c)}"/>` + (o.smoke ? fxPuffs(0, -60, 0.8) : ''), o); };
   const canoe = (...a) => dsW('canoe', canoe__(...a));
-  const canoe__ = (x, y, s, o = {}) => g(x, y, s, `<path d="M-36,-8 Q-32,4 -16,4 L16,4 Q32,4 36,-8 Q20,-3 0,-3 Q-20,-3 -36,-8 Z"/>`, o);
+  const canoe__ = (x, y, s, o = {}) => g(x, y, s, `<path d="M-36,-8 Q-32,4 -16,4 L16,4 Q32,4 36,-8 Q20,-3 0,-3 Q-20,-3 -36,-8 Z" fill="${K('#C9B58A', o.c)}"/><path d="M-36,-8 Q-20,-3 0,-3 Q20,-3 36,-8" stroke="${K('#6E5A40', o.c)}" stroke-width="1.4" fill="none"/>`, o);
   const fire = (...a) => dsW('fire', fire__(...a));
   const fire__ = (x, y, s) => glow(x, y - 12 * s, 70 * s) + '<g class="anim-flame">' + g(x, y, s,
     `<path d="M-18,2 L18,-4 M-18,-4 L18,2" stroke-width="5" fill="none"/><path d="M-12,0 Q-15,-14 -5,-27 Q-2,-15 4,-19 Q4,-31 12,-38 Q15,-21 17,-12 Q18,-3 12,0 Z" fill="${FLAME}"/><path d="M-5,0 Q-6,-8 0,-15 Q3,-8 6,-11 Q9,-4 6,0 Z" fill="${GLOW}"/>`) + '</g>' + fxSparks(x, y, s);
@@ -2266,7 +2286,7 @@ const ART = (() => {
     `<path d="M0,250 L0,196 Q300,188 600,198 L600,250 Z" fill="${INK}"/>` +
     g(150, 200, 1.4, `<rect x="-36" y="-34" width="72" height="34"/><path d="M-44,-30 L4,-64 L40,-38 Z"/><rect x="-26" y="-26" width="12" height="11" fill="#5E6B70"/><path d="M-12,-26 L-6,-14" stroke="#5E6B70" stroke-width="3"/>`) +
     (wagon
-      ? g(420, 228, 1.1, '<g transform="translate(0 -30)">' + HORSE_SVG + `<rect x="-50" y="-56" width="70" height="18"/><circle cx="-34" cy="-16" r="16" fill="none" stroke-width="4"/><circle cx="6" cy="-16" r="16" fill="none" stroke-width="4"/><path d="M20,-48 L50,-50" stroke-width="3" fill="none"/><circle cx="-20" cy="-70" r="6"/><path d="M-26,-64 L-14,-64 L-12,-56 L-28,-56 Z"/>` + '</g>') +
+      ? g(420, 228, 1.1, '<g transform="translate(0 -30)">' + horseK() + `<rect x="-50" y="-56" width="70" height="18" fill="${K('#7A5E40')}"/><path d="M-50,-47 L20,-47" stroke="${K('#4A382A')}" stroke-width="1" fill="none"/><circle cx="-34" cy="-16" r="16" fill="none" stroke="${K('#4A382A')}" stroke-width="4"/><circle cx="6" cy="-16" r="16" fill="none" stroke="${K('#4A382A')}" stroke-width="4"/><path d="M-34,-32 L-34,0 M-50,-16 L-18,-16 M6,-32 L6,0 M-10,-16 L22,-16" stroke="${K('#4A382A')}" stroke-width="1.6" fill="none"/><path d="M20,-48 L50,-50" stroke="${K('#4A382A')}" stroke-width="3" fill="none"/><path d="M-26,-64 L-14,-64 L-12,-56 L-28,-56 Z" fill="${K('#4A4038')}"/><circle cx="-20" cy="-70" r="6" fill="${K('#D2A27E')}"/><path d="M-26,-71 Q-20,-80 -14,-71 Z" fill="${K('#2E241C')}"/>` + '</g>') +
         fig('W', 270, 232, 100) + fig('W', 228, 234, 90) + `<path d="M278,150 L292,128" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
       : `<path d="M260,140 L560,150" stroke="${INK}" stroke-width="2"/><rect x="300" y="142" width="22" height="30" fill="${PAPER}"/><rect x="350" y="144" width="30" height="24" fill="#B7BDB6"/><rect x="420" y="146" width="20" height="34" fill="${PAPER}"/>` +
         fig('W', 330, 232, 104) + `<rect x="344" y="176" width="30" height="16" fill="${INK}"/>` + fig('W', 410, 232, 66) + fig('M', 450, 232, 62)),
@@ -2305,10 +2325,10 @@ const ART = (() => {
   // ---------- extra primitives ----------
   const palm = (...a) => dsW('palm', palm__(...a));
   const palm__ = (x, y, h, c = INK) => g(x, y, h / 100,
-    `<path d="M-3,0 Q-6,-50 2,-96 L6,-96 Q0,-50 4,0 Z"/><g transform="translate(4 -96)">${[-160, -125, -90, -55, -20, 15].map((a) => `<path d="M0,0 Q${(30 * Math.cos(a * Math.PI / 180)).toFixed(1)},${(30 * Math.sin(a * Math.PI / 180) - 10).toFixed(1)} ${(46 * Math.cos(a * Math.PI / 180)).toFixed(1)},${(46 * Math.sin(a * Math.PI / 180) + 8).toFixed(1)}" stroke-width="7" stroke-linecap="round" fill="none"/>`).join('')}</g>`, { c });
+    `<path d="M-3,0 Q-6,-50 2,-96 L6,-96 Q0,-50 4,0 Z" fill="${K('#6B5440', c)}"/><g transform="translate(4 -96)" stroke="${K('#3F6A45', c)}">${[-160, -125, -90, -55, -20, 15].map((a) => `<path d="M0,0 Q${(30 * Math.cos(a * Math.PI / 180)).toFixed(1)},${(30 * Math.sin(a * Math.PI / 180) - 10).toFixed(1)} ${(46 * Math.cos(a * Math.PI / 180)).toFixed(1)},${(46 * Math.sin(a * Math.PI / 180) + 8).toFixed(1)}" stroke-width="7" stroke-linecap="round" fill="none"/>`).join('')}</g>`, { c });
   const cypress = (...a) => dsW('cypress', cypress__(...a));
   const cypress__ = (x, y, h, c = INK) => g(x, y, h / 100,
-    `<path d="M-14,0 Q-8,-12 -6,-30 L-4,-100 L4,-100 L6,-30 Q8,-12 14,0 Z"/><ellipse cx="0" cy="-104" rx="26" ry="12"/><ellipse cx="-16" cy="-92" rx="16" ry="8"/><ellipse cx="16" cy="-90" rx="16" ry="8"/>` +
+    `<path d="M-14,0 Q-8,-12 -6,-30 L-4,-100 L4,-100 L6,-30 Q8,-12 14,0 Z" fill="${K('#5A4A3C', c)}"/><ellipse cx="0" cy="-104" rx="26" ry="12" fill="${K('#3E5A48', c)}"/><ellipse cx="-16" cy="-92" rx="16" ry="8" fill="${K('#3E5A48', c)}"/><ellipse cx="16" cy="-90" rx="16" ry="8" fill="${K('#3E5A48', c)}"/>` +
     `<path d="M-20,-96 L-22,-70 M-12,-92 L-12,-60 M14,-88 L16,-62 M24,-92 L26,-72" stroke="#7E8A80" stroke-width="3" stroke-linecap="round" fill="none"/>`, { c });
   const smallboat = (...a) => dsW('smallboat', smallboat__(...a));
   const smallboat__ = (...a) => '<g class="anim-bob">' + smallboat0(...a) + '</g>';
@@ -2799,13 +2819,14 @@ const ART = (() => {
   const crossS = (x, y, s = 1, c = '#5A4636') => `<rect x="${x - 3 * s}" y="${y - 40 * s}" width="${6 * s}" height="${40 * s}" fill="${c}"/><rect x="${x - 13 * s}" y="${y - 30 * s}" width="${26 * s}" height="${6 * s}" fill="${c}"/>`;
   const cow = (...a) => dsW('cow', cow__(...a));
   const cow__ = (x, y, s = 1, o = {}) => g(x, y, s, `<path d="M-34,-30 L22,-32 Q34,-32 38,-24 L42,-26 L48,-18 L40,-14 L36,-18 L24,-12 L24,0 L18,0 L16,-12 L-22,-12 L-24,0 L-30,0 L-30,-16 Q-38,-18 -34,-30 Z" fill="${K('#7A5236', o.c)}"/><path d="M-20,-31 Q-10,-22 2,-31.5 Z" fill="${K('#E4D9C2', o.c)}"/><path d="M40,-26 Q40,-33 46,-34 M42,-25 Q48,-29 52,-27" stroke="${K('#DDD0B4', o.c)}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`, o);
-  const rider = (x, y, s = 1, o = {}) => g(x, y, s, HORSE_SVG + '<path d="M62,-60 L78,-60 L75,-84 L65,-84 Z"/><circle cx="70" cy="-91" r="6"/><path d="M60,-96 L80,-96 L80,-94 L60,-94 Z M64,-96 L65,-102 L75,-102 L76,-96 Z"/><path d="M66,-62 L63,-42 L68,-42 L73,-62 Z"/>', o);
-  const horse = (x, y, s = 1, o = {}) => g(x, y, s, `<path d="M-30,-34 L20,-36 L30,-58 L40,-60 L44,-48 L34,-42 L30,-28 L28,0 L22,0 L20,-22 L-18,-22 L-20,0 L-26,0 L-28,-24 Q-36,-26 -30,-34 Z"/><path d="M-30,-32 Q-42,-24 -40,-10" stroke-width="3" fill="none"/>`, o);
+  const horseK = (c) => `<g fill="${K('#5E4030', c)}" stroke="${K('#2B201A', c)}">` + HORSE_SVG + '</g>';   // a brown horse with a dark tail
+  const rider = (x, y, s = 1, o = {}) => g(x, y, s, horseK(o.c) + `<path d="M66,-62 L63,-42 L68,-42 L73,-62 Z" fill="${K('#6B5B48', o.c)}"/><path d="M62,-60 L78,-60 L75,-84 L65,-84 Z" fill="${K('#5A6248', o.c)}"/><circle cx="70" cy="-91" r="6" fill="${K('#D2A27E', o.c)}"/><path d="M60,-96 L80,-96 L80,-94 L60,-94 Z M64,-96 L65,-102 L75,-102 L76,-96 Z" fill="${K('#3A2C22', o.c)}"/>`, o);
+  const horse = (x, y, s = 1, o = {}) => g(x, y, s, `<path d="M-30,-34 L20,-36 L30,-58 L40,-60 L44,-48 L34,-42 L30,-28 L28,0 L22,0 L20,-22 L-18,-22 L-20,0 L-26,0 L-28,-24 Q-36,-26 -30,-34 Z" fill="${K('#5E4030', o.c)}"/><path d="M20,-36 L30,-58 L33,-57 L25,-36 Z" fill="${K('#2B201A', o.c)}"/><path d="M-30,-32 Q-42,-24 -40,-10" stroke="${K('#2B201A', o.c)}" stroke-width="3" fill="none"/>`, o);
   const schooner = (...a) => dsW('schooner', schooner__(...a));
   const schooner__ = (...a) => '<g class="anim-bob">' + schooner0(...a) + '</g>';
   const schooner0 = (x, y, s, o = {}) => g(x, y, s, `<path d="M-20,-12 L-20,-90 M22,-12 L22,-80 M56,-12 L80,-22" stroke-width="3" fill="none"/><path d="M-18,-86 L-18,-20 L16,-20 Z" fill="${o.sail || SAIL}"/><path d="M24,-76 L24,-20 L54,-20 Z" fill="${o.sail || SAIL}"/><path d="M-22,-84 L-22,-22 L-48,-22 Z" fill="${o.sail || SAIL}"/><path d="M-56,-12 L58,-12 L46,8 L-44,8 Z"/>`, o);
   const cannon = (...a) => dsW('cannon', cannon__(...a));
-  const cannon__ = (x, y, s = 1, flip = false) => g(x, y, s, `<rect x="-24" y="-18" width="48" height="10" rx="5"/><circle cx="-8" cy="-5" r="8"/><path d="M-24,-10 L-38,0" stroke-width="4" fill="none"/>`, { flip });
+  const cannon__ = (x, y, s = 1, flip = false) => g(x, y, s, `<path d="M-24,-10 L-38,0" stroke="${K('#5A4636')}" stroke-width="4" fill="none"/><rect x="-24" y="-18" width="48" height="10" rx="5" fill="${K('#2F3236')}"/><circle cx="-8" cy="-5" r="8" fill="${K('#5A4636')}"/><circle cx="-8" cy="-5" r="2.2" fill="${K('#2F3236')}"/>`, { flip });
   const puff = (x, y, s = 1, c = '#DADCDC', op = 0.85) => '<g class="anim-puff">' + g(x, y, s, `<circle r="10"/><circle cx="12" cy="-5" r="12"/><circle cx="26" cy="2" r="9"/>`, { c, op }) + '</g>';
   const chimney = (...a) => dsW('chimney', chimney__(...a));
   const chimney__ = (x, y, h = 60, c = INK) => `<rect x="${x - 9}" y="${y - h}" width="18" height="${h}" fill="${c}"/><rect x="${x - 13}" y="${y - h - 5}" width="26" height="6" fill="${c}"/>`;
@@ -2817,7 +2838,7 @@ const ART = (() => {
   const scythe = (...a) => dsW('scythe', scythe__(...a));
   const scythe__ = (x, y, s = 1) => g(x, y, s, `<path d="M0,-70 L18,0" stroke-width="3" fill="none"/><path d="M0,-70 Q30,-84 46,-58" stroke-width="3.5" fill="none"/>`);
   const fort = (...a) => dsW('fort', fort__(...a));
-  const fort__ = (x, y, s = 1, c = INK) => g(x, y, s, `<rect x="-22" y="-34" width="44" height="34"/><rect x="-28" y="-62" width="56" height="30"/><path d="M-32,-60 L0,-80 L32,-60 Z"/>`, { c });
+  const fort__ = (x, y, s = 1, c = INK) => g(x, y, s, `<rect x="-22" y="-34" width="44" height="34" fill="${K('#6E563F', c)}"/><rect x="-28" y="-62" width="56" height="30" fill="${K('#7A6248', c)}"/><path d="M-32,-60 L0,-80 L32,-60 Z" fill="${K('#4A3B30', c)}"/>` + (s >= 0.45 ? `<path d="M-28,-52 L28,-52 M-28,-42 L28,-42 M-22,-22 L22,-22 M-22,-11 L22,-11" stroke="${K('#4A3B30', c)}" stroke-width="0.9" fill="none"/><rect x="-4" y="-16" width="8" height="16" fill="${K('#2E241C', c)}"/>` : ''), { c });
   const NAVE = SKY.nave;
 
   Object.assign(S, {
@@ -2845,7 +2866,7 @@ const ART = (() => {
     p206: () => frame(NAVE, nave() + `<rect x="430" y="176" width="120" height="10" fill="#0E0B0C"/><rect x="440" y="186" width="6" height="28" fill="#0E0B0C"/><rect x="534" y="186" width="6" height="28" fill="#0E0B0C"/>` +
       fig('M', 490, 180, 80, { c: '#0E0B0C' }) + fig('S', 410, 214, 104, { c: '#0E0B0C' }) + fig('S', 570, 214, 104, { c: '#0E0B0C' }) + rw('BACK', [40, 90, 140, 190, 240, 290, 340], 222, 76, (i) => ({ c: i % 2 ? '#2A2325' : '#191416' })) + rw('BACK', [64, 116, 166, 216, 268, 318], 240, 92, { c: '#0E0B0C' }),
       'More than four hundred Acadian men and boys in the church, listening as the officer reads the order'),
-    p208: () => frame(NAVE, nave({ win: '#A9B2AE' }) + rw('BACK', [40, 100, 160, 400, 460, 520, 570], 224, 80, { c: '#191416' }) + fig('UP', 290, 222, 130, { c: '#0E0B0C' }) + fig('S', 200, 222, 118, { c: '#0E0B0C' }) + fig('S', 380, 222, 118, { c: '#0E0B0C', flip: true }) + stk('M214,150 L262,170', 5, '#0E0B0C'),
+    p208: () => frame(NAVE, nave({ win: '#A9B2AE' }) + rw('BACK', [40, 100, 160, 400, 460, 520, 570], 224, 80, { c: '#191416' }) + fig('UP', 290, 222, 130, { c: '#0E0B0C' }) + fig('S', 200, 222, 118, { c: '#0E0B0C' }) + fig('S', 380, 222, 118, { c: '#0E0B0C', flip: true }) + musketLine(214, 150, 262, 170, { w: 4, bayonet: true }),
       'Pierre on his feet, shouting, as soldiers push toward him through the crowd'),
     p209: () => frame(NAVE, `<path d="M276,150 L276,54 Q300,22 324,54 L324,150 Z" fill="#B9C2BE"/>` + stk('M300,30 L300,150 M276,96 L324,96', 4, '#1E1A1C') + `<rect x="0" y="214" width="600" height="36" fill="#141012"/>` +
       fig('BACK', 230, 250, 190, { c: '#0E0B0C' }) + fig('BACK', 370, 250, 170, { c: '#0E0B0C' }) + rw('BACK', [60, 120, 480, 540], 222, 70, { c: '#2A2325' }),
@@ -2888,7 +2909,7 @@ const ART = (() => {
     p222: () => frame(SKY.night, stars(STARS) + glow(520, 150, 80, FLAME, 0.5) + smoke(520, 150, 0.7, '#5E5555', 0.6) + gr(196) + house(240, 204, 1.7, { door: '#E8B866' }) + glow(260, 180, 70, GLOW, 0.5) + fig('W', 258, 206, 60, { c: '#3A2A20' }) + fig('M', 330, 236, 110, { flip: true }),
       'Maman opening the door to Pierre at night, with a neighbour’s house burning in the distance'),
     p223: () => frame(['#2A211C', '#4A3A2E'], [70, 190, 310, 430, 550].map((x) => `<rect x="${x}" y="0" width="3" height="250" fill="#C9B48A" opacity="0.35"/>`).join('') + `<rect x="0" y="214" width="600" height="36" fill="${INK}"/>` + dsW('hay', `<path d="M0,214 Q120,120 280,150 Q340,160 380,214 Z" fill="#A88E58"/>`) +
-      fig('S', 440, 216, 130, { flip: true }) + stk('M420,130 L340,176 M340,176 l-8,-8 M340,176 l-10,2 M340,176 l-4,-11', 3) + stk('M520,214 L510,110', 3.5) + `<circle cx="200" cy="176" r="3" fill="${INK}"/><circle cx="212" cy="176" r="3" fill="${INK}"/>`,
+      fig('S', 440, 216, 130, { flip: true }) + stk('M420,130 L340,176', 3, K('#6B5038')) + stk('M340,176 l-8,-8 M340,176 l-10,2 M340,176 l-4,-11', 2.2, K('#4A4F54')) + musketLine(520, 214, 510, 110, { w: 3.4, bayonet: true }) + `<circle cx="200" cy="176" r="3" fill="${INK}"/><circle cx="212" cy="176" r="3" fill="${INK}"/>`,
       'A soldier jabbing a pitchfork into the hay where Pierre is hiding'),
     p224: () => frame(SKY.grey, water(140, SEA.grey) + ship(470, 160, 0.4, { furled: true, c: MID }) + gr(200) + rowboat(420, 204, 0.9, 1) + g(260, 240, 1.14, FIG.M + `<path d="M-10,-72 L-26,-50 M10,-72 L26,-50" stroke-width="4" stroke-linecap="round" fill="none"/>`) + fig('S', 360, 238, 112, { flip: true }) + rw('M', [150, 110, 70], 236, 90, { c: MID }),
       'Pierre walking down to the shore with empty hands to give himself up, with other men behind him'),
@@ -2898,10 +2919,10 @@ const ART = (() => {
     p226: () => frame(SKY.morning, gr(196, '#7C8A5A') + appleTree(150, 204, 1.5) + appleTree(330, 200, 1.3) + forest(206, 130, 30, INK, 480) + fig('S', 40, 200, 60, { c: MID }) + fig('S', 80, 202, 58, { c: MID }) + puff(70, 150, 0.5) +
       dsW('woolcap', `<path d="M250,232 Q262,220 276,232 Z" fill="${INK}"/><circle cx="263" cy="222" r="3" fill="${INK}"/>`),
       'A wool cap lying in the grass of the orchard at dawn, with soldiers in the distance'),
-    p228: () => frame(SKY.fog, forest(180, 110, 46, FAR, 0) + gr(214) + g(300, 236, 1.5, FIG.LIE, { c: MID }) + g(310, 222, 1.2, FIG.KNEEL, { flip: true }) + stk('M262,150 L372,160', 5),
+    p228: () => frame(SKY.fog, forest(180, 110, 46, FAR, 0) + gr(214) + g(300, 236, 1.5, FIG.LIE, { c: MID }) + g(310, 222, 1.2, FIG.KNEEL, { flip: true }) + musketLine(262, 150, 372, 160, { w: 4.2, bayonet: true, hands: [0.28, 0.5] }),
       'Pierre kneeling over a fallen soldier, holding the soldier’s own musket'),
     p229: () => frame(['#2A211C', '#4A3A2E'], `<rect x="430" y="40" width="110" height="176" fill="#C9D0CC"/><rect x="0" y="214" width="600" height="36" fill="${INK}"/>` + dsW('hay', `<path d="M0,214 Q60,60 260,90 Q380,110 420,214 Z" fill="#A88E58"/>`) +
-      `<circle cx="180" cy="140" r="4" fill="${INK}"/><circle cx="198" cy="140" r="4" fill="${INK}"/>` + fig('S', 470, 216, 136, { flip: true }) + stk('M452,214 L470,120', 3),
+      `<circle cx="180" cy="140" r="4" fill="${INK}"/><circle cx="198" cy="140" r="4" fill="${INK}"/>` + fig('S', 470, 216, 136, { flip: true }) + musketLine(452, 214, 470, 120, { w: 3.2, bayonet: true }),
       'The young soldier looking straight at Pierre’s eyes in the hay, then turning away toward the barn door'),
     p230: () => frame(SKY.grey, water(96, SEA.grey) + [[90, 0.3], [200, 0.36], [320, 0.3], [440, 0.38], [550, 0.3]].map(([x, s], i) => ship(x, 124 + (i % 2) * 8, s, { furled: true, c: MID })).join('') + rowboat(200, 160, 0.6, 4) + rowboat(380, 170, 0.7, 4) + rowboat(300, 148, 0.5, 3, { c: MID }) +
       `<rect x="0" y="206" width="600" height="44" fill="${INK}"/><rect x="0" y="192" width="600" height="7" fill="${INK}"/>` + rw('BACK', [80, 150, 220, 300, 380, 460, 530], 212, 80),
@@ -2996,13 +3017,13 @@ const ART = (() => {
     p340: () => frame(SKY.blue, `<path d="M0,250 L0,120 L240,100 L340,108 L380,170 L380,250 Z" fill="${INK}"/>` + [[40, 116, 0.5], [90, 112, 0.45], [150, 108, 0.5], [270, 104, 0.45]].map(([x, y, s]) => house(x, y, s, { c: MID })).join('') + church(200, 104, 0.5, { c: MID }) + smoke(100, 90, 0.5, '#6E7272', 0.6) + smoke(280, 86, 0.4, '#6E7272', 0.6) +
       water(190) + ship(480, 216, 0.6) + ship(560, 204, 0.4) + puff(440, 196, 0.6),
       'British warships firing on the city of Québec, high on its cliff'),
-    p341: () => frame(SKY.blue, gr(170, '#8A9A5E') + rw('S', [320, 346, 372, 398, 424, 450, 476, 502, 528, 554], 176, 40, { c: '#7A3A34' }) + rw('M', [60, 96, 132, 168, 204], 190, 50, { c: MID }) + bush(120, 250, 1.6) + bush(480, 252, 1.4) + fig('KNEEL', 250, 240, 80) + stk('M262,196 L330,180', 3) + fig('M', 310, 240, 60),
+    p341: () => frame(SKY.blue, gr(170, '#8A9A5E') + rw('S', [320, 346, 372, 398, 424, 450, 476, 502, 528, 554], 176, 40, { c: '#7A3A34' }) + rw('M', [60, 96, 132, 168, 204], 190, 50, { c: MID }) + bush(120, 250, 1.6) + bush(480, 252, 1.4) + fig('KNEEL', 250, 240, 80) + musketLine(262, 196, 330, 180, { w: 2.6, hands: [0.18, 0.45] }) + fig('M', 310, 240, 60),
       'The French and British armies lined up on the Plains of Abraham, with Pierre and the militia in the bushes'),
     p344: () => frame(SKY.blue, `<circle cx="470" cy="60" r="22" fill="#FFFFFF" opacity="0.7"/><circle cx="500" cy="52" r="28" fill="#FFFFFF" opacity="0.7"/>` + gr(170, '#8A9A5E') + puff(80, 160, 1) + puff(160, 150, 0.8) + dsW('musket', stk('M240,222 L340,214', 4)) + dsW('hat', `<path d="M350,226 L372,226 L372,222 L350,222 Z M356,222 L357,214 L366,214 L367,222 Z" fill="${INK}"/>`) +
       stk(Array.from({ length: 40 }, (_, i) => `M${i * 15 + 5},250 l${(i % 3) - 1},-${10 + (i % 4) * 3}`).join(' '), 2, '#5E6B3E'),
       'A musket and a hat lying in the long grass under a wide blue sky'),
     p343: () => frame(SKY.blue, `<rect x="380" y="110" width="220" height="40" fill="${MID}"/>` + pick(380, 600, 112, 10, MID) + gr(170, '#8A9A5E') + rw('M', [420, 450, 480, 510], 180, 36, { c: MID }) + bush(90, 250, 1.7) + bush(260, 252, 1.5) + bush(520, 254, 1.3) +
-      fig('KNEEL', 170, 232, 84) + stk('M182,186 L260,172', 3) + puff(270, 168, 0.7) + fig('KNEEL', 350, 236, 80) + stk('M362,192 L430,180', 3),
+      fig('KNEEL', 170, 232, 84) + musketLine(182, 186, 260, 172, { w: 2.6, hands: [0.18, 0.45] }) + puff(270, 168, 0.7) + fig('KNEEL', 350, 236, 80) + musketLine(362, 192, 430, 180, { w: 2.6, hands: [0.18, 0.45] }),
       'Pierre and the militia firing from the bushes to cover the French army’s retreat to the city'),
     p342: () => frame(SKY.room, room(windowL(60, 50, '#C9D0CC') + rw('LIE', [260, 420], 190, 110, { c: MID }) + `<rect x="200" y="190" width="120" height="8" fill="${INK}"/><rect x="360" y="190" width="120" height="8" fill="${INK}"/>` + fig('W', 520, 212, 120, { flip: true }) + `<path d="M508,112 L532,112 L540,150 L500,150 Z" fill="#D8D4C6"/>` + fig('M', 150, 212, 116)),
       'A nun caring for wounded soldiers in the hospital while Pierre helps'),
@@ -3045,12 +3066,12 @@ const ART = (() => {
   Object.assign(S, {
     // ---- Beausoleil ----
     p250: () => frame(SKY.morning, forest(160, 110, 40, FAR, 0) + water(170) + canoe(480, 196, 1.3) + gr(206) + [70, 130].map((x) => hut(x, 210, 0.8, MID)).join('') + fire(210, 230, 0.6) +
-      g(330, 236, 1.36, FIG.M + `<path d="M-18,-95 L18,-95 L18,-91 L-18,-91 Z"/>`) + stk('M342,150 L368,96', 4) + fig('M', 420, 236, 110, { flip: true }) + fig('MK', 510, 232, 100, { flip: true, c: MID }),
+      g(330, 236, 1.36, FIG.M + `<path d="M-18,-95 L18,-95 L18,-91 L-18,-91 Z"/>`) + musketLine(342, 150, 368, 96, { w: 3.6 }) + fig('M', 420, 236, 110, { flip: true }) + fig('MK', 510, 232, 100, { flip: true, c: MID }),
       'Beausoleil, a big man in a wide hat, talking with Pierre at the hidden camp on the Petitcodiac River'),
     p251: () => frame(SKY.grey, water(190, ['#6F7E80', '#9AAAAC']) + rw('S', [380, 440, 500, 560], 236, 80, { c: MID }) + dsW('dyke', `<path d="M0,250 L0,150 L300,150 L360,250 Z" fill="#5E6B4A"/><path d="M0,150 L300,150" stroke="${GRASS2}" stroke-width="6"/>`) +
-      rw('LIE', [70, 150, 230], 150, 70) + stk('M100,140 L170,146 M180,140 L250,146 M260,140 L330,150', 3) + puff(330, 146, 0.6) + puff(250, 138, 0.5),
+      rw('LIE', [70, 150, 230], 150, 70) + musketLine(100, 140, 170, 146, { w: 2.8 }) + musketLine(180, 140, 250, 146, { w: 2.8 }) + musketLine(260, 140, 330, 150, { w: 2.8 }) + puff(330, 146, 0.6) + puff(250, 138, 0.5),
       'Acadian fighters lying on top of a dyke, firing at soldiers wading through the marsh below'),
-    p254: () => frame(SKY.grey, `<path d="M0,250 L0,170 L600,170 L600,250 Z" fill="#5E6B4A"/><path d="M0,170 L600,170" stroke="${GRASS2}" stroke-width="6"/>` + g(260, 172, 1.3, FIG.M) + stk('M268,70 L350,40', 6) + fig('S', 400, 176, 120, { flip: true }) + stk('M388,90 L330,110', 3) +
+    p254: () => frame(SKY.grey, `<path d="M0,250 L0,170 L600,170 L600,250 Z" fill="#5E6B4A"/><path d="M0,170 L600,170" stroke="${GRASS2}" stroke-width="6"/>` + g(260, 172, 1.3, FIG.M) + musketLine(350, 40, 268, 70, { w: 4.6, hands: [0.92] }) + fig('S', 400, 176, 120, { flip: true }) + musketLine(388, 90, 330, 110, { w: 3.2, bayonet: true, hands: [0.12] }) +
       g(480, 230, 1.1, FIG.LIE, { c: MID }) + fig('M', 140, 174, 110) + fig('M', 80, 176, 104, { c: MID }),
       'Pierre swinging his musket like a club in a hand-to-hand fight on top of the dyke'),
     p252: () => frame(SKY.fog, water(150, SEA.grey) + ship(450, 180, 1.2, { sail: '#C9CFCF' }) + `<rect x="330" y="0" width="270" height="250" fill="#DCE1DF" opacity="0.55"/>` + schooner(180, 206, 1.1) + puff(260, 176, 0.7) + puff(360, 150, 0.9) + stk('M290,214 l6,-14 l6,14', 2.5, '#DDE5E8'),
@@ -3232,9 +3253,9 @@ const ART = (() => {
   const hatchet = (...a) => dsW('hatchet', hatchet__(...a));
   const hatchet__ = (x, y) => stk(`M${x},${y} L${x - 6},${y - 26}`, 3, '#5A4636') + `<path d="M${x - 9},${y - 26} L${x + 3},${y - 30} L${x + 1},${y - 20} Z" fill="#8A8F92"/>`;
   const moose = (...a) => dsW('moose', moose__(...a));
-  const moose__ = (x, y, s = 1, o = {}) => g(x, y, s, MOOSE_SVG, o);
+  const moose__ = (x, y, s = 1, o = {}) => g(x, y, s, `<g fill="${K('#4A382C', o.c)}" stroke="${K('#4A382C', o.c)}">` + MOOSE_SVG + '</g>', o);
   const caribou = (...a) => dsW('caribou', caribou__(...a));
-  const caribou__ = (x, y, s = 1, o = {}) => g(x, y, s, `<path d="M-30,-30 L18,-32 Q28,-32 30,-26 L40,-34 L44,-30 L34,-20 L22,-16 L22,0 L17,0 L15,-14 L-20,-14 L-22,0 L-27,0 L-27,-16 Q-34,-20 -30,-30 Z"/><path d="M40,-34 Q36,-50 28,-56 M40,-34 Q46,-50 54,-54 M34,-46 L28,-44 M46,-46 L52,-42" stroke-width="2" fill="none"/>`, o);
+  const caribou__ = (x, y, s = 1, o = {}) => g(x, y, s, `<path d="M-30,-30 L18,-32 Q28,-32 30,-26 L40,-34 L44,-30 L34,-20 L22,-16 L22,0 L17,0 L15,-14 L-20,-14 L-22,0 L-27,0 L-27,-16 Q-34,-20 -30,-30 Z" fill="${K('#8A6F55', o.c)}"/><path d="M22,-31 Q30,-30 30,-26 L34,-20 L22,-16 Z" fill="${K('#D9CFBC', o.c)}"/><path d="M40,-34 Q36,-50 28,-56 M40,-34 Q46,-50 54,-54 M34,-46 L28,-44 M46,-46 L52,-42" stroke="${K('#CFC2A6', o.c)}" stroke-width="2" fill="none"/>`, o);
   const ice = (...a) => dsW('ice', ice__(...a));
   const ice__ = (y, c = '#DCE6EA') => `<rect x="0" y="${y}" width="600" height="${250 - y}" fill="${c}"/>` + stk(`M30,${y + 12} L140,${y + 14} M200,${y + 26} L330,${y + 22} M400,${y + 10} L560,${y + 14}`, 1.2, '#B9C8CF');
   const sled = (...a) => dsW('sled', sled__(...a));
@@ -3242,7 +3263,7 @@ const ART = (() => {
   const paper = (...a) => dsW('paper', paper__(...a));
   const paper__ = (x, y, s = 1) => `<rect x="${x - 10 * s}" y="${y - 13 * s}" width="${20 * s}" height="${26 * s}" fill="${PAPER}"/>` + stk(`M${x - 6 * s},${y - 6 * s} L${x + 6 * s},${y - 6 * s} M${x - 6 * s},${y} L${x + 6 * s},${y} M${x - 6 * s},${y + 6 * s} L${x + 4 * s},${y + 6 * s}`, 1, '#8C8272');
   const stockade = (...a) => dsW('stockade', stockade__(...a));
-  const stockade__ = (x0, x1, y, h = 26, c = INK) => stk(Array.from({ length: Math.floor((x1 - x0) / 7) }, (_, i) => `M${x0 + i * 7},${y} l0,-${h}`).join(' '), 4, c);
+  const stockade__ = (x0, x1, y, h = 26, c = INK) => stk(Array.from({ length: Math.floor((x1 - x0) / 7) }, (_, i) => `M${x0 + i * 7},${y} l0,-${h}`).join(' '), 4, c === INK ? K('#5E4A38') : c);
   const cliffs = (c = '#8E3B2C', y = 150) => `<path d="M380,${y} L420,${y - 52} L560,${y - 60} L600,${y - 54} L600,${y} Z" fill="${c}"/><path d="M420,${y - 52} L560,${y - 60} L600,${y - 54} L600,${y - 46} L560,${y - 52} L420,${y - 44} Z" fill="${GRASS2}"/>`;
   const bark = (...a) => dsW('bark', bark__(...a));
   const bark__ = (x, y, s = 1, c = '#3A2E26') => `<path d="M${x - 22 * s},${y} Q${x},${y - 30 * s} ${x + 22 * s},${y} Z" fill="${c}"/>`;
@@ -3250,7 +3271,8 @@ const ART = (() => {
   const camp__ = (xs, y, s = 0.8, c) => xs.map((x, i) => wikuom(x, y + (i % 2) * 4, s * (0.85 + (i % 3) * 0.1), { c: c || (i % 2 ? MID : INK) })).join('');
   const crowd = (x, y, n, h = 60, c = MID) => Array.from({ length: n }, (_, i) => fig(['W', 'M', 'W', 'M', 'AMU'][i % 5], x + i * 22, y + (i % 3) * 3, h * (0.8 + (i % 4) * 0.08), { c, flip: i % 2 === 1, spec: i % 5 === 4 ? { mik: 0 } : {} })).join('');
   const canoeW = (...a) => dsW('canoeW', canoeW__(...a));
-  const canoeW__ = (x, y, s, n = 2, c = INK) => canoe(x, y, s, { c }) + Array.from({ length: n }, (_, i) => `<circle cx="${x - 18 * s + i * (36 * s / Math.max(1, n - 1))}" cy="${y - 14 * s}" r="${5 * s}" fill="${c}"/><rect x="${x - 22 * s + i * (36 * s / Math.max(1, n - 1))}" y="${y - 10 * s}" width="${8 * s}" height="${8 * s}" fill="${c}"/>`).join('');
+  const canoeW__ = (x, y, s, n = 2, c = INK) => canoe(x, y, s, { c }) + Array.from({ length: n }, (_, i) => { const px = x - 18 * s + i * (36 * s / Math.max(1, n - 1));
+    return `<rect x="${px - 4 * s}" y="${y - 10 * s}" width="${8 * s}" height="${8 * s}" rx="${2 * s}" fill="${K(i % 2 ? '#7A5A40' : '#5E6B58', c)}"/><circle cx="${px}" cy="${y - 14 * s}" r="${5 * s}" fill="${K('#B5855F', c)}"/><path d="M${px - 5 * s},${y - 15 * s} Q${px},${y - 22 * s} ${px + 5 * s},${y - 15 * s} Z" fill="${K('#2A2019', c)}"/>`; }).join('');
   const hill = (c, y, dip = 20) => `<path d="M0,250 L0,${y} Q150,${y - dip} 300,${y - 4} T600,${y} L600,250 Z" fill="${c}"/>`;
   const snowfield = (...a) => dsW('snowfield', snowfield__(...a));
   const snowfield__ = (y = 180) => gr(y, '#E4ECEF', 6) + stk(`M60,${y + 20} q20,-4 40,0 M300,${y + 30} q30,-5 60,0 M480,${y + 16} q18,-3 36,0`, 1.4, '#C6D3D9');
