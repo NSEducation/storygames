@@ -1760,8 +1760,12 @@ const ART = (() => {
     const musket = () => LN([[14.6, -50], [14.6, -112]], T('#5A3E2A'), 2.6) + LN([[14.6, -106], [14.6, -128]], T('#8E9499'), 1.4) + LN([[14.6, -128], [14.6, -139]], T('#D5DADD'), 0.9);
     const belts = (L) => (L.outfit === 'coat' && L.musket ? LN([[-8.6, -77.5], [8.4, -52]], T('#E8E2D2'), 1.7) + LN([[8.6, -77.5], [-8.4, -52]], T('#E8E2D2'), 1.7) : '') +
       (L.sash ? LN([[-9, -77], [9.5, -52]], T('#8A1F24'), 2.6) + C(-4, -66, 1, T('#E8D9A8')) : '');
+    // a musket held level, bayonet forward (scene 216), and an officer's arm reaching out to someone's shoulder
+    const levelled = () => LN([[-11, -55.5], [44, -62.5]], T('#5A3E2A'), 2.6) + LN([[38, -61.7], [60, -64.5]], T('#8E9499'), 1.4) + LN([[60, -64.5], [72, -66]], T('#C4CACE'), 1.1);
     Object.assign(W1POSE, {
-      S: (L) => standing(L, L.musket ? { prop: belts(L) + musket(), armN: bent(L, false, 13.4, -62, 14.8, -71) } : { prop: belts(L) }),
+      S: (L) => standing(L, L.musket && L.level ? { prop: belts(L) + levelled(), armF: bent(L, true, -13.5, -63, -5, -56.5), armN: bent(L, false, 13.5, -65, 22, -59.8), after: C(-2.6, -56.6, 2.1, L.skin) }
+        : L.reach ? { prop: belts(L), armN: bent(L, false, 21, -71, 34, -75) }
+        : L.musket ? { prop: belts(L) + musket(), armN: bent(L, false, 13.4, -62, 14.8, -71) } : { prop: belts(L) }),
       QALS: (L) => standing(L, { prop: LN([[14.4, -8], [14.4, -124]], T('#6B4A2E'), 1.9) + LN([[14.4, -124], [14.4, -137]], T('#C9CED2'), 1) + LN([[11.6, -134], [14.4, -125], [17.2, -134]], T('#C9CED2'), 0.9),
         armN: bent(L, false, 13.4, -62, 14.6, -72) }),
       QALB: (L) => standing(L, { armF: `<path d="M-17,-108 Q-30,-68 -17,-30" stroke="${T('#6B4A2E')}" stroke-width="2.2" fill="none"/>` + LN([[-17, -108], [-17, -30]], T('#D9CBA8'), 0.6) + bent(L, true, -14, -66, -19, -68) }),
@@ -2790,7 +2794,7 @@ const ART = (() => {
     // ---- the march ----
     p215: () => frame(SKY.grey, church(90, 150, 0.7, { c: MID }) + pick(0, 200, 172, 20, MID) + gr(196) + rw('M', [220, 262, 304, 346, 388, 430], 232, 92) + rw('M', [240, 284, 326, 368, 410], 240, 96) + fig('S', 170, 238, 112) + fig('S', 490, 238, 112, { flip: true }) + fig('S', 540, 232, 100, { flip: true }),
       'The young men lined up on the road between soldiers with fixed bayonets'),
-    p216: () => frame(SKY.grey, gr(200) + rw('M', [330, 380, 430, 480, 530], 240, 112) + fig('S', 120, 240, 120) + fig('S', 190, 240, 120) + stk('M134,170 L300,176 M204,166 L310,164', 3.5) + fig('M', 268, 240, 118) + stk('M276,150 L318,156', 4),
+    p216: () => frame(SKY.grey, gr(200) + rw('M', [302, 348, 394, 440, 486], 240, 112) + fig('S', 76, 240, 120, { spec: { L: { level: 1 } } }) + fig('S', 194, 240, 120, { spec: { L: { level: 1 } } }) + fig('S', 534, 240, 118, { flip: true, spec: { officer: 1, L: { reach: 1 } } }),
       'Soldiers lowering their bayonets toward the young men as the colonel pushes one of them forward'),
     p217: () => frame(SKY.grey, water(120, SEA.grey) + ship(520, 140, 0.3, { furled: true, c: MID }) + gr(170) + `<path d="M200,250 Q260,200 420,172 L460,172 Q340,206 340,250 Z" fill="#8C8172"/>` + rw('M', [396, 372, 344, 314], 196, 44, { c: MID }) + rw('M', [300, 280], 226, 80) + fig('KNEEL', 150, 236, 80) + fig('KNEEL', 100, 240, 84) + fig('KNEEL', 470, 230, 76, { flip: true }) + fig('RUN', 410, 240, 84),
       'The young men marching to the shore while their mothers and sisters kneel and sing along the road'),
@@ -15358,6 +15362,20 @@ const CHAPTERS29 = {};
     return out;
   };
   window.__quizT = { ON, T, mins, ffScore, boxScore, PRIV_MORE };
+})();
+// ================= CONTINUE FROM THE MAIN PAGE (1 Dec 2026) =================
+// The main page's "Continue your story" button opens this game with ?continue=<character>.
+// If that character's story is in progress on this device, go straight back to the page the
+// student stopped on (the same thing the start page's own Continue button does). If it is
+// not, the start page simply shows. The ?continue part is taken out of the address.
+(() => {
+  try {
+    const m = /[?&]continue=([a-z0-9_-]+)/i.exec(location.search); if (!m) return;
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* the address stays as it is */ }
+    if (typeof placeResume !== 'function' || typeof placeLive !== 'function' || typeof HEROES === 'undefined') return;
+    const k = HEROES[m[1]] ? m[1] : (typeof placeNewest === 'function' && typeof placeAll === 'function' ? placeNewest(placeAll()) : '');
+    if (k && placeLive(k)) placeResume(k);
+  } catch (e) { /* the start page is already showing */ }
 })();
 </script>
 </body>
