@@ -15420,6 +15420,46 @@ const CHAPTERS29 = {};
     window.__faces = { MOOD };
   } catch (e) { /* the pictures draw as before */ }
 })();
+// ================= ABOITEAU BUILD GUIDE, A PDF IN THE ART IDEAS (2 Dec 2026) =================
+// Mark's 11-page picture guide, "Build an Acadian aboiteau", goes with the Model idea in Show Ideas
+// Through Art. It is a second way to build the model (a plastic wall and waterproof tape, no clay),
+// so the words say that. The file sits beside this page: aboiteau-build-guide.pdf.
+(() => {
+  try {
+    const PDF = 'aboiteau-build-guide.pdf';
+    if (!document.getElementById('abocss')) {
+      const st = document.createElement('style'); st.id = 'abocss';
+      st.textContent = '.abopdf { display: inline-block; margin: 0.5rem 0 0 0; font-size: 0.85rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.95rem; text-decoration: none; line-height: 1.35; }' +
+        ' .abopdf:hover { border-color: var(--sea); } .abobox .abopdf { margin: 0.2rem 0 0; font-size: 1rem; font-weight: 700; padding: 0.55rem 1.1rem; }' +
+        ' @media print { .abopdf { border: 0; padding: 0; } .abopdf::after { content: " (nseducation.github.io/storygames/day-the-soldiers-came/aboiteau-build-guide.pdf)"; font-weight: 400; } }';
+      document.head.appendChild(st);
+    }
+    const link = (text) => el('a', { class: 'abopdf', href: PDF, target: '_blank', rel: 'noopener', text, onclick: (e) => e.stopPropagation() });
+    const page0 = artPage;
+    artPage = function (back) {
+      const r = page0(back);
+      try {
+        const row = [].slice.call(sheet.querySelectorAll('.arttable .artrow')).find((tr) => { const m = tr.querySelector('.artm'); return m && m.textContent.trim() === 'Model'; });
+        const how = row && row.querySelector('button.gbtn');
+        if (how && !row.querySelector('.abopdf')) { how.insertAdjacentElement('afterend', link('📄 Picture guide (PDF)')); how.insertAdjacentText('afterend', ' '); }
+      } catch (e) { /* the page is as before */ }
+      return r;
+    };
+    const guide0 = artGuide;
+    artGuide = function (key) {
+      const r = guide0(key);
+      try {
+        const what = key === 'Model' && sheet.querySelector('section.fact');
+        if (what && !sheet.querySelector('.abobox')) what.insertAdjacentElement('afterend', el('section', { class: 'note abobox' }, [
+          el('h2', { class: 'readable', text: '📄 Picture guide: Build an Acadian aboiteau' }),
+          el('p', { class: 'readable', text: 'This guide shows a second way to build the model, with a picture for every step. It uses a plastic basin, a plastic tube, a lid and waterproof tape, and no clay. It has 11 pages. You can follow it on the screen or print it.' }),
+          el('p', {}, [link('📄 Open the picture guide (PDF)')]),
+        ]));
+      } catch (e) { /* the guide is as before */ }
+      return r;
+    };
+  } catch (e) { /* the art ideas work as before */ }
+})();
 </script>
 </body>
 </html>
