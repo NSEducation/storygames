@@ -6958,7 +6958,7 @@ function startForest(id) {
       el('p', { class: 'the-end', text: title }),
       ...lines.map((t) => el('p', { class: 'readable', text: t })),
       el('section', { class: 'fact' }, [el('h2', { text: `Score: ${score}` }), el('p', { text: `Items ${got.length} × 100  +  health ${hp}${escaped ? `  +  escape 300  +  time bonus ${timeBonus}` : ''}${relaxed ? ', then × 0.8 for relaxed mode' : ''}` })]),
-      lbBox,
+      ...(CLASS_SAVE_ON ? [lbBox] : []),
       el('div', { class: 'row' }, [el('button', { class: 'primary', type: 'button', text: 'Back to the story', onclick: () => render(current) })]),
     ]);
     undoBtn.hidden = true;
@@ -8940,9 +8940,9 @@ function gForestRun(box, win) {
           el('p', { text: n < 3 ? 'For three stars: fill your basket, trip no more than once, and be home before dark.' : 'Three stars. You know these woods.' }),
         ]),
         ...(fk ? [el('section', { class: 'note' }, [el('h2', { text: `${fk[0]} Did you know? ${fk[1]}` }), el('p', { text: fk[3] })])] : []),
-        el('section', { class: 'riddle' }, CLOUD_ME
+        ...(!CLASS_SAVE_ON ? [] : [el('section', { class: 'riddle' }, CLOUD_ME
           ? [el('h2', { text: `🏆 Saved for ${CLOUD_ME.name}` }), el('p', { class: 'hint', text: `Your best trail score is ${best}. It can take up to 5 minutes to show on the class leaderboard.` }), el('button', { class: 'gamebtn secret', type: 'button', text: '🏆 See the class leaderboard', onclick: () => cloudBoard(again) })]
-          : [el('h2', { text: '🏆 Want this score on the class leaderboard?' }), el('p', { class: 'hint', text: `Your best trail score on this Chromebook is ${best}. Sign in on the start page with your animal, and it will be added.` }), el('button', { class: 'gamebtn secret', type: 'button', text: '🏆 See the class leaderboard', onclick: () => cloudBoard(again) })]),
+          : [el('h2', { text: '🏆 Want this score on the class leaderboard?' }), el('p', { class: 'hint', text: `Your best trail score on this Chromebook is ${best}. Sign in on the start page with your animal, and it will be added.` }), el('button', { class: 'gamebtn secret', type: 'button', text: '🏆 See the class leaderboard', onclick: () => cloudBoard(again) })])]),
         timeUp()
           ? el('p', { class: 'gtline out', text: typeof GT_DONE === 'string' ? GT_DONE : '' })
           : el('div', { class: 'row' }, [el('button', { class: 'primary', type: 'button', text: '▶ Run this trail again', onclick: () => play(C) }), el('button', { class: 'secondary', type: 'button', text: '🌲 Choose a different trail', onclick: () => menu() })]),
@@ -10896,6 +10896,7 @@ function artGuide(key) {
       el('h1', { text: `How to make ${name}` }),
       el('div', { class: 'gchips' }, [el('span', { class: 'gchip', text: '⏱️ ' + gd.time }), el('span', { class: 'gchip', text: '👤 ' + gd.who }), el('span', { class: 'gchip', text: '💻 Digital option' })]),
     ])]),
+    proposalLine(),
     el('section', { class: 'fact' }, [el('h2', { class: 'readable', text: '🎯 What you’ll make' }), el('p', { class: 'readable', text: it.idea })]),
     el('section', { class: 'note' }, [
       el('h2', { class: 'readable', text: '🧠 Before you start, think about:' }),
@@ -10946,6 +10947,7 @@ function artPage(back) {
       el('button', { class: 'secondary', type: 'button', text: '🖨️ Print', onclick: () => window.print() }),
     ]),
     el('h1', { text: 'Show Ideas Through Art' }),
+    proposalLine(),
     el('p', { class: 'readable', text: 'Choose one project to show what you learned from the story. Tap any project to open a step-by-step guide with tips. Bring the supplies you need, and be ready to explain your work.' }),
     el('section', { class: 'note' }, [
       el('h2', { class: 'readable', text: 'When you share your project, explain:' }),
@@ -11218,6 +11220,7 @@ function mikmawKitchen() {
     ]),
     el('div', { class: 'kpic' }, [(() => { const d = el('div'); d.innerHTML = MIKMAW_SVG; return d.firstChild; })()]),
     el('h1', { text: 'The Kitchen' }),
+    proposalLine(),
     el('p', { class: 'readable', text: 'During the First World War, food was a weapon too. Families in Canada were asked to save butter, eggs, sugar, meat and wheat, so that more could be shipped to the soldiers and the Allies. At the front, soldiers lived on tinned beef, hard biscuits, jam and tea. Here you can cook from both sides of the ocean: recipes from a home kitchen of the time, and meals made from a soldier’s rations.' }),
     el('p', { class: 'readable', text: 'War cake was often baked to mail overseas, because it kept for weeks. Army biscuits were so hard that soldiers soaked them in tea. Taste both, and think about eating the second one every day.' }),
     el('section', { class: 'content-note' }, [el('p', { class: 'readable', text: 'A note before you cook: these are simple classroom versions written for this game, not family recipes. Many families have their own versions of war cake, sometimes called boiled raisin cake.' })]),
@@ -11342,6 +11345,7 @@ function recipePage(id, back, ver) {
     el('h1', { text: r.fr }),
     el('p', { class: 'where', text: r.sayLine ? `${r.name === r.fr ? '' : r.name + ' · '}${r.sayLine}` : `${r.name} · say it: ${r.say}` }),
     el('p', { class: 'chips' }, [el('span', { text: `⏱ ${r.time}` }), el('span', { text: `🍽 Makes ${r.yields}` }), el('span', { text: heatText }), ...(r.season ? [el('span', { class: 'growchip', text: `🍂 In season: ${r.season}` })] : [])]),
+    proposalLine(),
     ...freeParts(id, back, ver, V),
     el('section', { class: 'fact' }, [el('h2', { class: 'readable', text: 'History bite' }), el('p', { class: 'readable', text: r.story })]),
     ...(herbKeys.length ? [el('section', { class: 'grow' }, [
@@ -11652,6 +11656,7 @@ function goHub() { try { window.location.href = HUB_URL; } catch (e) { window.op
 // ================= CLASS SAVE AND LEADERBOARD =================
 // Progress is sent to Mark's Google Form and read back from its published sheet.
 // Students sign in with a nickname and a 4-digit PIN. No accounts.
+const CLASS_SAVE_ON = false;   // 3 Dec 2026: no sign-in, no leaderboard, nothing sent. See NO SIGN-IN, NO LEADERBOARD at the end of this script.
 const CLOUD = {
   form: 'https://docs.google.com/forms/d/e/1FAIpQLSfJTlEvn5iTFWJOfIb06U0bk22jlqqV0a9P7mf8gT0jaxXtug/formResponse',
   e: { player: 'entry.143531475', name: 'entry.512553976', kind: 'entry.268120674', data: 'entry.2072822028' },
@@ -11678,6 +11683,7 @@ const NICK_ANIMALS = ["Moose", "Beaver", "Black Bear", "Grizzly Bear", "Polar Be
 const NICK_OK = (n) => NICK_ANIMALS.includes(n);
 const cloudName = (s) => String(s || '').replace(/[^\p{L}\p{N} ’'\-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 32);
 if (CLOUD_ME && (!NICK_OK(CLOUD_ME.name || '') || !CLOUD_ME.real)) CLOUD_ME = null;
+if (!CLASS_SAVE_ON) CLOUD_ME = null;
 
 // ---- what counts ----
 function cloudStats() {
@@ -12025,7 +12031,7 @@ function foldCover() {
 // ---- hook into the game ----
 (function () {
   const baseCover = cover, baseHome = homePage, baseRender = render;
-  const addPanel = () => { const c = document.querySelector('.cover'); if (c && !document.querySelector('.cloudbox')) c.after(cloudPanel()); };
+  const addPanel = () => { const c = document.querySelector('.cover'); if (CLASS_SAVE_ON && c && !document.querySelector('.cloudbox')) c.after(cloudPanel()); };
   cover = function () { const r = baseCover.apply(this, arguments); foldCover(); return r; };
   homePage = function () { const r = baseHome.apply(this, arguments); addPanel(); return r; };
   render = function (id) {
@@ -12040,7 +12046,7 @@ function foldCover() {
       const box = el('section', { class: 'riddle noprint' }, CLOUD_ME
         ? [el('h2', { text: `🏆 Saved for ${CLOUD_ME.name}` }), el('p', { class: 'hint', text: 'This ending and your clues are on the class list.' }), el('button', { class: 'secondary', type: 'button', text: 'See the class leaderboard', onclick: () => cloudBoard(() => render(id)) })]
         : [el('h2', { text: '🏆 Want this on the class leaderboard?' }), el('p', { class: 'hint', text: 'Sign in on the start page with your animal and PIN. Everything you have found on this Chromebook will be added.' }), el('button', { class: 'secondary', type: 'button', text: 'Go to the start page', onclick: homePage })]);
-      if (rs) rs.after(box);
+      if (rs && CLASS_SAVE_ON) rs.after(box);
     } else cloudSend(false);
     return r;
   };
@@ -12927,7 +12933,7 @@ const ROLES29 = {
     if (anchor && anchor.parentNode === q.parentNode && anchor.nextElementSibling !== q) anchor.after(q);
     if (!ON) return;
     const told = signedIn(), key = runN + '|' + id;
-    q.querySelectorAll('p.kind').forEach((p) => { if (p.textContent.indexOf(OLD) > -1) p.textContent = p.textContent.replace(OLD, told ? 'Your teacher can see the score from your first try. Other students cannot.' : 'You are not signed in, so your score is not saved.'); });
+    q.querySelectorAll('p.kind').forEach((p) => { if (p.textContent.indexOf(OLD) > -1) p.textContent = p.textContent.replace(OLD, told ? 'Your teacher can see the score from your first try. Other students cannot.' : (CLASS_SAVE_ON ? 'You are not signed in, so your score is not saved.' : OLD)); });
     const body = q.querySelector('.quizbody'); if (!body || typeof MutationObserver === 'undefined') return;
     new MutationObserver(() => {
       const res = body.querySelector('p.quizq'); const m = res && /^You got (\d+) of (\d+)\.$/.exec(res.textContent.trim());
@@ -12975,6 +12981,46 @@ const ROLES29 = {
       return before(v);
     };
   } catch (e) { /* sound works as before */ }
+})();
+// ================= PROJECT PROPOSAL SHEET ON THE ART AND KITCHEN PAGES (3 Dec 2026) =================
+// A link to the "Social Studies Project Proposal", the Google Doc students use to plan an art project or a recipe.
+// It is drawn on Show Ideas Through Art, each how-to guide, the Kitchen pages and each recipe (look for proposalLine()
+// in artPage, artGuide, kitchenHome, mikmawKitchen and recipePage). It opens in a new tab and is left off printed pages.
+function proposalLine() {
+  const DOC = 'https://docs.google.com/document/d/1Q-datCh2jGHzaahQ5dX1s-9ZkXxn3tOg16lqyx89zA8/edit?usp=sharing';
+  try {
+    if (!document.getElementById('propcss')) {
+      const st = document.createElement('style'); st.id = 'propcss';
+      st.textContent = '.propline { margin: 0.35rem 0 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--muted); } .proplink { display: inline-block; margin-right: 0.6rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.95rem; text-decoration: none; font-weight: 700; } .proplink:hover, .proplink:focus-visible { border-color: var(--sea); } @media print { .propline { display: none !important; } }';
+      document.head.appendChild(st);
+    }
+  } catch (e) { /* the link still works without its style */ }
+  return el('p', { class: 'propline noprint' }, [
+    el('a', { class: 'proplink', href: DOC, target: '_blank', rel: 'noopener', text: '📝 Project proposal sheet (Google Doc)' }),
+    el('span', { text: 'Use it to plan your project.' }),
+  ]);
+}
+// ================= NO SIGN-IN, NO LEADERBOARD (3 Dec 2026) =================
+// The site is shared with other teachers, and progress is assessed with printed handouts. So nobody signs in,
+// nothing about a student is sent anywhere, and the class leaderboard is not shown. Each student's place is still
+// kept on the Chromebook they are using. The sign-in and leaderboard code is still in this file, switched off by
+// CLASS_SAVE_ON (set just above "const CLOUD"). To bring it back for one school, set CLASS_SAVE_ON to true.
+(() => {
+  if (typeof CLASS_SAVE_ON !== 'undefined' && CLASS_SAVE_ON) return;
+  try {
+    CLOUD_ME = null;
+    cloudSetMe = function () { CLOUD_ME = null; };
+    cloudSend = function () {};
+    cloudPrivate = function () {};
+    cloudPull = function () { return Promise.resolve(0); };
+    cloudBoard = function (back) { try { (typeof back === 'function' ? back : homePage)(); } catch (e) { /* stay on this page */ } };
+  } catch (e) { /* an older build without sign-in */ }
+  // belt and braces: nothing is sent to the old Google Forms, and the old class sheet is never read
+  try {
+    const OLD = /^https:\/\/docs\.google\.com\/(forms|spreadsheets)\//;
+    const f0 = window.fetch;
+    if (f0) window.fetch = function (u) { let url = ''; try { url = String((u && u.url) || u); } catch (e) { /* not a string */ } if (OLD.test(url)) return Promise.reject(new Error('class save is off')); return f0.apply(this, arguments); };
+  } catch (e) { /* as before */ }
 })();
 </script>
 </body>
