@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growing Futures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700;900&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: the plant's life reads top to bottom as five feeding rows; the hero photo and
+     title carry the personality, everything below stays quiet on a painted-block-wall ground. */
+  --wall: #f1f4ed;        /* classroom block wall */
+  --card: #ffffff;
+  --ink: #15281b;         /* deep tomato-leaf green */
+  --ink-soft: #4a5d4f;
+  --leaf: #2b6a3d;
+  --on-leaf: #ffffff;
+  --leaf-tint: #dde8d6;
+  --blossom: #f2c41c;     /* tomato flower */
+  --on-blossom: #2a2408;
+  --fruit: #c2402d;       /* ripe tomato, also the caution colour */
+  --seed: #a67a41;
+  --rule: #cad5c4;
+  --bottle: #171a17;
+  --bottle-edge: #171a17;
+  --font-display: "Besley", "Rockwell", Georgia, serif;
+  --font-body: "Lexend", Verdana, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --wall: #101a13; --card: #18261c; --ink: #e8f0e3; --ink-soft: #a9baa9;
+    --leaf: #86c493; --on-leaf: #0f1a13; --leaf-tint: #213427;
+    --blossom: #f2c41c; --on-blossom: #2a2408; --fruit: #ee7b66; --seed: #c79a5d;
+    --rule: #2f4335; --bottle: #070907; --bottle-edge: #62735f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --wall: #101a13; --card: #18261c; --ink: #e8f0e3; --ink-soft: #a9baa9;
+  --leaf: #86c493; --on-leaf: #0f1a13; --leaf-tint: #213427;
+  --blossom: #f2c41c; --on-blossom: #2a2408; --fruit: #ee7b66; --seed: #c79a5d;
+  --rule: #2f4335; --bottle: #070907; --bottle-edge: #62735f;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--wall); color: var(--ink);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.6; font-weight: 400;
+}
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--leaf); text-underline-offset: 0.18em; }
+a:focus-visible, input:focus-visible { outline: 3px solid var(--blossom); outline-offset: 3px; }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.125rem; }
+.prose { max-width: 38rem; }
+.soft { color: var(--ink-soft); }
+.small { font-size: 0.875rem; }
+
+/* ---------- hero ---------- */
+.hero { display: grid; gap: 1.75rem; padding: 2.25rem 0 2.5rem; }
+.hero h1 {
+  font-weight: 900; font-size: clamp(3.2rem, 16vw, 6rem);
+  line-height: 0.9; letter-spacing: -0.025em;
+}
+.hero h1 span { display: block; }
+.lede { font-size: 1.25rem; line-height: 1.45; font-weight: 300; margin-top: 1.25rem; max-width: 24rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 1.5rem; }
+.btn {
+  display: inline-block; background: var(--leaf); color: var(--on-leaf);
+  font-weight: 500; text-decoration: none; padding: 0.7rem 1.2rem; border-radius: 999px;
+}
+.hero figure { margin: 0; }
+.hero img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 4.5rem 0.375rem 4.5rem 0.375rem;   /* leaf-shaped frame */
+}
+.hero figcaption { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.6rem; }
+@media (min-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: end; padding: 3.5rem 0 4rem; }
+  .hero h1 { font-size: clamp(3.4rem, 7.6vw, 5.75rem); }
+  .hero img { border-radius: 7rem 0.5rem 7rem 0.5rem; }
+}
+
+/* ---------- sections ---------- */
+.band { padding: 2.5rem 0; border-top: 2px solid var(--rule); }
+.band > h2 { font-weight: 900; font-size: clamp(1.9rem, 6.5vw, 2.75rem); line-height: 1.05; letter-spacing: -0.015em; }
+.band > h2 + p { margin-top: 0.9rem; font-size: 1.0625rem; }
+.block { margin-top: 2.75rem; }
+.block > h3 { font-weight: 700; font-size: 1.5rem; line-height: 1.15; }
+.block > h3 + p { margin-top: 0.6rem; }
+
+/* ---------- feeding table ---------- */
+.feed { width: 100%; border-collapse: separate; border-spacing: 0 0.5rem; margin-top: 1.25rem; }
+.feed th, .feed td { text-align: left; font-weight: 400; vertical-align: top; }
+.feed thead th { padding: 0 0.75rem 0.15rem; vertical-align: bottom; font-size: 0.9375rem; font-weight: 500; }
+.feed thead .npk-n { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.colhead { display: flex; gap: 0.5rem; align-items: flex-end; }
+.feed tbody th, .feed tbody td { background: var(--card); padding: 0.9rem 0.75rem; }
+.feed tbody th { width: 35%; border-radius: 0.5rem 0 0 0.5rem; padding-left: 0.9rem; }
+.feed tbody td:last-child { border-radius: 0 0.5rem 0.5rem 0; }
+.st { display: flex; gap: 0.75rem; align-items: flex-start; }
+.plant { width: 3.25rem; height: 3.8rem; flex: none; }
+.pl-rim { fill: none; stroke: var(--rule); stroke-width: 2.5; stroke-linecap: round; }
+.pl-stem { fill: none; stroke: var(--leaf); stroke-width: 2.5; stroke-linecap: round; }
+.pl-leaf { fill: var(--leaf); }
+.pl-seed { fill: var(--seed); }
+.pl-flower { fill: var(--blossom); }
+.pl-fruit { fill: var(--fruit); }
+.stn { display: block; font-size: 0.8125rem; color: var(--ink-soft); }
+.stname { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.3125rem; line-height: 1.15; }
+.stwhen { display: block; font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); margin-top: 0.3rem; max-width: 22rem; }
+.bt { width: 0.8rem; height: 1.76rem; flex: none; }
+.lab { display: none; }
+.amt { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
+.ml { display: block; font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.none .amt { font-family: var(--font-body); font-weight: 400; font-size: 0.9375rem; color: var(--ink-soft); }
+.chg {
+  display: inline-block; background: var(--blossom); color: var(--on-blossom);
+  font-size: 0.75rem; font-weight: 600; line-height: 1; padding: 0.2rem 0.45rem; border-radius: 999px; margin-right: 0.3rem;
+}
+.key { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--ink-soft); }
+
+@media (max-width: 59.99rem) {
+  .feed, .feed tbody, .feed tr, .feed tbody th, .feed tbody td { display: block; }
+  .feed thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .feed tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.75rem; }
+  .feed tr { background: var(--card); border-radius: 0.5rem; padding-bottom: 0.35rem; }
+  .feed tbody th { width: auto; background: none; border-radius: 0; padding: 0.9rem 0.9rem 0.8rem; }
+  .feed tbody td {
+    background: none; border-radius: 0; border-top: 1px solid var(--rule); padding: 0.6rem 0.9rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: center;
+  }
+  .feed tbody td:last-child { border-radius: 0; }
+  .feed tbody td.none { display: none; }
+  .lab { display: flex; gap: 0.6rem; align-items: center; grid-row: 1 / span 2; font-weight: 500; }
+  .amt { text-align: right; font-size: 1.3125rem; }
+  .ml { text-align: right; margin-top: 0.1rem; }
+}
+
+/* ---------- mixing steps ---------- */
+.mix { display: grid; gap: 1.5rem; margin-top: 1.1rem; }
+@media (min-width: 52rem) { .mix { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem; align-items: start; } }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 0.7rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+.steps li::before { content: counter(step); font-family: var(--font-display); font-weight: 900; font-size: 1.375rem; color: var(--leaf); }
+.rule-card { background: var(--card); border-left: 0.375rem solid var(--fruit); border-radius: 0 0.5rem 0.5rem 0; padding: 1rem 1.1rem; }
+.rule-card h4 { font-weight: 700; font-size: 1.1875rem; }
+.rule-card p { margin-top: 0.45rem; font-size: 0.9375rem; }
+
+/* ---------- top-up tool ---------- */
+.tool { background: var(--leaf-tint); border-radius: 0.75rem; padding: 1.25rem 1.1rem 1.35rem; margin-top: 1.1rem; }
+@media (min-width: 52rem) { .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; padding: 1.75rem; } }
+.tool fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.tool legend, .tool .q { font-weight: 500; padding: 0; margin-bottom: 0.55rem; display: block; }
+.seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span {
+  display: block; padding: 0.5rem 0.85rem; border-radius: 999px; font-size: 0.9375rem;
+  background: var(--card); border: 1.5px solid var(--rule);
+}
+.seg input:checked + span { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); font-weight: 500; }
+.seg input:focus-visible + span { outline: 3px solid var(--blossom); outline-offset: 2px; }
+.litres { margin-top: 1.25rem; }
+.litres output { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; margin-left: 0.4rem; }
+.litres input { width: 100%; accent-color: var(--leaf); margin: 0.2rem 0 0; height: 2rem; }
+.scale { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--ink-soft); }
+.result h4 { font-family: var(--font-body); font-weight: 500; font-size: 1rem; margin: 1.5rem 0 0.4rem; }
+@media (min-width: 52rem) { .result h4 { margin-top: 0; } }
+.doses { list-style: none; margin: 0; padding: 0; background: var(--card); border-radius: 0.5rem; }
+.doses li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: center; padding: 0.6rem 0.9rem; }
+.doses li + li { border-top: 1px solid var(--rule); }
+.doses .lab { display: flex; gap: 0.6rem; align-items: center; grid-row: 1 / span 2; font-weight: 500; }
+.doses .amt { text-align: right; font-size: 1.3125rem; }
+.doses .ml { text-align: right; margin-top: 0.1rem; }
+.tip { margin-top: 1rem; font-size: 0.9375rem; }
+
+/* ---------- bottles ---------- */
+.bottles { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.bottles li { background: var(--card); border-radius: 0.5rem; padding: 1rem; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.9rem; row-gap: 0.8rem; }
+.bt-lg { width: 2.5rem; height: 5.5rem; }
+.bottles h4 { font-weight: 700; font-size: 1.25rem; line-height: 1.15; }
+.bottles .look { font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.15rem; }
+.bottles .does { font-size: 0.9375rem; margin-top: 0.45rem; line-height: 1.45; }
+.npk { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 0.35rem; border-top: 1px solid var(--rule); padding-top: 0.7rem; }
+.npk .cap { font-size: 0.8125rem; color: var(--ink-soft); margin-right: auto; align-self: center; }
+.bar { width: 2.6rem; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.bar b { font-weight: 500; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.bar i { display: block; width: 1rem; height: calc(var(--v) * 0.5rem); min-height: 2px; background: var(--leaf); border-radius: 4px 4px 0 0; }
+.bar i.zero { background: var(--rule); border-radius: 0; }
+.bar span { font-size: 0.75rem; color: var(--ink-soft); border-top: 1px solid var(--rule); width: 100%; text-align: center; padding-top: 0.15rem; }
+
+/* ---------- sources, about, footer ---------- */
+.sources ul { margin: 0.7rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: 0.9375rem; }
+.soon { display: inline-block; margin-top: 1rem; background: var(--leaf-tint); border-radius: 0.5rem; padding: 0.6rem 0.9rem; font-size: 0.9375rem; }
+footer { border-top: 2px solid var(--rule); padding: 1.5rem 0 2.5rem; font-size: 0.875rem; color: var(--ink-soft); }
+
+/* ---------- site header and views ---------- */
+.site { border-bottom: 2px solid var(--rule); }
+.sitebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.brand { font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+body[data-view="project"] .brand { display: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tabs a {
+  padding: 0.5rem 0.95rem; border-radius: 999px; text-decoration: none; color: var(--ink);
+  font-size: 0.9375rem; font-weight: 500; background: var(--card); border: 1.5px solid var(--rule);
+}
+.tabs a[aria-current="page"] { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+.view { scroll-margin-top: 7.5rem; }
+.view[hidden] { display: none; }
+.view > .band:first-child { border-top: 0; }
+.hero .at { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; margin-top: 0.7rem; }
+.hero .lede { font-size: 1.1875rem; max-width: 27rem; margin-top: 1rem; }
+
+/* ---------- project sections ---------- */
+.reasons h3, .goals h3, .cycle h3, .pair h3, .team h3, .learn h3 { font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
+.verbs { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.25rem 2rem; }
+@media (min-width: 46rem) { .verbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.verbs h3 { font-weight: 900; font-size: 2.5rem; line-height: 1; letter-spacing: -0.02em; color: var(--leaf); }
+.verbs p { margin-top: 0.5rem; }
+.principle {
+  margin-top: 2rem; max-width: 36rem; background: var(--leaf-tint); padding: 1.1rem 1.4rem;
+  border-radius: 2.5rem 0.375rem 2.5rem 0.375rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.3125rem; line-height: 1.25; text-wrap: balance;
+}
+.why { display: grid; gap: 2rem; margin-top: 1.5rem; }
+@media (min-width: 52rem) { .why { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: start; } }
+.reasons { display: grid; gap: 1.35rem; }
+.reasons p { margin-top: 0.3rem; }
+.goals { background: var(--card); border-radius: 0.5rem; padding: 1.1rem 1.2rem 1.25rem; }
+.goals ul, .plain { margin: 0.7rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; font-size: 0.9375rem; }
+.cycle { list-style: none; margin: 1.5rem 0 0; padding: 0; counter-reset: cyc; display: grid; gap: 1.5rem 1.75rem; }
+@media (min-width: 34rem) { .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .cycle { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cycle li { counter-increment: cyc; border-top: 2px solid var(--leaf); padding-top: 0.6rem; }
+.cycle li::before { content: counter(cyc); display: block; font-family: var(--font-display); font-weight: 900; font-size: 2.25rem; line-height: 1; color: var(--leaf); margin-bottom: 0.4rem; }
+.cycle p { margin-top: 0.3rem; font-size: 0.9375rem; }
+.after { margin-top: 1.1rem; }
+.pair { display: grid; gap: 1.35rem 3rem; margin-top: 2rem; }
+@media (min-width: 46rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pair p { margin-top: 0.3rem; }
+.facts { margin: 1.25rem 0 0; background: var(--card); border-radius: 0.5rem; padding: 0.2rem 1.1rem; max-width: 44rem; }
+.facts div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.8rem 0; }
+.facts div + div { border-top: 1px solid var(--rule); }
+.facts dt { font-size: 0.875rem; color: var(--ink-soft); padding-top: 0.1rem; }
+.facts dd { margin: 0; }
+.team { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.team li { background: var(--card); border-radius: 0.5rem; padding: 1rem 1.1rem; }
+.team .role { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.15rem; }
+.team .does { font-size: 0.9375rem; margin-top: 0.5rem; line-height: 1.5; }
+.learn { display: grid; gap: 1.35rem 2.5rem; margin-top: 1.5rem; }
+@media (min-width: 52rem) { .learn { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.learn p { margin-top: 0.35rem; font-size: 0.9375rem; }
+.gear { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; column-gap: 3rem; }
+@media (min-width: 46rem) { .gear { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gear li { border-top: 1px solid var(--rule); padding: 0.75rem 0; font-size: 0.9375rem; }
+.gear strong { display: block; font-size: 1rem; font-weight: 500; }
+.survey { background: var(--card); border-radius: 0.5rem; padding: 1.1rem 1.2rem 1.25rem; margin-top: 1.25rem; max-width: 44rem; }
+.survey p { font-size: 0.9375rem; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="b-a" viewBox="0 0 20 44">
+      <rect x="6.5" y="0.5" width="7" height="6" rx="1.5" style="fill:#f2f2ec;stroke:#8e998e"/>
+      <rect x="2" y="6" width="16" height="37.5" rx="4" style="fill:var(--bottle);stroke:var(--bottle-edge)"/>
+      <rect x="2.5" y="15" width="15" height="19" style="fill:#3c9649"/>
+      <circle cx="10" cy="21.5" r="4" style="fill:#141714"/>
+      <text x="10" y="23.9" text-anchor="middle" style="font:700 6.5px Arial,sans-serif;fill:#f5d21f">A</text>
+      <rect x="5" y="28.5" width="10" height="2" rx="1" style="fill:#f5d21f"/>
+    </symbol>
+    <symbol id="b-b" viewBox="0 0 20 44">
+      <rect x="6.5" y="0.5" width="7" height="6" rx="1.5" style="fill:#f2f2ec;stroke:#8e998e"/>
+      <rect x="2" y="6" width="16" height="37.5" rx="4" style="fill:var(--bottle);stroke:var(--bottle-edge)"/>
+      <rect x="2.5" y="15" width="15" height="19" style="fill:#3c9649"/>
+      <circle cx="10" cy="21.5" r="4" style="fill:#141714"/>
+      <text x="10" y="23.9" text-anchor="middle" style="font:700 6.5px Arial,sans-serif;fill:#f5d21f">B</text>
+      <rect x="5" y="28.5" width="10" height="2" rx="1" style="fill:#f5d21f"/>
+    </symbol>
+    <symbol id="b-g" viewBox="0 0 20 44">
+      <rect x="6.5" y="0.5" width="7" height="6" rx="1.5" style="fill:var(--bottle);stroke:var(--bottle-edge)"/>
+      <rect x="2" y="6" width="16" height="37.5" rx="4" style="fill:var(--bottle);stroke:var(--bottle-edge)"/>
+      <rect x="2.5" y="15" width="15" height="19" style="fill:#2946b3"/>
+      <rect x="4.5" y="17.5" width="11" height="4.5" rx="1" style="fill:#f5c81e"/>
+      <circle cx="7.3" cy="28" r="2.5" style="fill:#ef5a3a"/>
+      <circle cx="12.9" cy="28.4" r="2.5" style="fill:#e84c9a"/>
+    </symbol>
+    <symbol id="b-c" viewBox="0 0 20 44">
+      <rect x="6.5" y="0.5" width="7" height="6" rx="1.5" style="fill:var(--bottle);stroke:var(--bottle-edge)"/>
+      <rect x="2" y="6" width="16" height="37.5" rx="4" style="fill:var(--bottle);stroke:var(--bottle-edge)"/>
+      <rect x="2.5" y="15" width="15" height="19" style="fill:#dfe3e5"/>
+      <rect x="4.5" y="17.5" width="11" height="4.5" rx="1" style="fill:#c9261c"/>
+      <circle cx="10" cy="28" r="3.2" style="fill:#ffffff;stroke:#1c1c1c;stroke-width:0.8"/>
+      <circle cx="8.8" cy="27.2" r="1.2" style="fill:#1c1c1c"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site">
+  <div class="wrap sitebar">
+    <a class="brand" href="#project" data-view="project">Growing Futures</a>
+    <nav class="tabs" aria-label="Site sections">
+      <a href="#project" data-view="project">The project</a>
+      <a href="#nutrients" data-view="nutrients">Hydroponics guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="view" id="project">
+
+  <section class="hero">
+    <div>
+      <h1><span>Growing</span><span>Futures</span></h1>
+      <p class="at">at Middleton Regional High School</p>
+      <p class="lede">Students in Grades 6 to 8 grow food from seed to harvest and learn the food traditions of the Mi’kmaq, Acadians, African Nova Scotians and Gaels.</p>
+      <p class="jump">
+        <a class="btn" href="#nutrients" data-view="nutrients">Open the hydroponics guide</a>
+      </p>
+    </div>
+    <figure>
+      <img src="tomatoes.jpg" width="1120" height="840" alt="A tomato plant in our classroom bucket with yellow flowers and a cluster of small green tomatoes">
+      <figcaption>Tomatoes flowering and fruiting in our 12 L bucket, December 2026.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band">
+    <h2>What we do</h2>
+    <p class="prose">Growing Futures gives middle school students the chance to grow their own food, in class and outside of class time. As we grow, we learn about the plants and cooking traditions of the Mi’kmaq, Acadians, African Nova Scotians and Gaels.</p>
+    <ul class="verbs">
+      <li>
+        <h3>Grow</h3>
+        <p>We start seeds under grow lights at school and care for the plants until harvest.</p>
+      </li>
+      <li>
+        <h3>Learn</h3>
+        <p>Community members lead hands-on workshops about their heritage. They share recipes with us or create new ones with students.</p>
+      </li>
+      <li>
+        <h3>Share</h3>
+        <p>We share each harvest with the school community. In spring, every Garden Club member can take home a grow bag to care for over the summer.</p>
+      </li>
+    </ul>
+    <p class="principle">All cultural teaching comes from members of each community.</p>
+  </section>
+
+  <section class="band">
+    <h2>Why we do it</h2>
+    <div class="why">
+      <div class="reasons">
+        <div>
+          <h3>Learning about culture by doing</h3>
+          <p>Nova Scotia is made up of many cultures. Growing and cooking with a herb that matters in Mi’kmaw cooking, alongside a workshop from a Mi’kmaw presenter, builds more interest and understanding than reading alone.</p>
+        </div>
+        <div>
+          <h3>Working toward a goal together</h3>
+          <p>Students solve problems side by side and finish something they can be proud of.</p>
+        </div>
+        <div>
+          <h3>A place to build kids up</h3>
+          <p>The garden is a positive, safe space. Students feel good about themselves as they grow food.</p>
+        </div>
+        <div>
+          <h3>A starting place for growing food</h3>
+          <p>Many students want to grow food and have no one to show them how. Gardening is real-life science. The whole thing is an experiment that takes trial and error.</p>
+        </div>
+        <div>
+          <h3>Food to take home</h3>
+          <p>One grow bag of carrots or potatoes is a start. Next year it might be four or five bags, or a small garden plot. Grow bags work in a yard or on a balcony, so every student can take part.</p>
+        </div>
+      </div>
+      <div class="goals">
+        <h3>Our goals</h3>
+        <ul>
+          <li>Build appreciation and pride in Mi’kmaw, Acadian, African Nova Scotian, Gaelic and other food traditions.</li>
+          <li>Work as a team on shared gardening and cooking projects.</li>
+          <li>Raise student engagement and attendance with hands-on activities that matter.</li>
+          <li>Teach students to grow and care for food with indoor grow-light stations and take-home plants.</li>
+          <li>Build responsibility and a sense of accomplishment by raising living things from seed to harvest.</li>
+          <li>Support food security and community connection by growing food to share with families and the school.</li>
+          <li>Teach where food comes from and how to grow it in ways that care for the environment.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>How a growing cycle works</h2>
+    <ol class="cycle">
+      <li>
+        <h3>A guest teaches</h3>
+        <p>A community presenter visits to teach about a traditional plant and a dish made with it.</p>
+      </li>
+      <li>
+        <h3>We write a recipe</h3>
+        <p>Students and the presenter create a simple recipe that middle school students and families can follow.</p>
+      </li>
+      <li>
+        <h3>We grow the plants</h3>
+        <p>Garden Club and Social Studies students start seeds under the grow lights, measure the light and care for the plants.</p>
+      </li>
+      <li>
+        <h3>We harvest and share</h3>
+        <p>The recipe goes up on a hallway display. Herbs and ingredients go home for families to try.</p>
+      </li>
+    </ol>
+    <p class="after prose">The cycle repeats through the year with different plants and cultural stories.</p>
+    <div class="pair">
+      <div>
+        <h3>Spring and summer</h3>
+        <p>In spring, students choose a plant to grow over the summer in a grow bag. They mix their own soilless growing mix and start most plants under the lights. Seed potatoes go straight into the bag. Help is available all summer if a plant runs into trouble.</p>
+      </div>
+      <div>
+        <h3>Mentors</h3>
+        <p>We are building a directory of mentors. Students can call or text them with questions about cooking, traditional knowledge or plant care.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>The Garden Club</h2>
+    <dl class="facts">
+      <div><dt>Who</dt><dd>Open to all students and staff in Grades 6 to 8.</dd></div>
+      <div><dt>When</dt><dd>An evening workshop at the school every two weeks, and four lunchtime sessions in each 8-day cycle. The club runs from September to June.</dd></div>
+      <div><dt>Where</dt><dd>Grow-light stations in three rooms: Mr. MacFadyen’s classroom, the Learning Centre and the SchoolsPlus room. Students build the stations in small teams.</dd></div>
+      <div><dt>Members</dt><dd>Every member gets a name badge and lanyard.</dd></div>
+      <div><dt>The plan</dt><dd>Students bring their own ideas each year and help lead the club. We plan to keep it growing for at least the next ten years.</dd></div>
+    </dl>
+  </section>
+
+  <section class="band">
+    <h2>The team</h2>
+    <ul class="team">
+      <li>
+        <h3>Mark MacFadyen</h3>
+        <p class="role">Project lead. Grade 7 and 8 English Language Arts and Grade 7 Social Studies teacher</p>
+        <p class="does">Runs the Garden Club and brings the gardening know-how.</p>
+      </li>
+      <li>
+        <h3>Pam Durling</h3>
+        <p class="role">Native Student Advisor, MRHS Family of Schools</p>
+        <p class="does">Guides our learning about Mi’kmaw food traditions and makes sure it is taught with respect.</p>
+      </li>
+      <li>
+        <h3>Charma Freckleton</h3>
+        <p class="role">Student Support Worker, MRHS Family of Schools</p>
+        <p class="does">Shares her knowledge of African Nova Scotian history, culture and food traditions.</p>
+      </li>
+      <li>
+        <h3>Danny Frame</h3>
+        <p class="role">Vice-Principal, Grades 6 to 8</p>
+        <p class="does">Active in the Highland Games. Shares stories about Gaelic traditions and food.</p>
+      </li>
+      <li>
+        <h3>Megan Saunders</h3>
+        <p class="role">SchoolsPlus Facilitator, MRHS Family of Schools</p>
+        <p class="does">Works with students and families so the garden is welcoming to everyone.</p>
+      </li>
+      <li>
+        <h3>Krista Steele</h3>
+        <p class="role">SchoolsPlus Support</p>
+        <p class="does">Keeps families involved and shares updates between home, school and community.</p>
+      </li>
+      <li>
+        <h3>Carri-Ann Brittain</h3>
+        <p class="role">Learning Support Teacher</p>
+        <p class="does">Adapts activities so every student can take part and feel successful.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="band">
+    <h2>What students learn</h2>
+    <p class="prose">The project is part of Grade 7 Social Studies and Grade 7 and 8 English Language Arts, with science and health along the way.</p>
+    <div class="learn">
+      <div>
+        <h3>English Language Arts</h3>
+        <p>Students write recipes with community members, make displays of growing tips and record short how-to videos linked to QR codes. They listen to presenters, read plant care guides, and compare what they hear with books and websites to spot bias or missing information.</p>
+      </div>
+      <div>
+        <h3>Social Studies</h3>
+        <p>Students learn about Mi’kmaw, Acadian, African Nova Scotian and Gaelic food traditions from community members. They look at how each group’s traditions grew out of opportunity and hardship, including the effects of government policies and the denial of treaty rights on Mi’kmaw communities. They respond to present-day challenges like food insecurity and climate change by growing food and sharing it.</p>
+      </div>
+      <div>
+        <h3>Science and health</h3>
+        <p>Students control the growing conditions, measure light with a PPFD meter and learn from what works and what fails. They find out where food comes from and how to grow it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>What we grow with</h2>
+    <ul class="gear">
+      <li><strong>Light stations</strong>Metal stands hold LED grow lights on rope ratchets. Students raise and lower the lights themselves, and students with mobility differences can reach every plant.</li>
+      <li><strong>Timer</strong>A power bar with a digital timer gives seedlings the right hours of light.</li>
+      <li><strong>PPFD light meter</strong>Measures the light plants use for photosynthesis. Seedlings can get too much or too little.</li>
+      <li><strong>Trays, cell inserts and seed starting mix</strong>Sturdy 1020 trays and a professional mix give seeds the best start.</li>
+      <li><strong>Reused containers</strong>Toilet paper rolls folded at the bottom, yogurt cups and egg cartons become seedling pots.</li>
+      <li><strong>Grow bags</strong>Hold the vegetables and herbs students grow at home over the summer, with slow-release fertilizer mixed in.</li>
+      <li><strong>Seedling fertilizer</strong>Water-soluble fertilizer starts once seedlings have their first true leaves.</li>
+      <li><strong>Garden gloves and trowels</strong>Gloves mean students with sensory needs around soil can take part equally.</li>
+      <li><strong>Hydroponic bucket</strong>Our 12 litre bucket grows plants in water. It has its own <a href="#nutrients" data-view="nutrients">hydroponics guide</a>.</li>
+    </ul>
+  </section>
+
+  <section class="band">
+    <h2>How we check our progress</h2>
+    <p class="prose">Students help decide how to judge the project. Together we talk about our goals and write a survey that we fill out through the year.</p>
+    <div class="survey">
+      <p>Students rate statements like these from 1 (strongly disagree) to 4 (strongly agree):</p>
+      <ul class="plain">
+        <li>I learned about Mi’kmaw, Acadian, African Nova Scotian, Gaelic or other food traditions.</li>
+        <li>I felt like part of a team in this project.</li>
+        <li>I feel confident I could grow food on my own.</li>
+        <li>I feel more connected to my school and community through this project.</li>
+        <li>This project made me think more about how we care for the Earth.</li>
+      </ul>
+      <p style="margin-top:0.9rem">They also answer open questions, such as: What was your favourite plant or food that we grew?</p>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="view" id="nutrients">
+
+  <section class="band">
+    <h2>Feeding the 12 litre bucket</h2>
+    <p class="prose">Plants growing in water get every nutrient from what we add. These are the amounts for one full bucket, 12 litres, at each stage of the plant's life.</p>
+
+    <table class="feed">
+      <thead>
+        <tr>
+          <th scope="col">Stage</th>
+          <th scope="col"><span class="colhead"><svg class="bt" aria-hidden="true"><use href="#b-a"/></svg><span>Grow A<span class="npk-n">4-0-2</span></span></span></th>
+          <th scope="col"><span class="colhead"><svg class="bt" aria-hidden="true"><use href="#b-b"/></svg><span>Grow B<span class="npk-n">1-5-8</span></span></span></th>
+          <th scope="col"><span class="colhead"><svg class="bt" aria-hidden="true"><use href="#b-g"/></svg><span>GigaBoost<span class="npk-n">0-4-3</span></span></span></th>
+          <th scope="col"><span class="colhead"><svg class="bt" aria-hidden="true"><use href="#b-c"/></svg><span>OptiCal<span class="npk-n">2-0-0</span></span></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">
+            <div class="st">
+              <svg class="plant" viewBox="0 0 48 56" aria-hidden="true">
+                <path class="pl-rim" d="M6 48H42"/>
+                <ellipse class="pl-seed" cx="24" cy="42.5" rx="5.5" ry="3.6" transform="rotate(-18 24 42.5)"/>
+              </svg>
+              <div>
+                <span class="stn">Stage 1</span>
+                <span class="stname">Starting seeds</span>
+                <span class="stwhen">Planting day until the first true leaves open. Seeds carry their own food, so plain water works too.</span>
+              </div>
+            </div>
+          </th>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-a"/></svg>Grow A</span><span class="amt">½&nbsp;tsp</span><span class="ml">2.4 mL</span></td>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-b"/></svg>Grow B</span><span class="amt">½&nbsp;tsp</span><span class="ml">2.4 mL</span></td>
+          <td class="none"><span class="amt">none</span></td>
+          <td class="none"><span class="amt">none</span></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="st">
+              <svg class="plant" viewBox="0 0 48 56" aria-hidden="true">
+                <path class="pl-rim" d="M6 48H42"/>
+                <path class="pl-stem" d="M24 48V35"/>
+                <ellipse class="pl-leaf" cx="18" cy="33" rx="6.5" ry="3.2" transform="rotate(22 18 33)"/>
+                <ellipse class="pl-leaf" cx="30" cy="33" rx="6.5" ry="3.2" transform="rotate(-22 30 33)"/>
+              </svg>
+              <div>
+                <span class="stn">Stage 2</span>
+                <span class="stname">Seedlings</span>
+                <span class="stwhen">True leaves are open and roots are reaching the water. Half strength while the roots are small.</span>
+              </div>
+            </div>
+          </th>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-a"/></svg>Grow A</span><span class="amt">1¼&nbsp;tsp</span><span class="ml">6 mL</span></td>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-b"/></svg>Grow B</span><span class="amt">1¼&nbsp;tsp</span><span class="ml">6 mL</span></td>
+          <td class="none"><span class="amt">none</span></td>
+          <td class="none"><span class="amt">none</span></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="st">
+              <svg class="plant" viewBox="0 0 48 56" aria-hidden="true">
+                <path class="pl-rim" d="M6 48H42"/>
+                <path class="pl-stem" d="M24 48V15"/>
+                <ellipse class="pl-leaf" cx="16.5" cy="38" rx="8" ry="3.6" transform="rotate(20 16.5 38)"/>
+                <ellipse class="pl-leaf" cx="31.5" cy="38" rx="8" ry="3.6" transform="rotate(-20 31.5 38)"/>
+                <ellipse class="pl-leaf" cx="17.4" cy="28" rx="7" ry="3.3" transform="rotate(20 17.4 28)"/>
+                <ellipse class="pl-leaf" cx="30.6" cy="28" rx="7" ry="3.3" transform="rotate(-20 30.6 28)"/>
+                <ellipse class="pl-leaf" cx="18.4" cy="18" rx="6" ry="3" transform="rotate(20 18.4 18)"/>
+                <ellipse class="pl-leaf" cx="29.6" cy="18" rx="6" ry="3" transform="rotate(-20 29.6 18)"/>
+              </svg>
+              <div>
+                <span class="stn">Stage 3</span>
+                <span class="stname">Growing</span>
+                <span class="stwhen">Fast leaf and stem growth. Lettuce, kale and herbs stay on this mix until harvest.</span>
+              </div>
+            </div>
+          </th>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-a"/></svg>Grow A</span><span class="amt">2½&nbsp;tsp</span><span class="ml">12 mL</span></td>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-b"/></svg>Grow B</span><span class="amt">2½&nbsp;tsp</span><span class="ml">12 mL</span></td>
+          <td class="none"><span class="amt">none</span></td>
+          <td class="none"><span class="amt">none</span></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="st">
+              <svg class="plant" viewBox="0 0 48 56" aria-hidden="true">
+                <path class="pl-rim" d="M6 48H42"/>
+                <path class="pl-stem" d="M24 48V15"/>
+                <path class="pl-stem" d="M24 16Q28 9 33 10" style="stroke-width:1.6"/>
+                <ellipse class="pl-leaf" cx="16.5" cy="38" rx="8" ry="3.6" transform="rotate(20 16.5 38)"/>
+                <ellipse class="pl-leaf" cx="31.5" cy="38" rx="8" ry="3.6" transform="rotate(-20 31.5 38)"/>
+                <ellipse class="pl-leaf" cx="17.4" cy="28" rx="7" ry="3.3" transform="rotate(20 17.4 28)"/>
+                <ellipse class="pl-leaf" cx="30.6" cy="28" rx="7" ry="3.3" transform="rotate(-20 30.6 28)"/>
+                <ellipse class="pl-leaf" cx="18.4" cy="18" rx="6" ry="3" transform="rotate(20 18.4 18)"/>
+                <polygon class="pl-flower" points="35.5,3 37.15,7.23 41.68,7.49 38.16,10.37 39.32,14.76 35.5,12.3 31.68,14.76 32.84,10.37 29.32,7.49 33.85,7.23"/>
+              </svg>
+              <div>
+                <span class="stn">Stage 4</span>
+                <span class="stname">Flowering</span>
+                <span class="stwhen">From the first flower buds, or once the plant is 12 to 15 inches tall. Two new bottles join the mix.</span>
+              </div>
+            </div>
+          </th>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-a"/></svg>Grow A</span><span class="amt">2½&nbsp;tsp</span><span class="ml">12 mL</span></td>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-b"/></svg>Grow B</span><span class="amt">2½&nbsp;tsp</span><span class="ml">12 mL</span></td>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-g"/></svg>GigaBoost</span><span class="amt">2½&nbsp;tsp</span><span class="ml"><b class="chg">new</b>12 mL</span></td>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-c"/></svg>OptiCal</span><span class="amt">2½&nbsp;tsp</span><span class="ml"><b class="chg">new</b>12 mL</span></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            <div class="st">
+              <svg class="plant" viewBox="0 0 48 56" aria-hidden="true">
+                <path class="pl-rim" d="M6 48H42"/>
+                <path class="pl-stem" d="M24 48V15"/>
+                <ellipse class="pl-leaf" cx="16.5" cy="38" rx="8" ry="3.6" transform="rotate(20 16.5 38)"/>
+                <ellipse class="pl-leaf" cx="31.5" cy="38" rx="8" ry="3.6" transform="rotate(-20 31.5 38)"/>
+                <ellipse class="pl-leaf" cx="17.4" cy="28" rx="7" ry="3.3" transform="rotate(20 17.4 28)"/>
+                <ellipse class="pl-leaf" cx="30.6" cy="28" rx="7" ry="3.3" transform="rotate(-20 30.6 28)"/>
+                <ellipse class="pl-leaf" cx="18.4" cy="18" rx="6" ry="3" transform="rotate(20 18.4 18)"/>
+                <ellipse class="pl-leaf" cx="29.6" cy="18" rx="6" ry="3" transform="rotate(-20 29.6 18)"/>
+                <circle class="pl-fruit" cx="36" cy="34.5" r="5.2"/>
+                <circle class="pl-fruit" cx="12.5" cy="33" r="4.4"/>
+              </svg>
+              <div>
+                <span class="stn">Stage 5</span>
+                <span class="stname">Fruiting</span>
+                <span class="stwhen">Small green fruit has formed. Fruit uses more calcium and potassium, so the two boosters go up.</span>
+              </div>
+            </div>
+          </th>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-a"/></svg>Grow A</span><span class="amt">2½&nbsp;tsp</span><span class="ml">12 mL</span></td>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-b"/></svg>Grow B</span><span class="amt">2½&nbsp;tsp</span><span class="ml">12 mL</span></td>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-g"/></svg>GigaBoost</span><span class="amt">1&nbsp;tbsp +&nbsp;½&nbsp;tsp</span><span class="ml"><b class="chg">more</b>18 mL</span></td>
+          <td><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-c"/></svg>OptiCal</span><span class="amt">1&nbsp;tbsp +&nbsp;½&nbsp;tsp</span><span class="ml"><b class="chg">more</b>18 mL</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="key">tsp is a teaspoon (5 mL). tbsp is a tablespoon (15 mL), the same as 3 teaspoons. Level the spoon each time.</p>
+
+    <div class="block">
+      <h3>How to mix a bucket</h3>
+      <div class="mix">
+        <ol class="steps">
+          <li>Put 12 litres of water in the bucket first.</li>
+          <li>Shake each bottle before you open it.</li>
+          <li>Measure Grow B into the water and stir.</li>
+          <li>Measure Grow A into the water and stir.</li>
+          <li>For flowering and fruiting, add GigaBoost and stir, then OptiCal and stir.</li>
+          <li>Test the pH. The bottle label aims for 5.8. On the kit's test strips, 5 to 7 is in range.</li>
+        </ol>
+        <div class="rule-card">
+          <h4>One bottle at a time</h4>
+          <p>Never pour two nutrients into the same spoon or cup. At full strength some of them react and form a chalky sludge that plants can't take up. Each one goes into the water on its own.</p>
+          <p>Rinse the spoon between bottles. Keep these spoons with the garden, away from food, and wash your hands when you finish.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Topping up</h3>
+      <p class="prose">When the water stops touching the bottom of the net pots, add more. Then add nutrients for only the water you poured in.</p>
+      <div class="tool">
+        <form id="topup" autocomplete="off">
+          <fieldset>
+            <legend>What stage is the plant at?</legend>
+            <div class="seg">
+              <label><input type="radio" name="stage" id="stage-seeds" value="seeds"><span>Seeds</span></label>
+              <label><input type="radio" name="stage" id="stage-seedlings" value="seedlings"><span>Seedlings</span></label>
+              <label><input type="radio" name="stage" id="stage-growing" value="growing"><span>Growing</span></label>
+              <label><input type="radio" name="stage" id="stage-flowering" value="flowering"><span>Flowering</span></label>
+              <label><input type="radio" name="stage" id="stage-fruiting" value="fruiting" checked><span>Fruiting</span></label>
+            </div>
+          </fieldset>
+          <div class="litres">
+            <label class="q" for="litres">Litres of water you are adding <output id="litres-out" for="litres">4 L</output></label>
+            <input type="range" id="litres" name="litres" min="1" max="12" step="1" value="4">
+            <div class="scale" aria-hidden="true"><span>1 L</span><span>12 L (full bucket)</span></div>
+          </div>
+        </form>
+        <div class="result">
+          <h4 id="result-title">Add to the bucket</h4>
+          <ul class="doses" id="result" aria-live="polite" aria-labelledby="result-title">
+            <li><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-a"/></svg>Grow A</span><span class="amt">¾&nbsp;tsp</span><span class="ml">4 mL</span></li>
+            <li><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-b"/></svg>Grow B</span><span class="amt">¾&nbsp;tsp</span><span class="ml">4 mL</span></li>
+            <li><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-g"/></svg>GigaBoost</span><span class="amt">1¼&nbsp;tsp</span><span class="ml">6 mL</span></li>
+            <li><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-c"/></svg>OptiCal</span><span class="amt">1¼&nbsp;tsp</span><span class="ml">6 mL</span></li>
+          </ul>
+          <p class="tip soft">Brown, crispy leaf tips mean the mix has become too strong. Empty the bucket and mix a fresh one.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>What is in the four bottles</h3>
+      <p class="prose">The three numbers on each label are N-P-K. They give the percent of nitrogen (N), phosphorus (P) and potassium (K) in the bottle.</p>
+      <ul class="bottles">
+        <li>
+          <svg class="bt-lg" aria-hidden="true"><use href="#b-a"/></svg>
+          <div>
+            <h4>Grow A</h4>
+            <p class="look">White cap, green label, letter A</p>
+            <p class="does">Mostly nitrogen. Builds leaves and stems.</p>
+          </div>
+          <div class="npk" role="img" aria-label="Grow A: nitrogen 4 percent, phosphorus 0, potassium 2 percent">
+            <span class="cap">Percent of each</span>
+            <div class="bar"><b>4</b><i style="--v:4"></i><span>N</span></div>
+            <div class="bar"><b>0</b><i class="zero" style="--v:0"></i><span>P</span></div>
+            <div class="bar"><b>2</b><i style="--v:2"></i><span>K</span></div>
+          </div>
+        </li>
+        <li>
+          <svg class="bt-lg" aria-hidden="true"><use href="#b-b"/></svg>
+          <div>
+            <h4>Grow B</h4>
+            <p class="look">White cap, green label, letter B</p>
+            <p class="does">Phosphorus and potassium. Builds roots, flowers and fruit.</p>
+          </div>
+          <div class="npk" role="img" aria-label="Grow B: nitrogen 1 percent, phosphorus 5 percent, potassium 8 percent">
+            <span class="cap">Percent of each</span>
+            <div class="bar"><b>1</b><i style="--v:1"></i><span>N</span></div>
+            <div class="bar"><b>5</b><i style="--v:5"></i><span>P</span></div>
+            <div class="bar"><b>8</b><i style="--v:8"></i><span>K</span></div>
+          </div>
+        </li>
+        <li>
+          <svg class="bt-lg" aria-hidden="true"><use href="#b-g"/></svg>
+          <div>
+            <h4>GigaBoost</h4>
+            <p class="look">Black cap, blue label with flowers</p>
+            <p class="does">Extra phosphorus and potassium once the plant flowers.</p>
+          </div>
+          <div class="npk" role="img" aria-label="GigaBoost: nitrogen 0, phosphorus 4 percent, potassium 3 percent">
+            <span class="cap">Percent of each</span>
+            <div class="bar"><b>0</b><i class="zero" style="--v:0"></i><span>N</span></div>
+            <div class="bar"><b>4</b><i style="--v:4"></i><span>P</span></div>
+            <div class="bar"><b>3</b><i style="--v:3"></i><span>K</span></div>
+          </div>
+        </li>
+        <li>
+          <svg class="bt-lg" aria-hidden="true"><use href="#b-c"/></svg>
+          <div>
+            <h4>OptiCal</h4>
+            <p class="look">Black cap, silver label with a cow</p>
+            <p class="does">Calcium and magnesium. Helps stop blossom end rot on tomatoes.</p>
+          </div>
+          <div class="npk" role="img" aria-label="OptiCal: nitrogen 2 percent, phosphorus 0, potassium 0">
+            <span class="cap">Percent of each</span>
+            <div class="bar"><b>2</b><i style="--v:2"></i><span>N</span></div>
+            <div class="bar"><b>0</b><i class="zero" style="--v:0"></i><span>P</span></div>
+            <div class="bar"><b>0</b><i class="zero" style="--v:0"></i><span>K</span></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="block sources">
+      <h3>Where these numbers come from</h3>
+      <ul class="prose">
+        <li>Growing and flowering follow the card that came with our <a href="https://sucseed.ca/pages/set-up-2-0">SucSeed</a> kit: 1 mL of each nutrient for every litre of water.</li>
+        <li>Seeds and seedlings get weaker versions of that mix, one fifth and one half. Young plants need very little.</li>
+        <li>Fruiting raises GigaBoost and OptiCal to 1.5 mL per litre. The <a href="https://floracorp.ca/en/product/optimum-hydroponix-optical-1l-1/">Flora Corp</a> labels go as high as 2 mL per litre for all four bottles on fruiting plants, so there is room to feed more if the leaves turn pale.</li>
+        <li>Spoon amounts use 1 tsp = 5 mL and are rounded to the nearest quarter teaspoon. The mL figure is the exact amount.</li>
+      </ul>
+    </div>
+  </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">Growing Futures at Middleton Regional High School. This site is set in Lexend, a typeface designed to make reading easier.</div>
+</footer>
+
+<script>
+(function () {
+  // mL of each bottle per litre of water, by stage
+  var RATES = {
+    seeds:     { a: 0.2, b: 0.2, g: 0,   c: 0 },
+    seedlings: { a: 0.5, b: 0.5, g: 0,   c: 0 },
+    growing:   { a: 1,   b: 1,   g: 0,   c: 0 },
+    flowering: { a: 1,   b: 1,   g: 1,   c: 1 },
+    fruiting:  { a: 1,   b: 1,   g: 1.5, c: 1.5 }
+  };
+  var NAMES = { a: 'Grow A', b: 'Grow B', g: 'GigaBoost', c: 'OptiCal' };
+  var NB = ' ';
+
+  function mixed(x) {
+    var whole = Math.floor(x + 1e-9);
+    var f = Math.round((x - whole) * 4) / 4;
+    var glyph = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[f] || '';
+    return (whole ? String(whole) : '') + glyph;
+  }
+
+  // Kitchen measure for an amount in mL (1 tsp = 5 mL, 1 tbsp = 3 tsp)
+  function spoons(ml) {
+    if (ml < 0.75) return 'a few drops';
+    var tsp = ml / 5;
+    var step = tsp >= 3 ? 0.5 : 0.25;
+    var r = Math.max(step, Math.round(tsp / step) * step);
+    var ratio = tsp / r;
+    var q = ratio < 0.92 ? 'scant ' : ratio > 1.08 ? 'generous ' : '';
+    var tb = Math.floor(r / 3 + 1e-9);
+    var t = r - tb * 3;
+    var parts = [];
+    if (tb) parts.push(tb + NB + 'tbsp');
+    if (t > 1e-9) parts.push(mixed(t) + NB + 'tsp');
+    return q + parts.join(' +' + NB);
+  }
+
+  function fmtMl(ml) { return (Math.round(ml * 10) / 10) + ' mL'; }
+
+  var form = document.getElementById('topup');
+  var litres = document.getElementById('litres');
+  var out = document.getElementById('litres-out');
+  var list = document.getElementById('result');
+  if (!form || !litres || !list) return;
+
+  function render() {
+    var stage = (form.querySelector('input[name="stage"]:checked') || {}).value || 'fruiting';
+    var L = Number(litres.value) || 1;
+    out.textContent = L + ' L';
+    var rates = RATES[stage];
+    var html = '';
+    ['a', 'b', 'g', 'c'].forEach(function (k) {
+      if (!rates[k]) return;
+      var ml = rates[k] * L;
+      html += '<li><span class="lab"><svg class="bt" aria-hidden="true"><use href="#b-' + k + '"/></svg>' +
+        NAMES[k] + '</span><span class="amt">' + spoons(ml) + '</span><span class="ml">' + fmtMl(ml) + '</span></li>';
+    });
+    list.innerHTML = html;
+  }
+
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  render();
+
+})();
+</script>
+<script>
+(function () {
+  // Two views, chosen by the hash: #project (default) and #nutrients
+  var VIEWS = ['project', 'nutrients'];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
+  function wanted() {
+    var h = (location.hash || '').replace('#', '');
+    if (h === 'about') h = 'project';
+    return VIEWS.indexOf(h) >= 0 ? h : 'project';
+  }
+  function show(v, toTop) {
+    document.body.setAttribute('data-view', v);
+    VIEWS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = id !== v;
+    });
+    tabs.forEach(function (a) {
+      if (a.getAttribute('data-view') === v) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (toTop) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', function () { show(wanted(), true); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-view]') : null;
+    if (a) show(a.getAttribute('data-view'), true);
+  });
+  show(wanted(), false);
+
+  // On the public site (often embedded in Google Sites), open outside links in a new tab
+  if (/github\.io$/.test(location.hostname)) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="http"]'), function (a) {
+      a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+})();
+</script>
+</body>
+</html>
