@@ -278,7 +278,11 @@ body[data-view="project"] .brand { display: none; }
 .story .txt::before { content: counter(st); display: block; font-family: var(--font-display); font-weight: 900; font-size: 2.25rem; line-height: 1; color: var(--leaf); margin-bottom: 0.4rem; }
 .story h3 { font-weight: 700; font-size: 1.375rem; line-height: 1.15; }
 .story p { margin-top: 0.4rem; }
-.partner { margin-top: 2rem; max-width: 44rem; background: var(--card); border-radius: 0.5rem; padding: 1.1rem 1.25rem 1.2rem; }
+.partner { margin-top: 2rem; max-width: 44rem; background: var(--card); border-radius: 0.5rem; padding: 1.1rem 1.25rem 1.2rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.25rem; align-items: center; }
+/* The partner's logo is shown as supplied, on its own white ground with clear space around it */
+.partner .logo { flex: none; width: 4.5rem; height: auto; background: #ffffff; border-radius: 0.375rem; padding: 0.3rem; box-sizing: content-box; }
+.partner .words { flex: 1 1 16rem; min-width: 0; }
+@media (min-width: 46rem) { .partner .logo { width: 5.5rem; } }
 .club figure, .hydro-pics { margin: 0; }
 .club img { width: 100%; border-radius: 0.375rem; }
 .partner h3 { font-weight: 700; font-size: 1.3125rem; line-height: 1.2; }
@@ -411,6 +415,7 @@ body[data-view="project"] .brand { display: none; }
     </ul>
     <p class="principle">All cultural teaching comes from members of each community.</p>
     <div class="partner">
+      <img class="logo" src="salvation-army-logo.png" width="88" height="91" alt="The Salvation Army logo">
       <div class="words">
         <h3>A joint project with The Salvation Army</h3>
         <p>Middleton Regional High School and The Salvation Army run Growing Futures together. The Salvation Army provided funding and planned the project with the school.</p>
