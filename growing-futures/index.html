@@ -59,6 +59,7 @@ a { color: var(--leaf); text-underline-offset: 0.18em; }
 a:focus-visible, input:focus-visible { outline: 3px solid var(--blossom); outline-offset: 3px; }
 .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.125rem; }
 .prose { max-width: 38rem; }
+.prose + .prose { margin-top: 0.8rem; }
 .soft { color: var(--ink-soft); }
 .small { font-size: 0.875rem; }
 
@@ -263,6 +264,34 @@ body[data-view="project"] .brand { display: none; }
 .gear strong { display: block; font-size: 1rem; font-weight: 500; }
 .survey { background: var(--card); border-radius: 0.5rem; padding: 1.1rem 1.2rem 1.25rem; margin-top: 1.25rem; max-width: 44rem; }
 .survey p { font-size: 0.9375rem; }
+
+/* ---------- photos ---------- */
+/* Rows of photos: column widths follow each photo's shape, so the photos in a row share one height */
+.row { display: grid; grid-template-columns: var(--cols, 1fr); gap: 0.5rem; }
+.row + .row { margin-top: 0.5rem; }
+.row img { width: 100%; height: 100%; object-fit: cover; border-radius: 0.375rem; }
+.cap { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.5rem; }
+.story { list-style: none; margin: 1.75rem 0 0; padding: 0; counter-reset: st; display: grid; gap: 2.75rem; }
+.story > li { counter-increment: st; display: grid; gap: 1rem; }
+@media (min-width: 52rem) { .story > li { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2.5rem; align-items: start; } }
+.story .txt { border-top: 2px solid var(--leaf); padding-top: 0.6rem; }
+.story .txt::before { content: counter(st); display: block; font-family: var(--font-display); font-weight: 900; font-size: 2.25rem; line-height: 1; color: var(--leaf); margin-bottom: 0.4rem; }
+.story h3 { font-weight: 700; font-size: 1.375rem; line-height: 1.15; }
+.story p { margin-top: 0.4rem; }
+.partner { display: grid; gap: 1rem; margin-top: 2rem; background: var(--card); border-radius: 0.5rem; padding: 0.75rem 0.75rem 1.1rem; }
+.partner figure, .club figure, .hydro-pics { margin: 0; }
+.partner img, .club img { width: 100%; border-radius: 0.375rem; }
+.partner .words { padding: 0 0.35rem; }
+.partner h3 { font-weight: 700; font-size: 1.3125rem; line-height: 1.2; }
+.partner p { margin-top: 0.45rem; }
+@media (min-width: 46rem) {
+  .partner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.75rem; align-items: center; padding: 0.75rem 1.75rem 0.75rem 0.75rem; }
+  .partner .words { padding: 0; }
+}
+.club { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+@media (min-width: 52rem) { .club { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: start; } }
+.club .facts { margin-top: 0; }
+.hydro-pics { max-width: 40rem; margin-top: 1.75rem; }
 </style>
 </head>
 <body>
@@ -308,8 +337,9 @@ body[data-view="project"] .brand { display: none; }
   <div class="wrap sitebar">
     <a class="brand" href="#project" data-view="project">Growing Futures</a>
     <nav class="tabs" aria-label="Site sections">
-      <a href="#project" data-view="project">The project</a>
-      <a href="#nutrients" data-view="nutrients">Hydroponics guide</a>
+      <a href="#project" data-view="project">Project</a>
+      <a href="#photos" data-view="photos">Photos</a>
+      <a href="#nutrients" data-view="nutrients">Hydroponics</a>
     </nav>
   </div>
 </header>
@@ -321,15 +351,16 @@ body[data-view="project"] .brand { display: none; }
   <section class="hero">
     <div>
       <h1><span>Growing</span><span>Futures</span></h1>
-      <p class="at">at Middleton Regional High School</p>
+      <p class="at">A joint project of Middleton Regional High School and The Salvation Army</p>
       <p class="lede">Students in Grades 6 to 8 grow food from seed to harvest and learn the food traditions of the Mi’kmaq, Acadians, African Nova Scotians and Gaels.</p>
       <p class="jump">
-        <a class="btn" href="#nutrients" data-view="nutrients">Open the hydroponics guide</a>
+        <a class="btn" href="#photos" data-view="photos">See the photos</a>
+        <a href="#nutrients" data-view="nutrients">Open the hydroponics guide</a>
       </p>
     </div>
     <figure>
-      <img src="tomatoes.jpg" width="1120" height="840" alt="A tomato plant in our classroom bucket with yellow flowers and a cluster of small green tomatoes">
-      <figcaption>Tomatoes flowering and fruiting in our 12 L bucket, December 2026.</figcaption>
+      <img src="photos/basil-harvest-trays.jpg" width="1280" height="960" alt="Two students hold a dehydrator tray covered with basil leaves, in front of trays of basil and lettuce under grow lights">
+      <figcaption>Harvest day. Basil leaves go onto dehydrator trays to dry.</figcaption>
     </figure>
   </section>
 
@@ -351,6 +382,15 @@ body[data-view="project"] .brand { display: none; }
       </li>
     </ul>
     <p class="principle">All cultural teaching comes from members of each community.</p>
+    <div class="partner">
+      <figure>
+        <img src="photos/sowing-salvation-army.jpg" width="1200" height="784" loading="lazy" alt="A student sows seeds into soil blocks. A Salvation Army Emergency Disaster Services sign hangs on the classroom wall behind.">
+      </figure>
+      <div class="words">
+        <h3>A joint project with The Salvation Army</h3>
+        <p>Middleton Regional High School and The Salvation Army run Growing Futures together. The Salvation Army provided funding and planned the project with the school.</p>
+      </div>
+    </div>
   </section>
 
   <section class="band">
@@ -428,6 +468,7 @@ body[data-view="project"] .brand { display: none; }
 
   <section class="band">
     <h2>The Garden Club</h2>
+    <div class="club">
     <dl class="facts">
       <div><dt>Who</dt><dd>Open to all students and staff in Grades 6 to 8.</dd></div>
       <div><dt>When</dt><dd>An evening workshop at the school every two weeks, and four lunchtime sessions in each 8-day cycle. The club runs from September to June.</dd></div>
@@ -435,15 +476,26 @@ body[data-view="project"] .brand { display: none; }
       <div><dt>Members</dt><dd>Every member gets a name badge and lanyard.</dd></div>
       <div><dt>The plan</dt><dd>Students bring their own ideas each year and help lead the club. We plan to keep it growing for at least the next ten years.</dd></div>
     </dl>
+    <figure>
+      <img src="photos/light-station-group.jpg" width="1200" height="900" loading="lazy" alt="Four students stand beside a grow-light station with trays of seedlings.">
+      <figcaption class="cap">Students at one of our grow-light stations.</figcaption>
+    </figure>
+    </div>
   </section>
 
   <section class="band">
     <h2>The team</h2>
+    <p class="prose">People from Middleton Regional High School and The Salvation Army run the project together.</p>
     <ul class="team">
       <li>
         <h3>Mark MacFadyen</h3>
         <p class="role">Project lead. Grade 7 and 8 English Language Arts and Grade 7 Social Studies teacher</p>
         <p class="does">Runs the Garden Club and brings the gardening know-how.</p>
+      </li>
+      <li>
+        <h3>John Bignell</h3>
+        <p class="role">Divisional Director of Emergency Disaster Services, The Salvation Army Atlantic Division</p>
+        <p class="does">Our liaison with The Salvation Army, which provided funding and helped plan the project.</p>
       </li>
       <li>
         <h3>Pam Durling</h3>
@@ -526,6 +578,80 @@ body[data-view="project"] .brand { display: none; }
       </ul>
       <p style="margin-top:0.9rem">They also answer open questions, such as: What was your favourite plant or food that we grew?</p>
     </div>
+  </section>
+
+  </div>
+
+  <div class="view" id="photos">
+
+  <section class="band">
+    <h2>From seed to harvest</h2>
+    <p class="prose">Photos from our classroom, in the order the work happens.</p>
+
+    <ol class="story">
+      <li>
+        <div class="txt">
+          <h3>Seeds and soil blocks</h3>
+          <p>We choose our seeds, then press damp growing mix into soil blocks. The blocks hold together on their own, so seedlings need no plastic pots.</p>
+        </div>
+        <div class="pics">
+          <div class="row"><img src="photos/choosing-seeds.jpg" width="1200" height="900" loading="lazy" alt="Three students at the grow-light station. One sorts seed packets while trays of soil blocks sit on the shelves."></div>
+          <div class="row" style="--cols:1fr 1fr">
+            <img src="photos/soil-blocker.jpg" width="900" height="1200" loading="lazy" alt="A student at the classroom sink holds a metal soil blocker full of growing mix.">
+            <img src="photos/pressing-blocks.jpg" width="900" height="1200" loading="lazy" alt="A student sets fresh soil blocks into a tray, with seed packets in a bin below.">
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="txt">
+          <h3>Sowing</h3>
+          <p>Each block gets a seed or two. Every tray gets a label so we know what is growing.</p>
+        </div>
+        <div class="pics">
+          <div class="row"><img src="photos/sowing-trays.jpg" width="1200" height="900" loading="lazy" alt="Two students sow seeds into trays of soil blocks on the light station."></div>
+        </div>
+      </li>
+      <li>
+        <div class="txt">
+          <h3>Sprouting</h3>
+          <p>The first sprouts push up within days. Soon they open their first true leaves.</p>
+        </div>
+        <div class="pics">
+          <div class="row" style="--cols:1.333fr 0.75fr">
+            <img src="photos/sprouts.jpg" width="1200" height="900" loading="lazy" alt="Close-up of soil blocks with the first green sprouts coming up.">
+            <img src="photos/seedlings-cells.jpg" width="900" height="1200" loading="lazy" alt="Young seedlings with their first true leaves in clear cell trays.">
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="txt">
+          <h3>Growing under the lights</h3>
+          <p>Basil, lettuce and other greens fill the trays under the LED grow lights.</p>
+        </div>
+        <div class="pics">
+          <div class="row" style="--cols:0.75fr 1.22fr">
+            <img src="photos/basil-lettuce-trays.jpg" width="900" height="1200" loading="lazy" alt="Trays of basil and lettuce seedlings on a wire shelf.">
+            <img src="photos/seedling-tray.jpg" width="1200" height="984" loading="lazy" alt="A student holds a tray of leafy seedlings grown in soil blocks.">
+          </div>
+          <div class="row" style="--cols:1.333fr 0.75fr">
+            <img src="photos/lettuce.jpg" width="1200" height="900" loading="lazy" alt="Close-up of green and red lettuce leaves in a tray.">
+            <img src="photos/tall-basil.jpg" width="900" height="1200" loading="lazy" alt="Tall basil plants in trays under an LED grow light.">
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="txt">
+          <h3>Harvesting and drying</h3>
+          <p>When the basil is tall, we cut it and lay the leaves on dehydrator trays. Dried basil keeps for months, which makes it easy to share.</p>
+        </div>
+        <div class="pics">
+          <div class="row" style="--cols:0.75fr 1.333fr">
+            <img src="photos/cutting-basil.jpg" width="900" height="1200" loading="lazy" alt="A student in a hooded sweatshirt cuts basil with scissors under the grow lights.">
+            <img src="photos/drying-basil.jpg" width="1200" height="900" loading="lazy" alt="Two students lay basil leaves on round dehydrator trays on classroom desks.">
+          </div>
+        </div>
+      </li>
+    </ol>
   </section>
 
   </div>
@@ -668,6 +794,13 @@ body[data-view="project"] .brand { display: none; }
       </tbody>
     </table>
     <p class="key">tsp is a teaspoon (5 mL). tbsp is a tablespoon (15 mL), the same as 3 teaspoons. Level the spoon each time.</p>
+    <figure class="hydro-pics">
+      <div class="row" style="--cols:1.333fr 0.75fr">
+        <img src="tomatoes.jpg" width="1120" height="840" loading="lazy" alt="A tomato plant in our classroom bucket with yellow flowers and a cluster of small green tomatoes.">
+        <img src="photos/sucseed-lettuce.jpg" width="900" height="1200" loading="lazy" alt="Lettuce growing in the top of a black hydroponic tank.">
+      </div>
+      <figcaption class="cap">Tomatoes in the 12 L bucket, and lettuce in our SucSeed tank.</figcaption>
+    </figure>
 
     <div class="block">
       <h3>How to mix a bucket</h3>
@@ -801,7 +934,7 @@ body[data-view="project"] .brand { display: none; }
 </main>
 
 <footer>
-  <div class="wrap">Growing Futures at Middleton Regional High School. This site is set in Lexend, a typeface designed to make reading easier.</div>
+  <div class="wrap">Growing Futures is a joint project of Middleton Regional High School and The Salvation Army. This site is set in Lexend, a typeface designed to make reading easier.</div>
 </footer>
 
 <script>
@@ -872,8 +1005,8 @@ body[data-view="project"] .brand { display: none; }
 </script>
 <script>
 (function () {
-  // Two views, chosen by the hash: #project (default) and #nutrients
-  var VIEWS = ['project', 'nutrients'];
+  // Three views, chosen by the hash: #project (default), #photos and #nutrients
+  var VIEWS = ['project', 'photos', 'nutrients'];
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
   function wanted() {
     var h = (location.hash || '').replace('#', '');
