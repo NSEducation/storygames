@@ -4,304 +4,391 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Growing Futures</title>
+<meta name="description" content="Growing Futures is a school garden project at Middleton Regional High School, run with The Salvation Army. Students grow food and learn the food traditions of the Mi’kmaq, Acadians, African Nova Scotians and Gaels.">
+<meta name="theme-color" content="#0f2318">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2318'/%3E%3Cpath d='M32 52V30' stroke='%23c6ee6a' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cellipse cx='21' cy='25' rx='13' ry='7' fill='%23c6ee6a' transform='rotate(24 21 25)'/%3E%3Cellipse cx='43' cy='25' rx='13' ry='7' fill='%23c6ee6a' transform='rotate(-24 43 25)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700;900&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Layout: the plant's life reads top to bottom as five feeding rows; the hero photo and
-     title carry the personality, everything below stays quiet on a painted-block-wall ground. */
-  --wall: #f1f4ed;        /* classroom block wall */
-  --card: #ffffff;
-  --ink: #15281b;         /* deep tomato-leaf green */
-  --ink-soft: #4a5d4f;
-  --leaf: #2b6a3d;
-  --on-leaf: #ffffff;
-  --leaf-tint: #dde8d6;
-  --blossom: #f2c41c;     /* tomato flower */
+  color-scheme: light;
+  /* Layout: every view opens under one dark "light station" (LED strip, glow, title). Below it the
+     work is laid out on white, pale-green and deep-green bands, in the order a plant grows. */
+  --night: #0f2318;        /* blackboard and trays: nav, hero, footer */
+  --night-2: #1a3526;      /* raised surface on night */
+  --leaf: #2a7a41;         /* basil green */
+  --leaf-deep: #1e5c31;
+  --sprout: #c6ee6a;       /* lettuce under the lights: the accent on dark */
+  --mist: #edf4e6;         /* pale band */
+  --paper: #ffffff;
+  --ink: #14261b;
+  --ink-soft: #4a5e50;
+  --on-night: #f1f7ea;
+  --on-night-soft: #bdd0bd;
+  --rule: #d2dfca;
+  --blossom: #f7ca1e;      /* tomato flower: dates and what is new */
   --on-blossom: #2a2408;
-  --fruit: #c2402d;       /* ripe tomato, also the caution colour */
-  --seed: #a67a41;
-  --rule: #cad5c4;
+  --tomato: #c8402e;       /* caution only */
+  --seed: #b98d54;
   --bottle: #171a17;
   --bottle-edge: #171a17;
+  --radius: 0.875rem;
+  --leaf-r: 4.5rem 0.5rem 4.5rem 0.5rem;   /* leaf-shaped photo frame */
   --font-display: "Besley", "Rockwell", Georgia, serif;
   --font-body: "Lexend", Verdana, "Segoe UI", sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --wall: #101a13; --card: #18261c; --ink: #e8f0e3; --ink-soft: #a9baa9;
-    --leaf: #86c493; --on-leaf: #0f1a13; --leaf-tint: #213427;
-    --blossom: #f2c41c; --on-blossom: #2a2408; --fruit: #ee7b66; --seed: #c79a5d;
-    --rule: #2f4335; --bottle: #070907; --bottle-edge: #62735f;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --wall: #101a13; --card: #18261c; --ink: #e8f0e3; --ink-soft: #a9baa9;
-  --leaf: #86c493; --on-leaf: #0f1a13; --leaf-tint: #213427;
-  --blossom: #f2c41c; --on-blossom: #2a2408; --fruit: #ee7b66; --seed: #c79a5d;
-  --rule: #2f4335; --bottle: #070907; --bottle-edge: #62735f;
-}
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  margin: 0; background: var(--wall); color: var(--ink);
-  font-family: var(--font-body); font-size: 1rem; line-height: 1.6; font-weight: 400;
-}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; font-weight: 400; }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 p { margin: 0; }
-a { color: var(--leaf); text-underline-offset: 0.18em; }
-a:focus-visible, input:focus-visible { outline: 3px solid var(--blossom); outline-offset: 3px; }
-.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.125rem; }
-.prose { max-width: 38rem; }
-.prose + .prose { margin-top: 0.8rem; }
+a { color: var(--leaf-deep); text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--blossom); outline-offset: 3px; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
 .soft { color: var(--ink-soft); }
-.small { font-size: 0.875rem; }
+
+/* ---------- partner strip: the very top of every view ---------- */
+.partner-strip { background: #ffffff; }
+.partner-strip .wrap { display: flex; align-items: center; gap: 0.9rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.partner-strip img { width: 3.25rem; flex: none; }
+.partner-strip p { font-size: 0.875rem; line-height: 1.4; color: var(--ink-soft); }
+.partner-strip strong { display: block; font-weight: 600; font-size: 0.9375rem; color: var(--ink); }
+@media (min-width: 48rem) {
+  .partner-strip img { width: 3.75rem; }
+  .partner-strip p { font-size: 0.9375rem; }
+  .partner-strip strong { font-size: 1.0625rem; }
+}
+
+/* ---------- navigation ---------- */
+.site { position: sticky; top: 0; z-index: 30; background: var(--night); color: var(--on-night); }
+.sitebar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+.brand { display: none; font-family: var(--font-display); font-weight: 900; font-size: 1.3125rem; letter-spacing: -0.01em; color: var(--on-night); text-decoration: none; }
+.tabs { display: flex; gap: 0.25rem; flex: 1; }
+.tabs a {
+  flex: 1; text-align: center; padding: 0.55rem 0.6rem; border-radius: 999px; text-decoration: none;
+  color: var(--on-night-soft); font-size: 0.9375rem; font-weight: 500;
+}
+.tabs a:hover { color: var(--on-night); }
+.tabs a[aria-current="page"] { background: var(--sprout); color: var(--night); font-weight: 600; }
+@media (min-width: 44rem) {
+  .brand { display: block; }
+  .tabs { flex: none; }
+  .tabs a { flex: none; padding: 0.55rem 1.1rem; }
+}
+.view { scroll-margin-top: 4.5rem; }
+.view[hidden] { display: none; }
+
+/* ---------- the light station: LED strip and glow at the top of each view ---------- */
+.lit { position: relative; overflow: hidden; background: var(--night); color: var(--on-night); }
+.lit::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 1.5rem;
+  background:
+    radial-gradient(circle at 4px 4px, #ff7163 0 1.5px, transparent 2.1px) 0 0 / 48px 16px,
+    radial-gradient(circle at 28px 12px, #ff7163 0 1.5px, transparent 2.1px) 0 0 / 48px 16px,
+    radial-gradient(circle at 4px 4px, #fff6d2 0 1.5px, transparent 2.1px) 0 0 / 8px 8px,
+    #07130c;
+}
+.lit::after {
+  content: ""; position: absolute; inset: 1.5rem 0 auto 0; height: 24rem; pointer-events: none;
+  background: radial-gradient(ellipse 62% 100% at 50% 0, rgba(208, 255, 170, 0.22), rgba(208, 255, 170, 0) 72%);
+}
+.lit > .wrap { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .lit::before { animation: leds-on 0.5s ease-out both; }
+  .lit::after { animation: lights-on 1.2s ease-out both; }
+}
+@keyframes leds-on { from { filter: brightness(0.35); } to { filter: brightness(1); } }
+@keyframes lights-on { from { opacity: 0.12; } to { opacity: 1; } }
 
 /* ---------- hero ---------- */
-.hero { display: grid; gap: 1.75rem; padding: 2.25rem 0 2.5rem; }
-.hero h1 {
-  font-weight: 900; font-size: clamp(3.2rem, 16vw, 6rem);
-  line-height: 0.9; letter-spacing: -0.025em;
-}
+.hero { padding: 4rem 0 3.25rem; }
+.hero-grid { display: grid; gap: 2.25rem; }
+.hero h1 { font-weight: 900; font-size: clamp(3.4rem, 16.5vw, 6.25rem); line-height: 0.88; letter-spacing: -0.03em; }
 .hero h1 span { display: block; }
-.lede { font-size: 1.25rem; line-height: 1.45; font-weight: 300; margin-top: 1.25rem; max-width: 24rem; }
-.jump { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 1.5rem; }
-.btn {
-  display: inline-block; background: var(--leaf); color: var(--on-leaf);
-  font-weight: 500; text-decoration: none; padding: 0.7rem 1.2rem; border-radius: 999px;
-}
-.hero figure { margin: 0; }
-.hero img {
-  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-  border-radius: 4.5rem 0.375rem 4.5rem 0.375rem;   /* leaf-shaped frame */
-}
-.hero figcaption { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.6rem; }
-@media (min-width: 52rem) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: end; padding: 3.5rem 0 4rem; }
-  .hero h1 { font-size: clamp(3.4rem, 7.6vw, 5.75rem); }
-  .hero img { border-radius: 7rem 0.5rem 7rem 0.5rem; }
+.lede { font-size: 1.1875rem; line-height: 1.5; font-weight: 300; color: #dcead6; margin-top: 1.25rem; max-width: 29rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+.btn { display: inline-block; background: var(--sprout); color: var(--night); font-weight: 600; text-decoration: none; padding: 0.8rem 1.35rem; border-radius: 999px; }
+.btn.ghost { background: transparent; color: var(--sprout); box-shadow: inset 0 0 0 1.5px var(--sprout); }
+.hero-fig { position: relative; margin: 0; padding-bottom: 2.5rem; }
+.hero-fig .main { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--leaf-r); }
+.hero-fig .inset { position: absolute; left: -0.5rem; bottom: 0; width: 33%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 0.4rem solid var(--night); }
+.hero-fig figcaption { position: absolute; right: 0; bottom: 0; width: 62%; min-height: 2rem; display: flex; align-items: center; justify-content: flex-end; text-align: right; font-size: 0.8125rem; line-height: 1.35; color: var(--on-night-soft); }
+@media (min-width: 56rem) {
+  .hero { padding: 5.5rem 0 4.75rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; align-items: center; }
+  .hero h1 { font-size: clamp(4rem, 7.6vw, 6.5rem); }
+  .lede { font-size: 1.3125rem; }
+  .hero-fig { padding-bottom: 3rem; }
 }
 
-/* ---------- sections ---------- */
-.band { padding: 2.5rem 0; border-top: 2px solid var(--rule); }
-.band > h2 { font-weight: 900; font-size: clamp(1.9rem, 6.5vw, 2.75rem); line-height: 1.05; letter-spacing: -0.015em; }
-.band > h2 + p { margin-top: 0.9rem; font-size: 1.0625rem; }
-.block { margin-top: 2.75rem; }
-.block > h3 { font-weight: 700; font-size: 1.5rem; line-height: 1.15; }
-.block > h3 + p { margin-top: 0.6rem; }
+/* ---------- page heads for the other views ---------- */
+.page-head { padding: 3.5rem 0 2.5rem; }
+.page-head h1 { font-weight: 900; font-size: clamp(2.3rem, 9.5vw, 4rem); line-height: 0.98; letter-spacing: -0.025em; }
+.page-head .lede { max-width: 38rem; margin-top: 1rem; }
+@media (min-width: 56rem) { .page-head { padding: 4.75rem 0 3.5rem; } }
 
-/* ---------- feeding table ---------- */
-.feed { width: 100%; border-collapse: separate; border-spacing: 0 0.5rem; margin-top: 1.25rem; }
-.feed th, .feed td { text-align: left; font-weight: 400; vertical-align: top; }
-.feed thead th { padding: 0 0.75rem 0.15rem; vertical-align: bottom; font-size: 0.9375rem; font-weight: 500; }
-.feed thead .npk-n { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.colhead { display: flex; gap: 0.5rem; align-items: flex-end; }
-.feed tbody th, .feed tbody td { background: var(--card); padding: 0.9rem 0.75rem; }
-.feed tbody th { width: 35%; border-radius: 0.5rem 0 0 0.5rem; padding-left: 0.9rem; }
-.feed tbody td:last-child { border-radius: 0 0.5rem 0.5rem 0; }
-.st { display: flex; gap: 0.75rem; align-items: flex-start; }
-.plant { width: 3.25rem; height: 3.8rem; flex: none; }
-.pl-rim { fill: none; stroke: var(--rule); stroke-width: 2.5; stroke-linecap: round; }
-.pl-stem { fill: none; stroke: var(--leaf); stroke-width: 2.5; stroke-linecap: round; }
-.pl-leaf { fill: var(--leaf); }
-.pl-seed { fill: var(--seed); }
-.pl-flower { fill: var(--blossom); }
-.pl-fruit { fill: var(--fruit); }
-.stn { display: block; font-size: 0.8125rem; color: var(--ink-soft); }
-.stname { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.3125rem; line-height: 1.15; }
-.stwhen { display: block; font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); margin-top: 0.3rem; max-width: 22rem; }
-.bt { width: 0.8rem; height: 1.76rem; flex: none; }
-.lab { display: none; }
-.amt { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
-.ml { display: block; font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
-.none .amt { font-family: var(--font-body); font-weight: 400; font-size: 0.9375rem; color: var(--ink-soft); }
-.chg {
-  display: inline-block; background: var(--blossom); color: var(--on-blossom);
-  font-size: 0.75rem; font-weight: 600; line-height: 1; padding: 0.2rem 0.45rem; border-radius: 999px; margin-right: 0.3rem;
-}
-.key { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--ink-soft); }
+/* ---------- bands ---------- */
+.band { padding: 3rem 0; }
+@media (min-width: 56rem) { .band { padding: 4.75rem 0; } }
+.band.mist { background: var(--mist); }
+.band.tight { padding-top: 1.5rem; }
+.nb { white-space: nowrap; }
+.band.leaf { background: var(--leaf-deep); color: #ffffff; }
+.band.night { background: var(--night); color: var(--on-night); }
+.band.leaf a, .band.night a { color: var(--sprout); }
+.band h2 { font-weight: 900; font-size: clamp(2rem, 6.4vw, 3rem); line-height: 1.04; letter-spacing: -0.02em; }
+.intro { font-size: 1.125rem; line-height: 1.55; max-width: 41rem; margin-top: 1rem; }
+.sub { margin-top: 3rem; }
+.sub > h3 { font-weight: 900; font-size: 1.625rem; line-height: 1.1; letter-spacing: -0.01em; }
+.sub > h3 + p { margin-top: 0.6rem; max-width: 41rem; }
+.cap { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.55rem; }
 
-@media (max-width: 59.99rem) {
-  .feed, .feed tbody, .feed tr, .feed tbody th, .feed tbody td { display: block; }
-  .feed thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .feed tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.75rem; }
-  .feed tr { background: var(--card); border-radius: 0.5rem; padding-bottom: 0.35rem; }
-  .feed tbody th { width: auto; background: none; border-radius: 0; padding: 0.9rem 0.9rem 0.8rem; }
-  .feed tbody td {
-    background: none; border-radius: 0; border-top: 1px solid var(--rule); padding: 0.6rem 0.9rem;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: center;
-  }
-  .feed tbody td:last-child { border-radius: 0; }
-  .feed tbody td.none { display: none; }
-  .lab { display: flex; gap: 0.6rem; align-items: center; grid-row: 1 / span 2; font-weight: 500; }
-  .amt { text-align: right; font-size: 1.3125rem; }
-  .ml { text-align: right; margin-top: 0.1rem; }
+/* ---------- happening now ---------- */
+.head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.updated { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); background: var(--paper); border-radius: 999px; padding: 0.3rem 0.8rem; }
+.now { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.now > li { background: var(--paper); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.now .top { flex: none; }
+.now .top.photo { position: relative; aspect-ratio: 16 / 9; }
+.now .pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.date-tile { background: var(--blossom); color: var(--on-blossom); display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.25rem; }
+.date-tile .d { font-family: var(--font-display); font-weight: 900; font-size: 3.5rem; line-height: 0.85; }
+.date-tile .m { font-weight: 600; font-size: 1rem; line-height: 1.25; }
+.seed-tile { background: var(--leaf-deep); display: grid; place-items: center; padding: 0.75rem 1.25rem; }
+.seed-tile svg { width: 100%; max-width: 15rem; height: auto; }
+.now .body { padding: 1.1rem 1.25rem 1.35rem; }
+.now .when { font-size: 0.8125rem; font-weight: 600; color: var(--leaf); }
+.now h3 { font-weight: 700; font-size: 1.375rem; line-height: 1.18; margin-top: 0.3rem; }
+.now h3 + p { margin-top: 0.5rem; font-size: 0.9375rem; }
+@media (min-width: 56rem) {
+  .now { grid-template-columns: 1.15fr 1fr 1fr; gap: 1.25rem; }
+  .now .top { flex: 1 1 11.5rem; min-height: 11.5rem; }
+  .now .top.photo { aspect-ratio: auto; }
+  .date-tile .d { font-size: 5rem; }
+  .date-tile .m { font-size: 1.125rem; }
 }
 
-/* ---------- mixing steps ---------- */
-.mix { display: grid; gap: 1.5rem; margin-top: 1.1rem; }
-@media (min-width: 52rem) { .mix { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem; align-items: start; } }
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 0.7rem; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
-.steps li::before { content: counter(step); font-family: var(--font-display); font-weight: 900; font-size: 1.375rem; color: var(--leaf); }
-.rule-card { background: var(--card); border-left: 0.375rem solid var(--fruit); border-radius: 0 0.5rem 0.5rem 0; padding: 1rem 1.1rem; }
-.rule-card h4 { font-weight: 700; font-size: 1.1875rem; }
-.rule-card p { margin-top: 0.45rem; font-size: 0.9375rem; }
-
-/* ---------- top-up tool ---------- */
-.tool { background: var(--leaf-tint); border-radius: 0.75rem; padding: 1.25rem 1.1rem 1.35rem; margin-top: 1.1rem; }
-@media (min-width: 52rem) { .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; padding: 1.75rem; } }
-.tool fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.tool legend, .tool .q { font-weight: 500; padding: 0; margin-bottom: 0.55rem; display: block; }
-.seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.seg label { position: relative; cursor: pointer; }
-.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.seg span {
-  display: block; padding: 0.5rem 0.85rem; border-radius: 999px; font-size: 0.9375rem;
-  background: var(--card); border: 1.5px solid var(--rule);
-}
-.seg input:checked + span { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); font-weight: 500; }
-.seg input:focus-visible + span { outline: 3px solid var(--blossom); outline-offset: 2px; }
-.litres { margin-top: 1.25rem; }
-.litres output { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; margin-left: 0.4rem; }
-.litres input { width: 100%; accent-color: var(--leaf); margin: 0.2rem 0 0; height: 2rem; }
-.scale { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--ink-soft); }
-.result h4 { font-family: var(--font-body); font-weight: 500; font-size: 1rem; margin: 1.5rem 0 0.4rem; }
-@media (min-width: 52rem) { .result h4 { margin-top: 0; } }
-.doses { list-style: none; margin: 0; padding: 0; background: var(--card); border-radius: 0.5rem; }
-.doses li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: center; padding: 0.6rem 0.9rem; }
-.doses li + li { border-top: 1px solid var(--rule); }
-.doses .lab { display: flex; gap: 0.6rem; align-items: center; grid-row: 1 / span 2; font-weight: 500; }
-.doses .amt { text-align: right; font-size: 1.3125rem; }
-.doses .ml { text-align: right; margin-top: 0.1rem; }
-.tip { margin-top: 1rem; font-size: 0.9375rem; }
-
-/* ---------- bottles ---------- */
-.bottles { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-.bottles li { background: var(--card); border-radius: 0.5rem; padding: 1rem; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.9rem; row-gap: 0.8rem; }
-.bt-lg { width: 2.5rem; height: 5.5rem; }
-.bottles h4 { font-weight: 700; font-size: 1.25rem; line-height: 1.15; }
-.bottles .look { font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.15rem; }
-.bottles .does { font-size: 0.9375rem; margin-top: 0.45rem; line-height: 1.45; }
-.npk { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 0.35rem; border-top: 1px solid var(--rule); padding-top: 0.7rem; }
-.npk .cap { font-size: 0.8125rem; color: var(--ink-soft); margin-right: auto; align-self: center; }
-.bar { width: 2.6rem; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
-.bar b { font-weight: 500; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-.bar i { display: block; width: 1rem; height: calc(var(--v) * 0.5rem); min-height: 2px; background: var(--leaf); border-radius: 4px 4px 0 0; }
-.bar i.zero { background: var(--rule); border-radius: 0; }
-.bar span { font-size: 0.75rem; color: var(--ink-soft); border-top: 1px solid var(--rule); width: 100%; text-align: center; padding-top: 0.15rem; }
-
-/* ---------- sources, about, footer ---------- */
-.sources ul { margin: 0.7rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: 0.9375rem; }
-.soon { display: inline-block; margin-top: 1rem; background: var(--leaf-tint); border-radius: 0.5rem; padding: 0.6rem 0.9rem; font-size: 0.9375rem; }
-footer { border-top: 2px solid var(--rule); padding: 1.5rem 0 2.5rem; font-size: 0.875rem; color: var(--ink-soft); }
-
-/* ---------- site header and views ---------- */
-.site { border-bottom: 2px solid var(--rule); }
-.sitebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
-.brand { font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
-body[data-view="project"] .brand { display: none; }
-.tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tabs a {
-  padding: 0.5rem 0.95rem; border-radius: 999px; text-decoration: none; color: var(--ink);
-  font-size: 0.9375rem; font-weight: 500; background: var(--card); border: 1.5px solid var(--rule);
-}
-.tabs a[aria-current="page"] { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
-.view { scroll-margin-top: 7.5rem; }
-.view[hidden] { display: none; }
-.view > .band:first-child { border-top: 0; }
-.hero .at { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; margin-top: 0.7rem; }
-.hero .lede { font-size: 1.1875rem; max-width: 27rem; margin-top: 1rem; }
-
-/* ---------- project sections ---------- */
-.reasons h3, .goals h3, .cycle h3, .pair h3, .team h3, .learn h3 { font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
-.verbs { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.25rem 2rem; }
-@media (min-width: 46rem) { .verbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.verbs h3 { font-weight: 900; font-size: 2.5rem; line-height: 1; letter-spacing: -0.02em; color: var(--leaf); }
-.verbs p { margin-top: 0.5rem; }
+/* ---------- what we do ---------- */
+.verbs { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+.verbs li { border-top: 2px solid rgba(255, 255, 255, 0.28); padding-top: 0.9rem; }
+.verbs h3 { font-weight: 900; font-size: clamp(2.9rem, 12vw, 4.25rem); line-height: 0.95; letter-spacing: -0.025em; color: var(--sprout); }
+.verbs p { margin-top: 0.6rem; max-width: 24rem; }
+@media (min-width: 52rem) { .verbs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
 .principle {
-  margin-top: 2rem; max-width: 36rem; background: var(--leaf-tint); padding: 1.1rem 1.4rem;
-  border-radius: 2.5rem 0.375rem 2.5rem 0.375rem;
-  font-family: var(--font-display); font-weight: 700; font-size: 1.3125rem; line-height: 1.25; text-wrap: balance;
+  margin-top: 2.75rem; max-width: 46rem; background: var(--paper); color: var(--ink); padding: 1.4rem 1.6rem 1.5rem 2rem;
+  border-radius: 3rem 0.5rem 3rem 0.5rem;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 4.6vw, 1.75rem); line-height: 1.22; text-wrap: balance;
 }
-.why { display: grid; gap: 2rem; margin-top: 1.5rem; }
-@media (min-width: 52rem) { .why { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: start; } }
-.reasons { display: grid; gap: 1.35rem; }
+
+/* ---------- why we do it ---------- */
+.why { display: grid; gap: 2.25rem; margin-top: 2rem; }
+.reasons { display: grid; gap: 1.5rem; }
+.reasons > div { position: relative; padding-left: 1.75rem; }
+.reasons > div::before { content: ""; position: absolute; left: 0; top: 0.3rem; width: 0.95rem; height: 0.95rem; background: var(--leaf); border-radius: 0.8rem 0.1rem 0.8rem 0.1rem; }
+.reasons h3 { font-weight: 700; font-size: 1.3125rem; line-height: 1.2; }
 .reasons p { margin-top: 0.3rem; }
-.goals { background: var(--card); border-radius: 0.5rem; padding: 1.1rem 1.2rem 1.25rem; }
-.goals ul, .plain { margin: 0.7rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; font-size: 0.9375rem; }
-.cycle { list-style: none; margin: 1.5rem 0 0; padding: 0; counter-reset: cyc; display: grid; gap: 1.5rem 1.75rem; }
-@media (min-width: 34rem) { .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 60rem) { .cycle { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.cycle li { counter-increment: cyc; border-top: 2px solid var(--leaf); padding-top: 0.6rem; }
-.cycle li::before { content: counter(cyc); display: block; font-family: var(--font-display); font-weight: 900; font-size: 2.25rem; line-height: 1; color: var(--leaf); margin-bottom: 0.4rem; }
+.why figure { margin: 0; }
+.why img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0.5rem 4.5rem 0.5rem 4.5rem; }
+@media (min-width: 56rem) { .why { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 4rem; align-items: start; } }
+.goals { margin-top: 3rem; background: var(--mist); border-radius: 1.25rem; padding: 1.5rem 1.4rem 1.7rem; }
+.goals h3 { font-weight: 900; font-size: 1.625rem; line-height: 1.1; }
+.goals ul { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.8rem 2.5rem; }
+.goals li { position: relative; padding-left: 2.1rem; }
+.goals li::before { content: "\2713"; position: absolute; left: 0; top: 0.1rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--leaf); color: #ffffff; font-size: 0.8125rem; font-weight: 700; display: grid; place-items: center; }
+@media (min-width: 52rem) { .goals { padding: 2rem 2.25rem 2.25rem; } .goals ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- growing cycle ---------- */
+.cycle { list-style: none; margin: 2.25rem 0 0; padding: 0; counter-reset: cyc; display: grid; gap: 1.75rem; }
+.cycle li { counter-increment: cyc; position: relative; padding-left: 4rem; min-height: 3rem; }
+.cycle li::before {
+  content: counter(cyc); position: absolute; left: 0; top: 0; width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--night); color: var(--sprout); font-family: var(--font-display); font-weight: 900; font-size: 1.375rem; display: grid; place-items: center;
+}
+.cycle li::after { content: ""; position: absolute; left: 1.45rem; top: 3.3rem; bottom: -1.45rem; border-left: 2px dashed var(--leaf); }
+.cycle li:last-child::after { display: none; }
+.cycle h3 { font-weight: 700; font-size: 1.3125rem; line-height: 1.2; }
 .cycle p { margin-top: 0.3rem; font-size: 0.9375rem; }
-.after { margin-top: 1.1rem; }
-.pair { display: grid; gap: 1.35rem 3rem; margin-top: 2rem; }
-@media (min-width: 46rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.pair p { margin-top: 0.3rem; }
-.facts { margin: 1.25rem 0 0; background: var(--card); border-radius: 0.5rem; padding: 0.2rem 1.1rem; max-width: 44rem; }
-.facts div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.8rem 0; }
-.facts div + div { border-top: 1px solid var(--rule); }
-.facts dt { font-size: 0.875rem; color: var(--ink-soft); padding-top: 0.1rem; }
+@media (min-width: 56rem) {
+  .cycle { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+  .cycle li { padding-left: 0; padding-top: 4rem; }
+  .cycle li::after { left: 3.4rem; right: -1.6rem; top: 1.45rem; bottom: auto; border-left: 0; border-top: 2px dashed var(--leaf); }
+}
+.after { margin-top: 1.5rem; font-weight: 500; }
+.pair { display: grid; gap: 1rem; margin-top: 2.25rem; }
+.pair > div { background: var(--paper); border-radius: var(--radius); padding: 1.25rem 1.35rem 1.4rem; }
+.pair h3 { font-weight: 700; font-size: 1.3125rem; line-height: 1.2; }
+.pair p { margin-top: 0.4rem; font-size: 0.9375rem; }
+@media (min-width: 46rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
+
+/* ---------- garden club ---------- */
+.club { display: grid; gap: 1.75rem; margin-top: 2rem; }
+.club figure { margin: 0; }
+.club img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--leaf-r); }
+.facts { margin: 0; }
+.facts div { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0.9rem; padding: 0.95rem 0; border-top: 1px solid var(--rule); }
+.facts div:last-child { border-bottom: 1px solid var(--rule); }
+.facts dt { font-family: var(--font-display); font-weight: 700; color: var(--leaf-deep); }
 .facts dd { margin: 0; }
-.team { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
-.team li { background: var(--card); border-radius: 0.5rem; padding: 1rem 1.1rem; }
-.team .role { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.15rem; }
-.team .does { font-size: 0.9375rem; margin-top: 0.5rem; line-height: 1.5; }
-.learn { display: grid; gap: 1.35rem 2.5rem; margin-top: 1.5rem; }
-@media (min-width: 52rem) { .learn { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.learn p { margin-top: 0.35rem; font-size: 0.9375rem; }
-.gear { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; column-gap: 3rem; }
-@media (min-width: 46rem) { .gear { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.gear li { border-top: 1px solid var(--rule); padding: 0.75rem 0; font-size: 0.9375rem; }
-.gear strong { display: block; font-size: 1rem; font-weight: 500; }
-.survey { background: var(--card); border-radius: 0.5rem; padding: 1.1rem 1.2rem 1.25rem; margin-top: 1.25rem; max-width: 44rem; }
-.survey p { font-size: 0.9375rem; }
+@media (min-width: 56rem) { .club { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; align-items: center; } }
+
+/* ---------- team ---------- */
+.team { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr)); }
+.team li { background: var(--paper); border-radius: var(--radius); padding: 1.15rem 1.2rem 1.3rem; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.9rem; align-items: start; }
+.av { width: 3rem; height: 3rem; border-radius: 50%; background: var(--night); color: var(--sprout); font-family: var(--font-display); font-weight: 700; font-size: 1rem; display: grid; place-items: center; }
+.team h3 { font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+.team .role { font-size: 0.875rem; line-height: 1.4; color: var(--ink-soft); margin-top: 0.2rem; }
+.team .does { font-size: 0.9375rem; line-height: 1.5; margin-top: 0.55rem; }
+
+/* ---------- what students learn ---------- */
+.learn { display: grid; gap: 1.75rem; margin-top: 2.25rem; }
+.learn > div { border-top: 3px solid var(--sprout); padding-top: 0.9rem; }
+.learn h3 { font-weight: 700; font-size: 1.4375rem; line-height: 1.15; color: var(--sprout); }
+.learn p { margin-top: 0.5rem; font-size: 0.9375rem; color: #dfeadb; }
+@media (min-width: 56rem) { .learn { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+.band.night .intro { color: #dfeadb; }
+
+/* ---------- what we grow with ---------- */
+.gearbox { display: grid; gap: 2rem; margin-top: 2rem; }
+.gearbox figure { margin: 0; }
+.gearbox img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0.5rem 4.5rem 0.5rem 4.5rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: grid; column-gap: 2.5rem; }
+.gear li { border-top: 1px solid var(--rule); padding: 0.85rem 0; font-size: 0.9375rem; }
+.gear strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; line-height: 1.25; margin-bottom: 0.15rem; }
+@media (min-width: 40rem) { .gear { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 56rem) { .gearbox { grid-template-columns: minmax(0, 8fr) minmax(0, 3.5fr); gap: 3.5rem; align-items: start; } }
+
+/* ---------- how we check our progress ---------- */
+.survey { background: var(--paper); border-radius: 1.25rem; padding: 1.4rem 1.3rem 1.6rem; margin-top: 2rem; max-width: 50rem; }
+.survey > p { font-size: 0.9375rem; }
+.survey ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+.survey li { display: grid; gap: 0.5rem 1.25rem; padding: 0.85rem 0; border-top: 1px solid var(--rule); align-items: center; }
+.rate { display: flex; gap: 0.35rem; }
+.rate i { width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1.5px solid var(--leaf); color: var(--leaf-deep); font-style: normal; font-size: 0.8125rem; font-weight: 600; display: grid; place-items: center; }
+.survey .open { margin-top: 0.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+@media (min-width: 40rem) { .survey { padding: 1.9rem 2rem 2rem; } .survey li { grid-template-columns: minmax(0, 1fr) auto; } }
 
 /* ---------- photos ---------- */
 /* Rows of photos: column widths follow each photo's shape, so the photos in a row share one height */
-.row { display: grid; grid-template-columns: var(--cols, 1fr); gap: 0.5rem; }
-.row + .row { margin-top: 0.5rem; }
-.row img { width: 100%; height: 100%; object-fit: cover; border-radius: 0.375rem; }
-.cap { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.5rem; }
-.story { list-style: none; margin: 1.75rem 0 0; padding: 0; counter-reset: st; display: grid; gap: 2.75rem; }
-.story > li { counter-increment: st; display: grid; gap: 1rem; }
-@media (min-width: 52rem) { .story > li { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2.5rem; align-items: start; } }
-.story .txt { border-top: 2px solid var(--leaf); padding-top: 0.6rem; }
-.story .txt::before { content: counter(st); display: block; font-family: var(--font-display); font-weight: 900; font-size: 2.25rem; line-height: 1; color: var(--leaf); margin-bottom: 0.4rem; }
-.story h3 { font-weight: 700; font-size: 1.375rem; line-height: 1.15; }
-.story p { margin-top: 0.4rem; }
-.partner { margin-top: 2rem; max-width: 44rem; background: var(--card); border-radius: 0.5rem; padding: 1.1rem 1.25rem 1.2rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.25rem; align-items: center; }
-/* The partner's logo is shown as supplied, on its own white ground with clear space around it */
-.partner .logo { flex: none; width: 4.5rem; height: auto; background: #ffffff; border-radius: 0.375rem; padding: 0.3rem; box-sizing: content-box; }
-.partner .words { flex: 1 1 16rem; min-width: 0; }
-@media (min-width: 46rem) { .partner .logo { width: 5.5rem; } }
-.club figure, .hydro-pics { margin: 0; }
-.club img { width: 100%; border-radius: 0.375rem; }
-.partner h3 { font-weight: 700; font-size: 1.3125rem; line-height: 1.2; }
-.partner p { margin-top: 0.45rem; }
-.club { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
-@media (min-width: 52rem) { .club { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: start; } }
-.club .facts { margin-top: 0; }
-.hydro-pics { max-width: 40rem; margin-top: 1.75rem; }
+.row { display: grid; grid-template-columns: var(--cols, 1fr); gap: 0.6rem; }
+.row + .row { margin-top: 0.6rem; }
+.row img { width: 100%; height: 100%; object-fit: cover; border-radius: 0.75rem; }
+.story { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; gap: 3.25rem; }
+.story > li { counter-increment: st; display: grid; gap: 1.1rem; }
+.story .txt { position: relative; padding-left: 4rem; min-height: 3rem; }
+.story .txt::before {
+  content: counter(st); position: absolute; left: 0; top: 0; width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--night); color: var(--sprout); font-family: var(--font-display); font-weight: 900; font-size: 1.375rem; display: grid; place-items: center;
+}
+.story h3 { font-weight: 900; font-size: 1.625rem; line-height: 1.1; letter-spacing: -0.01em; }
+.story p { margin-top: 0.45rem; }
+@media (min-width: 56rem) {
+  .story { gap: 4.5rem; }
+  .story > li { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem; align-items: start; }
+  .story .txt { position: sticky; top: 5.5rem; }
+}
 
-/* ---------- happening now ---------- */
-.band > h2 + p.updated { font-size: 0.875rem; color: var(--ink-soft); margin-top: 0.4rem; }
-.now { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.75rem; }
-@media (min-width: 52rem) { .now { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.now li { border-top: 2px solid var(--leaf); padding-top: 0.75rem; }
-.now .when { font-size: 0.875rem; font-weight: 500; color: var(--leaf); }
-.now .when.date { display: inline-block; background: var(--blossom); color: var(--on-blossom); padding: 0.2rem 0.6rem; border-radius: 999px; }
-.now h3 { font-weight: 700; font-size: 1.3125rem; line-height: 1.2; margin-top: 0.35rem; }
-.now h3 + p { margin-top: 0.45rem; font-size: 0.9375rem; }
-.now img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.375rem; margin-top: 0.75rem; }
+/* ---------- hydroponics: feeding table ---------- */
+.feed { width: 100%; border-collapse: separate; border-spacing: 0 0.6rem; margin-top: 1.25rem; }
+.feed th, .feed td { text-align: left; font-weight: 400; vertical-align: top; }
+.feed thead th { padding: 0 0.85rem 0.2rem; vertical-align: bottom; font-size: 0.9375rem; font-weight: 600; }
+.feed thead .npk-n { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.colhead { display: flex; gap: 0.5rem; align-items: flex-end; }
+.feed tbody th, .feed tbody td { background: var(--paper); padding: 1.05rem 0.85rem; }
+.feed tbody th { width: 36%; border-radius: var(--radius) 0 0 var(--radius); padding-left: 1.1rem; }
+.feed tbody td:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.st { display: flex; gap: 0.9rem; align-items: flex-start; }
+.plant { width: 3.75rem; height: 3.75rem; flex: none; background: var(--mist); border-radius: 50%; padding: 0.3rem 0.5rem 0.15rem; }
+.pl-rim { fill: none; stroke: #b3c7a8; stroke-width: 2.5; stroke-linecap: round; }
+.pl-stem { fill: none; stroke: var(--leaf); stroke-width: 2.5; stroke-linecap: round; }
+.pl-leaf { fill: var(--leaf); }
+.pl-seed { fill: var(--seed); }
+.pl-flower { fill: #f0b90c; }
+.pl-fruit { fill: var(--tomato); }
+.stn { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--leaf); }
+.stname { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.4375rem; line-height: 1.15; }
+.stwhen { display: block; font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); margin-top: 0.3rem; max-width: 22rem; }
+.bt { width: 0.8rem; height: 1.76rem; flex: none; }
+.lab { display: none; }
+.amt { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+.ml { display: block; font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.none .amt { font-family: var(--font-body); font-weight: 400; font-size: 0.9375rem; color: var(--ink-soft); }
+.chg { display: inline-block; background: var(--blossom); color: var(--on-blossom); font-size: 0.75rem; font-weight: 600; line-height: 1; padding: 0.22rem 0.5rem; border-radius: 999px; margin-right: 0.3rem; }
+.key { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--ink-soft); max-width: 44rem; }
+.hydro-pics { margin: 2rem 0 0; max-width: 42rem; }
+@media (max-width: 59.99rem) {
+  .feed, .feed tbody, .feed tr, .feed tbody th, .feed tbody td { display: block; }
+  .feed thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .feed tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.85rem; }
+  .feed tr { background: var(--paper); border-radius: var(--radius); padding-bottom: 0.35rem; }
+  .feed tbody th { width: auto; background: none; border-radius: 0; padding: 1rem 1rem 0.85rem; }
+  .feed tbody td { background: none; border-radius: 0; border-top: 1px solid var(--rule); padding: 0.65rem 1rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: center; }
+  .feed tbody td:last-child { border-radius: 0; }
+  .feed tbody td.none { display: none; }
+  .lab { display: flex; gap: 0.6rem; align-items: center; grid-row: 1 / span 2; font-weight: 500; }
+  .amt { text-align: right; font-size: 1.375rem; }
+  .ml { text-align: right; margin-top: 0.1rem; }
+}
+
+/* ---------- hydroponics: mixing steps ---------- */
+.mix { display: grid; gap: 1.75rem; margin-top: 1.75rem; }
+@media (min-width: 56rem) { .mix { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: start; } }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 0.9rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.85rem; align-items: center; }
+.steps li::before { content: counter(step); width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--night); color: var(--sprout); font-family: var(--font-display); font-weight: 900; font-size: 1.0625rem; display: grid; place-items: center; }
+.rule-card { background: #fcefeb; border-left: 0.4rem solid var(--tomato); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.15rem 1.3rem 1.25rem; }
+.rule-card h4 { font-weight: 700; font-size: 1.3125rem; line-height: 1.2; }
+.rule-card p { margin-top: 0.5rem; font-size: 0.9375rem; }
+
+/* ---------- hydroponics: top-up tool ---------- */
+.tool { display: grid; gap: 1.75rem; margin-top: 1.75rem; background: var(--night-2); border-radius: 1.25rem; padding: 1.4rem 1.2rem 1.5rem; }
+@media (min-width: 56rem) { .tool { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; padding: 2rem 2.25rem; } }
+.tool fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.tool legend, .tool .q { font-weight: 500; padding: 0; margin-bottom: 0.6rem; display: block; }
+.seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: 0.5rem 0.9rem; border-radius: 999px; font-size: 0.9375rem; color: var(--on-night); box-shadow: inset 0 0 0 1.5px rgba(241, 247, 234, 0.4); }
+.seg input:checked + span { background: var(--sprout); color: var(--night); font-weight: 600; box-shadow: none; }
+.seg input:focus-visible + span { outline: 3px solid var(--blossom); outline-offset: 2px; }
+.litres { margin-top: 1.4rem; }
+.litres output { font-family: var(--font-display); font-weight: 900; font-size: 1.75rem; margin-left: 0.4rem; color: var(--sprout); }
+.litres input { width: 100%; accent-color: var(--sprout); margin: 0.2rem 0 0; height: 2rem; }
+.scale { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--on-night-soft); }
+.result h4 { font-family: var(--font-body); font-weight: 500; font-size: 1rem; margin: 0 0 0.55rem; }
+.doses { list-style: none; margin: 0; padding: 0; background: var(--paper); color: var(--ink); border-radius: var(--radius); }
+.doses li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: center; padding: 0.65rem 1rem; }
+.doses li + li { border-top: 1px solid var(--rule); }
+.doses .lab { display: flex; gap: 0.6rem; align-items: center; grid-row: 1 / span 2; font-weight: 500; }
+.doses .amt { text-align: right; font-size: 1.375rem; }
+.doses .ml { text-align: right; margin-top: 0.1rem; }
+.band.night .tip { margin-top: 1rem; font-size: 0.9375rem; color: var(--on-night-soft); }
+
+/* ---------- hydroponics: bottles ---------- */
+.bottles { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); }
+.bottles li { background: var(--mist); border-radius: var(--radius); padding: 1.1rem; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: 0.9rem; row-gap: 0.8rem; }
+.bt-lg { width: 2.5rem; height: 5.5rem; }
+.bottles h4 { font-weight: 700; font-size: 1.3125rem; line-height: 1.15; }
+.bottles .look { font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.15rem; }
+.bottles .does { font-size: 0.9375rem; margin-top: 0.45rem; line-height: 1.45; }
+.npk { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 0.35rem; border-top: 1px solid #c9d8c0; padding-top: 0.7rem; }
+.npk .cap { font-size: 0.8125rem; color: var(--ink-soft); margin: 0 auto 0 0; align-self: center; }
+.bar { width: 2.6rem; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.bar b { font-weight: 600; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.bar i { display: block; width: 1rem; height: calc(var(--v) * 0.5rem); min-height: 2px; background: var(--leaf); border-radius: 4px 4px 0 0; }
+.bar i.zero { background: #b3c7a8; border-radius: 0; }
+.bar span { font-size: 0.75rem; color: var(--ink-soft); border-top: 1px solid #c9d8c0; width: 100%; text-align: center; padding-top: 0.15rem; }
+
+/* ---------- sources and footer ---------- */
+.sources ul { margin: 1.25rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.55rem; font-size: 0.9375rem; max-width: 44rem; }
+.foot { background: var(--night); color: var(--on-night-soft); padding: 2.75rem 0 3rem; font-size: 0.9375rem; }
+.foot .name { font-family: var(--font-display); font-weight: 900; font-size: 1.75rem; line-height: 1; letter-spacing: -0.015em; color: var(--on-night); margin: 0; }
+.foot p { margin-top: 0.8rem; max-width: 40rem; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.25rem; }
+.foot a { color: var(--sprout); }
 </style>
 </head>
 <body>
@@ -343,6 +430,13 @@ body[data-view="project"] .brand { display: none; }
   </defs>
 </svg>
 
+<div class="partner-strip">
+  <div class="wrap">
+    <img src="salvation-army-logo.png" width="90" height="90" alt="The Salvation Army logo">
+    <p><strong>Growing Futures is a joint project of Middleton Regional High School and The Salvation Army.</strong> The Salvation Army provided funding and planned the project with the school.</p>
+  </div>
+</div>
+
 <header class="site">
   <div class="wrap sitebar">
     <a class="brand" href="#project" data-view="project">Growing Futures</a>
@@ -354,99 +448,128 @@ body[data-view="project"] .brand { display: none; }
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
   <div class="view" id="project">
 
-  <section class="hero">
-    <div>
-      <h1><span>Growing</span><span>Futures</span></h1>
-      <p class="at">A joint project of Middleton Regional High School and The Salvation Army</p>
-      <p class="lede">Students in Grades 6 to 8 grow food from seed to harvest and learn the food traditions of the Mi’kmaq, Acadians, African Nova Scotians and Gaels.</p>
-      <p class="jump">
-        <a class="btn" href="#photos" data-view="photos">See the photos</a>
-        <a href="#nutrients" data-view="nutrients">Open the hydroponics guide</a>
-      </p>
-    </div>
-    <figure>
-      <img src="photos/basil-harvest-trays.jpg" width="1280" height="960" alt="Two students hold a dehydrator tray covered with basil leaves, in front of trays of basil and lettuce under grow lights">
-      <figcaption>Harvest day. Basil leaves go onto dehydrator trays to dry.</figcaption>
-    </figure>
-  </section>
-
-  <section class="band">
-    <h2>Happening now</h2>
-    <p class="updated">Updated December 3, 2026</p>
-    <ul class="now">
-      <li>
-        <p class="when">In the garden</p>
-        <h3>Tomatoes are forming and the peppers are flowering</h3>
-        <img src="tomatoes.jpg" width="1120" height="840" alt="Small green tomatoes and yellow flowers on the tomato plant in our classroom bucket.">
-      </li>
-      <li>
-        <p class="when date">Monday, December 7</p>
-        <h3>A presentation on Mi’kmaw medicines</h3>
-        <p>Adam Branchaud presents to our Grade 7 classes. Adam is the Mi’kmaw/Indigenous Culture Coach with the Annapolis Valley Regional Centre for Education.</p>
-      </li>
-      <li>
-        <p class="when">Coming soon</p>
-        <h3>White sagebrush seeds</h3>
-        <p>We will start these seeds soon.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section class="band">
-    <h2>What we do</h2>
-    <p class="prose">Growing Futures gives middle school students the chance to grow their own food, in class and outside of class time. As we grow, we learn about the plants and cooking traditions of the Mi’kmaq, Acadians, African Nova Scotians and Gaels.</p>
-    <ul class="verbs">
-      <li>
-        <h3>Grow</h3>
-        <p>We start seeds under grow lights at school and care for the plants until harvest.</p>
-      </li>
-      <li>
-        <h3>Learn</h3>
-        <p>Community members lead hands-on workshops about their heritage. They share recipes with us or create new ones with students.</p>
-      </li>
-      <li>
-        <h3>Share</h3>
-        <p>We share each harvest with the school community. In spring, every Garden Club member can take home a grow bag to care for over the summer.</p>
-      </li>
-    </ul>
-    <p class="principle">All cultural teaching comes from members of each community.</p>
-    <div class="partner">
-      <img class="logo" src="salvation-army-logo.png" width="88" height="91" alt="The Salvation Army logo">
-      <div class="words">
-        <h3>A joint project with The Salvation Army</h3>
-        <p>Middleton Regional High School and The Salvation Army run Growing Futures together. The Salvation Army provided funding and planned the project with the school.</p>
+  <section class="lit hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span>Growing</span><span>Futures</span></h1>
+        <p class="lede">Students in Grades 6 to 8 grow food from seed to harvest and learn the food traditions of the Mi’kmaq, Acadians, African Nova Scotians and Gaels.</p>
+        <p class="jump">
+          <a class="btn" href="#photos" data-view="photos">See the photos</a>
+          <a class="btn ghost" href="#nutrients" data-view="nutrients">Open the hydroponics guide</a>
+        </p>
       </div>
+      <figure class="hero-fig">
+        <img class="main" src="photos/basil-harvest-trays.jpg" width="1280" height="960" alt="Two students hold a dehydrator tray covered with basil leaves, in front of trays of basil and lettuce under grow lights">
+        <img class="inset" src="photos/lettuce.jpg" width="1200" height="900" alt="Close-up of green and red lettuce leaves">
+        <figcaption>Harvest day: basil leaves headed for the dehydrator.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band mist">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>Happening now</h2>
+        <p class="updated">Updated December 3, 2026</p>
+      </div>
+      <ul class="now">
+        <li>
+          <div class="top photo"><img class="pic" src="tomatoes.jpg" width="1120" height="840" alt="Small green tomatoes and yellow flowers on the tomato plant in our classroom bucket."></div>
+          <div class="body">
+            <p class="when">In the garden</p>
+            <h3>Tomatoes are forming and the peppers are flowering</h3>
+          </div>
+        </li>
+        <li>
+          <div class="top date-tile">
+            <span class="d">7</span>
+            <span class="m">Monday<br>December</span>
+          </div>
+          <div class="body">
+            <p class="when">Coming up</p>
+            <h3>A presentation on Mi’kmaw medicines</h3>
+            <p>Adam Branchaud presents to our Grade 7 classes. Adam is the Mi’kmaw/Indigenous Culture Coach with the Annapolis Valley Regional Centre for Education.</p>
+          </div>
+        </li>
+        <li>
+          <div class="top seed-tile">
+            <svg viewBox="0 0 200 84" aria-hidden="true">
+              <path d="M14 66H186" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="34" cy="58" rx="9" ry="6" fill="#c9a26b" transform="rotate(-18 34 58)"/>
+              <ellipse cx="67" cy="58" rx="9" ry="6" fill="#c9a26b" transform="rotate(14 67 58)"/>
+              <path d="M100 66V34" fill="none" stroke="#c6ee6a" stroke-width="4.5" stroke-linecap="round"/>
+              <ellipse cx="87" cy="29" rx="14" ry="7" fill="#c6ee6a" transform="rotate(22 87 29)"/>
+              <ellipse cx="113" cy="29" rx="14" ry="7" fill="#c6ee6a" transform="rotate(-22 113 29)"/>
+              <ellipse cx="133" cy="58" rx="9" ry="6" fill="#c9a26b" transform="rotate(-10 133 58)"/>
+              <ellipse cx="166" cy="58" rx="9" ry="6" fill="#c9a26b" transform="rotate(20 166 58)"/>
+            </svg>
+          </div>
+          <div class="body">
+            <p class="when">Coming soon</p>
+            <h3>White sagebrush seeds</h3>
+            <p>We will start these seeds soon.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band leaf">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p class="intro">Growing Futures gives middle school students the chance to grow their own food, in class and outside of class time. As we grow, we learn about the plants and cooking traditions of the Mi’kmaq, Acadians, African Nova Scotians and Gaels.</p>
+      <ul class="verbs">
+        <li>
+          <h3>Grow</h3>
+          <p>We start seeds under grow lights at school and care for the plants until harvest.</p>
+        </li>
+        <li>
+          <h3>Learn</h3>
+          <p>Community members lead hands-on workshops about their heritage. They share recipes with us or create new ones with students.</p>
+        </li>
+        <li>
+          <h3>Share</h3>
+          <p>We share each harvest with the school community. In spring, every Garden Club member can take home a grow bag to care for over the summer.</p>
+        </li>
+      </ul>
+      <p class="principle">All cultural teaching comes from members of each community.</p>
     </div>
   </section>
 
   <section class="band">
-    <h2>Why we do it</h2>
-    <div class="why">
-      <div class="reasons">
-        <div>
-          <h3>Learning about culture by doing</h3>
-          <p>Nova Scotia is made up of many cultures. Growing and cooking with a herb that matters in Mi’kmaw cooking, alongside a workshop from a Mi’kmaw presenter, builds more interest and understanding than reading alone.</p>
+    <div class="wrap">
+      <h2>Why we do it</h2>
+      <div class="why">
+        <div class="reasons">
+          <div>
+            <h3>Learning about culture by doing</h3>
+            <p>Nova Scotia is made up of many cultures. Growing and cooking with a herb that matters in Mi’kmaw cooking, alongside a workshop from a Mi’kmaw presenter, builds more interest and understanding than reading alone.</p>
+          </div>
+          <div>
+            <h3>Working toward a goal together</h3>
+            <p>Students solve problems side by side and finish something they can be proud of.</p>
+          </div>
+          <div>
+            <h3>A place to build kids up</h3>
+            <p>The garden is a positive, safe space. Students feel good about themselves as they grow food.</p>
+          </div>
+          <div>
+            <h3>A starting place for growing food</h3>
+            <p>Many students want to grow food and have no one to show them how. Gardening is real-life science. The whole thing is an experiment that takes trial and error.</p>
+          </div>
+          <div>
+            <h3>Food to take home</h3>
+            <p>One grow bag of carrots or potatoes is a start. Next year it might be four or five bags, or a small garden plot. Grow bags work in a yard or on a balcony, so every student can take part.</p>
+          </div>
         </div>
-        <div>
-          <h3>Working toward a goal together</h3>
-          <p>Students solve problems side by side and finish something they can be proud of.</p>
-        </div>
-        <div>
-          <h3>A place to build kids up</h3>
-          <p>The garden is a positive, safe space. Students feel good about themselves as they grow food.</p>
-        </div>
-        <div>
-          <h3>A starting place for growing food</h3>
-          <p>Many students want to grow food and have no one to show them how. Gardening is real-life science. The whole thing is an experiment that takes trial and error.</p>
-        </div>
-        <div>
-          <h3>Food to take home</h3>
-          <p>One grow bag of carrots or potatoes is a start. Next year it might be four or five bags, or a small garden plot. Grow bags work in a yard or on a balcony, so every student can take part.</p>
-        </div>
+        <figure>
+          <img src="photos/soil-blocker.jpg" width="900" height="1200" loading="lazy" alt="A student at the classroom sink holds a metal soil blocker full of growing mix.">
+          <figcaption class="cap">Making soil blocks at the classroom sink.</figcaption>
+        </figure>
       </div>
       <div class="goals">
         <h3>Our goals</h3>
@@ -463,150 +586,192 @@ body[data-view="project"] .brand { display: none; }
     </div>
   </section>
 
-  <section class="band">
-    <h2>How a growing cycle works</h2>
-    <ol class="cycle">
-      <li>
-        <h3>A guest teaches</h3>
-        <p>A community presenter visits to teach about a traditional plant and a dish made with it.</p>
-      </li>
-      <li>
-        <h3>We write a recipe</h3>
-        <p>Students and the presenter create a simple recipe that middle school students and families can follow.</p>
-      </li>
-      <li>
-        <h3>We grow the plants</h3>
-        <p>Garden Club and Social Studies students start seeds under the grow lights, measure the light and care for the plants.</p>
-      </li>
-      <li>
-        <h3>We harvest and share</h3>
-        <p>The recipe goes up on a hallway display. Herbs and ingredients go home for families to try.</p>
-      </li>
-    </ol>
-    <p class="after prose">The cycle repeats through the year with different plants and cultural stories.</p>
-    <div class="pair">
-      <div>
-        <h3>Spring and summer</h3>
-        <p>In spring, students choose a plant to grow over the summer in a grow bag. They mix their own soilless growing mix and start most plants under the lights. Seed potatoes go straight into the bag. Help is available all summer if a plant runs into trouble.</p>
-      </div>
-      <div>
-        <h3>Mentors</h3>
-        <p>We are building a directory of mentors. Students can call or text them with questions about cooking, traditional knowledge or plant care.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <h2>The Garden Club</h2>
-    <div class="club">
-    <dl class="facts">
-      <div><dt>Who</dt><dd>Open to all students and staff in Grades 6 to 8.</dd></div>
-      <div><dt>When</dt><dd>An evening workshop at the school every two weeks, and four lunchtime sessions in each 8-day cycle. The club runs from September to June.</dd></div>
-      <div><dt>Where</dt><dd>Grow-light stations in three rooms: Mr. MacFadyen’s classroom, the Learning Centre and the SchoolsPlus room. Students build the stations in small teams.</dd></div>
-      <div><dt>Members</dt><dd>Every member gets a name badge and lanyard.</dd></div>
-      <div><dt>The plan</dt><dd>Students bring their own ideas each year and help lead the club. We plan to keep it growing for at least the next ten years.</dd></div>
-    </dl>
-    <figure>
-      <img src="photos/light-station-group.jpg" width="1200" height="900" loading="lazy" alt="Four students stand beside a grow-light station with trays of seedlings.">
-      <figcaption class="cap">Students at one of our grow-light stations.</figcaption>
-    </figure>
-    </div>
-  </section>
-
-  <section class="band">
-    <h2>The team</h2>
-    <p class="prose">People from Middleton Regional High School and The Salvation Army run the project together.</p>
-    <ul class="team">
-      <li>
-        <h3>Mark MacFadyen</h3>
-        <p class="role">Project lead. Grade 7 and 8 English Language Arts and Grade 7 Social Studies teacher</p>
-        <p class="does">Runs the Garden Club and brings the gardening know-how.</p>
-      </li>
-      <li>
-        <h3>John Bignell</h3>
-        <p class="role">Divisional Director of Emergency Disaster Services, The Salvation Army Atlantic Division</p>
-        <p class="does">Our liaison with The Salvation Army, which provided funding and helped plan the project.</p>
-      </li>
-      <li>
-        <h3>Pam Durling</h3>
-        <p class="role">Native Student Advisor, MRHS Family of Schools</p>
-        <p class="does">Guides our learning about Mi’kmaw food traditions and makes sure it is taught with respect.</p>
-      </li>
-      <li>
-        <h3>Charma Freckleton</h3>
-        <p class="role">Student Support Worker, MRHS Family of Schools</p>
-        <p class="does">Shares her knowledge of African Nova Scotian history, culture and food traditions.</p>
-      </li>
-      <li>
-        <h3>Danny Frame</h3>
-        <p class="role">Vice-Principal, Grades 6 to 8</p>
-        <p class="does">Active in the Highland Games. Shares stories about Gaelic traditions and food.</p>
-      </li>
-      <li>
-        <h3>Megan Saunders</h3>
-        <p class="role">SchoolsPlus Facilitator, MRHS Family of Schools</p>
-        <p class="does">Works with students and families so the garden is welcoming to everyone.</p>
-      </li>
-      <li>
-        <h3>Krista Steele</h3>
-        <p class="role">SchoolsPlus Support</p>
-        <p class="does">Keeps families involved and shares updates between home, school and community.</p>
-      </li>
-      <li>
-        <h3>Carri-Ann Brittain</h3>
-        <p class="role">Learning Support Teacher</p>
-        <p class="does">Adapts activities so every student can take part and feel successful.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section class="band">
-    <h2>What students learn</h2>
-    <p class="prose">The project is part of Grade 7 Social Studies and Grade 7 and 8 English Language Arts, with science and health along the way.</p>
-    <div class="learn">
-      <div>
-        <h3>English Language Arts</h3>
-        <p>Students write recipes with community members, make displays of growing tips and record short how-to videos linked to QR codes. They listen to presenters, read plant care guides, and compare what they hear with books and websites to spot bias or missing information.</p>
-      </div>
-      <div>
-        <h3>Social Studies</h3>
-        <p>Students learn about Mi’kmaw, Acadian, African Nova Scotian and Gaelic food traditions from community members. They look at how each group’s traditions grew out of opportunity and hardship, including the effects of government policies and the denial of treaty rights on Mi’kmaw communities. They respond to present-day challenges like food insecurity and climate change by growing food and sharing it.</p>
-      </div>
-      <div>
-        <h3>Science and health</h3>
-        <p>Students control the growing conditions, measure light with a PPFD meter and learn from what works and what fails. They find out where food comes from and how to grow it.</p>
+  <section class="band mist">
+    <div class="wrap">
+      <h2>How a growing cycle works</h2>
+      <ol class="cycle">
+        <li>
+          <h3>A guest teaches</h3>
+          <p>A community presenter visits to teach about a traditional plant and a dish made with it.</p>
+        </li>
+        <li>
+          <h3>We write a recipe</h3>
+          <p>Students and the presenter create a simple recipe that middle school students and families can follow.</p>
+        </li>
+        <li>
+          <h3>We grow the plants</h3>
+          <p>Garden Club and Social Studies students start seeds under the grow lights, measure the light and care for the plants.</p>
+        </li>
+        <li>
+          <h3>We harvest and share</h3>
+          <p>The recipe goes up on a hallway display. Herbs and ingredients go home for families to try.</p>
+        </li>
+      </ol>
+      <p class="after">The cycle repeats through the year with different plants and cultural stories.</p>
+      <div class="pair">
+        <div>
+          <h3>Spring and summer</h3>
+          <p>In spring, students choose a plant to grow over the summer in a grow bag. They mix their own soilless growing mix and start most plants under the lights. Seed potatoes go straight into the bag. Help is available all summer if a plant runs into trouble.</p>
+        </div>
+        <div>
+          <h3>Mentors</h3>
+          <p>We are building a directory of mentors. Students can call or text them with questions about cooking, traditional knowledge or plant care.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="band">
-    <h2>What we grow with</h2>
-    <ul class="gear">
-      <li><strong>Light stations</strong>Metal stands hold LED grow lights on rope ratchets. Students raise and lower the lights themselves, and students with mobility differences can reach every plant.</li>
-      <li><strong>Timer</strong>A power bar with a digital timer gives seedlings the right hours of light.</li>
-      <li><strong>PPFD light meter</strong>Measures the light plants use for photosynthesis. Seedlings can get too much or too little.</li>
-      <li><strong>Trays, cell inserts and seed starting mix</strong>Sturdy 1020 trays and a professional mix give seeds the best start.</li>
-      <li><strong>Reused containers</strong>Toilet paper rolls folded at the bottom, yogurt cups and egg cartons become seedling pots.</li>
-      <li><strong>Grow bags</strong>Hold the vegetables and herbs students grow at home over the summer, with slow-release fertilizer mixed in.</li>
-      <li><strong>Seedling fertilizer</strong>Water-soluble fertilizer starts once seedlings have their first true leaves.</li>
-      <li><strong>Garden gloves and trowels</strong>Gloves mean students with sensory needs around soil can take part equally.</li>
-      <li><strong>Hydroponic bucket</strong>Our 12 litre bucket grows plants in water. It has its own <a href="#nutrients" data-view="nutrients">hydroponics guide</a>.</li>
-    </ul>
+    <div class="wrap">
+      <h2>The Garden Club</h2>
+      <div class="club">
+        <figure>
+          <img src="photos/light-station-group.jpg" width="1200" height="900" loading="lazy" alt="Four students stand beside a grow-light station with trays of seedlings.">
+          <figcaption class="cap">Students at one of our grow-light stations.</figcaption>
+        </figure>
+        <dl class="facts">
+          <div><dt>Who</dt><dd>Open to all students and staff in Grades 6 to 8.</dd></div>
+          <div><dt>When</dt><dd>An evening workshop at the school every two weeks, and four lunchtime sessions in each 8-day cycle. The club runs from September to June.</dd></div>
+          <div><dt>Where</dt><dd>Grow-light stations in three rooms: Mr. MacFadyen’s classroom, the Learning Centre and the SchoolsPlus room. Students build the stations in small teams.</dd></div>
+          <div><dt>Members</dt><dd>Every member gets a name badge and lanyard.</dd></div>
+          <div><dt>The plan</dt><dd>Students bring their own ideas each year and help lead the club. We plan to keep it growing for at least the next ten years.</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
-  <section class="band">
-    <h2>How we check our progress</h2>
-    <p class="prose">Students help decide how to judge the project. Together we talk about our goals and write a survey that we fill out through the year.</p>
-    <div class="survey">
-      <p>Students rate statements like these from 1 (strongly disagree) to 4 (strongly agree):</p>
-      <ul class="plain">
-        <li>I learned about Mi’kmaw, Acadian, African Nova Scotian, Gaelic or other food traditions.</li>
-        <li>I felt like part of a team in this project.</li>
-        <li>I feel confident I could grow food on my own.</li>
-        <li>I feel more connected to my school and community through this project.</li>
-        <li>This project made me think more about how we care for the Earth.</li>
+  <section class="band mist">
+    <div class="wrap">
+      <h2>The team</h2>
+      <p class="intro">People from Middleton Regional High School and The Salvation Army run the project together.</p>
+      <ul class="team">
+        <li>
+          <span class="av" aria-hidden="true">MM</span>
+          <div>
+            <h3>Mark MacFadyen</h3>
+            <p class="role">Project lead. Grade 7 and 8 English Language Arts and Grade 7 Social Studies teacher</p>
+            <p class="does">Runs the Garden Club and brings the gardening know-how.</p>
+          </div>
+        </li>
+        <li>
+          <span class="av" aria-hidden="true">JB</span>
+          <div>
+            <h3>John Bignell</h3>
+            <p class="role">Divisional Director of Emergency Disaster Services, The Salvation Army Atlantic Division</p>
+            <p class="does">Our liaison with The Salvation Army, which provided funding and helped plan the project.</p>
+          </div>
+        </li>
+        <li>
+          <span class="av" aria-hidden="true">PD</span>
+          <div>
+            <h3>Pam Durling</h3>
+            <p class="role">Native Student Advisor, MRHS Family of Schools</p>
+            <p class="does">Guides our learning about Mi’kmaw food traditions and makes sure it is taught with respect.</p>
+          </div>
+        </li>
+        <li>
+          <span class="av" aria-hidden="true">CF</span>
+          <div>
+            <h3>Charma Freckleton</h3>
+            <p class="role">Student Support Worker, MRHS Family of Schools</p>
+            <p class="does">Shares her knowledge of African Nova Scotian history, culture and food traditions.</p>
+          </div>
+        </li>
+        <li>
+          <span class="av" aria-hidden="true">DF</span>
+          <div>
+            <h3>Danny Frame</h3>
+            <p class="role">Vice-Principal, Grades 6 to 8</p>
+            <p class="does">Active in the Highland Games. Shares stories about Gaelic traditions and food.</p>
+          </div>
+        </li>
+        <li>
+          <span class="av" aria-hidden="true">MS</span>
+          <div>
+            <h3>Megan Saunders</h3>
+            <p class="role">SchoolsPlus Facilitator, MRHS Family of Schools</p>
+            <p class="does">Works with students and families so the garden is welcoming to everyone.</p>
+          </div>
+        </li>
+        <li>
+          <span class="av" aria-hidden="true">KS</span>
+          <div>
+            <h3>Krista Steele</h3>
+            <p class="role">SchoolsPlus Support</p>
+            <p class="does">Keeps families involved and shares updates between home, school and community.</p>
+          </div>
+        </li>
+        <li>
+          <span class="av" aria-hidden="true">CB</span>
+          <div>
+            <h3>Carri-Ann Brittain</h3>
+            <p class="role">Learning Support Teacher</p>
+            <p class="does">Adapts activities so every student can take part and feel successful.</p>
+          </div>
+        </li>
       </ul>
-      <p style="margin-top:0.9rem">They also answer open questions, such as: What was your favourite plant or food that we grew?</p>
+    </div>
+  </section>
+
+  <section class="band night">
+    <div class="wrap">
+      <h2>What students learn</h2>
+      <p class="intro">The project is part of Grade 7 Social Studies and Grade 7 and 8 English Language Arts, with science and health along the way.</p>
+      <div class="learn">
+        <div>
+          <h3>English Language Arts</h3>
+          <p>Students write recipes with community members, make displays of growing tips and record short how-to videos linked to QR codes. They listen to presenters, read plant care guides, and compare what they hear with books and websites to spot bias or missing information.</p>
+        </div>
+        <div>
+          <h3>Social Studies</h3>
+          <p>Students learn about Mi’kmaw, Acadian, African Nova Scotian and Gaelic food traditions from community members. They look at how each group’s traditions grew out of opportunity and hardship, including the effects of government policies and the denial of treaty rights on Mi’kmaw communities. They respond to present-day challenges like food insecurity and climate change by growing food and sharing it.</p>
+        </div>
+        <div>
+          <h3>Science and health</h3>
+          <p>Students control the growing conditions, measure light with a PPFD meter and learn from what works and what fails. They find out where food comes from and how to grow it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>What we grow with</h2>
+      <div class="gearbox">
+        <ul class="gear">
+          <li><strong>Light stations</strong>Metal stands hold LED grow lights on rope ratchets. Students raise and lower the lights themselves, and students with mobility differences can reach every plant.</li>
+          <li><strong>Timer</strong>A power bar with a digital timer gives seedlings the right hours of light.</li>
+          <li><strong>PPFD light meter</strong>Measures the light plants use for photosynthesis. Seedlings can get too much or too little.</li>
+          <li><strong>Trays, cell inserts and seed starting mix</strong>Sturdy 1020 trays and a professional mix give seeds the best start.</li>
+          <li><strong>Reused containers</strong>Toilet paper rolls folded at the bottom, yogurt cups and egg cartons become seedling pots.</li>
+          <li><strong>Grow bags</strong>Hold the vegetables and herbs students grow at home over the summer, with slow-release fertilizer mixed in.</li>
+          <li><strong>Seedling fertilizer</strong>Water-soluble fertilizer starts once seedlings have their first true leaves.</li>
+          <li><strong>Garden gloves and trowels</strong>Gloves mean students with sensory needs around soil can take part equally.</li>
+          <li><strong>Hydroponic bucket</strong>Our 12 litre bucket grows plants in water. It has its own <a href="#nutrients" data-view="nutrients">hydroponics guide</a>.</li>
+        </ul>
+        <figure>
+          <img src="photos/basil-lettuce-trays.jpg" width="900" height="1200" loading="lazy" alt="Trays of basil and lettuce seedlings on a wire shelf.">
+          <figcaption class="cap">Basil and lettuce in 1020 trays on a light station.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mist">
+    <div class="wrap">
+      <h2>How we check our progress</h2>
+      <p class="intro">Students help decide how to judge the project. Together we talk about our goals and write a survey that we fill out through the year.</p>
+      <div class="survey">
+        <p>Students rate statements like these from 1 (strongly disagree) to 4 (strongly agree).</p>
+        <ul>
+          <li><span>I learned about Mi’kmaw, Acadian, African Nova Scotian, Gaelic or other food traditions.</span><span class="rate" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span></li>
+          <li><span>I felt like part of a team in this project.</span><span class="rate" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span></li>
+          <li><span>I feel confident I could grow food on my own.</span><span class="rate" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span></li>
+          <li><span>I feel more connected to my school and community through this project.</span><span class="rate" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span></li>
+          <li><span>This project made me think more about how we care for the Earth.</span><span class="rate" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span></li>
+        </ul>
+        <p class="open">They also answer open questions, such as: What was your favourite plant or food that we grew?</p>
+      </div>
     </div>
   </section>
 
@@ -614,10 +779,15 @@ body[data-view="project"] .brand { display: none; }
 
   <div class="view" id="photos">
 
-  <section class="band">
-    <h2>From seed to harvest</h2>
-    <p class="prose">Photos from our classroom, in the order the work happens.</p>
+  <section class="lit page-head">
+    <div class="wrap">
+      <h1>From seed to harvest</h1>
+      <p class="lede">Photos from our classroom, in the order the work happens.</p>
+    </div>
+  </section>
 
+  <section class="band">
+    <div class="wrap">
     <ol class="story">
       <li>
         <div class="txt">
@@ -681,16 +851,22 @@ body[data-view="project"] .brand { display: none; }
         </div>
       </li>
     </ol>
+    </div>
   </section>
 
   </div>
 
   <div class="view" id="nutrients">
 
-  <section class="band">
-    <h2>Feeding the 12 litre bucket</h2>
-    <p class="prose">Plants growing in water get every nutrient from what we add. These are the amounts for one full bucket, 12 litres, at each stage of the plant's life.</p>
+  <section class="lit page-head">
+    <div class="wrap">
+      <h1>Feeding the 12 litre bucket</h1>
+      <p class="lede">Plants growing in water get every nutrient from what we add. These are the amounts for one full bucket, 12 litres, at each stage of the plant's life.</p>
+    </div>
+  </section>
 
+  <section class="band mist tight">
+    <div class="wrap">
     <table class="feed">
       <thead>
         <tr>
@@ -830,9 +1006,12 @@ body[data-view="project"] .brand { display: none; }
       </div>
       <figcaption class="cap">Tomatoes in the 12 L bucket, and lettuce in our SucSeed tank.</figcaption>
     </figure>
+    </div>
+  </section>
 
-    <div class="block">
-      <h3>How to mix a bucket</h3>
+  <section class="band">
+    <div class="wrap">
+      <h2>How to mix a bucket</h2>
       <div class="mix">
         <ol class="steps">
           <li>Put 12 litres of water in the bucket first.</li>
@@ -849,10 +1028,12 @@ body[data-view="project"] .brand { display: none; }
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="block">
-      <h3>Topping up</h3>
-      <p class="prose">When the water stops touching the bottom of the net pots, add more. Then add nutrients for only the water you poured in.</p>
+  <section class="band night">
+    <div class="wrap">
+      <h2>Topping up</h2>
+      <p class="intro">When the water stops touching the bottom of the net pots, add more. Then add nutrients for only the water you poured in.</p>
       <div class="tool">
         <form id="topup" autocomplete="off">
           <fieldset>
@@ -883,10 +1064,12 @@ body[data-view="project"] .brand { display: none; }
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="block">
-      <h3>What is in the four bottles</h3>
-      <p class="prose">The three numbers on each label are N-P-K. They give the percent of nitrogen (N), phosphorus (P) and potassium (K) in the bottle.</p>
+  <section class="band">
+    <div class="wrap">
+      <h2>What is in the four bottles</h2>
+      <p class="intro">The three numbers on each label are <span class="nb">N-P-K</span>. They give the percent of nitrogen (N), phosphorus (P) and potassium (K) in the bottle.</p>
       <ul class="bottles">
         <li>
           <svg class="bt-lg" aria-hidden="true"><use href="#b-a"/></svg>
@@ -946,10 +1129,12 @@ body[data-view="project"] .brand { display: none; }
         </li>
       </ul>
     </div>
+  </section>
 
-    <div class="block sources">
-      <h3>Where these numbers come from</h3>
-      <ul class="prose">
+  <section class="band mist sources">
+    <div class="wrap">
+      <h2>Where these numbers come from</h2>
+      <ul>
         <li>Growing and flowering follow the card that came with our <a href="https://sucseed.ca/pages/set-up-2-0">SucSeed</a> kit: 1 mL of each nutrient for every litre of water.</li>
         <li>Seeds and seedlings get weaker versions of that mix, one fifth and one half. Young plants need very little.</li>
         <li>Fruiting raises GigaBoost and OptiCal to 1.5 mL per litre. The <a href="https://floracorp.ca/en/product/optimum-hydroponix-optical-1l-1/">Flora Corp</a> labels go as high as 2 mL per litre for all four bottles on fruiting plants, so there is room to feed more if the leaves turn pale.</li>
@@ -962,8 +1147,16 @@ body[data-view="project"] .brand { display: none; }
 
 </main>
 
-<footer>
-  <div class="wrap">Growing Futures is a joint project of Middleton Regional High School and The Salvation Army. This site is set in Lexend, a typeface designed to make reading easier.</div>
+<footer class="foot">
+  <div class="wrap">
+    <p class="name">Growing Futures</p>
+    <p>A joint project of Middleton Regional High School and The Salvation Army. This site is set in Lexend, a typeface designed to make reading easier.</p>
+    <nav aria-label="Footer">
+      <a href="#project" data-view="project">Project</a>
+      <a href="#photos" data-view="photos">Photos</a>
+      <a href="#nutrients" data-view="nutrients">Hydroponics</a>
+    </nav>
+  </div>
 </footer>
 
 <script>
