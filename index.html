@@ -3,388 +3,318 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Story Games of Mi’kma’ki and Nova Scotia</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E9EEEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10171B" media="(prefers-color-scheme: dark)">
+<title>Stories of Mi’kma’ki and Nova Scotia</title>
+<meta name="description" content="Five living-history stories from Mi’kma’ki and Nova Scotia. In each one, students choose what happens. Written for Nova Scotia Social Studies 7 and 8.">
+<meta property="og:title" content="Stories of Mi’kma’ki and Nova Scotia">
+<meta property="og:description" content="Four peoples. Five stories. One shared land. Living-history stories for Social Studies 7 and 8, where students choose what happens.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nseducation.github.io/storygames/">
+<meta property="og:image" content="https://nseducation.github.io/storygames/share.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cpath%20fill='%231E5B54'%20d='M17.3,1.1%20A15,15%200%200%201%2029.8,10.1%20L21.5,13.7%20A6,6%200%200%200%2016.5,10.0%20Z'/%3E%3Cpath%20fill='%231F3A68'%20d='M30.6,12.6%20A15,15%200%200%201%2025.8,27.3%20L19.9,20.5%20A6,6%200%200%200%2021.8,14.7%20Z'/%3E%3Cpath%20fill='%235E3B73'%20d='M23.7,28.9%20A15,15%200%200%201%208.3,28.9%20L12.9,21.1%20A6,6%200%200%200%2019.1,21.1%20Z'/%3E%3Cpath%20fill='%236A2C4F'%20d='M6.2,27.3%20A15,15%200%200%201%201.4,12.6%20L10.2,14.7%20A6,6%200%200%200%2012.1,20.5%20Z'/%3E%3Cpath%20fill='%238A2E22'%20d='M2.2,10.1%20A15,15%200%200%201%2014.7,1.1%20L15.5,10.0%20A6,6%200%200%200%2010.5,13.7%20Z'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://nseducation.github.io/storygames/fonts/im-fell-english-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://nseducation.github.io/storygames/fonts/atkinson-hyperlegible-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://nseducation.github.io/storygames/fonts/atkinson-hyperlegible-latin-700-normal.woff2">
 <style>
+  /* The same two typefaces the stories use. They are served from this site, so nothing is asked of any other website.
+     Atkinson Hyperlegible: Copyright 2020 Braille Institute of America, Inc. SIL Open Font License 1.1.
+     IM Fell English: the Fell Types are digitally reproduced by Igino Marini (www.iginomarini.com). SIL Open Font License 1.1.
+     The licences are in the fonts folder. */
+  @font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://nseducation.github.io/storygames/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("https://nseducation.github.io/storygames/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "IM Fell English"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://nseducation.github.io/storygames/fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "IM Fell English"; font-style: italic; font-weight: 400; font-display: swap; src: url("https://nseducation.github.io/storygames/fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); }
   :root {
     color-scheme: light;
-    --fog: #EDF1EF; --paper: #FAFBFA; --ink: #1D2428; --muted: #55626A;
-    --sea: #2C5266; --sea-hover: #1F3E4E; --sea-tint: #E2EBEF; --on-sea: #FFFFFF;
-    --grass: #56693A; --ochre: #9A6B14; --ochre-tint: #F6EEDC; --rule: #CCD5D2;
-    --c1: #1E5B54; --c2: #1F3A68; --c3: #6A2C4F; --c4: #5E3B73;
+    --fog: #E9EEEC; --paper: #F9FBFA; --ink: #1B2529; --muted: #4C5A61; --rule: #C6D0CD;
+    --sea: #23485C; --sea-deep: #18374A; --on-sea: #FFFFFF; --lamp: #9A6B14;
+    --c-mikmaq: #1E5B54; --c-acadian: #1F3A68; --c-gael: #5E3B73; --c-ans: #6A2C4F; --c-war: #8A2E22;
+    --serif: "IM Fell English", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --display: var(--serif);
+    --sans: "Atkinson Hyperlegible", Verdana, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --fog: #11171A; --paper: #182025; --ink: #E3E8EA; --muted: #A3B0B6;
-      --sea: #8DB6CB; --sea-hover: #A9CBDC; --sea-tint: #1F2D35; --on-sea: #11171A;
-      --grass: #A8BE84; --ochre: #D8AE5A; --ochre-tint: #2A2416; --rule: #33424A;
-      --c1: #7CC0B4; --c2: #9DB4E0; --c3: #DB9CC0; --c4: #C1A6D6;
+      --fog: #10171B; --paper: #1A242A; --ink: #E6ECEB; --muted: #A5B2B8; --rule: #2F3D45;
+      --sea: #9CC6DA; --sea-deep: #B9D8E7; --on-sea: #0F181D; --lamp: #E0B45C;
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fog); color: var(--ink);
-    font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    font-size: 18px; line-height: 1.6; }
-  main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 40px; }
-  header { margin-bottom: 22px; }
-  .where { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400;
-    font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.08; margin: 0 0 12px; text-wrap: balance; }
-  .lede { margin: 0; max-width: 46rem; font-size: 1.05rem; }
-  h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400;
-    font-size: 1.5rem; margin: 34px 0 12px; }
-  .wheel { text-align: center; margin: 26px 0 8px; }
-  .wheel h2 { margin-top: 0; }
-  .wheel svg { width: min(440px, 100%); height: auto; display: block; margin: 0 auto; overflow: visible; }
-  .pz path { stroke: var(--fog); stroke-width: 5; transition: filter .15s; }
-  .pz:hover path, .pz:focus-visible path { filter: brightness(1.18); }
-  .pz:focus { outline: none; }
-  .pz:focus-visible path { stroke: var(--ink); stroke-width: 4; }
-  .pz text { fill: #FFFFFF; text-anchor: middle; pointer-events: none; font-family: "Atkinson Hyperlegible", Verdana, Arial, sans-serif; }
-  .pz-p { font-size: 17px; font-weight: 700; }
-  .pz-t { font-size: 13.5px; }
-  .pz-hub { fill: var(--paper); stroke: var(--rule); stroke-width: 1; }
-  .pz-hub-t { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 20px; fill: var(--ink); text-anchor: middle; }
-  .pz-hub-s { font-size: 12px; fill: var(--muted); text-anchor: middle; font-family: "Atkinson Hyperlegible", Verdana, Arial, sans-serif; }
-  .wheel-cap { color: var(--muted); font-size: 0.95rem; margin: 10px 0 0; }
-  .cards { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 24px; }
-  @media (min-width: 760px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-  .card { background: var(--paper); border: 1px solid var(--rule); border-top: 8px solid var(--accent);
-    border-radius: 12px; padding: 18px 18px 20px; display: flex; flex-direction: column; }
-  .card svg { width: 100%; height: auto; display: block; border-radius: 8px; margin-bottom: 14px; }
-  .people { margin: 0; color: var(--accent); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
-  .card h3 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400;
-    font-size: 1.6rem; line-height: 1.15; margin: 4px 0 6px; }
-  .when { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
-  .card p.about { margin: 0 0 12px; }
-  .card ul { margin: 0 0 18px; padding-left: 1.15em; }
-  .card li { margin-bottom: 4px; }
-  .play { margin-top: auto; display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 1.05rem;
-    background: var(--sea); color: var(--on-sea); border-radius: 10px; padding: 14px 16px; }
-  .play:hover { background: var(--sea-hover); }
-  .play:focus-visible, .timeline a:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
-  .note { background: var(--ochre-tint); border-left: 6px solid var(--ochre); border-radius: 8px; padding: 14px 16px; margin: 0; max-width: 52rem; }
-  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
-  @media (min-width: 620px) { .timeline { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 980px) { .timeline { grid-template-columns: repeat(3, 1fr); } }
-  .timeline li { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
-  .timeline strong { display: block; font-size: 1.05rem; }
-  .who { display: block; }
-  .dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.45em; background: var(--accent); }
-  .g1 { --accent: var(--c1); } .g2 { --accent: var(--c2); } .g3 { --accent: var(--c3); } .g4 { --accent: var(--c4); } .g5 { --accent: #8A2E22; }
-  .teach > summary { cursor: pointer; font-size: 1.35rem; font-weight: 700; margin: 0 0 8px; }
-  .teach ul { max-width: 52rem; padding-left: 1.2rem; } .teach li { margin: 0 0 8px; }
-  .key { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; }
-  .key span { white-space: nowrap; margin-right: 1.1em; }
-  .byline { margin: 14px 0 0; color: var(--muted); font-size: 0.95rem; }
-  .addr { color: var(--ink); font-weight: 700; white-space: nowrap; user-select: all; -webkit-user-select: all; }
-  footer { margin-top: 30px; color: var(--muted); font-size: 0.92rem; max-width: 52rem; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fog); color: var(--ink); font: 400 112.5%/1.6 var(--sans); }
+  a { color: var(--sea); text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; }
+  a:hover { color: var(--sea-deep); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: #BFD6E0; color: #10181C; }
+  p, dd { text-wrap: pretty; }
+  .page { max-width: 82rem; margin: 0 auto; padding: 0 clamp(1rem, 3.4vw, 2.75rem); }
 
-    .resume { margin: 0 0 18px; }
-    .resume[hidden] { display: none; }
-    .resume a { display: block; max-width: 34rem; text-decoration: none; font-weight: 700; font-size: 1.1rem; line-height: 1.3; background: var(--sea); color: var(--on-sea); border-radius: 10px; padding: 14px 18px; }
-    .resume a:hover { background: var(--sea-hover); }
-    .resume a:focus-visible, .ww1-go:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
-    .resume small { display: block; font-weight: 400; font-size: 0.95rem; margin-top: 2px; }
-    .ww1-go { display: block; box-sizing: border-box; width: min(440px, 100%); margin: 16px auto 0; text-decoration: none; background: #8A2E22; color: #FFFFFF; border-radius: 12px; padding: 12px 16px; font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
-    .ww1-go:hover { filter: brightness(1.15); }
-    .ww1-go small { display: block; font-weight: 400; font-size: 0.9rem; margin-bottom: 2px; }
+  /* ---- top line ---- */
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1.5rem; padding: 1.05rem 0 0.35rem; }
+  .nameplate { margin: 0; font: 400 clamp(1rem, 4.9vw, 1.3rem)/1.25 var(--serif); }
+  .mark { width: 1.05em; height: 1.05em; margin-right: 0.5em; vertical-align: -0.16em; }
+  .toplinks { margin: 0; font-size: 0.95rem; }
+
+  /* ---- the opening: the words, and the wheel ---- */
+  .hero { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: 0.9rem 0 2.6rem; }
+  .say { display: contents; }
+  h1 { order: 1; margin: 0 0 1.1rem; font: 400 clamp(2.5rem, 12.4vw, 4rem)/0.99 var(--display); letter-spacing: -0.012em; }
+  h1 { font-size: clamp(2.5rem, 13cqi, 4rem); }
+  h1 span { display: block; }
+  .resume { order: 2; margin: 0 0 1.2rem; }
+  .resume[hidden] { display: none; }
+  .pick { order: 3; min-width: 0; margin-inline: -0.35rem; }
+  .land { order: 4; margin: 1.15rem auto 1.4rem; max-width: 27rem; text-align: center; font-size: 1.16rem; line-height: 1.5; }
+  .lede { order: 5; margin: 0 0 1.1rem; max-width: 31rem; color: var(--muted); font-size: 1rem; line-height: 1.62; }
+  .byline { order: 6; margin: 0; max-width: 31rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .addr { color: inherit; font-weight: 700; white-space: nowrap; }
+  .resume a { display: inline-block; max-width: 100%; text-decoration: none; background: var(--sea); color: var(--on-sea); border-radius: 0.55rem; padding: 0.72rem 1.15rem 0.78rem; font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+  .resume a:hover { background: var(--sea-deep); color: var(--on-sea); }
+  .resume small { display: block; font-weight: 400; font-size: 0.9rem; margin-top: 0.1rem; }
+  .resume a::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 0.5em; border-style: solid; border-width: 0.36em 0 0.36em 0.6em; border-color: transparent transparent transparent currentColor; }
+  .pickhead { margin: 0 0 0.55rem; text-align: center; font: italic 400 1.32rem/1.2 var(--serif); }
+  @media (min-width: 60rem) {
+    .hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: clamp(1.5rem, 4vw, 4.5rem); padding: 0.4rem 0 3.2rem; }
+    .say { display: block; }
+    .pick { margin-inline: 0; }
+    h1 { margin-bottom: 1.5rem; font-size: clamp(3rem, 5.5vw, 5.2rem); }
+    h1 { font-size: clamp(3rem, 6.15cqi, 5.5rem); }
+    .land { margin: 0 0 1.1rem; max-width: 30rem; text-align: left; font-size: 1.2rem; }
+    .lede { margin-bottom: 1.25rem; }
+    .resume { margin-bottom: 1.25rem; }
+  }
+
+  /* ---- the wheel ---- */
+  .wheel { display: block; width: min(100%, 39rem, calc(100vh - 8.6rem)); min-width: min(100%, 19rem); height: auto; margin: 0 auto; overflow: visible; }
+  .wheel text { text-anchor: middle; pointer-events: none; }
+  .pz { cursor: pointer; transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .wheel a.pz:focus, .wheel a.pz:focus-visible { outline: none; }
+  .pz-shape { stroke-width: 3.4; stroke-linejoin: round; transition: filter 0.18s ease; }
+  .pz-rings path { fill: none; stroke: #FFFFFF; stroke-width: 1.15; stroke-linecap: round; opacity: 0.085; }
+  .pz-score { fill: none; stroke: #FFFFFF; stroke-width: 0.9; stroke-linejoin: round; opacity: 0.2; }
+  .pz-words text { fill: #FFFFFF; font-family: var(--sans); }
+  .pz-p { font-size: 16.5px; font-weight: 700; }
+  .pz-t { font-size: 13.2px; }
+  .pz-ring { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linejoin: round; opacity: 0; }
+  .pz:hover, .pz:focus-visible { transform: translate(calc(var(--bx) * 5px), calc(var(--by) * 5px)); }
+  .pz:hover .pz-shape, .pz:focus-visible .pz-shape { filter: brightness(1.14) saturate(1.06); }
+  .pz:focus-visible .pz-ring { opacity: 1; }
+  .pz:active { transform: translate(calc(var(--bx) * 2px), calc(var(--by) * 2px)); }
+  .pz-hub circle { fill: var(--paper); }
+  .pz-hub .pz-hub-score { fill: none; stroke: var(--rule); stroke-width: 0.9; }
+  .pz-hub-t { font: 400 21.5px var(--serif); fill: var(--ink); }
+  .pz-hub-s { font: italic 400 13.6px var(--serif); fill: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .pz { animation: pz-in 0.62s cubic-bezier(0.2, 0.75, 0.25, 1) backwards; animation-delay: calc(var(--i) * 95ms + 140ms); transform-box: view-box; transform-origin: 200px 200px; }
+    .pz-hub { animation: hub-in 0.5s ease backwards; animation-delay: 760ms; }
+    @keyframes pz-in { from { opacity: 0; transform: rotate(-16deg) scale(0.93); } }
+    @keyframes hub-in { from { opacity: 0; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .pz, .pz-shape { transition: none; } .pz:hover, .pz:focus-visible, .pz:active { transform: none; } }
+
+  /* ---- the notes under the wheel ---- */
+  .notes { display: grid; gap: clamp(2.3rem, 5vw, 3.5rem); padding: 0.6rem 0 3.2rem; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem 3rem; }
+  @media (min-width: 60rem) { .row { grid-template-columns: 15.5rem minmax(0, 41rem); } }
+  .row h2 { margin: 0; font: 400 1.72rem/1.14 var(--serif); }
+  #teachers { scroll-margin-top: 1.25rem; }
+  .row p { margin: 0 0 0.85rem; }
+  .row p:last-child { margin-bottom: 0; }
+  .teach summary { cursor: pointer; color: var(--sea); font-weight: 700; padding: 0.1rem 0; }
+  .teach summary:hover { color: var(--sea-deep); }
+  .teach dl { margin: 1.1rem 0 0; display: grid; gap: 1rem; }
+  .teach dt { font-weight: 700; }
+  .teach dd { margin: 0.1rem 0 0; }
+  .garden { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 1.4rem; align-items: start; }
+  .garden svg { display: block; width: 100%; max-width: 13rem; height: auto; border-radius: 0.4rem; }
+  .garden h3 { margin: 0 0 0.15rem; font: 400 1.35rem/1.2 var(--serif); }
+  .garden .at { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.5rem; }
+  @media (min-width: 34rem) { .garden { grid-template-columns: 11rem minmax(0, 1fr); } }
+  .foot { border-top: 1px solid var(--rule); padding: 1.35rem 0 2.6rem; color: var(--muted); font-size: 0.92rem; }
+  .foot p { margin: 0; max-width: 46rem; }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="where">Mi’kma’ki · Nova Scotia</p>
-    <h1>Four peoples. Five story games. One shared land.</h1>
-    <p class="lede">In each game, you choose what happens. You will meet a Mi’kmaw family, an Acadian family, a Gaelic family and an African Nova Scotian family, then four Nova Scotians in the First World War, and see how their stories touch. Play them in any order.</p>
-    <p class="byline">By Mark MacFadyen, Grade 7 English &amp; Social Studies Teacher with the AVRCE, Nova Scotia · <a class="addr" href="mailto:mmacfadyen@gnspes.ca">mmacfadyen@gnspes.ca</a></p>
+<div class="page">
+  <header class="top">
+    <p class="nameplate"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#1E5B54" d="M17.6,1.1 A15,15 0 0 1 29.7,9.9 L21.7,13.5 A6.2,6.2 0 0 0 16.6,9.8 Z"/><path fill="#1F3A68" d="M30.7,12.9 A15,15 0 0 1 26.0,27.1 L20.1,20.6 A6.2,6.2 0 0 0 22.1,14.7 Z"/><path fill="#5E3B73" d="M23.5,29.0 A15,15 0 0 1 8.5,29.0 L12.9,21.4 A6.2,6.2 0 0 0 19.1,21.4 Z"/><path fill="#6A2C4F" d="M6.0,27.1 A15,15 0 0 1 1.3,12.9 L9.9,14.7 A6.2,6.2 0 0 0 11.9,20.6 Z"/><path fill="#8A2E22" d="M2.3,9.9 A15,15 0 0 1 14.4,1.1 L15.4,9.8 A6.2,6.2 0 0 0 10.3,13.5 Z"/></svg>Stories of Mi’kma’ki and Nova Scotia</p>
+    <p class="toplinks"><a href="#teachers">For teachers</a></p>
   </header>
 
-  <p class="resume" id="resume" hidden></p>
-
-  <p class="note">Every one of these stories begins in Mi’kma’ki, the unceded land of the Mi’kmaq, who have lived here for about 13,000 years and live here today.</p>
-
-
-  <section class="wheel" aria-labelledby="wheelHead">
-    <h2 id="wheelHead">Choose a story</h2>
-    <svg viewBox="0 0 400 400" role="group" aria-label="Four story games, each a quarter of a circle. Choose one to open it.">
-      <a class="pz" href="https://nseducation.github.io/storygames/words-we-carry/" aria-label="The Mi’kmaq: play The Words We Carry">
-        <path d="M200.0,8.0 A192,192 0 0 1 392.0,200.0 L264.0,200.0 A64,64 0 0 0 200.0,136.0 Z" fill="#1E5B54"/>
-        <text x="287.7" y="90.3" class="pz-p">The Mi’kmaq</text><text x="287.7" y="111.3" class="pz-t">The Words</text><text x="287.7" y="128.3" class="pz-t">We Carry</text>
-      </a>
-      <a class="pz" href="https://nseducation.github.io/storygames/day-the-soldiers-came/" aria-label="The Acadians: play The Day the Soldiers Came">
-        <path d="M392.0,200.0 A192,192 0 0 1 200.0,392.0 L200.0,264.0 A64,64 0 0 0 264.0,200.0 Z" fill="#1F3A68"/>
-        <text x="287.7" y="265.7" class="pz-p">The Acadians</text><text x="287.7" y="286.7" class="pz-t">The Day the</text><text x="287.7" y="303.7" class="pz-t">Soldiers Came</text>
-      </a>
-      <a class="pz" href="https://nseducation.github.io/storygames/milling-table/" aria-label="The Gaels: play The Milling Table">
-        <path d="M200.0,392.0 A192,192 0 0 1 8.0,200.0 L136.0,200.0 A64,64 0 0 0 200.0,264.0 Z" fill="#5E3B73"/>
-        <text x="112.3" y="265.7" class="pz-p">The Gaels</text><text x="112.3" y="286.7" class="pz-t">The Milling</text><text x="112.3" y="303.7" class="pz-t">Table</text>
-      </a>
-      <a class="pz" href="https://nseducation.github.io/storygames/what-the-box-remembers/" aria-label="African Nova Scotians: play What the Box Remembers">
-        <path d="M8.0,200.0 A192,192 0 0 1 200.0,8.0 L200.0,136.0 A64,64 0 0 0 136.0,200.0 Z" fill="#6A2C4F"/>
-        <text x="110" y="76" class="pz-p">African Nova</text><text x="110" y="94" class="pz-p">Scotians</text><text x="110" y="113" class="pz-t">What the Box</text><text x="110" y="129" class="pz-t">Remembers</text>
-      </a>
-      <circle cx="200" cy="200" r="62" class="pz-hub"/>
-      <text x="200" y="196" class="pz-hub-t">Mi’kma’ki</text>
-      <text x="200" y="216" class="pz-hub-s">one shared land</text>
-    </svg>
-    <script>
-    // Keep every label inside its quarter of the circle, whatever font the device uses.
-    (function () {
-      function fit() {
-        var groups = [].slice.call(document.querySelectorAll('.wheel .pz')).map(function (a) { return [].slice.call(a.querySelectorAll('text')); });
-        var all = [].concat.apply([], groups);
-        var lay = function (k) {
-          groups.forEach(function (texts) {
-            if (!texts.length) return;
-            if (!texts[0].dataset.sx) { texts[0].dataset.sx = parseFloat(texts[0].getAttribute('x')) < 200 ? -1 : 1; texts[0].dataset.sy = parseFloat(texts[0].getAttribute('y')) < 200 ? -1 : 1; }
-            var sx = +texts[0].dataset.sx, sy = +texts[0].dataset.sy, R = 89;
-            var fs = texts.map(function (t) { return (t.classList.contains('pz-p') ? 17 : 13.5) * k; });
-            var gap = 3 * k, total = 0;
-            fs.forEach(function (f, n) { total += f * 1.18 + (n && texts[n].classList.contains('pz-t') && texts[n - 1].classList.contains('pz-p') ? gap : 0); });
-            var y = 200 + sy * R - total / 2;
-            texts.forEach(function (t, n) {
-              if (n && t.classList.contains('pz-t') && texts[n - 1].classList.contains('pz-p')) y += gap;
-              t.style.fontSize = fs[n].toFixed(2) + 'px';
-              t.setAttribute('x', 200 + sx * R); t.setAttribute('y', (y + fs[n] * 0.9).toFixed(1));
-              y += fs[n] * 1.18;
-            });
-          });
-        };
-        var ok = function () {
-          return all.every(function (t) {
-            var b; try { b = t.getBBox(); } catch (e) { return true; }
-            if (!b.width) return true;
-            return [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].every(function (c) {
-              var dx = c[0] - 200, dy = c[1] - 200, d = Math.sqrt(dx * dx + dy * dy);
-              return d <= 184 && d >= 68 && Math.abs(dx) >= 7 && Math.abs(dy) >= 7;
-            });
-          });
-        };
-        for (var k = 1.04; k >= 0.55; k -= 0.03) { lay(k); if (ok()) break; }
-      }
-      fit();
-      window.addEventListener('load', fit);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    })();
-    </script>
-    <a class="ww1-go" href="https://nseducation.github.io/storygames/world-war-one/"><small>The fifth game: the First World War</small>Play World War I: Nova Scotians at War</a>
-    <p class="wheel-cap">Tap a piece of the circle to open that game, or the World War I button under it. Scroll down to read about each one.</p>
-  </section>
-
-  <section class="cards" aria-label="The five games">
-    <article class="card g1">
-      <svg viewBox="0 0 300 120" role="img" aria-label="A small bird on a branch above a lake">
-        <rect width="300" height="120" fill="#DCE7DF"/>
-        <path d="M0,86 Q60,74 120,84 T240,80 T300,84 V120 H0 Z" fill="#9DB7A0"/>
-        <path d="M0,98 Q75,90 150,98 T300,96 V120 H0 Z" fill="#6F8F8A"/>
-        <path d="M150,58 L262,44" stroke="#4A3B2C" stroke-width="5" stroke-linecap="round"/>
-        <ellipse cx="198" cy="40" rx="17" ry="13" fill="#F3EFE6"/>
-        <path d="M183,36 Q190,22 206,26 Q212,30 210,36 Z" fill="#1D2428"/>
-        <path d="M212,34 l10,2 l-10,3 Z" fill="#1D2428"/>
-        <path d="M182,42 l-16,8 l15,2 Z" fill="#6B7780"/>
-        <circle cx="205" cy="31" r="1.6" fill="#F3EFE6"/>
-      </svg>
-      <p class="people">The Mi’kmaq</p>
-      <h3>The Words We Carry</h3>
-      <p class="when">From about 600 years ago to today</p>
-      <p class="about">One Mi’kmaw family around Kjipuktuk, the great harbour, from long before the ships came.</p>
-      <ul>
-        <li>Chickadee, about 600 years ago</li>
-        <li>Lizzie, 1916</li>
-        <li>Frank, 1915</li>
-        <li>Theresa, 1959</li>
-        <li>Muin, today</li>
-      </ul>
-      <a class="play" href="https://nseducation.github.io/storygames/words-we-carry/">Play The Words We Carry</a>
-    </article>
-
-    <article class="card g2">
-      <svg viewBox="0 0 300 120" role="img" aria-label="A sailing ship on the water below a low shore">
-        <rect width="300" height="120" fill="#DFE8EC"/>
-        <path d="M0,70 L70,58 L150,66 L230,54 L300,62 V84 H0 Z" fill="#A9B79B"/>
-        <path d="M0,82 H300 V120 H0 Z" fill="#5F8296"/>
-        <path d="M0,96 Q75,90 150,96 T300,94 V120 H0 Z" fill="#48697C"/>
-        <path d="M118,88 L190,88 L180,100 L128,100 Z" fill="#4A3B2C"/>
-        <path d="M152,88 V34" stroke="#4A3B2C" stroke-width="3"/>
-        <path d="M155,38 L186,82 L155,82 Z" fill="#F3EFE6"/>
-        <path d="M149,44 L124,82 L149,82 Z" fill="#E4DED0"/>
-      </svg>
-      <p class="people">The Acadians</p>
-      <h3>The Day the Soldiers Came</h3>
-      <p class="when">1755 and the First World War</p>
-      <p class="about">Acadie and Mi’kma’ki in 1755, when British soldiers forced the Acadians from their homes, and a family that came back.</p>
-      <ul>
-        <li>Anne, 14, in 1755</li>
-        <li>Pierre, 17, in 1755</li>
-        <li>Muin, 16, in 1755</li>
-        <li>Émile, in the First World War</li>
-      </ul>
-      <a class="play" href="https://nseducation.github.io/storygames/day-the-soldiers-came/">Play The Day the Soldiers Came</a>
-    </article>
-
-    <article class="card g4">
-      <svg viewBox="0 0 300 120" role="img" aria-label="A long table with a length of cloth folded on it, lit by a small lamp">
-        <rect width="300" height="120" fill="#EFE5D6"/>
-        <rect x="0" y="92" width="300" height="28" fill="#B49A78"/>
-        <circle cx="228" cy="46" r="26" fill="#F7E7C4" opacity="0.75"/>
-        <rect x="30" y="62" width="240" height="11" rx="3" fill="#A9814C"/>
-        <rect x="30" y="73" width="240" height="6" fill="#8C6A3E"/>
-        <rect x="54" y="79" width="10" height="13" fill="#8C6A3E"/>
-        <rect x="236" y="79" width="10" height="13" fill="#8C6A3E"/>
-        <path d="M46,62 q22,-12 44,-5 q24,8 48,1 q22,-6 44,2 l0,5 q-22,-6 -44,0 q-24,6 -48,-2 q-22,-7 -44,4 Z" fill="#D9CDB6" stroke="#B5A88D"/>
-        <path d="M46,62 q10,7 2,17 l-11,-2 q7,-8 3,-15 Z" fill="#CEC0A6" stroke="#B5A88D"/>
-        <rect x="222" y="50" width="12" height="12" rx="2" fill="#8C6A3E"/>
-        <circle cx="228" cy="45" r="5" fill="#F2B24C"/>
-      </svg>
-      <p class="people">The Gaels</p>
-      <h3>The Milling Table</h3>
-      <p class="when">1773 to today</p>
-      <p class="about">One Gaelic family in Mi’kma’ki, and the language, songs and work that tie them together.</p>
-      <ul>
-        <li>Kirsty, 12, on the ship Hector, 1773</li>
-        <li>Angus, 13, in Cape Breton, 1826</li>
-        <li>Mary, 23, a nursing sister, 1916</li>
-      </ul>
-      <a class="play" href="https://nseducation.github.io/storygames/milling-table/">Play The Milling Table</a>
-    </article>
-
-    <article class="card g3">
-      <svg viewBox="0 0 300 120" role="img" aria-label="A wooden box with a lid on a table">
-        <rect width="300" height="120" fill="#EFE6DA"/>
-        <rect x="0" y="92" width="300" height="28" fill="#B79A78"/>
-        <rect x="96" y="50" width="108" height="46" rx="3" fill="#C8A26A"/>
-        <rect x="90" y="40" width="120" height="14" rx="3" fill="#A9814C"/>
-        <path d="M96,68 H204 M96,82 H204" stroke="#A9814C" stroke-width="1.5"/>
-        <rect x="144" y="50" width="12" height="12" rx="2" fill="#5A4636"/>
-        <path d="M214,96 l22,-30 l14,30 Z" fill="#F3EFE6" stroke="#B79A78"/>
-      </svg>
-      <p class="people">African Nova Scotians</p>
-      <h3>What the Box Remembers</h3>
-      <p class="when">1783 to today</p>
-      <p class="about">One African Nova Scotian family, the Wards, and the pine box they pass down.</p>
-      <ul>
-        <li>Sam, a Black Loyalist, 1783</li>
-        <li>Isaac, No. 2 Construction Battalion, 1915</li>
-        <li>Ruth, 12, in Africville, 1964</li>
-      </ul>
-      <a class="play" href="https://nseducation.github.io/storygames/what-the-box-remembers/">Play What the Box Remembers</a>
-    </article>
-  </section>
-
-  <h2 id="ww1Head">World War I</h2>
-  <section class="cards" aria-labelledby="ww1Head" style="margin-top:8px">
-    <article class="card" style="--accent:#8A2E22">
-      <svg viewBox="0 0 300 120" role="img" aria-label="A trench wall of sandbags under a grey sky, with a lark singing overhead">
-        <rect width="300" height="120" fill="#D9DCD8"/>
-        <rect y="30" width="300" height="60" fill="#E6E1D3"/>
-        <g fill="#B9A77A" stroke="#7A6A44" stroke-width="0.8"><rect x="0" y="30" width="40" height="10" rx="3"/><rect x="42" y="30" width="40" height="10" rx="3"/><rect x="84" y="30" width="40" height="10" rx="3"/><rect x="126" y="30" width="40" height="10" rx="3"/><rect x="168" y="30" width="40" height="10" rx="3"/><rect x="210" y="30" width="40" height="10" rx="3"/><rect x="252" y="30" width="48" height="10" rx="3"/><rect x="20" y="20" width="40" height="10" rx="3"/><rect x="62" y="20" width="40" height="10" rx="3"/><rect x="104" y="20" width="40" height="10" rx="3"/><rect x="146" y="20" width="40" height="10" rx="3"/><rect x="188" y="20" width="40" height="10" rx="3"/><rect x="230" y="20" width="40" height="10" rx="3"/></g>
-        <rect y="90" width="300" height="30" fill="#54402A"/>
-        <g fill="#9A7A50"><rect x="10" y="100" width="34" height="6"/><rect x="52" y="100" width="34" height="6"/><rect x="94" y="100" width="34" height="6"/><rect x="136" y="100" width="34" height="6"/><rect x="178" y="100" width="34" height="6"/><rect x="220" y="100" width="34" height="6"/><rect x="262" y="100" width="34" height="6"/></g>
-        <path d="M150,10 q4,-4 8,0 q4,-4 8,0" stroke="#3A3A3A" stroke-width="2" fill="none"/>
-        <circle cx="244" cy="72" r="7" fill="#B5442E"/><circle cx="244" cy="72" r="2.5" fill="#1D2428"/>
-      </svg>
-      <p class="people">Nova Scotians in the First World War</p>
-      <h3>World War I: Nova Scotians at War</h3>
-      <p class="when">1914 to 1919</p>
-      <p class="about">Two soldiers, a nursing sister and a mill worker at home. Find out why the war started and how Canada got into it, then live it at the front, in the hospitals and at home.</p>
-      <ul>
-        <li>Vimy Ridge: a farmer from Middleton, 1916 to 1917</li>
-        <li>The Somme: a miner from Springhill, 1914 to 1916</li>
-        <li>The Nursing Sister: 1915 to 1919</li>
-        <li>The Home Front: a mill worker in Truro, 1915 to 1919</li>
-      </ul>
-      <a class="play" href="https://nseducation.github.io/storygames/world-war-one/">Play World War I</a>
-    </article>
-  </section>
-
-  <section>
-    <h2>When the stories happen</h2>
-    <ol class="timeline">
-      <li><strong>About 600 years ago</strong><span class="who g1"><span class="dot"></span>Chickadee</span></li>
-      <li><strong>1755</strong><span class="who g2"><span class="dot"></span>Anne, Pierre and Muin</span></li>
-      <li><strong>1773</strong><span class="who g4"><span class="dot"></span>Kirsty</span></li>
-      <li><strong>1783</strong><span class="who g3"><span class="dot"></span>Sam</span></li>
-      <li><strong>1826</strong><span class="who g4"><span class="dot"></span>Angus</span></li>
-      <li><strong>1914 to 1919</strong><span class="who g1"><span class="dot"></span>Lizzie and Frank</span><span class="who g2"><span class="dot"></span>Émile</span><span class="who g3"><span class="dot"></span>Isaac</span><span class="who g4"><span class="dot"></span>Mary</span><span class="who g5"><span class="dot"></span>Vimy Ridge, the Somme, the Nursing Sister and the Home Front</span></li>
-      <li><strong>1959 to 1964</strong><span class="who g1"><span class="dot"></span>Theresa</span><span class="who g3"><span class="dot"></span>Ruth</span></li>
-      <li><strong>Today</strong><span class="who g1"><span class="dot"></span>Muin</span><span class="who g3"><span class="dot"></span>Ruth, grown up</span></li>
-    </ol>
-    <p class="key"><span class="g1"><span class="dot"></span>The Words We Carry</span><span class="g2"><span class="dot"></span>The Day the Soldiers Came</span><span class="g3"><span class="dot"></span>What the Box Remembers</span><span class="g4"><span class="dot"></span>The Milling Table</span><span class="g5"><span class="dot"></span>World War I</span></p>
-  </section>
-
-  <section>
-    <h2>Stories that touch</h2>
-    <p class="lede">These peoples have shared this land, and its hard history, for a very long time. Some people appear in more than one game. As you play, watch for Muin, Theresa and the Landry family, and notice what each person sees that the others do not.</p>
-  </section>
-
-  <section>
-    <details class="teach">
-      <summary>For teachers</summary>
-      <ul>
-        <li><strong>How long:</strong> most characters take 10 to 20 minutes to play once. Frank's story and the two soldier stories in World War I take 35 to 40 minutes. Every game keeps each student's place, so they can press Continue next time.</li>
-        <li><strong>Curriculum:</strong> the games are written for the renewed Nova Scotia <a href="https://curriculum.novascotia.ca/sites/default/files/documents/curriculum-files/Social%20Studies%207%20Guide%20%282022%29.pdf">Social Studies 7</a> and <a href="https://curriculum.novascotia.ca/sites/default/files/documents/curriculum-files/Social%20Studies%208%20Guide%20%282022%29.pdf">Social Studies 8</a> curriculum guides (2022), especially the skills of perspectives and experiences of others, critical thinking and communication of ideas.</li>
-        <li><strong>Student response sheet:</strong> <a href="https://claude.ai/artifact/JDLwJc5VQq3hnjRgESMz12">a response sheet with a rubric</a> that works with every game.</li>
-        <li><strong>Hidden Ink:</strong> <a href="https://claude.ai/artifact/2nBtEnUvN2wGySjEnHB7pR">the setup sheet</a> says where to hide each word, the hint students see, and the station 8 answers.</li>
-        <li><strong>Game time:</strong> each student gets 10 minutes of mini-games a day, shared by all five games and counted on each Chromebook. Reading the stories, the maps and the documents is never limited.</li>
-        <li><strong>Saving and privacy:</strong> each game keeps a student's place on the Chromebook they are using. There is no sign-in and no leaderboard, and the games do not send students' names, scores or answers anywhere.</li>
-      </ul>
-    </details>
-  </section>
-
-  <section>
-    <h2>Help us get these stories right</h2>
-    <p class="note">These stories were written with care and checked against sources, but they can still be made better. If you find a mistake, a word that should be different, or a part of a story that could be told more fairly, please let Mr. MacFadyen know. Email <a class="addr" href="mailto:mmacfadyen@gnspes.ca">mmacfadyen@gnspes.ca</a>. Students can also tell their teacher.</p>
-  </section>
-
-  <h2 id="gardenHead">Also from our school</h2>
-  <section class="cards" aria-labelledby="gardenHead" style="margin-top:8px">
-    <article class="card" style="--accent:var(--grass)">
-      <svg viewBox="0 0 300 120" role="img" aria-label="Seedlings in a tray under a grow light">
-        <rect width="300" height="120" fill="#E4ECDD"/>
-        <rect x="0" y="94" width="300" height="26" fill="#B79A78"/>
-        <path d="M96,0 V12 M204,0 V12" stroke="#4A3B2C" stroke-width="2"/>
-        <rect x="70" y="12" width="160" height="9" rx="4" fill="#4A3B2C"/>
-        <path d="M76,21 H224 L246,82 H54 Z" fill="#F7E7C4" opacity="0.7"/>
-        <rect x="58" y="82" width="184" height="12" rx="3" fill="#5A4636"/>
-        <g stroke="#3F6B3A" stroke-width="2.5" stroke-linecap="round">
-          <path d="M86,82 V62 M118,82 V55 M150,82 V64 M182,82 V57 M214,82 V66"/>
+  <main>
+    <section class="hero">
+      <div class="say">
+        <h1><span>Four peoples.</span> <span>Five stories.</span> <span>One shared land.</span></h1>
+        <p class="land">Every one of these stories begins in Mi’kma’ki, the unceded land of the Mi’kmaq, who have lived here for about 13,000 years and live here today.</p>
+        <p class="lede">In each story, you choose what happens. You will meet a Mi’kmaw family, an Acadian family, a Gaelic family and an African Nova Scotian family, then four Nova Scotians in the First World War, and see how their stories touch. Read them in any order.</p>
+        <p class="resume" id="resume" hidden></p>
+        <p class="byline">By Mark MacFadyen, Grade 7 English &amp; Social Studies Teacher with the AVRCE, Nova Scotia. <a class="addr" href="mailto:mmacfadyen@gnspes.ca">mmacfadyen@gnspes.ca</a></p>
+      </div>
+      <div class="pick">
+        <h2 class="pickhead" id="wheelHead">Choose a story</h2>
+        <svg class="wheel" viewBox="0 0 400 400" role="group" aria-labelledby="wheelHead">
+        <defs><pattern id="pzGrain" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="31.1" cy="14.5" r="0.66" fill="#FFFFFF" opacity="0.12"/><circle cx="35.1" cy="5.6" r="0.59" fill="#FFFFFF" opacity="0.11"/><circle cx="6.7" cy="8.7" r="0.54" fill="#0B1114" opacity="0.09"/><circle cx="21.4" cy="60.2" r="0.82" fill="#FFFFFF" opacity="0.11"/><circle cx="93.7" cy="4.5" r="0.77" fill="#FFFFFF" opacity="0.08"/><circle cx="11.3" cy="29.6" r="0.75" fill="#FFFFFF" opacity="0.12"/><circle cx="61.3" cy="35.8" r="0.61" fill="#FFFFFF" opacity="0.08"/><circle cx="19.8" cy="65.3" r="0.55" fill="#FFFFFF" opacity="0.12"/><circle cx="43.5" cy="28.8" r="0.74" fill="#0B1114" opacity="0.10"/><circle cx="55.1" cy="50.4" r="0.78" fill="#0B1114" opacity="0.11"/><circle cx="94.1" cy="11.3" r="0.54" fill="#0B1114" opacity="0.10"/><circle cx="46.9" cy="3.8" r="0.67" fill="#0B1114" opacity="0.14"/><circle cx="84" cy="30.1" r="0.69" fill="#FFFFFF" opacity="0.12"/><circle cx="43.8" cy="80.6" r="0.82" fill="#FFFFFF" opacity="0.13"/><circle cx="5.8" cy="67.3" r="0.66" fill="#0B1114" opacity="0.16"/><circle cx="27.3" cy="37" r="0.67" fill="#FFFFFF" opacity="0.11"/><circle cx="16.1" cy="11.2" r="0.35" fill="#0B1114" opacity="0.09"/><circle cx="23.8" cy="37.5" r="0.78" fill="#FFFFFF" opacity="0.11"/><circle cx="52.7" cy="84.8" r="0.75" fill="#0B1114" opacity="0.11"/><circle cx="39.9" cy="34.4" r="0.79" fill="#0B1114" opacity="0.10"/><circle cx="16.9" cy="22.3" r="0.44" fill="#FFFFFF" opacity="0.12"/><circle cx="25.2" cy="0.4" r="0.54" fill="#FFFFFF" opacity="0.12"/><circle cx="91.5" cy="66.3" r="0.59" fill="#0B1114" opacity="0.15"/><circle cx="5.2" cy="86.4" r="0.73" fill="#0B1114" opacity="0.16"/><circle cx="37.7" cy="38.3" r="0.37" fill="#0B1114" opacity="0.09"/><circle cx="6.5" cy="20" r="0.41" fill="#FFFFFF" opacity="0.07"/><circle cx="0" cy="14.5" r="0.37" fill="#FFFFFF" opacity="0.07"/><circle cx="83.9" cy="59" r="0.40" fill="#FFFFFF" opacity="0.10"/><circle cx="35" cy="11.8" r="0.77" fill="#0B1114" opacity="0.13"/><circle cx="46.4" cy="8.2" r="0.37" fill="#FFFFFF" opacity="0.09"/><circle cx="79.6" cy="15.5" r="0.33" fill="#0B1114" opacity="0.13"/><circle cx="14.1" cy="52.1" r="0.33" fill="#FFFFFF" opacity="0.16"/><circle cx="82.9" cy="66.8" r="0.46" fill="#FFFFFF" opacity="0.09"/><circle cx="74.1" cy="51.1" r="0.73" fill="#FFFFFF" opacity="0.09"/><circle cx="77.9" cy="94.6" r="0.77" fill="#0B1114" opacity="0.16"/><circle cx="71" cy="21.8" r="0.59" fill="#FFFFFF" opacity="0.07"/><circle cx="2.7" cy="26.8" r="0.46" fill="#0B1114" opacity="0.18"/><circle cx="42.9" cy="90" r="0.84" fill="#0B1114" opacity="0.12"/><circle cx="21.2" cy="21.8" r="0.42" fill="#FFFFFF" opacity="0.13"/><circle cx="86.4" cy="80.7" r="0.57" fill="#0B1114" opacity="0.16"/><circle cx="8.1" cy="63.4" r="0.80" fill="#0B1114" opacity="0.16"/><circle cx="45.9" cy="17.1" r="0.74" fill="#FFFFFF" opacity="0.14"/><circle cx="93.3" cy="38" r="0.53" fill="#0B1114" opacity="0.15"/><circle cx="16.3" cy="12.2" r="0.40" fill="#0B1114" opacity="0.16"/><circle cx="14" cy="79.3" r="0.84" fill="#0B1114" opacity="0.12"/><circle cx="52.7" cy="12.6" r="0.33" fill="#0B1114" opacity="0.14"/><circle cx="50.6" cy="89.6" r="0.55" fill="#0B1114" opacity="0.16"/><circle cx="20.3" cy="24.2" r="0.48" fill="#FFFFFF" opacity="0.12"/><circle cx="24.9" cy="40.2" r="0.39" fill="#0B1114" opacity="0.12"/><circle cx="44" cy="56" r="0.80" fill="#FFFFFF" opacity="0.15"/><circle cx="48.2" cy="51.1" r="0.60" fill="#FFFFFF" opacity="0.11"/><circle cx="17.6" cy="0.4" r="0.74" fill="#FFFFFF" opacity="0.11"/><circle cx="69.6" cy="53.4" r="0.49" fill="#FFFFFF" opacity="0.12"/><circle cx="75.3" cy="10.2" r="0.62" fill="#FFFFFF" opacity="0.09"/><circle cx="74.1" cy="48.7" r="0.62" fill="#0B1114" opacity="0.17"/><circle cx="42.6" cy="58.8" r="0.59" fill="#FFFFFF" opacity="0.13"/><circle cx="43.4" cy="51.2" r="0.57" fill="#0B1114" opacity="0.15"/><circle cx="84.1" cy="90.4" r="0.46" fill="#FFFFFF" opacity="0.15"/><circle cx="80.6" cy="13.2" r="0.38" fill="#FFFFFF" opacity="0.08"/><circle cx="23.1" cy="7" r="0.67" fill="#0B1114" opacity="0.17"/><circle cx="14.8" cy="68.7" r="0.67" fill="#FFFFFF" opacity="0.15"/><circle cx="92.9" cy="21.1" r="0.82" fill="#FFFFFF" opacity="0.11"/><circle cx="95" cy="79.9" r="0.41" fill="#FFFFFF" opacity="0.12"/><circle cx="32.6" cy="18.8" r="0.49" fill="#0B1114" opacity="0.08"/><path d="M52.8,42.8 l-2.9,-0.4" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.10"/><path d="M49.1,9.7 l2.9,0.7" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.12"/><path d="M13.2,27.4 l-2.8,0.7" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.08"/><path d="M15.4,41.2 l2.5,0.8" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.08"/><path d="M17.1,84.9 l0.4,0.5" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.07"/><path d="M9.1,64.6 l-0.4,-1" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.12"/><path d="M59.8,74.5 l-2.5,0.9" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.06"/><path d="M79.9,43.9 l-1,0.1" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.12"/><path d="M27.6,15.4 l0.2,-0.6" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" opacity="0.07"/></pattern></defs>
+        <a class="pz pz-mikmaq" href="https://nseducation.github.io/storygames/words-we-carry/" aria-label="The Mi’kmaq: open The Words We Carry" style="--i:0;--bx:0.588;--by:-0.809" data-a0="0" data-lx="289" data-ly="124" data-ex="252" data-ey="62"><path class="pz-shape" d="M203.4,12 L212.2,12.5 L221,13.2 L229.8,14.2 L238.4,16.2 L246.9,18.3 L255.5,20.3 L263.9,23 L272,26.5 L280.1,30.1 L288.2,33.7 L295.8,38.2 L303.1,43.1 L310.5,47.9 L317.7,53 L324.4,58.8 L330.7,65 L337.1,71.1 L343,77.6 L348.2,84.8 L353.3,92 L358.5,99.1 L363.2,106.6 L367.2,114.4 L371.2,122.3 L375.1,130.2 L377.8,138.7 L364.3,143 L350.9,147.4 L337.4,151.7 L323.9,155.9 L310.7,160.8 L297.2,165 L283.6,169 L270.3,173.6 L256.8,178 L254.4,172.7 L251.5,167.7 L248.2,162.9 L244.6,158.3 L240.6,154.1 L236,150.5 L231,147.4 L225.9,144.6 L220.5,142.3 L214.9,140.9 L209.1,139.9 L203.4,139.2 L203.4,125 L203.5,110.9 L203.5,96.7 L203.3,82.6 L203.3,68.5 L203.4,54.4 L203.5,40.3 L203.4,26.1 Z" fill="#1E5B54" stroke="#1E5B54"/><g class="pz-rings" aria-hidden="true"><path d="M206.9,127.5 L212.3,128.6 L217.8,129.4 L223.2,130.7 L228.6,132.3 L233.7,134.7 L238.1,138.1 L242.7,141.3 L247.2,144.4 L251.3,148.2 L255.3,152.1 L258.8,156.4 L261.8,161.1 L264.9,165.8 L266.8,171" stroke-dasharray="43.5 5.5 87.3 7.6" stroke-dashoffset="5.7"/><path d="M206.9,116.1 L213.4,117.2 L219.7,118.7 L226.2,120.1 L232.3,122.4 L238.2,125.2 L243.8,128.6 L249.5,131.9 L254.7,135.8 L259.5,140.4 L263.4,145.7 L267.5,150.7 L271.5,155.9 L275.2,161.4 L277.7,167.5" stroke-dasharray="33.7 4.7 35.1 8.6" stroke-dashoffset="3.8"/><path d="M206.9,107.1 L214.2,108.4 L221.5,109.1 L228.4,111.7 L235.5,114 L242.1,117 L248.6,120.7 L254.5,124.9 L260.7,129 L265.6,134.6 L271,139.6 L275.3,145.6 L279.4,151.7 L283,158.1 L286.3,164.7" stroke-dasharray="19.4 6.3 38.1 6.3" stroke-dashoffset="4.3"/><path d="M206.9,95 L215.4,95.7 L223.5,98 L231.5,100.4 L239.7,102.7 L247.4,106.1 L254.9,110.1 L261.8,115 L268.1,120.6 L274.6,126 L280.3,132.1 L285.2,139.1 L289.9,146 L294.1,153.3 L297.8,161" stroke-dasharray="54.1 5.1 43 6.6" stroke-dashoffset="7.8"/><path d="M206.9,86.2 L216,87.6 L225.3,88.4 L234.1,91.2 L242.9,94.1 L251,98.7 L259.4,102.5 L267,107.8 L274.6,113.1 L280.7,120.1 L287.3,126.6 L292.7,134.1 L298.5,141.4 L302.2,149.9 L306.1,158.3" stroke-dasharray="51 5.7 37.5 8.8" stroke-dashoffset="16.6"/><path d="M206.9,74.2 L217.2,75 L227.2,77.6 L237.3,79.5 L247.1,82.8 L256.5,87.2 L265.3,92.7 L274.1,98 L282,104.6 L290.1,111.1 L296.5,119.2 L302.7,127.5 L308.4,136.1 L313.7,144.9 L317.5,154.6" stroke-dasharray="40.3 6.1 74.5 4.9" stroke-dashoffset="15.7"/><path d="M206.9,62.6 L218.1,64.5 L229.3,66.1 L240.1,69.4 L251.1,72.4 L261.2,77.5 L271.2,82.7 L280.2,89.6 L289.6,96 L297.6,104 L305.6,112 L311.7,121.5 L318.3,130.7 L323.3,140.9 L328.5,151" stroke-dasharray="59.4 3.5 75.4 8.8" stroke-dashoffset="30.6"/><path d="M206.9,54.4 L219,54.7 L230.9,57.4 L242.6,60.4 L253.9,64.8 L265.3,69 L275.8,75.1 L286,81.7 L295,89.8 L304.2,97.6 L312.3,106.7 L320,116 L325.8,126.7 L331.8,137.3 L336.3,148.5" stroke-dasharray="50.1 5.8 80.6 4.1" stroke-dashoffset="27.7"/><path d="M206.9,41.5 L220,43.5 L233,45.9 L245.8,49 L258.4,52.9 L270.6,57.9 L281.7,65.1 L292.5,72.7 L303.4,80.2 L313.1,89.1 L321.8,99.1 L329.4,109.8 L336.2,121.1 L343.1,132.4 L348.6,144.4" stroke-dasharray="33 6.4 78.3 5" stroke-dashoffset="24.6"/><path d="M206.9,33.8 L220.9,34.3 L234.7,36.7 L248.4,39.5 L261.4,44.8 L274.3,50.3 L286.3,57.5 L298.2,64.8 L308.9,73.8 L319.5,83 L328.6,93.6 L337.6,104.4 L344.6,116.6 L351.2,129 L355.9,142.1" stroke-dasharray="33.1 5 44.2 5.1" stroke-dashoffset="39.7"/><path d="M206.9,23.1 L221.7,24.7 L236.5,26.3 L251,30 L264.8,35.8 L278.5,41.5 L291.6,48.7 L304,56.9 L316.1,65.6 L326.5,76.3 L336.3,87.5 L345.8,99 L353.3,111.9 L360.2,125.1 L366.1,138.8" stroke-dasharray="32.7 2.7 39.8 6.5" stroke-dashoffset="21"/></g><path class="pz-grain" aria-hidden="true" d="M203.4,12 L212.2,12.5 L221,13.2 L229.8,14.2 L238.4,16.2 L246.9,18.3 L255.5,20.3 L263.9,23 L272,26.5 L280.1,30.1 L288.2,33.7 L295.8,38.2 L303.1,43.1 L310.5,47.9 L317.7,53 L324.4,58.8 L330.7,65 L337.1,71.1 L343,77.6 L348.2,84.8 L353.3,92 L358.5,99.1 L363.2,106.6 L367.2,114.4 L371.2,122.3 L375.1,130.2 L377.8,138.7 L364.3,143 L350.9,147.4 L337.4,151.7 L323.9,155.9 L310.7,160.8 L297.2,165 L283.6,169 L270.3,173.6 L256.8,178 L254.4,172.7 L251.5,167.7 L248.2,162.9 L244.6,158.3 L240.6,154.1 L236,150.5 L231,147.4 L225.9,144.6 L220.5,142.3 L214.9,140.9 L209.1,139.9 L203.4,139.2 L203.4,125 L203.5,110.9 L203.5,96.7 L203.3,82.6 L203.3,68.5 L203.4,54.4 L203.5,40.3 L203.4,26.1 Z" fill="url(#pzGrain)"/><path class="pz-score" aria-hidden="true" d="M209.6,18.4 L217.6,18.8 L225.6,20.3 L233.5,21.4 L241.5,22.7 L249.2,25.2 L257,27 L264.5,30.2 L271.9,33.3 L279.4,36.2 L286.5,40 L293.5,44 L300.2,48.4 L306.8,52.9 L313.1,58 L319.7,62.7 L325.5,68.3 L330.9,74.2 L336.7,79.8 L341.5,86.3 L346.7,92.4 L351.4,99 L355.4,106 L359.5,112.9 L363.2,120 L366.7,127.3 L369.7,134.8 L357.5,138.7 L345.4,142.8 L333.3,146.9 L321.1,150.6 L308.9,154.4 L296.8,158.5 L284.7,162.6 L272.5,166.4 L260.2,170.3 L257.4,165.7 L254.6,161.1 L251.5,156.6 L248,152.4 L243.9,148.9 L239.4,145.8 L234.8,143 L230.1,140.2 L225.4,137.6 L220.3,135.5 L215,134.3 L209.6,133.5 L209.5,120.7 L209.6,107.9 L209.4,95.1 L209.6,82.4 L209.4,69.6 L209.5,56.8 L209.5,44 L209.5,31.2 Z"/><g class="pz-art" aria-hidden="true" transform="translate(252 62) scale(1.3)"><g>
+        <path d="M-31,15 C-14,13.5 8,12 31,6.5" fill="none" stroke="#6E9E95" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M9,11.6 l10,-9 M16,5.4 l6.5,0.6" fill="none" stroke="#6E9E95" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M-9,1.5 L-28.5,9.5 L-26,3 L-11,-3.6 Z" fill="#B9C7BE"/>
+        <ellipse cx="-1" cy="0.4" rx="13.6" ry="10" transform="rotate(-20 -1 0.4)" fill="#F4EFE3"/>
+        <path d="M-11.5,-3.6 C-4.5,-10 6,-6.8 8.2,0.6 C2.4,5.2 -6,5.4 -12.4,2 Z" fill="#9FB3A8"/>
+        <path d="M-9.5,-1.4 C-3.5,-4.6 3,-3.4 6.2,0.4" fill="none" stroke="#123C37" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+        <path d="M-7,6.6 C-1.6,9.6 5.6,8.2 8.8,3.6 C4.2,6.6 -1.6,7.4 -7,6.6 Z" fill="#E6D4AE"/>
+        <circle cx="10" cy="-9" r="7.7" fill="#F4EFE3"/>
+        <path d="M2.5,-10.3 C3.6,-18.4 12.4,-20 16.8,-15.2 C18.2,-13.5 18.3,-11.9 17.8,-10.9 C13,-13.3 7.4,-12.9 2.5,-10.3 Z" fill="#1B2529"/>
+        <path d="M10.6,-4.9 C13.3,-2.5 16.9,-3.2 17.9,-6.5 C15.6,-7.6 12.8,-7 10.6,-4.9 Z" fill="#1B2529"/>
+        <path d="M17.5,-10.8 L23.4,-9.3 L17.6,-7.6 Z" fill="#1B2529"/>
+        <circle cx="13.5" cy="-12.6" r="0.95" fill="#F4EFE3"/>
+        <path d="M-1.5,9.4 l-0.8,4 M4,8.6 l0.9,4" fill="none" stroke="#1B2529" stroke-width="1.2" stroke-linecap="round"/>
+        </g></g><g class="pz-words"><text class="pz-p" x="289" y="112.2">The Mi’kmaq</text><text class="pz-t" x="289" y="131.5">The Words</text><text class="pz-t" x="289" y="147.3">We Carry</text></g><path class="pz-ring" d="M203.4,12 L212.2,12.5 L221,13.2 L229.8,14.2 L238.4,16.2 L246.9,18.3 L255.5,20.3 L263.9,23 L272,26.5 L280.1,30.1 L288.2,33.7 L295.8,38.2 L303.1,43.1 L310.5,47.9 L317.7,53 L324.4,58.8 L330.7,65 L337.1,71.1 L343,77.6 L348.2,84.8 L353.3,92 L358.5,99.1 L363.2,106.6 L367.2,114.4 L371.2,122.3 L375.1,130.2 L377.8,138.7 L364.3,143 L350.9,147.4 L337.4,151.7 L323.9,155.9 L310.7,160.8 L297.2,165 L283.6,169 L270.3,173.6 L256.8,178 L254.4,172.7 L251.5,167.7 L248.2,162.9 L244.6,158.3 L240.6,154.1 L236,150.5 L231,147.4 L225.9,144.6 L220.5,142.3 L214.9,140.9 L209.1,139.9 L203.4,139.2 L203.4,125 L203.5,110.9 L203.5,96.7 L203.3,82.6 L203.3,68.5 L203.4,54.4 L203.5,40.3 L203.4,26.1 Z"/></a>
+        <a class="pz pz-acadian" href="https://nseducation.github.io/storygames/day-the-soldiers-came/" aria-label="The Acadians: open The Day the Soldiers Came" style="--i:1;--bx:0.951;--by:0.309" data-a0="72" data-lx="326" data-ly="220" data-ex="318" data-ey="284"><path class="pz-shape" d="M379.9,145.1 L382,153.7 L384,162.3 L386.1,170.9 L387,179.7 L387.6,188.5 L388.2,197.3 L388,206.1 L387.4,214.9 L386.4,223.7 L384.9,232.4 L383.5,241.1 L381.3,249.6 L378.4,258 L376,266.5 L372.8,274.7 L368.7,282.5 L364.9,290.5 L360.7,298.3 L355.6,305.5 L350.5,312.7 L345,319.6 L339.2,326.3 L333.2,332.7 L326.6,338.6 L320,344.4 L313.3,350.1 L305,338.6 L296.8,327.1 L288.5,315.7 L280.1,304.3 L271.8,292.9 L263.6,281.5 L255.3,270 L246.9,258.7 L238.6,247.3 L243,243.6 L246.6,238.9 L250.4,234.5 L253.3,229.5 L256.1,224.4 L257.9,218.8 L259.3,213.2 L260.8,207.5 L260.9,201.7 L260.9,195.9 L260,190.1 L259,184.4 L272.4,180.1 L285.8,175.6 L299.2,171.3 L312.7,167 L326.1,162.6 L339.5,158.2 L353,153.8 L366.4,149.5 Z" fill="#1F3A68" stroke="#1F3A68"/><g class="pz-rings" aria-hidden="true"><path d="M271.3,184.1 L272.4,189.6 L272.8,195.1 L272.8,200.7 L272.7,206.2 L272.2,211.8 L271.1,217.2 L269.3,222.5 L267.3,227.7 L265.2,232.8 L262.7,237.8 L259.5,242.4 L255.9,246.7 L252.2,250.8 L248.4,254.8" stroke-dasharray="59.6 6.9 47.1 8" stroke-dashoffset="11.2"/><path d="M282.3,180.6 L282.6,187.2 L283.5,193.7 L283.9,200.2 L283.6,206.7 L283.6,213.3 L281.9,219.7 L279.4,225.8 L277.7,232.1 L274.7,238 L271.5,243.7 L268.4,249.5 L263.9,254.3 L259.7,259.3 L255.1,264.1" stroke-dasharray="21.1 2.5 57.8 7.6" stroke-dashoffset="35.3"/><path d="M289.7,178.1 L292.3,185 L292.5,192.4 L292.9,199.8 L292.7,207.1 L292.2,214.5 L289.9,221.5 L289.1,229 L285.5,235.5 L282.9,242.4 L279.3,248.8 L275.1,254.9 L270.3,260.4 L265.9,266.4 L259.7,270.5" stroke-dasharray="32.9 2.9 39 3.4" stroke-dashoffset="27"/><path d="M301.6,174.2 L303.7,182.4 L304.8,190.8 L304.7,199.2 L304.8,207.7 L303.7,216 L301.9,224.3 L300.2,232.6 L296.9,240.4 L293.3,248 L289.4,255.5 L284.3,262.2 L279.1,268.8 L273.6,275.2 L267,280.6" stroke-dasharray="58 6.3 43.8 3.2" stroke-dashoffset="34.8"/><path d="M310.7,171.3 L312.3,180.4 L313.2,189.6 L313.8,198.8 L313.6,208.1 L312.7,217.3 L311,226.3 L308.7,235.3 L305.5,244 L301.3,252.3 L296.4,260.1 L291.2,267.7 L285.7,275.1 L279.7,282.2 L272.7,288.3" stroke-dasharray="51.5 4.4 53.1 4.9" stroke-dashoffset="8.3"/><path d="M322.1,167.6 L324.4,177.7 L324.7,188.1 L326.6,198.3 L325.7,208.6 L324,218.8 L323.3,229.2 L319.5,238.8 L315.9,248.5 L312.5,258.3 L306.3,266.6 L300.9,275.4 L294.9,283.8 L286.8,290.4 L279.7,298" stroke-dasharray="54.2 2.6 51.3 5.7" stroke-dashoffset="2.6"/><path d="M332.3,164.3 L334.8,175.3 L336.1,186.5 L336.9,197.8 L336.6,209.1 L335.7,220.4 L333.4,231.5 L330.4,242.4 L326.2,252.9 L321.5,263.1 L315.8,272.9 L309.6,282.3 L302.4,291.1 L294.7,299.3 L286,306.7" stroke-dasharray="29.5 6.6 58 6.1" stroke-dashoffset="38.5"/><path d="M341.2,161.4 L343.9,173.2 L344.7,185.4 L346.3,197.4 L345.5,209.5 L344.1,221.5 L342.9,233.6 L338.5,245 L334.3,256.3 L330,267.7 L323.2,277.8 L316.7,288 L309.1,297.5 L299.9,305.4 L291.5,314.2" stroke-dasharray="52.2 6.4 58.7 3.8" stroke-dashoffset="9.5"/><path d="M351.8,157.9 L355.7,170.5 L356.9,183.7 L357.8,196.9 L357.8,210 L356.6,223.2 L353.3,236 L350.7,249 L345.3,261 L340.3,273.3 L333.6,284.6 L325.9,295.4 L317.3,305.3 L308.7,315.4 L298.1,323.3" stroke-dasharray="57.5 5.8 60.9 5.4" stroke-dashoffset="20.9"/><path d="M360.6,155.1 L364.4,168.6 L365.7,182.5 L367.2,196.4 L366.4,210.4 L365.6,224.4 L362.3,238.1 L359.1,251.7 L353.6,264.6 L348.3,277.6 L340.8,289.4 L333.2,301.2 L323.8,311.5 L314.5,322 L303.5,330.7" stroke-dasharray="53.3 6.1 56.5 7.3" stroke-dashoffset="17.7"/><path d="M370.3,151.9 L373.7,166.4 L375.9,181.1 L376.9,196 L376.6,210.9 L375.8,225.8 L371.7,240.2 L368.4,254.7 L363.3,268.7 L356.9,282.2 L349.3,295 L340.9,307.3 L330.8,318.3 L321.3,329.8 L309.5,339" stroke-dasharray="48.7 2.8 80.3 7.1" stroke-dashoffset="33.2"/></g><path class="pz-grain" aria-hidden="true" d="M379.9,145.1 L382,153.7 L384,162.3 L386.1,170.9 L387,179.7 L387.6,188.5 L388.2,197.3 L388,206.1 L387.4,214.9 L386.4,223.7 L384.9,232.4 L383.5,241.1 L381.3,249.6 L378.4,258 L376,266.5 L372.8,274.7 L368.7,282.5 L364.9,290.5 L360.7,298.3 L355.6,305.5 L350.5,312.7 L345,319.6 L339.2,326.3 L333.2,332.7 L326.6,338.6 L320,344.4 L313.3,350.1 L305,338.6 L296.8,327.1 L288.5,315.7 L280.1,304.3 L271.8,292.9 L263.6,281.5 L255.3,270 L246.9,258.7 L238.6,247.3 L243,243.6 L246.6,238.9 L250.4,234.5 L253.3,229.5 L256.1,224.4 L257.9,218.8 L259.3,213.2 L260.8,207.5 L260.9,201.7 L260.9,195.9 L260,190.1 L259,184.4 L272.4,180.1 L285.8,175.6 L299.2,171.3 L312.7,167 L326.1,162.6 L339.5,158.2 L353,153.8 L366.4,149.5 Z" fill="url(#pzGrain)"/><path class="pz-score" aria-hidden="true" d="M375.7,153 L377.3,160.9 L379.4,168.7 L380.9,176.6 L380.8,184.7 L381.5,192.7 L382.1,200.8 L381.3,208.8 L380.7,216.8 L380.3,224.9 L379,232.8 L377.4,240.7 L375.2,248.5 L372.8,256.1 L370.5,263.9 L367,271.1 L363.4,278.3 L360.6,285.9 L356.5,292.9 L351.8,299.4 L347.8,306.4 L342.9,312.8 L337.4,318.7 L332,324.7 L326.4,330.4 L320.6,336.1 L314.5,341.3 L306.9,330.9 L299.6,320.5 L291.9,310.3 L284.4,299.9 L276.9,289.5 L269.4,279.2 L261.8,268.9 L254.4,258.5 L246.9,248.2 L250.4,244 L253.9,239.9 L257.2,235.6 L259.8,230.8 L261.9,225.8 L263.9,220.8 L265.5,215.6 L266.3,210.2 L266.8,204.8 L267.3,199.4 L267.3,193.9 L266.2,188.6 L278.4,184.6 L290.5,180.7 L302.7,176.7 L314.8,172.8 L327,168.8 L339.2,164.9 L351.3,160.9 L363.5,157 Z"/><g class="pz-art" aria-hidden="true" transform="translate(318 284) scale(1)"><g>
+        <path d="M-30,16.5 q3.75,-3 7.5,0 t7.5,0 t7.5,0 t7.5,0 t7.5,0 t7.5,0 t7.5,0 t7.5,0" fill="none" stroke="#7189B8" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M-24,21 q3.75,-2.6 7.5,0 t7.5,0 t7.5,0 t7.5,0 t7.5,0 t7.5,0" fill="none" stroke="#7189B8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <path d="M-8,7 V-21.5 M9,7 V-18" fill="none" stroke="#C9C2B0" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M21,6.5 L31,2.2" fill="none" stroke="#C9C2B0" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M-23,6 L22.5,6 C20.5,11.5 17,14.2 12.5,14.6 L-13.5,14.6 C-18.5,13.8 -21.8,10.6 -23,6 Z" fill="#D5CDB8"/>
+        <path d="M-21.6,8.9 L21,8.9" fill="none" stroke="#132545" stroke-width="1" opacity="0.5"/>
+        <path d="M-17,-3 Q-8,-0.8 1,-3 L0.4,4.2 Q-8,6 -16.4,4.2 Z" fill="#F4EFE3"/>
+        <path d="M-15.4,-13.6 Q-8,-11.8 -0.6,-13.6 L0,-5.2 Q-8,-3.4 -16,-5.2 Z" fill="#F4EFE3"/>
+        <path d="M-12.4,-21 Q-8,-19.8 -3.6,-21 L-2.6,-15.8 Q-8,-14.6 -13.4,-15.8 Z" fill="#F4EFE3"/>
+        <path d="M2.4,-1.6 Q9,0.2 15.6,-1.6 L16.4,4.4 Q9,6 1.6,4.4 Z" fill="#F4EFE3"/>
+        <path d="M3.6,-11.8 Q9,-10.2 14.4,-11.8 L15.2,-4 Q9,-2.4 2.8,-4 Z" fill="#F4EFE3"/>
+        <path d="M18.4,-9.5 L30,1.6 L18.8,3.4 Z" fill="#E6DFCC"/>
+        <path d="M-8,-21.5 l6,-1.6 l-6,-1.9 Z" fill="#F4EFE3"/>
+        </g></g><g class="pz-words"><text class="pz-p" x="326" y="208.2">The Acadians</text><text class="pz-t" x="326" y="227.5">The Day the</text><text class="pz-t" x="326" y="243.3">Soldiers Came</text></g><path class="pz-ring" d="M379.9,145.1 L382,153.7 L384,162.3 L386.1,170.9 L387,179.7 L387.6,188.5 L388.2,197.3 L388,206.1 L387.4,214.9 L386.4,223.7 L384.9,232.4 L383.5,241.1 L381.3,249.6 L378.4,258 L376,266.5 L372.8,274.7 L368.7,282.5 L364.9,290.5 L360.7,298.3 L355.6,305.5 L350.5,312.7 L345,319.6 L339.2,326.3 L333.2,332.7 L326.6,338.6 L320,344.4 L313.3,350.1 L305,338.6 L296.8,327.1 L288.5,315.7 L280.1,304.3 L271.8,292.9 L263.6,281.5 L255.3,270 L246.9,258.7 L238.6,247.3 L243,243.6 L246.6,238.9 L250.4,234.5 L253.3,229.5 L256.1,224.4 L257.9,218.8 L259.3,213.2 L260.8,207.5 L260.9,201.7 L260.9,195.9 L260,190.1 L259,184.4 L272.4,180.1 L285.8,175.6 L299.2,171.3 L312.7,167 L326.1,162.6 L339.5,158.2 L353,153.8 L366.4,149.5 Z"/></a>
+        <a class="pz pz-gael" href="https://nseducation.github.io/storygames/milling-table/" aria-label="The Gaels: open The Milling Table" style="--i:2;--bx:0.000;--by:1.000" data-a0="144" data-lx="200" data-ly="297" data-ex="200" data-ey="354"><path class="pz-shape" d="M307.7,354.1 L300.4,359 L292.7,363.2 L285,367.5 L277,371.3 L269,374.9 L260.9,378.6 L252.3,380.9 L243.7,382.8 L235.1,384.8 L226.4,386.1 L217.6,387.2 L208.8,388 L200,387.5 L191.2,387.2 L182.4,387.1 L173.6,386.1 L164.9,384.9 L156.2,383.1 L147.8,380.4 L139.3,378.1 L130.9,375.4 L122.8,371.7 L114.9,367.8 L107.3,363.3 L99.9,358.5 L92.3,354.1 L100.6,342.7 L108.9,331.3 L117.1,319.8 L125.4,308.3 L133.7,296.9 L142.2,285.7 L150.3,274.1 L158.6,262.7 L166.9,251.3 L171.9,254.3 L177.3,256.6 L182.7,258.8 L188.5,259.8 L194.2,260.8 L200,260.9 L205.8,260.6 L211.6,259.9 L217.2,258.3 L222.8,256.7 L228,254.1 L233.1,251.3 L241.4,262.7 L249.7,274.1 L257.9,285.6 L266.2,297 L274.6,308.3 L282.9,319.8 L291.1,331.2 L299.4,342.7 Z" fill="#5E3B73" stroke="#5E3B73"/><g class="pz-rings" aria-hidden="true"><path d="M237.3,263.1 L232.2,265.5 L227.2,267.8 L221.8,269.4 L216.5,271.1 L211.1,272 L205.6,273 L200,273 L194.4,273 L188.9,272 L183.5,271.1 L178.2,269.4 L172.8,267.8 L167.8,265.5 L162.7,263.1" stroke-dasharray="23.5 3.1 69.1 4.7" stroke-dashoffset="20.4"/><path d="M243.7,271.9 L237.9,274.9 L232,277.7 L225.7,279.7 L219.6,282.2 L213.1,283.2 L206.6,283.8 L200,283.2 L193.5,283.5 L186.9,283.1 L180.3,282.5 L174.2,280 L168.1,277.6 L162.3,274.5 L156.3,271.9" stroke-dasharray="54.9 2.9 47.9 6.6" stroke-dashoffset="17.2"/><path d="M249.1,279.4 L242.7,283 L236,286.2 L228.9,288.1 L221.9,290.3 L214.6,291.6 L207.4,292.9 L200,292.8 L192.6,292.9 L185.3,291.9 L178,290.9 L171.1,288.2 L164.3,285.5 L157.7,282.2 L150.9,279.4" stroke-dasharray="25.1 6.3 60.3 5" stroke-dashoffset="25"/><path d="M255.6,288.2 L248.8,293.3 L241.1,296.7 L233.1,299.5 L225,301.8 L216.9,304.2 L208.4,303.8 L200,305.7 L191.6,304.4 L183.2,303.6 L174.9,302.1 L166.8,299.8 L159.2,296.1 L150.9,293.8 L144.4,288.2" stroke-dasharray="41.4 5.5 80.5 6.7" stroke-dashoffset="8.6"/><path d="M261.3,296 L253.2,300.6 L244.8,304.4 L236.3,308 L227.5,310.9 L218.4,312.7 L209.3,313.9 L200,314 L190.8,313.3 L181.6,312.3 L172.6,310.6 L163.6,308.1 L154.9,305.1 L146.6,300.9 L138.7,296" stroke-dasharray="21.4 6.4 75.8 7.7" stroke-dashoffset="32.8"/><path d="M268.4,305.9 L259.5,311 L250.4,316 L240.4,318.9 L230.6,322 L220.6,324.6 L210.3,325.6 L200,326 L189.7,325.6 L179.5,323.9 L169.2,322.6 L159.4,319.5 L149.9,315.3 L140.6,311 L131.6,305.9" stroke-dasharray="26.3 4.1 53.5 4" stroke-dashoffset="29.1"/><path d="M274.9,314.9 L265.3,320.8 L254.7,324.9 L244.6,330.1 L233.6,332.7 L222.5,334.8 L211.3,337 L200,336.9 L188.7,336.2 L177.4,335.8 L166.6,332.3 L155.5,329.7 L144.9,325.8 L135.1,320.1 L125.1,314.9" stroke-dasharray="26.6 4.7 86.1 3.5" stroke-dashoffset="28.3"/><path d="M279.9,321.7 L269.8,328.3 L259.2,334.3 L247.6,338.1 L235.9,341.2 L224.1,343.9 L212.1,345.4 L200,346.2 L187.9,345.6 L175.9,343.6 L164,341.8 L152.3,338.4 L141.2,333.5 L130.4,328 L120.1,321.7" stroke-dasharray="48.5 6.9 80.8 5.1" stroke-dashoffset="12.7"/><path d="M287.1,331.6 L275.8,338.4 L264.1,344.4 L251.7,349 L239.3,353.6 L226.3,356.2 L213.1,356.9 L200,357.8 L186.8,357.3 L173.7,355.8 L160.7,353.6 L148.3,349.1 L136,344.2 L123.9,338.9 L112.9,331.6" stroke-dasharray="26.8 4.3 67.5 4.6" stroke-dashoffset="2.7"/><path d="M292.4,338.9 L280.4,346 L268.1,352.9 L255.1,358 L241.5,361.4 L227.9,364.5 L214,366.4 L200,367.2 L186,366.7 L172.2,364.3 L158.5,361.4 L144.9,358 L132,352.7 L119.5,346.3 L107.6,338.9" stroke-dasharray="29.7 5 58.9 8.2" stroke-dashoffset="32.6"/><path d="M298.4,347.1 L285.6,354.8 L272.4,361.6 L258.3,366.5 L244.2,371.3 L229.7,374.9 L214.9,376.3 L200,377.5 L185.1,376.4 L170.4,373.9 L155.8,371.4 L141.6,366.9 L127.7,361.5 L114,355.5 L101.6,347.1" stroke-dasharray="57.7 3 61.2 6" stroke-dashoffset="30.9"/></g><path class="pz-grain" aria-hidden="true" d="M307.7,354.1 L300.4,359 L292.7,363.2 L285,367.5 L277,371.3 L269,374.9 L260.9,378.6 L252.3,380.9 L243.7,382.8 L235.1,384.8 L226.4,386.1 L217.6,387.2 L208.8,388 L200,387.5 L191.2,387.2 L182.4,387.1 L173.6,386.1 L164.9,384.9 L156.2,383.1 L147.8,380.4 L139.3,378.1 L130.9,375.4 L122.8,371.7 L114.9,367.8 L107.3,363.3 L99.9,358.5 L92.3,354.1 L100.6,342.7 L108.9,331.3 L117.1,319.8 L125.4,308.3 L133.7,296.9 L142.2,285.7 L150.3,274.1 L158.6,262.7 L166.9,251.3 L171.9,254.3 L177.3,256.6 L182.7,258.8 L188.5,259.8 L194.2,260.8 L200,260.9 L205.8,260.6 L211.6,259.9 L217.2,258.3 L222.8,256.7 L228,254.1 L233.1,251.3 L241.4,262.7 L249.7,274.1 L257.9,285.6 L266.2,297 L274.6,308.3 L282.9,319.8 L291.1,331.2 L299.4,342.7 Z" fill="url(#pzGrain)"/><path class="pz-score" aria-hidden="true" d="M298.9,352.5 L292,356.5 L284.9,360.3 L278,364.5 L270.6,367.8 L263.1,370.6 L255.6,373.6 L247.8,375.6 L239.9,377.2 L232.1,379.1 L224,380 L216.1,380.8 L208.1,381.8 L200,381.6 L192,381.4 L183.9,381.2 L176,379.9 L168,378.8 L160,377.6 L152.3,375.4 L144.5,373.4 L136.8,371 L129.5,367.6 L122.1,364.4 L114.9,360.7 L108.2,356.3 L101.1,352.5 L108.6,342.2 L116,331.7 L123.6,321.5 L131.3,311.3 L138.7,300.9 L146,290.4 L153.6,280.1 L161.2,269.8 L168.7,259.5 L173.6,261.8 L178.6,263.8 L183.9,265.3 L189.2,266.2 L194.6,266.8 L200,267.3 L205.4,267.3 L210.8,266.4 L216.1,265 L221.3,263.6 L226.4,261.8 L231.3,259.5 L238.8,269.8 L246.3,280.2 L253.9,290.5 L261.5,300.7 L268.9,311.1 L276.3,321.6 L283.9,331.9 L291.5,342.2 Z"/><g class="pz-art" aria-hidden="true" transform="translate(200 354) scale(1)"><g>
+        <circle cx="27" cy="-12" r="17" fill="#F3D27A" opacity="0.17"/>
+        <circle cx="27" cy="-12" r="9.5" fill="#F3D27A" opacity="0.2"/>
+        <path d="M27,-19.5 C30.8,-14.4 30,-9.6 27,-8.8 C24,-9.6 23.2,-14.4 27,-19.5 Z" fill="#F6C955"/>
+        <rect x="22.6" y="-8.8" width="8.8" height="2.6" rx="1.1" fill="#D5CDB8"/>
+        <path d="M23.8,-6.2 h6.4 l1.6,6.6 h-9.6 Z" fill="#D5CDB8"/>
+        <path d="M-31,9 L-36.5,22.5 M-31,9 L-25.5,22.5 M31,9 L25.5,22.5 M31,9 L36.5,22.5" fill="none" stroke="#8B6BA0" stroke-width="3.2" stroke-linecap="round"/>
+        <rect x="-43" y="0.4" width="86" height="5.4" rx="1.8" fill="#A88BBB"/>
+        <rect x="-40" y="5.8" width="80" height="3" fill="#8B6BA0"/>
+        <path d="M-31.4,-12.4 C-36.6,-10 -38.6,-4 -38.2,0.4 L-40.6,13 Q-37,15.6 -33.4,13 L-32,0.4 C-32,-3.4 -31,-6.6 -28.6,-8.4 Z" fill="#E2DAC6"/>
+        <rect x="-32" y="-4.5" width="40" height="4.9" rx="2.3" fill="#F4EFE3"/><rect x="-30" y="-9.4" width="38" height="4.9" rx="2.3" fill="#F4EFE3"/><rect x="-32" y="-14.3" width="40" height="4.9" rx="2.3" fill="#F4EFE3"/>
+        <path d="M-1.5,-4.0 v3.9 M2,-4.0 v3.9 M-1.5,-8.9 v3.9 M2,-8.9 v3.9 M-1.5,-13.8 v3.9 M2,-13.8 v3.9" fill="none" stroke="#5E3B73" stroke-width="1.15" opacity="0.6"/>
+        <path d="M-28,-4.6 H4 M-27,-9.5 H4" fill="none" stroke="#3E264D" stroke-width="0.7" opacity="0.28"/>
+        <path d="M-38.6,3.4 l-1.5,7.8 M-35.6,3.4 l-0.9,8.6" fill="none" stroke="#3E264D" stroke-width="0.9" stroke-linecap="round" opacity="0.42"/>
+        </g></g><g class="pz-words"><text class="pz-p" x="200" y="285.2">The Gaels</text><text class="pz-t" x="200" y="304.5">The Milling</text><text class="pz-t" x="200" y="320.3">Table</text></g><path class="pz-ring" d="M307.7,354.1 L300.4,359 L292.7,363.2 L285,367.5 L277,371.3 L269,374.9 L260.9,378.6 L252.3,380.9 L243.7,382.8 L235.1,384.8 L226.4,386.1 L217.6,387.2 L208.8,388 L200,387.5 L191.2,387.2 L182.4,387.1 L173.6,386.1 L164.9,384.9 L156.2,383.1 L147.8,380.4 L139.3,378.1 L130.9,375.4 L122.8,371.7 L114.9,367.8 L107.3,363.3 L99.9,358.5 L92.3,354.1 L100.6,342.7 L108.9,331.3 L117.1,319.8 L125.4,308.3 L133.7,296.9 L142.2,285.7 L150.3,274.1 L158.6,262.7 L166.9,251.3 L171.9,254.3 L177.3,256.6 L182.7,258.8 L188.5,259.8 L194.2,260.8 L200,260.9 L205.8,260.6 L211.6,259.9 L217.2,258.3 L222.8,256.7 L228,254.1 L233.1,251.3 L241.4,262.7 L249.7,274.1 L257.9,285.6 L266.2,297 L274.6,308.3 L282.9,319.8 L291.1,331.2 L299.4,342.7 Z"/></a>
+        <a class="pz pz-ans" href="https://nseducation.github.io/storygames/what-the-box-remembers/" aria-label="African Nova Scotians: open What the Box Remembers" style="--i:3;--bx:-0.951;--by:0.309" data-a0="216" data-lx="74" data-ly="224" data-ex="81" data-ey="287"><path class="pz-shape" d="M86.7,350.1 L79.7,344.8 L73.1,338.9 L66.8,332.7 L60.8,326.3 L55.1,319.5 L49.6,312.6 L44.5,305.4 L39.7,298 L35.2,290.4 L31.2,282.6 L27.5,274.6 L24.2,266.4 L21.2,258.1 L18.6,249.7 L16.3,241.1 L14.6,232.5 L13.3,223.7 L12.5,214.9 L12.2,206.1 L12.3,197.3 L12.7,188.5 L13.4,179.7 L14.4,171 L15.8,162.2 L17.6,153.6 L20.1,145.1 L33.6,149.4 L47,154 L60.5,158.1 L73.8,162.9 L87.4,166.8 L100.8,171.3 L114.2,175.7 L127.6,180.1 L141,184.4 L139.7,190.1 L139.1,195.9 L139,201.7 L139.4,207.5 L140.3,213.3 L141.9,218.9 L144.1,224.3 L146.8,229.4 L149.9,234.3 L153.3,239 L157.1,243.4 L161.4,247.3 L153.1,258.6 L144.8,270.1 L136.7,281.6 L128.4,293.1 L119.8,304.3 L111.5,315.7 L103.4,327.3 L95.1,338.7 Z" fill="#6A2C4F" stroke="#6A2C4F"/><g class="pz-rings" aria-hidden="true"><path d="M151.7,254.7 L147.5,251 L144.1,246.7 L140.1,242.7 L137.3,237.8 L135.3,232.6 L132.6,227.7 L130.8,222.5 L129,217.2 L127.3,211.9 L127.4,206.2 L127.2,200.7 L127,195.1 L128.2,189.6 L128.8,184.1" stroke-dasharray="36.1 3.1 66.7 6.5" stroke-dashoffset="26.4"/><path d="M145,263.9 L140.2,259.4 L136.1,254.2 L131.8,249.3 L128.5,243.6 L125.5,237.9 L122.1,232.2 L120.1,226 L118.2,219.7 L116.7,213.3 L116.7,206.7 L116.2,200.2 L116.2,193.6 L117.3,187.2 L117.9,180.6" stroke-dasharray="23.2 6.8 33.2 8.4" stroke-dashoffset="1"/><path d="M139.7,271.3 L134.8,265.7 L129.2,260.8 L125,254.8 L120.8,248.7 L117.2,242.3 L113.9,235.7 L111.9,228.6 L109.1,221.8 L108.5,214.4 L107.1,207.1 L107,199.8 L107.3,192.4 L108.4,185.1 L109.3,177.8" stroke-dasharray="45 2.8 66.5 3.8" stroke-dashoffset="38"/><path d="M133.2,280.3 L126.5,275.1 L121.2,268.5 L115.4,262.4 L110.8,255.3 L106,248.3 L103.3,240.3 L99.7,232.6 L98.5,224.2 L96.3,216 L95.6,207.6 L94.6,199.2 L95.4,190.8 L95.8,182.3 L98.7,174.3" stroke-dasharray="33 3.3 47.2 8" stroke-dashoffset="31.4"/><path d="M127.3,288.2 L120.7,281.8 L114.2,275.2 L108.7,267.8 L103.4,260.2 L98.4,252.4 L94.7,244 L91.9,235.1 L89,226.3 L87.5,217.2 L86,208.1 L85.8,198.8 L86.8,189.6 L87.8,180.5 L89.4,171.3" stroke-dasharray="35.4 6.9 66.2 7.1" stroke-dashoffset="22.8"/><path d="M120.8,297.4 L112.6,291.1 L105.2,283.8 L98.8,275.6 L93.2,266.9 L88.2,257.9 L84,248.5 L80.6,238.8 L77.7,228.9 L75.2,218.9 L73.6,208.7 L73.5,198.3 L74.9,188 L76.7,177.9 L78.7,167.8" stroke-dasharray="36.9 4 76.7 5.8" stroke-dashoffset="28.1"/><path d="M114,306.6 L105.2,299.5 L97.5,291.2 L90.7,282.1 L84.4,272.8 L78.3,263.2 L73.3,253.1 L69.7,242.3 L67,231.4 L64.7,220.3 L63,209.1 L62.7,197.8 L63.8,186.5 L65.6,175.4 L67.8,164.3" stroke-dasharray="55.9 6.5 75.8 5.8" stroke-dashoffset="12.2"/><path d="M108.3,314.4 L99.8,305.7 L91,297.4 L83.8,287.7 L76.5,278 L70.2,267.6 L65.3,256.5 L61.7,244.9 L57.6,233.5 L55.8,221.5 L53.9,209.5 L54.1,197.4 L55.1,185.3 L56.5,173.3 L58.6,161.3" stroke-dasharray="30 4.5 35.1 5.7" stroke-dashoffset="4.8"/><path d="M101.9,323.4 L91.7,315 L82.2,305.8 L73.7,295.6 L67.2,284.2 L59.8,273.2 L54.4,261.2 L49.4,248.9 L46.1,236.1 L44,223.1 L42.7,210 L41.3,196.8 L43,183.7 L44.7,170.6 L48.1,157.9" stroke-dasharray="22.7 3.6 41.2 7.7" stroke-dashoffset="6.7"/><path d="M96.3,331 L85.9,321.6 L76,311.8 L67,301 L59.1,289.5 L51.8,277.5 L46,264.8 L41.3,251.6 L37.4,238.1 L35,224.3 L33.4,210.4 L32.8,196.4 L33.9,182.5 L35.9,168.6 L39.1,155" stroke-dasharray="41.2 4.9 54.3 9" stroke-dashoffset="12.5"/><path d="M90.5,339 L79.1,329.4 L68.5,318.9 L59.4,307.1 L50.9,294.9 L43.1,282.2 L36.7,268.7 L31.6,254.7 L27.7,240.3 L25.2,225.7 L23.1,210.9 L22.8,196 L24.2,181.1 L26.4,166.4 L29.7,151.9" stroke-dasharray="55.1 4.4 57.6 3.2" stroke-dashoffset="34.7"/></g><path class="pz-grain" aria-hidden="true" d="M86.7,350.1 L79.7,344.8 L73.1,338.9 L66.8,332.7 L60.8,326.3 L55.1,319.5 L49.6,312.6 L44.5,305.4 L39.7,298 L35.2,290.4 L31.2,282.6 L27.5,274.6 L24.2,266.4 L21.2,258.1 L18.6,249.7 L16.3,241.1 L14.6,232.5 L13.3,223.7 L12.5,214.9 L12.2,206.1 L12.3,197.3 L12.7,188.5 L13.4,179.7 L14.4,171 L15.8,162.2 L17.6,153.6 L20.1,145.1 L33.6,149.4 L47,154 L60.5,158.1 L73.8,162.9 L87.4,166.8 L100.8,171.3 L114.2,175.7 L127.6,180.1 L141,184.4 L139.7,190.1 L139.1,195.9 L139,201.7 L139.4,207.5 L140.3,213.3 L141.9,218.9 L144.1,224.3 L146.8,229.4 L149.9,234.3 L153.3,239 L157.1,243.4 L161.4,247.3 L153.1,258.6 L144.8,270.1 L136.7,281.6 L128.4,293.1 L119.8,304.3 L111.5,315.7 L103.4,327.3 L95.1,338.7 Z" fill="url(#pzGrain)"/><path class="pz-score" aria-hidden="true" d="M85.6,341.1 L79.6,335.8 L73.3,330.7 L67.5,325.1 L62.5,318.8 L57.6,312.4 L52.4,306.3 L48,299.6 L43.6,292.8 L39.6,285.8 L36,278.6 L33,271.1 L30.1,263.6 L26.6,256.3 L24.5,248.6 L23,240.6 L21.6,232.7 L19.8,224.9 L18.6,216.9 L18.5,208.8 L18.2,200.8 L18.5,192.7 L19,184.7 L19.8,176.7 L20.6,168.7 L22.1,160.8 L24.5,153.1 L36.5,157.1 L48.6,161.2 L60.9,164.8 L73.2,168.4 L85.2,172.7 L97.2,177.1 L109.4,180.9 L121.7,184.5 L133.8,188.6 L133,194 L132.8,199.4 L133,204.8 L133.6,210.2 L134.6,215.6 L136.1,220.8 L138,225.8 L140.3,230.8 L142.9,235.5 L146,240 L149.4,244.2 L153.1,248.2 L145.6,258.5 L138.1,268.8 L130.7,279.3 L123.3,289.7 L115.6,299.9 L108,310.2 L100.6,320.6 L93.1,330.9 Z"/><g class="pz-art" aria-hidden="true" transform="translate(81 287) scale(0.93)"><g>
+        <ellipse cx="0" cy="20" rx="30" ry="2.3" fill="#471C34" opacity="0.55"/>
+        <rect x="-28" y="-6" width="56" height="25.4" rx="1.8" fill="#E8D7B2"/>
+        <path d="M-28,2.6 H28 M-28,11 H28" fill="none" stroke="#471C34" stroke-width="0.95" opacity="0.38"/>
+        <path d="M-28,-1 h6 M28,-1 h-6 M-28,6.6 h6 M28,6.6 h-6 M-28,14.2 h6 M28,14.2 h-6 M-22,-6 V19.4 M22,-6 V19.4" fill="none" stroke="#471C34" stroke-width="0.85" opacity="0.3"/>
+        <rect x="-31" y="-15" width="62" height="9" rx="2.3" fill="#F4EFE3"/>
+        <path d="M-31,-9 H31" fill="none" stroke="#471C34" stroke-width="0.85" opacity="0.28"/>
+        <rect x="-4.2" y="-9" width="8.4" height="11" rx="1.6" fill="#471C34"/>
+        <circle cx="0" cy="-3" r="1.35" fill="#E8D7B2"/>
+        <path d="M-0.6,-2.6 h1.2 l0.5,3.2 h-2.2 Z" fill="#E8D7B2"/>
+        </g></g><g class="pz-words"><text class="pz-p" x="74" y="202.3">African Nova</text><text class="pz-p" x="74" y="222.1">Scotians</text><text class="pz-t" x="74" y="241.4">What the Box</text><text class="pz-t" x="74" y="257.2">Remembers</text></g><path class="pz-ring" d="M86.7,350.1 L79.7,344.8 L73.1,338.9 L66.8,332.7 L60.8,326.3 L55.1,319.5 L49.6,312.6 L44.5,305.4 L39.7,298 L35.2,290.4 L31.2,282.6 L27.5,274.6 L24.2,266.4 L21.2,258.1 L18.6,249.7 L16.3,241.1 L14.6,232.5 L13.3,223.7 L12.5,214.9 L12.2,206.1 L12.3,197.3 L12.7,188.5 L13.4,179.7 L14.4,171 L15.8,162.2 L17.6,153.6 L20.1,145.1 L33.6,149.4 L47,154 L60.5,158.1 L73.8,162.9 L87.4,166.8 L100.8,171.3 L114.2,175.7 L127.6,180.1 L141,184.4 L139.7,190.1 L139.1,195.9 L139,201.7 L139.4,207.5 L140.3,213.3 L141.9,218.9 L144.1,224.3 L146.8,229.4 L149.9,234.3 L153.3,239 L157.1,243.4 L161.4,247.3 L153.1,258.6 L144.8,270.1 L136.7,281.6 L128.4,293.1 L119.8,304.3 L111.5,315.7 L103.4,327.3 L95.1,338.7 Z"/></a>
+        <a class="pz pz-war" href="https://nseducation.github.io/storygames/world-war-one/" aria-label="World War I: open Nova Scotians at War" style="--i:4;--bx:-0.588;--by:-0.809" data-a0="288" data-lx="111" data-ly="124" data-ex="150" data-ey="64"><path class="pz-shape" d="M22.4,138.7 L24.9,130.2 L28.5,122.1 L32.3,114.2 L36.5,106.4 L41.6,99.2 L46.2,91.6 L52,84.9 L57.2,77.8 L63.1,71.3 L69.3,65 L75.6,58.7 L82.7,53.5 L89.4,47.8 L96.9,43.2 L104.3,38.2 L111.9,33.8 L119.8,29.9 L127.7,25.8 L136.1,23.1 L144.4,19.9 L153,18.1 L161.6,16.3 L170.3,14.7 L179.1,13.9 L187.8,12.4 L196.6,12.1 L196.5,26.1 L196.6,40.3 L196.7,54.4 L196.7,68.5 L196.5,82.6 L196.5,96.7 L196.6,110.9 L196.6,125 L196.6,139.1 L190.9,140 L185.1,141 L179.5,142.3 L174.1,144.6 L169.1,147.5 L164.2,150.7 L159.6,154.3 L155.5,158.4 L151.8,162.8 L148.3,167.5 L145.3,172.5 L143.1,177.9 L129.7,173.7 L116.3,169.1 L102.8,164.9 L89.4,160.5 L76,156.1 L62.6,151.8 L49.1,147.4 L35.7,143.1 Z" fill="#8A2E22" stroke="#8A2E22"/><g class="pz-rings" aria-hidden="true"><path d="M133.1,171 L135.6,166.1 L137.7,160.8 L141.7,156.8 L144.6,152 L148.9,148.4 L152.6,144.3 L157.1,140.9 L161.6,137.6 L166.8,135.6 L171.4,132.4 L176.9,131.1 L182,128.8 L187.6,128.2 L193.1,127.4" stroke-dasharray="55.8 3.7 60.9 7.8" stroke-dashoffset="37.1"/><path d="M123.1,167.8 L125.1,161.5 L128.7,156 L131.9,150.3 L136.3,145.4 L140.6,140.4 L145.9,136.6 L150.3,131.5 L156.2,128.6 L161.7,125 L167.8,122.7 L173.9,120.1 L180.2,118.5 L186.5,116.5 L193.2,116.9" stroke-dasharray="57.6 6.8 56.9 4.9" stroke-dashoffset="34.7"/><path d="M114,164.8 L116.8,158 L120.8,151.8 L124.6,145.5 L129,139.6 L134.4,134.6 L139.4,129.1 L145.3,124.7 L151.6,120.9 L157.8,116.9 L164.6,114 L171.5,111.7 L178.5,109.2 L185.8,108.3 L193.1,107.3" stroke-dasharray="25 2.9 52.9 4.2" stroke-dashoffset="22.6"/><path d="M102.4,161 L105.5,153.2 L110.3,146.2 L114.6,138.9 L119.7,132.1 L125.7,126.2 L131.4,120 L138.3,115.1 L145.5,110.8 L152.5,105.9 L160.4,102.8 L168.3,100.1 L176.4,97.4 L184.8,96.5 L193.1,95.2" stroke-dasharray="24.2 6 49.8 6" stroke-dashoffset="27.5"/><path d="M94.1,158.3 L97.7,149.8 L102.1,141.7 L107.2,134 L112.7,126.6 L118.7,119.5 L125.5,113.3 L133.1,108 L141,103.2 L148.9,98.4 L157.1,94 L165.7,90.8 L174.8,88.7 L183.9,87.3 L193.1,86.4" stroke-dasharray="58.7 2.5 36.2 4.5" stroke-dashoffset="11.9"/><path d="M82.4,154.5 L86.5,145 L91.4,135.9 L97.1,127.3 L103.6,119.4 L110.3,111.5 L117.6,104.2 L126,98.1 L134.6,92.4 L143.6,87.5 L153,83.1 L162.6,79.3 L172.7,77.1 L182.9,75.5 L193.1,74.1" stroke-dasharray="54.4 5.7 46.1 7.1" stroke-dashoffset="39"/><path d="M72.6,151.4 L76.2,140.6 L81.8,130.8 L87.7,121.2 L94.5,112.1 L102.4,103.9 L110.9,96.5 L119.4,89 L129.1,83.3 L138.7,77.2 L149,72.5 L159.7,69 L170.7,66.2 L181.8,64.2 L193.1,63.8" stroke-dasharray="57.2 3.6 83.8 5.3" stroke-dashoffset="28.7"/><path d="M63.9,148.5 L67.9,137.1 L74,126.6 L80.3,116.2 L87.9,106.8 L95.6,97.5 L105,89.8 L113.9,81.5 L124.4,75.5 L134.8,69.2 L146,64.5 L157.3,60.2 L169.2,57.6 L181,54.8 L193.1,54.6" stroke-dasharray="37.4 6.4 88.7 3.2" stroke-dashoffset="10.8"/><path d="M52.5,144.8 L57.1,132.5 L62.7,120.5 L70.4,109.7 L78.4,99.2 L87.3,89.5 L97.1,80.7 L106.9,71.9 L118,64.7 L129.8,58.7 L141.6,52.8 L154.2,48.8 L167,45.7 L179.9,43.2 L193.1,42.7" stroke-dasharray="52.5 5.6 50.2 4" stroke-dashoffset="22.6"/><path d="M42.8,141.7 L48.9,129 L55.5,116.6 L63.4,105.1 L71.5,93.7 L80.7,83.2 L90.5,73.1 L101.6,64.6 L113.4,56.9 L126,50.8 L138.7,45.1 L151.9,40.6 L165.3,36.4 L179.1,34 L193.1,32.5" stroke-dasharray="50.4 5.9 61.1 3.3" stroke-dashoffset="25"/><path d="M33.8,138.7 L39.1,124.8 L46.7,111.9 L55,99.6 L63.3,87.2 L73.2,76.1 L84.1,65.9 L96,56.9 L108.7,49.1 L121.3,41.2 L134.8,34.8 L149.2,30.7 L163.6,27.1 L178.3,24.6 L193.1,23" stroke-dasharray="43.4 5.6 58.1 7.3" stroke-dashoffset="32.9"/></g><path class="pz-grain" aria-hidden="true" d="M22.4,138.7 L24.9,130.2 L28.5,122.1 L32.3,114.2 L36.5,106.4 L41.6,99.2 L46.2,91.6 L52,84.9 L57.2,77.8 L63.1,71.3 L69.3,65 L75.6,58.7 L82.7,53.5 L89.4,47.8 L96.9,43.2 L104.3,38.2 L111.9,33.8 L119.8,29.9 L127.7,25.8 L136.1,23.1 L144.4,19.9 L153,18.1 L161.6,16.3 L170.3,14.7 L179.1,13.9 L187.8,12.4 L196.6,12.1 L196.5,26.1 L196.6,40.3 L196.7,54.4 L196.7,68.5 L196.5,82.6 L196.5,96.7 L196.6,110.9 L196.6,125 L196.6,139.1 L190.9,140 L185.1,141 L179.5,142.3 L174.1,144.6 L169.1,147.5 L164.2,150.7 L159.6,154.3 L155.5,158.4 L151.8,162.8 L148.3,167.5 L145.3,172.5 L143.1,177.9 L129.7,173.7 L116.3,169.1 L102.8,164.9 L89.4,160.5 L76,156.1 L62.6,151.8 L49.1,147.4 L35.7,143.1 Z" fill="url(#pzGrain)"/><path class="pz-score" aria-hidden="true" d="M30.3,134.8 L33.4,127.3 L36.8,120.1 L40.7,113 L44.3,105.8 L48.8,99.1 L53.6,92.7 L58.1,86 L63.3,79.8 L69,74.2 L74.5,68.2 L80.4,62.8 L86.8,57.9 L93.1,52.9 L99.8,48.5 L106.6,44.1 L113.5,40 L120.8,36.7 L128.1,33.1 L135.4,29.7 L143.1,27.5 L150.8,25 L158.5,22.6 L166.4,21.3 L174.4,20.1 L182.4,18.9 L190.4,18.5 L190.4,31.2 L190.4,44 L190.5,56.8 L190.4,69.6 L190.1,82.4 L190.5,95.1 L190.4,107.9 L190.5,120.7 L190.4,133.5 L185,134.3 L179.8,135.7 L174.7,137.7 L169.8,140 L165,142.6 L160.5,145.6 L156.4,149.1 L152.4,152.9 L148.6,156.7 L145.2,161 L142.3,165.5 L139.7,170.3 L127.5,166.4 L115.4,162.4 L103.3,158.4 L91.2,154.2 L78.8,150.9 L66.8,146.6 L54.6,142.7 L42.5,138.6 Z"/><g class="pz-art" aria-hidden="true" transform="translate(150 64) scale(1)"><g>
+        <rect x="-36" y="14.4" width="21" height="11" rx="5" fill="#D3A492" stroke="#5C1D15" stroke-width="1"/><path d="M-30.8,19.9 h10.6" fill="none" stroke="#5C1D15" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/><rect x="-14" y="14.4" width="21" height="11" rx="5" fill="#D3A492" stroke="#5C1D15" stroke-width="1"/><path d="M-8.8,19.9 h10.6" fill="none" stroke="#5C1D15" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/><rect x="8" y="14.4" width="21" height="11" rx="5" fill="#D3A492" stroke="#5C1D15" stroke-width="1"/><path d="M13.2,19.9 h10.6" fill="none" stroke="#5C1D15" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/><rect x="-25" y="3.2" width="21" height="11" rx="5" fill="#D3A492" stroke="#5C1D15" stroke-width="1"/><path d="M-19.8,8.7 h10.6" fill="none" stroke="#5C1D15" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/><rect x="-3" y="3.2" width="21" height="11" rx="5" fill="#D3A492" stroke="#5C1D15" stroke-width="1"/><path d="M2.2,8.7 h10.6" fill="none" stroke="#5C1D15" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/>
+        <path d="M24.4,14.6 C23.4,6 26.6,0.6 25,-6" fill="none" stroke="#1B2529" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M24.6,6.4 c4.6,-0.2 7,-2.6 8,-5.4" fill="none" stroke="#1B2529" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="33.2" cy="-1.2" rx="2.7" ry="3.6" transform="rotate(18 33.2 -1.2)" fill="#B82C1C" stroke="#F4EFE3" stroke-width="0.8"/>
+        <path d="M25,-11.4 C18.2,-19 13.6,-11.9 17.4,-7.1 C14.1,-1.8 20.7,1.3 25,-3.3 C29.3,1.3 35.9,-1.8 32.6,-7.1 C36.4,-11.9 31.8,-19 25,-11.4 Z" fill="#E3402B" stroke="#F4EFE3" stroke-width="1" stroke-linejoin="round"/>
+        <circle cx="25" cy="-7.3" r="2.9" fill="#1B2529"/>
+        <g fill="#F4EFE3">
+        <path d="M-22.6,-15 C-24.4,-20.6 -28.6,-23.2 -32.6,-23 C-30.6,-20 -28.8,-16.4 -25.4,-13.2 Z"/>
+        <path d="M-20.4,-15.4 C-19.4,-21 -16.2,-24.6 -12.6,-25.2 C-13.2,-21.6 -15.2,-17 -18.2,-13.6 Z"/>
+        <ellipse cx="-20.8" cy="-13.8" rx="5.2" ry="2.5" transform="rotate(-16 -20.8 -13.8)"/>
+        <circle cx="-15.9" cy="-15.8" r="2.15"/>
+        <path d="M-14.2,-16.6 l3.4,-0.2 l-3,1.6 Z"/>
+        <path d="M-25.4,-12.8 l-6.2,2.8 l1,-3.9 Z"/>
         </g>
-        <g fill="#5E8F4E">
-          <ellipse cx="79" cy="60" rx="8" ry="4" transform="rotate(25 79 60)"/><ellipse cx="93" cy="60" rx="8" ry="4" transform="rotate(-25 93 60)"/>
-          <ellipse cx="111" cy="53" rx="8" ry="4" transform="rotate(25 111 53)"/><ellipse cx="125" cy="53" rx="8" ry="4" transform="rotate(-25 125 53)"/>
-          <ellipse cx="143" cy="62" rx="8" ry="4" transform="rotate(25 143 62)"/><ellipse cx="157" cy="62" rx="8" ry="4" transform="rotate(-25 157 62)"/>
-          <ellipse cx="175" cy="55" rx="8" ry="4" transform="rotate(25 175 55)"/><ellipse cx="189" cy="55" rx="8" ry="4" transform="rotate(-25 189 55)"/>
-          <ellipse cx="207" cy="64" rx="8" ry="4" transform="rotate(25 207 64)"/><ellipse cx="221" cy="64" rx="8" ry="4" transform="rotate(-25 221 64)"/>
-        </g>
-      </svg>
-      <p class="people">Our school garden</p>
-      <h3>Growing Futures</h3>
-      <p class="when">Middleton Regional High School, Grades&nbsp;6&nbsp;to&nbsp;8</p>
-      <p class="about" style="margin-bottom:18px">Students grow food from seed to harvest and learn about Mi’kmaw, Acadian, African Nova Scotian and Gaelic food traditions.</p>
-      <a class="play" href="https://nseducation.github.io/storygames/growing-futures/">Visit Growing Futures</a>
-    </article>
-  </section>
+        </g></g><g class="pz-words"><text class="pz-p" x="111" y="112.2">World War I</text><text class="pz-t" x="111" y="131.5">Nova Scotians</text><text class="pz-t" x="111" y="147.3">at War</text></g><path class="pz-ring" d="M22.4,138.7 L24.9,130.2 L28.5,122.1 L32.3,114.2 L36.5,106.4 L41.6,99.2 L46.2,91.6 L52,84.9 L57.2,77.8 L63.1,71.3 L69.3,65 L75.6,58.7 L82.7,53.5 L89.4,47.8 L96.9,43.2 L104.3,38.2 L111.9,33.8 L119.8,29.9 L127.7,25.8 L136.1,23.1 L144.4,19.9 L153,18.1 L161.6,16.3 L170.3,14.7 L179.1,13.9 L187.8,12.4 L196.6,12.1 L196.5,26.1 L196.6,40.3 L196.7,54.4 L196.7,68.5 L196.5,82.6 L196.5,96.7 L196.6,110.9 L196.6,125 L196.6,139.1 L190.9,140 L185.1,141 L179.5,142.3 L174.1,144.6 L169.1,147.5 L164.2,150.7 L159.6,154.3 L155.5,158.4 L151.8,162.8 L148.3,167.5 L145.3,172.5 L143.1,177.9 L129.7,173.7 L116.3,169.1 L102.8,164.9 L89.4,160.5 L76,156.1 L62.6,151.8 L49.1,147.4 L35.7,143.1 Z"/></a>
+        <g class="pz-hub"><circle cx="200" cy="200" r="54"/><circle class="pz-hub-score" cx="200" cy="200" r="49"/><text class="pz-hub-t" x="200" y="198">Mi’kma’ki</text><text class="pz-hub-s" x="200" y="216">one shared land</text></g>
+        </svg>
+      </div>
+    </section>
 
-  <footer>
-    <p>Each of the four peoples’ games follows one made-up family, and World War I follows four made-up Nova Scotians. No single story can stand for a whole people. Inside the games you will find real documents, History Notes, and ideas for where to learn more.</p>
+    <div class="notes">
+      <section class="row">
+        <h2>Stories that touch</h2>
+        <div>
+          <p>These peoples have shared this land, and its hard history, for a very long time. Some people appear in more than one story. As you read, watch for Muin, Theresa and the Landry family, and notice what each person sees that the others do not.</p>
+        </div>
+      </section>
+
+      <section class="row" id="teachers">
+        <h2>For teachers</h2>
+        <details class="teach" id="teachNotes">
+          <summary>Timing, curriculum, the response sheet and privacy</summary>
+          <dl>
+            <div><dt>How long</dt><dd>Most characters take 10 to 20 minutes to read through once. Frank's story and the two soldier stories in World War I take 35 to 40 minutes. Every story keeps each student's place, so they can press Continue next time.</dd></div>
+            <div><dt>Curriculum</dt><dd>The stories are written for the renewed Nova Scotia <a href="https://curriculum.novascotia.ca/sites/default/files/documents/curriculum-files/Social%20Studies%207%20Guide%20%282022%29.pdf">Social Studies 7</a> and <a href="https://curriculum.novascotia.ca/sites/default/files/documents/curriculum-files/Social%20Studies%208%20Guide%20%282022%29.pdf">Social Studies 8</a> curriculum guides (2022), especially the skills of perspectives and experiences of others, critical thinking and communication of ideas.</dd></div>
+            <div><dt>Student response sheet</dt><dd><a href="https://claude.ai/artifact/JDLwJc5VQq3hnjRgESMz12">A response sheet with a rubric</a> that works with every story.</dd></div>
+            <div><dt>Hidden Ink</dt><dd><a href="https://claude.ai/artifact/2nBtEnUvN2wGySjEnHB7pR">The setup sheet</a> says where to hide each word, the hint students see, and the station 8 answers.</dd></div>
+            <div><dt>Mini-game time</dt><dd>Each student gets 10 minutes of mini-games a day, shared by all five stories and counted on each Chromebook. Reading the stories, the maps and the documents is never limited.</dd></div>
+            <div><dt>Saving and privacy</dt><dd>Each story keeps a student's place on the Chromebook they are using. There is no sign-in and no leaderboard, and the stories do not send students' names, scores or answers anywhere.</dd></div>
+          </dl>
+        </details>
+      </section>
+
+      <section class="row">
+        <h2>Help us get these stories right</h2>
+        <div>
+          <p>These stories were written with care and checked against sources, but they can still be made better. If you find a mistake, a word that should be different, or a part of a story that could be told more fairly, please let Mr. MacFadyen know. Email <a class="addr" href="mailto:mmacfadyen@gnspes.ca">mmacfadyen@gnspes.ca</a>. Students can also tell their teacher.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Also from our school</h2>
+        <div class="garden">
+          <svg viewBox="0 0 300 120" role="img" aria-label="Seedlings in a tray under a grow light">
+            <rect width="300" height="120" fill="#E4ECDD"/>
+            <rect x="0" y="94" width="300" height="26" fill="#B79A78"/>
+            <path d="M96,0 V12 M204,0 V12" stroke="#4A3B2C" stroke-width="2"/>
+            <rect x="70" y="12" width="160" height="9" rx="4" fill="#4A3B2C"/>
+            <path d="M76,21 H224 L246,82 H54 Z" fill="#F7E7C4" opacity="0.7"/>
+            <rect x="58" y="82" width="184" height="12" rx="3" fill="#5A4636"/>
+            <g stroke="#3F6B3A" stroke-width="2.5" stroke-linecap="round">
+              <path d="M86,82 V62 M118,82 V55 M150,82 V64 M182,82 V57 M214,82 V66"/>
+            </g>
+            <g fill="#5E8F4E">
+              <ellipse cx="79" cy="60" rx="8" ry="4" transform="rotate(25 79 60)"/><ellipse cx="93" cy="60" rx="8" ry="4" transform="rotate(-25 93 60)"/>
+              <ellipse cx="111" cy="53" rx="8" ry="4" transform="rotate(25 111 53)"/><ellipse cx="125" cy="53" rx="8" ry="4" transform="rotate(-25 125 53)"/>
+              <ellipse cx="143" cy="62" rx="8" ry="4" transform="rotate(25 143 62)"/><ellipse cx="157" cy="62" rx="8" ry="4" transform="rotate(-25 157 62)"/>
+              <ellipse cx="175" cy="55" rx="8" ry="4" transform="rotate(25 175 55)"/><ellipse cx="189" cy="55" rx="8" ry="4" transform="rotate(-25 189 55)"/>
+              <ellipse cx="207" cy="64" rx="8" ry="4" transform="rotate(25 207 64)"/><ellipse cx="221" cy="64" rx="8" ry="4" transform="rotate(-25 221 64)"/>
+            </g>
+          </svg>
+          <div>
+            <h3>Growing Futures</h3>
+            <p class="at">Our school garden. Middleton Regional High School, Grades&nbsp;6&nbsp;to&nbsp;8</p>
+            <p>Students grow food from seed to harvest and learn about Mi’kmaw, Acadian, African Nova Scotian and Gaelic food traditions.</p>
+            <p><a href="https://nseducation.github.io/storygames/growing-futures/">Visit Growing Futures</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Each of the four peoples’ stories follows one made-up family, and World War I follows four made-up Nova Scotians. No single story can stand for a whole people. Inside the stories you will find real documents, History Notes, and ideas for where to learn more.</p>
   </footer>
-</main>
+</div>
 <script>
-// "Continue your story": each game keeps a student's place on this device. If a story is in
-// progress, offer it here; the one played most recently wins. Nothing is sent anywhere.
+// "Continue your story": each story keeps a student's place on this device. If one is in
+// progress, offer it here; the one read most recently wins. Nothing is sent anywhere.
 (function () {
   var BASE = 'https://nseducation.github.io/storygames/';
-  var GAMES = [
+  var STORIES = [
     { dir: 'words-we-carry', key: 'word-for-word-game-place', title: 'The Words We Carry', who: { chickadee: 'Chickadee', lizzie: 'Lizzie', frank: 'Frank', theresa: 'Theresa', muin: 'Muin' } },
     { dir: 'day-the-soldiers-came', key: 'soldiers-came-game-place', title: 'The Day the Soldiers Came', who: { anne: 'Anne', pierre: 'Pierre', qalipu: 'Muin', emile: 'Émile' } },
     { dir: 'milling-table', key: 'milling-table-game-place', title: 'The Milling Table', who: { kirsty: 'Kirsty', angus: 'Angus', mary: 'Mary' } },
     { dir: 'what-the-box-remembers', key: 'box-remembers-game-place', title: 'What the Box Remembers', who: { sam: 'Sam', isaac: 'Isaac', ruth: 'Ruth' } },
     { dir: 'world-war-one', key: 'ww1-game-progress-place', title: 'World War I: Nova Scotians at War', who: { vimy: 'Vimy Ridge', somme: 'The Somme', nurse: 'The Nursing Sister', home: 'The Home Front' } }
   ];
-  try {
+  function show() {
     var best = null;
-    GAMES.forEach(function (g) {
+    STORIES.forEach(function (g) {
       var P = null;
       try { P = JSON.parse(localStorage.getItem(g.key) || 'null'); } catch (e) { P = null; }
       if (!P || typeof P !== 'object' || !P.h || typeof P.h !== 'object') return;
@@ -396,16 +326,75 @@
       });
     });
     var box = document.getElementById('resume');
-    if (!best || !box) return;
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    box.hidden = true;
+    if (!best) return;
     var a = document.createElement('a');
     a.href = BASE + best.g.dir + '/?continue=' + best.k;
-    a.appendChild(document.createTextNode('\u25B6 Continue your story: ' + best.g.who[best.k]));
+    a.appendChild(document.createTextNode('Continue your story: ' + best.g.who[best.k]));
     var sm = document.createElement('small');
     sm.textContent = 'in ' + best.g.title;
     a.appendChild(sm);
     box.appendChild(a);
     box.hidden = false;
-  } catch (e) { /* no saved place, or storage is blocked */ }
+  }
+  try { show(); } catch (e) { /* no saved place, or storage is blocked */ }
+  // coming back from a story with the Back button: show the newest place
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) { try { show(); } catch (e) { /* as above */ } } });
+})();
+
+// The words on the wheel are set by hand for the site's own typefaces. If a device falls back to a wider
+// typeface, shrink the words a little at a time until every line sits inside its own piece again.
+(function () {
+  var C = 200, R_OUT = 184, R_IN = 66;
+  function fit() {
+    [].slice.call(document.querySelectorAll('.wheel .pz')).forEach(function (a) {
+      var texts = [].slice.call(a.querySelectorAll('.pz-words text'));
+      if (!texts.length) return;
+      var a0 = +a.getAttribute('data-a0'), lx = +a.getAttribute('data-lx'), ly = +a.getAttribute('data-ly');
+      var art = a.querySelector('.pz-art'), ab = null;
+      try { ab = art.getBBox(); ab = { x: ab.x + (+a.getAttribute('data-ex')), y: ab.y + (+a.getAttribute('data-ey')), w: ab.width, h: ab.height }; } catch (e) { ab = null; }
+      var lay = function (k) {
+        var sizes = texts.map(function (t) { return (t.classList.contains('pz-p') ? 16.5 : 13.2) * k; });
+        var total = 0;
+        sizes.forEach(function (s, n) { total += s * 1.2 + (n && texts[n].classList.contains('pz-t') && texts[n - 1].classList.contains('pz-p') ? 2.5 * k : 0); });
+        var y = ly - total / 2;
+        texts.forEach(function (t, n) {
+          if (n && t.classList.contains('pz-t') && texts[n - 1].classList.contains('pz-p')) y += 2.5 * k;
+          t.style.fontSize = sizes[n].toFixed(2) + 'px';
+          t.setAttribute('x', lx); t.setAttribute('y', (y + sizes[n] * 0.92).toFixed(1));
+          y += sizes[n] * 1.2;
+        });
+      };
+      var inside = function (x, y) {
+        var dx = x - C, dy = y - C, d = Math.sqrt(dx * dx + dy * dy);
+        if (d > R_OUT || d < R_IN) return false;
+        var ang = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360, off = (ang - a0 + 360) % 360;
+        var pad = Math.asin(Math.min(1, 6 / d)) * 180 / Math.PI;
+        return off >= pad && off <= 72 - pad;
+      };
+      var ok = function () {
+        return texts.every(function (t) {
+          var b; try { b = t.getBBox(); } catch (e) { return true; }
+          if (!b.width) return true;
+          if (ab && b.x < ab.x + ab.w && b.x + b.width > ab.x && b.y < ab.y + ab.h && b.y + b.height > ab.y) return false;
+          return inside(b.x, b.y + 2) && inside(b.x + b.width, b.y + 2) && inside(b.x, b.y + b.height - 2) && inside(b.x + b.width, b.y + b.height - 2);
+        });
+      };
+      for (var k = 1; k >= 0.6; k -= 0.03) { lay(k); if (ok()) break; }
+    });
+  }
+  try { fit(); window.addEventListener('load', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); } catch (e) { /* the words stay as set */ }
+})();
+
+// The "For teachers" link at the top opens the notes it jumps to.
+(function () {
+  var notes = document.getElementById('teachNotes');
+  if (!notes) return;
+  var open = function () { notes.open = true; };
+  [].slice.call(document.querySelectorAll('a[href="#teachers"]')).forEach(function (a) { a.addEventListener('click', open); });
+  if (location.hash === '#teachers') open();
 })();
 </script>
 </body>
