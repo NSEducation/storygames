@@ -13504,6 +13504,106 @@ function proposalLine() {
     if (f0) window.fetch = function (u) { let url = ''; try { url = String((u && u.url) || u); } catch (e) { /* not a string */ } if (OLD.test(url)) return Promise.reject(new Error('class save is off')); return f0.apply(this, arguments); };
   } catch (e) { /* as before */ }
 })();
+// ================= BOOKS TO READ (3 Dec 2026) =================
+// A "📖 A book to read" pop-up box on story pages where a real book fits (BOOK_AT). The box names the book and the
+// people who made it, and says in a line or two what it is. Every book here was written or shared by Indigenous
+// authors, and each was checked against its publisher's page or a library or university page (BOOKS[...].src,
+// also listed on the Sources page). The Mi'kmaw titles are for Adam Branchaud to review.
+// COVERS: the cover pictures belong to the publishers, so none is stored on this site yet. Until one is, the box
+// shows a plain card with the title. To show a real cover once the publisher has said yes: put the picture in the
+// "books" folder at the top of the site and write its file name in that book's "cover" (for example 'alone.jpg').
+(() => {
+  const BOOKS = {
+    alone: { t: 'When We Were Alone', by: 'Written by David A. Robertson. Pictures by Julie Flett.', pub: 'HighWater Press, 2016. A picture book.', cover: '',
+      say: 'A girl notices her grandmother’s long braided hair, her bright clothes and the Cree she speaks, and asks why. Each answer goes back to the residential school her grandmother was sent to as a child. The writer is a member of Norway House Cree Nation. The artist is Swampy Cree and Red River Métis.',
+      src: ['https://werklund.ucalgary.ca/teaching-learning/when-we-were-alone', 'A picture book about a Cree grandmother and her years at a residential school. This page has the publisher’s description and lesson ideas.'] },
+    lost: { t: 'I Lost My Talk', by: 'A poem by Rita Joe. Paintings by Pauline Young.', pub: 'Nimbus Publishing, 2019. A picture book.', cover: '',
+      say: 'Rita Joe was a Mi’kmaw poet. In this poem she tells how she lost her language as a girl at the Shubenacadie residential school. The book also tells the story of her life. Pauline Young is a Mi’kmaw artist.',
+      src: ['https://49thshelf.com/Books/I/I-Lost-My-Talk', 'Rita Joe’s poem about losing her language at the Shubenacadie residential school, as a picture book.'] },
+    finding: { t: 'I’m Finding My Talk', by: 'A poem by Rebecca Thomas. Paintings by Pauline Young.', pub: 'Nimbus Publishing, 2019. A picture book.', cover: '',
+      say: 'Rebecca Thomas is a Mi’kmaw poet who was Halifax’s Poet Laureate. Her father went to the same residential school as Rita Joe. Her poem answers Rita Joe’s “I Lost My Talk” a generation later.',
+      src: ['https://kids.49thshelf.com/Blog/2020/05/08/The-Chat-with-Rebecca-Thomas', 'A poem that answers “I Lost My Talk” a generation later. This page is an interview with Rebecca Thomas about the book.'] },
+    orange: { t: 'The Orange Shirt Story', by: 'Written by Phyllis Webstad. Pictures by Brock Nicol.', pub: 'Medicine Wheel Education, 2018. A picture book.', cover: '',
+      say: 'Phyllis Webstad is Northern Secwépemc, from British Columbia, and this is her true story. When she was six, her orange shirt was taken away on her first day at a residential school. Orange Shirt Day began with her telling of it.',
+      src: ['https://werklund.ucalgary.ca/teaching-learning/orange-shirt-story', 'Phyllis Webstad’s true story of her first day at a residential school, the story behind Orange Shirt Day.'] },
+    moons: { t: 'Mi’kmaw Moons: The Seasons in Mi’kma’ki', by: 'Written by Cathy LeBlanc and David Chapman. Paintings by Loretta Gould.', pub: 'Formac Publishing, 2022. An illustrated book.', cover: '',
+      say: 'An auntie tells her young relation Holly about the twelve moons of the Mi’kmaw year, with a painting for each one. Cathy LeBlanc is a member of Acadia First Nation. Loretta Gould is a Mi’kmaw painter. David Chapman is a physicist and amateur astronomer.',
+      src: ['https://formac.ca/product/mikmaw-moons/', 'The twelve moons of the Mi’kmaw year, told as stories, with a painting for each.'] },
+    eel: { t: 'Wolverine and Little Thunder: An Eel Fishing Story', by: 'Written and painted by Alan Syliboy.', pub: 'Nimbus Publishing, 2019. A picture book.', cover: '',
+      say: 'Alan Syliboy is a Mi’kmaw artist. In his story, Little Thunder and his friend Wolverine fish for eels in every season, through the winter ice and at stone weirs. Then one night they meet an eel that is too big to catch.',
+      src: ['https://nimbus.ca/store/wolverine-and-little-thunder.html', 'A story about two friends, eel fishing and a giant eel, by the Mi’kmaw artist Alan Syliboy.'] },
+    muin: { t: 'Muin and the Seven Bird Hunters', by: 'By Lillian Marshall, Murdena Marshall, Prune Harris and Cheryl Bartlett. Pictures by Kristy Read and Sana Kavanagh.', pub: 'Cape Breton University Press, 2010, and Nimbus Publishing, 2017. A picture book.', cover: '',
+      say: 'This is the very old Mi’kmaw story of the bear and the hunters in the stars, told in Mi’kmaw and in English. It was shared by the Mi’kmaw Elders Lillian Marshall of Potlotek and Murdena Marshall of Eskasoni.',
+      src: ['https://nimbus.ca/store/muin-and-the-seven-bird-hunters.html', 'The night-sky story as a picture book, in Mi’kmaw and English.'] },
+    thunder: { t: 'The Thundermaker', by: 'Written and painted by Alan Syliboy.', pub: 'Nimbus Publishing, 2015. A picture book.', cover: '',
+      say: 'Alan Syliboy is a Mi’kmaw artist. In his story, Little Thunder learns from his father’s teaching and his mother’s stories, until it is his turn to make thunder for his people.',
+      src: ['https://nimbus.ca/store/the-thundermaker-paperback.html', 'A story about Little Thunder, who learns from his father’s teaching and his mother’s stories.'] },
+  };
+  // story page -> book
+  const BOOK_AT = { '206': 'alone', '232': 'lost', '300': 'finding', '502': 'orange', '704': 'moons', '711': 'eel', '741': 'muin', '743': 'muin', '809': 'thunder' };
+  const COVER_DIR = '../books/';
+  if (typeof makePop !== 'function' || typeof render !== 'function' || typeof el !== 'function') return;
+
+  const css = document.createElement('style'); css.id = 'bookcss';
+  css.textContent = [
+    '.pop-book .popchip { background: #EEF5EC; border-color: #2F6B45; color: #245536; }',
+    '.pop-book .poppanel { background: #F4F9F2; border-color: #2F6B45; color: var(--ink, #1F1B16); }',
+    '.bkrow { display: flex; gap: 0.9rem; align-items: flex-start; margin: 0.2rem 0 0.3rem; }',
+    '.bkcover { flex: none; display: block; width: 96px; height: 128px; box-sizing: border-box; border-radius: 3px 8px 8px 3px; box-shadow: 0 2px 7px rgba(0, 0, 0, 0.28); object-fit: cover; background: #2F6B45; }',
+    '.bkcard { display: flex; flex-direction: column; justify-content: center; padding: 0.5rem 0.45rem 0.5rem 0.55rem; border-left: 7px solid #1F4A2E; color: #FFFFFF; font: 700 0.74rem/1.25 Georgia, "Times New Roman", serif; overflow: hidden; overflow-wrap: anywhere; }',
+    '.bktext { min-width: 0; }',
+    '.bktext h3 { margin: 0 0 0.25rem; font-size: 1.1rem; line-height: 1.25; }',
+    '.bktext p { margin: 0.35rem 0; }',
+    '.bkby, .bkmeta { font-size: 0.9rem; color: var(--muted, #55626A); }',
+    '.bkask { font-weight: 600; }',
+    '@media (max-width: 480px) { .bkrow { display: block; } .bkrow::after { content: ""; display: block; clear: both; } .bkcover { float: left; width: 78px; height: 104px; margin: 0.15rem 0.75rem 0.3rem 0; } .bkcard { font-size: 0.62rem; padding: 0.4rem 0.3rem 0.4rem 0.4rem; border-left-width: 6px; } }',
+    '@media print { .pop-book { display: none !important; } }',
+  ].join('\n');
+  document.head.appendChild(css);
+
+  const card = (b) => el('div', { class: 'bkcover bkcard', 'aria-hidden': 'true', text: b.t.split(':')[0] });
+  const coverOf = (b) => {
+    if (!b.cover) return card(b);
+    const img = el('img', { class: 'bkcover', alt: 'The cover of ' + b.t, loading: 'lazy' });
+    img.addEventListener('error', () => { try { img.replaceWith(card(b)); } catch (e) { /* the box works without a picture */ } });
+    img.src = COVER_DIR + b.cover;
+    return img;
+  };
+  const addBook = (id) => {
+    const b = BOOKS[BOOK_AT[id]];
+    if (!b || sheet.querySelector('.pop-book')) return;
+    const sec = el('section', { class: 'bookbox' }, [
+      el('h2', { text: '📖 A book to read' }),
+      el('div', { class: 'bkrow' }, [coverOf(b), el('div', { class: 'bktext' }, [
+        el('h3', { text: b.t }),
+        el('p', { class: 'bkby', text: b.by }),
+        el('p', { text: b.say }),
+        el('p', { class: 'bkmeta', text: b.pub }),
+      ])]),
+      el('p', { class: 'bkask', text: 'Ask your teacher or a librarian if you can borrow it.' }),
+    ]);
+    let row = sheet.querySelector('.poprow') || sheet.querySelector('.gamebar');
+    if (!row) { const first = sheet.querySelector('.hero-intro, .place, .story'); if (!first) return; row = el('div', { class: 'poprow' }); first.before(row); }
+    row.classList.add('poprow');
+    row.appendChild(sec);
+    makePop(sec, 'book');
+  };
+
+  const r0 = render;
+  render = function (id) {
+    const out = r0.apply(this, arguments);
+    try { addBook(String(id)); } catch (e) { /* the page works without the book box */ }
+    return out;
+  };
+  try {
+    if (typeof SRC_LIST !== 'undefined' && !SRC_LIST.some((g) => /A book to read/.test(g.g))) {
+      SRC_LIST.push({ g: '📖 Books in the “A book to read” boxes',
+        intro: 'These open from the “📖 A book to read” button on some story pages. Each was written or shared by Indigenous authors. Ask your teacher or a librarian for them.',
+        items: Object.keys(BOOKS).map((k) => { const b = BOOKS[k]; return [b.t + '. ' + b.by + ' ' + b.pub.replace(/\. An? [a-z ]+\.$/, '.'), b.src[1], b.src[0]]; }) });
+    }
+  } catch (e) { /* the Sources page works without this group */ }
+  window.__books = { BOOKS, BOOK_AT, addBook, COVER_DIR };
+})();
 </script>
 </body>
 </html>
