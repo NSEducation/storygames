@@ -15634,9 +15634,11 @@ function proposalLine() {
 // ================= ACADIAN TRADE ROUTES MAP (7 Dec 2026) =================
 // Mr. MacFadyen's picture map "Acadian Trade Routes, c. 1680–1755" is one step of the
 // Maps section, with ships that sail its four kinds of route. The route lines below were
-// traced from the picture, so the ships follow the lines drawn on it. The picture's scale
-// bar is covered with "Not drawn to scale": its distances were about four times too long
-// (Boston to Louisbourg is about 950 km, and the bar made it about 4,000 km).
+// traced from the picture, so the ships follow the lines drawn on it. Two fixes are made in
+// this web copy of the picture (Mr. MacFadyen's original is unchanged): its scale bar is
+// covered with "Not drawn to scale", because its distances were about four times too long
+// (Boston to Louisbourg is about 950 km, and the bar made it about 4,000 km), and the
+// Baie Verte and Beaubassin labels, which were swapped, are back in their right places.
 (() => {
   const FILE = 'img/acadian-trade-routes.webp';
   const SITE = 'https://nseducation.github.io/storygames/day-the-soldiers-came/';
@@ -15649,7 +15651,7 @@ function proposalLine() {
   const INSET = { IR1: 1, IR2: 1, IP1: 1 };
   // Places to keep bright while their route plays: [x, y, width, height] on the picture.
   const BOX = {
-    boston: [50, 402, 140, 50], baie: [596, 198, 112, 44], beau: [632, 238, 140, 70], minas: [700, 300, 150, 54],
+    boston: [50, 402, 140, 50], beau: [598, 199, 114, 40], baie: [648, 244, 122, 38], minas: [700, 300, 150, 54],
     port: [662, 372, 194, 46], louis: [1014, 266, 132, 34], carib: [8, 612, 476, 290], france: [1310, 640, 222, 262],
   };
   // The legend's own words for each route and its goods, with a plain sentence about each.
@@ -15657,7 +15659,7 @@ function proposalLine() {
     { id: 'red', color: '#D9200F', short: 'West Indies → Boston → Acadia', name: 'West Indies → Boston → Acadia',
       goods: 'molasses, rum, sugar, manufactured goods',
       say: 'Ships brought molasses, rum and sugar from the West Indies to Boston. Boston traders carried these to Acadie, with pots, axes, cloth and other goods, and came home with Acadian grain, cattle and furs.',
-      row: [1174, 160, 342, 72], boxes: ['carib', 'boston', 'baie'],
+      row: [1174, 160, 342, 72], boxes: ['carib', 'boston', 'beau'],
       steps: [{ leg: 'IR1' }, { leg: 'IR2' }, { leg: 'RA', ship: 1 }, { leg: 'RB', after: 'RA', ship: 1, back: 1 }] },
     { id: 'purple', color: '#8A31A0', short: 'French Caribbean → Louisbourg', name: 'French Caribbean → Louisbourg → regional trade',
       goods: 'molasses, sugar, rum, French goods',
@@ -15715,8 +15717,6 @@ function proposalLine() {
     s += `<rect width="${W}" height="${H}" fill="#EFE3C8"/>`;
     s += `<text class="trload" x="${W / 2}" y="${H / 2}" text-anchor="middle" ${FONT} font-size="46" font-style="italic" fill="#5A4630">Loading the map…</text>`;
     s += `<image class="trimg" href="${IMG}" xlink:href="${IMG}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet"/>`;
-    s += `<g class="trscale"><rect x="681" y="807" width="404" height="88" rx="7" fill="#F5E2BD" stroke="#9C7A48" stroke-width="2.5"/>`
-      + `<text x="883" y="863" text-anchor="middle" ${FONT} font-size="36" font-style="italic" fill="#3D2B16">Not drawn to scale</text></g>`;
     s += `<rect class="trveil" width="${W}" height="${H}" fill="#F2E7D0" mask="url(#${mid})" opacity="0"/>`;
     s += '<rect class="trrow" x="0" y="0" width="0" height="0" rx="10" fill="none" stroke-width="4" opacity="0"/>';
     s += '<g class="trlegs">';
@@ -15979,7 +15979,7 @@ function proposalLine() {
 
   try {
     const grp = { g: '🚢 Acadian trade routes', intro: 'The trade-routes map in the Maps section, its moving ships and its notes use these sources.', items: [
-      ['The trade-routes map', 'The picture map “Acadian Trade Routes, c. 1680–1755”. The ships follow the routes drawn on it, and its own sources are printed along the bottom. Its scale bar is covered because its distances were about four times too long.', SITE + FILE],
+      ['The trade-routes map', 'The picture map “Acadian Trade Routes, c. 1680–1755”. The ships follow the routes drawn on it, and its own sources are printed along the bottom. On this copy, the scale bar is covered because its distances were about four times too long, and the Baie Verte and Beaubassin labels, which were swapped, are fixed.', SITE + FILE],
       ['Nova Scotia Museum: The Acadians (Trading)', 'What the Acadians traded: grain, cattle, and furs from trapping and from trade with the Mi’kmaq. In return they got goods from New England and, through Louisbourg, from France.', 'https://ojs.library.dal.ca/NSM/article/view/5858/5201'],
       ['Dictionary of Canadian Biography: The Acadians', 'In the mid-1680s, Boston merchants had the biggest shops in Port-Royal.', 'https://www.biographi.ca/en/special/59?p=2'],
       ['Parks Canada: Fortress of Louisbourg, history', 'Louisbourg traded goods from France, Quebec, the West Indies and New England.', 'https://parks.canada.ca/lhn-nhs/ns/louisbourg/decouvrir-discover/histoire-history'],
