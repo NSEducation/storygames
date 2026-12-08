@@ -13706,6 +13706,44 @@ function proposalLine() {
   st.textContent = '.gtchip, .gtline { display: none !important; }';
   document.head.appendChild(st);
 })();
+// ================= LIZZIE'S ADVENTURE (8 Dec 2026) =================
+// Mark: the "New: play a story as an adventure" link belongs here, on this story's start page (it was on
+// the main page for a short time). The adventure is its own page, in the folder adventure/.
+// 1. The start page shows a tile for Lizzie's Adventure, above "Learn more and make something".
+// 2. So that the adventure can send students to every game on this site: the address
+//    words-we-carry/#games opens the Games page, and words-we-carry/#game=moose (any game's key)
+//    opens that game. Nothing else about the story is changed. To take this out, delete this block.
+(() => {
+  const ADV_URL = 'adventure/';
+  const addTile = () => {
+    if (document.querySelector('.hp-adv')) return;
+    const first = document.querySelector('.hp-hero ~ .hp-h');
+    if (!first) return;
+    const tile = el('button', { class: 'hp-tile hp-adv', type: 'button', onclick: () => { window.location.href = ADV_URL; } }, [
+      el('span', { class: 'hp-icon', 'aria-hidden': 'true', text: '🕹️' }),
+      el('span', { class: 'hp-tt' }, [el('strong', { text: 'Lizzie’s Adventure' }), el('span', { text: 'Walk through Lizzie’s story: explore, talk with her family, gather, build and choose' })]),
+    ]);
+    first.before(el('h2', { class: 'hp-h', text: '🕹️ New: play a story as an adventure' }), el('div', { class: 'hp-grid' }, [tile]));
+  };
+  const baseHome = homePage;
+  homePage = function () {
+    const r = baseHome.apply(this, arguments);
+    try { addTile(); } catch (e) { /* the start page works without the tile */ }
+    return r;
+  };
+  document.getElementById('home').onclick = homePage;
+  document.getElementById('startBtn').onclick = homePage;
+  try { addTile(); } catch (e) { /* the start page works without the tile */ }
+  const openLink = () => {
+    const h = String(location.hash || '');
+    if (h !== '#games' && h.indexOf('#game=') !== 0) return;
+    const key = h === '#games' ? '' : decodeURIComponent(h.slice(6));
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the address stays as it is */ }
+    if (key && GAMES[key]) playGame(key); else gamesHub();
+  };
+  try { openLink(); } catch (e) { /* the start page stays */ }
+  window.addEventListener('hashchange', () => { try { openLink(); } catch (e) { /* the page stays */ } });
+})();
 </script>
 </body>
 </html>
