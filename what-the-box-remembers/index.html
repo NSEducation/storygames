@@ -6885,6 +6885,7 @@ function homePage() {
       tile('🌱', 'African Nova Scotians Today', 'Communities, celebrations and dates to remember', () => todayPage()),
       tile('🗣️', 'Words in this game', 'Words to know, and what they mean', () => wordsPage(homePage)),
       tile('🍲', 'The Kitchen', 'Fish cakes, boiled dinner, blueberry duff and more', kitchenHome),
+      tile('🌿', 'Medicines and Healing', 'Herbal knowledge, midwives and Dr. Clement Ligoure', () => window.__med && window.__med.page()),
       tile('🎨', 'Show Ideas Through Art', 'Pick a project and see what to bring', () => artPage()),
       tile('🎮', 'Games', 'Quick games about the story', () => gamesHub()),
       tile('🔦', 'Hidden Ink', 'A challenge hidden around the school', () => hiddenInk()),
@@ -12215,6 +12216,55 @@ function proposalLine() {
     }
   } catch (e) { /* the Sources page works without this group */ }
   window.__relief = { SRC };
+})();
+// ================= MEDICINES AND HEALING PAGE (8 Dec 2026) =================
+// A "Medicines and Healing" page, opened from the start page. It is history only: it never
+// tells anyone how to find, pick, prepare or take a remedy. Every fact on it comes from the
+// sources listed at the bottom of the page (and added to the Sources page).
+(() => {
+  const MED = {"icon": "🌿", "title": "Medicines and Healing", "srcGroup": "🌿 Medicines and healing", "lede": "Black Nova Scotians often lived far from doctors, and many doctors and hospitals did not treat Black people fairly. For generations, families cared for one another with herbal knowledge, midwives and nursing at home, and later with Black doctors and nurses of their own.", "notes": ["This page is about history. Do not try any remedy on it. Some plants are poisonous, and only a doctor or pharmacist should tell you what medicine to take."], "sections": [{"h": "Knowledge carried a long way", "p": ["Black Pioneers who came to Nova Scotia kept traditions such as basket making and herbal medicine. Their herbal knowledge came from African traditions and from Indigenous peoples of North America.", "Boston King, a Black Loyalist who came to Nova Scotia in 1783, wrote about his mother in South Carolina, where they had been enslaved. She spent much of her time caring for the sick, using what she knew about herbs, which she had learned from Indigenous people."], "story": "Boston King, the carpenter from the ship, was a real person. He wrote the story of his life in 1798."}, {"h": "Midwives and herbalists", "p": ["Black Loyalists brought many skills with them. Some women were midwives, who helped other women give birth.", "Barbara Matthews, born in 1837, was an herbalist. She walked from Shelburne to Yarmouth selling home remedies and working as a midwife.", "For generations, Black women sold vegetables, berries, flowers, herbs and baskets at town markets."], "story": "“Did you know?” boxes in Shelburne and Birchtown tell about the midwives and the herbs women sold at market."}, {"h": "Smallpox in the war", "p": ["During the American Revolution, Boston King caught smallpox. The British army moved him and other sick Black people out of their camp and left them behind. Unlike most of them, he recovered."]}, {"h": "Far from home", "p": ["Several men of the No. 2 Construction Battalion died while serving in France, most of them from illness. The flu of 1918 and 1919 killed about 50,000 people in Canada.", "In 2022, Canada apologized to the battalion. The apology said that racism denied its men dignity in life and in death."], "story": "The camp hospital at La Joux, France, in the winter of 1918."}, {"h": "Dr. Clement Ligoure", "p": ["Dr. Clement Ligoure was Halifax’s first Black doctor. Halifax hospitals would not let him treat patients there, so he opened a small hospital in his own home on North Street, named the Amanda Private Hospital after his mother.", "After the Halifax Explosion in 1917, he treated hundreds of injured people and charged nothing. He was the only doctor in his part of the city."], "story": "In the north end of Halifax in December 1917, Dr. Ligoure treats the injured at his home."}], "think": ["Dr. Ligoure was not allowed to treat patients in Halifax hospitals. How did he find a way to care for people anyway?", "Boston King’s mother learned about herbs from Indigenous people. What does that tell you about how knowledge travels between peoples?", "Why might families who lived far from doctors trust the knowledge of their own community?"], "sources": [["Nova Scotia Department of Education: Black Pioneers, Occupations", "herbal medicine from African and Indigenous traditions, and Barbara Matthews, herbalist and midwife. This page also says Boston King’s mother brought her knowledge to Nova Scotia, but King’s own memoir places her in South Carolina", "http://lrt.ednet.ns.ca/PD/bea/slidegif/occupa.shtml"], ["Boston King, “Memoirs of the Life of Boston King, a Black Preacher” (1798), excerpt", "his mother cared for the sick using herbs she learned about from Indigenous people", "https://dhr.history.vt.edu/modules/us/mod03_rev/evidence_detail_02.html"], ["Dictionary of Canadian Biography: Boston King", "his life, from South Carolina to Nova Scotia and Sierra Leone", "https://www.biographi.ca/en/bio/king_boston_5E.html"], ["PBS, Africans in America: Boston King", "he caught smallpox during the war and recovered", "https://www.pbs.org/wgbh/aia/part2/2p60.html"], ["The Canadian Encyclopedia: Clement Ligoure", "Halifax’s first Black doctor and the Amanda Private Hospital", "https://www.thecanadianencyclopedia.ca/en/article/clement-ligoure"], ["Nova Scotia Archives: Halifax Explosion, personal narratives", "Dr. Ligoure was the only doctor in his district after the explosion", "https://archives.novascotia.ca/explosion/personal/narratives/?ID=4"]]};
+  function page() {
+    if (!document.getElementById('medcss')) {
+      const st = document.createElement('style'); st.id = 'medcss';
+      st.textContent = '.medsec p + p, .medsec .jgrid, .medsec p.hint { margin-top: 0.6rem; } .medsec ul { margin: 0.4rem 0 0; padding-left: 1.25rem; } .medsec li + li { margin-top: 0.4rem; }';
+      document.head.appendChild(st);
+    }
+    clearKitchenTimers();
+    current = null; undoBtn.hidden = true;
+    show([
+      el('div', { class: 'row tight noprint' }, [
+        el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage }),
+        el('button', { class: 'secondary', type: 'button', text: '📚 Sources', onclick: () => sourcesPage() }),
+      ]),
+      el('h1', { text: `${MED.icon} ${MED.title}` }),
+      el('p', { class: 'readable', text: MED.lede }),
+      ...MED.notes.map((t) => el('section', { class: 'content-note' }, [el('p', { class: 'readable', text: t })])),
+      ...MED.sections.map((s) => el('section', { class: 'fact medsec' }, [
+        el('h2', { class: 'readable', text: s.h }),
+        ...(s.p || []).map((t) => el('p', { class: 'readable', text: t })),
+        ...(s.cards ? [el('div', { class: 'jgrid' }, s.cards.map((c) => el('div', { class: 'jitem' }, [
+          el('strong', { text: c.name + (c.alt ? ` (${c.alt})` : '') }),
+          el('div', { class: 'readable', text: c.what }),
+        ])))] : []),
+        ...(s.story ? [el('p', { class: 'hint', text: `📖 In the story: ${s.story}` })] : []),
+      ])),
+      el('section', { class: 'fact medsec' }, [
+        el('h2', { text: '💭 Think about it' }),
+        el('ul', {}, MED.think.map((q) => el('li', { class: 'readable', text: q }))),
+      ]),
+      ...(MED.hint ? [el('p', { class: 'hint', text: MED.hint })] : []),
+      el('section', { class: 'fact medsec' }, [
+        el('h2', { text: '📚 Where this comes from' }),
+        el('ul', {}, MED.sources.map(([t, d, u]) => el('li', {}, [
+          el('a', { href: u, target: '_blank', rel: 'noopener', text: t }),
+          document.createTextNode(d ? `: ${d}` : ''),
+        ]))),
+      ]),
+      el('div', { class: 'row noprint' }, [el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })]),
+    ]);
+  }
+  window.__med = { page };
+  try { SRC_LIST.push({ g: MED.srcGroup, intro: 'The Medicines and Healing page uses these sources.', items: MED.sources }); } catch (e) { /* Sources page works without it */ }
 })();
 </script>
 </body>
