@@ -7,6 +7,7 @@ Each game is one self-contained web page, shown on Google Sites with Insert > Em
 | --- | --- |
 | Main page | https://nseducation.github.io/storygames/ |
 | The Words We Carry (Mi'kmaq) | https://nseducation.github.io/storygames/words-we-carry/ |
+| Lizzie's Adventure (The Words We Carry, as an adventure game) | https://nseducation.github.io/storygames/words-we-carry/adventure/ |
 | The Day the Soldiers Came (Acadians) | https://nseducation.github.io/storygames/day-the-soldiers-came/ |
 | The Milling Table (Gaels) | https://nseducation.github.io/storygames/milling-table/ |
 | What the Box Remembers (African Nova Scotians) | https://nseducation.github.io/storygames/what-the-box-remembers/ |
