@@ -7651,7 +7651,7 @@ function homePage() {
       tile('🎨', 'Show Ideas Through Art', 'Pick a project and see what to bring', () => artPage()),
       tile('🕯️', 'Epilogue: 2026', 'After the stories', () => epiloguePage(homePage)),
       tile('🎮', 'Games', 'Quick games about the story', () => gamesHub()),
-      tile('🔦', 'Hidden Ink', 'A challenge hidden around the school', () => hiddenInk()),
+      tile('🔦', 'Hidden Ink', 'For MRHS students: a challenge hidden around the school', () => hiddenInk()),
       tile('📚', 'Sources', 'Where does this history come from?', () => sourcesPage()),
     ]),
   ]);
@@ -10731,6 +10731,7 @@ function hiddenInk(back) {
       ...(back ? [el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })] : []),
     ]),
     el('h1', { text: '🔦 Hidden Ink' }),
+      el('p', { class: 'hint', text: 'Hidden Ink is only for students at Middleton Regional High School (MRHS), where the secret words are hidden.' }),
     el('p', { class: 'readable', text: 'Secret words are hidden around the school. Each riddle leads you to one. Type each word here to unlock a piece of hidden history and your next riddle.' }),
     el('p', { class: 'readable inktaunt', text: 'Fair warning: these words are very well hidden. Most people walk right past them every day and never notice. Honestly, you probably won’t find even one. But you’re welcome to try.' }),
     el('section', { class: 'note' }, [
@@ -13126,6 +13127,18 @@ function proposalLine() {
     return out;
   };
   window.__medBoxes = BOX;
+})();
+// ================= NO GAME-TIME LIMIT (8 Dec 2026) =================
+// Mark: remove any timing for the games and mini-games. The daily game-time allowance and the
+// daily outdoor-challenge allowance are switched off, and the "game time left" chips and lines are
+// hidden. Each game's own play (for example, a 60-second run) is unchanged. To bring the limits
+// back, delete this block.
+(() => {
+  try { GAME_TIME.LIMIT = Infinity; } catch (e) { /* no game-time code here */ }
+  try { FOREST.SESSION_LIMIT = Infinity; } catch (e) { /* no outdoor challenge here */ }
+  const st = document.createElement('style');
+  st.textContent = '.gtchip, .gtline { display: none !important; }';
+  document.head.appendChild(st);
 })();
 </script>
 </body>
