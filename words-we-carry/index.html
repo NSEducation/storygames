@@ -13734,12 +13734,26 @@ function proposalLine() {
   document.getElementById('home').onclick = homePage;
   document.getElementById('startBtn').onclick = homePage;
   try { addTile(); } catch (e) { /* the start page works without the tile */ }
+  // 3. The adventure can also show one game on top of itself, in a frame, so that students never leave
+  //    it: words-we-carry/#game=moose&embed=1. In a frame, this story's own top bar is hidden and the
+  //    game's Back button tells the adventure to close the frame.
+  const openEmbedded = (key) => {
+    if (!document.getElementById('advcss')) document.head.appendChild(el('style', { id: 'advcss', text: 'header.bar { display: none !important; }' }));
+    const back = () => { try { window.parent.postMessage({ wwc: 'gameBack', key }, '*'); } catch (e) { /* the adventure has its own Back button */ } };
+    playGame(key, back);
+    const row = document.querySelector('.row.tight');
+    if (row) Array.from(row.querySelectorAll('button')).forEach((b) => {
+      if (/All games/.test(b.textContent)) b.remove(); else if (/Back/.test(b.textContent)) b.textContent = '← Back to the adventure';
+    });
+  };
   const openLink = () => {
     const h = String(location.hash || '');
     if (h !== '#games' && h.indexOf('#game=') !== 0) return;
-    const key = h === '#games' ? '' : decodeURIComponent(h.slice(6));
+    const parts = h === '#games' ? [''] : h.slice(6).split('&');
+    const key = decodeURIComponent(parts[0]);
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the address stays as it is */ }
-    if (key && GAMES[key]) playGame(key); else gamesHub();
+    if (key && GAMES[key] && parts.indexOf('embed=1') > 0 && window.parent !== window) openEmbedded(key);
+    else if (key && GAMES[key]) playGame(key); else gamesHub();
   };
   try { openLink(); } catch (e) { /* the start page stays */ }
   window.addEventListener('hashchange', () => { try { openLink(); } catch (e) { /* the page stays */ } });

@@ -27,6 +27,12 @@ body{display:flex;align-items:center;justify-content:center;font-family:VT,'Cour
 #status #spdb{height:86%;padding:0 .4em;background:#d2d2d2;border:2px solid;border-color:#f6f6f6 #666 #666 #f6f6f6}
 #status #gameb{height:86%;padding:0 .45em;background:#bfe3a6;border:2px solid;border-color:#e6f6d8 #4a6a34 #4a6a34 #e6f6d8}
 #status #gameb[hidden]{display:none}
+#gframe{position:fixed;inset:0;z-index:1000;background:#f6f1e6;display:flex;flex-direction:column}
+#gframe .gfbar{display:flex;gap:.7em;align-items:center;padding:.3em .6em;background:#22222e;color:#fff;font-size:22px}
+#gframe .gfbar button{padding:.25em .7em;font:inherit;background:#bfe3a6;border:2px solid;border-color:#e6f6d8 #4a6a34 #4a6a34 #e6f6d8;cursor:pointer}
+#gframe .gfbar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#gframe .gfbar a{color:#cfe6ff;font-size:.8em}
+#gframe iframe{flex:1;width:100%;border:0;background:#fff}
 #status #spdb.on{background:#bfe3a6;border-color:#e6f6d8 #4a6a34 #4a6a34 #e6f6d8}
 #status #backb{height:86%;padding:0 .45em 0 .3em;background:#d2d2d2;border:2px solid;border-color:#f6f6f6 #666 #666 #f6f6f6}
 #backb::before{content:"";display:inline-block;margin-right:.3em;border:.3em solid transparent;border-left:0;border-right:.42em solid #000}
@@ -1602,8 +1608,8 @@ async function ending(n){
  await tell(n);await note(o.note,'What happened next');award('ending');
  const ends=lsGet('ends')||[];if(!ends.includes(n)){ends.push(n);lsSet('ends',ends);}const r=lsGet('reach')||{};
  SFX.soft();
- const endDlg=()=>dialog('<h2>'+esc(o.end)+'</h2><p>Final score: '+S.score+' of '+MAXS+'\nOops moments: '+S.oops.length+'\nEndings found: '+ends.length+' of 15</p><p>Lizzie’s story has fifteen endings. Every one of them is a life somebody could have lived.</p><div class="btns col">'+(r.spr19&&S.got.y1919?'<button data-a="b19">Go back to spring 1919</button>':'')+(r.w18?'<button data-a="b18">Go back to the winter of 1918</button>':'')+'<button data-a="new">Play again from the start</button>'+(quizPool().length>1?'<button data-a="quiz">Quick quiz: what do you remember?</button>':'')+'</div>',
-  {b19(){closeDialog();restoreSnap(r.spr19);},b18(){closeDialog();restoreSnap(r.w18);},new(){closeDialog();newGame();},quiz(){closeDialog();quickQuiz().then(endDlg);}},false);
+ const endDlg=()=>dialog('<h2>'+esc(o.end)+'</h2><p>Final score: '+S.score+' of '+MAXS+'\nOops moments: '+S.oops.length+'\nEndings found: '+ends.length+' of 15</p><p>Lizzie’s story has fifteen endings. Every one of them is a life somebody could have lived.</p><div class="btns col">'+(r.spr19&&S.got.y1919?'<button data-a="b19">Go back to spring 1919</button>':'')+(r.w18?'<button data-a="b18">Go back to the winter of 1918</button>':'')+'<button data-a="new">Play again from the start</button>'+(quizPool().length>1?'<button data-a="quiz">Quick quiz: what do you remember?</button>':'')+'<button data-a="gtl">Game: Put it in order</button><button data-a="gwho">Game: Who wrote this?</button></div>',
+  {b19(){closeDialog();restoreSnap(r.spr19);},b18(){closeDialog();restoreSnap(r.w18);},new(){closeDialog();newGame();},quiz(){closeDialog();quickQuiz().then(endDlg);},gtl(){storyGame('timeline');},gwho(){storyGame('who');}},false);
  endDlg();
 }
 
@@ -1950,8 +1956,8 @@ function recScene(){const on=soundOn&&!hush&&mode==='play'&&AC&&!mini,list=on?(S
 // The three mini-games that sit on Lizzie's pages in "The Words We Carry" (pages 2 and 29, 6, 17), and the quick quiz
 // from its endings. The questions, choices, answers and history are the live story's own words. Only the look is new.
 // Nothing here gives points, and nothing is saved or sent anywhere.
-const GAMEAT={train:'route',fish18:'route',market:'wages',nov:'cove'};
-const GNAME={route:'From tree to basket',wages:'Market day',cove:'What do we take?'};
+const GAMEAT={train:'route',fish18:'route',market:'wages'};   // the two that play as lists inside the adventure
+const GNAME={route:'From tree to basket',wages:'Market day'};
 const GBLURB={route:'Make the right choice at each step of making an ash basket.',wages:'You have the basket money. What does the family need before winter?',cove:'The agent has ordered everyone to move. What can your family carry?'};
 const GWHERE={route:['train','fish18'],wages:['market'],cove:['nov']};
 
@@ -2024,14 +2030,37 @@ async function gameCove(){
 const GRUN={route:gameRoute,wages:gameWages,cove:gameCove};
 let gameOn=false;
 function playGame(k){if(gameOn||!GRUN[k])return;gameOn=true;const was=busy;busy=true;return GRUN[k]().catch(e=>console.error(e)).then(()=>{gameOn=false;busy=was;S.f['gm_'+k]=1;});}
-const gameHere=()=>mode==='play'&&S&&!S.f.fin?GAMEAT[S.scene]:null;
-function gameBtn(){const k=gameHere();if(!k)return;if(msgCur){dismiss();return;}if(dlgOpen||locked()||cardFin)return;playGame(k);}
+// ---------- the story's own games, laced into the adventure ----------
+// Mark: the mini-games made for The Words We Carry should not go to waste when students play the adventure.
+// Each one now opens on top of the adventure, in a frame, at a place where it fits. It is the real game from the
+// story's site, and Back returns the player to the same spot. Games from another character's part of the story
+// say whose story they come from.
+const HERE={'room:yard':['wikuom','kitchen'],'room:cove':['paddle'],'room:schoolyard':['moose','trail'],
+ train:['map'],school:['memory','decode'],nov:['cove'],sip:['eel']};
+const FROM={wikuom:'from Chickadee’s story',eel:'from Chickadee’s story',paddle:'from Chickadee’s story',moose:'from Chickadee’s story',decode:'from Muin’s story'};
+const WNAME=Object.fromEntries(WWCGAMES.map(g=>[g[0],g[1]]));
+const WWC_FRAME=/github\.io$/.test(location.hostname)?'../':location.protocol==='file:'?'../index.html':WWC_URL;
+let frameEl=null,frameWas=false,frameSnd=false;
+function storyGame(k){if(frameEl||!WNAME[k])return;frameWas=busy;busy=true;frameSnd=soundOn;soundOn=false;try{recStop();}catch(e){}
+ const d=document.createElement('div');d.id='gframe';
+ d.innerHTML='<div class="gfbar"><button type="button" id="gfback">Back to the adventure</button><span>'+esc(WNAME[k])+'</span><a href="'+WWC_URL+'#game='+k+'" target="_blank" rel="noopener">Not showing? Open it here</a></div><iframe title="'+esc(WNAME[k])+'" src="'+WWC_FRAME+'#game='+k+'&embed=1"></iframe>';
+ document.body.appendChild(d);frameEl=d;d.querySelector('#gfback').addEventListener('click',closeFrame);d.querySelector('#gfback').focus();S.f['sg_'+k]=1;}
+function closeFrame(){if(!frameEl)return;frameEl.remove();frameEl=null;busy=frameWas;soundOn=frameSnd;}
+window.addEventListener('message',e=>{const m=e.data;if(m&&m.wwc==='gameBack')closeFrame();});
+function gamesHere(){if(!(mode==='play'&&S&&!S.f.fin))return[];const out=[],b=GAMEAT[S.scene];if(b)out.push({k:b,built:1});
+ const ks=(HERE[S.scene]||[]).concat((S.scene==='jul'||S.scene==='ret')&&room?HERE['room:'+room.id]||[]:[]);for(const k of ks)out.push({k});return out;}
+const gameName=g=>(g.built?GNAME[g.k]:WNAME[g.k])+(FROM[g.k]?' ('+FROM[g.k]+')':'');
+function gameBtn(){const L=gamesHere();if(!L.length)return;if(msgCur){dismiss();return;}if(dlgOpen||locked()||cardFin||frameEl)return;
+ if(L.length===1&&L[0].built)return playGame(L[0].k);
+ const hs={no(){closeDialog();}};let h='';for(const g of L){hs['g_'+g.k]=()=>{closeDialog();if(g.built)playGame(g.k);else storyGame(g.k);};h+='<button data-a="g_'+g.k+'">'+esc(gameName(g))+'</button>';}
+ dialog('<h2>Games for this place</h2><p>'+(L.some(g=>FROM[g.k])?'These games from The Words We Carry fit this place. Some come from another person’s part of the story.':'These games from The Words We Carry fit this place.')+'</p><div class="btns col">'+h+'<button data-a="no">Not now</button></div>',hs,true);}
 function openGames(){const hs={back(){closeDialog();}};let h='',w='';
  for(const k of Object.keys(GNAME)){const ok=GWHERE[k].some(s=>S.f['st_'+s]);hs[k]=()=>{closeDialog();if(!locked()&&!cardFin)playGame(k);};h+='<button data-a="'+k+'"'+(ok?'':' disabled')+'>'+esc(GNAME[k])+(ok?'':' (later in the story)')+'</button>';}
- for(const[k,name]of WWCGAMES){hs['w_'+k]=()=>goURL(WWC_URL+'#game='+k);w+='<button data-a="w_'+k+'">'+esc(name)+'</button>';}
- dialog('<h2>Games from the story</h2><p>Three of the story’s games can be played right here. Each one opens when you reach its part of the story.</p><div class="btns col">'+h+'</div><p>Every game from The Words We Carry is on the story’s own site. These buttons take you there. The adventure keeps your place.</p><div class="btns col">'+w+'<button data-a="back">Back to the adventure</button></div>',hs,true);}
-sys(['play','game','games','play game','play the game'],()=>{const k=gameHere();if(k&&!cardFin)playGame(k);else openGames();});
-{const b=$('#gameb');if(b){b.addEventListener('click',e=>{e.stopPropagation();gameBtn();});setInterval(()=>{const on=!!gameHere();if(b.hidden===on)b.hidden=!on;},300);}}
+ for(const[k,name]of WWCGAMES){hs['w_'+k]=()=>{closeDialog();storyGame(k);};w+='<button data-a="w_'+k+'">'+esc(name)+(FROM[k]?' ('+FROM[k]+')':'')+'</button>';}
+ dialog('<h2>Games from the story</h2><p>Look for the green Game button as you play. It shows when a game fits the place you are in.</p><p>All 14 games from The Words We Carry open right here, on top of the adventure. Your place is kept.</p><div class="btns col">'+w+'</div><p>Two of them can also be played as quick lists, once you reach their part of the story.</p><div class="btns col">'+h+'<button data-a="back">Back to the adventure</button></div>',hs,true);}
+sys(['play','game','play game','play the game'],()=>{if(gamesHere().length&&!cardFin)gameBtn();else openGames();});
+sys(['games','all games','all the games'],()=>openGames());
+{const b=$('#gameb');if(b){b.addEventListener('click',e=>{e.stopPropagation();gameBtn();});setInterval(()=>{const on=gamesHere().length>0;if(b.hidden===on)b.hidden=!on;},300);}}
 
 // ---------- the quick quiz at the endings ----------
 // Questions come only from the history notes shown on the path the player took, as on the live site.
@@ -2202,7 +2231,7 @@ $('#snd').addEventListener('click',e=>{e.stopPropagation();ac();toggleSound();})
 soundOn=false;sndLabel();if(story.scene&&SCENES[story.scene]&&SCENES[story.scene].chap)playScene(story.scene);
 requestAnimationFrame(loop);
 // hook for automated play-testing
-window.__gp={S:()=>S,busy:()=>busy,bird:()=>[Math.round(B.x),Math.round(B.y),B.fly,S.f.pet||null,S.f.tame||0,birdHere()],quiz:()=>{quickQuiz();},pool:()=>quizPool().length,seeAll:()=>{for(const n in ORIG)for(const k of['fact','hnote','note'])if(ORIG[n][k]&&!S.notes.includes(ORIG[n][k]))S.notes.push(ORIG[n][k]);},room:()=>room&&room.id,scene:()=>S.scene,parse:t=>{parse(t);},tap:(x,y)=>onTap(x,y),verb:v=>setVerb(v),hold:id=>{S.item=id;setVerb('item');},msg:()=>msgCur?msgCur.text:null,dlg:()=>dlgOpen?box.textContent:null,
+window.__gp={S:()=>S,frame:()=>frameEl?frameEl.querySelector('iframe').getAttribute('src'):null,here:()=>gamesHere().map(g=>g.k),busy:()=>busy,bird:()=>[Math.round(B.x),Math.round(B.y),B.fly,S.f.pet||null,S.f.tame||0,birdHere()],quiz:()=>{quickQuiz();},pool:()=>quizPool().length,seeAll:()=>{for(const n in ORIG)for(const k of['fact','hnote','note'])if(ORIG[n][k]&&!S.notes.includes(ORIG[n][k]))S.notes.push(ORIG[n][k]);},room:()=>room&&room.id,scene:()=>S.scene,parse:t=>{parse(t);},tap:(x,y)=>onTap(x,y),verb:v=>setVerb(v),hold:id=>{S.item=id;setVerb('item');},msg:()=>msgCur?msgCur.text:null,dlg:()=>dlgOpen?box.textContent:null,
  opts:()=>dlgOpen?[...box.querySelectorAll('button')].map(b=>b.textContent):[],pickOpt:i=>{const b=box.querySelector('[data-a="o'+i+'"]');if(b)b.click();},click:a=>{const b=box.querySelector('[data-a="'+a+'"]');if(b)b.click();},
  dismiss:()=>{shownAt=0;dismiss();},card:()=>{if(cardFin)cardFin(true);},carding:()=>!!cardFin,mini:()=>mini,idle:()=>!locked()&&!hero.path.length&&!msgCur&&!dlgOpen&&!transition&&!cardFin,hero:()=>({x:hero.x,y:hero.y,dir:hero.dir,hidden:hero.hidden}),
  go:id=>goScene(id),setRoom:id=>{room=ROOMS[id];},holding:()=>!!holdP,spr:(w,d,f,p,x)=>sprite(w,d,f,p,x),por:(w,b,o)=>portrait(w,b,o),cast:()=>Object.keys(CAST),winter:v=>{S.f.winter=v;},back:id=>restoreSnap((lsGet('reach')||{})[id]),max:()=>MAXS,rec:()=>[recKey,recOn.length],spot:k=>spotted(k),crit:()=>(room.crit||[]).filter(c=>!c.when||c.when()).map(c=>c.pos(tNow).map(Math.round)),give:(id,n)=>addItem(id,n),count:id=>count(id),boat:()=>!!hero.boat,tide:()=>tide(),swim:()=>!!hero.swim,setf:(k,v)=>{S.f[k]=v;for(const r of Object.values(ROOMS))r.dirty=true;},story:()=>story,audit:()=>{const o={};for(const[k,r]of Object.entries(ROOMS)){try{r.dirty=true;prepRoom(r);}catch(e){o[k]='ERR '+e.message;continue;}if((r.aud||[]).length)o[k]=r.aud.map(b=>b.kind[0]+b.x+','+b.base+':'+b.wet).join(' ');}return o;},pickText:t=>{const b=[...box.querySelectorAll('button')].find(b=>b.textContent.toLowerCase().includes(t.toLowerCase()));if(b)b.click();return !!b;},life:()=>room.spots.filter(s=>s.life).map(s=>({id:s.id,x:Math.round(s.x),y:Math.round(s.y),dir:s.dir,pose:s.pose,step:s.lf&&s.lf.i!==undefined?(s.life[s.lf.i].id||s.lf.i):null,brk:!!(s.lf&&s.lf.brk>0)})),ff:sec=>{for(let i=0;i<sec*40;i++)update(.025);},enter:(id,x,y,d)=>enterRoom(id,x,y,d||'right'),miss:()=>{KID1.n=9;},speed:()=>spdMul,glyphs:()=>Object.keys(GL).join('')};
