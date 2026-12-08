@@ -12223,7 +12223,8 @@ function proposalLine() {
 // sources listed at the bottom of the page (and added to the Sources page).
 (() => {
   const MED = {"icon": "🌿", "title": "Medicines and Healing", "srcGroup": "🌿 Medicines and healing", "lede": "Black Nova Scotians often lived far from doctors, and many doctors and hospitals did not treat Black people fairly. For generations, families cared for one another with herbal knowledge, midwives and nursing at home, and later with Black doctors and nurses of their own.", "notes": ["This page is about history. Do not try any remedy on it. Some plants are poisonous, and only a doctor or pharmacist should tell you what medicine to take."], "sections": [{"h": "Knowledge carried a long way", "p": ["Black Pioneers who came to Nova Scotia kept traditions such as basket making and herbal medicine. Their herbal knowledge came from African traditions and from Indigenous peoples of North America.", "Boston King, a Black Loyalist who came to Nova Scotia in 1783, wrote about his mother in South Carolina, where they had been enslaved. She spent much of her time caring for the sick, using what she knew about herbs, which she had learned from Indigenous people."], "story": "Boston King, the carpenter from the ship, was a real person. He wrote the story of his life in 1798."}, {"h": "Midwives and herbalists", "p": ["Black Loyalists brought many skills with them. Some women were midwives, who helped other women give birth.", "Barbara Matthews, born in 1837, was an herbalist. She walked from Shelburne to Yarmouth selling home remedies and working as a midwife.", "For generations, Black women sold vegetables, berries, flowers, herbs and baskets at town markets."], "story": "“Did you know?” boxes in Shelburne and Birchtown tell about the midwives and the herbs women sold at market."}, {"h": "Smallpox in the war", "p": ["During the American Revolution, Boston King caught smallpox. The British army moved him and other sick Black people out of their camp and left them behind. Unlike most of them, he recovered."]}, {"h": "Far from home", "p": ["Several men of the No. 2 Construction Battalion died while serving in France, most of them from illness. The flu of 1918 and 1919 killed about 50,000 people in Canada.", "In 2022, Canada apologized to the battalion. The apology said that racism denied its men dignity in life and in death."], "story": "The camp hospital at La Joux, France, in the winter of 1918."}, {"h": "Dr. Clement Ligoure", "p": ["Dr. Clement Ligoure was Halifax’s first Black doctor. Halifax hospitals would not let him treat patients there, so he opened a small hospital in his own home on North Street, named the Amanda Private Hospital after his mother.", "After the Halifax Explosion in 1917, he treated hundreds of injured people and charged nothing. He was the only doctor in his part of the city."], "story": "In the north end of Halifax in December 1917, Dr. Ligoure treats the injured at his home."}], "think": ["Dr. Ligoure was not allowed to treat patients in Halifax hospitals. How did he find a way to care for people anyway?", "Boston King’s mother learned about herbs from Indigenous people. What does that tell you about how knowledge travels between peoples?", "Why might families who lived far from doctors trust the knowledge of their own community?"], "sources": [["Nova Scotia Department of Education: Black Pioneers, Occupations", "herbal medicine from African and Indigenous traditions, and Barbara Matthews, herbalist and midwife. This page also says Boston King’s mother brought her knowledge to Nova Scotia, but King’s own memoir places her in South Carolina", "http://lrt.ednet.ns.ca/PD/bea/slidegif/occupa.shtml"], ["Boston King, “Memoirs of the Life of Boston King, a Black Preacher” (1798), excerpt", "his mother cared for the sick using herbs she learned about from Indigenous people", "https://dhr.history.vt.edu/modules/us/mod03_rev/evidence_detail_02.html"], ["Dictionary of Canadian Biography: Boston King", "his life, from South Carolina to Nova Scotia and Sierra Leone", "https://www.biographi.ca/en/bio/king_boston_5E.html"], ["PBS, Africans in America: Boston King", "he caught smallpox during the war and recovered", "https://www.pbs.org/wgbh/aia/part2/2p60.html"], ["The Canadian Encyclopedia: Clement Ligoure", "Halifax’s first Black doctor and the Amanda Private Hospital", "https://www.thecanadianencyclopedia.ca/en/article/clement-ligoure"], ["Nova Scotia Archives: Halifax Explosion, personal narratives", "Dr. Ligoure was the only doctor in his district after the explosion", "https://archives.novascotia.ca/explosion/personal/narratives/?ID=4"]]};
-  function page() {
+  function page(back) {
+    const backBtn = () => (typeof back === 'function' ? [el('button', { class: 'primary', type: 'button', text: '◀ Back to the story', onclick: back })] : []);
     if (!document.getElementById('medcss')) {
       const st = document.createElement('style'); st.id = 'medcss';
       st.textContent = '.medsec p + p, .medsec .jgrid, .medsec p.hint { margin-top: 0.6rem; } .medsec ul { margin: 0.4rem 0 0; padding-left: 1.25rem; } .medsec li + li { margin-top: 0.4rem; }';
@@ -12233,6 +12234,7 @@ function proposalLine() {
     current = null; undoBtn.hidden = true;
     show([
       el('div', { class: 'row tight noprint' }, [
+        ...backBtn(),
         el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage }),
         el('button', { class: 'secondary', type: 'button', text: '📚 Sources', onclick: () => sourcesPage() }),
       ]),
@@ -12260,11 +12262,48 @@ function proposalLine() {
           document.createTextNode(d ? `: ${d}` : ''),
         ]))),
       ]),
-      el('div', { class: 'row noprint' }, [el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })]),
+      el('div', { class: 'row noprint' }, [...backBtn(), el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })]),
     ]);
   }
   window.__med = { page };
   try { SRC_LIST.push({ g: MED.srcGroup, intro: 'The Medicines and Healing page uses these sources.', items: MED.sources }); } catch (e) { /* Sources page works without it */ }
+})();
+// ================= MEDICINE BOXES IN THE STORY (8 Dec 2026) =================
+// A "Medicine then" box on story pages that touch on sickness or healing. It opens like the
+// Did you know? boxes and links to the Medicines and Healing page, which then offers
+// "Back to the story" to this same page. Facts come from the Medicines page's sources.
+(() => {
+  const BOX = {"2": "Boston King, a real Black Loyalist, wrote that his mother, enslaved in South Carolina, cared for the sick using herbs she had learned about from Indigenous people. During the war, he caught smallpox and survived.", "44": "Black Loyalist families often lived far from any doctor. They cared for one another with herbal knowledge that came from African traditions and from Indigenous peoples of North America.", "223": "Several men of the No. 2 Construction Battalion died while serving in France, most of them from illness. The flu of 1918 and 1919 killed about 50,000 people in Canada.", "301": "Halifax hospitals would not let Dr. Ligoure treat patients there, so he opened a small hospital in his own home, named the Amanda Private Hospital after his mother."};
+  const LABEL = "🌿 Medicine then";
+  if (!document.getElementById('medboxcss')) {
+    const st = document.createElement('style'); st.id = 'medboxcss';
+    st.textContent = '.pop-med .popchip { background: #EEF5EC; border-color: #3F6E35; color: #2F5527; } .pop-med .poppanel { background: #F2F7F0; border-color: #3F6E35; color: var(--ink, #1F1B16); } .pop-med .poppanel button { margin-top: 0.4rem; }';
+    document.head.appendChild(st);
+  }
+  const add = (id) => {
+    const t = BOX[id]; const sheet = document.querySelector('.sheet');
+    if (!t || !sheet || sheet.querySelector('.pop-med') || typeof makePop !== 'function') return;
+    const sec = el('section', { class: 'medbox' }, [
+      el('h2', { text: LABEL }),
+      el('p', { class: 'readable', text: t }),
+      el('button', { class: 'secondary', type: 'button', text: 'Read more: Medicines and Healing', onclick: (e) => {
+        e.stopPropagation(); try { closePop(); } catch (er) { /* nothing open */ }
+        if (window.__med) window.__med.page(() => render(id));
+      } }),
+    ]);
+    let row = sheet.querySelector('.poprow') || sheet.querySelector('.gamebar');
+    if (!row) { const first = sheet.querySelector('.hero-intro, .place, .story'); if (!first) return; row = el('div', { class: 'poprow' }); first.before(row); }
+    row.classList.add('poprow');
+    row.appendChild(sec);
+    makePop(sec, 'med');
+  };
+  const r0 = render;
+  render = function (id) {
+    const out = r0.apply(this, arguments);
+    try { add(String(id)); } catch (e) { /* the page works without the box */ }
+    return out;
+  };
+  window.__medBoxes = BOX;
 })();
 </script>
 </body>

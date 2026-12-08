@@ -11373,7 +11373,8 @@ function proposalLine() {
 // sources listed at the bottom of the page (and added to the Sources page).
 (() => {
   const MED = {"icon": "🌿", "title": "Medicines and Healing", "srcGroup": "🌿 Medicines and healing", "lede": "In the Highlands and in early Nova Scotia, most sickness was cared for at home, by family and neighbours who knew the old cures. Some cures helped, some did nothing, and a few did harm.", "notes": ["This page is about history. Do not try any cure on it. Some plants are poisonous, and only a doctor or pharmacist should tell you what medicine to take."], "sections": [{"h": "The Beatons, doctors to kings", "p": ["For hundreds of years, Gaelic Scotland had families of trained doctors. The best known were the MacBeths, or Beatons, who came from Ireland around 1300. Beaton doctors cared for Scottish kings and for clan chiefs from the islands to the Lowlands.", "They learned from medical books written by hand in Gaelic, and they did surgery as well as medicine. Being a doctor was passed down in the family.", "A Gaelic word for a doctor or healer is lighiche. One famous healer was remembered as Fearchar Lighiche, Fearchar the Healer."]}, {"h": "Cures at home", "p": ["Most people never saw a trained doctor. Sickness and injuries were treated in the family, often with advice from a wise woman or healer who knew herbal remedies and healing charms handed down for many generations.", "Many cures mixed plants with water, and they were often given three times. Water from certain wells or rivers was thought to heal. Alexander Carmichael wrote down many Gaelic charms and blessings for particular sicknesses in a collection called Carmina Gadelica."]}, {"h": "Old cures in Cape Breton", "p": ["In the 1970s, Cape Breton’s Magazine asked older Cape Bretoners how their families had cured themselves. Amelia Cook said her great-grandmother and grandmother were herb doctors, and the cures were passed down from one to another.", "Mary and Dan MacNeil remembered rubbing goose grease on the chest for a cold and covering it with black wool. People also remembered healers who were known for one cure in particular.", "Home remedies and cures are part of the Gaelic folk life that the Highland Village Museum in Iona records and shares."]}, {"h": "Sickness at sea", "p": ["On the Hector in 1773, smallpox and dysentery killed 18 people, most of them children, and they were buried at sea. Crossings like this were most dangerous for the very young."], "story": "The voyage of the Hector, in 1773."}, {"h": "Nursing in the flu of 1918", "p": ["The flu of 1918 and 1919 killed about 50,000 people in Canada. In the fall of 1918, about 20,000 Nova Scotians caught it, and about 2,000 died.", "Doctors had no medicine that could cure it, so nursing was the most important care there was."], "story": "Mary’s story follows a nurse through the war and the flu."}], "think": ["Some old cures helped and some did nothing. How could people long ago decide which cures to trust?", "Why do you think cures were passed down in families instead of written in books?", "What do you think the children on the Hector needed most?"], "sources": [["Royal College of Physicians of Edinburgh: Hereditary Physicians in Celtic Medicine", "the Beatons, and how most people were cared for at home", "https://www.rcpe.ac.uk/heritage/hereditary-physicians-celtic-medicine"], ["Royal College of Physicians of Edinburgh: Celtic Medicine", "Celtic physicians did surgery as well as medicine; the Beatons served kings and clans", "https://rcpe.ac.uk/node/3592"], ["Royal College of Physicians of Edinburgh: Celtic Medical Treatments", "Carmina Gadelica and Highland cures", "https://www.rcpe.ac.uk/heritage/celtic-medical-treatments"], ["Royal College of Physicians of Edinburgh: Folk Medicine", "cures given with water, often three times, and healing wells", "https://rcpe.ac.uk/node/3621"], ["Mary Beith, “Fearchar Lighiche and the Traditional Medicines of the North” (Scottish Society for Northern Studies)", "Fearchar the Healer and the Beaton doctors", "https://www.ssns.org.uk/wp-content/uploads/2019/10/05_Beith_Strathnaver_200_pp_100-115.pdf"], ["Cape Breton’s Magazine, Issue 7 (1974): How We Cured Ourselves", "old cures remembered by Cape Bretoners", "https://www.capebretonsmagazine.com/modules/publisher/item_itemid-199.html"], ["Cape Breton’s Magazine, Issue 24 (1979): Amelia Cook, Great-Grandmother’s Cures", "herb doctors in one family", "https://www.capebretonsmagazine.com/modules/publisher/item_itemid-939.html"], ["Highland Village Museum (Baile nan Gàidheal), Iona", "Nova Scotia’s Gaelic folk life, including home remedies and cures", "https://highlandvillage.novascotia.ca/about"]]};
-  function page() {
+  function page(back) {
+    const backBtn = () => (typeof back === 'function' ? [el('button', { class: 'primary', type: 'button', text: '◀ Back to the story', onclick: back })] : []);
     if (!document.getElementById('medcss')) {
       const st = document.createElement('style'); st.id = 'medcss';
       st.textContent = '.medsec p + p, .medsec .jgrid, .medsec p.hint { margin-top: 0.6rem; } .medsec ul { margin: 0.4rem 0 0; padding-left: 1.25rem; } .medsec li + li { margin-top: 0.4rem; }';
@@ -11383,6 +11384,7 @@ function proposalLine() {
     current = null; undoBtn.hidden = true;
     show([
       el('div', { class: 'row tight noprint' }, [
+        ...backBtn(),
         el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage }),
         el('button', { class: 'secondary', type: 'button', text: '📚 Sources', onclick: () => sourcesPage() }),
       ]),
@@ -11410,11 +11412,48 @@ function proposalLine() {
           document.createTextNode(d ? `: ${d}` : ''),
         ]))),
       ]),
-      el('div', { class: 'row noprint' }, [el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })]),
+      el('div', { class: 'row noprint' }, [...backBtn(), el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })]),
     ]);
   }
   window.__med = { page };
   try { SRC_LIST.push({ g: MED.srcGroup, intro: 'The Medicines and Healing page uses these sources.', items: MED.sources }); } catch (e) { /* Sources page works without it */ }
+})();
+// ================= MEDICINE BOXES IN THE STORY (8 Dec 2026) =================
+// A "Medicine then" box on story pages that touch on sickness or healing. It opens like the
+// Did you know? boxes and links to the Medicines and Healing page, which then offers
+// "Back to the story" to this same page. Facts come from the Medicines page's sources.
+(() => {
+  const BOX = {"12": "Most people in the Highlands never saw a trained doctor. Sickness was cared for at home, often with advice from a healer who knew herbal remedies and healing charms handed down for generations.", "513": "In 1917, there was no medicine that could cure the flu. Rest, warmth, food and careful nursing were the only treatments.", "528": "In many Cape Breton families, cures were passed down from one generation to the next. In the 1970s, older Cape Bretoners told Cape Breton’s Magazine how their families had cured themselves."};
+  const LABEL = "🌿 Medicine then";
+  if (!document.getElementById('medboxcss')) {
+    const st = document.createElement('style'); st.id = 'medboxcss';
+    st.textContent = '.pop-med .popchip { background: #EEF5EC; border-color: #3F6E35; color: #2F5527; } .pop-med .poppanel { background: #F2F7F0; border-color: #3F6E35; color: var(--ink, #1F1B16); } .pop-med .poppanel button { margin-top: 0.4rem; }';
+    document.head.appendChild(st);
+  }
+  const add = (id) => {
+    const t = BOX[id]; const sheet = document.querySelector('.sheet');
+    if (!t || !sheet || sheet.querySelector('.pop-med') || typeof makePop !== 'function') return;
+    const sec = el('section', { class: 'medbox' }, [
+      el('h2', { text: LABEL }),
+      el('p', { class: 'readable', text: t }),
+      el('button', { class: 'secondary', type: 'button', text: 'Read more: Medicines and Healing', onclick: (e) => {
+        e.stopPropagation(); try { closePop(); } catch (er) { /* nothing open */ }
+        if (window.__med) window.__med.page(() => render(id));
+      } }),
+    ]);
+    let row = sheet.querySelector('.poprow') || sheet.querySelector('.gamebar');
+    if (!row) { const first = sheet.querySelector('.hero-intro, .place, .story'); if (!first) return; row = el('div', { class: 'poprow' }); first.before(row); }
+    row.classList.add('poprow');
+    row.appendChild(sec);
+    makePop(sec, 'med');
+  };
+  const r0 = render;
+  render = function (id) {
+    const out = r0.apply(this, arguments);
+    try { add(String(id)); } catch (e) { /* the page works without the box */ }
+    return out;
+  };
+  window.__medBoxes = BOX;
 })();
 </script>
 </body>

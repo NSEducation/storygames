@@ -13045,7 +13045,8 @@ function proposalLine() {
 // sources listed at the bottom of the page (and added to the Sources page).
 (() => {
   const MED = {"icon": "🩺", "title": "Medicines and Healing", "srcGroup": "🩺 Medicines and healing", "lede": "The First World War wounded soldiers on a scale no one had seen before. Canadian doctors, nurses and stretcher-bearers worked out new ways to save lives, and some of their ideas are still used in hospitals today.", "notes": ["This page tells about wounds and sickness honestly, without gory details. If war stories bring up hard feelings, talk to an adult you trust, or call Kids Help Phone at 1-800-668-6868 (or text CONNECT to 686868)."], "sections": [{"h": "The chain of care", "p": ["A wounded soldier was first helped by stretcher-bearers and his battalion’s medical officer. Field ambulances took him back to dressing stations, then to a casualty clearing station, the first place where surgeons could operate and nursing sisters worked. From there, he could be sent on to hospitals in France or England.", "By 1918, the Canadian Army Medical Corps ran 16 general hospitals, 10 stationary hospitals and 4 casualty clearing stations. Of the wounded Canadians who reached medical care, about 89 out of 100 survived."]}, {"h": "Keeping wounds clean", "p": ["The farm soil of Belgium and France was full of germs that cause tetanus and gas gangrene, two deadly infections. Soldiers carried first aid dressings so a wound could be covered quickly.", "Soldiers were given shots against typhoid, tetanus, smallpox and other diseases. In earlier wars, more soldiers died from disease than from wounds. In this war, fewer than 1 in 10 Canadian soldiers who died were killed by disease."], "story": "Socks knitted at home help keep soldiers’ feet dry, because wet feet in the trenches caused trench foot."}, {"h": "Nursing sisters", "p": ["Canadian army nurses were called nursing sisters. About 2,800 trained nurses served with the Canadian Army Medical Corps, in hospitals in England, France and around the Mediterranean, and at casualty clearing stations near the front.", "Their work was dangerous. More than 50 Canadian nursing sisters died in the war, some from disease and some from enemy attacks."]}, {"h": "A Canadian idea: giving blood", "p": ["Many wounded soldiers died from losing too much blood. Dr. Lawrence Bruce Robertson, a surgeon from Toronto, showed that giving them blood from a healthy donor, close to the front, could save their lives. In 1917, he set up blood transfusion at a casualty clearing station in France.", "The British army’s medical corps called blood transfusion the most important medical advance of the war. Canada’s blood banks today trace their beginnings to work like his."]}, {"h": "Wounds you could not see", "p": ["Some soldiers broke down under the strain of shelling and danger. People called it shell shock. Doctors diagnosed almost 10,000 Canadians with it, but they did not understand it well.", "Some treatments were gentle, like rest and talking. Others were cruel, like electric shocks meant to send men back to the front. After the war, there was little help for veterans who still suffered. Today this kind of injury is called post-traumatic stress disorder, or PTSD, and it can be treated."]}, {"h": "Doctors at war", "p": ["By the end of the war, about half of all Canadian doctors and a third of all nurses had served in uniform. The medical corps grew from 20 officers in 1914 to more than 20,000 members.", "Dr. John McCrae, who wrote the poem “In Flanders Fields,” served in a Canadian hospital in France started by McGill University. He thought of himself first as a doctor saving lives."]}, {"h": "The flu of 1918", "p": ["As the war ended, a new flu spread around the world. The flu of 1918 and 1919 killed about 50,000 people in Canada. There was no medicine for it, so rest, warmth, food and careful nursing were the only treatments."]}], "think": ["More wounded soldiers survived in this war than in earlier wars. What changes made the biggest difference?", "Shell shock was not understood. How have ideas about mental health changed since then?", "Nursing sisters worked close to the front. Why do you think their work was often left out of the war’s story?"], "sources": [["Canadian War Museum: Canada and the First World War, Medicine", "the chain of medical care, and the hospitals the medical corps ran by 1918", "https://www.warmuseum.ca/firstworldwar/?p=322"], ["Canadian War Museum: Shellshock", "how shell shock was diagnosed and treated", "https://warmuseum.ca/firstworldwar/?p=275"], ["Canadian War Museum (archived): The Story of the Canadian Forces Health Services", "how many wounded Canadians who reached care survived", "https://bac-lac.wayback.archive-it.org/web/20071116191012/http:/www.warmuseum.ca/cwm/healthservices/criticalcare_e.html"], ["Canadian War Museum: Nursing Sister’s Apron (education kit)", "the work of nursing sisters, and the more than 50 who died", "https://www.warmuseum.ca/wp-content/uploads/2023/08/CWM_SupplyLine_NursingSistersApron_EN_FINAL_20140922.pdf"], ["Veterans Affairs Canada: The Nursing Sisters of Canada", "casualty clearing stations and nursing sisters near the front", "https://veterans.gc.ca/en/remembrance/those-who-served/women-veterans/nursing-sisters"], ["Suzanna Wagner, “Many Places, Many Problems: Canadian First World War Military Nursing Sisters in the Mediterranean” (University of Alberta)", "how many trained nurses served", "https://era.library.ualberta.ca/items/d1643eb3-99a5-4e2f-b458-73ac932942a8/download/7ac30a25-1c28-4a6c-a154-baa26eab9729"], ["The National Archives (UK): Disinfection of wounds and first aid kit (1915)", "germs in the soil, tetanus and gas gangrene, and soldiers’ first aid kits", "https://www.nationalarchives.gov.uk/education/resources/medicine-on-the-western-front-part-two/disinfection-of-wounds-first-aid-kit/"], ["Legion Magazine: Medical Advances Behind the Line", "vaccinations, and how few deaths came from disease", "https://legionmagazine.com/medical-advances-behind-the-line/"], ["Canadian Journal of Surgery: How Maj. L. Bruce Robertson transformed thinking toward blood transfusion", "Robertson’s work, called the most important medical advance of the war", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5453756"], ["The National Archives (UK): How three men saved countless lives, blood transfusion in the First World War", "Robertson set up transfusion at a casualty clearing station in 1917", "https://blog.nationalarchives.gov.uk/three-men-saved-countless-lives-blood-transfusion-first-world-war"], ["Canadian Blood Services: Dr. Lawrence Bruce Robertson and blood transfusion in the trenches", "how Canada’s blood banking began", "https://blood.ca/fr/node/7604"], ["Canada’s History: “A Great Healing Machine,” by Tim Cook", "John McCrae, McGill’s hospital in France, and how many doctors and nurses served", "https://www.canadashistory.ca/explore/military-war/a-great-healing-machine"]]};
-  function page() {
+  function page(back) {
+    const backBtn = () => (typeof back === 'function' ? [el('button', { class: 'primary', type: 'button', text: '◀ Back to the story', onclick: back })] : []);
     if (!document.getElementById('medcss')) {
       const st = document.createElement('style'); st.id = 'medcss';
       st.textContent = '.medsec p + p, .medsec .jgrid, .medsec p.hint { margin-top: 0.6rem; } .medsec ul { margin: 0.4rem 0 0; padding-left: 1.25rem; } .medsec li + li { margin-top: 0.4rem; }';
@@ -13055,6 +13056,7 @@ function proposalLine() {
     current = null; undoBtn.hidden = true;
     show([
       el('div', { class: 'row tight noprint' }, [
+        ...backBtn(),
         el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage }),
         el('button', { class: 'secondary', type: 'button', text: '📚 Sources', onclick: () => sourcesPage() }),
       ]),
@@ -13082,11 +13084,48 @@ function proposalLine() {
           document.createTextNode(d ? `: ${d}` : ''),
         ]))),
       ]),
-      el('div', { class: 'row noprint' }, [el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })]),
+      el('div', { class: 'row noprint' }, [...backBtn(), el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })]),
     ]);
   }
   window.__med = { page };
   try { SRC_LIST.push({ g: MED.srcGroup, intro: 'The Medicines and Healing page uses these sources.', items: MED.sources }); } catch (e) { /* Sources page works without it */ }
+})();
+// ================= MEDICINE BOXES IN THE STORY (8 Dec 2026) =================
+// A "Medicine then" box on story pages that touch on sickness or healing. It opens like the
+// Did you know? boxes and links to the Medicines and Healing page, which then offers
+// "Back to the story" to this same page. Facts come from the Medicines page's sources.
+(() => {
+  const BOX = {"17": "Soldiers were given shots against typhoid, tetanus, smallpox and other diseases. In earlier wars, more soldiers died from disease than from wounds. In this war, fewer than 1 in 10 Canadian soldiers who died were killed by disease.", "245": "A wounded soldier went from stretcher-bearers to a dressing station, then to a casualty clearing station, and on to hospitals in France or England. Of the wounded Canadians who reached medical care, about 89 out of 100 survived.", "250": "Canadian army nurses were called nursing sisters. About 2,800 trained nurses served with the Canadian Army Medical Corps, and more than 50 of them died in the war.", "251": "Doctors diagnosed almost 10,000 Canadians with shell shock, but they did not understand it well. Some treatments were gentle, like rest and talking. Others were cruel. Today this injury is called PTSD, and it can be treated.", "321": "In 1917, a Toronto surgeon, Dr. Lawrence Bruce Robertson, set up blood transfusion at a casualty clearing station in France. Giving wounded men blood from healthy donors saved many lives."};
+  const LABEL = "🩺 Medicine then";
+  if (!document.getElementById('medboxcss')) {
+    const st = document.createElement('style'); st.id = 'medboxcss';
+    st.textContent = '.pop-med .popchip { background: #EEF5EC; border-color: #3F6E35; color: #2F5527; } .pop-med .poppanel { background: #F2F7F0; border-color: #3F6E35; color: var(--ink, #1F1B16); } .pop-med .poppanel button { margin-top: 0.4rem; }';
+    document.head.appendChild(st);
+  }
+  const add = (id) => {
+    const t = BOX[id]; const sheet = document.querySelector('.sheet');
+    if (!t || !sheet || sheet.querySelector('.pop-med') || typeof makePop !== 'function') return;
+    const sec = el('section', { class: 'medbox' }, [
+      el('h2', { text: LABEL }),
+      el('p', { class: 'readable', text: t }),
+      el('button', { class: 'secondary', type: 'button', text: 'Read more: Medicines and Healing', onclick: (e) => {
+        e.stopPropagation(); try { closePop(); } catch (er) { /* nothing open */ }
+        if (window.__med) window.__med.page(() => render(id));
+      } }),
+    ]);
+    let row = sheet.querySelector('.poprow') || sheet.querySelector('.gamebar');
+    if (!row) { const first = sheet.querySelector('.hero-intro, .place, .story'); if (!first) return; row = el('div', { class: 'poprow' }); first.before(row); }
+    row.classList.add('poprow');
+    row.appendChild(sec);
+    makePop(sec, 'med');
+  };
+  const r0 = render;
+  render = function (id) {
+    const out = r0.apply(this, arguments);
+    try { add(String(id)); } catch (e) { /* the page works without the box */ }
+    return out;
+  };
+  window.__medBoxes = BOX;
 })();
 </script>
 </body>
