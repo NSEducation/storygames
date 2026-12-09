@@ -2424,6 +2424,196 @@ ROOMS.schoolyard.exits.push({zone:[236,130,12,5],door:true,when:()=>JUL(),go(){s
 sys(['enter school','enter the school','go into the school','go in the school','go inside the school','enter schoolhouse'],()=>room&&room.id==='schoolyard'&&JUL()?schoolIn():say(room&&room.id==='school7'?"You are inside already.":"Not from here."));
 sys(['go outside','go out','leave','leave house','leave the house','exit','leave wikuom','leave the wikuom','leave school','leave the school'],()=>room&&room.id==='home'?void enterRoom('yard',69,143,'down'):room&&room.id==='wik'?void enterRoom('yard',160,123,'down'):room&&room.id==='school7'?void enterRoom('schoolyard',242,145,'down'):say("You are outside already."));
 
+// ===== inside Grandpa Joe's house at Fisher's Grant (spring 1918): the fourth building you walk into =====
+// What the inside is based on:
+//  - The story's own pages 29 and 4. From them: the house looks across the water to Pictou; Grandpa fishes when the
+//    fish are in and cuts ash when they are not; he is glad of the company; in the evenings Lizzie writes his letters
+//    (to Frank in France, to the agent about a roof, to a storekeeper who owes him for baskets); "You write like a
+//    lawyer"; Grandpa cannot read English, so Frank's letters are read out to him, more than once.
+//  - No photograph or description of the inside of a house at Fisher's Grant in 1918 was looked for or found. The
+//    room is a plain one-room house of the time, like Lizzie's. The net, the coil of line, the stove, the bed and
+//    the bucket under the leak are ordinary things, put there because the story speaks of fishing, of company, and
+//    of a letter "about a roof".
+//  - It opens in the spring 1918 scene only. Nobody is inside: Grandpa Joe is out by the ash logs.
+ROOMS.joehome={
+ tone:'warm',scale:[126,.9,188,1.08],
+ desc:"Grandpa Joe’s house. One room, with the water at the window and Pictou on the other side of it.",
+ walk:[[[8,188],[8,136],[312,136],[312,188]],[[32,124],[54,124],[54,138],[32,138]]],
+ block:[[[8,164],[72,164],[72,190],[8,190]]],
+ light:{tint:'#e6dcc8',glow:[[43,112,22,'#fff4c8',.13]]},
+ bg(){const r=rng(1918);
+  plankWall(0,0,W,122,'#74624c',11);R('#3e3024',0,0,W,6);R('#4a3a2a',0,118,W,4);
+  plankFloor(122,'#866c4e','#786044',160,34);
+  // where the roof lets the rain in
+  ell('#5c4c3a',228,10,16,7);ell('#514232',226,12,9,5);R('#5c4c3a',226,16,2,22);R('#5c4c3a',231,14,1,14);
+  // the open door, and the harbour beyond it
+  R('#5e4630',16,58,12,70);R('#4a3624',16,58,1,70);R('#7a5e42',27,58,1,70);R('#c8a040',24,94,2,2);
+  R('#3a2a1c',28,56,30,72);R('#b8d6ea',31,59,24,24);R('#8fa6bc',31,81,24,3);R('#5f92b6',31,84,24,10);R('#cdbb8c',31,94,24,2);R('#6a9442',31,96,24,32);poly('#9a8660',[[38,128],[50,128],[46,100],[42,100]]);
+  poly('rgba(255,244,200,.2)',[[31,128],[55,128],[70,160],[18,160]]);
+  // fishing gear: a net hung up to dry, and a coil of line
+  R('#3a2a1c',64,62,46,2);for(let i=0;i<=44;i+=4){const d=Math.round(Math.sin(i/44*Math.PI)*26);line('#b8ac8c',66+i,64,66+i,66+d);}for(let j=0;j<5;j++)for(let i=0;i<44;i++){const d=Math.sin(i/44*Math.PI)*(6+j*5);if(d>2)P('#a89c7c',66+i,64+Math.round(d));}
+  for(const x of[70,84,98])ell('#c9a66b',x,65,2,1.6);
+  R('#3a2a1c',106,84,2,3);ell('#c8bc9c',107,96,6,8);ell('#a89c7c',107,96,4,6);ell('#74624c',107,96,2.4,4);
+  // the window on the water, and Pictou across it
+  pane(126,40,40,30,'#5a4632',(x,y,w,h)=>{R('#b8d6ea',x,y,w,14);R('#8fa6bc',x,y+12,w,4);for(let k=0;k<7;k++)R('#aabccc',x+4+k*5,y+10+(k%2),3,3);R('#5f92b6',x,y+16,w,h-16);});
+  // the table by the window: paper, pen and ink, and the lamp
+  R('#6e5238',116,112,64,4);R('#8a6a48',116,112,64,1);R('#4a3624',119,116,3,18);R('#4a3624',174,116,3,18);R('#5e4630',140,125,14,3);R('#4a3624',142,128,2,8);R('#4a3624',150,128,2,8);
+  R('#f2eedc',128,110,14,2);R('#e4dfcb',131,109,13,1);R('#1c1c2a',148,106,4,6);R('#3a3a54',148,106,4,1);line('#3a2a1c',154,111,162,107);R('#c8a040',168,106,5,6);R('#6a6a72',168,105,5,1);R('#e8f0f0',169,99,3,6);
+  // the stove, with the kettle on it
+  R('#2a2a30',198,6,5,60);R('#4a4a54',199,6,1,60);stove(190,133);R('#2a2a30',192,103,7,4);ell('#2a2a30',195,102,4,3);R('#2a2a30',199,103,2,1);
+  // the bucket under the leak
+  R('#3a3a44',221,123,13,12);R('#7a7a86',222,124,11,10);R('#9a9aa6',222,124,11,1);R('#5a5a66',222,129,11,1);for(let i=0;i<=11;i++)P('#3a3a44',222+i,123-Math.round(Math.sin(i/11*Math.PI)*4));
+  // Grandpa's bed, with blankets made up for company, and Frank's letters on the shelf above
+  R('#4a3624',302,92,5,42);R('#4a3624',238,104,4,30);R('#3a2a1c',242,130,60,3);R('#d8d2c0',242,108,60,6);ell('#e8e4d8',292,107,8,4);R('#6e6a62',242,112,60,18);R('#4c4a48',242,118,60,2);R('#4c4a48',242,125,60,2);
+  R('#8a8478',244,102,24,7);R('#5c5850',244,105,24,1);R('#a8a296',244,102,24,1);
+  R('#4a3624',248,66,44,2);R('#3a3a44',253,57,14,9);R('#8a9aa8',254,58,12,7);R('#a8b8c4',254,58,12,1);R('#f2eedc',271,62,9,4);R('#e4dfcb',272,61,8,1);R('#f2eedc',281,63,7,3);
+  // ash splints, coiled on their peg
+  R('#3a2a1c',304,62,2,3);ell('#d8c8a0',305,76,6,9);ell('#c2b088',305,76,4.5,7);ell('#74624c',305,76,3,5);
+  // Grandpa's baskets: big, strong ones for farmers and fishers
+  basket(12,186,28,20,'#c9a66b','#e2c58c',0);basket(42,186,24,16,'#b8935a','#d8b878',0);basket(20,166,20,12,'#d8b878','#c9a66b',6);
+ },
+ dyn(t){fireDyn(t,196,114);},
+ exits:[{zone:[32,122,22,6],door:true,go(){enterRoom('fishers',247,141,'down');}}],
+ spots:[
+  {id:'roof',name:'the roof',words:['roof','ceiling','stain','leak'],shape:[210,2,36,38],look:"The place where the roof lets the rain in. The agent has had a letter about it."},
+  {id:'gear',name:'Grandpa’s fishing gear',words:['net','gear','fishing gear','line','coil of line','floats'],shape:[62,60,54,46],look:"A net, hung up to dry, and a coil of line. Grandpa fishes when the fish are in.",use:"You leave the net alone. Untangling it once was enough."},
+  {id:'window',name:'the window',words:['window','pictou','water','harbour','harbor'],shape:[122,36,48,38],look:"Across the water: Pictou. Grandpa’s house looks straight at it."},
+  {id:'table',name:'the table',words:['table','paper','pen','ink','writing','stool'],shape:[116,104,64,30],look:"The table by the window. In the evenings you write Grandpa’s letters here: to Frank in France, to the agent about a roof, to a storekeeper who owes him for baskets.",use:"“You write like a lawyer,” Grandpa says. From Grandpa, this is the highest praise there is. But the letters are for the evening."},
+  {id:'lamp',name:'the lamp',words:['lamp','light'],shape:[166,98,9,15],look:"The lamp you write by."},
+  {id:'stove',name:'the stove',words:['stove','fire','pipe'],shape:[188,6,26,130],look:"Grandpa’s stove, still going. Spring comes slowly beside the water.",use:"You warm your hands. Pounding ash is cold work until it is hot work."},
+  {id:'kettle',name:'the kettle',words:['kettle'],shape:[190,98,11,9],look:"The kettle, keeping warm."},
+  {id:'bucket',name:'the bucket',words:['bucket','pail','drip'],shape:[219,118,17,18],look:"A bucket, under the place where the roof lets the rain in. The agent has had a letter about that roof. The roof has not improved.",use:"It is empty today. You put it back exactly under the spot."},
+  {id:'bed',name:'Grandpa’s bed',words:['bed','grandpa’s bed','grandpas bed','pillow'],shape:[238,92,70,42],look:"Grandpa’s bed.",use:"It is the middle of the day, and there is ash to pound."},
+  {id:'blankets',name:'the blankets',words:['blankets','blanket'],shape:[242,100,28,10],look:"Blankets, made up for company. Grandpa is glad of the company."},
+  {id:'letters',name:'Frank’s letters',words:['letters','letter','tin','shelf','frank','franks letters','frank’s letters'],shape:[246,54,48,15],look:"Frank’s letters from France, in a tin. Grandpa cannot read English, so you read them out to him. He asks for each one more than once.",use:"Those are for reading out loud, to Grandpa."},
+  {id:'splints',name:'the ash splints',words:['splints','ash splints','ash','coil'],shape:[297,62,16,26],look:"Ash splints, pounded and waiting. Grandpa cuts ash when the fish are not in."},
+  {id:'baskets',name:'Grandpa’s baskets',words:['baskets','basket'],shape:[8,150,64,38],look:"Grandpa’s baskets: big, strong ones, for farmers and fishers.",use:"A storekeeper owes Grandpa for the last ones. There is a letter about that, too."},
+  {id:'door',name:'the door',words:['door','doorway','outside','out','yard','exit'],shape:[16,56,44,72],at:[43,142],face:'up',look:"The door, open to the harbour air.",use(){enterRoom('fishers',247,141,'down');return null;}}
+ ]
+};
+// Fisher's Grant: the front of the house is solid now, and the door is the way in (spring 1918)
+ROOMS.fishers.block.push([[204,116],[238,116],[238,138],[204,138]],[[256,116],[302,116],[302,138],[256,138]]);
+const joeOpen=()=>FD()&&S.scene==='fish18'&&!S.f.fin;
+const joeIn=()=>{enterRoom('joehome',43,142,'down');if(!S.f.joeSeen){S.f.joeSeen=1;say(val(ROOMS.joehome.desc));}return null;};
+ROOMS.fishers.exits=(ROOMS.fishers.exits||[]).concat([{zone:[240,123,14,7],door:true,when:joeOpen,go(){joeIn();}}]);
+{const h=ROOMS.fishers.spots.find(s=>s.id==='house'),hl=h.look;h.at=[247,141];h.face='up';h.use=function(){return joeOpen()?joeIn():"Not tonight. Tonight is for the letter.";};h.look=()=>val(hl)+(joeOpen()?" The door is open.":"");}
+sys(['go inside','go in','enter house','enter the house','go into the house','go in the house','go home','enter'],()=>room&&room.id==='yard'&&JUL()?goHome():room&&room.id==='fishers'&&joeOpen()?joeIn():say(room&&(room.id==='home'||room.id==='joehome')?"You are inside already.":"Not from here."));
+sys(['go outside','go out','leave','leave house','leave the house','exit','leave wikuom','leave the wikuom','leave school','leave the school'],()=>room&&room.id==='home'?void enterRoom('yard',69,143,'down'):room&&room.id==='wik'?void enterRoom('yard',160,123,'down'):room&&room.id==='school7'?void enterRoom('schoolyard',242,145,'down'):room&&room.id==='joehome'?void enterRoom('fishers',247,141,'down'):say("You are outside already."));
+
+// ===== two more buildings you walk into, in spring 1918: Nukumi's house, and the house at Millbrook =====
+// What the insides are based on:
+//  - Nukumi's house: the story's page 22 (two rooms; with Lizzie's family and two others from the cove it holds
+//    fourteen people; Nukumi "has seen worse" and "at least nobody will be cold"; the river's tide) and page 21
+//    (relief workers handed out blankets and boots). Nukumi's quill boxes of birchbark were already in the adventure.
+//  - The house at Millbrook: the story's page 26 (the road to Truro runs right past the door and people drive by all
+//    day; hornbeam and yellow birch for Papa's sticks; Mama has found good ash; half the people are from the cove)
+//    and page 21 (the cousins went to Millbrook).
+//  - No source was looked for or found for the inside of either house. Both are plain rooms of the time. The stoves,
+//    tables, beds, cups and coats are ordinary things. Nobody is drawn inside, so no new people were made up.
+//  - Each opens only in its own spring 1918 scene. Nukumi's house keeps its story job as well: the hand on the
+//    house still offers the quillwork choice.
+const doorView=(x,c)=>{R('#3a2a1c',x-3,56,30,72);R(c[0],x,59,24,24);R(c[1],x,81,24,3);R(c[2],x,84,24,10);R(c[3],x,94,24,2);R(c[4],x,96,24,32);poly('#9a8660',[[x+7,128],[x+19,128],[x+15,100],[x+11,100]]);poly('rgba(255,244,200,.2)',[[x,128],[x+24,128],[x+39,160],[x-13,160]]);};
+const bedroll=(x,y,w,c)=>{R(shade(c,.6),x-1,y-7,w+2,8);R(c,x,y-6,w,6);R(shade(c,1.2),x,y-6,w,1);R(shade(c,.75),x+6,y-6,1,6);R(shade(c,.75),x+w-7,y-6,1,6);ell(shade(c,.8),x+w,y-3,2,3);ell(shade(c,1.25),x+w,y-3,1,1.6);};
+const BEDC=['#8a8478','#7c7a76','#9a8a70','#6e6a62'];
+ROOMS.agneshome={
+ tone:'warm',scale:[126,.9,188,1.08],
+ desc:"Nukumi’s house. Two rooms, fourteen people, and a path between the bedding to get anywhere.",
+ walk:[[[8,188],[8,136],[312,136],[312,188]],[[265,124],[285,124],[285,138],[265,138]]],
+ block:[[[8,160],[102,160],[102,190],[8,190]],[[224,160],[316,160],[316,190],[224,190]]],
+ light:{tint:'#e6dcc8',glow:[[275,112,22,'#fff4c8',.13]]},
+ bg(){
+  plankWall(0,0,W,122,'#786650',11);R('#3e3024',0,0,W,6);R('#4a3a2a',0,118,W,4);plankFloor(122,'#886e50','#7a6246',160,34);
+  // the window on the river
+  pane(30,40,36,28,'#5a4632',(x,y,w,h)=>{R('#c4d8e4',x,y,w,12);R('#6f8a58',x,y+10,w,4);R('#b0906a',x,y+14,w,h-14);});
+  // Nukumi's quillwork, under the window: birchbark, a box she has started, and the quills
+  R('#6e5238',22,116,52,3);R('#8a6a48',22,116,52,1);R('#4a3624',25,119,3,15);R('#4a3624',68,119,3,15);
+  R('#eee4cc',28,113,14,3);for(let k=0;k<4;k++)R('#7a6a58',30+k*3,114,2,1);quillbox(46,116,12);ell('#b8a888',66,114,4,2);R('#f4f0e6',64,109,1,5);R('#f4f0e6',66,108,1,6);R('#f4f0e6',68,110,1,4);
+  // the other room
+  R('#3a2a1c',84,58,26,70);R('#241c14',87,61,20,67);R('#5c5850',88,118,18,6);R('#6e6a62',89,111,16,6);R('#4c4a48',90,105,14,5);
+  // the stove, lit, with the big pot on it
+  R('#2a2a30',158,6,5,60);R('#4a4a54',159,6,1,60);stove(150,133);R('#1c1c22',153,98,16,6);ell('#1c1c22',161,104,8,4);R('#3a3a44',153,98,16,1);
+  // one table, and a row of cups
+  R('#6e5238',186,112,66,4);R('#8a6a48',186,112,66,1);R('#4a3624',189,116,3,18);R('#4a3624',246,116,3,18);for(let k=0;k<7;k++)R(k%3?'#e8e4d8':'#d8d2c0',192+k*8,108,4,4);R('#5e4630',196,126,46,3);R('#4a3624',198,129,2,7);R('#4a3624',238,129,2,7);
+  // the door, and the river bank outside
+  doorView(263,['#c4d8e4','#6f8a58','#b0906a','#8a7a58','#6a9442']);
+  // coats on their pegs, and boots beneath
+  R('#3a2a1c',294,62,24,2);poly('#4a4038',[[295,64],[302,64],[303,98],[294,98]]);poly('#5c4a36',[[304,64],[311,64],[312,94],[303,94]]);poly('#3e4a56',[[312,64],[318,64],[319,96],[311,96]]);
+  for(const x of[294,302,310]){R('#2a2018',x,127,4,7);R('#2a2018',x,132,6,2);}
+  // bedding for fourteen, rolled up for the day
+  for(const x0 of[10,226])for(let j=0;j<3;j++)for(let i=0;i<(j>1?2:3);i++)bedroll(x0+i*29+(j%2)*10,188-j*8,24,BEDC[(i+j+(x0>100?1:0))%4]);
+ },
+ dyn(t){fireDyn(t,156,114);},
+ exits:[{zone:[265,122,20,6],door:true,go(){enterRoom('river',53,138,'down');}}],
+ spots:[
+  {id:'window',name:'the window',words:['window','river','tide'],shape:[26,36,44,36],look:"Through the window you can see the river. Twice a day the tide comes up it the wrong way."},
+  {id:'quills',name:'Nukumi’s quillwork',words:['quillwork','quills','quill','quill box','box','birchbark','bark'],shape:[22,104,54,30],look:"Nukumi’s quillwork: birchbark, quills, and a box she has started.",use:"Nukumi is down by the river. If you want to learn quillwork properly, she is the one to ask."},
+  {id:'room2',name:'the other room',words:['other room','room','second room','bedroom'],shape:[84,58,26,70],look:"The other room. It is exactly as full as this one."},
+  {id:'stove',name:'the stove',words:['stove','fire','pipe'],shape:[148,6,26,130],look:"The stove. Nukumi says she has seen worse, and that at least nobody will be cold.",use:"You warm your hands. So does everybody, all day."},
+  {id:'pot',name:'the pot',words:['pot','big pot','kettle','soup'],shape:[151,94,20,14],look:"The big pot. It has to be big."},
+  {id:'table',name:'the table',words:['table','cups','bench'],shape:[186,102,66,32],look:"One table, and fourteen people. You eat in turns."},
+  {id:'coats',name:'the coats and boots',words:['coats','coat','boots','pegs'],shape:[292,60,28,76],look:"Coats on the pegs, and boots beneath. Some of the boots came from the relief workers in Halifax."},
+  {id:'bedding',name:'the bedding',words:['bedding','bed','beds','blankets','blanket','rolls'],shape:[8,160,94,30],look:"Bedding for fourteen, rolled up for the day: your family, two other families from the cove, and Nukumi."},
+  {id:'bedding2',name:'the blankets',words:['relief blankets','other bedding','more blankets'],shape:[224,160,92,30],look:"More bedding. Some of these blankets were handed out by the relief workers, after the Explosion. They are the warmest things anybody here owns."},
+  {id:'door',name:'the door',words:['door','doorway','outside','out','exit'],shape:[258,56,34,72],at:[275,142],face:'up',look:"The door. Outside, the river is doing something.",use(){enterRoom('river',53,138,'down');return null;}}
+ ]
+};
+ROOMS.millhome={
+ tone:'warm',scale:[126,.9,188,1.08],
+ desc:"The house at Millbrook. You share it with the cousins. From the door and the window you can see the road.",
+ walk:[[[8,188],[8,136],[312,136],[312,188]],[[124,124],[146,124],[146,138],[124,138]]],
+ block:[[[8,158],[102,158],[102,190],[8,190]],[[220,158],[316,158],[316,190],[220,190]]],
+ light:{tint:'#e6dcc8',glow:[[135,112,22,'#fff4c8',.13]]},
+ bg(){const r=rng(2618);
+  plankWall(0,0,W,122,'#7c6a54',11);R('#3e3024',0,0,W,6);R('#4a3a2a',0,118,W,4);plankFloor(122,'#8a7052','#7c6448',160,34);
+  // Papa's corner: hornbeam and yellow birch, roughed out for sticks
+  for(let k=0;k<5;k++)hstick(24+k*9,134,48-k*3,4-k,k%2?'#d8c090':'#c9a870');
+  R('#3a2c20',68,123,32,11);for(let k=0;k<3;k++){R('#b89c6c',69,124+k*3,30,2);ell('#d8c8a0',99,125+k*3,1.5,1.2);}speck('#e9dcb4',16,134,92,5,36,r);
+  // the door onto the road
+  doorView(123,['#c4d8e4','#4f7a44','#9a8660','#8a7a58','#6a9442']);
+  // the window, and the road to Truro
+  pane(168,40,40,30,'#5a4632',(x,y,w,h)=>{R('#c4d8e4',x,y,w,12);R('#4f7a44',x,y+9,w,5);R('#6a9442',x,y+14,w,5);R('#9a8660',x,y+19,w,6);R('#6a9442',x,y+25,w,h-25);});
+  // the table, with the lamp
+  R('#6e5238',160,112,56,4);R('#8a6a48',160,112,56,1);R('#4a3624',163,116,3,18);R('#4a3624',210,116,3,18);R('#c8a040',166,106,5,6);R('#6a6a72',166,105,5,1);R('#e8f0f0',167,99,3,6);R('#e8e4d8',186,108,4,4);R('#e8e4d8',194,108,4,4);R('#d8d2c0',202,108,4,4);
+  // the stove
+  R('#2a2a30',240,6,5,60);R('#4a4a54',241,6,1,60);stove(232,133);R('#2a2a30',234,103,7,4);ell('#2a2a30',237,102,4,3);
+  // Mama's corner: good ash, in splints, and baskets for the table by the road
+  for(const x of[272,294]){R('#3a2a1c',x-1,60,2,3);ell('#d8c8a0',x,76,7,10);ell('#c2b088',x,76,5.5,8);ell('#7c6a54',x,76,3.5,6);}
+  basket(262,134,18,13,'#c9a66b','#e2c58c',0);basket(284,134,14,10,'#b8935a','#d8b878',4);basket(300,134,12,9,'#d8b878','#c9a66b',0);basket(266,120,12,8,'#d8b878','#c9a66b',0);
+  // beds: your family's, and the cousins'
+  R('#4a3624',8,158,94,4);R('#3a2a1c',99,162,3,28);R('#8a8478',8,162,91,28);R('#5c5850',8,169,91,2);R('#5c5850',8,180,91,2);ell('#e8e4d8',20,165,9,4);
+  R('#4a3624',220,158,96,4);R('#3a2a1c',220,162,3,28);R('#7c7a76',223,162,93,28);R('#4c4a48',223,169,93,2);R('#4c4a48',223,180,93,2);ell('#e8e4d8',304,165,9,4);
+ },
+ dyn(t){fireDyn(t,238,114);},
+ exits:[{zone:[124,122,22,6],door:true,go(){enterRoom('mill',59,143,'down');}}],
+ spots:[
+  {id:'sticks',name:'Papa’s corner',words:['sticks','stick','hockey sticks','wood','hornbeam','birch','yellow birch','billets','papa’s corner','papas corner','shavings'],shape:[14,84,90,52],look:"Papa’s corner: hornbeam and yellow birch, roughed out for sticks. His arm has healed crooked but strong.",use:"You leave Papa’s wood where Papa put it."},
+  {id:'window',name:'the window',words:['window','road','truro'],shape:[164,36,48,38],look:"The road to Truro runs right past the door. People drive by all day."},
+  {id:'table',name:'the table',words:['table','lamp','cups'],shape:[160,98,56,36],look:"The table. Your family and the cousins fit around it, if nobody minds an elbow."},
+  {id:'stove',name:'the stove',words:['stove','fire','pipe','kettle'],shape:[230,6,26,130],look:"The stove, and the kettle on it.",use:"You warm your hands."},
+  {id:'splints',name:'the ash splints',words:['splints','ash splints','ash','coils','coil'],shape:[262,60,42,30],look:"Ash splints, coiled and waiting. Mama has found good ash here."},
+  {id:'baskets',name:'the baskets',words:['baskets','basket'],shape:[260,110,54,26],look:"Baskets, ready for a table by the road.",use:"Mama knows exactly how many there are."},
+  {id:'bed',name:'the beds',words:['bed','beds','blankets','blanket','my bed'],shape:[8,158,94,32],look:"Your family’s bed. It is strange to hear Kepe’kek voices so far from the water, but at night this house is full of them.",use:"It is the middle of the day."},
+  {id:'bed2',name:'the cousins’ bed',words:['cousins bed','cousins’ bed','other bed'],shape:[220,158,96,32],look:"The cousins’ bed. They came to Millbrook first, and made room."},
+  {id:'door',name:'the door',words:['door','doorway','outside','out','exit'],shape:[118,56,34,72],at:[135,142],face:'up',look:"The door. The road is right there.",use(){enterRoom('mill',59,143,'down');return null;}}
+ ]
+};
+// Sipekne'katik: walk up into the door of Nukumi's house. (The hand on the house still offers the quillwork choice.)
+ROOMS.river.walk.push([[47,129],[59,129],[59,136],[47,136]]);
+const sipOpen=()=>S.scene==='sip'&&!S.f.fin;
+const agnesIn=()=>{enterRoom('agneshome',275,142,'down');if(!S.f.agSeen){S.f.agSeen=1;say(val(ROOMS.agneshome.desc));}return null;};
+ROOMS.river.exits=(ROOMS.river.exits||[]).concat([{zone:[47,127,12,5],door:true,when:sipOpen,go(){agnesIn();}}]);
+// Millbrook: walk up into the door of the house
+ROOMS.mill.walk.push([[53,133],[65,133],[65,141],[53,141]]);
+const millOpen=()=>S.scene==='mill'&&!S.f.fin;
+const millIn=()=>{enterRoom('millhome',135,142,'down');if(!S.f.mhSeen){S.f.mhSeen=1;say(val(ROOMS.millhome.desc));}return null;};
+ROOMS.mill.exits=(ROOMS.mill.exits||[]).concat([{zone:[53,131,12,5],door:true,when:millOpen,go(){millIn();}}]);
+{const h=ROOMS.mill.spots.find(s=>s.id==='house');h.at=[59,144];h.face='up';h.use=function(){return millOpen()?millIn():undefined;};}
+// typed commands, for every building
+const INDOOR={home:['yard',69,143],wik:['yard',160,123],school7:['schoolyard',242,145],joehome:['fishers',247,141],agneshome:['river',53,138],millhome:['mill',59,143]};
+sys(['go outside','go out','leave','leave house','leave the house','exit','leave wikuom','leave the wikuom','leave school','leave the school'],()=>{const d=room&&INDOOR[room.id];return d?void enterRoom(d[0],d[1],d[2],'down'):say("You are outside already.");});
+sys(['go inside','go in','enter house','enter the house','go into the house','go in the house','go home','enter'],()=>{if(!room)return;if(INDOOR[room.id])return say("You are inside already.");
+ if(room.id==='yard'&&JUL())return goHome();if(room.id==='fishers'&&joeOpen())return joeIn();if(room.id==='river'&&sipOpen())return agnesIn();if(room.id==='mill'&&millOpen())return millIn();return say("Not from here.");});
+
 // ===== a chickadee that comes to your hand (taming with food) =====
 // Mark asked for animals the player can tame with food, so that they get an animal companion.
 // What this does, and why it is this small:
