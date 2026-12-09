@@ -480,7 +480,7 @@ function updHero(dt){
  hero.moving=!!(hero.path.length||moved);hero.frame=hero.moving?Math.floor(hero.dist/5)%4:0;
 }
 function afterStep(){if(!room)return;if(swimStep())return;if(locked())return;if(mAt(hero.x,hero.y)===3&&(hero.keyDir||hero.trapTarget)){const t=(room.traps||[]).find(t=>inPoly(t.poly,hero.x,hero.y));if(t){cancelWalk();hero.keyDir=null;t.fn();return;}}
- for(const ex of room.exits||[])if(hitShape(ex.zone,hero.x,hero.y)){cancelWalk();hero.keyDir=null;const left=ex.zone[0]<160,r=ex.go();if(typeof r==='string'){hero.x=left?ex.zone[0]+ex.zone[2]+3:ex.zone[0]-3;hero.dir=left?'right':'left';say(r);}return;}}
+ for(const ex of room.exits||[])if((!ex.when||ex.when())&&hitShape(ex.zone,hero.x,hero.y)){cancelWalk();hero.keyDir=null;const left=ex.zone[0]<160,r=ex.go();if(typeof r==='string'){hero.x=left?ex.zone[0]+ex.zone[2]+3:ex.zone[0]-3;hero.dir=left?'right':'left';say(r);}return;}}
 
 // ---------- hotspots and actions ----------
 const ME={id:'me',name:'yourself',words:['me','myself','self','yourself','lizzie','you'],when:()=>!hero.hidden,shape:()=>{const k=scaleAt(hero.y);return[hero.x-7*k,hero.y-34*k,14*k,34*k];},
@@ -609,7 +609,7 @@ function render(){
   if(mode==='play'&&!hero.hidden)L.push({y:hero.y,d:drawHero});
   L.sort((a,b)=>a.y-b.y);for(const a of L){g=ctx;a.d();}
   g=ctx;if(r.over)r.over(tNow);if(mode==='play'&&r.hud&&!msgCur){g=ctx;r.hud(tNow);}
-  if(mode==='play'&&!hero.hidden&&!locked()&&!msgCur)for(const ex of r.exits||[]){if(ex.open&&!ex.open())continue;const left=ex.zone[0]<160,b=Math.floor(tNow*2.5)%2,x=left?2+b:W-3-b,y=ex.zone[1]+Math.round(ex.zone[3]*.5),d=left?1:-1;poly('#1a1420',[[x-d,y],[x+8*d,y-8],[x+8*d,y+8]]);poly('#ffe27a',[[x+d,y],[x+6*d,y-5],[x+6*d,y+5]]);}
+  if(mode==='play'&&!hero.hidden&&!locked()&&!msgCur)for(const ex of r.exits||[]){if(ex.door||(ex.open&&!ex.open()))continue;const left=ex.zone[0]<160,b=Math.floor(tNow*2.5)%2,x=left?2+b:W-3-b,y=ex.zone[1]+Math.round(ex.zone[3]*.5),d=left?1:-1;poly('#1a1420',[[x-d,y],[x+8*d,y-8],[x+8*d,y+8]]);poly('#ffe27a',[[x+d,y],[x+6*d,y-5],[x+6*d,y+5]]);}
   const li=val(r.light);if(li){if(li.tint){ctx.globalCompositeOperation='multiply';ctx.fillStyle=li.tint;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';}if(li.glow)for(const q of li.glow)glow(q[0],q[1],q[2]*(1+.06*Math.sin(tNow*9+q[0])),q[3],q[4]);}
   const sn=val(r.snow);if(sn)drawSnow(tNow,sn,r.wind);
   ctx.restore();
@@ -1774,6 +1774,7 @@ julTalk('mama',[
  {q:"Where did the money tin go?",when:()=>!has('tin'),a:()=>talk('mama',"Find the money tin first, Lizzie. Your brother had it last.")},
  {q:"I have the tin. I will count it now.",when:()=>has('tin')&&!S.f.counted,a:()=>countTin()},
  {q:()=>S.f.dMarket?"How did we do at the market?":"Can I come to the market with you?",a:()=>S.f.dMarket?talk('mama',"You did well at the market. Go and see who else needs you."):trip(2,'market','dMarket','mama',"The baskets are ready for Saturday. I could use someone who counts fast.")},
+ {q:"May I look inside the neighbours’ wikuom?",when:()=>S.f.wikTried&&!S.f.wikOK,a:async()=>{await talk('mama',"You asked first. Good. They are down at the shore, and I will tell them you asked. Go on. Touch nothing, and leave it the way you found it.");S.f.wikOK=1;}},
  {q:"May I borrow your awl?",when:()=>!has('awl'),a:async()=>{await talk('mama',"Bring it back with a point on it.");addItem('awl');}},
  {q:"Could I have a little fat from the pot?",when:()=>count('fat')<1,a:async()=>{await talk('mama',"For canoe pitch? One spoonful. Not two.");addItem('fat');}},
  {q:"I will be back, Mama.",end:1}]);
@@ -2209,6 +2210,220 @@ chat('step','joe',at('spr19'),[
  {q:"When does Uncle Frank get here?",a:sp('joe',"Thursday. He said Thursday. What day is it now? Still Wednesday?")},
  {q:"It is still Wednesday, Grandpa.",end:1}]);
 
+// ===== inside Lizzie's house: a building you enter by walking into its door =====
+// Mark: "make the structures so that characters can enter them by walking into them." This is the first one.
+// What the inside is based on:
+//  - No photograph or description of the inside of a house at Kepe'kek (Turtle Grove) was found. So this is a plain
+//    one-room Nova Scotia house of the time (plank walls and floor, a cook stove, a table, beds), and it holds
+//    only things that the story itself says this family owns: the iron stove, the frying pan, the kettle, blankets
+//    and winter coats, Mama's ash splints, quills and quill boxes, finished baskets, Papa's hockey sticks.
+//  - Nothing was added to make it "look Mi'kmaw". What makes it this family's home is their work.
+//  - It opens in the July scenes. In the other seasons the door keeps the job the story gives it.
+ROOMS.home={
+ tone:'play',scale:[126,.9,188,1.08],
+ desc:"Inside your house. One room, one stove, two beds, and everything your family owns. It is dark and cool after the yard.",
+ walk:[[[8,188],[8,136],[312,136],[312,188]],[[250,124],[272,124],[272,138],[250,138]]],
+ block:[[[230,162],[320,162],[320,190],[230,190]]],
+ light:{tint:'#e2d8c6',glow:[[261,112,24,'#fff4c8',.14]]},
+ bg(){
+  plankWall(0,0,W,122,'#7a6650',11);R('#3e3024',0,0,W,6);R('#4a3a2a',0,118,W,4);
+  plankFloor(122,'#8a7050','#7c6446',160,34);
+  // the open door, and the yard beyond it
+  R('#3a2a1c',246,56,30,72);R('#bfe0f4',249,59,24,26);R('#8fa6b6',249,83,24,2);R('#4f86b8',249,85,24,9);R('#cdbb8c',249,94,24,2);R('#6f9a52',249,96,24,32);poly('#9a8660',[[255,128],[267,128],[263,100],[259,100]]);
+  R('#5e4630',276,58,10,70);R('#4a3624',276,58,1,70);R('#7a5e42',285,58,1,70);R('#c8a040',278,94,2,2);
+  poly('rgba(255,244,200,.22)',[[249,128],[273,128],[288,162],[236,162]]);
+  // the big bed
+  R('#4a3624',12,92,5,42);R('#4a3624',74,104,4,30);R('#3a2a1c',17,130,57,3);R('#d8d2c0',17,108,57,6);ell('#e8e4d8',27,107,8,4);
+  R('#7c7a76',17,112,57,18);R('#4c4a48',17,117,57,2);R('#4c4a48',17,124,57,2);R('#6a6864',17,129,57,1);
+  // the iron stove: the kettle and the frying pan on top, the wood box beside it
+  R('#2a2a30',100,6,5,60);R('#4a4a54',101,6,1,60);stove(92,133);
+  R('#2a2a30',94,103,7,4);ell('#2a2a30',97,102,4,3);P('#4a4a54',96,100);R('#2a2a30',101,103,2,1);R('#1c1c22',105,105,9,2);R('#1c1c22',114,105,5,1);
+  crate(120,134,16,10,'#7a5e40');R('#c9b48a',121,121,7,3);R('#a89068',127,119,7,2);R('#8a7454',123,118,6,2);
+  // the window, with the Narrows outside
+  pane(150,40,40,30,'#5a4632',(x,y,w,h)=>{R('#bfe0f4',x,y,w,16);R('#8fa6b6',x,y+15,w,3);R('#4f86b8',x,y+18,w,h-18);});
+  // the table: the lamp, a quill box half made, and the quills
+  R('#6e5238',140,112,64,4);R('#8a6a48',140,112,64,1);R('#4a3624',143,116,3,18);R('#4a3624',198,116,3,18);
+  R('#5e4630',152,125,12,3);R('#4a3624',154,128,2,8);R('#4a3624',160,128,2,8);R('#5e4630',178,125,12,3);R('#4a3624',180,128,2,8);R('#4a3624',186,128,2,8);
+  R('#c8a040',146,106,5,6);R('#6a6a72',146,105,5,1);R('#e8f0f0',147,99,3,6);quillbox(166,112,14);
+  ell('#b8a888',191,110,5,2);R('#f4f0e6',189,105,1,5);R('#f4f0e6',191,104,1,6);R('#f4f0e6',193,106,1,4);
+  // the shelf, the coil of ash splints on its peg, and finished baskets
+  R('#4a3624',208,66,32,2);R('#e8e4d8',211,61,4,5);R('#e8e4d8',217,61,4,5);R('#b89a5a',224,58,6,8);R('#d8d2c0',233,63,5,3);
+  R('#3a2a1c',222,76,2,3);ell('#d8c8a0',223,92,7,10);ell('#c2b088',223,92,5.5,8);ell('#7a6650',223,92,3.5,6);
+  basket(205,134,16,12,'#c9a66b','#e2c58c',0);basket(224,134,12,9,'#b8935a','#d8b878',4);basket(208,122,10,7,'#d8b878','#c9a66b',0);
+  // winter coats on their pegs, and Papa's finished hockey sticks in the corner
+  R('#3a2a1c',291,62,24,2);poly('#4a4038',[[293,64],[301,64],[302,98],[292,98]]);poly('#5c4a36',[[304,64],[312,64],[313,94],[303,94]]);
+  hstick(300,134,46,5,'#d8c090');hstick(306,134,44,3,'#c9b080');hstick(312,134,42,1,'#d8c090');
+  // your bed and Johnny's, nearest the door
+  R('#4a3624',230,162,90,4);R('#3a2a1c',230,166,3,24);R('#8a8478',233,166,87,24);R('#5c5850',233,172,87,2);R('#5c5850',233,181,87,2);ell('#e8e4d8',306,168,9,4);
+ },
+ exits:[{zone:[250,122,22,6],door:true,go(){enterRoom('yard',69,143,'down');}}],
+ spots:[
+  {id:'bed',name:'the big bed',words:['big bed','blankets','blanket','pillow','mama’s bed','mamas bed'],shape:[12,92,66,42],look:"The big bed. The blankets are folded the way Mama likes them, which is not the way you fold them.",use:"It is the middle of the day."},
+  {id:'stove',name:'the iron stove',words:['stove','iron stove','pipe','stovepipe'],shape:[90,6,26,130],look:"The iron stove. In July it mostly sulks. In January it is the most important member of the family.",use:"It is not lit. Nobody wants it lit."},
+  {id:'kettle',name:'the kettle',words:['kettle'],shape:[92,98,10,9],look:"The kettle. Mama says a new one can wait another winter."},
+  {id:'pan',name:'the frying pan',words:['pan','frying pan'],shape:[104,102,16,6],look:"The frying pan. Every piece of Four Cents this family has eaten came out of it."},
+  {id:'woodbox',name:'the wood box',words:['wood','wood box','box','firewood','kindling'],shape:[118,116,20,20],look:"The wood box. Filling it is Johnny’s job. It is not full."},
+  {id:'window',name:'the window',words:['window','narrows','harbour','halifax'],shape:[146,36,48,38],look:"Through the window: the Narrows, and Halifax on the other side."},
+  {id:'table',name:'the table',words:['table','stools','stool'],shape:[140,108,64,28],look:"The table. Supper, mending and quillwork all happen here. So do most of the arguments."},
+  {id:'lamp',name:'the lamp',words:['lamp','light'],shape:[144,98,9,15],look:"The lamp. Trimmed and filled, and not needed until dark."},
+  {id:'quillbox',name:'the quill box',words:['quill box','quillbox','quills','quill','quillwork'],shape:[164,102,34,11],look:"One of Mama’s quill boxes, half made, and the quills beside it. You are not to touch the quills. You have been told more than once.",use:"You have been told more than once."},
+  {id:'shelf',name:'the shelf',words:['shelf','cups','plates','tea'],shape:[206,56,36,12],look:"Cups, plates and the tea."},
+  {id:'splints',name:'the ash splints',words:['splints','ash splints','ash','coil'],shape:[214,76,18,28],look:"Ash splints, coiled and waiting. A winter’s work starts here.",use:"They are Mama’s, and they are counted."},
+  {id:'baskets',name:'the baskets',words:['baskets','basket'],shape:[203,112,36,24],look:"Finished baskets, stacked and waiting for market day.",use:"Mama has them stacked just so. You leave them stacked just so."},
+  {id:'coats',name:'the winter coats',words:['coats','coat','winter coats','pegs'],shape:[290,60,26,40],look:"Winter coats on their pegs, waiting for a season that nobody misses in July."},
+  {id:'sticks',name:'Papa’s hockey sticks',words:['sticks','hockey sticks','stick','hockey stick'],shape:[294,100,24,36],look:"Papa’s finished hockey sticks, waiting for the trip to Starr.",use:"Those are sold already, more or less. You leave them be."},
+  {id:'mybed',name:'your bed',words:['bed','my bed','your bed','cot','johnny’s bed','johnnys bed'],shape:[230,160,90,30],look:"Your bed, and Johnny’s. He kicks.",use:"It is the middle of the day."},
+  {id:'door',name:'the door',words:['door','doorway','outside','out','yard','exit'],shape:[246,56,40,72],at:[261,142],face:'up',look:"The door. The yard is very bright after the dark in here.",use(){enterRoom('yard',69,143,'down');return null;}}
+ ]
+};
+// the yard: walk up into the doorway to go in (July). Tapping the door with the hand does the same.
+ROOMS.yard.walk.push([[62,132],[76,132],[76,139],[62,139]]);
+const goHome=()=>{enterRoom('home',261,142,'down');return null;};
+ROOMS.yard.exits.push({zone:[62,131,14,5],door:true,when:()=>JUL(),go(){goHome();}});
+{const d=ROOMS.yard.spots.find(s=>s.id==='door'),du=d.use,dl=d.look;d.use=function(){return JUL()?goHome():du.call(this);};d.look=()=>JUL()?"The door. It is dark and cool inside. You could walk right in.":val(dl);}
+sys(['go inside','go in','enter house','enter the house','go into the house','go in the house','go home','enter'],()=>room&&room.id==='yard'&&JUL()?goHome():say(room&&room.id==='home'?"You are inside already.":"Not from here."));
+sys(['go outside','go out','leave','leave house','leave the house','exit'],()=>room&&room.id==='home'?void enterRoom('yard',69,143,'down'):say("You are outside already."));
+
+// ===== inside the neighbours' wikuom: the second building you enter by walking into its door =====
+// What the inside is based on:
+//  - The live story's own game "Build the wikuom", which was written from the Nova Scotia Museum information sheet
+//    "The Mi'kmaq", Mi'kmaw Spirit ("Mi'kmaw daily life: shelter and implements"), the Museum's photographs of Mike
+//    Martin building a wigwam (1979), F. Jungen ("The Mi'kmaq wigwam") and the Jesuit Relations, vol. 3.
+//    From it: five spruce poles lashed at the top with split spruce root; a moosewood hoop below the top, with shorter
+//    poles tied to it; birchbark on like shingles, sewn with spruce root; a large hide over the doorway; a fireplace
+//    of rocks in the centre; fir twigs on the floor with woven mats and furs over them; bundles at the foot of the
+//    poles all around the edge; the top left open for the smoke, with a bark collar for bad weather.
+//    The look-at lines below use that game's own sentences wherever they can.
+//  - Added for 1916, and not from a source about this place: wool blankets and an iron kettle.
+//  - Not shown, on purpose: who sits or sleeps where. That is a custom, and nothing is made up about it here.
+//  - The adventure already said this is a neighbour's home, and that Lizzie does not walk into other people's homes
+//    without being asked. That stays. She has to ask first, and Mama answers for the neighbours.
+const WIK_AX=160,WIK_AY=6,wikHW=y=>220*(y-WIK_AY)/122;   // the inside of the cone: half its width at each height
+const wikHands="Mama said to touch nothing. You touch nothing.";
+ROOMS.wik={
+ tone:'play',scale:[126,.9,188,1.08],
+ desc:"Inside the neighbours’ wikuom. It is bigger than it looks from outside, and it smells of fir and of smoke.",
+ walk:[[[8,188],[8,152],[104,152],[104,138],[250,138],[250,152],[312,152],[312,188]],[[214,124],[238,124],[238,140],[214,140]]],
+ block:[[[134,154],[186,154],[186,171],[134,171]]],
+ light:{tint:'#d6c8b0',glow:[[226,112,20,'#fff4c8',.12]]},
+ bg(){const r=rng(1604),AX=WIK_AX,AY=WIK_AY,HW=wikHW;
+  // Seen from inside, the birchbark is all around you. It goes on like shingles: each row overlaps the row below.
+  // The rows curve up toward the sides, and they are darker with smoke toward the top.
+  const YS=[131,108,86,64,44,26,10],KS=[-5,9,19,29,37,43,47],CS=['#c9b690','#bfab86','#b09c78','#9c8a6a','#85755a','#6a5c44'];
+  const seam=(i,x)=>YS[i]-KS[i]*Math.pow((x-160)/160,2);
+  R('#5c5040',0,0,W,136);
+  for(let x=0;x<W;x++)for(let i=0;i<6;i++){const yb=Math.round(seam(i,x)),yt=Math.max(0,Math.round(seam(i+1,x)));if(yb<=yt)continue;R(CS[i],x,yt,1,yb-yt);R(shade(CS[i],.66),x,yb-1,1,1);R(shade(CS[i],1.1),x,yt,1,1);}
+  for(let k=0;k<330;k++){const x=Math.floor(r()*W),y=4+Math.floor(r()*124);let b=5;for(let i=0;i<6;i++)if(y<seam(i,x)&&y>=seam(i+1,x)){b=i;break;}R(shade(CS[b],.8),x,y,2+Math.floor(r()*3),1);}
+  // the top is left open, so the smoke can get out
+  poly('#cfe4f2',[[152,0],[168,0],[165,11],[155,11]]);
+  // the moosewood hoop, just below the top
+  ell('#4a3624',AX,25,45,12);ell('#6a5c44',AX,23.5,42.5,10.5);
+  // shorter poles, tied to the hoop all the way around, then the long poles, lashed together at the top
+  for(const[bx,by]of[[-34,108],[6,130],[36,132],[100,131],[130,131],[190,131],[220,131],[284,132],[314,130],[354,108]]){const f=.17;line('#5a4330',AX+(bx-AX)*f,AY+(by-AY)*f,bx,by);}
+  for(const[bx,by]of[[62,132],[160,131],[258,132],[-70,92],[390,92]]){const tx=AX-(bx-AX)*.06,ty=AY-(by-AY)*.06;line('#3a2a1c',tx,ty,bx,by);line('#6a5238',tx+1,ty,bx+1,by);}
+  R('#b8955e',156,4,9,3);R('#8a6c40',156,7,9,1);
+  // the floor: fir twigs, and bare earth around the fire
+  ell('#33503a',160,130,210,10);R('#33503a',0,130,W,H-130);
+  speck('#4f7a50',0,124,W,66,1000,r);speck('#27402c',0,124,W,66,800,r);for(let k=0;k<140;k++)R('#5f8a5c',Math.floor(r()*W),126+Math.floor(r()*62),3,1);
+  ell('#7a6448',160,163,42,14);speck('#8a7454',120,150,80,26,120,r);speck('#6a5438',120,150,80,26,90,r);
+  // the door: a large hide hangs over it. Today it is tied back.
+  poly('#bfe0f4',[[223,84],[231,84],[234,100],[220,100]]);poly('#4f86b8',[[220,100],[234,100],[235,106],[219,106]]);poly('#6f9a52',[[219,106],[235,106],[240,128],[212,128]]);poly('#9a8660',[[223,128],[231,128],[229,110],[226,110]]);
+  line('#3a2a1c',222,82,211,129);line('#3a2a1c',232,82,241,129);
+  poly('#7a5a3c',[[232,82],[245,86],[251,127],[241,129]]);poly('#5e442c',[[241,88],[245,86],[251,127],[247,128]]);R('#b8955e',238,96,6,1);
+  poly('rgba(255,244,200,.16)',[[212,129],[240,129],[254,158],[198,158]]);
+  // the bundles, at the foot of the poles all around the edge
+  ell('#8a7454',116,128,9,6);R('#5e4630',115,122,2,3);ell('#9a8262',112,127,4,3);
+  basket(127,134,14,10,'#c9a66b','#e2c58c',0);
+  R('#3a2a1c',149,123,16,11);R('#e2d5b6',150,124,14,9);R('#b8955e',150,124,14,1);for(let k=0;k<6;k++)R('#7a6a58',151+Math.floor(r()*11),126+Math.floor(r()*6),2,1);
+  ell('#6e5038',178,129,10,5);ell('#8a6a4c',176,128,6,3);R('#b8955e',183,125,1,8);
+  basket(192,134,12,9,'#b8935a','#d8b878',4);
+  // places to sleep: woven mats over the fir twigs, with a fur and wool blankets
+  poly('#c9b070',[[16,134],[98,132],[102,150],[12,152]]);for(let x=20;x<98;x+=6)line('#a8904e',x,134,x-2,151);for(let y=137;y<151;y+=5)line('#b89c5a',14,y,100,y-2);
+  R('#7c7a76',24,128,34,8);R('#4c4a48',24,131,34,1);R('#9a9894',24,128,34,1);ell('#5a4030',78,139,16,6);ell('#6e5038',76,138,11,4);
+  poly('#c9b070',[[254,132],[306,134],[310,152],[250,150]]);for(let x=258;x<306;x+=6)line('#a8904e',x,133,x+2,151);for(let y=137;y<151;y+=5)line('#b89c5a',252,y-1,308,y+1);
+  R('#8a8478',268,128,34,8);R('#5c5850',268,131,34,1);R('#a8a296',268,128,34,1);
+  // the fireplace of rocks in the centre, and the kettle beside it
+  for(let k=0;k<14;k++){const a=k/14*Math.PI*2;ell(k%3?'#8a8882':'#6e6c68',160+Math.cos(a)*22,163+Math.sin(a)*7.5,4.4,2.8);ell('#a8a6a0',160+Math.cos(a)*22-1,162.4+Math.sin(a)*7.5,2,1);}
+  ell('#9a948a',160,163,16,5);ell('#b4aea4',157,162,8,2.4);line('#2a2018',149,161,170,165);line('#2a2018',152,166,168,160);P('#e05818',159,163);P('#f07a20',163,162);
+  ell('#1c1c22',198,160,7,5);R('#1c1c22',192,154,12,2);R('#3a3a44',192,154,12,1);R('#1c1c22',204,156,4,1);for(let i=0;i<=10;i++)P('#3a3a44',193+i,153-Math.round(Math.sin(i/10*Math.PI)*5));
+ },
+ dyn(t){for(let i=0;i<9;i++){const u=((t*.16+i/9)%1),y=158-u*150,x=160+Math.sin(t*.9+i*2.1)*(2+u*5);R('rgba(226,224,218,'+(0.20*(1-u)).toFixed(2)+')',Math.round(x),Math.round(y),2,2);}P(Math.floor(t*3)%2?'#f07a20':'#e05818',159,163);},
+ exits:[{zone:[214,122,24,6],door:true,go(){enterRoom('yard',160,123,'down');}}],
+ spots:[
+  {id:'bark',name:'the birchbark',words:['bark','birchbark','wall','walls','sheets','rows'],shape:[0,14,320,108],look:"The birchbark goes on like shingles, starting at the bottom. Each row overlaps the row below, so the rain runs off. It is sewn on with spruce root.",use:wikHands},
+  {id:'poles',name:'the poles',words:['poles','pole','spruce poles','frame'],shape:[154,14,12,106],look:"Five long spruce poles, lashed together at the top with split spruce root, and spread out at the bottom.",use:wikHands},
+  {id:'hoop',name:'the hoop',words:['hoop','moosewood','moosewood hoop','shorter poles'],shape:[112,26,96,13],look:"A hoop of moosewood, tied just below the top, braces the poles. Shorter poles, tied to the hoop all the way around, hold up the birchbark."},
+  {id:'top',name:'the top of the wikuom',words:['top','smoke hole','hole','sky','smoke','collar'],shape:[146,0,28,16],look:"The top is left open, so the smoke can get out. A separate bark collar covers it in bad weather."},
+  {id:'floor',name:'the floor',words:['floor','fir','fir twigs','twigs','ground'],shape:[0,172,320,18],look:"Fir twigs line the floor. They make a springy place to sleep, and the whole wikuom smells of them."},
+  {id:'mats',name:'the woven mats',words:['mats','mat','woven mats','woven mat','bed','beds','sleeping place'],shape:[12,130,92,22],look:"Woven mats go over the fir twigs. This is where the family sleeps.",use:wikHands},
+  {id:'mats2',name:'the woven mat',words:['other mat','other bed'],shape:[250,130,62,22],look:"Another woven mat over the fir twigs, with a wool blanket folded at its head.",use:wikHands},
+  {id:'fur',name:'the fur',words:['fur','furs','hide','pelt'],shape:[62,132,34,14],look:"Animal furs go over the fir twigs too.",use:wikHands},
+  {id:'blankets',name:'the wool blankets',words:['blankets','blanket','wool blankets'],shape:[22,126,38,11],look:"Wool blankets, folded for the day.",use:wikHands},
+  {id:'bundles',name:'the bundles',words:['bundles','bundle','baskets','basket','things','belongings'],shape:[104,118,102,18],look:"The family’s bundles go at the foot of the poles, all around the edge. You look. You do not poke.",use:wikHands},
+  {id:'barkbox',name:'the birchbark box',words:['box','birchbark box','bark box'],shape:[148,122,18,13],look:"A birchbark box. Bark covers the wikuom, and it is made into bowls and boxes too.",use:wikHands},
+  {id:'hearth',name:'the fireplace',words:['fire','fireplace','hearth','rocks','stones','ashes','embers'],shape:[134,152,52,20],look:"A fireplace of rocks in the centre gives heat and light. Today it is only keeping itself warm.",use:"You leave the fire alone. It is not your fire."},
+  {id:'kettle',name:'the kettle',words:['kettle','pot'],shape:[190,150,20,16],look:"An iron kettle, close to the fire.",use:wikHands},
+  {id:'door',name:'the doorway',words:['door','doorway','hide door','flap','outside','out','yard','exit'],shape:[208,80,46,50],at:[226,143],face:'up',look:"A large hide hangs over the doorway. Today it is tied back, to let the summer in.",use(){enterRoom('yard',160,123,'down');return null;}}
+ ]
+};
+HERE['room:wik']=['wikuom'];   // the story's own game about building one fits here
+// the yard: walk up into the wikuom's door (July). The first time, Lizzie has to ask.
+ROOMS.yard.walk.push([[155,113],[165,113],[165,121],[155,121]]);
+const wikIn=()=>{enterRoom('wik',226,143,'down');if(!S.f.wikSeen){S.f.wikSeen=1;say(val(ROOMS.wik.desc));}return null;};
+const wikAsk=()=>{S.f.wikTried=1;return"You do not walk into other people’s homes without being asked. Nukumi Agnes would hear about it by supper.\n\nYou could ask, though.";};
+ROOMS.yard.exits.push({zone:[155,112,10,5],door:true,when:()=>JUL(),go(){if(S.f.wikOK)return void wikIn();hero.y=123;hero.ly=123;hero.dir='down';holdP=null;for(const k in KEYS)delete KEYS[k];say(wikAsk());}});
+{const w=ROOMS.yard.spots.find(s=>s.id==='wikuom'),wu=w.use;w.use=function(){return!JUL()?val(wu):S.f.wikOK?wikIn():wikAsk();};}
+sys(['enter wikuom','enter the wikuom','go into the wikuom','go in the wikuom','go inside the wikuom','enter wigwam','enter the wigwam','go into the wigwam'],()=>room&&room.id==='yard'&&JUL()?(S.f.wikOK?wikIn():say(wikAsk())):say(room&&room.id==='wik'?"You are inside already.":"Not from here."));
+sys(['go outside','go out','leave','leave house','leave the house','exit','leave wikuom','leave the wikuom'],()=>room&&room.id==='home'?void enterRoom('yard',69,143,'down'):room&&room.id==='wik'?void enterRoom('yard',160,123,'down'):say("You are outside already."));
+
+// ===== inside the school in July: the third building you enter by walking into its door =====
+// What the inside is based on:
+//  - It is the adventure's own classroom from the school scene (story page 14), which already says what the story
+//    says: built in 1912, one room, the lessons all in English. This is the same room in summer: no teacher, no
+//    pupils, no fire in the stove, no snow at the window. Nothing new is claimed about the school.
+//  - The adventure used to say the door was locked in July. It is now unlocked, so that it can be walked into.
+//    That is a change to a made-up detail, not to anything from the story or from a source.
+//  - It opens in the July scenes only. In October and November the door stays shut, as before.
+const benchRow=(xs,y)=>{for(const x of xs){R('#5e4630',x,y,34,4);R('#7a5e42',x,y,34,1);R('#4a3624',x+2,y+4,2,12);R('#4a3624',x+30,y+4,2,12);}};
+ROOMS.school7={
+ tone:'play',scale:[124,.88,188,1.06],
+ desc:"The Turtle Grove school in July: one room, no teacher, and nobody on the benches. It smells of chalk and dust.",
+ walk:[[[8,188],[8,160],[60,160],[60,128],[262,128],[262,160],[312,160],[312,188]],[[70,118],[86,118],[86,130],[70,130]]],
+ light:{tint:'#efe6d2',glow:[[78,100,18,'#fff4c8',.12]]},
+ bg(){ROOMS.school.bg();
+  // summer at the window, in place of the snow
+  const x=20,y=26,w=46,h=42;R('#bfe0f4',x,y,w,h);R('#8fa6b6',x,y+21,w,2);R('#4f86b8',x,y+23,w,8);R('#6f9a52',x,y+31,w,h-31);spruce(x+10,y+h-1,22,'#2e5a3a','#3f7248');R('#e4dcc8',x+Math.floor(w/2)-1,y,2,h);R('#e4dcc8',x,y+Math.floor(h/2)-1,w,2);
+  // no apple on the teacher's desk in July
+  R('#7a5e40',170,96,4,4);
+  // the door, open to the yard, between the window and the blackboard
+  R('#3a2a1c',68,64,20,54);R('#bfe0f4',70,66,16,24);R('#8fa6b6',70,88,16,2);R('#4f86b8',70,90,16,6);R('#6f9a52',70,96,16,22);poly('#9a8660',[[75,118],[82,118],[80,100],[77,100]]);
+  poly('rgba(255,244,200,.2)',[[70,118],[86,118],[98,146],[58,146]]);
+ },
+ props:[
+  {y:150,draw(){benchRow([80,140,200],134);R('#8a6a48',92,130,9,5);R('#2a2a30',93,131,7,3);P('#e8e8dc',94,132);P('#e8e8dc',96,132);P('#e8e8dc',98,132);}},
+  {y:178,draw(){benchRow([80,140],162);}}
+ ],
+ exits:[{zone:[70,117,16,6],door:true,go(){enterRoom('schoolyard',242,145,'down');}}],
+ spots:[
+  {id:'board',name:'the blackboard',words:['blackboard','board','chalk'],shape:[90,20,140,50],look:"The blackboard. One, two, three. Cat. Nobody wiped it in June. Everything on it is in English. Everything in this room is in English.",use:"You pick up the chalk. You put it down again. It is July."},
+  {id:'window',name:'the window',words:['window','outside','cove'],shape:[18,24,50,46],look:"Through the window: the cove, in July. From here you can almost see your own roof."},
+  {id:'map',name:'the map',words:['map','picture','empire'],shape:[244,22,34,26],look:"A map of the Empire, with a good deal of pink on it. Kepe’kek is not marked. Neither is anything else you could walk to."},
+  {id:'stove',name:'the stove',words:['stove','fire'],shape:[278,48,26,74],look:"The school stove, cold until the fall. The big boys bring in the wood. The teacher keeps the matches.",use:"It is cold. It is July. You leave it that way."},
+  {id:'desk',name:'the teacher’s desk',words:['desk','teachers desk','teacher’s desk','register','bell','handbell'],shape:[134,94,54,24],look:"The teacher’s desk: a register and a handbell. No apple. It is July.",use:"You do not ring the bell. You think about it for a long time, though."},
+  {id:'desks',name:'the benches',words:['benches','bench','desks','seats','seat'],shape:[76,134,160,46],look:"The benches, empty. In September you will be back on one of them. The lessons are in English. Mi’kmaw is for home.",use:"You sit in your own place for a moment. It is strange with nobody else here."},
+  {id:'slate',name:'the slate',words:['slate','slates'],shape:[90,128,13,9],look:"A slate that somebody forgot in June. It still says 2 AND 1 IS 3.",use:"It is not your slate."},
+  {id:'door',name:'the door',words:['door','doorway','outside','out','yard','exit'],shape:[66,62,24,58],at:[78,134],face:'up',look:"The door, open to the yard.",use(){enterRoom('schoolyard',242,145,'down');return null;}}
+ ]
+};
+HERE['room:school7']=['memory'];   // Word memory, the story's own game of Mi'kmaw words, fits the empty schoolroom
+// the school yard: walk up into the school door (July)
+ROOMS.schoolyard.walk.push([[236,132],[248,132],[248,139],[236,139]]);
+const schoolIn=()=>{enterRoom('school7',78,135,'down');if(!S.f.sch7Seen){S.f.sch7Seen=1;say(val(ROOMS.school7.desc));}return null;};
+ROOMS.schoolyard.exits.push({zone:[236,130,12,5],door:true,when:()=>JUL(),go(){schoolIn();}});
+{const d=ROOMS.schoolyard.spots.find(s=>s.id==='door'),du=d.use,dl=d.look;d.use=function(){return JUL()?schoolIn():val(du);};d.look=()=>JUL()?"The school door. School is out until September, and nobody is sorry. Nobody has locked it, either.":val(dl);}
+sys(['enter school','enter the school','go into the school','go in the school','go inside the school','enter schoolhouse'],()=>room&&room.id==='schoolyard'&&JUL()?schoolIn():say(room&&room.id==='school7'?"You are inside already.":"Not from here."));
+sys(['go outside','go out','leave','leave house','leave the house','exit','leave wikuom','leave the wikuom','leave school','leave the school'],()=>room&&room.id==='home'?void enterRoom('yard',69,143,'down'):room&&room.id==='wik'?void enterRoom('yard',160,123,'down'):room&&room.id==='school7'?void enterRoom('schoolyard',242,145,'down'):say("You are outside already."));
+
 // ================= START-UP =================
 for(const[k,r]of Object.entries(ROOMS))r.id=k;
 PTS.hockey=7;PTS.ending=7;MAXS=Object.values(PTS).reduce((a,b)=>a+b,0);
@@ -2231,7 +2446,7 @@ $('#snd').addEventListener('click',e=>{e.stopPropagation();ac();toggleSound();})
 soundOn=false;sndLabel();if(story.scene&&SCENES[story.scene]&&SCENES[story.scene].chap)playScene(story.scene);
 requestAnimationFrame(loop);
 // hook for automated play-testing
-window.__gp={S:()=>S,frame:()=>frameEl?frameEl.querySelector('iframe').getAttribute('src'):null,here:()=>gamesHere().map(g=>g.k),busy:()=>busy,bird:()=>[Math.round(B.x),Math.round(B.y),B.fly,S.f.pet||null,S.f.tame||0,birdHere()],quiz:()=>{quickQuiz();},pool:()=>quizPool().length,seeAll:()=>{for(const n in ORIG)for(const k of['fact','hnote','note'])if(ORIG[n][k]&&!S.notes.includes(ORIG[n][k]))S.notes.push(ORIG[n][k]);},room:()=>room&&room.id,scene:()=>S.scene,parse:t=>{parse(t);},tap:(x,y)=>onTap(x,y),verb:v=>setVerb(v),hold:id=>{S.item=id;setVerb('item');},msg:()=>msgCur?msgCur.text:null,dlg:()=>dlgOpen?box.textContent:null,
+window.__gp={S:()=>S,put:(x,y)=>{hero.x=x;hero.y=y;hero.lx=x;hero.ly=y;},xy:()=>[Math.round(hero.x),Math.round(hero.y),room.id],frame:()=>frameEl?frameEl.querySelector('iframe').getAttribute('src'):null,here:()=>gamesHere().map(g=>g.k),busy:()=>busy,bird:()=>[Math.round(B.x),Math.round(B.y),B.fly,S.f.pet||null,S.f.tame||0,birdHere()],quiz:()=>{quickQuiz();},pool:()=>quizPool().length,seeAll:()=>{for(const n in ORIG)for(const k of['fact','hnote','note'])if(ORIG[n][k]&&!S.notes.includes(ORIG[n][k]))S.notes.push(ORIG[n][k]);},room:()=>room&&room.id,scene:()=>S.scene,parse:t=>{parse(t);},tap:(x,y)=>onTap(x,y),verb:v=>setVerb(v),hold:id=>{S.item=id;setVerb('item');},msg:()=>msgCur?msgCur.text:null,dlg:()=>dlgOpen?box.textContent:null,
  opts:()=>dlgOpen?[...box.querySelectorAll('button')].map(b=>b.textContent):[],pickOpt:i=>{const b=box.querySelector('[data-a="o'+i+'"]');if(b)b.click();},click:a=>{const b=box.querySelector('[data-a="'+a+'"]');if(b)b.click();},
  dismiss:()=>{shownAt=0;dismiss();},card:()=>{if(cardFin)cardFin(true);},carding:()=>!!cardFin,mini:()=>mini,idle:()=>!locked()&&!hero.path.length&&!msgCur&&!dlgOpen&&!transition&&!cardFin,hero:()=>({x:hero.x,y:hero.y,dir:hero.dir,hidden:hero.hidden}),
  go:id=>goScene(id),setRoom:id=>{room=ROOMS[id];},holding:()=>!!holdP,spr:(w,d,f,p,x)=>sprite(w,d,f,p,x),por:(w,b,o)=>portrait(w,b,o),cast:()=>Object.keys(CAST),winter:v=>{S.f.winter=v;},back:id=>restoreSnap((lsGet('reach')||{})[id]),max:()=>MAXS,rec:()=>[recKey,recOn.length],spot:k=>spotted(k),crit:()=>(room.crit||[]).filter(c=>!c.when||c.when()).map(c=>c.pos(tNow).map(Math.round)),give:(id,n)=>addItem(id,n),count:id=>count(id),boat:()=>!!hero.boat,tide:()=>tide(),swim:()=>!!hero.swim,setf:(k,v)=>{S.f[k]=v;for(const r of Object.values(ROOMS))r.dirty=true;},story:()=>story,audit:()=>{const o={};for(const[k,r]of Object.entries(ROOMS)){try{r.dirty=true;prepRoom(r);}catch(e){o[k]='ERR '+e.message;continue;}if((r.aud||[]).length)o[k]=r.aud.map(b=>b.kind[0]+b.x+','+b.base+':'+b.wet).join(' ');}return o;},pickText:t=>{const b=[...box.querySelectorAll('button')].find(b=>b.textContent.toLowerCase().includes(t.toLowerCase()));if(b)b.click();return !!b;},life:()=>room.spots.filter(s=>s.life).map(s=>({id:s.id,x:Math.round(s.x),y:Math.round(s.y),dir:s.dir,pose:s.pose,step:s.lf&&s.lf.i!==undefined?(s.life[s.lf.i].id||s.lf.i):null,brk:!!(s.lf&&s.lf.brk>0)})),ff:sec=>{for(let i=0;i<sec*40;i++)update(.025);},enter:(id,x,y,d)=>enterRoom(id,x,y,d||'right'),miss:()=>{KID1.n=9;},speed:()=>spdMul,glyphs:()=>Object.keys(GL).join('')};
