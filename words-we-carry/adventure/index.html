@@ -2424,6 +2424,69 @@ ROOMS.schoolyard.exits.push({zone:[236,130,12,5],door:true,when:()=>JUL(),go(){s
 sys(['enter school','enter the school','go into the school','go in the school','go inside the school','enter schoolhouse'],()=>room&&room.id==='schoolyard'&&JUL()?schoolIn():say(room&&room.id==='school7'?"You are inside already.":"Not from here."));
 sys(['go outside','go out','leave','leave house','leave the house','exit','leave wikuom','leave the wikuom','leave school','leave the school'],()=>room&&room.id==='home'?void enterRoom('yard',69,143,'down'):room&&room.id==='wik'?void enterRoom('yard',160,123,'down'):room&&room.id==='school7'?void enterRoom('schoolyard',242,145,'down'):say("You are outside already."));
 
+// ===== a chickadee that comes to your hand (taming with food) =====
+// Mark asked for animals the player can tame with food, so that they get an animal companion.
+// What this does, and why it is this small:
+//  - Only the chickadee can be tamed. The story's own animal note says chickadees "come close to camps and houses",
+//    and a chickadee really will take fat or seeds from a hand that holds still. The bear, the eagle, the owl and
+//    the rest are wild animals. The adventure says so plainly, and nobody can feed them.
+//  - It is an everyday thing that any patient child can do. Nothing here says that Lizzie has a special bond with
+//    animals. That idea is a stereotype about Indigenous people, and it is kept out on purpose.
+//  - The bird stays a wild bird. It keeps Lizzie company outdoors, and stays away from the scenes that are quiet
+//    on purpose (the land talks, November 1917, December 6, the relief hall, the cove in 1918, the flu).
+const FOODS=new Set(['fat']);
+const PETROOMS=['yard','cove','schoolyard','lake','river','mill','fishers','step'];
+const PETSCENES=new Set(['jul','ret','cran','lake','sip','mill','fish18','spr19']);
+const PERCH=[112,80];
+const B={x:PERCH[0],y:PERCH[1],fly:false,face:1,last:-9,goal:null};
+const birdHere=()=>!!S&&mode==='play'&&!!room&&(S.f.pet?PETSCENES.has(S.scene)&&PETROOMS.includes(room.id)&&!S.f.fin&&!hero.hidden:room.id==='yard'&&JUL());
+function birdStep(t){
+ const dt=Math.min(.05,Math.max(0,t-B.last)),fresh=t-B.last>.4;B.last=t;let tx=PERCH[0],ty=PERCH[1];
+ if(B.goal){tx=B.goal[0];ty=B.goal[1];}
+ else if(S.f.pet){const k=scaleAt(hero.y),sd=hero.dir==='left'?-1:1;
+  if(hero.moving||hero.swim){tx=hero.x-sd*11;ty=hero.y-34*k;}else{tx=hero.x-sd*5*k;ty=hero.y-20*k;}}
+ const dx=tx-B.x,dy=ty-B.y,d=Math.hypot(dx,dy);
+ if(fresh||d>150){B.x=tx;B.y=ty;B.fly=false;}
+ else if(d>1.2){const st=Math.min(d,(60+d*3)*dt);B.x+=dx/d*st;B.y+=dy/d*st;B.fly=true;if(Math.abs(dx)>.5)B.face=dx>0?1:-1;}
+ else{B.x=tx;B.y=ty;B.fly=false;if(S.f.pet&&!B.goal)B.face=hero.dir==='left'?-1:1;}
+ return[B.x,B.y+(B.fly?Math.sin(t*9)*1.5:0)];
+}
+function drawChick(x,y,t){x=Math.round(x);y=Math.round(y);const d=B.face<0?-1:1,f=B.fly&&Math.floor(t*14)%2,hop=!B.fly&&Math.floor(t*1.3)%9===0?1:0;y-=hop;
+ R('#8a909a',x-3,y-3,6,3);R('#efe2c4',x-2,y-1,4,2);                       // grey back, buff belly
+ R('#1a1420',x+(d>0?1:-4),y-5,3,2);R('#f4f0e6',x+(d>0?1:-4),y-3,3,1);     // black cap, white cheek
+ P('#1a1420',x+(d>0?2:-3),y-2);P('#3a3028',x+(d>0?4:-5),y-4);             // bib, beak
+ R('#6a707a',x+(d>0?-5:3),y-2,2,1);                                       // tail
+ if(B.fly)R('#6a707a',x-2,y-(f?6:2),4,f?3:1);else{P('#3a3028',x-1,y+1);P('#3a3028',x+1,y+1);}
+}
+const BCRIT={get z(){return S.f.pet?hero.y+2:113;},when:birdHere,pos:birdStep,draw:(x,y,t)=>drawChick(x,y,t)};
+function feedBird(){return script(async()=>{
+ if(!has('fat'))return say("You have nothing a chickadee would want. They like fat, and seeds.");
+ if(S.f.pet){removeItem('fat',1);return say("It takes the fat as if you owed it, and wipes its beak on your collar.");}
+ const k=scaleAt(hero.y),hand=[hero.x+(hero.dir==='left'?-7:7),hero.y-13*k];
+ try{
+  hero.pose='reach';removeItem('fat',1);await wait(500);
+  B.goal=hand;await waitFor(()=>!B.fly&&Math.hypot(B.x-hand[0],B.y-hand[1])<2.5);
+  if(!S.f.tame){
+   await say("You put a bit of fat on your open hand, hold it out, and stand as still as a fence post.\n\nThe chickadee looks at you with one eye. Then with the other. It comes down, takes the fat, and is gone before you can breathe.");
+   S.f.tame=1;S.f.an_chickadee=1;B.goal=null;hero.pose=null;
+   await say("It is back on its branch, wiping its beak, as if nothing happened.\n\nOne spoonful makes an acquaintance. It may take one more to make a friend.");
+  }else{
+   await say("This time the chickadee lands on your thumb, and stays to eat. Its feet weigh nothing at all.\n\nWhen it is done, it does not go back to the tree. It goes to your shoulder.");
+   S.f.tame=2;S.f.pet='chickadee';S.f.an_chickadee=1;B.goal=null;hero.pose=null;if(!hush)SFX.soft();
+   await say("The chickadee will keep you company now, when you are outdoors.\n\nIt is still a wild bird. It comes and goes as it likes. You do not own it. You only have its good opinion, and a little fat.",ANIM.chickadee[0]+' ('+ANIM.chickadee[1]+')');
+  }
+ }finally{B.goal=null;hero.pose=null;}
+});}
+for(const rid of PETROOMS){const r=ROOMS[rid];if(!r){console.error('tame: no room '+rid);continue;}(r.crit=r.crit||[]).push(BCRIT);
+ r.spots.push({id:'chick',name:'the chickadee',words:['chickadee','jiki’kes','jikikes','little bird','companion','pet','my chickadee'],when:birdHere,shape:()=>[B.x-8,B.y-10,16,14],
+  look(){if(S.f.pet)return "The chickadee. It is not yours, exactly. It is a wild bird that has decided you are worth following.";spotted('chickadee');return say(S.f.tame?"It is watching your hands again. It remembers the fat.":"This one is watching your hands. A chickadee will take a bit of fat from a hand that holds very still.");},
+  use(){if(has('fat'))return feedBird();return S.f.pet?"It hops to your other shoulder. Nobody asked it to.":"You hold out an empty hand. The chickadee is not fooled.";},
+  talk(){return "“Chick-a-dee-dee-dee,” it says. You could not agree more.";},
+  item(id){return FOODS.has(id)?feedBird():"The chickadee is not interested in that.";}});}
+sys(['feed chickadee','feed the chickadee','feed bird','feed the bird','tame chickadee','tame the chickadee','tame bird','tame the bird'],()=>birdHere()?feedBird():say("There is no chickadee close enough to feed."));
+// the other animals are wild animals, and stay that way
+for(const r of Object.values(ROOMS))for(const s of r.spots||[])if((/^an_/.test(s.id)||s.id==='turtle')&&!/chickadee/.test(s.id)&&!s.item)s.item=id=>FOODS.has(id)?"You keep the fat in your bag. That is a wild animal, and it finds its own food. It is better off that way.":undefined;
+
 // ================= START-UP =================
 for(const[k,r]of Object.entries(ROOMS))r.id=k;
 PTS.hockey=7;PTS.ending=7;MAXS=Object.values(PTS).reduce((a,b)=>a+b,0);
