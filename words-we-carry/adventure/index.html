@@ -1258,6 +1258,9 @@ ROOMS.cove={
   const land=COVE.concat([[320,190],[0,190]]),gc=aut?'#8a7a44':grey?'#7a7a52':'#6a9442';poly(gc,land);poly(grey?'#a89c80':'#cdbb8c',COVE.concat(COVE.slice().reverse().map(p=>[p[0],p[1]+4])));
   speck(shade(gc,.82),0,104,W,86,1100,r,land.map(p=>[p[0],p[1]+5]));speck(shade(gc,1.18),0,108,W,82,700,r,land.map(p=>[p[0],p[1]+7]));
   if(aut){speck('#a83a2e',0,140,W,50,520,r,land.map(p=>[p[0],p[1]+16]));speck('#d8503e',0,140,W,50,260,r,land.map(p=>[p[0],p[1]+16]));speck('#6a7a3a',0,136,W,54,400,r,land.map(p=>[p[0],p[1]+12]));}
+  if(v!=='swim'){const vc=aut?'#4a5a30':v==='nov'?'#5e4438':v==='spr18'?'#6a6a3c':'#3f6a3a',vl=aut?'#6a7a3a':v==='nov'?'#7a5a44':v==='spr18'?'#6f9048':'#55863f',VP=land.map(p=>[p[0],Math.max(p[1]+18,146)]);
+   speck(vc,0,146,W,44,aut?260:560,r,VP);speck(vl,0,146,W,44,aut?140:300,r,VP);for(let k=0;k<(aut?40:80);k++){const x=4+Math.floor(r()*306),y=148+Math.floor(r()*40);R(vc,x,y,4+Math.floor(r()*5),1);P(vl,x+1+Math.floor(r()*4),y-1);}
+   if(v==='jul')for(let k=0;k<40;k++)P(k%3?'#f0b8c8':'#f8d8e0',4+Math.floor(r()*310),148+Math.floor(r()*40));}
   for(const[x,y,a,b]of[[246,104,13,7],[272,100,16,9],[300,98,12,7],[224,112,9,5],[290,108,10,5]]){ell('#3e3634',x,y+1,a+1,b+1);ell('#8a7e7a',x,y,a,b);ell('#a49894',x-a*.3,y-b*.35,a*.55,b*.45);}
   leafTree(14,126,44,aut?'#c8782a':'#5a8a3a',r,grey);spruce(36,124,38,'#2e5a3a','#3f7248');
   if(v!=='swim'&&v!=='spr18'){const pth=[[0,160],[90,158],[200,148],[320,138],[320,160],[210,172],[90,180],[0,182]];poly(grey?'#8a7a5c':'#9a8660',pth);speck('#b09a70',0,136,W,50,260,r,pth);speck('#77653f',0,136,W,50,200,r,pth);}
@@ -1686,7 +1689,7 @@ ROOMS.schoolyard={
   const land=[[0,92],[60,88],[120,84],[200,80],[320,76],[320,190],[0,190]];poly(c.g,land);poly(nov?'#a89c80':'#cdbb8c',[[0,92],[60,88],[120,84],[170,81],[170,83],[122,87],[62,92],[0,97]]);
   speck(c.g2,0,80,W,110,1200,r,land.map(p=>[p[0],p[1]+4]));speck(c.g3,0,84,W,106,700,r,land.map(p=>[p[0],p[1]+6]));
   const path=[[0,150],[80,150],[170,142],[214,136],[240,136],[236,150],[150,168],[60,182],[0,184]];poly(nov?'#8a7a5c':'#9a8660',path);speck('#b09a70',0,134,250,52,320,r,path);speck('#77653f',0,134,250,52,260,r,path);
-  wikuom(36,118,30,36,r);house(58,86,34,26,{wall:'#8f8170',roof:'#4a443e',pipe:1},r);R('#3a2c20',70,101,6,11);pane(81,100,5,5,'#d8d2c0',(x,y,w,h)=>R('#4a5c70',x,y,w,h),0);wikuom(112,110,26,32,r);wikuom(150,118,28,34,r);
+  wikuom(28,120,40,48,r);house(52,75,48,37,{wall:'#8f8170',roof:'#4a443e',pipe:1},r);R('#3a2c20',69,95,8,17);R('#5a4228',70,96,6,16);pane(85,94,7,7,'#d8d2c0',(x,y,w,h)=>R('#4a5c70',x,y,w,h),0);wikuom(121,112,34,43,r);wikuom(152,120,38,46,r);
   spruce(6,112,40,'#2e5a3a','#3f7248');birch(304,132,70,c.leaf,r);leafTree(178,104,36,c.leaf||'#000',r,nov);
   R('#2a2a30',262,36,4,16);R('#4a4a54',263,36,1,16);R('#2a2a30',261,35,6,2);clapWall(190,62,104,74,'#d6cebb');poly('#d6cebb',[[186,67],[242,38],[298,67]]);for(let j=41;j<67;j+=3)line('#b8b1a1',242-(j-38)*1.9+1,j,242+(j-38)*1.9-1,j);poly('#4a4038',[[181,69],[242,34],[303,69],[299,70],[242,39],[185,70]]);R('#efe9da',190,67,104,2);R('#8a8478',238,50,8,8);R('#3a3a44',239,51,6,6);
   blueberry(292,184,4,v,r);
@@ -1703,7 +1706,7 @@ ROOMS.schoolyard={
   {id:'sea',name:'the harbour',words:['harbour','harbor','water','sea'],shape:[0,50,320,26],look:"The Narrows, and Halifax on the far side. There are steamers at the piers. The harbour has been full of ships since the war began."},
   {id:'berries',name:'the blueberry bushes',words:['blueberries','blueberry','bushes','berries','bush'],shape:[286,170,34,18],look:()=>({jul:"Blueberry bushes. In July most of the berries are still green.",oct:"The blueberry bushes. The leaves have gone red, and the berries are long gone."})[V()]||"Bare blueberry bushes.",use:()=>V()==='jul'?"You find three ripe ones. They are sour, and you would eat thirty more.":"There is nothing left to pick."},
   {id:'birch',name:'the birch',words:['birch','birch tree','tree','bark'],shape:[298,60,16,74],look:"A white birch. Sheets of birchbark cover the wikuoms, and Nukumi’s quill boxes are made of it."},
-  {id:'village',name:'Kepe’kek',words:['village','houses','kepekek','wikuom','wikuoms','homes'],shape:[14,74,160,46],look:"Kepe’kek. Houses and wikuoms, all along the shore. Families have lived at this cove for generations."},
+  {id:'village',name:'Kepe’kek',words:['village','houses','kepekek','wikuom','wikuoms','homes'],shape:[8,62,166,58],look:"Kepe’kek. Houses and wikuoms, all along the shore. Families have lived at this cove for generations."},
   {id:'school',name:'the school',words:['school','schoolhouse','building','roof'],shape:[184,34,116,104],look:"The Turtle Grove school. It was built in 1912, and it is one room big. The lessons are in English."},
   {id:'door',name:'the school door',words:['door','steps'],shape:[226,90,32,50],at:[242,144],face:'up',look:"The school door.",use:()=>({jul:"Locked. School is out until September. Nobody is sorry.",oct:"Shut. Everyone is down at the cranberry bog today."})[V()]||"Shut. There are no lessons today."},
   {id:'windows',name:'the school windows',words:['window','windows'],shape:[198,88,88,26],look:"You stand on your toes and look in. Desks, a stove and a blackboard. Everything on the blackboard is in English."},
@@ -2210,6 +2213,52 @@ chat('step','joe',at('spr19'),[
  {q:"When does Uncle Frank get here?",a:sp('joe',"Thursday. He said Thursday. What day is it now? Still Wednesday?")},
  {q:"It is still Wednesday, Grandpa.",end:1}]);
 
+// ===== the cove in July: the children now do what the adventure says they are doing (review fix 6) =====
+// Their look-at and talk lines are unchanged. Only the movement is new.
+//  - The boy on the big rock is "working up the nerve to jump". He edges out, peers over, winds up, and thinks
+//    better of it. He never does jump: he is "waiting for the right wave".
+//  - The girl is "skipping stones. Her record is six." She picks up a stone, throws it side-arm, and it skips
+//    two to six times across the water, wherever the tide has put the water.
+//  - The big cousin is "dripping wet and pleased with himself". He drips, shakes himself off, and sits in the sun.
+{const find=id=>ROOMS.cove.spots.find(s=>s.id===id),K1=find('k1'),K2=find('k2'),CZ=find('cousin');
+ const SKIP={t0:-99,pts:[],from:[0,0]},SHAKE={t0:-99};
+ K1.life=[
+  {id:'climb',go:()=>[276,99,22]},
+  {id:'wait',dir:'left',pose:null,t:()=>2+Math.random()*3},
+  {id:'edge',go:()=>[263,97,14]},
+  {id:'peer',dir:'left',pose:'sit',t:()=>1+Math.random()*1.2,brk:'wait'},
+  {id:'up',dir:'left',pose:null,t:.5,brk:'wait'},
+  {id:'ready',dir:'left',pose:'wind',t:()=>.7+Math.random()*.6,brk:'wait',next:()=>Math.random()<.5?'almost':'retreat'},
+  {id:'almost',dir:'left',pose:'reach',t:.35,brk:'wait'},
+  {id:'retreat',go:()=>[276,99,26],next:()=>'wait'}];
+ const skipThrow=s=>{const n=Math.random()<.12?6:2+Math.floor(Math.random()*4),k=scaleAt(s.y),pts=[];let x=s.x+16,gap=15;
+  for(let i=0;i<n;i++){x+=gap;gap*=.72;pts.push([x,Math.min(waterY(Math.min(x,205)),coveY(x))-7-i*4.5]);}
+  SKIP.pts=pts;SKIP.t0=tNow;SKIP.from=[s.x+7*k,s.y-12*k];if(!hush)for(let i=0;i<n;i++)tone(880-i*50,.3+i*.2,.03,'sine',.022,700-i*40);};
+ K2.life=[
+  {id:'home',go:()=>[118,142,26]},
+  {id:'look',dir:'right',pose:null,t:()=>1.2+Math.random()*1.6},
+  {id:'pick',dir:'right',pose:'sit',t:.55,brk:'look'},
+  {id:'wind',dir:'right',pose:'wind',t:.3,brk:'look'},
+  {id:'throw',dir:'right',pose:'reach',t:.3,brk:'look',start(s){skipThrow(s);}},
+  {id:'watch',dir:'right',pose:null,t:()=>1.6+SKIP.pts.length*.22,brk:'look',next:()=>'look'}];
+ CZ.lifeOn=()=>CVV()==='jul';
+ CZ.life=[
+  {id:'stand',dir:'left',pose:null,t:()=>2.5+Math.random()*3},
+  {id:'shake',t:.9,brk:'stand',start(){SHAKE.t0=tNow;},tick(s,p){s.dir=Math.floor(p*8)%2?'right':'left';}},
+  {id:'still',dir:'left',pose:null,t:()=>1.5+Math.random()*2},
+  {id:'sit',dir:'left',pose:'sit',t:()=>4+Math.random()*4,brk:'stand'},
+  {id:'up',dir:'left',pose:null,t:.4,next:()=>'stand'}];
+ // the stone and its skips, on the water
+ const d1=ROOMS.cove.dyn;ROOMS.cove.dyn=function(t){d1.call(this,t);if(!CJ())return;g=ctx;const u=t-SKIP.t0,P0=SKIP.pts;if(!(u>=0&&u<6)||!P0.length)return;
+  const hit=i=>.3+i*.2;
+  for(let i=0;i<P0.length;i++){const a=u-hit(i);if(a<0||a>.6)continue;const w=2+Math.round(a*9),c=a<.3?'#e6f2f8':'#b4d2e4';R(c,Math.round(P0[i][0])-w,Math.round(P0[i][1]),w*2,1);if(a<.15)P('#ffffff',Math.round(P0[i][0]),Math.round(P0[i][1])-1);}
+  if(u<hit(P0.length-1)){let i=0;while(i<P0.length&&u>=hit(i))i++;const A=i?P0[i-1]:SKIP.from,B=P0[i],t0=i?hit(i-1):0,p=(u-t0)/(hit(i)-t0),x=A[0]+(B[0]-A[0])*p,y=A[1]+(B[1]-A[1])*p-Math.sin(p*Math.PI)*(i?3:5);R('#3a3634',Math.round(x),Math.round(y),2,1);}};
+ // the cousin's drips, and the spray when he shakes
+ const drips=()=>{const s=CZ,k=scaleAt(s.y),t=tNow;g=ctx;if(s.pose!=='sit')for(let i=0;i<3;i++){const p=(t*.9+i*.37)%1,x=s.x+[-5,4,-1][i]*k;P('#cfe6f2',Math.round(x),Math.round(s.y-15*k+p*14*k));}
+  const a=t-SHAKE.t0;if(a>=0&&a<.9)for(let i=0;i<10;i++){const an=i/10*Math.PI*2+a*3,d=(5+a*16)*k;P(i%2?'#cfe6f2':'#ffffff',Math.round(s.x+Math.cos(an)*d),Math.round(s.y-14*k+Math.sin(an)*d*.6));}};
+ const a1=ROOMS.cove.actors;ROOMS.cove.actors=function(t){const L=a1?a1.call(this,t):[];if(CJ())L.push({y:CZ.y+.6,d:drips});return L;};
+}
+
 // ===== inside Lizzie's house: a building you enter by walking into its door =====
 // Mark: "make the structures so that characters can enter them by walking into them." This is the first one.
 // What the inside is based on:
@@ -2699,7 +2748,7 @@ $('#snd').addEventListener('click',e=>{e.stopPropagation();ac();toggleSound();})
 soundOn=false;sndLabel();if(story.scene&&SCENES[story.scene]&&SCENES[story.scene].chap)playScene(story.scene);
 requestAnimationFrame(loop);
 // hook for automated play-testing
-window.__gp={S:()=>S,put:(x,y)=>{hero.x=x;hero.y=y;hero.lx=x;hero.ly=y;},xy:()=>[Math.round(hero.x),Math.round(hero.y),room.id],frame:()=>frameEl?frameEl.querySelector('iframe').getAttribute('src'):null,here:()=>gamesHere().map(g=>g.k),busy:()=>busy,bird:()=>[Math.round(B.x),Math.round(B.y),B.fly,S.f.pet||null,S.f.tame||0,birdHere()],quiz:()=>{quickQuiz();},pool:()=>quizPool().length,seeAll:()=>{for(const n in ORIG)for(const k of['fact','hnote','note'])if(ORIG[n][k]&&!S.notes.includes(ORIG[n][k]))S.notes.push(ORIG[n][k]);},room:()=>room&&room.id,scene:()=>S.scene,parse:t=>{parse(t);},tap:(x,y)=>onTap(x,y),verb:v=>setVerb(v),hold:id=>{S.item=id;setVerb('item');},msg:()=>msgCur?msgCur.text:null,dlg:()=>dlgOpen?box.textContent:null,
+window.__gp={S:()=>S,npc:(rm,id)=>{const s=ROOMS[rm].spots.find(x=>x.id===id);return s?[Math.round(s.x),Math.round(s.y),s.dir,s.pose||'',s.lf&&s.lf.i!==undefined?s.life[s.lf.i].id:'-']:null;},put:(x,y)=>{hero.x=x;hero.y=y;hero.lx=x;hero.ly=y;},xy:()=>[Math.round(hero.x),Math.round(hero.y),room.id],frame:()=>frameEl?frameEl.querySelector('iframe').getAttribute('src'):null,here:()=>gamesHere().map(g=>g.k),busy:()=>busy,bird:()=>[Math.round(B.x),Math.round(B.y),B.fly,S.f.pet||null,S.f.tame||0,birdHere()],quiz:()=>{quickQuiz();},pool:()=>quizPool().length,seeAll:()=>{for(const n in ORIG)for(const k of['fact','hnote','note'])if(ORIG[n][k]&&!S.notes.includes(ORIG[n][k]))S.notes.push(ORIG[n][k]);},room:()=>room&&room.id,scene:()=>S.scene,parse:t=>{parse(t);},tap:(x,y)=>onTap(x,y),verb:v=>setVerb(v),hold:id=>{S.item=id;setVerb('item');},msg:()=>msgCur?msgCur.text:null,dlg:()=>dlgOpen?box.textContent:null,
  opts:()=>dlgOpen?[...box.querySelectorAll('button')].map(b=>b.textContent):[],pickOpt:i=>{const b=box.querySelector('[data-a="o'+i+'"]');if(b)b.click();},click:a=>{const b=box.querySelector('[data-a="'+a+'"]');if(b)b.click();},
  dismiss:()=>{shownAt=0;dismiss();},card:()=>{if(cardFin)cardFin(true);},carding:()=>!!cardFin,mini:()=>mini,idle:()=>!locked()&&!hero.path.length&&!msgCur&&!dlgOpen&&!transition&&!cardFin,hero:()=>({x:hero.x,y:hero.y,dir:hero.dir,hidden:hero.hidden}),
  go:id=>goScene(id),setRoom:id=>{room=ROOMS[id];},holding:()=>!!holdP,spr:(w,d,f,p,x)=>sprite(w,d,f,p,x),por:(w,b,o)=>portrait(w,b,o),cast:()=>Object.keys(CAST),winter:v=>{S.f.winter=v;},back:id=>restoreSnap((lsGet('reach')||{})[id]),max:()=>MAXS,rec:()=>[recKey,recOn.length],spot:k=>spotted(k),crit:()=>(room.crit||[]).filter(c=>!c.when||c.when()).map(c=>c.pos(tNow).map(Math.round)),give:(id,n)=>addItem(id,n),count:id=>count(id),boat:()=>!!hero.boat,tide:()=>tide(),swim:()=>!!hero.swim,setf:(k,v)=>{S.f[k]=v;for(const r of Object.values(ROOMS))r.dirty=true;},story:()=>story,audit:()=>{const o={};for(const[k,r]of Object.entries(ROOMS)){try{r.dirty=true;prepRoom(r);}catch(e){o[k]='ERR '+e.message;continue;}if((r.aud||[]).length)o[k]=r.aud.map(b=>b.kind[0]+b.x+','+b.base+':'+b.wet).join(' ');}return o;},pickText:t=>{const b=[...box.querySelectorAll('button')].find(b=>b.textContent.toLowerCase().includes(t.toLowerCase()));if(b)b.click();return !!b;},life:()=>room.spots.filter(s=>s.life).map(s=>({id:s.id,x:Math.round(s.x),y:Math.round(s.y),dir:s.dir,pose:s.pose,step:s.lf&&s.lf.i!==undefined?(s.life[s.lf.i].id||s.lf.i):null,brk:!!(s.lf&&s.lf.brk>0)})),ff:sec=>{for(let i=0;i<sec*40;i++)update(.025);},enter:(id,x,y,d)=>enterRoom(id,x,y,d||'right'),miss:()=>{KID1.n=9;},speed:()=>spdMul,glyphs:()=>Object.keys(GL).join('')};
