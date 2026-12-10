@@ -11319,16 +11319,19 @@ const CHAPTERS29 = {};
 // in artPage, artGuide, kitchenHome, mikmawKitchen and recipePage). It opens in a new tab and is left off printed pages.
 function proposalLine() {
   const DOC = 'https://docs.google.com/document/d/1Q-datCh2jGHzaahQ5dX1s-9ZkXxn3tOg16lqyx89zA8/edit?usp=sharing';
+  // Cultural Project Rubric, added 10 Dec 2026.
+  const RUBRIC = 'https://docs.google.com/document/d/1JcWtrNprOgqelhO3Zn-czMYa6xHtUgyIn7SwX6l3I30/edit?usp=sharing';
   try {
     if (!document.getElementById('propcss')) {
       const st = document.createElement('style'); st.id = 'propcss';
-      st.textContent = '.propline { margin: 0.35rem 0 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--muted); } .proplink { display: inline-block; margin-right: 0.6rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.95rem; text-decoration: none; font-weight: 700; } .proplink:hover, .proplink:focus-visible { border-color: var(--sea); } @media print { .propline { display: none !important; } }';
+      st.textContent = '.propline { margin: 0.35rem 0 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--muted); } .proplink { display: inline-block; margin-right: 0.6rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.95rem; text-decoration: none; font-weight: 700; } .proplink:hover, .proplink:focus-visible { border-color: var(--sea); } .proplink { margin-bottom: 0.4rem; } .propnote { display: block; } @media print { .propline { display: none !important; } }';
       document.head.appendChild(st);
     }
   } catch (e) { /* the link still works without its style */ }
   return el('p', { class: 'propline noprint' }, [
     el('a', { class: 'proplink', href: DOC, target: '_blank', rel: 'noopener', text: '📝 Project proposal sheet (Google Doc)' }),
-    el('span', { text: 'Use it to plan your project.' }),
+    el('a', { class: 'proplink', href: RUBRIC, target: '_blank', rel: 'noopener', text: '✅ Project rubric (Google Doc)' }),
+    el('span', { class: 'propnote', text: 'Use them to plan your project and see how it will be marked.' }),
   ]);
 }
 // ================= NO SIGN-IN, NO LEADERBOARD (3 Dec 2026) =================
