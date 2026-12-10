@@ -991,6 +991,95 @@ function boxIt(room,id,k){const R0=ROOMS[room];if(!R0)return;const s=R0.spots.fi
 function addThing(room,spot,draw,y,first){const R0=ROOMS[room];if(!R0)return;if(!spot.look)spot.look=periodLook(spot.k);
  if(first)R0.spots.unshift(spot);else R0.spots.push(spot);if(draw)(R0.props=R0.props||[]).push({y,when:spot.when,draw});}
 
+// ---------- Quests: the player acts each page out ----------
+// QUEST[n] makes page n something to figure out, instead of words to read. The page opens with its first paragraphs;
+// the rest of its words come out only as the player does the right things, in order (each step can show more of the
+// page, give or take a thing, or say a line). Choices, the way out and the page's notes wait until the steps are done.
+// GATE[n][i] makes one choice wait for something (a thing found, a person asked); its lock line says what is missing.
+// The Hint button grows with each press: a nudge, then where to look, then exactly what to do.
+// Nothing here writes story text: the words that come out are the page's own (ORIG). Lines in `say` are new, and listed
+// for review in the status doc.
+const QUEST={},GATE={};
+const qAuto=()=>{try{return localStorage.getItem('qauto')==='1';}catch(e){return false;}};   // for the path tests only
+const qOn=n=>!!(S&&QUEST[n]&&!S.f.fin&&(S.f['q_'+n]||0)<QUEST[n].steps.length&&S.f['qa_'+n]),
+ qStep=n=>qOn(n)?QUEST[n].steps[S.f['q_'+n]||0]:null,
+ qUnlocked=n=>S.f['qt_'+n]===undefined?99:S.f['qt_'+n];
+function qSpot(id){return spotsHere().find(s=>s.id===id)||null;}
+const qName=id=>{const s=qSpot(id);return s?val(s.name):'that';};
+// extras: actions that work any time on the page, in any order (Q.extra=[{touch|use+on|look|talk, need, say, tell, gain, then, once}])
+async function qExtra(n,x){if(x.once)S.f['qx_'+n+'_'+x.k]=1;if(x.touch||x.use)await reach();if(x.say)await say(val(x.say));if(x.gain&&!has(x.gain))addItem(x.gain);if(x.lose&&has(x.lose))removeItem(x.lose);if(x.then)await x.then();}
+function qExtraFor(n,h,verb,item){const Q=QUEST[n];if(!Q||!Q.extra||!S||S.f.fin)return null;return Q.extra.find((x,i)=>{x.k=i;return(!x.once||!S.f['qx_'+n+'_'+i])&&(!x.need||x.need())&&qMatch(x,h,verb,item);})||null;}
+function qMatch(st,h,verb,item){const id=h&&h.id;if(!id)return false;
+ if(st.talk)return verb==='talk'&&id===st.talk;
+ if(st.look)return verb==='look'&&id===st.look;
+ if(st.use)return verb==='item'&&item===st.use&&id===st.on;
+ if(st.touch)return verb==='use'&&id===st.touch;
+ return false;}
+async function qDo(n,st){const k=(S.f['q_'+n]||0)+1;S.f['q_'+n]=k;S.f['qh_'+n]=0;award('q_'+n+'_'+k);
+ if(st.tell!==undefined)S.f['qt_'+n]=Math.max(qUnlocked(n)===99?-1:qUnlocked(n),st.tell);
+ if(st.touch||st.use)await reach();
+ if(st.say)await say(val(st.say));
+ if(st.tell!==undefined)await upTo(n,st.tell);
+ if(st.gain&&!has(st.gain))addItem(st.gain);
+ if(st.lose&&has(st.lose))removeItem(st.lose);
+ if(st.then)await st.then();
+ if(k>=QUEST[n].steps.length)await qDone(n);}
+async function qDone(n){const Q=QUEST[n],o=ORIG[n];S.f['qt_'+n]=99;S.f['qa_'+n]=0;
+ for(const t of(Q.drop||[]))if(has(t))removeItem(t);
+ if(Q.done){await Q.done();return;}
+ if(!o.c){await rest(n);goPage(o.next);}}
+// questify: replace a page's start with the quest's (the page keeps its room, place card, hint and chapter)
+const qHeld=new Set();
+function qHoldExits(rid){const r=ROOMS[rid];if(!r||qHeld.has(rid))return;qHeld.add(rid);for(const e of(r.exits||[])){const w=e.when;e.when=()=>(!w||w())&&!qOn(PG());}}
+function questify(n,Q){n=String(n);const sc=SCENES[pid(n)];if(!sc)return;QUEST[n]=Q;const s0=sc.start,m0=sc.manual;sc.manual=1;const h0=sc.hint;qHoldExits(sc.room);
+ Q.steps.forEach((st,i)=>{PTS['q_'+n+'_'+(i+1)]=1;});
+ sc.start=async function(){learn('p',n);const au=GAME.auto[n];if(au&&!has(au))addItem(au);award('pg_'+n);
+  S.f['q_'+n]=0;S.f['qh_'+n]=0;S.f['qa_'+n]=1;S.f['qt_'+n]=Q.open===undefined?0:Q.open;
+  for(const t of(Q.give||[]))if(!has(t))addItem(t);
+  if(qAuto()){S.f['qa_'+n]=0;S.f['qt_'+n]=99;sc.manual=m0;try{await s0.call(sc);}finally{sc.manual=1;}return;}   // the page exactly as it was
+  if(Q.start)await Q.start.call(sc);else if((Q.open===undefined?0:Q.open)>=0)await tell(n,0,Q.open===undefined?0:Q.open);
+  if(!qStep(n)&&S.f['qa_'+n])await qDone(n);};
+ sc.hint=()=>{const st=qStep(n);return st?[qHintText(n,st,0)]:val(h0)||[];};}
+function qHintText(n,st,lv){const hs=st.hint||[];if(hs[lv])return val(hs[lv]);
+ const nm=qName(st.talk||st.look||st.on||st.touch);
+ if(lv===0)return st.talk?"Someone here has something to say.":st.look?"Something here is worth a closer look.":st.use?"Something you are carrying could help here.":"Something here needs a hand.";
+ if(lv===1)return st.talk?"Talk to "+nm+".":st.look?"Look closely at "+nm+".":st.use?"Your "+itemName(st.use)+" could help, with "+nm+".":"Try "+nm+".";
+ return st.talk?"Pick the speech bubble, then tap "+nm+".":st.look?"Pick the eye, then tap "+nm+".":st.use?"Tap your "+itemName(st.use)+" in the bar at the bottom, then tap "+nm+".":"Pick the hand, then tap "+nm+".";}
+{const s0=showHint;showHint=function(){const n=PG(),st=qStep(n);if(!st)return s0();unstick();const lv=Math.min(S.f['qh_'+n]||0,2);S.f['qh_'+n]=lv+1;
+  say(qHintText(n,st,lv),lv===2?'Hint (what to do)':lv===1?'Hint (where to look)':'Hint');};}
+// the player's actions: a step done comes first; anything else goes to the room as before
+{const a0=act;act=async function(h,verb,item){if(S&&!S.f.fin&&!busy){const n=PG(),st=qStep(n);if(st&&qMatch(st,h,verb,item)){++actSeq;cancelWalk();return script(()=>qDo(n,st));}
+   const x=qExtraFor(n,h,verb,item);if(x){++actSeq;cancelWalk();return script(()=>qExtra(n,x));}
+   if(st&&QUEST[n].hold&&QUEST[n].hold.includes(h.id)&&verb!=='look'&&verb!=='talk'){++actSeq;cancelWalk();return qWait(n);}}return a0.apply(this,arguments);};
+ const l0=lookAt;lookAt=function(o){if(S&&!S.f.fin&&!busy&&o.kind==='spot'){const n=PG(),st=qStep(n);if(st&&qMatch(st,o.obj,'look')){script(()=>qDo(n,st));return;}
+   const x=qExtraFor(n,o.obj,'look');if(x){script(()=>qExtra(n,x));return;}}return l0.apply(this,arguments);};}
+// while a quest is on, the page's later words, its notes, its choices and the way out all wait
+const qWait=n=>say(pick(["There is something to do here first.","Not yet. Something here still needs doing.","Wait. Look around first: something here needs doing."]),'Not yet');
+{const t0=tell;tell=async function(n,a,b){n=String(n);if(qOn(n)){const u=qUnlocked(n),to=b===undefined?ORIG[n].p.length-1:b;if((a||0)>u)return;return t0(n,a,Math.min(to,u));}return t0(n,a,b);};
+ const f0=facts;facts=async function(n){if(qOn(String(n)))return;return f0(n);};
+ const o0=offer;offer=async function(n,i){n=String(n);if(qOn(n)){await rest(n);return qWait(n),false;}const g=GATE[n]&&GATE[n][i];if(g&&!g.need()){await rest(n);return say(val(g.lock),'Not yet'),false;}return o0(n,i);};
+ const d0=decide;decide=async function(n){n=String(n);if(qOn(n)){await rest(n);return qWait(n),false;}if(!GATE[n])return d0(n);const o=ORIG[n];await rest(n);
+  const i=await choose(o.c.concat(['Not yet']),null,null,'What will you do?');if(!(i>=0&&i<o.c.length))return false;const g=GATE[n][i];if(g&&!g.need())return say(val(g.lock),'Not yet'),false;return take(n,i);};
+ const m0=mustDecide;mustDecide=async function(n){n=String(n);if(qOn(n)){await rest(n);return qWait(n),false;}return m0(n);};
+ const r0=door;door=async function(n){n=String(n);if(qOn(n)){await rest(n);return qWait(n),false;}return r0(n);};
+ const u0=upTo;upTo=async function(n,i){n=String(n);if(qOn(n))i=Math.min(i,qUnlocked(n));return u0(n,i);};
+ let qSkip=0;const g0=goPage;goPage=function(n){const from=PG();if(!qSkip&&from&&qOn(from)&&String(n)!==from){qWait(from);return;}return g0(n);};
+ const tp=window.__told.page;window.__told.page=n=>{qSkip=1;try{tp(n);}finally{qSkip=0;}};}   // tests jump freely
+
+// ---------- A little humour, in everyday moments only ----------
+// When a player tries something that does nothing, the answer can be funny, but never on a serious page: never in a
+// quiet place, never near the deportation, sickness, death, war or the Explosion, and never about anyone's people.
+const GRAVE=/\b(die[sd]?|dying|dead|death|bur(y|ied|ial)|grave|funeral|sick|sickness|fever|smallpox|flu|influenza|cough\w*|wound\w*|hurt|blood|bleed\w*|shot|shots|shoot\w*|kill\w*|drown\w*|burn\w*|explosion|deport\w*|exile|prisoners?|prison|chains|irons|bayonets?|muskets?|guns?|attack\w*|raid|fight\w*|battle|trench\w*|enslaved|slaves?|slavery|cry|cries|crying|tears|weep\w*)\b/i;
+// a storyline can add pages (QCFG.nofun) and words (QCFG.grave: for 1755, the soldiers and the ships) that keep the jokes away
+const QCFG={nofun:[],grave:null,only:null};   // only: if set, jokes only on these pages
+const fun=()=>{if(!S||S.f.fin||quiet())return false;const n=PG();if(!n||!ORIG[n]||QCFG.nofun.includes(n)||(QCFG.only&&!QCFG.only.includes(n)))return false;const txt=ORIG[n].p.join(' ');
+ return !GRAVE.test(txt)&&!(QCFG.grave&&QCFG.grave.test(txt));};
+{const nm=h=>val(h.name)||'that',U=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const use0=DEF.use,talk0=DEF.talk,di0=defItem;
+ DEF.use=h=>fun()?pick(["You give "+nm(h)+" a gentle poke. Nothing happens.",U(nm(h))+" stays exactly where it is. It seems happy there.","If you do that, someone will ask what you think you are doing.","That would only make a mess, and you know who would have to clean it up.","Nothing. Not even a squeak."]):use0(h);
+ DEF.talk=h=>fun()?pick(["You say hello to "+nm(h)+". It does not say hello back.",U(nm(h))+" has nothing to say. It is a very good listener, though.","You talk to "+nm(h)+" for a while. It keeps its opinions to itself."]):talk0(h);
+ defItem=function(id,h){return fun()?pick(["You hold the "+itemName(id)+" up to "+nm(h)+". Neither of them is impressed.","The "+itemName(id)+" and "+nm(h)+" have nothing in common.","That does not work, but it was a brave try."]):di0(id,h);};}
+
 // ===== ÉMILE'S KEEPSAKES (the story's own, with the story's own words) =====
 const KEEP={rope:['rope',['rope','coil']],compass:['compass',['compass']],medal:['Mémère’s medal',['medal']],rosin:['fiddle rosin',['rosin']],
  quilt:['Maman’s wool quilt',['quilt']],acflag:['Odile’s little flag',['flag','little flag']],dictionary:['pocket dictionary',['dictionary']],
@@ -2299,6 +2388,89 @@ page(783,{chap:'5. November 11, 1918',room:'wharf',at:[120,160,'right'],setup:ci
 ENDBG[805]=['cherisy'];ENDBG[809]=['vimy'];
 ENDBG[800]=['emend'];ENDBG[807]=['emend'];ENDBG[815]=['brookwoods'];ENDBG[819]=['starrf'];
 for(const n of[801,802,803,808,811,812,813,814,816,817,818,820,821,822])ENDBG[n]=['emend'];
+
+// ===== ÉMILE'S QUESTS: what the player has to figure out on each page (see b07_quest.js) =====
+// Émile's story has the most room for a smile: home, the training camps, the college, the mill. The funny answers in the
+// kit are on in the warm places on pages with no grave words (b07_quest.js), and a few light lines of my own are on
+// light steps (listed in the status doc). None on the war, the flu, the Explosion, or any death.
+// Also no jokes on these pages, whatever the words: No. 2 Construction Company (725, 728), Africville and the Explosion
+// (730, 891, 893), Winslow's words (892), the Armistice in Belgium (768), Noel Paul (785), New France's crews (784).
+QCFG.nofun=['725','728','730','891','892','893','768','785','784'];
+
+// ---------- part 1: West Pubnico, the training camps, Christmas ----------
+// 701. On the wharf with Papa: haul a trap, then read the new poster. Then the three choices, as before.
+questify(701,{open:0,steps:[
+ {touch:'traps',tell:1,say:"You haul up a trap. The lobster inside waves a claw at you, as if this is all your fault.",hint:["Papa has traps to pull. Give him a hand.","The lobster traps."]},
+ {look:'poster',tell:4,hint:["There is something new in the window of the store.","Look at the poster."]}]});
+// 702. Papa's answer: help him rebait a trap while he thinks; then his answer, and the compass.
+questify(702,{open:0,steps:[
+ {touch:'traps',tell:1,say:"You hand Papa a herring for the trap. It stares at you with one cold eye.",hint:["Papa takes a long time to answer. Keep busy.","Help him rebait a trap: the lobster traps."]},
+ {talk:'papa701',tell:4,hint:["Ask him what he says.","Talk to Papa."]}],
+ done:async()=>{await rest(702);if(!has('compass')){addItem('compass');award('keep_compass');await say(GAME.items.compass.text,GAME.items.compass.name);}goPage(704);}});
+// 711. Learning the English commands, then teaching them to the others.
+questify(711,{open:-1,steps:[
+ {talk:'sergeant710',tell:0,say:"You practise the commands on a tent pole first. It obeys every one.",hint:["Half the men don’t understand the drill. Someone speaks both languages.","The sergeant from Moncton: talk to him."]},
+ {talk:'men710',tell:1,hint:["The men in your tent have a question.","Talk to the men."]},
+ {look:'sergeant710',tell:2,hint:["Someone is watching you explain.","Look at the sergeant."]}]});
+// 715. Laughing with Lucien, then teaching him an Acadian word.
+questify(715,{open:0,steps:[
+ {talk:'lucien714',tell:2,hint:["Now teach him a word from home.","Talk to Lucien."]}]});
+// 716. The boxing match: after the third round, Lucien reaches down.
+questify(716,{open:0,steps:[
+ {talk:'lucien714',tell:2,hint:["You are flat on your back. Lucien is standing over you.","Talk to Lucien."]}]});
+// 719. Christmas on the docks at Saint John: carry the cargo, then the schoolteacher's gift.
+questify(719,{open:-1,steps:[
+ {touch:'cargo',tell:1,say:"A sack of flour wins the first round. You win the next forty.",hint:["There are ships to unload, holidays or not.","Carry the cargo."]},
+ {talk:'teacher719',tell:2,hint:["A family has asked you to supper. Their son has something for you.","Talk to the schoolteacher."]}],
+ done:async()=>{await rest(719);if(!has('dictionary')){addItem('dictionary');award('keep_dictionary');await say(GAME.items.dictionary.text,GAME.items.dictionary.name);}goPage(720);}});
+
+// ---------- part 2: England, La Joux, the Highlanders, the college ----------
+// 726. The horses Bijou and Pacha, then Monsieur Vuillet.
+questify(726,{open:0,steps:[
+ {touch:'horses',tell:1,say:"Pacha tries to eat your sleeve. Bijou looks embarrassed for him.",hint:["Your two horses need to get to know you.","Bijou and Pacha: give them a pat."]},
+ {talk:'vuillet726',tell:2,hint:["An old carter knows how to talk to horses.","Talk to Monsieur Vuillet."]}]});
+// 728. Sharing the parcel from home with Isaac's crew (for the African Nova Scotian reviewers: the story's own words).
+questify(728,{open:0,steps:[
+ {talk:'isaac725',tell:2,hint:["There are plenty of cookies to go round.","Share them with Isaac: talk to him."]}]});
+// 740. Camp Aldershot: yes, a kilt.
+questify(740,{open:0,steps:[
+ {talk:'basile740',tell:1,say:"Basile takes one look at you in your kilt and has to sit down.",hint:["The quartermaster has given you your new uniform. Basile wants to see it.","Talk to Basile."]}]});
+// 742. The pipes behind the cookhouse: Sergeant MacLeod, and a song in return.
+questify(742,{open:0,steps:[
+ {talk:'macleod740',tell:2,hint:["Sergeant MacLeod has played you a tune. Give him one back.","Talk to Sergeant MacLeod."]}]});
+// 774. A letter to L'Évangéline.
+questify(774,{open:-1,steps:[
+ {touch:'papers',tell:1,say:"You write it out four times. The fourth one is the best. The third one had a cat’s paw print on it.",hint:["You have something to say to every Acadian who reads the newspaper.","Write your letter: the bound newspapers."]}]});
+
+// ---------- part 3: La Joux in 1918, the Starr factory, conscription ----------
+// 731. A letter to Odile, past the censor.
+questify(731,{open:-1,steps:[
+ {touch:'hut',tell:2,say:"The censor will have to read all about Pacha’s table manners. Serves him right.",hint:["You owe Odile a letter. Write it by candlelight.","Write in the army hut."]}]});
+// 733. Dominion Day: the tug-of-war (then the race or the rest of the day, as before).
+questify(733,{open:0,steps:[
+ {touch:'rope733',tell:1,say:"You dig in your heels and pull with everything you have. So does Isaac’s crew. They have more everything.",hint:["The tug-of-war is about to start. Your crew needs you.","Grab the tug-of-war rope."]},
+ {look:'rope733',tell:2,hint:["Who is cheering?","Look at the rope, and the crowd around it."]}]});
+// 775. The Starr factory: the grinding wheel, the hockey sticks, and Peter (for Adam: the story's own words).
+questify(775,{open:-1,steps:[
+ {touch:'wheel',tell:0,say:"The wheel throws sparks like a blacksmith’s fire. You keep both eyebrows. Just.",hint:["You have a job sharpening skates.","The grinding wheel."]},
+ {look:'sticks',tell:2,hint:["The best hockey sticks are not made in the factory at all.","Look at the hockey sticks."]},
+ {talk:'peter775',tell:3,hint:["Peter has seen your face.","Talk to Peter."]}]});
+// 779. Camp Aldershot again: the other conscripts.
+questify(779,{open:0,steps:[
+ {look:'conscript779',tell:1,hint:["Who else has been called up?","Look at the other conscripts."]}]});
+// 781. Hiding in the woods: build the lean-to, sit by the fire; then Odile comes up the brook (as before).
+questify(781,{open:-1,steps:[
+ {touch:'leanto',tell:0,hint:["You need somewhere to sleep, far back where nobody goes.","Build the lean-to."]},
+ {look:'fire',tell:1,hint:["Night comes. Sit by your little fire and think.","Look at the fire."]}]});
+
+// ---------- part 4: the end of the war, and home ----------
+// 738. The Armistice comes up the mountain road.
+questify(738,{open:0,steps:[
+ {look:'road',tell:1,hint:["Listen! Something is happening down in the village.","Look down the hauling road, toward the village."]}]});
+// 739. Home, March 1919: Mémère, then the snowshoes over the door; then Papa on the step, as before.
+questify(739,{open:0,steps:[
+ {talk:'memere739',tell:1,hint:["Half the village is here. Someone is waiting in her chair.","Talk to Mémère."]},
+ {look:'door',tell:2,hint:["Is everything where you left it?","Look at the door, and what hangs over it."]}]});
 
 // ===== THE STORY'S OWN MINI-GAMES, OPENED ON TOP OF THE ADVENTURE =====
 // Each game opens in a frame at the page where the story itself offers it (the story's own GAME_AT list).
