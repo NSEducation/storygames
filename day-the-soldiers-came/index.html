@@ -16094,6 +16094,63 @@ function proposalLine() {
   st.textContent = '.gtchip, .gtline { display: none !important; }';
   document.head.appendChild(st);
 })();
+// ================= THE FOUR ADVENTURES (10 Dec 2026) =================
+// Mark: turn the stories into adventures as well, beside the stories ("Acadians"). Each character's adventure is its own
+// page, in the folders anne-adventure/, pierre-adventure/, muin-adventure/ and emile-adventure/.
+// 1. The start page shows a tile for each adventure, above "Learn more and make something".
+// 2. So that an adventure can open this story's games: the address day-the-soldiers-came/#games opens the Games page, and
+//    day-the-soldiers-came/#game=coffre (any game's key) opens that game.
+// 3. An adventure shows one game on top of itself, in a frame, so that students never leave it:
+//    day-the-soldiers-came/#game=coffre&embed=1. In a frame, this story's own top bar is hidden and the game's Back button
+//    tells the adventure to close the frame.
+// Nothing else about the story is changed. To take this out, delete this block. (The same block as What the Box Remembers.)
+(() => {
+  const ADV = [
+    ['anne-adventure/', 'Anne’s Adventure', 'Grand-Pré, 1755. Walk through Anne’s story: explore, talk with people and choose'],
+    ['pierre-adventure/', 'Pierre’s Adventure', 'Grand-Pré, 1755. Walk through Pierre’s story: explore, talk with people and choose'],
+    ['muin-adventure/', 'Muin’s Adventure', 'The Gaspereau River, 1755. Walk through Muin’s story: explore, talk with people and choose'],
+    ['emile-adventure/', 'Émile’s Adventure', 'West Pubnico and France, 1916 to 1919. Walk through Émile’s story: explore, talk with people and choose'],
+  ];
+  const addTiles = () => {
+    if (document.querySelector('.hp-adv')) return;
+    const first = document.querySelector('.hp-hero ~ .hp-h');
+    if (!first) return;
+    const tiles = ADV.map(([url, name, text]) => el('button', { class: 'hp-tile hp-adv', type: 'button', onclick: () => { window.location.href = url; } }, [
+      el('span', { class: 'hp-icon', 'aria-hidden': 'true', text: '🕹️' }),
+      el('span', { class: 'hp-tt' }, [el('strong', { text: name }), el('span', { text })]),
+    ]));
+    first.before(el('h2', { class: 'hp-h', text: '🕹️ New: play a story as an adventure' }), el('div', { class: 'hp-grid' }, tiles));
+  };
+  const baseHome = homePage;
+  homePage = function () {
+    const r = baseHome.apply(this, arguments);
+    try { addTiles(); } catch (e) { /* the start page works without the tiles */ }
+    return r;
+  };
+  document.getElementById('home').onclick = homePage;
+  document.getElementById('startBtn').onclick = homePage;
+  try { addTiles(); } catch (e) { /* the start page works without the tiles */ }
+  const openEmbedded = (key) => {
+    if (!document.getElementById('advcss')) document.head.appendChild(el('style', { id: 'advcss', text: 'header.bar { display: none !important; }' }));
+    const back = () => { try { window.parent.postMessage({ wwc: 'gameBack', key }, '*'); } catch (e) { /* the adventure has its own Back button */ } };
+    playGame(key, back);
+    const row = document.querySelector('.row.tight');
+    if (row) Array.from(row.querySelectorAll('button')).forEach((b) => {
+      if (/All games/.test(b.textContent)) b.remove(); else if (/Back/.test(b.textContent)) b.textContent = '← Back to the adventure';
+    });
+  };
+  const openLink = () => {
+    const h = String(location.hash || '');
+    if (h !== '#games' && h.indexOf('#game=') !== 0) return;
+    const parts = h === '#games' ? [''] : h.slice(6).split('&');
+    const key = decodeURIComponent(parts[0]);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the address stays as it is */ }
+    if (key && GAMES[key] && parts.indexOf('embed=1') > 0 && window.parent !== window) openEmbedded(key);
+    else if (key && GAMES[key]) playGame(key); else gamesHub();
+  };
+  try { openLink(); } catch (e) { /* the start page stays */ }
+  window.addEventListener('hashchange', () => { try { openLink(); } catch (e) { /* the page stays */ } });
+})();
 </script>
 </body>
 </html>
