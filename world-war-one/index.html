@@ -10899,7 +10899,7 @@ function artGuide(key) {
       el('h1', { text: `How to make ${name}` }),
       el('div', { class: 'gchips' }, [el('span', { class: 'gchip', text: '⏱️ ' + gd.time }), el('span', { class: 'gchip', text: '👤 ' + gd.who }), el('span', { class: 'gchip', text: '💻 Digital option' })]),
     ])]),
-    proposalLine(),
+    proposalLine('art'),
     el('section', { class: 'fact' }, [el('h2', { class: 'readable', text: '🎯 What you’ll make' }), el('p', { class: 'readable', text: it.idea })]),
     el('section', { class: 'note' }, [
       el('h2', { class: 'readable', text: '🧠 Before you start, think about:' }),
@@ -10950,7 +10950,7 @@ function artPage(back) {
       el('button', { class: 'secondary', type: 'button', text: '🖨️ Print', onclick: () => window.print() }),
     ]),
     el('h1', { text: 'Show Ideas Through Art' }),
-    proposalLine(),
+    proposalLine('art'),
     el('p', { class: 'readable', text: 'Choose one project to show what you learned from the story. Tap any project to open a step-by-step guide with tips. Bring the supplies you need, and be ready to explain your work.' }),
     el('section', { class: 'note' }, [
       el('h2', { class: 'readable', text: 'When you share your project, explain:' }),
@@ -11223,7 +11223,7 @@ function mikmawKitchen() {
     ]),
     el('div', { class: 'kpic' }, [(() => { const d = el('div'); d.innerHTML = MIKMAW_SVG; return d.firstChild; })()]),
     el('h1', { text: 'The Kitchen' }),
-    proposalLine(),
+    proposalLine('food'),
     el('p', { class: 'readable', text: 'During the First World War, food was a weapon too. Families in Canada were asked to save butter, eggs, sugar, meat and wheat, so that more could be shipped to the soldiers and the Allies. At the front, soldiers lived on tinned beef, hard biscuits, jam and tea. Here you can cook from both sides of the ocean: recipes from a home kitchen of the time, and meals made from a soldier’s rations.' }),
     el('p', { class: 'readable', text: 'War cake was often baked to mail overseas, because it kept for weeks. Army biscuits were so hard that soldiers soaked them in tea. Taste both, and think about eating the second one every day.' }),
     el('section', { class: 'content-note' }, [el('p', { class: 'readable', text: 'A note before you cook: these are simple classroom versions written for this game, not family recipes. Many families have their own versions of war cake, sometimes called boiled raisin cake.' })]),
@@ -11348,7 +11348,7 @@ function recipePage(id, back, ver) {
     el('h1', { text: r.fr }),
     el('p', { class: 'where', text: r.sayLine ? `${r.name === r.fr ? '' : r.name + ' · '}${r.sayLine}` : `${r.name} · say it: ${r.say}` }),
     el('p', { class: 'chips' }, [el('span', { text: `⏱ ${r.time}` }), el('span', { text: `🍽 Makes ${r.yields}` }), el('span', { text: heatText }), ...(r.season ? [el('span', { class: 'growchip', text: `🍂 In season: ${r.season}` })] : [])]),
-    proposalLine(),
+    proposalLine('food'),
     ...freeParts(id, back, ver, V),
     el('section', { class: 'fact' }, [el('h2', { class: 'readable', text: 'History bite' }), el('p', { class: 'readable', text: r.story })]),
     ...(herbKeys.length ? [el('section', { class: 'grow' }, [
@@ -12989,28 +12989,40 @@ const ROLES29 = {
 // A link to the "Social Studies Project Proposal", the Google Doc students use to plan an art project or a recipe.
 // It is drawn on Show Ideas Through Art, each how-to guide, the Kitchen pages and each recipe (look for proposalLine()
 // in artPage, artGuide, kitchenHome, mikmawKitchen and recipePage). It opens in a new tab and is left off printed pages.
-function proposalLine() {
+function proposalLine(kind) {
   const DOC = 'https://docs.google.com/document/d/1Q-datCh2jGHzaahQ5dX1s-9ZkXxn3tOg16lqyx89zA8/edit?usp=sharing';
   // Cultural Project Rubric, added 10 Dec 2026.
   const RUBRIC = 'https://docs.google.com/document/d/1JcWtrNprOgqelhO3Zn-czMYa6xHtUgyIn7SwX6l3I30/edit?usp=sharing';
   // Presentation tent card, added 11 Dec 2026.
   const TENT = 'https://docs.google.com/document/d/1_3FBCfn209mV4foEBBTADDMfeSBLBIiTmyZEjpW1SAc/edit?usp=sharing';
-  // History Scavenger Hunt (for students watching presentations), added 11 Dec 2026.
+  // Cultural Learning Walk sheet (was called History Scavenger Hunt; students fill it in while watching presentations), added 11 Dec 2026.
   const HUNT = 'https://docs.google.com/document/d/1H332KpqN0l3beyTqO5_sQd4_jbRlj7Q4/edit?usp=sharing&ouid=108181167705442992204&rtpof=true&sd=true';
   try {
     if (!document.getElementById('propcss')) {
       const st = document.createElement('style'); st.id = 'propcss';
-      st.textContent = '.propline { margin: 0.35rem 0 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--muted); } .proplink { display: inline-block; margin-right: 0.6rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.95rem; text-decoration: none; font-weight: 700; } .proplink:hover, .proplink:focus-visible { border-color: var(--sea); } .proplink { margin-bottom: 0.4rem; } .propnote { display: block; } @media print { .propline { display: none !important; } }';
+      st.textContent = '.propwrap { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-start; margin: 0.35rem 0 1.25rem; } .propwrap .propline { margin: 0; flex: 0 0 min-content; } .propwrap .proplink { white-space: nowrap; font-size: 0.85rem; padding: 0.32rem 0.8rem; } .propwrap .propnote { font-size: 0.85rem; line-height: 1.45; } .propbox { flex: 1 1 12rem; font-size: 0.88rem !important; line-height: 1.45 !important; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); padding: 0.85rem 1.1rem; color: var(--ink); font-size: 0.95rem; line-height: 1.55; } .propbox h3 { margin: 0 0 0.4rem; font-size: 1.05rem; } .propbox p { margin: 0.4rem 0 0; } @media (max-width: 640px) { .propwrap .propline { flex: 1 1 100%; } .propwrap .proplink { white-space: normal; } } @media print { .propwrap { display: none !important; } } .propline { margin: 0.35rem 0 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--muted); } .proplink { display: inline-block; margin-right: 0.6rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.95rem; text-decoration: none; font-weight: 700; } .proplink:hover, .proplink:focus-visible { border-color: var(--sea); } .proplink { margin-bottom: 0.4rem; } .propnote { display: block; } @media print { .propline { display: none !important; } }';
       document.head.appendChild(st);
     }
   } catch (e) { /* the link still works without its style */ }
-  return el('p', { class: 'propline noprint' }, [
+  const links = el('p', { class: 'propline' }, [
     el('a', { class: 'proplink', href: DOC, target: '_blank', rel: 'noopener', text: '📝 Project proposal sheet (Google Doc)' }),
     el('a', { class: 'proplink', href: RUBRIC, target: '_blank', rel: 'noopener', text: '✅ Project rubric (Google Doc)' }),
     el('a', { class: 'proplink', href: TENT, target: '_blank', rel: 'noopener', text: '🏷️ Presentation tent card (Google Doc)' }),
-    el('a', { class: 'proplink', href: HUNT, target: '_blank', rel: 'noopener', text: '🔍 History scavenger hunt (Google Doc)' }),
+    el('a', { class: 'proplink', href: HUNT, target: '_blank', rel: 'noopener', text: '🔍 Cultural Learning Walk (Google Doc)' }),
     el('span', { class: 'propnote', text: 'Use them to plan your project, see how it will be marked, make a name card, and take notes at other presentations.' }),
   ]);
+  // How you will present (added 11 Dec 2026): a box beside the links. kind is 'art' or 'food'.
+  const what = kind === 'food' ? 'recipe' : 'art piece';
+  const box = el('aside', { class: 'propbox' }, [
+    el('h3', { text: '🎤 How you will present' }),
+    el('p', { text: 'You choose how you want to present:' }),
+    el('p', {}, [el('strong', { text: 'Whole class: ' }), document.createTextNode('You present your ' + what + ' once, to the whole class.')]),
+    el('p', {}, [el('strong', { text: 'Small-group carousel: ' }), document.createTextNode('The class is set up as four stations. You present your ' + what + ' at your station, and groups take turns rotating to you. '), el('strong', { text: 'You will present four times' }), document.createTextNode(', once to each group.')]),
+    el('p', {}, [el('strong', { text: 'Learning from others: ' }), document.createTextNode('When you watch other presentations, you will write down what you learn on your '), el('strong', { text: 'Cultural Learning Walk' }), document.createTextNode(' sheet.')]),
+  ].concat(kind === 'food' ? [
+    el('p', {}, [el('strong', { text: 'Sharing your food: ' }), document.createTextNode('You can set up your food at your station for others to try. Please list '), el('strong', { text: 'all' }), document.createTextNode(' the ingredients beside your dish. '), el('strong', { text: 'No nuts, please.' })]),
+  ] : []));
+  return el('div', { class: 'propwrap noprint' }, [links, box]);
 }
 // ================= NO SIGN-IN, NO LEADERBOARD (3 Dec 2026) =================
 // The site is shared with other teachers, and progress is assessed with printed handouts. So nobody signs in,

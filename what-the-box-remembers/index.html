@@ -10016,7 +10016,7 @@ function artGuide(key) {
       el('h1', { text: `How to make ${name}` }),
       el('div', { class: 'gchips' }, [el('span', { class: 'gchip', text: '⏱️ ' + gd.time }), el('span', { class: 'gchip', text: '👤 ' + gd.who }), el('span', { class: 'gchip', text: '💻 Digital option' })]),
     ])]),
-    proposalLine(),
+    proposalLine('art'),
     el('section', { class: 'fact' }, [el('h2', { class: 'readable', text: '🎯 What you’ll make' }), el('p', { class: 'readable', text: it.idea })]),
     el('section', { class: 'note' }, [
       el('h2', { class: 'readable', text: '🧠 Before you start, think about:' }),
@@ -10067,7 +10067,7 @@ function artPage(back) {
       el('button', { class: 'secondary', type: 'button', text: '🖨️ Print', onclick: () => window.print() }),
     ]),
     el('h1', { text: 'Show Ideas Through Art' }),
-    proposalLine(),
+    proposalLine('art'),
     el('p', { class: 'readable', text: 'Choose one project to show what you learned from the story. Tap any project to open a step-by-step guide with tips. Bring the supplies you need, and be ready to explain your work.' }),
     el('section', { class: 'note' }, [
       el('h2', { class: 'readable', text: 'When you share your project, explain:' }),
@@ -10372,7 +10372,7 @@ function kitchenHome() {
     el('div', { class: 'row tight noprint' }, [el('button', { class: 'secondary', type: 'button', text: '🏠 Home', onclick: homePage })]),
     el('div', { class: 'kpic' }, [(() => { const d = el('div'); d.innerHTML = KITCHEN_SVG; return d.firstChild; })()]),
     el('h1', { text: 'The Kitchen' }),
-    proposalLine(),
+    proposalLine('food'),
     el('p', { class: 'readable', text: 'These are dishes that African Nova Scotian cooks and families name as part of their own food tradition. Wendie L. Wilson, a teacher and artist who also designed the African Nova Scotian flag, describes this cooking as a blend: the fish, berries and garden vegetables of this land and sea, cooked with spices and methods carried from Africa, the Caribbean and the southern United States. It is resourceful cooking that wastes nothing. There is also a recipe from Freetown, Sierra Leone, the city the 1792 settlers helped found.' }),
     el('p', { class: 'readable', text: 'The stories behind these dishes come from African Nova Scotian sources, which are listed on the Sources page. The recipes themselves are general versions written for a classroom. They are not any family’s own recipe. For those, look for the cookbook In the Africville Kitchen: The Comforts of Home, published by the Africville Heritage Trust. Money from its sales goes to the Africville Museum’s scholarship fund.' }),
     el('section', { class: 'content-note' }, [el('p', { class: 'readable', text: 'A note before you cook: African Nova Scotians, like everyone else, cook and eat every kind of food. This is a tradition many families are proud of, but no one should assume what an African Nova Scotian classmate or friend eats at home. No single dish is the tradition: it is the whole collection, and every family has its own recipes and its own way. If someone chooses to share how their family makes a dish, that’s a gift! A family recipe shared by a community cook is always better than any recipe in a game.' })]),
@@ -10407,7 +10407,7 @@ function mikmawKitchen() {
     ]),
     el('div', { class: 'kpic' }, [(() => { const d = el('div'); d.innerHTML = MIKMAW_SVG; return d.firstChild; })()]),
     el('h1', { text: 'Mi’kmaw Kitchen' }),
-    proposalLine(),
+    proposalLine('food'),
     el('p', { class: 'readable', text: 'For thousands of years, Mi’kmaw families have lived from the land and water of Mi’kma’ki, moving with the seasons: to the coast in spring and summer for fish, shellfish and berries, and inland in fall and winter to hunt moose and caribou. Mi’kmaw people call the way of taking only what you need, so there is enough for the future, netukulimk.' }),
     el('p', { class: 'readable', text: 'These are foods connected to Mi’kmaw history and culture. Families who make them each have their own way, and the best way to learn is from a Mi’kmaw cook who chooses to share. Your teacher may invite a Mi’kmaw Elder or educator to cook with your class. If so, listen to their stories about these foods.' }),
     el('section', { class: 'content-note' }, [el('p', { class: 'readable', text: 'A note before you cook: Mi’kmaw people today live in cities, towns and communities across Canada and beyond, work at every kind of job, and eat every kind of food, just like everyone else. Don’t assume that a Mi’kmaw classmate, friend or neighbour makes these foods at home, hunts, or knows these recipes, and don’t ask anyone to speak for all Mi’kmaw people. Some families make these foods often, some only for special occasions, and some not at all. These recipes are shared to learn about Mi’kmaw history and culture, which belong to Mi’kmaw people to share in their own ways.' })]),
@@ -10530,7 +10530,7 @@ function recipePage(id, back, ver) {
     el('h1', { text: r.fr }),
     el('p', { class: 'where', text: r.sayLine ? `${r.name === r.fr ? '' : r.name + ' · '}${r.sayLine}` : `${r.name} · say it: ${r.say}` }),
     el('p', { class: 'chips' }, [el('span', { text: `⏱ ${r.time}` }), el('span', { text: `🍽 Makes ${r.yields}` }), el('span', { text: heatText }), ...(r.season ? [el('span', { class: 'growchip', text: `🍂 In season: ${r.season}` })] : [])]),
-    proposalLine(),
+    proposalLine('food'),
     ...freeParts(id, back, ver, V),
     el('section', { class: 'fact' }, [el('h2', { class: 'readable', text: 'History bite' }), el('p', { class: 'readable', text: r.story })]),
     ...(herbKeys.length ? [el('section', { class: 'grow' }, [
@@ -12167,28 +12167,40 @@ const CHAPTERS29 = {};
 // A link to the "Social Studies Project Proposal", the Google Doc students use to plan an art project or a recipe.
 // It is drawn on Show Ideas Through Art, each how-to guide, the Kitchen pages and each recipe (look for proposalLine()
 // in artPage, artGuide, kitchenHome, mikmawKitchen and recipePage). It opens in a new tab and is left off printed pages.
-function proposalLine() {
+function proposalLine(kind) {
   const DOC = 'https://docs.google.com/document/d/1Q-datCh2jGHzaahQ5dX1s-9ZkXxn3tOg16lqyx89zA8/edit?usp=sharing';
   // Cultural Project Rubric, added 10 Dec 2026.
   const RUBRIC = 'https://docs.google.com/document/d/1JcWtrNprOgqelhO3Zn-czMYa6xHtUgyIn7SwX6l3I30/edit?usp=sharing';
   // Presentation tent card, added 11 Dec 2026.
   const TENT = 'https://docs.google.com/document/d/1_3FBCfn209mV4foEBBTADDMfeSBLBIiTmyZEjpW1SAc/edit?usp=sharing';
-  // History Scavenger Hunt (for students watching presentations), added 11 Dec 2026.
+  // Cultural Learning Walk sheet (was called History Scavenger Hunt; students fill it in while watching presentations), added 11 Dec 2026.
   const HUNT = 'https://docs.google.com/document/d/1H332KpqN0l3beyTqO5_sQd4_jbRlj7Q4/edit?usp=sharing&ouid=108181167705442992204&rtpof=true&sd=true';
   try {
     if (!document.getElementById('propcss')) {
       const st = document.createElement('style'); st.id = 'propcss';
-      st.textContent = '.propline { margin: 0.35rem 0 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--muted); } .proplink { display: inline-block; margin-right: 0.6rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.95rem; text-decoration: none; font-weight: 700; } .proplink:hover, .proplink:focus-visible { border-color: var(--sea); } .proplink { margin-bottom: 0.4rem; } .propnote { display: block; } @media print { .propline { display: none !important; } }';
+      st.textContent = '.propwrap { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-start; margin: 0.35rem 0 1.25rem; } .propwrap .propline { margin: 0; flex: 0 0 min-content; } .propwrap .proplink { white-space: nowrap; font-size: 0.85rem; padding: 0.32rem 0.8rem; } .propwrap .propnote { font-size: 0.85rem; line-height: 1.45; } .propbox { flex: 1 1 12rem; font-size: 0.88rem !important; line-height: 1.45 !important; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); padding: 0.85rem 1.1rem; color: var(--ink); font-size: 0.95rem; line-height: 1.55; } .propbox h3 { margin: 0 0 0.4rem; font-size: 1.05rem; } .propbox p { margin: 0.4rem 0 0; } @media (max-width: 640px) { .propwrap .propline { flex: 1 1 100%; } .propwrap .proplink { white-space: normal; } } @media print { .propwrap { display: none !important; } } .propline { margin: 0.35rem 0 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--muted); } .proplink { display: inline-block; margin-right: 0.6rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.95rem; text-decoration: none; font-weight: 700; } .proplink:hover, .proplink:focus-visible { border-color: var(--sea); } .proplink { margin-bottom: 0.4rem; } .propnote { display: block; } @media print { .propline { display: none !important; } }';
       document.head.appendChild(st);
     }
   } catch (e) { /* the link still works without its style */ }
-  return el('p', { class: 'propline noprint' }, [
+  const links = el('p', { class: 'propline' }, [
     el('a', { class: 'proplink', href: DOC, target: '_blank', rel: 'noopener', text: '📝 Project proposal sheet (Google Doc)' }),
     el('a', { class: 'proplink', href: RUBRIC, target: '_blank', rel: 'noopener', text: '✅ Project rubric (Google Doc)' }),
     el('a', { class: 'proplink', href: TENT, target: '_blank', rel: 'noopener', text: '🏷️ Presentation tent card (Google Doc)' }),
-    el('a', { class: 'proplink', href: HUNT, target: '_blank', rel: 'noopener', text: '🔍 History scavenger hunt (Google Doc)' }),
+    el('a', { class: 'proplink', href: HUNT, target: '_blank', rel: 'noopener', text: '🔍 Cultural Learning Walk (Google Doc)' }),
     el('span', { class: 'propnote', text: 'Use them to plan your project, see how it will be marked, make a name card, and take notes at other presentations.' }),
   ]);
+  // How you will present (added 11 Dec 2026): a box beside the links. kind is 'art' or 'food'.
+  const what = kind === 'food' ? 'recipe' : 'art piece';
+  const box = el('aside', { class: 'propbox' }, [
+    el('h3', { text: '🎤 How you will present' }),
+    el('p', { text: 'You choose how you want to present:' }),
+    el('p', {}, [el('strong', { text: 'Whole class: ' }), document.createTextNode('You present your ' + what + ' once, to the whole class.')]),
+    el('p', {}, [el('strong', { text: 'Small-group carousel: ' }), document.createTextNode('The class is set up as four stations. You present your ' + what + ' at your station, and groups take turns rotating to you. '), el('strong', { text: 'You will present four times' }), document.createTextNode(', once to each group.')]),
+    el('p', {}, [el('strong', { text: 'Learning from others: ' }), document.createTextNode('When you watch other presentations, you will write down what you learn on your '), el('strong', { text: 'Cultural Learning Walk' }), document.createTextNode(' sheet.')]),
+  ].concat(kind === 'food' ? [
+    el('p', {}, [el('strong', { text: 'Sharing your food: ' }), document.createTextNode('You can set up your food at your station for others to try. Please list '), el('strong', { text: 'all' }), document.createTextNode(' the ingredients beside your dish. '), el('strong', { text: 'No nuts, please.' })]),
+  ] : []));
+  return el('div', { class: 'propwrap noprint' }, [links, box]);
 }
 // ================= NO SIGN-IN, NO LEADERBOARD (3 Dec 2026) =================
 // The site is shared with other teachers, and progress is assessed with printed handouts. So nobody signs in,
