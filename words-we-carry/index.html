@@ -13727,24 +13727,31 @@ function proposalLine(kind) {
   st.textContent = '.gtchip, .gtline { display: none !important; }';
   document.head.appendChild(st);
 })();
-// ================= LIZZIE'S ADVENTURE (8 Dec 2026) =================
+// ================= THE ADVENTURES (Lizzie's 8 Dec 2026; Chickadee's, Frank's, Theresa's and Muin's 11 Dec 2026) =================
 // Mark: the "New: play a story as an adventure" link belongs here, on this story's start page (it was on
-// the main page for a short time). The adventure is its own page, in the folder adventure/.
-// 1. The start page shows a tile for Lizzie's Adventure, above "Learn more and make something".
+// the main page for a short time). Each adventure is its own page, in its own folder: adventure/ (Lizzie's),
+// chickadee-adventure/, frank-adventure/, theresa-adventure/ and muin-adventure/.
+// 1. The start page shows a tile for each adventure, in the order of the story's times, above "Learn more and make something".
 // 2. So that the adventure can send students to every game on this site: the address
 //    words-we-carry/#games opens the Games page, and words-we-carry/#game=moose (any game's key)
 //    opens that game. Nothing else about the story is changed. To take this out, delete this block.
 (() => {
-  const ADV_URL = 'adventure/';
+  const ADV = [
+    ['chickadee-adventure/', 'Chickadee’s Adventure', 'Mi’kma’ki, about 600 years ago. Walk through Chickadee’s story: explore, talk with her family and choose'],
+    ['frank-adventure/', 'Frank’s Adventure', 'Fisher’s Grant to the front, 1915 to 1919. Walk through Frank’s story: explore, talk with people and choose'],
+    ['adventure/', 'Lizzie’s Adventure', 'Walk through Lizzie’s story: explore, talk with her family, gather, build and choose'],
+    ['theresa-adventure/', 'Theresa’s Adventure', 'Sipekne’katik and Halifax, 1959 to 1964. Walk through Theresa’s story: explore, talk with people and choose'],
+    ['muin-adventure/', 'Muin’s Adventure', 'Dartmouth, today. Walk through Muin’s story: explore, talk with people and choose'],
+  ];
   const addTile = () => {
     if (document.querySelector('.hp-adv')) return;
     const first = document.querySelector('.hp-hero ~ .hp-h');
     if (!first) return;
-    const tile = el('button', { class: 'hp-tile hp-adv', type: 'button', onclick: () => { window.location.href = ADV_URL; } }, [
+    const tiles = ADV.map(([url, name, text]) => el('button', { class: 'hp-tile hp-adv', type: 'button', onclick: () => { window.location.href = url; } }, [
       el('span', { class: 'hp-icon', 'aria-hidden': 'true', text: '🕹️' }),
-      el('span', { class: 'hp-tt' }, [el('strong', { text: 'Lizzie’s Adventure' }), el('span', { text: 'Walk through Lizzie’s story: explore, talk with her family, gather, build and choose' })]),
-    ]);
-    first.before(el('h2', { class: 'hp-h', text: '🕹️ New: play a story as an adventure' }), el('div', { class: 'hp-grid' }, [tile]));
+      el('span', { class: 'hp-tt' }, [el('strong', { text: name }), el('span', { text })]),
+    ]));
+    first.before(el('h2', { class: 'hp-h', text: '🕹️ New: play a story as an adventure' }), el('div', { class: 'hp-grid' }, tiles));
   };
   const baseHome = homePage;
   homePage = function () {
