@@ -1358,6 +1358,7 @@ ROOMS.kitchen={
  walk:[[[8,188],[8,152],[312,152],[312,188]]],
  bg(){const r=rng(505);
   R('#ece2c0',0,0,W,152);R('#d8cca4',0,98,W,2);
+  R('#7a5a3a',100,38,28,114);R('#d8c49a',102,40,24,112);for(let k=0;k<4;k++)R('#ccb88c',104+k*6,40,2,92);R('#b49a6a',102,132,24,20);   // the doorway into Grandma's hall (the table stands in front of it)
   pane(40,30,54,44,'#f4f4f0',(a,b,c,d)=>{vgrad(['#a8c8e0','#dce8f0'],a,b,c,d);R('#6e9a52',a,b+27,c,17);for(const x of[a+9,a+44])spruce(x,b+29,20,'#2e4a34','#3e5e40');});
   R('#f4f4f2',210,96,48,56);R('#e0e0dc',210,96,48,3);R('#3a3a40',214,100,40,2);R('#c8c8c4',214,112,40,26);R('#8a8a90',230,108,8,2);   // the stove
   ell('#26262c',226,95,13,3);R('#26262c',238,94,12,2);if(S&&at(514)){ell('#d8a858',223,94,6,1.6);ell('#c89040',230,95,5,1.4);}   // the old frying pan (Four Cents at 514)
@@ -1368,14 +1369,15 @@ ROOMS.kitchen={
   tChair(92,142);tChair(198,142);
   R('#7a5a3a',0,40,12,112);R('#6a4a2a',2,44,8,104);R('#c8a040',9,96,2,3);   // the door
   R('#b49a6a',0,152,W,38);for(let y=158;y<190;y+=8)R('#a48a5a',0,y,W,1);
-  if(S&&at(511)&&!has('stick')){line('#a8844a',110,46,116,90);R('#a8844a',114,88,7,3);}   // the old hockey stick, on the wall
+  if(S&&at(511)&&!has('stick')){line('#a8844a',110,50,116,96);R('#a8844a',114,94,7,3);R('#5a4630',108,48,6,2);}   // the old hockey stick, on the wall of her hall
  },
  spots:[
   {id:'pan',name:'the frying pan',words:['pan','frying pan','four cents','bread'],shape:[210,88,42,10],look:()=>at(514)?"Her own grandmother made it in this pan.":"The old frying pan.",
    use(){if(at(514))return script(async()=>{if(qOn(514))return say("You turn it.");await rest(514);await offer(514,0);});return say("Not now.");}},
   {id:'sink',name:'the sink',words:['sink','dishes','counter'],shape:[22,90,68,62],look:"The sink.",
    use(){if(at(514))return script(async()=>{await rest(514);await offer(514,1);});return say("Not now.");}},
-  {id:'oldstick',name:'the old hockey stick',words:['old stick','old hockey stick','hockey stick','stick','wall'],when:()=>at(511)&&!has('stick'),shape:[106,44,16,50],look:"An old hockey stick, on the wall.",use(){return script(async()=>{await keep(511);ROOMS.kitchen.dirty=true;});}},
+  {id:'hall',name:'Grandma’s hall',words:['hall','hallway','doorway'],shape:[100,38,28,76],look:"Grandma’s hall."},
+  {id:'oldstick',name:'the old hockey stick',words:['old stick','old hockey stick','hockey stick','stick','wall'],when:()=>at(511)&&!has('stick'),shape:[104,46,20,54],look:"An old hockey stick, on the wall of Grandma’s hall.",use(){return script(async()=>{await keep(511);ROOMS.kitchen.dirty=true;});}},
   {id:'kstove',name:'the stove',words:['stove','oven'],shape:[208,96,52,56],look:"The stove."},
   {id:'ktable',name:'the table',words:['table','chairs'],shape:[94,114,100,14],look:"The table."},
   {id:'kwindow',name:'the window',words:['window','trees'],shape:[34,24,68,56],look:"Trees, outside the window."},
