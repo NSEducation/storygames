@@ -13192,7 +13192,10 @@ function proposalLine(kind) {
       el('span', { class: 'hp-icon', 'aria-hidden': 'true', text: '🕹️' }),
       el('span', { class: 'hp-tt' }, [el('strong', { text: name }), el('span', { text })]),
     ]));
-    first.before(el('h2', { class: 'hp-h', text: '🕹️ New: play a story as an adventure' }), el('div', { class: 'hp-grid' }, tiles));
+    // Mark, 14 Dec 2026: label the adventures as prototypes, not ready for play, included for interest.
+    first.before(el('h2', { class: 'hp-h', text: '🕹️ Prototypes: the story as an adventure' }),
+      el('p', { class: 'hp-proto', style: 'margin: 0 0 0.8rem; padding: 0.5rem 0.8rem; border: 2px dashed currentColor; font-weight: bold;', text: 'These adventures are prototypes and not ready for play. They are included for interest.' }),
+      el('div', { class: 'hp-grid' }, tiles));
   };
   const baseHome = homePage;
   homePage = function () {
