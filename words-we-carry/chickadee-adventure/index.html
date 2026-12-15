@@ -1006,6 +1006,39 @@ function recScene(){const on=soundOn&&!hush&&mode==='play'&&AC&&!mini,pg=on?PG()
    if(o.lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;node.connect(f);node=f;}
    g.gain.value=0;g.gain.setTargetAtTime(Math.min(1,lv*c[1])*.45,AC.currentTime,.5);node.connect(g);g.connect(AC.destination);s.start();recOn.push({s,g});}).catch(()=>{});}}
 
+// ---------- taps and people (15 Dec 2026) ----------
+// 1. A tap goes to a person first; otherwise to the SMALLEST thing under the finger. Before, the thing listed last won, so
+//    a small thing drawn on a big one (an eel in the brook, a letter on the table) could not be tapped, and a hint that
+//    said "tap the eel" could not be followed.
+spotAt=function(x,y){const L=spotsHere();let best=null,ba=Infinity;
+ // the thing the quest's hint points to always takes the tap, even over a person standing in front of it
+ if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);if(ts&&hitShape(ts,x,y))return t;}
+for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
+// 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
+{const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?(val(h.name)||'This person').replace(/^./,c=>c.toUpperCase())+(h.talk?' nods, but says nothing more just now.':' nods to you.'):t0(h);
+ DEF.use=h=>h&&h.who?'Better not. Try talking instead.':u0(h);}
+
+// 3. Talking to a person always gets an answer. Some people's talk reads out the rest of the page; once the page has all
+//    been told, that gave silence, which looked broken. Now, if talking shows nothing at all, the person nods instead.
+let MSGN=0;
+{const p0=pushMsg;pushMsg=function(){MSGN++;return p0.apply(this,arguments);};
+ const a0=act;act=async function(h,verb){const n0=MSGN;const r=await a0.apply(this,arguments);
+  if(verb==='talk'&&h&&h.who){for(let i=0;i<200&&busy;i++)await new Promise(z=>setTimeout(z,30));
+   if(MSGN===n0&&!dlgOpen)await say(h.more?val(h.more):DEF.talk(h));}
+  return r;};}
+
+// ---------- audit hooks for the tests (15 Dec 2026): where a player can tap each thing, and the quest step now ----------
+window.__aud={
+ tapPoint:id=>{const h=spotsHere().find(s=>s.id===id);if(!h)return{why:'not on the page now'};const sh=shapeOf(h);if(!sh)return{why:'no shape'};
+  const [x0,y0,w,hh]=sh;let hit=0,all=0,pt=null;for(let i=1;i<8;i++)for(let j=1;j<8;j++){const x=x0+w*i/8,y=y0+hh*j/8;if(x<0||x>W||y<0||y>H)continue;all++;if(spotAt(x,y)===h){hit++;if(!pt)pt=[x,y];}}
+  if(!all)return{why:'off screen'};if(!pt){const o=spotAt(x0+w/2,y0+hh/2);return{why:'covered by '+(o?o.id:'nothing')};}return{pt,share:Math.round(100*hit/all)};},
+ people:()=>spotsHere().filter(s=>s.who&&s!==ME).map(s=>({id:s.id,name:val(s.name),talk:s.talk===undefined?'none':typeof s.talk})),
+ step:()=>{if(typeof qStep!=='function')return null;const n=PG(),st=qStep(n);return st?{n,k:S.f['q_'+n]||0,of:QUEST[n].steps.length,talk:st.talk,look:st.look,use:st.use,on:st.on,touch:st.touch,hint:qHintText(n,st,2),has:st.use?has(st.use):null}:null;},
+ quests:()=>typeof QUEST==='undefined'?[]:Object.keys(QUEST),
+ pages:()=>Object.keys(ORIG),
+ pg:()=>PG(),
+ still:()=>{try{return !!still();}catch(e){return null;}},
+};
 
 // ---------- Things from the time, to tap and learn about ----------
 // Every word these say comes from the story itself: its picture boxes (HOV) and its word list (GLOSS, or GLALL for
@@ -1068,12 +1101,14 @@ async function qDone(n){const Q=QUEST[n],o=ORIG[n];S.f['qt_'+n]=99;S.f['qa_'+n]=
 // questify: replace a page's start with the quest's (the page keeps its room, place card, hint and chapter)
 const qHeld=new Set();
 function qHoldExits(rid){const r=ROOMS[rid];if(!r||qHeld.has(rid))return;qHeld.add(rid);for(const e of(r.exits||[])){const w=e.when;e.when=()=>(!w||w())&&!qOn(PG());}}
+// a still picture (the player cannot tap anything there) never holds a quest: the page works as in the story (15 Dec 2026)
+const qStill=sc=>{const r=ROOMS[sc.room];if(!r||!r.still)return false;try{return typeof r.still==='function'?!!r.still():true;}catch(e){return false;}};
 function questify(n,Q){n=String(n);const sc=SCENES[pid(n)];if(!sc)return;QUEST[n]=Q;const s0=sc.start,m0=sc.manual;sc.manual=1;const h0=sc.hint;qHoldExits(sc.room);
  Q.steps.forEach((st,i)=>{PTS['q_'+n+'_'+(i+1)]=1;});
  sc.start=async function(){learn('p',n);const au=GAME.auto[n];if(au&&!has(au))addItem(au);award('pg_'+n);
   S.f['q_'+n]=0;S.f['qh_'+n]=0;S.f['qa_'+n]=1;S.f['qt_'+n]=Q.open===undefined?0:Q.open;
   for(const t of(Q.give||[]))if(!has(t))addItem(t);
-  if(qAuto()){S.f['qa_'+n]=0;S.f['qt_'+n]=99;sc.manual=m0;try{await s0.call(sc);}finally{sc.manual=1;}return;}   // the page exactly as it was
+  if(qAuto()||qStill(sc)){S.f['qa_'+n]=0;S.f['qt_'+n]=99;sc.manual=m0;try{await s0.call(sc);}finally{sc.manual=1;}return;}   // the page exactly as it was
   if(Q.start)await Q.start.call(sc);else if((Q.open===undefined?0:Q.open)>=0)await tell(n,0,Q.open===undefined?0:Q.open);
   if(!qStep(n)&&S.f['qa_'+n])await qDone(n);};
  sc.hint=()=>{const st=qStep(n);return st?[qHintText(n,st,0)]:val(h0)||[];};}
@@ -1113,9 +1148,9 @@ const fun=()=>{if(!S||S.f.fin||quiet())return false;const n=PG();if(!n||!ORIG[n]
  return !GRAVE.test(txt)&&!(QCFG.grave&&QCFG.grave.test(txt));};
 {const nm=h=>val(h.name)||'that',U=s=>s.charAt(0).toUpperCase()+s.slice(1);
  const use0=DEF.use,talk0=DEF.talk,di0=defItem;
- DEF.use=h=>fun()?pick(["You give "+nm(h)+" a gentle poke. Nothing happens.",U(nm(h))+" stays exactly where it is. It seems happy there.","If you do that, someone will ask what you think you are doing.","That would only make a mess, and you know who would have to clean it up.","Nothing. Not even a squeak."]):use0(h);
- DEF.talk=h=>fun()?pick(["You say hello to "+nm(h)+". It does not say hello back.",U(nm(h))+" has nothing to say. It is a very good listener, though.","You talk to "+nm(h)+" for a while. It keeps its opinions to itself."]):talk0(h);
- defItem=function(id,h){return fun()?pick(["You hold the "+itemName(id)+" up to "+nm(h)+". Neither of them is impressed.","The "+itemName(id)+" and "+nm(h)+" have nothing in common.","That does not work, but it was a brave try."]):di0(id,h);};}
+ DEF.use=h=>fun()&&!h.who?pick(["You give "+nm(h)+" a gentle poke. Nothing happens.",U(nm(h))+" stays exactly where it is. It seems happy there.","If you do that, someone will ask what you think you are doing.","That would only make a mess, and you know who would have to clean it up.","Nothing. Not even a squeak."]):use0(h);
+ DEF.talk=h=>fun()&&!h.who?pick(["You say hello to "+nm(h)+". It does not say hello back.",U(nm(h))+" has nothing to say. It is a very good listener, though.","You talk to "+nm(h)+" for a while. It keeps its opinions to itself."]):talk0(h);
+ defItem=function(id,h){return fun()&&!(h&&h.who)?pick(["You hold the "+itemName(id)+" up to "+nm(h)+". Neither of them is impressed.","The "+itemName(id)+" and "+nm(h)+" have nothing in common.","That does not work, but it was a brave try."]):di0(id,h);};}
 
 // ===== CHICKADEE'S KEEPSAKES (the story's own, with the story's own words) =====
 const KEEP={berries:['pouch of dried blueberries',['pouch','dried blueberries','pouch of blueberries','dried berries']],shell:['clam shell',['clam shell','shell']],

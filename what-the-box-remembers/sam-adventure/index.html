@@ -994,6 +994,39 @@ function recScene(){const on=soundOn&&!hush&&mode==='play'&&AC&&!mini,pg=on?PG()
    if(o.lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;node.connect(f);node=f;}
    g.gain.value=0;g.gain.setTargetAtTime(Math.min(1,lv*c[1])*.45,AC.currentTime,.5);node.connect(g);g.connect(AC.destination);s.start();recOn.push({s,g});}).catch(()=>{});}}
 
+// ---------- taps and people (15 Dec 2026) ----------
+// 1. A tap goes to a person first; otherwise to the SMALLEST thing under the finger. Before, the thing listed last won, so
+//    a small thing drawn on a big one (an eel in the brook, a letter on the table) could not be tapped, and a hint that
+//    said "tap the eel" could not be followed.
+spotAt=function(x,y){const L=spotsHere();let best=null,ba=Infinity;
+ // the thing the quest's hint points to always takes the tap, even over a person standing in front of it
+ if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);if(ts&&hitShape(ts,x,y))return t;}
+for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
+// 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
+{const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?(val(h.name)||'This person').replace(/^./,c=>c.toUpperCase())+(h.talk?' nods, but says nothing more just now.':' nods to you.'):t0(h);
+ DEF.use=h=>h&&h.who?'Better not. Try talking instead.':u0(h);}
+
+// 3. Talking to a person always gets an answer. Some people's talk reads out the rest of the page; once the page has all
+//    been told, that gave silence, which looked broken. Now, if talking shows nothing at all, the person nods instead.
+let MSGN=0;
+{const p0=pushMsg;pushMsg=function(){MSGN++;return p0.apply(this,arguments);};
+ const a0=act;act=async function(h,verb){const n0=MSGN;const r=await a0.apply(this,arguments);
+  if(verb==='talk'&&h&&h.who){for(let i=0;i<200&&busy;i++)await new Promise(z=>setTimeout(z,30));
+   if(MSGN===n0&&!dlgOpen)await say(h.more?val(h.more):DEF.talk(h));}
+  return r;};}
+
+// ---------- audit hooks for the tests (15 Dec 2026): where a player can tap each thing, and the quest step now ----------
+window.__aud={
+ tapPoint:id=>{const h=spotsHere().find(s=>s.id===id);if(!h)return{why:'not on the page now'};const sh=shapeOf(h);if(!sh)return{why:'no shape'};
+  const [x0,y0,w,hh]=sh;let hit=0,all=0,pt=null;for(let i=1;i<8;i++)for(let j=1;j<8;j++){const x=x0+w*i/8,y=y0+hh*j/8;if(x<0||x>W||y<0||y>H)continue;all++;if(spotAt(x,y)===h){hit++;if(!pt)pt=[x,y];}}
+  if(!all)return{why:'off screen'};if(!pt){const o=spotAt(x0+w/2,y0+hh/2);return{why:'covered by '+(o?o.id:'nothing')};}return{pt,share:Math.round(100*hit/all)};},
+ people:()=>spotsHere().filter(s=>s.who&&s!==ME).map(s=>({id:s.id,name:val(s.name),talk:s.talk===undefined?'none':typeof s.talk})),
+ step:()=>{if(typeof qStep!=='function')return null;const n=PG(),st=qStep(n);return st?{n,k:S.f['q_'+n]||0,of:QUEST[n].steps.length,talk:st.talk,look:st.look,use:st.use,on:st.on,touch:st.touch,hint:qHintText(n,st,2),has:st.use?has(st.use):null}:null;},
+ quests:()=>typeof QUEST==='undefined'?[]:Object.keys(QUEST),
+ pages:()=>Object.keys(ORIG),
+ pg:()=>PG(),
+ still:()=>{try{return !!still();}catch(e){return null;}},
+};
 
 // ===== SAM'S KEEPSAKES =====
 // ---------- things Sam can carry: the story's own keepsakes, with the story's own words ----------
@@ -1111,9 +1144,9 @@ ROOMS.tavern={
    talk(){return script(async()=>{if(untold(1).length){await tell(1,4,6);await facts(1);}await decide(1);});}})),
   per('officer',286,123,'left',null,bxPerson('officer',{words:['officer','british officer','british','redcoat','officers'],sort:-30,noidle:1,look:"British and American officers check every Black person who wants to leave on the British ships.",talk:"He is busy with the line. The clerk is the one to speak to."})),
   per('amofficer',210,123,'right',null,bxPerson('amofficer',{words:['american','american officer'],sort:-30,noidle:1,look:"British and American officers check every Black person who wants to leave on the British ships.",talk:"He is busy with the line. The clerk is the one to speak to."})),
-  per('hannah',134,150,'right',null,bxPerson('hannah',{words:['hannah','sister'],look:"Your older sister, Hannah. She holds your hand so tightly it hurts."})),
-  per('moses',120,160,'right',null,bxPerson('moses',{words:['moses','nephew','boy'],look:"Hannah’s son Moses. He is seven."})),
-  per('phebe',146,162,'right',null,bxPerson('phebe',{words:['phebe','niece','girl'],look:"Hannah’s daughter Phebe. She is four, and she has been coughing all week."})),
+  per('hannah',134,150,'right',null,bxPerson('hannah',{talk:"Hannah reaches for your hand and holds it.",words:['hannah','sister'],look:"Your older sister, Hannah. She holds your hand so tightly it hurts."})),
+  per('moses',120,160,'right',null,bxPerson('moses',{talk:"Moses stays close beside you.",words:['moses','nephew','boy'],look:"Hannah’s son Moses. He is seven."})),
+  per('phebe',146,162,'right',null,bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",words:['phebe','niece','girl'],look:"Hannah’s daughter Phebe. She is four, and she has been coughing all week."})),
   per('bl5',186,142,'right',null,bxPerson('ahead',{name:'the man ahead of you',words:['man','man ahead'],look:"He is next in the line, ahead of you."})),
   per('bl2',98,146,'right',null,bxPerson('line1',{name:'a woman in the line',words:['woman','people','line'],look:"Everyone in this line wants to leave on the British ships."})),
   per('bl7',76,154,'right',null,bxPerson('line2',{name:'a man in the line',words:[],look:"Everyone in this line wants to leave on the British ships."})),
@@ -1159,9 +1192,9 @@ ROOMS.deck={
   per('mercy',176,152,'left',null,bxPerson('mercy',{words:['mercy','wife'],when:()=>at(40),look:"Mercy, your wife.",talk(){return script(()=>decide(40));}})),
   {id:'ahead',name:'the rail at the bow',words:['rail','bow','ahead','horizon','land','look out'],when:()=>at(2),shape:[290,96,30,28],look(){return this.use();},
    use(){return script(async()=>{await rest(2);goPage(4);});},go(){this.use();}},
-  per('hannah',246,156,'left','sit',bxPerson('hannah',{when:()=>at(2),words:['hannah','sister'],sort:6,noidle:1,look:"Hannah sits with her back against a barrel, rocking Phebe."})),
-  per('phebe',232,160,'left','sit',bxPerson('phebe',{when:()=>at(2),words:['phebe','niece','girl'],sort:8,noidle:1,look:"Phebe, in Hannah’s arms."})),
-  per('moses',112,126,'up',null,bxPerson('moses',{when:()=>at(2),words:['moses','nephew','boy'],look:"Moses wants to see everything: the sailors climbing the rigging, the grey whales that roll past, the gulls that follow the ship."})),
+  per('hannah',246,156,'left','sit',bxPerson('hannah',{talk:"Hannah reaches for your hand and holds it.",when:()=>at(2),words:['hannah','sister'],sort:6,noidle:1,look:"Hannah sits with her back against a barrel, rocking Phebe."})),
+  per('phebe',232,160,'left','sit',bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",when:()=>at(2),words:['phebe','niece','girl'],sort:8,noidle:1,look:"Phebe, in Hannah’s arms."})),
+  per('moses',112,126,'up',null,bxPerson('moses',{talk:"Moses stays close beside you.",when:()=>at(2),words:['moses','nephew','boy'],look:"Moses wants to see everything: the sailors climbing the rigging, the grey whales that roll past, the gulls that follow the ship."})),
   per('boston',134,142,'left',null,bxPerson('boston',{when:()=>at(2),words:['boston','boston king','king','man','older man','carpenter'],look:"An older man named Boston King.",
    talk(){return script(async()=>{if(untold(2).includes(2))await tell(2,2,2);else await say("Boston King nods to you.");});}})),
   per('bl2',44,150,'right',null,bxPerson('pass1',{name:'a passenger',words:['passenger','passengers','people','woman'],look:"Every passenger is a Black Loyalist. Every person on board has a paper like yours, or a story like yours."})),
@@ -1211,9 +1244,9 @@ ROOMS.nydock={
   per('bl5',96,150,'right',null,bxPerson('dw1',{name:'a dockworker',words:['dockworker','dockworkers','workers','men'],when:()=>bxDV()==='ny',look:"One of the three Black dockworkers who stepped between you and the man."})),
   per('bl1',76,164,'right',null,bxPerson('dw2',{name:'a dockworker',words:[],when:()=>bxDV()==='ny',look:"One of the three Black dockworkers who stepped between you and the man."})),
   per('bl3',118,166,'left',null,bxPerson('dw3',{name:'a dockworker',words:[],when:()=>bxDV()==='ny',look:"One of the three Black dockworkers who stepped between you and the man."})),
-  per('hannah',160,152,'right',null,bxPerson('hannah',{words:['hannah','sister'],when:()=>bxDV()==='ny',look:"Hannah. It was Hannah who shouted for the guard."})),
-  per('moses',146,160,'right',null,bxPerson('moses',{words:['moses','nephew','boy'],when:()=>bxDV()==='ny',look:"Moses. He is seven."})),
-  per('phebe',172,164,'left',null,bxPerson('phebe',{words:['phebe','niece','girl'],when:()=>bxDV()==='ny',look:"Phebe’s cough is slowly getting better."}))
+  per('hannah',160,152,'right',null,bxPerson('hannah',{talk:"Hannah reaches for your hand and holds it.",words:['hannah','sister'],when:()=>bxDV()==='ny',look:"Hannah. It was Hannah who shouted for the guard."})),
+  per('moses',146,160,'right',null,bxPerson('moses',{talk:"Moses stays close beside you.",words:['moses','nephew','boy'],when:()=>bxDV()==='ny',look:"Moses. He is seven."})),
+  per('phebe',172,164,'left',null,bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",words:['phebe','niece','girl'],when:()=>bxDV()==='ny',look:"Phebe’s cough is slowly getting better."}))
  ]
 };
 
@@ -1287,8 +1320,8 @@ ROOMS.birch={
   per('crew',256,132,'left',null,bxPerson('fisher',{name:'a fisherman',words:['fisherman','fisher','man'],when:()=>bxV()==='aug',look:"A fisherman, beside his boat.",talk(){return script(()=>at(4)?offer(4,2):say("He nods to you."));}})),
   per('hannah',124,140,'right',null,bxPerson('hannah',{words:['hannah','sister'],look:()=>bxSnow()?"Hannah, with the children close beside her.":"Hannah, your sister.",
    talk(){return script(()=>at(4)?decide(4):at(5)?decide(5):say("Hannah has nothing more to say just now."));}})),
-  per('moses',108,148,'right',null,bxPerson('moses',{words:['moses','nephew','boy'],look:"Moses. He is seven."})),
-  per('phebe',136,150,'left',null,bxPerson('phebe',{words:['phebe','niece','girl'],look:"Phebe. She is four."})),
+  per('moses',108,148,'right',null,bxPerson('moses',{talk:"Moses stays close beside you.",words:['moses','nephew','boy'],look:"Moses. He is seven."})),
+  per('phebe',136,150,'left',null,bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",words:['phebe','niece','girl'],look:"Phebe. She is four."})),
   per('dgeorge',170,126,'down',null,bxPerson('dgeorge',{words:['david george','george','preacher','baptism','singing'],when:()=>at(24),sort:-4,noidle:1,look:"David George preaches in the open air beside the water and baptizes new members in the river.",
    talk(){return script(async()=>{await rest(24);goPage(28);});}})),
   per('bl8',204,140,'left',null,bxPerson('dg1',{name:'a woman from Shelburne',words:['woman','people','families','church members'],when:()=>bxV()==='aug84',look:()=>at(24)?"People who lost their houses a week ago are singing.":"More families come across in the days that follow. They bring what they could carry."})),
@@ -1377,9 +1410,9 @@ ROOMS.pit={
      {k:'r1',q:"You look as if you have a riddle for me.",when:()=>!S.f.rid_r1,a:async()=>{if(await riddle('r1')){await say(GAME.riddles.r1.win);addItem('sewingkit');await say(GAME.items.sewingkit.text,GAME.items.sewingkit.name);}}},
      {q:"What shall we do now?",a:async()=>{await decide(6);return'end';}},
      {q:"I will keep the fire company.",end:1}]));}})),
-  per('moses',126,160,'right','hold',bxPerson('moses',{words:['moses','nephew','boy'],noidle:1,look:()=>bxPV()==='cold'?"You give your share of the food to the children.":"Moses carries in firewood."})),
+  per('moses',126,160,'right','hold',bxPerson('moses',{talk:"Moses stays close beside you.",words:['moses','nephew','boy'],noidle:1,look:()=>bxPV()==='cold'?"You give your share of the food to the children.":"Moses carries in firewood."})),
   per('mercy',112,176,'right','sit',bxPerson('mercy',{words:['mercy','mercy gray','wife'],noidle:1,when:()=>at(27)||at(29)||at(35),look:"Mercy Gray, a seamstress who can beat anyone in Birchtown at checkers and laughs at all your jokes, even the bad ones.",talk:"Mercy nods to you."})),
-  per('phebe',208,166,'left','sit',bxPerson('phebe',{words:['phebe','niece','girl'],noidle:1,sort:2,when:()=>bxPV()==='cold',look:"Phebe has a fever again."}))
+  per('phebe',208,166,'left','sit',bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",words:['phebe','niece','girl'],noidle:1,sort:2,when:()=>bxPV()==='cold',look:"Phebe has a fever again."}))
  ]
 };
 
@@ -1560,8 +1593,8 @@ ROOMS.meet={
   {id:'handbill',name:'a paper on the bench',words:['paper','notice','handbill','printed notice','bench'],when:()=>at(34)&&!has('handbill'),shape:[222,158,16,8],look(){return this.use();},use(){return script(()=>keep(34));}},
   per('hannah',134,160,'up',null,bxPerson('hannah',{words:['hannah','sister'],when:()=>bxMV()!=='school',look:()=>bxMV()==='dg'?"Hannah, your sister.":"Hannah is beside you, singing with her eyes closed.",talk(){return at(10)?script(()=>decide(10)):at(34)?script(async()=>{await upTo(34,3);await decide(34);}):say("Hannah nods to you.");}})),
   per('violet',226,150,'left',null,bxPerson('violet',{words:['violet','violet king'],when:()=>bxMV()==='meet',look:"Violet King.",talk(){return script(async()=>{if(!(at(10)&&await keep(10)))await say("Violet King nods to you.");});}})),
-  per('moses',112,170,'up',null,bxPerson('moses',{words:['moses','nephew','boy'],look:()=>bxMV()==='school'?"Moses goes to the school every day. He comes home and teaches you new words.":"Moses, your nephew."})),
-  per('phebe',150,172,'up',null,bxPerson('phebe',{words:['phebe','niece','girl'],look:()=>bxMV()==='school'?"Phebe goes to the school every day.":"Phebe, your niece."})),
+  per('moses',112,170,'up',null,bxPerson('moses',{talk:"Moses stays close beside you.",words:['moses','nephew','boy'],look:()=>bxMV()==='school'?"Moses goes to the school every day. He comes home and teaches you new words.":"Moses, your nephew."})),
+  per('phebe',150,172,'up',null,bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",words:['phebe','niece','girl'],look:()=>bxMV()==='school'?"Phebe goes to the school every day.":"Phebe, your niece."})),
   per('bl2',44,150,'right','sit',bxPerson('c1',{name:'a neighbour',words:['neighbour','neighbor','people','everyone','congregation'],when:()=>bxMV()!=='school',noidle:1,look:hov('faith135')})),
   per('bl5',100,152,'right','sit',bxPerson('c2',{name:'a neighbour',words:[],when:()=>bxMV()!=='school',noidle:1,look:"Everyone joins in. People clap in time."})),
   per('bl6',234,178,'left','sit',bxPerson('c3',{name:'a neighbour',words:[],noidle:1,look:()=>bxMV()==='school'?"You were never allowed to learn before. Neither was she.":"Everyone joins in. People clap in time."})),
@@ -1621,8 +1654,8 @@ ROOMS.btown={
   {id:'mbook',name:'the muster book',words:['book','big book','muster book','muster','table'],when:()=>at(19)||at(23),shape:[212,124,20,14],look(){return script(()=>doc('d4'));},use(){return this.look();}},
   per('bl4',262,146,'left',null,bxPerson('ln1',{name:'a neighbour',words:['neighbour','neighbor','people','line'],when:()=>at(19)||at(23),look:"People line up again, just like in New York."})),
   per('bl1',282,152,'left',null,bxPerson('ln2',{name:'a neighbour',words:[],when:()=>at(19)||at(23),look:"People line up again, just like in New York."})),
-  per('moses',104,172,'right',null,bxPerson('moses',{words:['moses','nephew','boy'],when:()=>bxTV()!=='build',look:"Moses, your nephew."})),
-  per('phebe',136,176,'left',null,bxPerson('phebe',{words:['phebe','niece','girl'],when:()=>bxTV()!=='build',look:"Phebe, your niece."}))
+  per('moses',104,172,'right',null,bxPerson('moses',{talk:"Moses stays close beside you.",words:['moses','nephew','boy'],when:()=>bxTV()!=='build',look:"Moses, your nephew."})),
+  per('phebe',136,176,'left',null,bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",words:['phebe','niece','girl'],when:()=>bxTV()!=='build',look:"Phebe, your niece."}))
  ]
 };
 

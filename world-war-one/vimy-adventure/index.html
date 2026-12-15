@@ -1002,6 +1002,39 @@ function recScene(){const on=soundOn&&!hush&&mode==='play'&&AC&&!mini,pg=on?PG()
    if(o.lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;node.connect(f);node=f;}
    g.gain.value=0;g.gain.setTargetAtTime(Math.min(1,lv*c[1])*.45,AC.currentTime,.5);node.connect(g);g.connect(AC.destination);s.start();recOn.push({s,g});}).catch(()=>{});}}
 
+// ---------- taps and people (15 Dec 2026) ----------
+// 1. A tap goes to a person first; otherwise to the SMALLEST thing under the finger. Before, the thing listed last won, so
+//    a small thing drawn on a big one (an eel in the brook, a letter on the table) could not be tapped, and a hint that
+//    said "tap the eel" could not be followed.
+spotAt=function(x,y){const L=spotsHere();let best=null,ba=Infinity;
+ // the thing the quest's hint points to always takes the tap, even over a person standing in front of it
+ if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);if(ts&&hitShape(ts,x,y))return t;}
+for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
+// 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
+{const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?(val(h.name)||'This person').replace(/^./,c=>c.toUpperCase())+(h.talk?' nods, but says nothing more just now.':' nods to you.'):t0(h);
+ DEF.use=h=>h&&h.who?'Better not. Try talking instead.':u0(h);}
+
+// 3. Talking to a person always gets an answer. Some people's talk reads out the rest of the page; once the page has all
+//    been told, that gave silence, which looked broken. Now, if talking shows nothing at all, the person nods instead.
+let MSGN=0;
+{const p0=pushMsg;pushMsg=function(){MSGN++;return p0.apply(this,arguments);};
+ const a0=act;act=async function(h,verb){const n0=MSGN;const r=await a0.apply(this,arguments);
+  if(verb==='talk'&&h&&h.who){for(let i=0;i<200&&busy;i++)await new Promise(z=>setTimeout(z,30));
+   if(MSGN===n0&&!dlgOpen)await say(h.more?val(h.more):DEF.talk(h));}
+  return r;};}
+
+// ---------- audit hooks for the tests (15 Dec 2026): where a player can tap each thing, and the quest step now ----------
+window.__aud={
+ tapPoint:id=>{const h=spotsHere().find(s=>s.id===id);if(!h)return{why:'not on the page now'};const sh=shapeOf(h);if(!sh)return{why:'no shape'};
+  const [x0,y0,w,hh]=sh;let hit=0,all=0,pt=null;for(let i=1;i<8;i++)for(let j=1;j<8;j++){const x=x0+w*i/8,y=y0+hh*j/8;if(x<0||x>W||y<0||y>H)continue;all++;if(spotAt(x,y)===h){hit++;if(!pt)pt=[x,y];}}
+  if(!all)return{why:'off screen'};if(!pt){const o=spotAt(x0+w/2,y0+hh/2);return{why:'covered by '+(o?o.id:'nothing')};}return{pt,share:Math.round(100*hit/all)};},
+ people:()=>spotsHere().filter(s=>s.who&&s!==ME).map(s=>({id:s.id,name:val(s.name),talk:s.talk===undefined?'none':typeof s.talk})),
+ step:()=>{if(typeof qStep!=='function')return null;const n=PG(),st=qStep(n);return st?{n,k:S.f['q_'+n]||0,of:QUEST[n].steps.length,talk:st.talk,look:st.look,use:st.use,on:st.on,touch:st.touch,hint:qHintText(n,st,2),has:st.use?has(st.use):null}:null;},
+ quests:()=>typeof QUEST==='undefined'?[]:Object.keys(QUEST),
+ pages:()=>Object.keys(ORIG),
+ pg:()=>PG(),
+ still:()=>{try{return !!still();}catch(e){return null;}},
+};
 
 // ---------- Things from the time, to tap and learn about ----------
 // Every word these say comes from the story itself: its picture boxes (HOV) and its word list (GLOSS, or GLALL for
@@ -1064,12 +1097,14 @@ async function qDone(n){const Q=QUEST[n],o=ORIG[n];S.f['qt_'+n]=99;S.f['qa_'+n]=
 // questify: replace a page's start with the quest's (the page keeps its room, place card, hint and chapter)
 const qHeld=new Set();
 function qHoldExits(rid){const r=ROOMS[rid];if(!r||qHeld.has(rid))return;qHeld.add(rid);for(const e of(r.exits||[])){const w=e.when;e.when=()=>(!w||w())&&!qOn(PG());}}
+// a still picture (the player cannot tap anything there) never holds a quest: the page works as in the story (15 Dec 2026)
+const qStill=sc=>{const r=ROOMS[sc.room];if(!r||!r.still)return false;try{return typeof r.still==='function'?!!r.still():true;}catch(e){return false;}};
 function questify(n,Q){n=String(n);const sc=SCENES[pid(n)];if(!sc)return;QUEST[n]=Q;const s0=sc.start,m0=sc.manual;sc.manual=1;const h0=sc.hint;qHoldExits(sc.room);
  Q.steps.forEach((st,i)=>{PTS['q_'+n+'_'+(i+1)]=1;});
  sc.start=async function(){learn('p',n);const au=GAME.auto[n];if(au&&!has(au))addItem(au);award('pg_'+n);
   S.f['q_'+n]=0;S.f['qh_'+n]=0;S.f['qa_'+n]=1;S.f['qt_'+n]=Q.open===undefined?0:Q.open;
   for(const t of(Q.give||[]))if(!has(t))addItem(t);
-  if(qAuto()){S.f['qa_'+n]=0;S.f['qt_'+n]=99;sc.manual=m0;try{await s0.call(sc);}finally{sc.manual=1;}return;}   // the page exactly as it was
+  if(qAuto()||qStill(sc)){S.f['qa_'+n]=0;S.f['qt_'+n]=99;sc.manual=m0;try{await s0.call(sc);}finally{sc.manual=1;}return;}   // the page exactly as it was
   if(Q.start)await Q.start.call(sc);else if((Q.open===undefined?0:Q.open)>=0)await tell(n,0,Q.open===undefined?0:Q.open);
   if(!qStep(n)&&S.f['qa_'+n])await qDone(n);};
  sc.hint=()=>{const st=qStep(n);return st?[qHintText(n,st,0)]:val(h0)||[];};}
@@ -1109,9 +1144,9 @@ const fun=()=>{if(!S||S.f.fin||quiet())return false;const n=PG();if(!n||!ORIG[n]
  return !GRAVE.test(txt)&&!(QCFG.grave&&QCFG.grave.test(txt));};
 {const nm=h=>val(h.name)||'that',U=s=>s.charAt(0).toUpperCase()+s.slice(1);
  const use0=DEF.use,talk0=DEF.talk,di0=defItem;
- DEF.use=h=>fun()?pick(["You give "+nm(h)+" a gentle poke. Nothing happens.",U(nm(h))+" stays exactly where it is. It seems happy there.","If you do that, someone will ask what you think you are doing.","That would only make a mess, and you know who would have to clean it up.","Nothing. Not even a squeak."]):use0(h);
- DEF.talk=h=>fun()?pick(["You say hello to "+nm(h)+". It does not say hello back.",U(nm(h))+" has nothing to say. It is a very good listener, though.","You talk to "+nm(h)+" for a while. It keeps its opinions to itself."]):talk0(h);
- defItem=function(id,h){return fun()?pick(["You hold the "+itemName(id)+" up to "+nm(h)+". Neither of them is impressed.","The "+itemName(id)+" and "+nm(h)+" have nothing in common.","That does not work, but it was a brave try."]):di0(id,h);};}
+ DEF.use=h=>fun()&&!h.who?pick(["You give "+nm(h)+" a gentle poke. Nothing happens.",U(nm(h))+" stays exactly where it is. It seems happy there.","If you do that, someone will ask what you think you are doing.","That would only make a mess, and you know who would have to clean it up.","Nothing. Not even a squeak."]):use0(h);
+ DEF.talk=h=>fun()&&!h.who?pick(["You say hello to "+nm(h)+". It does not say hello back.",U(nm(h))+" has nothing to say. It is a very good listener, though.","You talk to "+nm(h)+" for a while. It keeps its opinions to itself."]):talk0(h);
+ defItem=function(id,h){return fun()&&!(h&&h.who)?pick(["You hold the "+itemName(id)+" up to "+nm(h)+". Neither of them is impressed.","The "+itemName(id)+" and "+nm(h)+" have nothing in common.","That does not work, but it was a brave try."]):di0(id,h);};}
 
 // ===== THE VIMY RIDGE STORY'S KEEPSAKES (the story's own, with the story's own words) =====
 const KEEP={socks:['dry socks',['socks','dry socks','sock','wool socks']],attest:['attestation paper',['attestation','attestation paper','paper','copy']],
@@ -1508,7 +1543,7 @@ ROOMS.halifax={
    use(){if(!at(13))return say("Not now.");return script(async()=>{if(untold(13).length)await rest(13);await decide(13);});}},
   {id:'crowd',name:'the crowd',words:['crowd','people','flags','handkerchiefs','street','streets'],shape:[0,86,100,40],look:"People line the streets, waving flags and handkerchiefs."},
   {id:'harbour',name:'the harbour',words:['harbour','harbor','water','halifax'],shape:[0,62,150,30],look:"Halifax Harbour."},
-  per('applegirl',100,150,'right',null,bxPerson('girl13',{name:'a small girl',words:['girl','small girl','apple','child'],when:()=>at(13),noidle:1,look:"A small girl.",
+  per('applegirl',100,150,'right',null,bxPerson('girl13',{more:"She waves at you, like everyone else on the street.",name:'a small girl',words:['girl','small girl','apple','child'],when:()=>at(13),noidle:1,look:"A small girl.",
    talk(){return script(async()=>{if(untold(13).includes(0))await upTo(13,0);await keep(13);});}})),
   per('macleod',260,162,'left',null,bxPerson('macleod13',{name:'Sergeant MacLeod',words:['macleod','sergeant','count','counts'],when:()=>at(13),look:"Sergeant MacLeod counts every one of you twice.",
    talk(){return script(async()=>{await rest(13);await decide(13);});}}))
@@ -1963,7 +1998,7 @@ ROOMS.jumpoff={
   {id:'ladder',name:'the ladder',words:['ladder','climb','climb out','over the top','top','keep pace'],shape:[232,72,26,80],look:periodLook('overthetop'),
    use(){if(!at(38))return say("Not yet.");return script(async()=>{await rest(38);await offer(38,0);});}},
   {id:'men',name:'the men',words:['men','soldiers','line','waiting'],shape:[30,110,180,40],look:"All along the line, thousands of men are crouched in the dark, waiting, as quietly as men can wait."},
-  per('captain',120,168,'right',null,bxPerson('captain37',{name:'an officer',words:['officer','officers','watch','watches','rum','rum ration','whistle','captain'],when:()=>vOn(37,38),look:"Officers check their watches again and again.",
+  per('captain',120,168,'right',null,bxPerson('captain37',{more:"The officer checks his watch again.",name:'an officer',words:['officer','officers','watch','watches','rum','rum ration','whistle','captain'],when:()=>vOn(37,38),look:"Officers check their watches again and again.",
    talk(){return script(async()=>{if(at(38)){await rest(38);return;}await rest(37);});}})),
   per('danny',280,172,'left',null,bxPerson('danny38',{name:'Danny',words:['danny','slipped','fallen','help'],when:()=>vOn(37,38),look:()=>at(38)?"Danny, who has slipped and fallen behind you.":"Danny.",
    talk(){if(at(38))return script(async()=>{await rest(38);await offer(38,1);});return say("Danny says nothing.");}}))
@@ -2011,7 +2046,7 @@ ROOMS.turko={
    look:"One is younger than you, with a thin neck.",talk(){if(at(41))return script(async()=>{await rest(41);await offer(41,0);});return script(async()=>{await rest(PG());});}})),
   per('g1',96,156,'right',null,bxPerson('ger41',{name:'the German soldiers',words:['germans','german soldiers','soldiers','dozen','older'],when:()=>vOn(41,42,43),look:hov('feld'),talk:"Some are older than your father."})),
   per('g3',118,160,'right',null,bxPerson('ger41b',{name:'a German soldier',words:['grey','gray'],when:()=>vOn(41,42,43),noidle:1,look:hov('jack'),talk:"He does not look at you."})),
-  per('captain',250,166,'left',null,bxPerson('captain41',{name:'an officer',words:['officer','captain','shouts'],when:()=>vOn(41,42,43),look:"An officer.",
+  per('captain',250,166,'left',null,bxPerson('captain41',{more:"The officer is too busy giving orders to talk.",name:'an officer',words:['officer','captain','shouts'],when:()=>vOn(41,42,43),look:"An officer.",
    talk(){return script(async()=>{await rest(PG());});}}))
  ]
 };
