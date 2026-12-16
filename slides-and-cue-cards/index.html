@@ -337,6 +337,20 @@ Rappie pie is a dish from the Acadian villages of southwestern Nova Scotia. The 
 <div class="nt"><ul><li>Project talks are coming up.</li><li>Read the big line together.</li><li>Today: slides and cue cards work as a team.</li></ul></div>
 </section>
 
+<!-- video (added 16 Dec 2026) -->
+<section class="sl dark" id="vid" aria-label="Watch first: a video on making a good slideshow">
+<style>
+#vid .t{color:#fff;top:30px;font-size:46px}
+#vid .fr{position:absolute;left:192px;top:108px;width:896px;height:504px;border:0;border-radius:8px;background:#11171A;box-shadow:0 6px 26px rgba(0,0,0,.4)}
+#vid .yt{position:absolute;left:192px;top:632px;width:896px;font-size:21px;color:#C9D3D8;text-align:center}
+#vid .yt a{color:#8DB6CB}
+</style>
+<h2 class="t">Watch first: making a good slideshow</h2>
+<iframe class="fr" src="https://www.youtube-nocookie.com/embed/cQ_z-CMsBKg?rel=0&amp;enablejsapi=1" title="Video: making a good slideshow" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p class="yt">Video not showing? <a href="https://youtu.be/cQ_z-CMsBKg" target="_blank" rel="noopener">Watch it on YouTube</a></p>
+<div class="nt"><ul><li>Play the video before the slides.</li><li>Ask: what makes a slide easy to follow?</li><li>Keep their ideas in mind as you go through the slides.</li></ul></div>
+</section>
+
 <!-- 2 -->
 <section class="sl" id="s2" aria-label="Think about it">
 <style>
@@ -967,6 +981,7 @@ const cue=document.getElementById('cue'),cueN=document.getElementById('cuen'),cu
 const steps=s=>+s.dataset.steps||0,last=slides.length-1;
 function render(){
   slides.forEach((s,i)=>{s.classList.toggle('cur',i===cur);s.setAttribute('aria-hidden',i!==cur);s.inert=i!==cur;});
+  slides.forEach((s,i)=>{if(i!==cur)for(const f of s.querySelectorAll('iframe')){try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');}catch(e){}}});
   const sl=slides[cur],n=steps(sl);
   for(const el of sl.querySelectorAll('[data-step]'))el.classList.toggle('on',+el.dataset.step<=step);
   for(let k=1;k<=7;k++)sl.classList.toggle('st'+k,step>=k);
