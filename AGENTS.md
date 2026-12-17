@@ -1,0 +1,79 @@
+# AGENTS.md: Story Games of Mi'kma'ki and Nova Scotia
+
+Read this whole file before doing any work in this repository.
+
+## Who this is for
+
+- History story games for Grade 7 social studies students (ages 12 to 14) in Nova Scotia, made by teacher Mark MacFadyen.
+- Published with GitHub Pages at https://nseducation.github.io/storygames/ and embedded in Google Sites by URL. Students play on school Chromebooks.
+- Mark is a teacher, not a programmer. Explain every change in plain language, with no jargon.
+- These games are being shared with Grade 7 social studies teachers across Nova Scotia, so quality and accuracy matter more than speed.
+
+## What is in the repository
+
+- `index.html` (root): the main page that links every game.
+- Five story games, each one self-contained `index.html`:
+  - `words-we-carry/`: The Words We Carry (Mi'kmaq)
+  - `day-the-soldiers-came/`: The Day the Soldiers Came (Acadians)
+  - `milling-table/`: The Milling Table (Gaels)
+  - `what-the-box-remembers/`: What the Box Remembers (African Nova Scotians)
+  - `world-war-one/`: World War One (Vimy Ridge, the Somme, a nurse, and the home front)
+- Each story has character adventure pages in subfolders (`*-adventure/index.html`, plus `words-we-carry/adventure/` for Lizzie). There are 19. They are labelled as prototypes, not ready for play. Keep that label unless Mark says otherwise.
+- `fonts/`: Atkinson Hyperlegible and IM Fell English, served locally.
+- `growing-futures/` and `slides-and-cue-cards/` are separate projects. Do not touch them unless asked.
+- Every page carries its own copy of the game engine. A fix or improvement to shared code has to be made in each page that has it, and the pages should stay consistent with each other.
+
+## How the pictures are made
+
+- Story pages draw scenes, people and maps as SVG built in JavaScript (drawing functions such as `head`, `torso`, `stand`, `sit`, `elder`, `drawRoutes`, `animateRoute`).
+- Adventure pages paint their scenes on `<canvas>` and include walking, paths, hint boxes and talking characters.
+- There are almost no image files. The art is code.
+- Hover and tap labels use `data-tip` attributes. Keep every existing label, and add more for places, animals, plants and objects where they help students learn.
+
+## Read the big files efficiently
+
+- About a third to half of each story page is base64 sound (`data:audio/ogg;base64,...`) on very long lines. Adventure pages also have single lines over 500,000 characters.
+- Never print or read those lines whole. Search with `rg` or `grep` for the code you need, and read small line ranges.
+
+## Never break these
+
+- Saved progress and class sharing: the `localStorage` keys and the `CLOUD` object (a Google Form and a published sheet). Do not rename keys, list names or form entry IDs.
+- Accessibility controls: text size buttons, read aloud, the motion toggle, the sound toggle, and keyboard and touch play.
+- Self-contained pages: no new outside libraries, CDNs or downloads.
+- Story text, facts, quizzes and dialogue: do not change these during art work unless Mark asks.
+- When a page changes, update its `VERSION` and `VERSION_LABEL`.
+
+## Content standards (the most important section)
+
+- Every story takes place in Mi'kma'ki, the unceded land of the Mi'kmaq.
+- Hold a very high bar on bias, stereotypes and tropes. Never caricature any people.
+- Draw clothing, tools, homes and boats as historically accurately as possible for the place and the year, including what people might actually have worn, not generic or stereotyped "costume" dress. If you are unsure, say so in the pull request. Do not guess silently.
+- Never trivialize war. Keep it respectful, and avoid gore.
+- Humour is welcome for middle schoolers where it fits a scene, but never at the expense of a culture or of anyone's suffering.
+- Put animals, birds and plants only where they really belong (place, season, habitat).
+- Maps should be detailed, showing the territories and towns of the time, not blank shapes.
+- Sounds are real recordings that Mark uploads himself. Do not invent or swap sounds. Ask him for a recording when one is needed.
+- The games are reviewed by people from the communities whose stories they tell. Any new or changed picture of people must be listed in the pull request so Mark can show it to those reviewers before it is final. Anything uncertain goes at the top of the pull request.
+
+## How to work
+
+- One game per pull request, in small steps Mark can review.
+- Every pull request includes:
+  1. a plain-language summary,
+  2. the pages that changed,
+  3. anything uncertain or historically doubtful, at the top,
+  4. what Mark should check, and where in the game to find it,
+  5. before and after screenshots, if you can make them.
+- Check that each changed page loads with no console errors, and that the opening scenes, a map and an adventure scene draw correctly, at Chromebook size (1366 × 768) and on a phone.
+- Do not change pages you were not asked to change.
+
+## Preview and publishing
+
+- The site is plain files with no build step. To preview, run `python3 -m http.server 8000` in the repository root and open a page such as `http://localhost:8000/world-war-one/`.
+- `main` is the live site. Merging into it publishes through GitHub Pages within a few minutes. Work on a branch and open a pull request. Never push straight to `main`.
+
+## Current project: graphics upgrade (December 2026)
+
+- Goal: richer, more detailed illustrations and maps across all five games, with more things students can hover over or tap.
+- Step 1: write `docs/style-guide.md` covering colours, line and shading, how faces, hands and clothing are drawn, how maps look, and how hover labels are used. Include one sample scene with people and one sample map redrawn in the new style. Change nothing else. Wait for Mark's approval.
+- Step 2: once the style is approved, apply it one game at a time, the story page first and then its adventures, keeping all five games consistent with the style guide.
