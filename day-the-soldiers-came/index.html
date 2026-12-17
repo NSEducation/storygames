@@ -36,6 +36,13 @@
   svg.art:not(.photo)[data-sky="hold"] { filter: brightness(1.7) saturate(1.1); }
   svg.art:not(.photo)[data-sky="night"] { filter: brightness(1.35); }
   svg.art:not(.photo)[data-sky="room"], svg.art:not(.photo)[data-sky="nave"] { filter: brightness(1.25); }
+/* Optional perspective activities: keep the main story's existing decisions visible. */
+.pq-card{margin:1.15rem 0;padding:1rem;border:2px solid var(--rule,#b8a98f);border-radius:12px;background:var(--paper,#fbf8f1);color:var(--ink,#1d2428)}
+.pq-card h2,.pq-card h3{margin:.25em 0 .5em}.pq-card .pq-intro{margin:.35em 0 .75em}.pq-body{margin-top:1rem}.pq-card [hidden]{display:none!important}
+.pq-stage{position:relative;isolation:isolate;overflow:hidden;max-width:640px;margin:.75rem auto;border-radius:10px;background:#29383f;aspect-ratio:16/9}.pq-world{display:block;width:100%;height:100%}.pq-markers{position:absolute;inset:0;pointer-events:none}.pq-marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;min-width:44px;min-height:44px;border:2px solid #fff;border-radius:50%;background:#273f55;color:white;font:inherit;font-weight:700;box-shadow:0 2px 8px #0007;cursor:pointer}.pq-marker[data-seen="true"]{background:#436c45}.pq-marker[aria-pressed="true"]{outline:3px solid #f2ca73;outline-offset:2px}
+.pq-camera,.pq-clues{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0;justify-content:center}.pq-clues button{flex:1 1 130px}.pq-card button{min-height:44px}.pq-card button:focus-visible{outline:3px solid var(--sea,#236482);outline-offset:3px}.pq-clues [aria-pressed="true"],.pq-answer [aria-pressed="true"]{outline:2px solid var(--grass,#58714d);outline-offset:2px}.pq-detail,.pq-feedback:not(:empty){padding:.75rem;border-left:4px solid var(--grass,#58714d);background:var(--sea-tint,#e7eceb);margin:1rem 0;border-radius:4px}.pq-detail:empty{display:none}.pq-answer{margin:1rem 0}.pq-card .secondary{margin-top:.5rem}
+@media(max-width:480px){.pq-card{padding:.75rem}.pq-clues button{flex-basis:100%}.pq-marker{font-size:.9rem}.pq-camera button{flex:1 1 100px}}
+
 </style><style id="factpop">
   .pop-fact .popchip { background: #EDF1F8; border-color: #1F3A68; color: #1F3A68; } .pop-fact .poppanel { background: #EDF1F8; border-color: #1F3A68; color: var(--ink); }
 </style>
@@ -5428,8 +5435,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = '2026-11-15-emile';
-const VERSION_LABEL = 'November 15, 2026, with Émile’s story';
+const GAME_VERSION = '2026-11-15-emile-perspective-review';
+const VERSION_LABEL = 'December 17, 2026 · perspective quests (review)';
 const KEY_COUNTED = 'soldiers-came-counted-' + GAME_VERSION;
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -6171,6 +6178,134 @@ function runSummary() {
 }
 // The 📝 reflection boxes were taken out on 28 November 2026. This removes any answers still saved in this browser.
 try { localStorage.removeItem('soldiers-came-reflections'); } catch (e) { /* storage blocked */ }
+const PERSPECTIVE_QUESTS = {"5":{"title":"What can Anne know?","intro":"Before Anne decides what to do at the shore, examine the different needs around her.","clues":[["Grand-mère","Grand-mère cannot stand safely without help."],["Maman and Jean-Baptiste","Anne catches sight of her mother and brother, separated by the crowded beach."],["Marguerite and Josiah","A neighbour asks about Grand-mère; Josiah has helped lift her into the cart."]],"question":"Which interpretation best explains why Anne’s decision is difficult?","options":[["She is trying to protect several loved ones with limited knowledge and help.","Yes. The people she loves have different immediate needs, and she has very little control over the situation."],["The crowd makes it easy to know where every family member will go.","Seeing two people at a distance does not establish where everyone will be taken."],["Asking for help would mean Anne does not care for Grand-mère.","Seeking help can be an act of care. The forced removal creates the difficult choice."]],"reflect":"What does Anne know, and what is still uncertain?"},"201":{"title":"A notice and a family’s questions","intro":"Investigate how an official order can mean different things to the people affected.","clues":[["The announcement","Men and boys are ordered to attend a gathering or risk losing everything."],["The harvest","Pierre and Papa are working to bring in the wheat."],["The change","Soldiers have been in the village, and Papa stops working when he hears the order."]],"question":"What is the most careful conclusion Pierre can draw?","options":[["The official language proves the gathering is harmless.","An official announcement does not establish that people are safe."],["Papa’s silence proves what he plans to do.","A pause suggests concern but does not reveal a definite plan."],["The order has serious consequences; Pierre does not yet know what will happen.","Yes. The threat and the family's uncertainty are clear, but the passage does not reveal the future to Pierre."]],"reflect":"What would you want to find out before deciding how to respond?"},"501":{"title":"Two communities, connected histories","intro":"Consider what the news at the river means for Muin’s family.","clues":[["Muin’s home","Muin’s family fishes the Gaspereau and has lived in Mi’kma’ki across generations."],["Joseph’s message","Joseph Landry shares that Acadian men and boys have been ordered to the church."],["Kitpu’s warning","Kitpu connects the news to the British town built without L’nu’k consent and ongoing conflict."]],"question":"Which understanding recognizes both communities’ perspectives?","options":[["Both communities must respond in exactly the same way.","Different responsibilities, histories and risks can lead to different choices."],["The Acadian family faces an immediate threat, while Muin’s family has its own history and rights at stake.","Yes. Their histories are connected but not interchangeable; Muin’s family has reasons to make its own decisions."],["Muin’s family is only involved because they might help Acadians.","The passage describes their long relationship to the river and their own concerns about British actions."]],"reflect":"How might the families cooperate while respecting each other’s decisions?"},"701":{"title":"What a recruiting poster cannot tell you","intro":"Explore Émile’s ties to his family and the invitation to join an Acadian battalion.","clues":[["Family work","Émile and Papa fish together, putting small lobsters back."],["Family memory","Old snowshoes hang above the door; their full story is unknown."],["Invitation","The poster calls Acadians to join the 165th Battalion. Papa sees Émile reading it but says nothing."]],"question":"Which interpretation separates what is known from what Émile might ask next?","options":[["Émile has ties to home and an invitation to serve, but he cannot tell Papa’s view from silence alone.","Yes. The passage gives clues about family continuity and a new opportunity, without telling us what Papa thinks."],["Papa must support enlistment because he does not object.","Silence is not evidence of agreement."],["The poster alone explains everything Émile needs to decide.","It gives an invitation, not all the consequences, family concerns or reasons behind his choice."]],"reflect":"What could Émile ask Papa or Mémère before deciding?"}};
+/* Perspective quest display: adapted from Angus's createHighlands WebGL camera,
+   coordinate projection and solid mesh lighting. The stage is deliberately an
+   abstract evidence table, not a reconstruction of a person, object or place. */
+function perspectiveQuest(id) {
+  const quests = PERSPECTIVE_QUESTS;
+  const q = quests[String(id)];
+  if (!q) return null;
+  const section = el('section', { class: 'pq-card noprint', 'aria-label': 'Perspective quest' });
+  const h = el('h2', {text: 'Perspective quest: ' + q.title});
+  const intro = el('p',{class:'readable pq-intro',text:q.intro});
+  const launch = el('button',{class:'gamebtn pq-launch',type:'button',text:'Explore the clues', 'aria-expanded':'false'});
+  const body = el('div',{class:'pq-body'}); body.hidden = true;
+  section.append(h,intro,launch,body);
+  let cleanup = null;
+  launch.onclick = () => {
+    if (!body.hidden) {
+      if(cleanup)cleanup(); cleanup=null;
+      body.replaceChildren(); body.hidden=true; launch.textContent='Explore the clues'; launch.setAttribute('aria-expanded','false'); return;
+    }
+    body.hidden=false; launch.textContent='Close quest and return to the story'; launch.setAttribute('aria-expanded','true');
+    const instruction=el('p',{class:'readable',text:'Select each clue. Think about what each person knows, what matters to them, and what the story does not tell us.'});
+    const stage=el('div',{class:'pq-stage'});
+    const canvas=el('canvas',{class:'pq-world','aria-hidden':'true'}); canvas.width=640; canvas.height=360; stage.append(canvas);
+    const markers=el('div',{class:'pq-markers'});stage.append(markers);
+    const controls=el('div',{class:'row tight pq-camera'});
+    const left=el('button',{type:'button',class:'gamebtn',text:'← Turn view', 'aria-label':'Turn the evidence table left'});
+    const right=el('button',{type:'button',class:'gamebtn',text:'Turn view →', 'aria-label':'Turn the evidence table right'});
+    const flat=el('button',{type:'button',class:'gamebtn',text:'Text view'});controls.append(left,right,flat);
+    const clueList=el('div',{class:'pq-clues', 'aria-label':'Clues'});
+    const shown=el('div',{class:'pq-detail',role:'status','aria-live':'polite'});
+    const found=new Set();
+    const status=el('p',{class:'hint',text:'0 of 3 clues explored'});
+    const answer=el('div',{class:'pq-answer'});answer.hidden=true;
+    const question=el('h3',{class:'readable',text:q.question});
+    const feedback=el('p',{class:'readable pq-feedback',role:'status','aria-live':'polite'});
+    const options=el('div',{class:'choices'});
+    q.options.forEach(([label,response])=>{
+      const b=el('button',{type:'button',class:'choice',text:label,'aria-pressed':'false'});
+      b.onclick=()=>{Array.from(options.children).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));feedback.textContent=response+' '+q.reflect;}; options.append(b);
+    });
+    answer.append(question,options,feedback);
+    let world=null, textMode=false;
+    try {world=pqWorld(canvas);}catch(e){/* Text mode remains fully usable. */}
+    const markerButtons=[],clueButtons=[];
+    const choose=i=>{
+      found.add(i); const cl=q.clues[i];
+      shown.replaceChildren(el('h3',{class:'readable',text:cl[0]}),el('p',{class:'readable',text:cl[1]}));
+      status.textContent=found.size+' of 3 clues explored';
+      markerButtons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i)); b.dataset.seen=String(found.has(j));});
+      clueButtons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i)); b.textContent=(found.has(j)?'✓ ':'')+q.clues[j][0];});
+      if(found.size===q.clues.length)answer.hidden=false;
+    };
+    q.clues.forEach((cl,i)=>{
+      const marker=el('button',{type:'button',class:'pq-marker',text:String(i+1),'aria-label':'Explore '+cl[0],'aria-pressed':'false'});marker.onclick=()=>choose(i);markers.append(marker);markerButtons.push(marker);
+      const b=el('button',{type:'button',class:'gamebtn',text:cl[0],'aria-pressed':'false'});b.onclick=()=>choose(i);clueList.append(b);clueButtons.push(b);
+    });
+    function paint(){
+      if(!world||textMode)return;
+      try{const positions=world.paint();positions.forEach((p,i)=>{markerButtons[i].style.left=(p[0]/640*100)+'%';markerButtons[i].style.top=(p[1]/360*100)+'%';});}catch(e){setText(true);}
+    }
+    function setText(on){textMode=on||!world;stage.hidden=textMode;left.hidden=right.hidden=textMode;flat.hidden=!world;flat.textContent=textMode?'3D view':'Text view';if(!textMode)paint();}
+    left.onclick=()=>{if(world){world.turn(-1);paint();}};right.onclick=()=>{if(world){world.turn(1);paint();}};flat.onclick=()=>setText(!textMode);
+    const close=el('button',{type:'button',class:'secondary',text:'Return to the story'});close.onclick=()=>{launch.click();launch.focus();};
+    body.append(instruction,stage,controls,clueList,status,shown,answer,close);
+    const lost=e=>{e.preventDefault();world=null;setText(true);};canvas.addEventListener('webglcontextlost',lost);
+    // Each quest is drawn once or when the player turns the view: no animation,
+    // timer, sound, stored answers, or impact on story gates, scores or endings.
+    cleanup=()=>{canvas.removeEventListener('webglcontextlost',lost);if(world)world.dispose();world=null;};
+    const observer=new MutationObserver(()=>{if(!section.isConnected){observer.disconnect();if(cleanup)cleanup();}});
+    observer.observe(document.body,{childList:true,subtree:true});
+    const dispose=cleanup;cleanup=()=>{observer.disconnect();dispose();};
+    setText(!world);
+  };
+  return section;
+}
+
+function pqWorld(canvas){
+  const gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'low-power'});
+  if(!gl)return null;
+  // Camera and projection from the Angus 3D view, scaled for the evidence stage.
+  const {sin,cos,hypot}=Math;
+  const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit=a=>{const n=hypot(...a)||1;return a.map(x=>x/n);};
+  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+  let eye,right,up,back,focal,angle=0;
+  function camera(cx,cy,cz,d,yaw,pitch,f){
+    const c=cos(yaw),s=sin(yaw),a=cos(pitch),b=sin(pitch);
+    focal=f;right=[c,0,-s];up=[-s*b,a,-c*b];back=[s*a,b,c*a];eye=[cx+back[0]*d,cy+back[1]*d,cz+back[2]*d];
+  }
+  function project(p){const v=sub(p,eye),d=-dot(v,back);return [320+dot(v,right)*focal/d,180-dot(v,up)*focal/d];}
+  const vs='attribute vec3 pos,normal,paint; uniform vec3 eye,right,up,back; uniform float focal; varying vec3 n,col; void main(){ vec3 v=pos-eye; float z=-dot(v,back); gl_Position=vec4(dot(v,right)*focal/320.,dot(v,up)*focal/180.,1.001*z-4.,z); n=normal; col=paint; }';
+  const fs='precision mediump float; varying vec3 n,col; void main(){vec3 norm=normalize(n); float tint=max(0.,dot(norm,normalize(vec3(.68,1.,-.56)))); vec3 light=vec3(.65,.68,.76)+.12*norm.y+vec3(.61,.49,.31)*tint; gl_FragColor=vec4(col*light,1.); }';
+  const program=gl.createProgram();
+  const shaders=[];
+  for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+    const shader=gl.createShader(type);shaders.push(shader);gl.shaderSource(shader,src);gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error('Perspective stage shader');gl.attachShader(program,shader);
+  }
+  gl.linkProgram(program); if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Perspective stage program');gl.useProgram(program);
+  const verts=[];
+  const tone=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+  function quad(a,b,c,d,col){const n=unit(cross(sub(b,a),sub(c,a)));for(const p of [a,b,c,a,c,d])verts.push(...p,...n,...col);}
+  function block(x,y,z,w,h,d,c){
+    const l=x-w/2,r=x+w/2,f=z+d/2,b=z-d/2,t=y+h;
+    const A=[l,y,f],B=[r,y,f],C=[r,t,f],D=[l,t,f], E=[l,y,b],F=[r,y,b],G=[r,t,b],H=[l,t,b], col=tone(c);
+    quad(A,B,C,D,col);quad(F,E,H,G,col);quad(E,A,D,H,col);quad(B,F,G,C,col);quad(D,C,G,H,col);quad(E,F,B,A,col);
+  }
+  // Neutral exhibit: three geometrical clue stands, not historical artifacts.
+  block(0,-8,0,235,8,145,'#806c52');block(0,0,-62,228,5,6,'#bdab8c');
+  for(let x=-104;x<=104;x+=26)block(x,-.15,0,1,.25,130,'#6f604e');
+  const xs=[-70,0,70],zs=[6,-19,6],colors=['#355f75','#9b6138','#58714d'];
+  xs.forEach((x,i)=>{
+    const z=zs[i];block(x,0,z,48,5,44,'#cab998');block(x,5,z,32,24,30,colors[i]);block(x,29,z,42,6,38,'#ede1c7');
+    block(x,35,z,27,17,24,colors[i]);block(x,52,z,31,3,28,'#f1dec0');
+  });
+  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+  ['pos','normal','paint'].forEach((name,i)=>{const a=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12);});
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+  return {turn(dir){angle=Math.max(-.48,Math.min(.48,angle+dir*.24));},paint(){
+    camera(0,14,0,330,angle,.55,595);gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.16,.22,.25,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    for(const [key,val] of Object.entries({eye,right,up,back}))gl.uniform3fv(gl.getUniformLocation(program,key),val);
+    gl.uniform1f(gl.getUniformLocation(program,'focal'),focal);gl.drawArrays(gl.TRIANGLES,0,verts.length/9);
+    return xs.map((x,i)=>project([x,59,zs[i]]));
+  },dispose(){gl.deleteBuffer(buffer);for(const sh of shaders)gl.deleteShader(sh);gl.deleteProgram(program);}};
+}
+
 function render(id) {
   undoBtn.hidden = trail.length === 0;
   const s = STORY[id];
@@ -6200,6 +6335,7 @@ function render(id) {
   const story = el('div', { class: 'story' });
   withFirsts(id, s.p).forEach((t) => story.appendChild(rich('p', { class: 'readable' }, t)));
   nodes.push(story);
+  const pq = perspectiveQuest(id); if (pq) nodes.push(pq);
   if (s.fact) nodes.push(el('section', { class: 'fact' }, [el('h2', { class: 'readable', text: '💡 Did you know?' }), rich('p', { class: 'readable' }, s.fact)]));
   if (s.hnote) { nodes.push(el('section', { class: 'note' }, [el('h2', { class: 'readable', text: '📘 History Note: why did this happen?' }), el('p', { class: 'kind', text: '🖊️ Written today to explain what really happened. Tick “History Note” in your booklet.' }), rich('p', { class: 'readable' }, s.hnote)])); const wf = ffBox('Why did it happen?'); if (wf) nodes.push(wf); }
   const srcs = sourcesAt(id);
