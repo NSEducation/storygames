@@ -630,6 +630,21 @@
 .pq-stage{position:relative;isolation:isolate;overflow:hidden;max-width:640px;margin:.75rem auto;border-radius:10px;background:#29383f;aspect-ratio:16/9}.pq-world{display:block;width:100%;height:100%}.pq-markers{position:absolute;inset:0;pointer-events:none}.pq-marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;min-width:44px;min-height:44px;border:2px solid #fff;border-radius:50%;background:#273f55;color:white;font:inherit;font-weight:700;box-shadow:0 2px 8px #0007;cursor:pointer}.pq-marker[data-seen="true"]{background:#436c45}.pq-marker[aria-pressed="true"]{outline:3px solid #f2ca73;outline-offset:2px}
 .pq-camera,.pq-clues{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0;justify-content:center}.pq-clues button{flex:1 1 130px}.pq-card button{min-height:44px}.pq-card button:focus-visible{outline:3px solid var(--sea,#236482);outline-offset:3px}.pq-clues [aria-pressed="true"],.pq-answer [aria-pressed="true"]{outline:2px solid var(--grass,#58714d);outline-offset:2px}.pq-detail,.pq-feedback:not(:empty){padding:.75rem;border-left:4px solid var(--grass,#58714d);background:var(--sea-tint,#e7eceb);margin:1rem 0;border-radius:4px}.pq-detail:empty{display:none}.pq-answer{margin:1rem 0}.pq-card .secondary{margin-top:.5rem}
 @media(max-width:480px){.pq-card{padding:.75rem}.pq-clues button{flex-basis:100%}.pq-marker{font-size:.9rem}.pq-camera button{flex:1 1 100px}}
+/* Keep collected evidence side by side, with a distinct selection state. */
+.pq-marker{width:44px;height:44px;padding:0;box-sizing:border-box}
+.pq-camera button:disabled{opacity:.55;cursor:default}
+.pq-mode{margin:.35em 0 .75em}
+.pq-notebook{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6rem;margin:.5rem 0 1rem}
+.pq-note{min-width:0;padding:.65rem;border:1px solid var(--rule,#b8a98f);border-top:4px solid var(--sea,#355f75);border-radius:8px;background:var(--fog,#efe9db);display:flex;flex-direction:column;gap:.35rem}
+.pq-note h3,.pq-note p{margin:.1em 0 .45em;overflow-wrap:anywhere}
+.pq-note .pq-evidence{margin-top:auto;width:100%;white-space:normal}
+.pq-note[data-support="true"]{border-color:var(--grass,#58714d);outline:2px solid var(--grass,#58714d);outline-offset:-2px}
+.pq-note[data-active="true"]{box-shadow:inset 0 0 0 2px var(--sea,#355f75)}
+.pq-evidence[aria-pressed="true"]{font-weight:700}
+.pq-explain{margin:1rem 0;padding:.8rem;border:1px solid var(--rule,#b8a98f);border-radius:8px;background:var(--paper,#fbf8f1)}
+.pq-explain h3{margin-top:0}
+.pq-explain p{margin:.6em 0}
+@media(max-width:480px){.pq-notebook{grid-template-columns:1fr}}
 
 </style><style id="wide">
   /* clearer sections: each box has its own colour, a heading band and space around it */
@@ -3269,7 +3284,7 @@ if (canSpeak) {
   speakBtn.hidden = false;
   speakBtn.onclick = () => {
     if (speakBtn.getAttribute('aria-pressed') === 'true') { stopSpeaking(); return; }
-    const text = Array.from(sheet.querySelectorAll('.readable')).map(n => n.textContent).join(' ');
+    const text = Array.from(sheet.querySelectorAll('.readable')).filter(n => !n.closest('[hidden]')).map(n => n.textContent).join(' ');
     try {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-CA'; u.rate = 0.95;
@@ -4117,8 +4132,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'wfw-2026-11-15-perspective-review';
-const VERSION_LABEL = 'December 17, 2026 · perspective quests (review)';
+const GAME_VERSION = 'wfw-2026-11-15-perspective-review-2';
+const VERSION_LABEL = 'December 17, 2026 · perspective quests (review 2)';
 const KEY_COUNTED = 'milling-table-counted-' + GAME_VERSION;
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -4620,17 +4635,17 @@ function runSummary() {
 try { localStorage.removeItem('milling-table-reflections'); } catch (e) { /* storage blocked */ }
 const PERSPECTIVE_QUESTS = {"24":{"title":"Whose doorway?","intro":"Kirsty and the Mi’kmaw family have met in Piktuk. Explore what each brings to this encounter.","clues":[["The gift","The woman offers moose meat during a difficult winter."],["The greeting","The girl smiles and says kwe’. Kirsty answers with a Gaelic word of welcome."],["The place","Kirsty realizes that she is not the one welcoming a guest to her own land."]],"question":"Which interpretation fits all three clues?","options":[["Two children are trying to understand one another across languages.","Yes. In this scene the exchange begins with generosity, curiosity and the recognition that Kirsty is the newcomer."],["Kirsty knows exactly what the girl means because she smiles.","A smile can help communication, but Kirsty is still guessing. She can listen and ask, rather than assume."],["Giving food makes the land belong equally to both families.","A gift is not a transfer of land. The story takes place in Mi’kma’ki."]],"reflect":"What would respectful curiosity look like here?"},"201":{"title":"One island, different stakes","intro":"Before Angus chooses whom to ask, investigate what the eviction means to different people.","clues":[["Father’s words","Lachlan calls the offer to pay for the ships a kindness."],["Mother’s words","She calls it a strange kind of kindness that empties an island."],["Angus’s home","Angus’s family has lived on Rum for generations, but the sheep farmer wants the land."]],"question":"Which conclusion is supported by these clues?","options":[["Father and Mother disagree about whether the island matters.","The text does not establish that. They disagree about the offer; don't confuse that with how much home matters."],["Everyone benefits equally from the move.","The family must leave. The person who wants the land has a very different degree of power."],["The paid passage helps with the journey, but does not make leaving voluntary.","Yes. Both parents can see the offer differently while the family still lacks the power to stay."]],"reflect":"What question could Angus ask each parent?"},"224":{"title":"Whose voice is missing?","intro":"At the schoolhouse, examine the competing petitions before Angus responds.","clues":[["Mi’kmaw petition","Mi’kmaq petition the government to stop settlers from taking over their land."],["Settler petition","A neighbour asks the government to divide and sell half of the reserve."],["The neighbour’s claim","He says the land is not farmed, as though that should decide its use."]],"question":"What should Angus consider before deciding?","options":[["If land is not visibly farmed, no one uses it.","Not supported. Farming is only one way people use and care for land."],["Listen to the Mi’kmaw claim and ask who actually has the right to decide.","Yes. It recognizes that different uses of land do not erase Mi’kmaw rights or consent."],["The neighbour needs land, so both petitions have the same authority.","Need is real, but does not establish entitlement. Compare who controls the meeting and whose land is at issue."]],"reflect":"Which voices are present in the room, and which are being spoken about?"},"522":{"title":"Words that make a ward feel like home","intro":"Consider what language offers two patients and their nurse.","clues":[["Frank’s joke","Frank says something in Mi’kmaw that makes another patient laugh."],["Mary’s memory","Mary recalls Cape Breton soldiers talking Gaelic with one another."],["Shared ward","The patients have other lives, friendships and languages beyond their illnesses."]],"question":"What is the most evidence-based way for Mary to understand this moment?","options":[["The shared language helps the patients connect; Mary can ask respectfully and listen.","Yes. This recognizes the patients as people with their own relationships, not just people receiving care."],["The patients must be making fun of Mary whenever she cannot understand.","The text shows one joke, not the meaning of every conversation."],["Mary can understand their whole experience because she also speaks Gaelic.","A shared experience may help her connect, but does not make their experiences identical."]],"reflect":"What could Mary ask Frank without expecting him to teach her?"}};
 /* Perspective quest display: adapted from Angus's createHighlands WebGL camera,
-   coordinate projection and solid mesh lighting. The stage is deliberately an
-   abstract evidence table, not a reconstruction of a person, object or place. */
+   coordinate projection and solid mesh lighting. The stage is an abstract
+   evidence table, not a reconstruction of historical artifacts or people. */
 function perspectiveQuest(id) {
-  const quests = PERSPECTIVE_QUESTS;
-  const q = quests[String(id)];
+  const q = PERSPECTIVE_QUESTS[String(id)];
   if (!q) return null;
   const section = el('section', { class: 'pq-card noprint', 'aria-label': 'Perspective quest' });
   const h = el('h2', {text: 'Perspective quest: ' + q.title});
   const intro = el('p',{class:'readable pq-intro',text:q.intro});
   const launch = el('button',{class:'gamebtn pq-launch',type:'button',text:'Explore the clues', 'aria-expanded':'false'});
-  const body = el('div',{class:'pq-body'}); body.hidden = true;
+  const body = el('div',{class:'pq-body',id:'perspective-activity-'+id}); body.hidden = true;
+  launch.setAttribute('aria-controls',body.id);
   section.append(h,intro,launch,body);
   let cleanup = null;
   launch.onclick = () => {
@@ -4639,54 +4654,102 @@ function perspectiveQuest(id) {
       body.replaceChildren(); body.hidden=true; launch.textContent='Explore the clues'; launch.setAttribute('aria-expanded','false'); return;
     }
     body.hidden=false; launch.textContent='Close quest and return to the story'; launch.setAttribute('aria-expanded','true');
-    const instruction=el('p',{class:'readable',text:'Select each clue. Think about what each person knows, what matters to them, and what the story does not tell us.'});
+    const instruction=el('p',{class:'readable',text:'Explore all three clues to compare the people’s experiences. These clues summarize this story scene; they are not quotations from historical records.'});
     const stage=el('div',{class:'pq-stage'});
     const canvas=el('canvas',{class:'pq-world','aria-hidden':'true'}); canvas.width=640; canvas.height=360; stage.append(canvas);
     const markers=el('div',{class:'pq-markers'});stage.append(markers);
     const controls=el('div',{class:'row tight pq-camera'});
     const left=el('button',{type:'button',class:'gamebtn',text:'← Turn view', 'aria-label':'Turn the evidence table left'});
+    const reset=el('button',{type:'button',class:'gamebtn',text:'Centre view'});
     const right=el('button',{type:'button',class:'gamebtn',text:'Turn view →', 'aria-label':'Turn the evidence table right'});
-    const flat=el('button',{type:'button',class:'gamebtn',text:'Text view'});controls.append(left,right,flat);
+    const flat=el('button',{type:'button',class:'gamebtn',text:'Text view'});controls.append(left,reset,right,flat);
+    const modeStatus=el('p',{class:'hint pq-mode',role:'status'});
     const clueList=el('div',{class:'pq-clues', 'aria-label':'Clues'});
-    const shown=el('div',{class:'pq-detail',role:'status','aria-live':'polite'});
-    const found=new Set();
-    const status=el('p',{class:'hint',text:'0 of 3 clues explored'});
+    const found=new Set(), selected=new Set(), clueCards=[], markerButtons=[], clueButtons=[];
+    let interpretation=null;
+    const status=el('p',{class:'hint',role:'status','aria-live':'polite',text:'0 of '+q.clues.length+' clues explored'});
+    const notebook=el('div',{class:'pq-notebook', 'aria-label':'Discovered clues'});
+    const notebookInstruction=el('p',{class:'readable pq-notebook-guide',text:'Keep the evidence you find in view. Select the clues that help explain your thinking.'});notebookInstruction.hidden=true;
     const answer=el('div',{class:'pq-answer'});answer.hidden=true;
     const question=el('h3',{class:'readable',text:q.question});
     const feedback=el('p',{class:'readable pq-feedback',role:'status','aria-live':'polite'});
+    const explain=el('div',{class:'pq-explain'});explain.hidden=true;
+    const evidenceLine=el('p',{class:'readable pq-evidence-line',role:'status','aria-live':'polite'});
+    const reflection=el('p',{class:'readable',text:q.reflect});
+    explain.append(el('h3',{class:'readable',text:'Explain your thinking'}),evidenceLine,reflection);
     const options=el('div',{class:'choices'});
-    q.options.forEach(([label,response])=>{
-      const b=el('button',{type:'button',class:'choice',text:label,'aria-pressed':'false'});
-      b.onclick=()=>{Array.from(options.children).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));feedback.textContent=response+' '+q.reflect;}; options.append(b);
+    const updateEvidence=()=>{
+      if(interpretation===null)return;
+      const names=[...selected].sort((a,b)=>a-b).map(i=>q.clues[i][0]);
+      evidenceLine.textContent=names.length
+        ? 'Evidence you selected: '+names.join('; ')+'. Explain how it supports or challenges your interpretation.'
+        : 'Choose one or more of your discovered clues as evidence. Explain why that evidence helps you understand the situation.';
+    };
+    q.options.forEach(([label,response],i)=>{
+      const b=el('button',{type:'button',class:'choice readable',text:label,'aria-pressed':'false'});
+      b.onclick=()=>{interpretation=i;Array.from(options.children).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));feedback.textContent=response;explain.hidden=false;updateEvidence();};
+      options.append(b);
     });
-    answer.append(question,options,feedback);
-    let world=null, textMode=false;
+    answer.append(question,options,feedback,explain);
+    let world=null, textMode=false, viewAngle=0;
     try {world=pqWorld(canvas);}catch(e){/* Text mode remains fully usable. */}
-    const markerButtons=[],clueButtons=[];
-    const choose=i=>{
-      found.add(i); const cl=q.clues[i];
-      shown.replaceChildren(el('h3',{class:'readable',text:cl[0]}),el('p',{class:'readable',text:cl[1]}));
-      status.textContent=found.size+' of 3 clues explored';
+    function syncEvidence(){
+      clueCards.forEach((entry,i)=>{
+        const chosen=selected.has(i);
+        entry.card.dataset.support=String(chosen);
+        entry.button.setAttribute('aria-pressed',String(chosen));
+        entry.button.textContent=chosen?'✓ Evidence selected':'Select as evidence';
+      });
+      updateEvidence();
+    }
+    function choose(i){
+      const cl=q.clues[i];if(!cl)return;
+      found.add(i);notebookInstruction.hidden=false;
+      clueCards.forEach((entry,j)=>{entry.card.hidden=!found.has(j);entry.card.dataset.active=String(j===i);});
+      status.textContent=found.size+' of '+q.clues.length+' clues explored. '+cl[0]+' revealed.';
       markerButtons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i)); b.dataset.seen=String(found.has(j));});
       clueButtons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i)); b.textContent=(found.has(j)?'✓ ':'')+q.clues[j][0];});
       if(found.size===q.clues.length)answer.hidden=false;
-    };
+    }
     q.clues.forEach((cl,i)=>{
       const marker=el('button',{type:'button',class:'pq-marker',text:String(i+1),'aria-label':'Explore '+cl[0],'aria-pressed':'false'});marker.onclick=()=>choose(i);markers.append(marker);markerButtons.push(marker);
       const b=el('button',{type:'button',class:'gamebtn',text:cl[0],'aria-pressed':'false'});b.onclick=()=>choose(i);clueList.append(b);clueButtons.push(b);
+      const card=el('article',{class:'pq-note'});card.hidden=true;
+      const evidence=el('button',{type:'button',class:'gamebtn pq-evidence',text:'Select as evidence','aria-pressed':'false','aria-label':'Use '+cl[0]+' as evidence'});
+      evidence.onclick=()=>{if(selected.has(i))selected.delete(i);else selected.add(i);syncEvidence();};
+      card.append(el('h3',{class:'readable',text:cl[0]}),el('p',{class:'readable',text:cl[1]}),evidence);
+      clueCards.push({card,button:evidence});notebook.append(card);
     });
+    function release(){
+      if(world){try{world.dispose();}catch(e){}world=null;}
+    }
+    function setCameraButtons(){
+      left.disabled=viewAngle<=-2;right.disabled=viewAngle>=2;reset.disabled=viewAngle===0;
+    }
     function paint(){
       if(!world||textMode)return;
-      try{const positions=world.paint();positions.forEach((p,i)=>{markerButtons[i].style.left=(p[0]/640*100)+'%';markerButtons[i].style.top=(p[1]/360*100)+'%';});}catch(e){setText(true);}
+      try{const positions=world.paint();positions.forEach((p,i)=>{markerButtons[i].style.left=(p[0]/640*100)+'%';markerButtons[i].style.top=(p[1]/360*100)+'%';});}
+      catch(e){release();setText(true);}
     }
-    function setText(on){textMode=on||!world;stage.hidden=textMode;left.hidden=right.hidden=textMode;flat.hidden=!world;flat.textContent=textMode?'3D view':'Text view';if(!textMode)paint();}
-    left.onclick=()=>{if(world){world.turn(-1);paint();}};right.onclick=()=>{if(world){world.turn(1);paint();}};flat.onclick=()=>setText(!textMode);
+    function setText(on){
+      textMode=on||!world;stage.hidden=textMode;left.hidden=reset.hidden=right.hidden=textMode;flat.hidden=!world;
+      flat.textContent=textMode?'3D view':'Text view';
+      modeStatus.textContent=!world?'3D is not available on this device. Use the clue buttons to complete the same quest.':textMode?'Text view: all clue and evidence actions work here.':'Select a numbered marker or a clue button.';
+      if(textMode&&!world)controls.hidden=true;else controls.hidden=false;
+      if(!textMode){setCameraButtons();paint();}
+    }
+    function turn(dir){
+      if(!world)return;
+      const next=Math.max(-2,Math.min(2,viewAngle+dir));
+      if(next!==viewAngle){world.turn(next-viewAngle);viewAngle=next;}
+      setCameraButtons();paint();
+    }
+    left.onclick=()=>turn(-1);right.onclick=()=>turn(1);reset.onclick=()=>turn(-viewAngle);flat.onclick=()=>setText(!textMode);
     const close=el('button',{type:'button',class:'secondary',text:'Return to the story'});close.onclick=()=>{launch.click();launch.focus();};
-    body.append(instruction,stage,controls,clueList,status,shown,answer,close);
-    const lost=e=>{e.preventDefault();world=null;setText(true);};canvas.addEventListener('webglcontextlost',lost);
-    // Each quest is drawn once or when the player turns the view: no animation,
-    // timer, sound, stored answers, or impact on story gates, scores or endings.
-    cleanup=()=>{canvas.removeEventListener('webglcontextlost',lost);if(world)world.dispose();world=null;};
+    body.append(instruction,stage,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close);
+    const lost=e=>{e.preventDefault();const moveFocus=stage.contains(document.activeElement)||controls.contains(document.activeElement);release();setText(true);if(moveFocus&&clueButtons[0])clueButtons[0].focus();};canvas.addEventListener('webglcontextlost',lost);
+    // No animation, timer, stored responses, scores, or changed story gates.
+    cleanup=()=>{canvas.removeEventListener('webglcontextlost',lost);release();};
     const observer=new MutationObserver(()=>{if(!section.isConnected){observer.disconnect();if(cleanup)cleanup();}});
     observer.observe(document.body,{childList:true,subtree:true});
     const dispose=cleanup;cleanup=()=>{observer.disconnect();dispose();};
@@ -4728,9 +4791,9 @@ function pqWorld(canvas){
     quad(A,B,C,D,col);quad(F,E,H,G,col);quad(E,A,D,H,col);quad(B,F,G,C,col);quad(D,C,G,H,col);quad(E,F,B,A,col);
   }
   // Neutral exhibit: three geometrical clue stands, not historical artifacts.
-  block(0,-8,0,235,8,145,'#806c52');block(0,0,-62,228,5,6,'#bdab8c');
-  for(let x=-104;x<=104;x+=26)block(x,-.15,0,1,.25,130,'#6f604e');
-  const xs=[-70,0,70],zs=[6,-19,6],colors=['#355f75','#9b6138','#58714d'];
+  block(0,-13,0,248,5,154,'#3f4846');block(0,-8,0,244,8,150,'#806c52');block(0,0,-67,234,4,7,'#bdab8c');
+  for(let x=-110;x<=110;x+=22)block(x,-.15,0,1,.25,130,'#6f604e');
+  const xs=[-83,0,83],zs=[6,-19,6],colors=['#355f75','#9b6138','#58714d'];
   xs.forEach((x,i)=>{
     const z=zs[i];block(x,0,z,48,5,44,'#cab998');block(x,5,z,32,24,30,colors[i]);block(x,29,z,42,6,38,'#ede1c7');
     block(x,35,z,27,17,24,colors[i]);block(x,52,z,31,3,28,'#f1dec0');
@@ -4743,7 +4806,7 @@ function pqWorld(canvas){
     for(const [key,val] of Object.entries({eye,right,up,back}))gl.uniform3fv(gl.getUniformLocation(program,key),val);
     gl.uniform1f(gl.getUniformLocation(program,'focal'),focal);gl.drawArrays(gl.TRIANGLES,0,verts.length/9);
     return xs.map((x,i)=>project([x,59,zs[i]]));
-  },dispose(){gl.deleteBuffer(buffer);for(const sh of shaders)gl.deleteShader(sh);gl.deleteProgram(program);}};
+  },dispose(){gl.deleteBuffer(buffer);for(const sh of shaders)gl.deleteShader(sh);gl.deleteProgram(program);const lose=gl.getExtension('WEBGL_lose_context');if(lose)lose.loseContext();}};
 }
 
 function render(id) {
