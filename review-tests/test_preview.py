@@ -1,7 +1,19 @@
 """Offline review package smoke test. Run after python preview_tool.py."""
-import os,shutil
+import os,shutil,time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+
+def wait_for_clip(frame, duration):
+    # Poll from Python. Playwright's wait_for_function uses eval inside the
+    # sandboxed story, which the offline file intentionally forbids.
+    deadline = time.monotonic() + 12
+    while time.monotonic() < deadline:
+        if frame.evaluate("""d => SND.on && SND._audio().ctx.state==='running'
+                && __plays.some(x=>x.state==='running' && Math.abs(x.duration-d)<.02)""", duration):
+            return
+        time.sleep(.05)
+    raise AssertionError(f"Expected {duration}s playback, saw {frame.evaluate('__plays')}")
+
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROME_PATH') or shutil.which('google-chrome'),headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader'])
     page=browser.new_page(viewport={'width':1366,'height':768})
@@ -30,12 +42,12 @@ with sync_playwright() as p:
         assert frame.evaluate("String(current)")==id
         assert frame.evaluate("!SND.on && __plays.length===0")
         f.locator('#soundBtn').press('Enter')
-        frame.wait_for_function("d=>SND.on && SND._audio().ctx.state==='running' && __plays.some(x=>Math.abs(x.duration-d)<.03)",arg=duration)
+        wait_for_clip(frame, duration)
         f.locator('.pq-launch').press('Enter')
         f.locator('.pq-world').wait_for(state='visible')
         if id=='509':
             f.locator('.pq-clues button').first.press('Enter')
-            frame.wait_for_function("__plays.some(x=>Math.abs(x.duration-.627)<.02)")
+            wait_for_clip(frame, .627)
         f.locator('.pq-launch').press('Enter')
         f.locator('#soundBtn').press('Enter')
         assert frame.evaluate("!SND.on && !SND.playing")

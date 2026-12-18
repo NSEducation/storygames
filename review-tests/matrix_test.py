@@ -155,6 +155,10 @@ def exercise(browser, slug, who, ids, touch, out, test_map=False):
             assert not row["ogg"], "unexpected load before sound on"
             if test_map:
                 tour=p.locator(".tour")
+                # Open the background section as a student would before using Next.
+                if not tour.is_visible():
+                    hit("details:has(> .tour) > summary")
+                tour.wait_for(state="visible")
                 assert tour.locator("svg path").count()>0, "missing map drawing"
                 before=tour.inner_text()
                 hit(".tourctl button",1)
