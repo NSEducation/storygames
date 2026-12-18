@@ -147,6 +147,8 @@ A modern field recording illustrates a sound. Its use does not establish the his
 
 ### Adventure edition 3
 
+[Words #44](https://github.com/NSEducation/storygames/pull/44) · [Soldiers #45](https://github.com/NSEducation/storygames/pull/45) · [Milling Table #46](https://github.com/NSEducation/storygames/pull/46) · [Box #47](https://github.com/NSEducation/storygames/pull/47) · [World War One #48](https://github.com/NSEducation/storygames/pull/48) · [Combined release #49](https://github.com/NSEducation/storygames/pull/49)
+
 The saved item and the final field book message now use light text against dark green. A general paragraph rule had overridden the item colour. The text checks now measure contrast on the field book in each of the 39 quests. Story content and field book keys are unchanged.
 
 ### Adventure edition 2
