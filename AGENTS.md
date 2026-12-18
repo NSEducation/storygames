@@ -2,6 +2,8 @@
 
 Read this whole file before doing any work in this repository.
 
+Read the [Storygames development record](docs/development-record.md) for sitewide coverage, changes and open work. When a change affects the record, update the relevant entries with the pull request or commit, checks performed and outstanding review.
+
 ## Who this is for
 
 - History story games for Grade 7 social studies students (ages 12 to 14) in Nova Scotia, made by teacher Mark MacFadyen.
