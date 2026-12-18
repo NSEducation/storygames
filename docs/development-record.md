@@ -145,6 +145,10 @@ A modern field recording illustrates a sound. Its use does not establish the his
 
 ## Release checks
 
+### Adventure edition 3
+
+The saved item and the final field book message now use light text against dark green. A general paragraph rule had overridden the item colour. The text checks now measure contrast on the field book in each of the 39 quests. Story content and field book keys are unchanged.
+
 ### Adventure edition 2
 
 - Compared the five pages with [ec34b0e](https://github.com/NSEducation/storygames/tree/ec34b0e). The original 1,208 passages, 258 endings, choices, interviews and save keys were retained. The field book has its own local key. In Mary’s ward the walk now ends beside the second patient.
