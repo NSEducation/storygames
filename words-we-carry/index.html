@@ -1135,6 +1135,8 @@ function wcSplit(inner, L) {
     const tips = Object.assign({}, wcPeople(L));
     if (tips.whole) return `<g data-tip="${tips.whole}">${inner}</g>`;
     if (!tips.head && !tips.body && !tips.feet) return inner;
+    // Keep the anchors for hats, clothing and shoes stable as the brushwork changes.
+    // Extra strokes belong to the painted piece under them and do not extend its bounds.
     const parts = []; let i = 0;
     while (i < inner.length) {
       if (inner[i] !== '<') { const j = inner.indexOf('<', i); parts.push({ html: inner.slice(i, j < 0 ? inner.length : j), ys: null }); if (j < 0) break; i = j; continue; }
@@ -1148,10 +1150,13 @@ function wcSplit(inner, L) {
         let m; while (depth && (m = open.exec(inner))) { depth += m[0][1] === '/' ? -1 : 1; p = m.index + m[0].length; }
         if (depth) return inner; end = p;
       }
-      parts.push({ html: inner.slice(i, end), ys: nm === 'g' ? null : wcYs(inner.slice(i, close + 1)) });
+      const html = inner.slice(i,end), tag = inner.slice(i,close+1);
+      const anchor = tag.match(/ data-bounds="([^"]+)"/);
+      if (parts.length && tag.includes('data-wash=')) parts[parts.length-1].html += html;
+      else parts.push({html, ys: anchor ? anchor[1].split(',').map(Number) : nm === 'g' ? null : wcYs(tag)});
       i = end;
     }
-    const known = parts.filter((p) => p.ys && p.html.indexOf('opacity="0.16"') < 0);   // not the soft shadow on the ground
+    const known = parts.filter((p) => p.ys && !p.html.startsWith('<g class="cast-shade"') && p.html.indexOf('opacity="0.16"') < 0);   // not the soft shadow on the ground
     if (known.length < 3) return inner;
     const T = Math.min(...known.map((p) => p.ys[0])), Bt = Math.max(...known.map((p) => p.ys[1])), Hh = Bt - T;
     if (!(Hh > 10)) return inner;
@@ -2045,7 +2050,20 @@ const ART = (() => {
         '" fill="'+c+'"'+(op===1?'':' opacity="'+op+'" pointer-events="none"')+tag+'/>';
     };
     const gleam = '#fff1ca', umber = '#291b21';
-    function storyPortrait(x,y,r,L,style,o,mood,part) {
+    function anchored(x,y,r,paint) {
+      const t=fx(y), b=fx(r);
+      return '<g data-bounds="'+(t-b)+','+(t+b)+'">'+paint+'</g>';
+    }
+    const storyPortrait = (x,y,r,L,style,o,mood,part) => {
+      const paint=portraitInk(x,y,r,L,style,o,mood,part);
+      return part && L.hat !== "peaked" ? paint : anchored(x,y,r,paint);
+    };
+    const storyPalm = (x,y,r,...args) => anchored(x,y,r,palmInk(x,y,r,...args));
+    const glaze = ink => '<g data-wash="1" pointer-events="none">'+ink+'</g>';
+    const storyPanel = (...args) => glaze(panelInk(...args));
+    const storyPleats = (...args) => glaze(pleatInk(...args));
+    const storyCloth = (...args) => glaze(clothInk(...args));
+    function portraitInk(x,y,r,L,style,o,mood,part) {
       const brush=wash(x,y,r,r), skin=L.skin, ink=L.ink || '#21191a', hair=L.hair;
       const old=L.old || L.age==='old' || style==='grey';
       const kid=L.kid || L.kind==='CHILD' || L.kind==='GIRL';
@@ -2090,9 +2108,9 @@ const ART = (() => {
           }
         }
         if (!['bob','long','topknot'].includes(style)) {
-          s+=brush('M-24 24 Q-41 -2 -19 -7 Q1 -11 2 16 Q0 43 -17 35Z',sh(skin,.92))+
+          s+=anchored(x,y+.14*r,r*.25,brush('M-24 24 Q-41 -2 -19 -7 Q1 -11 2 16 Q0 43 -17 35Z',sh(skin,.92))+
             shadow('M-25 13 Q-21 -6 -8 6 Q-14 3 -14 21 Q-20 24 -25 13Z',.28)+
-            light('M-32 11 Q-33 -16 -10 -7 Q-28 -8 -32 11Z',.36);
+            light('M-32 11 Q-33 -16 -10 -7 Q-28 -8 -32 11Z',.36));
         }
       }
       const sad=mood==='sad', smile=mood==='glad'&&!o.sleep;
@@ -2107,32 +2125,32 @@ const ART = (() => {
           eye('M52 -12 Q49 -20 58 -17 Q62 -13 57 -10Z','#fffbed');
       }
       if (old) s+=shadow('M20 -9 L5 -13 L14 -8Z M29 1 Q49 11 60 1 Q46 16 29 1Z M77 27 Q59 35 55 52 Q53 34 77 27Z',.32);
-      return s+brush(sad?'M49 60 Q61 43 93 49 L93 55 Q65 51 49 60Z':smile?'M45 40 Q65 54 95 42 L93 50 Q61 64 45 40Z':'M52 49 Q74 46 94 48 L93 54 Q67 56 52 49Z',sh(skin,.44));
+      return s+anchored(x,y+r*(sad ? .555 : smile ? .56 : .545),.02*r,brush(sad?'M49 60 Q61 43 93 49 L93 55 Q65 51 49 60Z':smile?'M45 40 Q65 54 95 42 L93 50 Q61 64 45 40Z':'M52 49 Q74 46 94 48 L93 54 Q67 56 52 49Z',sh(skin,.44)));
     }
-    function storyPalm(x,y,r,c,dx=0,dy=1) {
+    function palmInk(x,y,r,c,dx=0,dy=1) {
       const p=wash(x,y,r,r,Math.atan2(-dx,dy));
       return p('M-68 -82 Q-96 -43 -88 37 Q-84 99 -37 95 Q-16 120 13 100 Q58 105 61 66 L63 24 Q95 62 98 29 Q96 -24 54 -79Z',c)+
         p('M-81 -44 Q-80 55 -16 71 L-20 21 L-2 81 L31 82 L31 22 L43 85 Q12 110 -37 92 Q-104 93 -81 -44Z M55 -30 L65 32 L48 5Z',umber,.23)+
         p('M-4 -69 Q40 -72 49 -19 L29 19 Q33 -41 -4 -69Z',gleam,.25);
     }
-    function storyPanel(x,y,w,h,angle=0){
+    function panelInk(x,y,w,h,angle=0){
       const p=wash(x,y,w,h,angle);
       return p('M-94 0 L-32 0 Q-58 35 -28 53 L-62 47 L-35 61 L-48 100 L-90 100Z M-40 83 L43 81 L-34 86Z',umber,.18)+
         p('M35 1 Q103 0 74 25 L44 41 Q73 15 35 1Z M60 50 L74 93 L42 94Z',gleam,.22);
     }
-    function storyCloth(x,y,w,h) {
+    function clothInk(x,y,w,h) {
       const p=wash(x,y,w,h);
       return p('M-97 1 L-49 2 Q-77 33 -37 56 L-71 48 Q-57 60 -19 68 Q-58 66 -57 98 L-84 98Z M-51 0 Q-28 11 24 6 L57 0Z M17 82 Q60 77 78 69 Q60 81 17 82Z',umber,.18)+
         p('M-79 5 Q-69 48 -41 53 Q-69 36 -79 5Z M-58 65 Q-28 73 6 70 L-47 75Z M46 65 L78 51 L72 61Z',umber,.12)+
         p('M18 2 L93 1 L82 7 Q53 5 43 12Z M34 47 Q56 31 65 12 Q74 36 34 47Z M-40 68 L8 72 L-7 74Z M65 80 L80 95 L42 98Z',gleam,.19);
     }
-    function storyPleats(top,hem,w) {
+    function pleatInk(top,hem,w) {
       const p=wash(0,top,w,hem-top);
       return p('M-53 1 Q-48 28 -83 98 L-53 98 Q-62 85 -40 11Z M-13 4 L-38 99 L-20 98Z M17 2 Q18 43 44 98 L31 98Z M49 1 L76 98 L85 99Z',umber,.15)+
         p('M-30 11 Q-47 76 -43 97 L-34 94Z M-4 4 L-14 96 Q-4 100 8 96Z M27 3 Q36 72 56 98 L67 97Z',gleam,.17)+
         p('M-76 95 Q-7 99 78 95 Q-3 100 -76 95Z',umber,.25);
     }
-    const storyShadow='<g fill="#231a22" pointer-events="none"><ellipse cx="-2" cy="0" rx="16" ry="2.6" opacity=".07"/><ellipse cx="0" cy="0" rx="12" ry="1.8" opacity=".13"/><ellipse cx="1" cy="0" rx="9" ry="1" opacity=".14"/></g>';
+    const storyShadow='<g class="cast-shade" data-bounds="-1.2,2.2" fill="#231a22" pointer-events="none"><ellipse cx="-2" cy="0" rx="16" ry="2.6" opacity=".07"/><ellipse cx="0" cy="0" rx="12" ry="1.8" opacity=".13"/><ellipse cx="1" cy="0" rx="9" ry="1" opacity=".14"/></g>';
     function head(cx, cy, r, L, o = {}) {
       const H = L.hair, Sk = L.skin, hat = L.hat || '', c = L.hatC || '#2B2420';
       const st = L.style || (L.sex === 'f' ? 'bun' : 'crop');
@@ -2377,7 +2395,7 @@ const ART = (() => {
       if (L.shawl) s.push(PL([at(-0.1, -0.02), at(1.1, -0.02), at(1.16, 0.46), at(0.5, 0.78), at(-0.16, 0.46)], L.shawl));
       if (L.fur) s.push(PL([at(-0.14, -0.03), at(0.2, -0.03), at(0.14, 1), at(-0.2, 1)], L.fur), PL([at(1.14, -0.03), at(0.8, -0.03), at(0.86, 1), at(1.2, 1)], L.fur));
       if (L.beads) for (let i = -2; i <= 2; i++) s.push(C(...at(0.5 + i * 0.085, 0.07 + (2 - Math.abs(i)) * 0.028), 0.62, A(L.copper && i % 2 ? '#B87333' : '#F4F1EA')));
-      s.push('<g opacity=".16" pointer-events="none">'+PL([TL,at(.27,0),at(.16,.39),at(.35,.63),at(.19,.58),at(.23,1),BL],umber)+PL([TR,at(.57,0),at(.8,.09),at(.73,.51)],gleam)+'</g>');
+      s.push('<g data-wash="1" opacity=".16" pointer-events="none">'+PL([TL,at(.27,0),at(.16,.39),at(.35,.63),at(.19,.58),at(.23,1),BL],umber)+PL([TR,at(.57,0),at(.8,.09),at(.73,.51)],gleam)+'</g>');
       return s.join('');
     }
     // ---------- people standing, sitting, kneeling, running ----------
@@ -2872,7 +2890,7 @@ const ART = (() => {
   const rowHouses__ = (y) => [20, 115, 210, 305, 400, 495].map((x, i) => `<rect x="${x}" y="${y - 96 - (i % 2) * 10}" width="90" height="${96 + (i % 2) * 10}" fill="${['#8A7A66', '#A08A6C', '#7E6A5A'][i % 3]}"/>` + [0, 1, 2, 3].map((j) => `<rect x="${x + 14 + (j % 2) * 40}" y="${y - 80 + Math.floor(j / 2) * 36}" width="20" height="24" fill="#C9D3D8"/>`).join('')).join('');
   Object.assign(SET, {
     wcamp: (alt, o = {}) => frame(o.sky || SKY.winter, forest(150, 80, 22, '#2E4228') + snowfield(170) + camp([150, 250, 350], 204, 0.95) + smoke(250, 150, 1.2) + sled(480, 224, 0.8) + ppl(o, 400, 234), alt),
-    brook: (alt, o = {}) => frame(o.night ? SKY.night : (o.sky || SKY.morning), tallForest(o.night ? '#16241A' : '#2E4228') + gr(190, o.night ? '#1E2A22' : '#5E7347', 4) + `${wcOpen('brookwater')}<g data-tip="Brook|Follow the water through the picture. What could someone see from the bank that a person farther back in the woods might miss?">${sg7Brook(o.night)}</g>${wcClose('brookwater')}` + stk('M40,226 q20,-5 40,0 M220,234 q20,-5 40,0 M420,226 q20,-5 40,0', 1.6, '#C9DCE2') + (o.night ? torch(340, 150) : '') + ppl(o, o.apart ? 170 : 240, 212, 72, o.apart ? 230 : 44), alt),
+    brook: (alt, o = {}) => frame(o.night ? SKY.night : (o.sky || SKY.morning), tallForest(o.night ? '#16241A' : '#2E4228') + gr(190, o.night ? '#1E2A22' : '#5E7347', 4) + `${wcOpen('brookwater')}<g data-extra-note="1" data-tip="Brook|Follow the water through the picture. What could someone see from the bank that a person farther back in the woods might miss?">${sg7Brook(o.night)}</g>${wcClose('brookwater')}` + stk('M40,226 q20,-5 40,0 M220,234 q20,-5 40,0 M420,226 q20,-5 40,0', 1.6, '#C9DCE2') + (o.night ? torch(340, 150) : '') + ppl(o, o.apart ? 170 : 240, 212, 72, o.apart ? 230 : 44), alt),
     river: (alt, o = {}) => frame(o.sky || SKY.morning, forest(150, 76, 22, '#2E4228') + water(150, SEA.day) + canoeW(210, 192, 1.2, 2) + canoeW(410, 218, 1.5, 2), alt),
     narrows: (alt, o = {}) => frame(o.sky || SKY.morning, farShore(128) + water(130, o.sky === SKY.dusk ? SEA.dusk : SEA.day) + gr(196, '#8A7A5A', 4) + camp([80, 160, 240], 206, 0.9) + (o.crowd ? camp([520], 204, 0.8) + canoeW(470, 172, 1, 2) + canoeW(390, 156, 0.7, 2) : canoe(480, 216, 1.1, {})) + (o.sky === SKY.dusk ? fire(310, 230, 0.9) : '') + (o.heroes ? heroes(352, 238) : ppl(o, 350, 238)), alt),
     flats: (alt, o = {}) => frame(o.sky || SKY.grey, farShore(128) + water(130, SEA.grey) + gr(168, '#9A8F78', 2) + `${wcOpen('shellheap')}<path d="M430,206 Q486,150 546,206 Z" fill="#DAD4C4"/>${wcClose('shellheap')}` + sled(120, 226, 0.9) + fig('KNEEL', 240, 230, 80) + fig('KNEEL', 340, 236, 80, { flip: true }) + fig('CHILD', 400, 232, 60), alt),
@@ -16627,7 +16645,8 @@ const CHAPTERS29 = {"900": [1, 4, "Signing up"], "918": [2, 4, "In the trenches"
   const thin = (id) => {
     const wrap = sheet.querySelector('.art-wrap'); if (!wrap) return;
     const by = new Map();
-    wrap.querySelectorAll('[data-tip]').forEach((e) => { const t = (e.getAttribute('data-tip') || '').split('|')[0]; if (!by.has(t)) by.set(t, []); by.get(t).push(e); });
+    // Supplemental questions do not displace an existing clothing fact.
+    wrap.querySelectorAll('[data-tip]:not([data-extra-note])').forEach((e) => { const t = (e.getAttribute('data-tip') || '').split('|')[0]; if (!by.has(t)) by.set(t, []); by.get(t).push(e); });
     const cloth = [...by.keys()].filter((t) => CLOTH.has(t)).sort();
     if (cloth.length <= 1) return;
     const others = by.size - cloth.length;
