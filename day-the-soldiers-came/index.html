@@ -7864,7 +7864,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Look past the wharf to the houses.",
         "action": "Recall what hangs over the door at home",
-        "result": "Émile thinks of the blackened wooden snowshoes over his family’s door. Nobody remembers why they hang there."
+        "result": "Émile thinks of the blackened wooden snowshoes over his family’s door. Nobody remembers why they hang there.",
+        "view": [
+          50,
+          26,
+          -294,
+          167,
+          -0.17,
+          0.25,
+          569
+        ]
       },
       {
         "name": "Store poster",
@@ -7876,7 +7885,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Look for a gold star in the store window.",
         "action": "Identify the star on the poster",
-        "result": "Émile recognizes the star of the Acadian flag. The French poster invites Acadians to join the 165th Battalion."
+        "result": "Émile recognizes the star of the Acadian flag. The French poster invites Acadians to join the 165th Battalion.",
+        "view": [
+          131,
+          69,
+          -114,
+          128,
+          0,
+          0.05,
+          619
+        ]
       }
     ],
     "pair": [
@@ -7996,7 +8014,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Follow the bend in the road below the trees.",
         "action": "Trace the route the men and boys took",
-        "result": "Earlier, Muin recognized Joseph Landry and his son Pierre among the people walking up this road in their best clothes."
+        "result": "Earlier, Muin recognized Joseph Landry and his son Pierre among the people walking up this road in their best clothes.",
+        "view": [
+          -141,
+          -10,
+          -175,
+          141,
+          0.36,
+          0.38,
+          421
+        ]
       },
       {
         "name": "Church doors",
@@ -8068,7 +8095,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the dark wooden frames above the door.",
         "action": "Check what the family kept",
-        "result": "The snowshoes still hang over the door. The family remembers being told to leave them there."
+        "result": "The snowshoes still hang over the door. The family remembers being told to leave them there.",
+        "view": [
+          126,
+          86,
+          -57,
+          119,
+          -0.08,
+          0.012,
+          581
+        ]
       }
     ],
     "pair": [
@@ -8642,7 +8678,7 @@ function perspectiveQuest(id) {
     const zoom=button('fq-zoom','Look closer',()=>{
       if(!walking||selectedStop<0)return;
       sceneLabel.hidden=true;
-      player.inspect=player.inspect?null:task.targets[selectedStop].at;
+      player.inspect=player.inspect?null:task.targets[selectedStop];
       zoom.textContent=player.inspect?'Back to view':'Look closer';
       paint();stage.scrollIntoView({block:'center'});
     });
@@ -11850,8 +11886,11 @@ function pqWorld(canvas, scene, profile) {
         const yaw=player.orbit*.145;
         // Keep the back wall behind the subject. In study mode use a longer lens
         // from the open side of the room, so the camera never goes inside a prop.
-        if(player.inspect){
-          const [x,y,z]=player.inspect;
+        // Inspect small objects from above and beds from the aisle, clear of beams and screens.
+        // Each optional view specifies centre, distance, yaw, pitch and focal length.
+        if(player.inspect?.view)camera(...player.inspect.view);
+        else if(player.inspect){
+          const [x,y,z]=player.inspect.at;
           const at=Math.max(22,y);
           const distance=Math.max(132,Math.min(282,238-z*.58));
           camera(x*.94,at,z,distance,yaw*.4,.21,distance*3.43);
