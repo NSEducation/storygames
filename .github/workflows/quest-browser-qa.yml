@@ -6,7 +6,16 @@ on:
 permissions:
   contents: read
 jobs:
+  public-site:
+    if: contains(github.event.head_commit.message, '[public check]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify that the published pages match the tested versions
+        run: node review-tests/live-site.cjs
   chromium:
+    if: "!contains(github.event.head_commit.message, '[public check]')"
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
