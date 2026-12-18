@@ -17,9 +17,10 @@ const check=async (label,fn)=>{
   catch (err){ failures.push({label,error:String(err.stack||err)});console.error('FAIL',label,err);}
 };
 (async()=>{
- const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  for(const profile of [{name:'chromebook',width:1366,height:768,touch:false},{name:'phone',width:390,height:844,touch:true}]){
   const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},hasTouch:profile.touch,isMobile:profile.touch,deviceScaleFactor:1});
+  context.setDefaultTimeout(3500);
   // No class records, analytics, or other external requests.
   await context.route('**/*',r=>r.request().url().startsWith(base)||r.request().url().startsWith('data:')?r.continue():r.abort());
   for(const [game,ids] of Object.entries(games)){
