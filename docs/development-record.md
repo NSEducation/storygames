@@ -97,6 +97,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 18 | The game-specific changes below added optional quests, story illustrations, maps and expressive portraits. [#29](https://github.com/NSEducation/storygames/pull/29) then revised the Gaelic cover, the milling board in Angus 215 and 248, and the Port Hood epilogue. |
 | Dec 18 | Integrated 39 walkable scenes into the 19 storylines, removed separate adventure tiles, improved story illustrations and maps, and connected Dot’s credited recordings. [Shared files](https://github.com/NSEducation/storygames/pull/31) · [Words](https://github.com/NSEducation/storygames/pull/32) · [Soldiers](https://github.com/NSEducation/storygames/pull/33) · [Milling Table](https://github.com/NSEducation/storygames/pull/34) · [Box](https://github.com/NSEducation/storygames/pull/35) · [WWI](https://github.com/NSEducation/storygames/pull/36) |
 | Dec 18 | Upgraded all 39 embedded quests with a field book, scene-specific tasks, interactive subjects, closer views and new light and scenery. [Words #38](https://github.com/NSEducation/storygames/pull/38) · [Soldiers #39](https://github.com/NSEducation/storygames/pull/39) · [Milling Table #40](https://github.com/NSEducation/storygames/pull/40) · [Box #41](https://github.com/NSEducation/storygames/pull/41) · [World War One #42](https://github.com/NSEducation/storygames/pull/42) · [Gallery and checks #43](https://github.com/NSEducation/storygames/pull/43) |
+| Dec 18 | [Cultural review](cultural-review.md) across all five games and supporting pages, including teaching activities, image descriptions and revised end-of-path questions. |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
@@ -111,6 +112,8 @@ The game names below open the source files. Only the last three columns represen
 **Check for overlapping changes before merging.** At the baseline, drafts [#5](https://github.com/NSEducation/storygames/pull/5)–[#9](https://github.com/NSEducation/storygames/pull/9) still target `angus-in-3d`. Their quest work reached `main` through later game-specific releases. A comparison of [#6](https://github.com/NSEducation/storygames/pull/6) with this baseline also includes Angus’s separate adventure. Start from current `main`, compare files and bring forward only missing work.
 
 ## Open work
+
+The [cultural review questions](cultural-review.md#questions-to-carry-forward) identify additional passages for educators, historians and community members.
 
 These were the open questions and requests at the baseline. A merge records what changed in the repository. Classroom testing and independent historical or community review need their own evidence.
 
@@ -144,6 +147,17 @@ The inventory, audit package and four Web archives agreed on 243 recordings. The
 A modern field recording illustrates a sound. Its use does not establish the historical location, period or practice. The main stories and old bookmarks share recording files and keep their own save formats.
 
 ## Release checks
+
+### Stories and perspectives
+
+[Words #50](https://github.com/NSEducation/storygames/pull/50) · [Soldiers #51](https://github.com/NSEducation/storygames/pull/51) · [Milling Table #52](https://github.com/NSEducation/storygames/pull/52) · [Box #53](https://github.com/NSEducation/storygames/pull/53) · [WWI #54](https://github.com/NSEducation/storygames/pull/54) · [Release #55](https://github.com/NSEducation/storygames/pull/55)
+
+[Review, pictures, sources and open questions](cultural-review.md) · [Printable review guide](Storygames-cultural-review.pdf)
+
+- Checked the full site's 32 HTML files, two PDFs and the six linked classroom handouts. Revised 276 main passage records and 51 quiz entries. The 19 bookmarked games recognize 138 older saved notes. The original 1,037 standard choice destinations and 258 endings remain intact.
+- The five stories ask about circumstances and evidence at the end of a path. They no longer assign traits to a reader. Class features remain disabled. The 39 embedded locations, existing sounds, progress keys and original document quotations remain in place.
+- [Local Chromium checks](../review-tests/reading_paths.py) covered every ending, both choices in Ruth 509, 95 project guides and 39 recipes. All 39 locations passed the WebGL keyboard tasks, text alternatives and blocked storage checks. Keyboard and simulated touch checks covered five sample quests, openings, maps, return to the stories, 19 prototype openings and 14 prototype chapters. Check the images and historical questions with community reviewers. Physical devices, classroom embeds and listening tests remain open.
+
 
 ### Adventure edition 3
 
