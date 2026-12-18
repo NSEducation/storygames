@@ -153,11 +153,59 @@ def text_tasks(browser, origin, books):
     page.close()
 
 
+def detail_views(browser, origin, books):
+    """Check the close-up cameras on the actual quest pages at a narrow width."""
+    page = browser.new_page(viewport={'width':360,'height':760},reduced_motion='reduce',
+                            has_touch=True,is_mobile=True)
+    problems = []
+    page.on('pageerror',lambda e: problems.append(str(e)))
+    page.route('**/*',lambda r: r.continue_() if r.request.method=='GET' and r.request.url.startswith(origin) else r.abort())
+    for book in books:
+        page.goto(origin+book['slug']+'/')
+        total = page.evaluate("""async()=>{
+          const frames=()=>new Promise(requestAnimationFrame);
+          const all={...PERSPECTIVE_QUESTS,...STORY_WALKS};
+          let subjects=0,framed=0;
+          for(const [id,q] of Object.entries(all)){
+            go(id,false);
+            const root=document.querySelector('.pq-card');
+            const get=s=>root.querySelector(s);
+            get('.pq-launch').click();
+            const gl=get('.pq-world').getContext('webgl');
+            for(const [i,t] of FIELD_TASKS[q.setting].targets.entries()){
+              const tag=q.setting+' '+t.name;
+              const pin=root.querySelectorAll('.pq-beacon')[i];
+              if(!pin.offsetWidth)throw Error('Missing marker '+tag);
+              pin.click();
+              await frames();
+              if(!get('.fq-zoom').offsetWidth || !get('.pq-detail').textContent.startsWith(q.clues[i][0]))
+                throw Error('Arrival '+tag);
+              if(t.view){
+                if(t.view.length!==7 || !t.view.every(Number.isFinite))throw Error('Camera '+tag);
+                framed++;
+              }
+              get('.fq-zoom').click();
+              if(pin.offsetWidth || !get('.pq-world').offsetWidth || gl.isContextLost() || gl.getError())
+                throw Error('Inspect '+tag);
+              get('.fq-zoom').click();
+              if(!pin.offsetWidth)throw Error('Return '+tag);
+              subjects++;
+            }
+            get('.pq-body > .secondary').click();
+            if(String(current)!==id)throw Error('Passage '+id);
+          }
+          return [subjects,framed];
+        }""")
+        assert not problems,problems
+        print('Detail views and custom angles',book['slug'],total,flush=True)
+    page.close()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--pictures', type=Path)
     parser.add_argument('--game', action='append')
-    parser.add_argument('--input', choices=['keys','touch','text','all'], default='all')
+    parser.add_argument('--input', choices=['keys','touch','text','zoom','all'], default='all')
     args = parser.parse_args()
     if args.pictures:
         args.pictures.mkdir(exist_ok=True,parents=True)
@@ -170,7 +218,9 @@ def main():
         problems = []
         if args.input in ('text','all'):
             text_tasks(br,origin,[b for b in books if not args.game or b['slug'] in args.game])
-        for touch in (False,True) if args.input!='text' else ():
+        if args.input in ('zoom','all'):
+            detail_views(br,origin,[b for b in books if not args.game or b['slug'] in args.game])
+        for touch in (False,True) if args.input not in ('text','zoom') else ():
             if args.input == ('keys' if touch else 'touch'):
                 continue
             count = 0
