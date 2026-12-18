@@ -362,6 +362,58 @@ button:hover:enabled{filter:brightness(1.13)}
  #camera{top:3px;right:3px;gap:2px}
  #camera button{height:30px;min-width:30px;font-size:14px;padding:0 6px}
 }
+/* Walking routes and conversations in Angus’s adventure. */
+#walkways{display:grid;grid-template-columns:1fr 1.15fr 1fr;padding:4px;gap:4px;background:#102d32;border-top:1px solid #cea968}
+#walkways[hidden]{display:none}
+#walkways button{font:clamp(14px,1.65vw,17px) Atkinson,sans-serif;display:flex;justify-content:center;gap:.42em;align-items:center;min-height:35px;padding:.28em .7em;color:#fff6df;background:#204047;border:1px solid #5e797a;border-radius:6px;box-shadow:0 2px 4px #12272365;pointer-events:auto;cursor:pointer}
+#walkways button:hover,#walkways button:focus-visible{color:#122b34;background:#ffe5a9;outline:2px solid #fff3cc}
+#walkways #bracken{background:#ffda8b;color:#1a3036;border-color:#fff0bc}
+#walkways svg{width:1.16em;height:1.16em}
+#walkways b{font:1.1em Atkinson,sans-serif;color:#ffdc90}
+#walkways button:is(:focus-visible,:hover) b{color:inherit}
+.box.kinBox{padding:0;max-width:min(100%,24em);width:24em;border:2px solid #d2aa65;box-shadow:0 16px 45px #09161d88;border-radius:12px}
+.kinPanel header{display:flex;align-items:center;gap:.7em;padding:.54em .86em;background:#10343b;color:#fff6db}
+.kinPanel header canvas{width:2.82em;height:2.82em;image-rendering:pixelated;background:#f4ca84;border-radius:50%;border:2px solid #ffde98;flex:none}
+.kinPanel header svg{width:2.2em;flex:none;color:#ffd282}
+.kinPanel header h2{font-size:1.27em;padding:0;border:0;text-align:left;margin:0}
+.kinPanel header small,.kinPanel .prompt{display:block;text-transform:uppercase;font-size:.63em;letter-spacing:.11em;font-weight:bold}
+.kinPanel header small{color:#ffd487}
+.kinPanel .prompt{color:#755128;margin:.9em 0 .48em}
+.kinPanel main{padding:.74em .91em .8em}
+.kinPanel p{margin:0 0 .45em}
+.kinPanel .answer{font-size:.83em;color:#426061;padding-left:.62em;border-left:3px solid #d1a24d}
+.kinPanel .responses{display:grid;gap:.33em}
+.kinPanel button{display:flex;align-items:center;gap:.65em;padding:.52em .66em;line-height:1.17;text-align:left;min-height:40px;background:#fffaf0;border:1px solid #d3b47c;border-radius:6px;font-size:.87em}
+.kinPanel button:before{content:attr(data-key);display:grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;flex:none;background:#21494b;color:white;font-size:.84em}
+.kinPanel button:last-child{background:transparent;border-color:transparent;color:#395053}
+.kinPanel button:last-child:before{background:transparent;color:inherit;content:'↩'}
+.kinPanel button:hover,.kinPanel button:focus-visible{outline:2px solid #8a5d1b;background:#ffe1a1;color:#172e31}
+.kinPanel .ink{display:block;width:100%;margin:.4em 0 .62em;border-radius:6px;background:#e3c188}
+.kinPanel .call{display:flex;justify-content:center;align-items:center;gap:1.3em;background:#183d44;border-radius:6px;margin:.6em 0;padding:.5em}
+.kinPanel .call span{display:grid;place-items:center;color:#ffdf9d;height:1.9em;width:2.8em;border-bottom:3px solid #63828a}
+.kinPanel .call .s:before,.kinPanel .call .l:before{content:'';height:.55em;width:.55em;border-radius:1em;background:#ffdb84}
+.kinPanel .call .l:before{width:2.25em}
+.kinPanel .guide{list-style:none;margin:.56em 0 0;padding:0}
+.kinPanel .guide li{display:flex;gap:.66em;align-items:center;margin:.35em 0;padding-top:.35em;border-top:1px solid #d5b988;font-size:.88em}
+.kinPanel .guide b{color:#256357}
+.kinPanel .guide small{display:block;color:#425055}
+@media(max-width:600px),(max-height:510px){
+ #walkways button{font-size:14px;gap:.22em;min-height:31px;padding:.18em .45em}
+ .kinPanel header{padding:.45em .7em}
+ .kinPanel main{padding:.62em .7em}
+}
+@media(max-width:355px){#walkways button{padding:.22em .33em;font-size:13px}}
+@media(max-height:440px){.kinPanel header canvas{width:2em;height:2em}.kinPanel .ink{max-height:64px}.kinPanel .responses{gap:.22em}.kinPanel button{padding:.36em}}
+
+
+@media(orientation:landscape) and (min-width:640px) and (max-height:510px){
+ #game:not(.cover):has(#walkways:not([hidden])){grid-template-rows:40px auto auto auto auto auto}
+ #game:has(#walkways:not([hidden])) #screen{grid-row:2/7}
+ #walkways{grid-column:2;gap:2px;padding:2px}
+ #walkways button{padding:.2em 0;font-size:13px;gap:.1em;min-height:32px}
+ #walkways svg{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -393,6 +445,11 @@ button:hover:enabled{filter:brightness(1.13)}
   <div id="toast" role="button" hidden></div>
   <div id="card" aria-live="polite"></div>
  </div>
+  <nav id="walkways" hidden aria-label="Paths around Kinloch">
+   <button id="west"></button>
+   <button id="bracken" aria-label="Open the lost cow trail guide"></button>
+   <button id="east"></button>
+  </nav>
  <div id="trail">
   <div id="objective" aria-live="polite"><span id="phase"></span><span id="clue"></span></div>
   <button id="scout" aria-pressed="false">Explore</button>
@@ -413,7 +470,7 @@ button:hover:enabled{filter:brightness(1.13)}
 </div>
 <script>
 (()=>{'use strict';
-const VERSION='3.0.0', VERSION_LABEL='Angus’s Adventure · 3D';
+const VERSION='3.1.0', VERSION_LABEL='Angus’s Adventure · The lost cow';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -590,7 +647,7 @@ function note(text,title){if(S&&!S.notes.includes(text))S.notes.push(text);retur
 function nextMsg(){msgCur=msgQ.shift()||null;if(!msgCur){if(!dlgOpen)ov.classList.remove('show');return;}const m=msgCur;box.className='box'+(m.cls?' '+m.cls:quiet()?' quiet':'');box.innerHTML=(m.who?spkHtml(m.who):m.title?'<h2>'+esc(m.title)+'</h2>':'')+'<p>'+esc(m.text)+'</p>'+glossHtml(m.text)+'<span class="more" aria-hidden="true">&#9660;</span>';paintPortraits();box.scrollTop=0;ov.classList.add('show');shownAt=performance.now();}
 function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;const m=msgCur;msgCur=null;m.res();nextMsg();}
 function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;box.scrollTop=0;ov.classList.add('show');paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
-function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
+function closeDialog(){if(box.querySelector('.kinPanel')){clearInterval(porT);porT=null;box.classList.remove('kinBox');}dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
 ov.addEventListener('pointerdown',e=>{if(dlgOpen){if(dlgClosable&&e.target===ov)closeDialog();return;}e.preventDefault();dismiss();});
 // a conversation with choices: the player picks what Lizzie says, as often as they like, until they say goodbye.
@@ -628,7 +685,7 @@ function openChapters(){const r=lsGet('reach')||{},ids=Object.keys(SCENES).filte
 function openAll(){const ids=Object.keys(SCENES).filter(id=>SCENES[id].chap),hs={back(){closeDialog();}},x={sip:' (Sipekne’katik)',mill:' (Millbrook)',fish18:' (Fisher’s Grant)',cove18:' (the cove)'};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();if(!has('tin'))S.inv.push('tin');S.f.counted=1;S.f.fin=0;S.f.winter=0;goScene(id);};});
  dialog('<h2>All chapters (for teachers)</h2><div class="btns col">'+ids.map(id=>'<button data-a="c_'+id+'">'+esc(SCENES[id].chap+(x[id]||''))+'</button>').join('')+'<button data-a="back">Back</button></div>',hs,true);}
 const hintB=$('#hintb'),toastEl=$('#toast');let stuckT=0,stuckSig='',nudged=false;
-function hintNow(){const h=val(SCENES[S.scene].hint);return Array.isArray(h)?h:[h||'Look at everything (the eye), and talk to everyone (the speech bubble).'];}
+function hintNow(){if(room.outing)return [outingHint()];const h=val(SCENES[S.scene].hint);return Array.isArray(h)?h:[h||'Look at everything (the eye), and talk to everyone (the speech bubble).'];}
 function unstick(){stuckT=0;nudged=false;hintB.classList.remove('pulse');toastEl.hidden=true;}
 function showHint(){unstick();say(hintNow()[0],'Hint');}   // a hint points to where to look. It never hands over the answer.
 hintB.addEventListener('click',()=>{ac();if(mode!=='play')return;if(msgCur){dismiss();return;}if(dlgOpen||locked()||cardFin||still())return;showHint();});
@@ -647,7 +704,7 @@ VICONS.walk=iconCanvas(['.....DD.....','....DDDD....','...DDDDDD...','..D..DD..D
 VICONS.help=iconCanvas(['...KKKKKK...','..KYYYYYYK..','.KYYKKKKYYK.','.KYYK..KYYK.','..KK..KYYK..','.....KYYK...','....KYYK....','....KYYK....','....KKKK....','....KYYK....','....KYYK....','....KKKK....'],PAL);
 const HOW=[['walk','Walk','Tap to walk somewhere or press and hold to steer. Angus walks toward your finger, and stops when you let go. A yellow arrow means you can walk off that edge.'],['look','Look','Tap anything to find out about it.'],['use','Hand','Take, open or use something.'],['talk','Talk','Tap a person to talk to them.'],['inv','Bag','See what you carry. Tap a thing to hold it.'],['menu','Menu','Save, chapters, history notes and words.'],['help','Help','Opens this page.']];
 function openHelp(){
- dialog('<h2>How to play</h2><p>With Walk selected, tap the ground to move or tap a person to walk over and speak. Explore marks things you can select. Use Look to collect pictures in the field book.</p><p>In 3D, choose Follow to move the camera with Angus. Turn with the curved arrows. Choose Wide or Explore to see the whole scene. Select 2D for the pixel view.</p><ul class="how">'+HOW.map(r=>'<li><canvas data-vi="'+r[0]+'" width="16" height="16"></canvas><span><b>'+r[1]+'</b><br>'+esc(r[2])+'</span></li>').join('')+'</ul><p class="tip">At the top of the screen:\n<b>Hint</b> gives a nudge when you are stuck.\n<b>Speed</b> makes Angus walk at normal speed (x1) or fast (x2).\n<b>Read</b> reads the words out loud.\n<b>Sound</b> turns the sound on or off.\n\nIn the menu you can make the words bigger, and turn Motion off so the pictures hold still.\n\n<b>The bar of nine boxes</b> holds what you carry. Tap a box to hold that thing, then tap where to use it.\n\nKeys: W A S D or the arrows walk (two at once for a slant). E opens the bag. 1 to 9 pick from the bar. Enter lets you type a command.</p><small>'+VERSION_LABEL+' · v'+VERSION+'</small><div class="btns"><button data-a="ok">OK</button></div>',{ok(){closeDialog();}},true);
+ dialog('<h2>How to play</h2><p>With Walk selected, tap the ground to move or tap a person to walk over and speak. Explore marks things you can select. Use Look to collect pictures in the field book.</p><p>In Kinloch, use the arrows at the bottom of the picture or walk off either edge. Choose Lost cow for a guide. You can come back to your main quest at any time.</p><p>Talk to people between quest steps. Pick a reply or press its number. Use the arrow keys and Enter to choose, or Escape to leave.</p><p>In 3D, choose Follow to move the camera with Angus. Turn with the curved arrows. Choose Wide or Explore to see the whole scene. Select 2D for the pixel view.</p><ul class="how">'+HOW.map(r=>'<li><canvas data-vi="'+r[0]+'" width="16" height="16"></canvas><span><b>'+r[1]+'</b><br>'+esc(r[2])+'</span></li>').join('')+'</ul><p class="tip">At the top of the screen:\n<b>Hint</b> gives a nudge when you are stuck.\n<b>Speed</b> makes Angus walk at normal speed (x1) or fast (x2).\n<b>Read</b> reads the words out loud.\n<b>Sound</b> turns the sound on or off.\n\nIn the menu you can make the words bigger, and turn Motion off so the pictures hold still.\n\n<b>The bar of nine boxes</b> holds what you carry. Tap a box to hold that thing, then tap where to use it.\n\nKeys: W A S D or the arrows walk (two at once for a slant). E opens the bag. 1 to 9 pick from the bar. Enter lets you type a command.</p><small>'+VERSION_LABEL+' · v'+VERSION+'</small><div class="btns"><button data-a="ok">OK</button></div>',{ok(){closeDialog();}},true);
  box.querySelectorAll('canvas[data-vi]').forEach(c=>{const v=c.dataset.vi,x=c.getContext('2d');x.drawImage(VICONS[v],2,2);});
 }
 function setVerb(v){if(S.verb==='walk'&&v!=='walk'){++actSeq;cancelWalk();}S.verb=v;updBar();updCursor();}
@@ -710,7 +767,7 @@ function enterRoom(id,x,y,dir){
  const old=mk(W,H);old.getContext('2d').drawImage(cv,0,0);room=ROOMS[id];S.room=id;prepRoom(room);cancelWalk();
  hero.x=x;hero.y=y;hero.dir=dir||hero.dir;hero.keyDir=null;hero.pose=null;hero.frame=0;hero.hidden=still();hero.lx=x;hero.ly=y;hero.moving=false;hero.swim=inWater(x,y)&&!!(room.swimOK&&room.swimOK());hero.boat=hero.swim&&!!(room.boatOK&&room.boatOK());holdP=null;for(const k in KEYS)delete KEYS[k];
  for(const s of room.spots){if(!s.who)continue;s.mv=null;s.lf=null;s.frame=0;const p=(s.pos&&s.pos())||s.home;s.x=p[0];s.y=p[1];s.dir=p[2]||'down';s.pose=p[3]||null;}
- if(room.enter)room.enter();bar.classList.toggle('off',still());ambT=1;
+ if(room.enter)room.enter();fit();bar.classList.toggle('off',still());ambT=1;
  const order=[];for(let i=0;i<40*24;i++)order.push(i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t;}transition=motionOff?null:{old,order,t:0};for(const c of room.crit||[])delete c._rt;
 }
 // show another place for a moment (a memory, a swim), then come back
@@ -785,7 +842,10 @@ function updHero(dt){
   if(!hero.path.length){const f=hero.arrive;hero.arrive=null;if(f)f(true);}afterStep();}
  hero.moving=!!(hero.path.length||moved);hero.frame=hero.moving?Math.floor(hero.dist/5)%4:0;
 }
-function afterStep(){if(!room)return;if(swimStep())return;if(locked())return;if(mAt(hero.x,hero.y)===3&&(hero.keyDir||hero.trapTarget)){const t=(room.traps||[]).find(t=>inPoly(t.poly,hero.x,hero.y));if(t){cancelWalk();hero.keyDir=null;t.fn();return;}}
+function afterStep(){if(!room)return;
+ if(hero.keyDir&&trailHere()&&canExplore()&&(hero.x<=12||hero.x>=308)){
+  crossTo(hero.x<160?0:1);return;
+ }if(swimStep())return;if(locked())return;if(mAt(hero.x,hero.y)===3&&(hero.keyDir||hero.trapTarget)){const t=(room.traps||[]).find(t=>inPoly(t.poly,hero.x,hero.y));if(t){cancelWalk();hero.keyDir=null;t.fn();return;}}
  for(const ex of room.exits||[])if((!ex.when||ex.when())&&hitShape(ex.zone,hero.x,hero.y)){cancelWalk();hero.keyDir=null;const left=ex.zone[0]<160,r=ex.go();if(typeof r==='string'){hero.x=left?ex.zone[0]+ex.zone[2]+3:ex.zone[0]-3;hero.dir=left?'right':'left';say(r);}return;}}
 
 // ---------- hotspots and actions ----------
@@ -829,6 +889,7 @@ function resolveKind(toks,kind){const o=resolve(toks,kind);return o&&o.kind===ki
 function parse(raw){
  let t=plainWord(raw,true);if(!t)return;
  t=t.replace(/^(please|now|then|ok) /,'').replace(/^pick up /,'take ').replace(/^look (at|in|inside|into|through|under) /,'look ').replace(/^(talk|speak|chat) (to|with) /,'talk ').replace(/^(go|walk|run|head) (to|toward|towards|into) /,'go ').replace(/^say (hello|hi|kwe) to /,'talk ');
+ if(trailHere()&&t.startsWith('go ')&&takePath(t.slice(3)))return;
  if(SYS[t])return SYS[t]();
  const toks=t.split(' ').filter(w=>!STOP.has(w));if(!toks.length)return;
  const vw=toks[0];let verb=null;for(const k in VW)if(VW[k].includes(vw)){verb=k;break;}
@@ -867,7 +928,16 @@ document.addEventListener('keydown',e=>{
  if(mode==='title'){if(dlgOpen&&dlgClosable&&e.key==='Escape')closeDialog();return;}
  if(cardFin){if(e.key==='Enter'||e.key===' '){e.preventDefault();cardFin();}return;}
  if(msgCur){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();dismiss();}return;}
- if(dlgOpen){if(e.key==='Escape'&&dlgClosable)closeDialog();return;}
+ if(dlgOpen){
+  if(e.key==='Escape'&&dlgClosable)closeDialog();
+  else if(box.querySelector('.kinPanel')&&!e.repeat){
+   const buttons=[...box.querySelectorAll('button:not(:disabled)')];
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();buttons[(buttons.indexOf(document.activeElement)+(e.key==='ArrowUp'?-1:1)+buttons.length)%buttons.length]?.focus();
+   }else if(/^[1-9]$/.test(e.key))buttons[+e.key-1]?.click();
+  }
+  return;
+ }
  const typing=document.activeElement===cmdIn,K=kmap(e,typing),DIRS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},d=DIRS[K];
  if(mini){if(d||e.key===' '||e.key==='Enter'){e.preventDefault();if(mini.key)mini.key(d,e.key);}return;}
  if(document.activeElement===cmdIn){if(e.key==='Escape'){cmdIn.blur();return;}if(!d||cmdIn.value)return;}
@@ -938,7 +1008,7 @@ function render(){
 }
 function fit(){$('#game').classList.toggle('cover',mode==='title');const vw=innerWidth,vh=innerHeight,pad=vw>=700?24:0;
  const compact=vw<=740||vh<=510;
- const ui=(compact?(vw>vh?180:245):220)+(S?.hot?.some(Boolean)?44:0);
+ const ui=(compact?(vw>vh?180:245):220)+(S?.hot?.some(Boolean)?44:0)+(mode==='play'&&trailHere()?46:0);
  const w=Math.min(vw-pad,1280,Math.max(Math.min(vw-pad,400),Math.floor((vh-ui)*320/190)));
  const gm=$('#game');gm.style.setProperty('--gw',w+'px');gm.style.setProperty('--fs',clamp(Math.round(w/320*8.5),18,30)+'px');}
 
@@ -1398,11 +1468,13 @@ function qHintText(n,st,lv){const hs=st.hint||[];if(hs[lv])return val(hs[lv]);
  if(lv===0)return st.talk?"Someone here has something to say.":st.look?"Something here is worth a closer look.":st.use?"Something you are carrying could help here.":"Something here needs a hand.";
  if(lv===1)return st.talk?"Talk to "+nm+".":st.look?"Look closely at "+nm+".":st.use?"Your "+itemName(st.use)+" could help, with "+nm+".":"Try "+nm+".";
  return st.talk?"Pick the speech bubble, then tap "+nm+".":st.look?"Pick the eye, then tap "+nm+".":st.use?"Tap your "+itemName(st.use)+" in the bar at the bottom, then tap "+nm+".":"Pick the hand, then tap "+nm+".";}
-{const s0=showHint;showHint=function(){const n=PG(),st=qStep(n);if(!st)return s0();unstick();const lv=Math.min(S.f['qh_'+n]||0,2);S.f['qh_'+n]=lv+1;
+{const s0=showHint;showHint=function(){if(room.outing)return openGuide();const n=PG(),st=qStep(n);if(!st)return s0();unstick();const lv=Math.min(S.f['qh_'+n]||0,2);S.f['qh_'+n]=lv+1;
   say(qHintText(n,st,lv),lv===2?'Hint (what to do)':lv===1?'Hint (where to look)':'Hint');};}
 // the player's actions: a step done comes first; anything else goes to the room as before
 {const a0=act;act=async function(h,verb,item){if(S&&!S.f.fin&&!busy){const n=PG(),st=qStep(n);if(st&&qMatch(st,h,verb,item)){++actSeq;cancelWalk();return script(()=>qDo(n,st));}
    const x=qExtraFor(n,h,verb,item);if(x){++actSeq;cancelWalk();return script(()=>qExtra(n,x));}
+   // Only offer small talk after checking the current quest and optional actions.
+   if(verb==='talk'&&h.who&&!storyTalk(h,n))return conversation(h);
    if(st&&QUEST[n].hold&&QUEST[n].hold.includes(h.id)&&verb!=='look'&&verb!=='talk'){++actSeq;cancelWalk();return qWait(n);}}return a0.apply(this,arguments);};
  const l0=lookAt;lookAt=function(o){if(S&&!S.f.fin&&!busy&&o.kind==='spot'){const n=PG(),st=qStep(n);if(st&&qMatch(st,o.obj,'look')){script(()=>qDo(n,st));return;}
    const x=qExtraFor(n,o.obj,'look');if(x){script(()=>qExtra(n,x));return;}}return l0.apply(this,arguments);};}
@@ -1971,7 +2043,7 @@ const rDog=(x,y)=>{R('#5a3e28',x,y-5,10,4);R('#5a3e28',x+8,y-8,4,4);P('#1a1410',
 ROOMS.rumbay={
  tone:'quiet',scale:[128,.86,188,1.04],desc:"Kinloch, on the Isle of Rum.",
  walk:[[[8,188],[8,142],[312,142],[312,188]]],
- bg:kinloch,
+ bg(){kinloch();if(S.f.brackenHome)cow(275,144);},
  dyn(t){gulls(t);sparkle(t,87,12);kSmoke(t,44,96);kSmoke(t,140,92);kSmoke(t,250,98);},
  spots:[
   {id:'island',name:'the island',words:['island','mountains','mountain','rum','hills'],shape:[0,20,320,66],look(){return at(201)&&untold(201).includes(1)?script(()=>upTo(201,1)):say("The steep mountains of Rum.");}},
@@ -2933,6 +3005,7 @@ function smartVerb(h){
  if(step&&step.look===h.id)return 'look';
  if(step&&step.touch===h.id)return 'use';
  if(h.who)return 'talk';
+ if(h.outing&&h.use)return 'use';
  if(!step&&h.use)return 'use';
  return 'look';
 }
@@ -2993,12 +3066,17 @@ function markSpots(){
 }
 function updateTrail(){
  const n=PG(),st=qStep(n),k=S.f['q_'+n]||0,free=canExplore();
- const key=[n,room.id,k,!!st,S.verb,S.item,free,noticeUntil,noticeUntil>tNow,scouting].join('|');
+ const key=[n,room.id,k,cowProgress(),!!st,S.verb,S.item,free,noticeUntil,noticeUntil>tNow,scouting].join('|');
  if(trailKey!==key){
   trailKey=key;
   const done=QUEST[n]&&k===QUEST[n].steps.length;
   $('#phase').textContent=st?'QUEST  ·  '+(k+1)+' / '+QUEST[n].steps.length:done?'QUEST COMPLETE':'ANGUS’S ADVENTURE';
   $('#clue').textContent=st?qHintText(n,st,0):done&&ORIG[n].c?'Choose your next step. Explore or ask for a hint.':val(room.desc)||'Explore the scene.';
+  setPaths(free);
+  if(room.outing){
+   $('#phase').textContent='THE LOST COW  ·  '+cowProgress()+' / 3';
+   $('#clue').textContent=outingHint();
+  }
   $('#status .t').textContent=val(room.desc)||'The Milling Table';
   book.textContent=(noticeUntil>tNow?'✓ Added · ':'Field book · ')+foundCount()+'/'+finds.length;
   book.disabled=scout.disabled=!free;
@@ -3033,7 +3111,7 @@ async function interact(h){
  cancelWalk();hero.keyDir=null;
  if(v==='look')return lookAt({kind:'spot',obj:h});
  // Walk up to a neighbour before speaking. Another tap, key or menu cancels the approach.
- if(S.verb==='walk'&&(h.who||h.id==='net')){
+ if(S.verb==='walk'&&(h.who||h.outing||h.id==='net')){
   const [x]=centerOf(shapeOf(h)),side=hero.x<x?-1:1;
   const dest=nearestSafe(x+side*16,h.who?h.y:158);
   if(dest&&Math.hypot(hero.x-x,hero.y-dest[1])>20){
@@ -3050,7 +3128,7 @@ function walkTap(x,y){
   return onTap(...world.floorAt(x,y),null);
  }
  const h=spotAt(x,y);
- if(h&&h!==ME&&(h.who||!mAt(x,y)))return interact(h);
+ if(h&&h!==ME&&(h.who||h.outing||!mAt(x,y)))return interact(h);
  onTap(x,y);
 }
 cv.addEventListener('pointerleave',()=>{hover=null;});
@@ -3149,6 +3227,618 @@ function millCloth(){
   }
   if(!motionOff)tick();else $('#meter').hidden=true;
  });
+}
+
+// Optional walk around Kinloch. All four rooms belong to page 201. Walking
+// between them never restarts the page or advances its historical choices.
+const aroundRum={
+ rumbay:['Kinloch','burn','cove'],
+ burn:['Burn','pasture','rumbay'],
+ cove:['Cove','rumbay','pasture'],
+ pasture:['Pasture','cove','burn']
+};
+const trailHere=()=>at(201)&&!!aroundRum[room.id];
+const cowProgress=()=>Number(!!S.f.hoofTrail)+Number(!!S.f.cowCall)+Number(!!S.f.brackenHome);
+const cowMark='<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M8 10Q2 10 3 2Q5 8 13 7H19Q27 8 29 2Q30 10 24 10Q29 9 32 12Q30 17 25 16L23 25Q22 30 16 30T9 25L7 16Q2 17 0 12Q3 9 8 10Z"/><path fill="#fff3d5" d="M10 24Q10 20 16 20T22 24T16 28T10 24"/><g fill="#815832"><circle cx="13" cy="24" r="1.3"/><circle cx="19" cy="24" r="1.3"/></g><g fill="#fff3d5"><circle cx="11" cy="14" r="1.6"/><circle cx="21" cy="14" r="1.6"/></g></svg>';
+function outingHint(){
+ if(S.f.brackenHome)return 'Bracken is back in Kinloch. Visit her by the wall.';
+ if(room.id==='burn'&&!S.f.hoofTrail)return 'Whose tracks are in the mud? Inspect the prints by the bridge.';
+ if(room.id==='cove'&&!S.f.cowCall)return 'Ask the boatman how to call Bracken, the missing cow.';
+ if(!S.f.hoofTrail)return 'Look for tracks beside the burn. A burn is a stream.';
+ if(!S.f.cowCall)return 'The boatman in the cove knows Bracken’s call.';
+ return room.id==='pasture'?'Call Bracken at the gap in the wall. Try short, long, short.':'Follow the tracks to the high pasture. Try your call at the gap.';
+}
+function setPaths(free){
+ const nav=$('#walkways');
+ nav.hidden=!trailHere();
+ for(const b of nav.children)b.disabled=!free;
+ if(nav.hidden)return;
+ const [,west,east]=aroundRum[room.id];
+ $('#west').innerHTML='<b>←</b>'+aroundRum[west][0];
+ $('#east').innerHTML=aroundRum[east][0]+'<b>→</b>';
+ $('#bracken').innerHTML=cowMark+(S.f.brackenHome?'Found!':cowProgress()?'Trail '+cowProgress()+'/3':'Lost cow');
+}
+function saveVisit(){
+ if(S.f['st_'+S.scene]&&!S.f.fin&&!busy&&!hold)lsSet('auto',snap());
+}
+function crossTo(side,dest=aroundRum[room.id][side+1]){
+ ++actSeq;unstick();setVerb('walk');
+ enterRoom(dest,side?30:290,171,side?'right':'left');
+ saveVisit();
+}
+async function walkPath(dest){
+ if(!canExplore()||!trailHere()||dest===room.id||!aroundRum[dest])return;
+ if(scouting)toggleScout();
+ setVerb('walk');hover=null;holdP=null;
+ const side=aroundRum[room.id][1]===dest?0:1,seq=++actSeq;
+ if(await walkTo(side?310:10,171)&&seq===actSeq&&canExplore())crossTo(side,dest);
+}
+function takePath(name){
+ name=name.replace(/^the /,'').replace(/^rocky cove$/,'cove').replace(/^high pasture$/,'pasture');
+ const id=Object.keys(aroundRum).find(k=>name===aroundRum[k][0].toLowerCase()||name===k);
+ if(!id)return false;
+ if(id===room.id)say('You are already here.');else walkPath(id);
+ return true;
+}
+$('#west').onclick=()=>walkPath(aroundRum[room.id][1]);
+$('#east').onclick=()=>walkPath(aroundRum[room.id][2]);
+$('#bracken').onclick=()=>openGuide();
+sys(['trail','lost cow','cow trail'],()=>trailHere()?openGuide():say('The lost cow trail begins in Kinloch, on the Isle of Rum.'));
+
+// Conversation and activity cards share the game's keyboard, text size and
+// read-aloud controls. The last choice always lets the player leave.
+function kinPanel(title,tag,text,actions,{person,art='',prompt='',reply='',leave='Back to walking'}={}){
+ ++actSeq;cancelWalk();hero.keyDir=null;holdP=null;unstick();hover=null;
+ if(scouting)toggleScout();
+ const image=person?'<canvas width="32" height="32" data-p="'+person+'"></canvas>':cowMark;
+ const buttons=actions.concat([[leave]]),handlers={};
+ const html=buttons.map(([label,next],i)=>{
+  handlers['o'+i]=()=>{closeDialog();if(next)next();};
+  return '<button type="button" data-key="'+(i+1)+'" data-a="o'+i+'">'+esc(label)+'</button>';
+ }).join('');
+ dialog('<section class="kinPanel"><header>'+image+'<div><small>'+esc(tag)+'</small><h2>'+esc(title)+'</h2></div></header><main>'+
+  (reply?'<p class="answer">Angus · “'+esc(reply)+'”</p>':'')+
+  '<p>'+esc(text)+'</p>'+art+(prompt?'<div class="prompt">'+esc(prompt)+'</div>':'')+
+  '<div class="responses">'+html+'</div></main></section>',handlers,true);
+ box.classList.add('kinBox');raLift();
+}
+function openGuide(){
+ if(!canExplore()||!trailHere())return;
+ const f=S.f;
+ const jobs=[
+  ['burn','Read the tracks',f.hoofTrail,'Pick out the cow’s hoofprints by the bridge.','The tracks lead to the pasture.'],
+  ['cove','Learn the call',f.cowCall,'Ask the boatman what Bracken listens for.','Short, long, short.'],
+  ['pasture','Bring Bracken home',f.brackenHome,'Call her at the gap in the stone wall.','She’s grazing by the wall in Kinloch.']
+ ];
+ const art='<ul class="guide">'+jobs.map(([id,name,done,ask,got],i)=>
+  '<li><b>'+(done?'✓':i+1)+'</b><span>'+name+'<small>'+esc(done?got:ask)+'</small></span></li>').join('')+'</ul>';
+ const actions=jobs.filter(([id])=>id!==room.id).map(([id])=>['Walk to the '+aroundRum[id][0].toLowerCase(),()=>walkPath(id)]);
+ if(room.id!=='rumbay')actions.unshift(['Return to Kinloch',()=>walkPath('rumbay')]);
+ kinPanel(f.brackenHome?'Bracken is home':'The lost cow','Optional trail · '+cowProgress()+' of 3',
+  f.brackenHome?'Effie says you can find a cow in fog. She’d like you to find her other shoe next.':
+  'Bracken has slipped out. Can you find her before the fog rolls in? Your main quest waits in Kinloch.',actions,{art});
+}
+function readTracks(message){
+ const prints=[
+  '<path d="M12 1Q-3 10 0 27Q1 36 12 29Z M17 1Q32 10 29 27Q28 36 17 29Z"/>',
+  '<path d="M0 0L11 20L14 -5L18 20L31 0L16 29L15 37L13 29Z"/>',
+  '<ellipse cx="15" cy="25" rx="11" ry="8"/><circle cx="2" cy="14" r="4"/><circle cx="10" cy="7" r="4"/><circle cx="20" cy="7" r="4"/><circle cx="28" cy="14" r="4"/>'
+ ];
+
+ const art='<svg class="ink" viewBox="0 0 330 85" aria-hidden="true">'+[1,0,2].map((k,i)=>
+  '<g transform="translate('+(55+110*i)+' 29)"><ellipse rx="43" ry="23" fill="#ce9e60"/><g transform="translate(-15 -17)" fill="#614026">'+prints[k]+'</g><text y="45" font-size="14" text-anchor="middle" fill="#392717">'+['A','B','C'][i]+'</text></g>').join('')+'</svg>';
+ const pick=i=>{
+  if(i!==1)return readTracks(i===0?'A gull made those three long toes. Bracken would need a very large pair of wings. Find a split hoof.':'Four toes and a pad. That’s a dog. Look for two halves of one broad hoof.');
+  S.f.hoofTrail=true;saveVisit();
+  kinPanel('A trail uphill','Burn · Tracks found','Two halves of a broad hoof. A line of deep prints climbs towards the high pasture. Someone has been eating the grass all the way up.',
+   [[S.f.cowCall?'Follow the tracks to the pasture':'Find the boatman at the cove',()=>walkPath(S.f.cowCall?'pasture':'cove')]]);
+ };
+ kinPanel('Tracks in the mud','The burn',message||'Three visitors stopped for a drink. Which print could a cow have left?',
+  ['A · Three long toes','B · A broad, split hoof','C · Four toes and a pad'].map((label,i)=>[label,()=>pick(i)]),{art});
+}
+function callCow(notes='',message=''){
+ if(S.f.brackenHome)return say('The gap is empty. Bracken is back by the village wall.');
+ if(!S.f.cowCall||!S.f.hoofTrail){
+  kinPanel('A rustle in the heather','High pasture',outingHint(),[['Check the trail',openGuide]]);
+  return;
+ }
+ const press=c=>{
+  const next=notes+c;
+  if(next.length<3)return callCow(next);
+  if(next!=='sls')return callCow('',next==='lll'?'A sheep answers. It sounds remarkably certain of itself. Try short, long, short.':'Two ears turn your way, then vanish. Try short, long, short.');
+  S.f.brackenHome=true;
+  ROOMS.pasture.dirty=ROOMS.rumbay.dirty=true;prepRoom(room);
+  saveVisit();
+  kinPanel('Bracken is home!','The lost cow · 3 of 3','Bracken trots through the gap and down to Kinloch. You hurry after her. She stops exactly once, to eat the flowers you were going to give Mother.',
+   [['Go and see her in Kinloch',()=>walkPath('rumbay')]],{leave:'Stay in the pasture'});
+ };
+ const art='<div class="call" aria-label="Call so far">'+[0,1,2].map(i=>'<span class="'+(notes[i]||'')+'"></span>').join('')+'</div>';
+ kinPanel('Call Bracken','High pasture',message||'The boatman’s call goes short, long, short. Choose each call in turn.'+(notes?' So far, '+[...notes].map(n=>n==='s'?'short':'long').join(', ')+'.':''),
+  [['Short · Hup!',()=>press('s')],['Long · Hoooo!',()=>press('l')]],{art});
+}
+function skipStones(stone,angle){
+ if(!stone)return kinPanel('Skip a stone','Rocky cove','A strip of calm water lies beyond the rocks. Which stone will you try?',
+  ['A flat, smooth stone','A round pebble','A jagged lump'].map((s,i)=>[s,()=>skipStones(i+1)]));
+ if(!angle)return kinPanel('How will you throw?','Rocky cove','You weigh the stone in your hand. The boatman ducks, just in case.',
+  ['Low and fast, with spin','High overhead','Straight out without spin'].map((s,i)=>[s,()=>skipStones(stone,i+1)]));
+ const n=[[6,0,2],[2,0,1],[1,0,0]][stone-1][angle-1];
+ S.f.skipBest=Math.max(n,S.f.skipBest||0);saveVisit();
+ let flight='M8 17',rings='';
+ for(let i=0;i<=n;i++){
+  const x=42+i*45;
+  flight+=' Q '+(x-19)+' '+(i===0?(angle===2?-10:20):15+i*5)+' '+x+' 51';
+  rings+='<ellipse cx="'+x+'" cy="52" rx="13" ry="3.2" fill="none" stroke="#fff3bd" stroke-width="1.5"/>';
+ }
+ const art='<svg class="ink" viewBox="0 0 340 74" aria-hidden="true"><path fill="#abcfc9" d="M0 0H340V74H0Z"/><path fill="#246679" d="M0 36H340V74H0Z"/>'+rings+
+  '<path id="arc" stroke="#f6fcde" stroke-width="2" stroke-dasharray="4 3" fill="none" d="'+flight+'"/><circle fill="#3d2f27" r="4" cx="'+(42+n*45)+'" cy="50"/>'+
+  (motionOff?'':'<circle r="5" fill="#4e392c"><animateMotion dur="1.1s" path="'+flight+'"/></circle>')+'</svg>';
+ kinPanel(n===0?'Plonk!':n+' skip'+(n>1?'s!':'!'),'Cove · Best '+S.f.skipBest,
+  n===6?'Six skips! A gull flies down to check what you’ve been feeding the sea.':n?'A promising start. Try a flatter stone and give it a spin.':'That stone has gone to visit the bottom. Try throwing low across the water.',
+  [['Try another stone',()=>skipStones()]],{art});
+}
+// A panel counts as a handled action even when it has no text to return.
+const pathSpot=(id,name,words,shape,look,use)=>({id,name,words,shape,look,use:()=>use()??true,outing:true});
+const pathPerson=(id,who,name,words,x,y,dir,look)=>per(who,x,y,dir,null,bxPerson(id,{name,words,look}));
+function sideRoom(desc,bg,spots){
+ return {outing:true,tone:'warm',desc,scale:[128,.86,188,1.04],walk:[[[8,188],[8,142],[312,142],[312,188]]],bg,spots};
+}
+ROOMS.rumbay.spots.push({...pathSpot('bracken','Bracken',['bracken','lost cow'],[261,127,30,20],
+ 'There she is, with a stalk of grass hanging from her mouth.',()=>say('You scratch Bracken behind the ears. She leans so hard you have to take a step sideways.')),when:()=>S.f.brackenHome});
+ROOMS.burn=sideRoom('The burn above Kinloch',burnArt,[
+ pathSpot('prints','the muddy tracks',['tracks','mud','prints','hoofprints'],[58,118,66,31],'Three sorts of prints in the soft mud.',()=>S.f.hoofTrail?say('Bracken’s broad, split hoofprints lead uphill.'):readTracks()),
+ pathSpot('bridge','the footbridge',['bridge','planks','footbridge'],[128,87,80,42],'A little plank bridge spans the burn, a Scottish word for a stream.',()=>say('The first plank creaks. The second creaks a little higher. You play a very short tune.')),
+ pathSpot('burnwater','the burn',['stream','water','burn'],[8,95,112,23],'The burn tumbles down to the bay.',()=>say('You dip your fingers in. You get them out again considerably faster.')),
+ pathPerson('tracker','rkid','A young neighbour',['child','neighbour','tracker','friend'],226,162,'left','A neighbour is trying to read the tracks.')
+]);
+ROOMS.cove=sideRoom('Rocky cove, Kinloch',coveArt,[
+ pathSpot('pebbles','the skipping stones',['stones','pebbles','rocks','skipping stones'],[211,117,69,34],'Some stones are flat enough to skim along the water.',()=>skipStones()),
+ pathSpot('dinghy','the boat',['boat','rowboat','oars'],[28,98,101,37],'The oars rest across the boat.',()=>say('You give the boat a push. You move backwards. The boat doesn’t.')),
+ pathSpot('inlet','the water',['sea','bay','water'],[0,67,320,40],'A sheltered stretch of water. Perfect for skipping stones.',()=>skipStones()),
+ pathPerson('boatman','rm2','The boatman',['boatman','man','neighbour'],150,160,'right','He knows the call that brings Bracken running.')
+]);
+ROOMS.pasture=sideRoom('High pasture, Isle of Rum',pastureArt,[
+ pathSpot('gap','the gap in the wall',['gap','wall','cow','bracken','call'],[171,95,80,48],()=>S.f.brackenHome?'A few bent stalks mark the place where Bracken stood.':'A swish of long grass behind the stones.',()=>callCow()),
+ pathSpot('flowers','the heather',['flowers','heather'],[13,110,76,35],'A patch of heather beside the path.',()=>say('A bee has chosen the very same flower. You let it have first pick.')),
+ pathSpot('cairn','the cairn',['cairn','pile','stones'],[267,82,45,56],'A small pile of stones marks the path in the mist.',()=>say('You balance a pebble on top. It takes the long way down, hitting every stone.')),
+ pathPerson('keeper','rw2','The herder',['herder','woman','neighbour'],127,162,'right','She is keeping an eye on the gap in the wall.')
+]);
+ROOMS.cove.dyn=t=>{gulls(t);sparkle(t,77,23);};
+
+// Pixel view of the same path. The drawings line up with the Look and Use regions above.
+function trailRock(x,y,w,h){
+ poly('#534857',[[x-w,y],[x-w*.72,y-h*.7],[x,y-h],[x+w*.82,y-h*.54],[x+w,y]]);
+ poly('#907b75',[[x-w,y],[x-w*.72,y-h*.7],[x,y-h],[x+w*.33,y-h*.43],[x-w*.51,y]]);
+ line('#f4c58e',x-w*.71,y-h*.7,x,y-h);
+}
+function coveArt(){
+ const r=rng(131);
+ rumSky(72);highlands(72);soundWater(72,45);strand(113,r);
+ for(let i=0;i<9;i++){
+  const t=i*Math.PI/8;
+  trailRock(251+37*Math.cos(t),85-39*Math.sin(t),13,18);
+ }
+ for(let i=0;i<14;i++)trailRock(r()*42,100+r()*18,19,r()*33);
+ rowboat(29,108,90);line('#c28549',34,96,120,129);line('#5b392e',34,97,120,130);
+ for(let i=0;i<48;i++)trailRock(220+r()*48,132+r()*15,r()*6+2,r()*6+3);
+}
+function burnArt(){
+ const r=rng(132);
+ rumSky(83);highlands(83);meadow(83,r);
+ for(let i=0;i<52;i++){
+  const x=r()*320;
+  trailRock(x,99,13+r()*22,(x<70||x>118?22:9)+r()*18);
+ }
+ poly('#5d9baa',[[86,65],[112,65],[117,92],[211,98],[214,105],[4,131],[0,98],[77,92]]);
+ for(let i=0;i<68;i++){
+  const x=85+r()*29;
+  line(i%2?'#acdedd':'#edfbdf',x,66+r()*12,x+5,93+r()*6);
+ }
+ for(let i=0;i<150;i++)R('#bde7da',r()*193,99+r()*11,r()*7,1);
+ for(let x=126;x<205;x+=5)R(x%2?'#bf8342':'#8a552d',x,103,5,12);
+ for(let y of [95,110]){
+  R('#3e2928',123,y,88,3);R('#c07e42',123,y,88,1);
+  for(let x=126;x<211;x+=20)R('#644333',x,y-4,3,12);
+ }
+ ell('#855836',88,135,35,9);
+ for(let i=0;i<5;i++)for(let d of [-1,1])ell('#40272b',64+i*12+d*1.8,132+i%2*6,1.4,3);
+ foreground(r);
+}
+function pastureArt(){
+ const r=rng(133);
+ rumSky(82);highlands(82);soundWater(82,17);meadow(98,r);
+ poly('#b79858',[[0,164],[183,145],[206,111],[219,111],[194,156],[0,183]]);
+ for(let x of [0,235])stones(x,118,x?85:188,14,r);
+ if(!S.f.brackenHome)cow(210,117);
+ for(let i=0;i<8;i++)trailRock(288+Math.sin(i)*2,132-i*5,17-i*2,8);
+ for(let i=0;i<190;i++)ell(i%2?'#bd6994':'#80456d',r()*83,122+r()*19,3,2);
+ foreground(r);
+}
+
+// Story choices that are reached by speaking, even after a quest is done.
+// The main action handler has already checked the current step and extra actions.
+const storySpeakers={
+ 207:'cousin207',208:'donald208',212:'boy212',215:'singer215',217:'kate217',
+ 220:'kate219',223:'son223',224:'pet224',226:'man226'
+};
+function storyTalk(h,n){
+ if(h.id==='gf205'&&!S.f.rid_r3)return true;
+ return !qOn(n)&&(storySpeakers[n]===h.id||S.f['qa_'+n]===undefined);
+}
+
+// Each topic is an opening line and two possible exchanges. Some replies
+// themselves offer a choice. These are imagined conversations, separate
+// from the source text, recorded speech, points and historical decisions.
+const everyday=[
+ ['Have you seen a very large idea go past? I had one a moment ago.',
+  'What did it look like?','Much smaller once I’d thought it through.',
+  'Was it about me?','It involved you, a bucket, and me getting the afternoon off.'],
+ ['Quick, look busy. Somebody’s coming with a job for us.',
+  'I’m counting clouds.','Start again. Those two have just joined up.',
+  'You look busy first.','I am. I’m supervising the counting.'],
+ ['I’ve been practising my whistle. How was that?',
+  'I heard nothing.','Perfect. I’m teaching it to a dog that ignores me.',
+  'I thought that was the wind.','I’ll take that. The wind has years of practice.'],
+ ['Do you know which foot you put forward first?',
+  'My left.','Fine. Now try walking without thinking about it.',
+  'Whichever is dry.','There’s a person who has met a puddle before.'],
+ ['Can you keep a secret, Angus?',
+  'Of course.','Good. So can I.',
+  'Only a little one.','All right. I’ll whisper half of it.'],
+ ['I’ve just thought of a way to make a long walk shorter.',
+  'A shortcut?','I tried that once. I saw the same rock four times.',
+  'Tell me as we walk.','Exactly. We’re nearly there.'],
+ ['Hold still. There’s a little beetle on your sleeve.',
+  'Where’s it going?','Up your arm. It’s made better time than we have.',
+  'Should I charge it for the ride?','Best ask before it gets off.'],
+ ['I can tell what you had for breakfast.',
+  'How?','I was hoping you’d tell me while I was guessing.',
+  'Is it on my chin?','No, but you checked both sides. That narrows it down.'],
+ ['If you could have one more hour today, what would you do?',
+  'Sleep.','That’s two of us. You take the first half.',
+  'Find something useful to do.','Careful who hears you say that.'],
+ ['Try saying your own name ten times quickly.',
+  'Angus, Angus, Angus…','There. Now you know what it’s like looking for you.',
+  'You try it.','I would, but I’d have half the place asking where you are.'],
+ ['What’s the quickest way to make a quiet moment last?',
+  'Stop talking?','I was afraid you’d say that.',
+  'Wait for someone to finish a story.','In that case I’ll start at the beginning. It was a Tuesday. Possibly a Wednesday.'],
+ ['Have you ever won an argument with your own shadow?',
+  'We always agree.','Easy for you. Mine keeps walking ahead as if it knows the way.',
+  'Only after dark.','Clever. I’ll wait until then.']
+];
+const villageTalk={
+ effie201:[
+  ['Angus, that gull has stolen my breakfast. I think we ought to give him a name.',
+   'Captain Crumbs.',()=>nameGull('Captain Crumbs'),
+   'His Lordship of Oats.',()=>nameGull('His Lordship of Oats')],
+  [()=> 'I’ve just seen '+(S.f.gullName||'a gull')+' trying to swallow a fish sideways.',
+   'Give him some advice.','I did. He looked at me as if I’d never eaten a fish sideways.',
+   'Can you do it?','Not since Mother made me sit at the table.'],
+  ['I’ve decided to be taller than you by supper.',
+   'How will you manage that?','I’ll stand on a rock. You’ll sit down. It’s all arranged.',
+   'What if I stand on a rock too?','Angus, it is very hard to plan things with you.'],
+  ['Do you think cows give one another names?',
+   'What would they call me?','Long Legs Who Opens Gates. It sounds better in cow.',
+   'What do they call you?','The one with the good grass. I’ve been working on it.']
+ ],
+ father201:[
+  ['I’ve put you in charge of keeping that mountain where it is.',
+   'What if it moves?',['Stand on the other side and look stern.',
+    'Like this?','That’s it. Now stop. You’ve frightened the other mountains.',
+    'What if it looks stern back?','Then I’ll send your mother.'],
+   'Am I doing well?',['Best day’s work I’ve seen. Hasn’t shifted an inch.',
+    'What’s the pay?','You can have the whole mountain. You’ll have to carry it home yourself.',
+    'Can I take a break?','All right. But keep one eye on it.']],
+  ['There’s a fine art to building a wall, Angus.',
+   'Show me.','Find a stone that fits. Now do that for the rest of the summer.',
+   'I can lift that big one.','I know. I’m wondering where you’ll put your fingers when you set it down.'],
+  ['Your mother says you’ve been helping with the oats.',
+   'I checked they were growing.','Good. You can check again just as soon as you’ve weeded them.',
+   'I scared the birds away.','Well, they’ve brought friends to watch you do it again.']
+ ],
+ mother201:[
+  ['I hung two stockings out to dry. The wind has taken one.',
+   'Which way did it go?',['Towards the sea. If it keeps that pace it’ll write to us by Thursday.',
+    'What will it say?','“Fine weather. Plenty of fresh air. Wish the other foot were here.”',
+    'Shall I chase it?','Wait for the wind to change. It knows the way back.'],
+   'I could hop.',['A grand idea. Start by hopping over to fetch the other one.',
+    'How many hops?','All the way there, and one more if you want to reach the line.',
+    'I’ll just go barefoot.','I’ll tell the stocking. That ought to bring it back.']],
+  ['There’s a trail of muddy footprints all the way to our door.',
+   'It was a very small cow.','In your shoes? How kind of you to lend them.',
+   'I can explain.','Excellent. You can explain while you scrub.'],
+  ['What’s that in your pocket?',
+   'A stone. It’s a good one.','It must be. It’s worn a window in your trousers so it can see out.',
+   'A surprise.','If it has legs, surprise it by putting it back.']
+ ],
+ neighbour201:[
+  ['I hear you can find a cow in fog. What about my hat?',
+   'It’s on your head.',['Well! Faster than they said, too.',
+    'Do I get a reward?','You may borrow it. Now, where did I put it?',
+    'Any other mysteries?','Aye. I keep hearing footsteps every time I walk.'],
+   'When did you last see it?',['Just before it went dark above my eyebrows.',
+    'Look up.','I tried. The brim gets in the way.',
+    'Might it be on your head?','A good place for it. I’ll try to remember that.']],
+  ['The wind has changed. I can tell by my ears.',
+   'Are they cold?','Only the other one now.',
+   'Can you tell if it’ll rain?','Oh yes. They fill up.']
+ ],
+ tracker:[
+  ['I’ve found the tracks of a giant with one foot.',
+   'Show me the other foot.','Oh. There it is. That’s considerably less exciting.',
+   'Was it hopping?','It was me. I hopped here to keep one shoe dry.'],
+  ['I’m getting very good at reading mud.',
+   'What does that patch say?','It says somebody slid down the bank. That bit at the end says they sat down.',
+   'Can you read my tracks?','Yes. You came over here to ask me silly questions.']
+ ],
+ boatman:[
+  ['I’ve been teaching this boat to stay put. So far, so good.',
+   'Is that what the rope is for?',['That’s in case it forgets the lesson.',
+    'Ever lost a boat?','Once. Rowed all the way home in it before I remembered I’d gone out on foot.',
+    'What else can you teach it?','I’d like it to learn to row.'],
+   'Can it do tricks?','It can tip a full-grown man into the water in a heartbeat.'],
+  ['I skipped a stone clean across the bay once.',
+   'Did anyone see it?','The fish did. You’ll have to take my word for theirs.',
+   'Show me how.','Flat stone. Low throw. Flick your wrist. And pick a narrower bay.'],
+  ['You can always tell which end of an oar goes in the water.',
+   'The wide end?','Aye. You’re already a better sailor than I was at your age.',
+   'The wet end?','That’s what I thought. Then it rained.']
+ ],
+ keeper:[
+  ['I’ve been watching that gap in the wall. Hasn’t moved all morning.',
+   'What about the cow?',()=>S.f.brackenHome?'Safely back with the others. I’m keeping an eye on the gap in case it follows.':'She moves every time I look at the gap.',
+   'Shall I take a turn?','Mind you watch both sides. It’s a very wide gap.'],
+  ['I picked up a stone to put on the cairn and found a second cairn under it.',
+   'How many stones make a cairn?','One more than you can carry comfortably.',
+   'Why pile them up?','To show the way in mist. And to keep the path from being entirely stones.']
+ ]
+};
+function nameGull(name){
+ S.f.gullName=name;
+ return [name+' it is. He’s coming back. What shall I say to him?',
+  'Ask him for my share.', 'He’s dropped a crumb on your shoulder. I think that’s your share.',
+  'Tell him to bring his own breakfast.', 'He’s gone to fetch it. I hope he doesn’t know where we live.'];
+}
+
+const hearthTalk=[
+ ['Can you remember the first word of that story?',
+  'Once?','Yes. It’s the last word I’m beginning to worry about.',
+  'No. Start again.','You’re a brave one. Someone just groaned on the other bench.'],
+ ['You’ve picked the best seat by the fire.',
+  'Is it warm?','Only on one side. Turn round every so often, like an oatcake.',
+  'I’m standing.','Exactly. No splinters.'],
+ ['There’s a hole in my stocking the very shape of Rum.',
+  'Let me see.','Wait till I wiggle my toe. There’s the bay.',
+  'Can you mend it?','I was hoping to finish the other islands first.']
+];
+const deckTalk=[
+ ['Did you see that gull following us?',
+  'Is it lost?','I think it’s judging our steering.',
+  'It looks hungry.','Then it should have a word with the fish.'],
+ ['Have you got your sea legs yet?',
+  'I’ve got one.','Stand on that one, then.',
+  'The deck keeps moving.','It’s been practising longer than you have.'],
+ ['I’ve learnt how to walk straight on a rolling ship.',
+  'Show me.','Wait. I need the ship to roll the other way first.',
+  'With your eyes closed?','That’s how I met the mast.']
+];
+const dancingTalk=[
+ ['Do you know the next step?',
+  'Left, then right?','That puts us on the same foot. Mine, in fact.',
+  'Wait for everyone else.','That was my plan. One of us will have to go first.'],
+ ['How many verses do you know?',
+  'One good one.','Marvellous. Sing it twice and I’ll pretend the second one’s new.',
+  'Just the chorus.','Then come stand here. We’ll be twice as loud and half as lost.'],
+ ['You keep excellent time, Angus.',
+  'Thank you!','If only we knew which tune you were keeping it to.',
+  'I follow the fastest feet.','Those belong to someone trying to get to the supper table.']
+];
+const fieldTalk=[
+ ['I’ve been growing stones this year. A wonderful crop.',
+  'What did you plant?','Potatoes. That’s the curious part.',
+  'When do we gather them?','Every time we pick up a spade.'],
+ ['The handle of that axe and I have had a disagreement.',
+  'Who won?','Look at the blister. You decide.',
+  'Try the other hand.','I did. Now they agree.'],
+ ['The birds are up earlier than we are.',
+  'We should get up earlier.','I was hoping you’d suggest the birds sleep longer.',
+  'What wakes them?','The thought of a whole field with no one to chase them.']
+];
+// Angus and the people he meets do not always share a language. Let the
+// player answer with gestures, without inventing translations.
+const gestures=[
+ ['A curious glance follows a beetle crawling over your shoe.',
+  'Offer it a finger to climb on.','The beetle turns round. You both watch it choose the longer route.',
+  'Lift my foot for a better look.','You wobble. A hand reaches out to steady you. The beetle has better balance.'],
+ ['A smile. A finger points to a cloud with a very long nose.',
+  'Trace the shape of a fish.','A nod, then two hands add an enormous tail.',
+  'Hold my hands up like ears.','A rabbit! By the time you look up, one ear has blown away.'],
+ ['There’s a glance at the little stone you’ve been turning in your palm.',
+  'Balance it on my thumb.','A raised eyebrow. You both follow the stone as it rolls away.',
+  'Make it disappear in my fist.','A tap on your other hand. Your trick needs work.'],
+ ['A bird gives a very squeaky call nearby. Two eyes meet yours.',
+  'Try to whistle back.','The bird answers perfectly. It has had more practice.',
+  'Listen for another call.','You wait together. The next sound comes from your own stomach.'],
+ ['A nod towards your sleeve. A leaf is hitching a ride.',
+  'Give the leaf a lift.','It catches the breeze and lands right back where it started.',
+  'Bow to my passenger.','A small answering bow. The leaf slips off.']
+];
+const gentleTalk=[
+ ['You brush a speck of mud off your sleeve. A glance tells you there’s more.',
+  'Check the other sleeve.','Quite a lot more. A little smile passes between you.',
+  'Give up on the mud.','A nod. It can wait.'],
+ ['A loose thread on your cuff catches the light. Someone notices you pulling it.',
+  'Wind it back up.','You get a nod of approval. At least you’ll still have a sleeve.',
+  'Tuck it in.','It springs straight back out. For a moment, you both smile.'],
+ ['A gust of wind lifts your hair. A hand gestures for you to smooth it down.',
+  'Pat it into place.','The wind immediately has another go.',
+  'Leave it be.','A small nod. Some things have a mind of their own.'],
+ ['You catch a glance at the floor. Your feet have edged closer together.',
+  'Move over a little.','A grateful look. There’s room now for both pairs of feet.',
+  'Look down too.','There’s a tiny spider between you. You both give it room.'],
+ ['You meet a quiet gaze. There’s a small nod.',
+  'Nod back.','For a moment, the two of you stand quietly together.',
+  'Offer to stay a moment.','A hand makes room beside you.']
+];
+
+const personalTalk={
+ nb204:['Have you ever tried whispering at a cèilidh?',
+  'Like this?','A little quieter. Someone at the far end just answered you.',
+  'Why whisper?','If we all stop talking at once, Donald might think we’ve gone.'],
+ nb204b:['I’m sitting on a very talkative bench.',
+  'What does it say?','Mostly “eeeek”. It knows one word and uses it well.',
+  'Move along a bit.','There. Now we’ve found the high note.'],
+ nb204c:['I’ve heard this story before, but I’m staying for the ending.',
+  'You know the ending already.','That’s what I thought the last three times.',
+  'Does it change?','Only when somebody who was there is listening.'],
+ cousin208:['Do you know how to split a stubborn log?',
+  'Hit it harder?','I usually turn it round and hope it’s more reasonable on the other side.',
+  'Let it think about it?','That’s the way. I’ve been giving this one all morning.'],
+ aunt217:['So you’re Angus. Kate said I’d know you by your dancing.',
+  'Did she say I was good?','She said I’d know you.',
+  'I haven’t danced yet.','I know. I’ve been waiting.'],
+ bride217:['Everyone keeps asking whether I’m enjoying myself.',
+  'Well, are you?','I will be, just as soon as people stop asking.',
+  'Then I’ll ask you to dance.','That’s more like it. Just mind the hem.'],
+ father215:['Can you hear the beat over there?',
+  'I’m trying.','Good. Pass it along with the cloth. Someone down the end has lost it.',
+  'I can feel it.','Then you’ve got your fingers too close to the board.'],
+ mother215:['Feel that cloth, Angus. It’s getting thicker.',
+  'Is it ready?','Nearly. I’ve got another verse left in me.',
+  'How can you tell?','By the feel of it. Also, you’ve started looking at the door.'],
+ effie215:['My end of the board is winning.',
+  'It’s not a race.','Then you won’t mind being second.',
+  'How can you tell?','I’m getting the wettest.'],
+ nb215:['Your board has a fine voice, Angus.',
+  'Better than mine?','It knows when to come in.',
+  'Which part does it sing?','The low bit. Especially when I lean on it.'],
+ gf202:['I’m making the holes in this net exactly the right size.',
+  'For the fish?','For my fingers. The fish can take their chances.',
+  'Can I tie one?','Aye. Leave my sleeve out of it this time.'],
+ donald204:['I once told a tale so long the sun came up before I finished.',
+  'How did it end?','With everybody asking for breakfast.',
+  'Was it a true story?','It certainly was when I started.'],
+ gf206:['You’ll have to remember all those names.',
+  'What if I forget one?','Cough. Somebody in the family will correct you.',
+  'Even the names that turn up twice?','Especially those. Half the family will answer.'],
+ sailor206:['That coil of rope took me all morning.',
+  'It looks like a sleeping snake.','Then tread softly. I’m not coiling it again.',
+  'Could I help?','You could ask the wind to hold this end.'],
+ effie206:['I’ve named every wave we’ve passed.',
+  'What’s that one called?','Angus. It’s just splashed me.',
+  'How do you remember them?','They’re all called Angus.'],
+ cousin207:['You’ll know our place by the trees.',
+  'Which trees?','The ones in front of the other trees.',
+  'Any other signs?','A person waving both arms. That’ll be me again.'],
+ effie208:['I’m staying awake for every word of the story.',
+  'Your eyes are shut.','I’m keeping the story in.',
+  'What was the last word?','I’ll tell you in the morning.'],
+ singer215:['If you forget the words, open your mouth very wide.',
+  'How wide?','That’s enough, Angus. We’ve all seen your back teeth.',
+  'Will anyone notice?','Only the people who’ve forgotten the same words.'],
+ oldwoman216:['My feet are ready for another turn. How are yours?',
+  'They’re asking for a rest.','Mine asked that years ago. I pretended not to hear.',
+  'Ready if you are.','Good. You go first. I’ll count how many turns it takes to catch you.'],
+ kate217:['You look as if you’re about to say something clever.',
+  'Give me a moment.','Take two. I’d like to be surprised.',
+  'I was going to ask you to dance.','Well, that is clever. Let’s see if your feet agree.'],
+ groom217:['I had a fine speech ready. I remember exactly two words.',
+  'Which two?','“Thank you.” I think I’ll stop while I’m ahead.',
+  'Can I help?','Yes. Start clapping when I run out.'],
+ guest217:['I keep losing sight of the supper table.',
+  'It hasn’t moved.','I know. They keep making me dance away from it.',
+  'Follow your nose.','It’s tried twice. My feet keep turning the other way.'],
+ kate218:['I’ve spun enough yarn today to reach the door and back.',
+  'I’ll measure it.','Careful. Last time you measured it we had to unwind you.',
+  'May I try spinning?','Of course. The spindle turns. You stay still.']
+};
+
+function chatTopics(h,n){
+ const localTalk=villageTalk[h.id];
+ if(localTalk){
+  // Neighbours should not all tell the same joke after their own stories.
+  const start=Object.keys(villageTalk).indexOf(h.id)*5%everyday.length;
+  return [...localTalk,...everyday.slice(start),...everyday.slice(0,start)];
+ }
+ const across=['mikboy','miksister','mikwoman','mikman','landry','acadian1'].includes(h.who);
+ const solemn=['205','220','221','222','223','224','225','226','227'].includes(n);
+ const bank=solemn?gentleTalk:across?gestures:everyday;
+ // Start different speakers at different places in the shared set.
+ const shift=room.spots.indexOf(h)%bank.length;
+ const pool=bank.slice(shift).concat(bank.slice(0,shift));
+ if(solemn||across)return pool;
+ const local=({gfhouse:hearthTalk,ceilidh:hearthTalk,cousins:hearthTalk,rumdeck:deckTalk,
+  loghouse:dancingTalk,wedding:dancingTalk,backland:fieldTalk})[room.id]||[];
+ const i=local.length?shift%local.length:0;
+ const first=personalTalk[h.id];
+ return [...(first?[first]:[]),...local.slice(i),...local.slice(0,i),...pool];
+}
+function conversation(h){
+ const n=PG(),topics=chatTopics(h,n);
+ const counts=S.chats||(S.chats={});
+ const name=val(h.name),tag=aroundRum[room.id]?.[0]||'Conversation';
+ const show=(text,actions,reply='')=>kinPanel(name,tag,text,actions,
+  {person:h.who,reply,prompt:'Your reply',leave:'Goodbye'});
+ function next(){
+  const i=counts[h.id]||0;
+  // New events in the world can start a conversation of their own.
+  if(h.id==='boatman'&&S.f.skipBest&&!S.f.heardSkips){
+   S.f.heardSkips=true;saveVisit();
+   return topic(['I counted '+S.f.skipBest+(S.f.skipBest===1?' skip.':' skips.')+' Even the gulls stopped to watch.',
+    'How many can you do?','Seven. Six across the water and one when I drop the stone on my toe.',
+    'That was my best throw.','A fine one. And you missed my boat, which I appreciate.']);
+  }
+  if(room.id==='rumbay'&&S.f.brackenHome&&!S.f['thanks_'+h.id]){
+   S.f['thanks_'+h.id]=true;saveVisit();
+   const comments={
+    effie201:'You found her! I’d already started drawing a new cow.',
+    father201:'There’s our cow. I’d almost finished making a smaller gap in the wall.',
+    mother201:'I see you’ve brought Bracken home. And most of the mud from the burn.',
+    neighbour201:'There goes Bracken, walking past me as if I’d been the one who got lost.'
+   };
+   return topic([comments[h.id],
+    'It took some clever tracking.','And a very loud “Hoooo!” I heard it from here.',
+    'Bracken found me, really.','Well, I’m glad she brought you back.']);
+  }
+  counts[h.id]=i+1;saveVisit();
+  const card=topics[i%topics.length];
+  if(h.id==='effie201'&&card===villageTalk.effie201[0]&&S.f.gullName){
+   return topic([S.f.gullName+' has brought a friend to breakfast.',
+    'Did you save me a seat?','I did. The friend is on it.',
+    'What’s the friend called?','I’m waiting to see what he steals first.']);
+  }
+  topic(card);
+ }
+ function topic(card,reply=''){
+  const [opening,a,b,c,d]=card;
+  const respond=(question,answer)=>{
+   const result=val(answer);saveVisit();
+   if(Array.isArray(result))return topic(result,question);
+   show(result,[['What else is on your mind?',next]],question);
+  };
+  const options=[[a,()=>respond(a,b)],[c,()=>respond(c,d)]];
+  const f=S.f;
+  if(reply)return show(val(opening),options,reply);
+  if(h.id==='boatman'&&!f.brackenHome){
+   const q=f.cowCall?'Remind me of the call.':'How do I call Bracken?';
+   options.unshift([q,()=>{
+    const learnt=f.cowCall;f.cowCall=true;saveVisit();
+    topic([learnt?'Short, long, short. You’ve got the rhythm. Now let the next hill hear it.':'Hup! Hoooo! Hup! Short, long, short. Your turn.',
+     'Hup! Hoooo! Hup!', 'That’s it! Save the next one for the gap in the pasture wall.',
+     'Hoooo! Hup! Hoooo!', 'That’s two long ones. You want short, long, short. I’ll put it in your trail guide.'],q);
+   }]);
+  }else if(h.id==='tracker'&&!f.hoofTrail){
+   options.unshift(['What should I look for?',()=>show('A broad print with two halves. Try the muddy patch by the bridge.',
+    [['Show me the tracks.',()=>readTracks()],['Tell me something else.',next]],'What should I look for?')]);
+  }else if(h.id==='keeper'&&!f.brackenHome){
+   options.unshift(['Have you seen Bracken?',()=>show(outingHint(),[[f.hoofTrail&&f.cowCall?'Let’s call her.':'Show me the way.',()=>f.hoofTrail&&f.cowCall?callCow():openGuide()],['Tell me something else.',next]],'Have you seen Bracken?')]);
+  }else if(room.id==='rumbay'&&!f.brackenHome){
+   options.push(['Where’s Bracken?',()=>show(({effie201:'I saw her ears go past the wall. The rest of her went too.',father201:'Try the burn. A cow can hide in mist, but not her footprints.',mother201:'The boatman in the cove knows how to call her.',neighbour201:'She’s a better climber than I am. Look up in the pasture.'})[h.id],
+    [['Check the trail.',openGuide],['Tell me something else.',next]],'Where’s Bracken?')]);
+  }
+  show(val(opening),options,reply);
+ }
+ next();
 }
 
 // The 3D view shares the same actors, walk mask, saves and story actions as
@@ -4214,7 +4904,92 @@ function createHighlands(canvas){
    anchor('forest',140,95,-388,897,103);
   }
  }
+ // The walking loop above the village, viewed from the same camera as Kinloch.
+ function kinlochPath(id){
+  water();mountains();
+  const rock=(x,y,z,w,h,d)=>oval(tone('#736b6b',.68+seeds()*.51),x,y,z,w,h,d,6);
+  if(id==='cove'){
+   ground(-137,'#cea77b',true);
+   // An outcrop worn through by the sea.
+   for(const side of [-1,1]){
+    for(let j=0;j<5;j++){
+     const w=48-j*6;
+     rock(303+side*(64-j*5),5+j*16,-335,w,26,w*1.3);
+    }
+   }
+   for(let i=-3;i<4;i++)rock(303+i*15,95-i*i*1.8,-335,29,23,25);
+   for(let i=0;i<25;i++)rock(-140+seeds()*124,0,-194-seeds()*38,26,9+seeds()*40,36);
+   for(let i=0;i<60;i++){
+    const x=seeds()*550-112;
+    if(x<175||x>340)rock(x,0,-134+seeds()*9,seeds()*10,2+seeds()*8,9);
+   }
+   skiff(48,-91,-.22,1.52);
+   rod(wood,[10,31,-77],[104,3,-46],1.55);
+   for(let i=0;i<42;i++){
+    const size=2+seeds()*6;
+    rock(223+seeds()*78,1+seeds()*3,-82+seeds()*40,size,size*.52,size*.76);
+   }
+   for(let i=0;i<55;i++){
+    const x=seeds()*475-70,z=75+seeds()*55;
+    oval(i%3?'#edd7a1':'#af7770',x,.6,z,2.3,1,2,6);
+   }
+   anchor('dinghy',50,11,-85,127,36);anchor('pebbles',264,5,-62,95,23);
+   anchor('inlet',136,-4,-302,870,70);return;
+  }
+  const burn=id==='burn';
+  ground(burn?-323:-210,burn?'#74973d':'#99a450');
+  grasses(780,72,148);
+  if(burn){
+   for(let j=0;j<65;j++){
+    const x=seeds()*848-247;
+    rock(x,2,-293-seeds()*28,45,Math.min(128,40+Math.abs(x-111)*.45)+seeds()*30,43);
+   }
+   // Cascades behind the bridge, with a shallow pool below.
+   for(let i=-6;i<7;i++){
+    const x=109+i*4;
+    quad(i%3?'#91ccd1':'#c5eaeb',[x,71,-276],[x+4.5,71,-276],[x+12,.5,-203],[x+4,.5,-203]);
+    oval('#ddf1e5',x+7,1,-203,7,2+seeds()*6,9,6);
+   }
+   for(let j=0;j<33;j++){
+    const x=118+(j%2?1:-1)*(37+seeds()*27),z=-215-seeds()*32;
+    rock(x,0,z,22,16+seeds()*49,21);
+   }
+   stream([[109,-230,22],[116,-191,47],[166,-145,35],[61,-101,47],[-116,-87,43]]);
+   grasses(450,-144,-74);
+   for(let i=0;i<19;i++)box(tone('#af6c38',.81+seeds()*.48),101+i*7.1,9,-143,6.8,3,38);
+   for(let z of [-159,-126]){
+    for(let x=105;x<=231;x+=42)box(oak,x,0,z,4,35,4);
+    box(wood,168,31,z,138,4,4);
+    box(oak,167,5,z,139,5,5);
+   }
+   for(let x of [25,44,284,317]){
+    taper(oak,x,0,-162,4,2,57);
+    for(let i=0;i<11;i++)oval(i%3?'#577737':'#94a541',x+cos(i*2)*16,42+seeds()*34,-164+sin(i)*14,16,19,15,7);
+   }
+   cap('#926345',ring(76,.37,-52,48,21,12));
+   for(let i=0;i<5;i++)for(let d of [-1,1]){
+    const x=47+14*i+d*2.3,z=-48-(i%2)*11;
+    cap('#422e29',ring(x,.45,z,1.98,5,7));
+   }
+   anchor('prints',75,1,-52,95,21);anchor('bridge',163,18,-141,132,40);
+   anchor('burnwater',69,28,-220,147,68);anchor('burnwater',13,1,-116,112,19);
+  }else{
+   grasses(830,-194,-72);
+   trail([[-100,24,21],[136,0,16],[211,-67,12],[219,-151,8],[312,-209,5]],'#c89e54');
+   for(let x of [-130,252])wall(x,-105,x===252?31:39);
+   if(!S.f.brackenHome)animal(210,-128,'cow');
+   for(let i=0;i<8;i++)rock(337+sin(i)*2.4,3+i*6.3,-95,26-i*2.8,6.3,16-i);
+   for(let i=0;i<58;i++){
+    const x=seeds()*109-24,z=-91+seeds()*35;
+    oval('#41532a',x,4,z,12,8,8,5);
+    for(let j=0;j<4;j++)oval(i%2?'#b45f91':'#d28ba9',x+cos(j)*6,9+sin(j)*3,z+sin(j)*6,3,3.3,3,5);
+   }
+   anchor('flowers',33,8,-68,102,26);anchor('gap',215,11,-106,78,34);anchor('cairn',334,24,-91,45,56);
+  }
+ }
+
  function outdoors(id){
+  if(ROOMS[id].outing)return kinlochPath(id);
   switch(id){
    case 'rumhill':hilltop();break;
    case 'rumdeck':deck();break;
@@ -4236,7 +5011,12 @@ function createHighlands(canvas){
   inside=['gfhouse','ceilidh','cousins','loghouse','wedding','home38','school55'].includes(id);
   dusk=+(id==='cover'||id==='rumshore'||(id==='farm38'&&(at(219)||ended(240))));
   night=+(id==='roadhome');
-  if(id==='rumbay'||id==='cover')kinloch(id==='cover');
+  if(id==='rumbay'||id==='cover'){
+   kinloch(id==='cover');
+   if(id==='rumbay'&&S.f.brackenHome){
+    animal(275,-59,'cow');anchor('bracken',276,10,-59,37,24);
+   }
+  }
   else if(inside)interior(id);
   else outdoors(id);
   upload(fixed,gl.STATIC_DRAW);
@@ -4301,7 +5081,7 @@ function createHighlands(canvas){
     figure(p.who,p.x,depth(p.y),facing[anim?.dir||p.dir]??0,t*10,anim?.pose||p.pose,!!p.mv,t);
    }
   }
-  if(['cover','rumbay','rumshore','rumhill','cbshore','cbbeach'].includes(id)){
+  if(['cover','rumbay','rumshore','rumhill','cbshore','cbbeach','cove','pasture'].includes(id)){
    for(let j=0;j<5;j++){
     const x=(t*13+j*48)%1280-45,y=154+sin(j*1.2+t*.6)*12,z=-352-j*49;
     for(const d of [-1,1]){
@@ -4341,7 +5121,7 @@ function createHighlands(canvas){
  function paint(){
   const title=mode==='title',id=title?'cover':room.id,t=tAmb;
   const key=id+'|'+(title&&canvas.clientWidth>innerWidth*1.22)+'|'+PG()+'|'+(id==='loghouse'&&lhDance()&&!untold(216).includes(1))+'|'+
-   (id==='home38'&&at(222)&&!untold(222).includes(1))+'|'+(S?.f?.endpg||'');
+   (id==='home38'&&at(222)&&!untold(222).includes(1))+'|'+(S?.f?.endpg||'')+'|'+!!S.f.brackenHome;
   if(sceneKey!==key){backdrop(id);sceneKey=key;lastTime=-1;}
   const w=renderWidth();
   if(w!==canvas.width){canvas.width=w;canvas.height=Math.round(w*190/320);lastTime=-1;}
@@ -4470,6 +5250,8 @@ if(lsGet('auto'))$('#bcont').hidden=false;
 setSpeed(lsGet('speed')===2?2:1);$('#bhow').addEventListener('click',()=>{ac();openHelp();});
 $('#bhub').addEventListener('click',()=>goURL(HUB_URL));$('#bnew').addEventListener('click',()=>begin(false));$('#bcont').addEventListener('click',()=>begin(true));
 const cvXY=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height];};
+// A touch that opens a reply panel must not also click the reply under the finger.
+cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();ac();if(mode!=='play')return;const[x,y]=cvXY(e);if(mini){if(!msgCur&&!dlgOpen&&mini.tap)mini.tap(x,y);return;}
  if(!canExplore()||!e.isPrimary)return;
  if(S.verb!=='walk'){onTap(x,y,spatial?world.pick(x,y):spotAt(x,y));return;}
