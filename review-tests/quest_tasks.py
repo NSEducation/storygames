@@ -135,6 +135,14 @@ def text_tasks(browser, origin, books):
             if(!get('.fq-advice p').textContent.includes(task.use))throw Error(id+' hint');
             hit('.fq-dismiss');
             hit('.fq-book');
+            const band=get('.fq-journal .fq-tool-name');
+            const light=rgb=>rgb.match(/\\d+/g).slice(0,3).reduce((sum,channel,index)=>{
+              const c=Number(channel)/255;
+              return sum+[.2126,.7152,.0722][index]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+            },0);
+            const style=getComputedStyle(band);
+            const fg=light(style.color),bg=light(style.backgroundColor);
+            if((Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)<4.5)throw Error(id+' field book contrast');
             document.querySelectorAll('.fq-revisit')[b].click();
             if(!get('.fq-act').offsetWidth || get('.fq-act').textContent!==task.use)throw Error(id+' revisit');
             hit('.fq-act');
