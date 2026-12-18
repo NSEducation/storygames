@@ -1,0 +1,41 @@
+name: Storygames browser QA (no deployment)
+on:
+  push:
+    branches:
+      - review/illustrated-stories-qa-r7
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [day-the-soldiers-came, milling-table, words-we-carry, world-war-one, what-the-box-remembers]
+    env:
+      QA_FOLIO: '1'
+      QA_COMPARE: '1'
+      QA_GAME: ${{ matrix.game }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: fccd0778b29e029dae44e29dc2271841168569a3
+          path: review-original
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: google-chrome --version
+      - name: Serve unpublished files and test
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/storygames-qa-server.log 2>&1 &
+          node review-tests/browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: illustration-qa-${{ matrix.game }}
+          path: qa-output/
+          retention-days: 7
