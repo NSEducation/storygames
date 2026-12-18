@@ -6052,7 +6052,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Check the notice beside the left window.",
         "action": "Note who is asked to serve",
-        "result": "The posters appeal to men to serve the King. Isaac puts on his good shirt and comes to enlist."
+        "result": "The posters appeal to men to serve the King. Isaac puts on his good shirt and comes to enlist.",
+        "view": [
+          -97,
+          74,
+          -110,
+          91,
+          0.12,
+          0.11,
+          647
+        ]
       },
       {
         "name": "Waiting men",
@@ -6172,7 +6181,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the line wound around a short board on the right.",
         "action": "Watch for movement",
-        "result": "Ruth feels a twitch on her line as the sun comes up over the Basin."
+        "result": "Ruth feels a twitch on her line as the sun comes up over the Basin.",
+        "view": [
+          130,
+          14,
+          -21,
+          104,
+          -0.12,
+          0.44,
+          716
+        ]
       }
     ],
     "pair": [
@@ -6220,7 +6238,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the open book on the back of the right pew.",
         "action": "Recall the choir",
-        "result": "Ruth thinks of the choir, Miss Pearl’s peppermints and fishing with Grandpa."
+        "result": "Ruth thinks of the choir, Miss Pearl’s peppermints and fishing with Grandpa.",
+        "view": [
+          109,
+          35,
+          24,
+          86,
+          -0.32,
+          0.72,
+          595
+        ]
       }
     ],
     "pair": [
@@ -6794,7 +6821,7 @@ function perspectiveQuest(id) {
     const zoom=button('fq-zoom','Look closer',()=>{
       if(!walking||selectedStop<0)return;
       sceneLabel.hidden=true;
-      player.inspect=player.inspect?null:task.targets[selectedStop].at;
+      player.inspect=player.inspect?null:task.targets[selectedStop];
       zoom.textContent=player.inspect?'Back to view':'Look closer';
       paint();stage.scrollIntoView({block:'center'});
     });
@@ -9873,8 +9900,11 @@ function pqWorld(canvas, scene, profile) {
         const yaw=player.orbit*.145;
         // Keep the back wall behind the subject. In study mode use a longer lens
         // from the open side of the room, so the camera never goes inside a prop.
-        if(player.inspect){
-          const [x,y,z]=player.inspect;
+        // Inspect small objects from above and beds from the aisle, clear of beams and screens.
+        // Each optional view specifies centre, distance, yaw, pitch and focal length.
+        if(player.inspect?.view)camera(...player.inspect.view);
+        else if(player.inspect){
+          const [x,y,z]=player.inspect.at;
           const at=Math.max(22,y);
           const distance=Math.max(132,Math.min(282,238-z*.58));
           camera(x*.94,at,z,distance,yaw*.4,.21,distance*3.43);
