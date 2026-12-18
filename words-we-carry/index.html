@@ -6940,7 +6940,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Follow the ripples on the right to a dark shape in the water.",
         "action": "Trace the eel’s path",
-        "result": "Mary-Lou calls the eel kat. Both girls think it was huge, and both claim the first sighting."
+        "result": "Mary-Lou calls the eel kat. Both girls think it was huge, and both claim the first sighting.",
+        "view": [
+          109,
+          2,
+          -83,
+          96,
+          0.05,
+          0.61,
+          470
+        ]
       }
     ],
     "pair": [
@@ -6964,7 +6973,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find an open book in the left row of desks.",
         "action": "Check the wording",
-        "result": "The book uses the words “once lived” for the Mi’kmaq. Its picture gets the clothing wrong and the page leaves out the treaties."
+        "result": "The book uses the words “once lived” for the Mi’kmaq. Its picture gets the clothing wrong and the page leaves out the treaties.",
+        "view": [
+          -134,
+          34,
+          25,
+          94,
+          0.17,
+          0.68,
+          576
+        ]
       },
       {
         "name": "Third row",
@@ -7084,7 +7102,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the stack of blank cards and pen on the right table.",
         "action": "Consider three replies",
-        "result": "Muin could present, suggest another speaker or decline the invitation."
+        "result": "Muin could present, suggest another speaker or decline the invitation.",
+        "view": [
+          137,
+          35,
+          49,
+          95,
+          -0.14,
+          0.75,
+          655
+        ]
       }
     ],
     "pair": [
@@ -7228,7 +7255,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the pale curls of wood on the right bench.",
         "action": "Study the thin strips",
-        "result": "The thin strips are called ash splints. Basket makers can weave them together."
+        "result": "The thin strips are called ash splints. Basket makers can weave them together.",
+        "view": [
+          132,
+          29,
+          9,
+          114,
+          -0.16,
+          0.39,
+          607
+        ]
       }
     ],
     "pair": [
@@ -7264,7 +7300,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Look for a mug on the wall beside Louis.",
         "action": "Recall the conversation",
-        "result": "The men talk about eels, family ties and army tea. For the first time in months, Frank can speak without planning each word."
+        "result": "The men talk about eels, family ties and army tea. For the first time in months, Frank can speak without planning each word.",
+        "view": [
+          -46,
+          27,
+          25,
+          101,
+          -0.06,
+          0.58,
+          549
+        ]
       },
       {
         "name": "Sergeant",
@@ -7853,7 +7898,7 @@ function perspectiveQuest(id) {
     const zoom=button('fq-zoom','Look closer',()=>{
       if(!walking||selectedStop<0)return;
       sceneLabel.hidden=true;
-      player.inspect=player.inspect?null:task.targets[selectedStop].at;
+      player.inspect=player.inspect?null:task.targets[selectedStop];
       zoom.textContent=player.inspect?'Back to view':'Look closer';
       paint();stage.scrollIntoView({block:'center'});
     });
@@ -11065,8 +11110,11 @@ function pqWorld(canvas, scene, profile) {
         const yaw=player.orbit*.145;
         // Keep the back wall behind the subject. In study mode use a longer lens
         // from the open side of the room, so the camera never goes inside a prop.
-        if(player.inspect){
-          const [x,y,z]=player.inspect;
+        // Inspect small objects from above and beds from the aisle, clear of beams and screens.
+        // Each optional view specifies centre, distance, yaw, pitch and focal length.
+        if(player.inspect?.view)camera(...player.inspect.view);
+        else if(player.inspect){
+          const [x,y,z]=player.inspect.at;
           const at=Math.max(22,y);
           const distance=Math.max(132,Math.min(282,238-z*.58));
           camera(x*.94,at,z,distance,yaw*.4,.21,distance*3.43);
