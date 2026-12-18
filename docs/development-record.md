@@ -150,11 +150,13 @@ A modern field recording illustrates a sound. Its use does not establish the his
 
 ### Stories and perspectives
 
-[Review, pictures, sources and open questions](cultural-review.md)
+[Words #50](https://github.com/NSEducation/storygames/pull/50) · [Soldiers #51](https://github.com/NSEducation/storygames/pull/51) · [Milling Table #52](https://github.com/NSEducation/storygames/pull/52) · [Box #53](https://github.com/NSEducation/storygames/pull/53) · [WWI #54](https://github.com/NSEducation/storygames/pull/54) · [Release #55](https://github.com/NSEducation/storygames/pull/55)
+
+[Review, pictures, sources and open questions](cultural-review.md) · [Printable review guide](Storygames-cultural-review.pdf)
 
 - Checked the full site's 32 HTML files, two PDFs and the six linked classroom handouts. Revised 276 main passage records and 51 quiz entries. The 19 bookmarked games recognize 138 older saved notes. The original 1,037 standard choice destinations and 258 endings remain intact.
 - The five stories ask about circumstances and evidence at the end of a path. They no longer assign traits to a reader. Class features remain disabled. The 39 embedded locations, existing sounds, progress keys and original document quotations remain in place.
-- [Local Chromium checks](../review-tests/reading_paths.py) covered every ending, both choices in Ruth 509, 95 project guides and 39 recipes. All 39 locations passed the text and storage checks. Keyboard and simulated touch checks covered five sample quests, openings, maps, return to the stories, 19 prototype openings and 14 prototype chapters. Check the images and historical questions with community reviewers. Physical devices, classroom embeds and listening tests remain open.
+- [Local Chromium checks](../review-tests/reading_paths.py) covered every ending, both choices in Ruth 509, 95 project guides and 39 recipes. All 39 locations passed the WebGL keyboard tasks, text alternatives and blocked storage checks. Keyboard and simulated touch checks covered five sample quests, openings, maps, return to the stories, 19 prototype openings and 14 prototype chapters. Check the images and historical questions with community reviewers. Physical devices, classroom embeds and listening tests remain open.
 
 
 ### Adventure edition 3

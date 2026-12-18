@@ -2,6 +2,8 @@
 
 18 December 2026 · [Storygames](https://nseducation.github.io/storygames/) · [Teacher resources](https://nseducation.github.io/storygames/teachers/) · [Development record](development-record.md)
 
+[Four-page review guide for printing](Storygames-cultural-review.pdf)
+
 ## Where to start
 
 Try **Ruth at the Seaview meeting** in *What the Box Remembers* (509). A student can speak up or stay quiet and listen. The old ending classified the first answer as courage and the second as caution. Both choices still lead to their original destinations. The new question asks what Ruth can learn from her neighbours and what the City of Halifax decided without residents’ consent.
@@ -124,6 +126,6 @@ The games retain their source cards, period quotations and recording credits. A 
 
 - Compared all main passage structures with [the previous release](https://github.com/NSEducation/storygames/tree/6a5961b). Compared the 1,205 shared prototype passages and 566 shared quiz entries. Three passages and a quiz in *Words* were already unique to the main story. Tested 138 mappings for previously saved notes across the 19 prototypes. Reviewed dialogue separately from source quotations.
 - Ran [the reading check](../review-tests/reading_paths.py) in local Chromium with simulated old trait data. It jumps to each ending, exercises both of Ruth’s responses at 509 and opens all 95 art guides and 39 recipes.
-- Checked text alternatives, reverse order, blocked storage and return paths at all 39 quest locations. At one 3D location per game, checked keyboard and simulated touch, the opening, map, conversation, return to the story, and simulated loss of WebGL. The older bookmarked games passed 66 browser sessions across all 19 openings and 14 selected chapters.
+- Checked the [keyboard tasks](../review-tests/quest_tasks.py) in WebGL at all 39 locations, plus text alternatives, reverse order, blocked storage and return paths. At one 3D location per game, checked keyboard and simulated touch, the opening, map, conversation, return to the story, and simulated loss of WebGL. The older bookmarked games passed 66 browser sessions across all 19 openings and 14 selected chapters.
 - Tested the eight supporting pages at 1366 × 768 and 390 × 844. Checked the two affected sets of illustrations and the six timed escape results. The audio inventory and cue audit passed. No recordings were replaced or added.
 - Direct scene jumps and simulated input do not constitute a playthrough of every route. Physical Chromebooks, listening tests, live classroom embeds and independent community review remain unverified in this pass.
