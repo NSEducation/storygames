@@ -54,8 +54,8 @@ with sync_playwright() as w:
         return play.call(this);
       };
     }""")
-    page.locator('.story .term').first.press('Enter')
-    page.locator('#wordpop .wp-play').first.click()
+    page.locator('.story .term').filter(has_text=re.compile('ka.t',re.I)).first.press('Enter')
+    page.locator('#wordpop .wp-play').first.press('Enter')
     assert page.evaluate('wordAudio.src===HEAR.kat[2] || Object.values(HEAR).some(h=>h[2]===wordAudio.src)')
     try:page.wait_for_function("wordlog.some(x=>x[0]==='ended'||x[0]==='error')", timeout=10000)
     except Exception:page.evaluate("wordAudio.pause()")

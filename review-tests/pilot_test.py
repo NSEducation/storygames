@@ -56,9 +56,12 @@ def test(browser,hero,touch,race):
     # Never submit class records or update the public counter.
     page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
     def hit(selector):
+        if selector=='#soundBtn' and not page.locator(selector).is_visible(): hit('#menuBtn')
         obj=page.locator(selector).first if isinstance(selector,str) else selector
         obj.wait_for(state='visible')
-        if touch: obj.tap()
+        if touch:
+            obj.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+            obj.tap()
         else: obj.press('Enter')
     def at(num):
         page.wait_for_function('id=>String(current)===id',arg=str(num))
