@@ -259,6 +259,61 @@ const check=async (label,fn)=>{
     await page.screenshot({timeout:25000,path:path.join(out,profile.name+'-'+game+'-adventure.png')});assert.equal(errors.length,0,errors.join('\n'));
    });await page.close();
   }
+  // Also check the standalone preview with its real menus, deep links and
+  // isolated local notes, keeping all requests on the local runner.
+  for(const [game,ids] of Object.entries(games)){
+   if(process.env.QA_GAME&&process.env.QA_GAME!==game)continue;
+   const page=await context.newPage(),errs=[];
+   page.on('pageerror',e=>errs.push(String(e.stack||e)));
+   page.on('console',m=>{if(m.type()==='error')errs.push(m.text());});
+   page.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))errs.push('external request');});
+   await check(profile.name+' preview '+game,async()=>{
+    const baseUrl=base+'/quest-preview/';
+    await page.goto(baseUrl+'#'+game+'/'+ids.at(-1),{waitUntil:'domcontentloaded'});
+    const sheet=page.locator('#sheet'),stage=sheet.locator('.pq-stage'),walk=sheet.locator('.pq-walk');
+    const use=async el=>profile.touch?el.tap():el.click();
+    await stage.waitFor({state:'visible'});
+    assert.equal(await page.locator('#picker').inputValue(),String(ids.at(-1)));
+    assert(await page.locator('#review').isVisible());
+    assert.equal(await page.locator('#book option').count(),5);
+    const num=Object.keys(games).indexOf(game);
+    await page.locator('#book').selectOption(String((num+1)%5));
+    await page.locator('#book').selectOption(String(num));
+    for(const id of ids){
+      if(profile.touch)await page.locator('#picker').selectOption(String(id));
+      else await use(page.locator('#scenes button[data-scene="'+id+'"]'));
+      assert.equal(new URL(page.url()).hash,'#'+game+'/'+id);
+      assert.equal(await sheet.locator('h2').innerText(),await page.evaluate(id=>PERSPECTIVE_QUESTS[id].title,id));
+      await use(walk);assert.equal(await walk.getAttribute('aria-pressed'),'true');
+      assert(await stage.isVisible());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      const arrow=sheet.locator('.pq-pad button[data-dir=up]');
+      await use(arrow);
+      assert(Number(await stage.getAttribute('data-z'))<110,'up button');
+      await use(sheet.locator('.pq-home'));
+      assert.equal(Number(await stage.getAttribute('data-z')),110);
+      if(id===ids[0]){
+       await stage.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+       await page.screenshot({path:path.join(out,profile.name+'-'+game+'-web-preview.png')});
+       await use(page.locator('#still'));
+      }
+      await use(sheet.locator('.pq-targets button').first());
+      await page.waitForFunction(()=>document.querySelector('.pq-near').dataset.stop==='0');
+      await use(sheet.locator('.pq-near'));
+      assert.equal(await sheet.locator('.pq-note:visible').count(),1);
+      await use(sheet.locator('.pq-talk'));
+      await use(sheet.locator('.pq-ask').first());
+      await use(sheet.locator('.pq-follow'));
+      assert(await sheet.locator('.pq-think').isVisible());
+    }
+    await page.reload();
+    await stage.waitFor({state:'visible'});
+    assert.equal(await sheet.locator('.pq-note:visible').count(),1);
+    assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('storygames-web-preview-5:')).length),ids.length);
+    assert.deepEqual(errs,[]);
+   });
+   await page.close();
+  }
   await context.close();
  }
  await browser.close();
