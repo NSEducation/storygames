@@ -24,6 +24,7 @@ const check=async (label,fn)=>{
   // No class records, analytics, or other external requests.
   await context.route('**/*',r=>r.request().url().startsWith(base)||r.request().url().startsWith('data:')?r.continue():r.abort());
   for(const [game,ids] of Object.entries(games)){
+   if(process.env.QA_GAME&&process.env.QA_GAME!==game)continue;
    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e.stack||e)));
    page.on('console',m=>{if(m.type()==='error'&&!/net::ERR_FAILED/.test(m.text()))errors.push(m.text());});
    await check(profile.name+' '+game+' initial page',async()=>{
@@ -55,7 +56,98 @@ const check=async (label,fn)=>{
      assert.equal(await q.locator('.pq-voice').count(),2);
      const pixel=await q.locator('canvas').evaluate(c=>{const gl=c.getContext('webgl');return {width:c.width,height:c.height,gl:!!gl,lost:gl?.isContextLost()};});
      assert(pixel.gl&&!pixel.lost&&pixel.width<=960);
-     await stage.screenshot({path:path.join(out,profile.name+'-'+game+'-'+id+'.png')});
+     await stage.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await stage.screenshot({path:path.join(out,profile.name+'-'+game+'-'+id+'.png')});
+     // Exercise the same walk controls a student gets. Only read positions from the page.
+     {
+      const walk=q.locator('.pq-walk'),home=q.locator('.pq-home');
+      const activate=button=>profile.touch?button.tap():button.press('Enter');
+      const position=()=>stage.evaluate(el=>[Number(el.dataset.x),Number(el.dataset.z)]);
+      const spawn=[-56,110];
+      assert.equal(await walk.getAttribute('aria-pressed'),'false');
+      await activate(walk);
+      assert.equal(await walk.getAttribute('aria-pressed'),'true');
+      assert(await stage.evaluate(el=>el.tabIndex===0&&el===document.activeElement),'walking needs keyboard focus');
+      assert.deepEqual(await position(),spawn,'unexpected starting position');
+
+      // Playwright taps end immediately. Hold a real touch through Chrome until a frame records movement.
+      const touch=profile.touch?await context.newCDPSession(page):null;
+      async function step(input,axis,sign,allowBlocked=false){
+       const finger=['up','down','left','right'].includes(input);
+       const start=await position();
+       if(finger){
+        const button=q.locator('.pq-pad button[data-dir="'+input+'"]');
+        await button.tap({trial:true});
+        const box=await button.boundingBox();
+        assert(box&&box.width>=44&&box.height>=44,'small or missing walk button '+input);
+        await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[
+         {x:box.x+box.width/2,y:box.y+box.height/2,id:1}
+        ]});
+       }else{
+        assert(await stage.evaluate(el=>el===document.activeElement),'walk input lost focus at '+input);
+        await page.keyboard.down(input);
+       }
+       try{
+        await page.waitForFunction(({axis,value})=>{
+         const el=document.querySelector('.pq-stage');
+         return el&&Number(el.dataset[axis])!==value;
+        },{axis:axis===0?'x':'z',value:start[axis]},{timeout:allowBlocked?850:3000});
+       }catch(e){
+        if(!allowBlocked||e.name!=='TimeoutError')throw e;
+       }finally{
+        if(finger)await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        else await page.keyboard.up(input);
+       }
+       const delta=(await position())[axis]-start[axis];
+       if(allowBlocked&&delta===0)return false;
+       assert(delta*sign>0,input+' moved in the wrong direction or did not move, delta='+delta);
+       return true;
+      }
+      async function exercise(right,left,up,down){
+       // If one side is blocked, first make room on the other side and retry the original input.
+       const clear=await step(right,0,1,true);
+       await step(left,0,-1);
+       if(!clear)await step(right,0,1);
+       await step(up,1,-1);
+       await step(down,1,1);
+       const stopped=await position();
+       await stage.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+       assert.deepEqual(await position(),stopped,'player continued walking after release of '+down);
+      }
+      try{
+       await exercise('d','a','w','s');
+       await exercise('ArrowRight','ArrowLeft','ArrowUp','ArrowDown');
+       if(touch)await exercise('right','left','up','down');
+      }finally{if(touch)await touch.detach();}
+
+      const stop=String(id%3);
+      const target=q.locator('.pq-targets button[data-stop="'+stop+'"]');
+      const near=q.locator('.pq-near');
+      const departure=await position();
+      await activate(target);
+      await page.waitForFunction(({stop,departure})=>{
+       const el=document.querySelector('.pq-stage'),btn=document.querySelector('.pq-near');
+       return el&&btn&&!btn.disabled&&btn.dataset.stop===stop&&
+        (Number(el.dataset.x)!==departure[0]||Number(el.dataset.z)!==departure[1]);
+      },{stop,departure},{timeout:9000});
+      await stage.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await stage.screenshot({path:path.join(out,profile.name+'-'+game+'-'+id+'-walk.png')});
+      assert.equal(await near.getAttribute('data-stop'),stop);
+      assert.equal(await q.locator('.pq-note:visible').count(),0,'walking should not automatically select a clue');
+      await activate(near);
+      const found=q.locator('.pq-note').nth(Number(stop));
+      await found.waitFor({state:'visible'});
+      assert.equal(await q.locator('.pq-note:visible').count(),1);
+      assert((await found.innerText()).includes(await page.evaluate(({id,stop})=>PERSPECTIVE_QUESTS[id].clues[stop][1],{id,stop})));
+      await activate(home);
+      await page.waitForFunction(([x,z])=>{
+       const el=document.querySelector('.pq-stage');
+       return el&&Number(el.dataset.x)===x&&Number(el.dataset.z)===z;
+      },spawn,{timeout:3000});
+      await activate(walk);
+      assert.equal(await walk.getAttribute('aria-pressed'),'false');
+      await q.locator('.pq-marker').first().waitFor({state:'visible'});
+      assert(await found.isVisible(),'returning to overview lost the clue');
+     }
+
      const use=async el=>{if(profile.touch)await el.tap();else{await el.focus();await el.press('Enter');}};
      const talk=q.locator('.pq-talk'),panel=q.locator('.pq-interview');
      const quiz=await page.evaluate(id=>PERSPECTIVE_QUESTS[id].interview,id);
@@ -70,7 +162,7 @@ const check=async (label,fn)=>{
       assert(await q.locator('.pq-dialogue').evaluate(e=>e===document.activeElement));
       if(!p){
        await page.waitForTimeout(780);
-       await stage.screenshot({path:path.join(out,profile.name+'-'+game+'-'+id+'-speaker.png')});
+       await stage.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await stage.screenshot({path:path.join(out,profile.name+'-'+game+'-'+id+'-speaker.png')});
        await panel.screenshot({path:path.join(out,profile.name+'-'+game+'-'+id+'-dialogue.png')});
       }
       await use(q.locator('.pq-follow'));
@@ -135,6 +227,13 @@ const check=async (label,fn)=>{
    await check(profile.name+' '+game+' reduced motion and graphics loss',async()=>{
     await page.emulateMedia({reducedMotion:'reduce'});
     const q=page.locator('.pq-card');
+    await q.locator('.pq-walk').click();
+    for(let i=0;i<3;i++){
+      await q.locator('.pq-targets button').nth(i).click();
+      await page.waitForFunction(i=>document.querySelector('.pq-near').dataset.stop===String(i),i,{timeout:3000});
+    }
+    await page.keyboard.press('Escape');
+    assert.equal(await q.locator('.pq-walk').getAttribute('aria-pressed'),'false');
     await q.locator('.pq-talk').click();
     await q.locator('.pq-ask').first().click();
     const reply=await q.locator('.pq-reply').innerText();
@@ -149,6 +248,7 @@ const check=async (label,fn)=>{
   }
   // One original adventure smoke test per game (not a complete playthrough).
   for(const [game,adv] of Object.entries({'milling-table':'angus-adventure','words-we-carry':'adventure','day-the-soldiers-came':'anne-adventure','what-the-box-remembers':'sam-adventure','world-war-one':'home-adventure'})){
+   if(process.env.QA_GAME&&process.env.QA_GAME!==game)continue;
    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
    await check(profile.name+' '+game+' adventure opening',async()=>{
     await page.goto(base+'/'+game+'/'+adv+'/',{waitUntil:'domcontentloaded'});
@@ -162,7 +262,8 @@ const check=async (label,fn)=>{
   await context.close();
  }
  await browser.close();
- fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({passed:count,failed:failures.length,failures},null,2));
+ fs.writeFileSync(path.join(out,'results-'+process.env.QA_GAME+'.json'),JSON.stringify({passed:count,failed:failures.length,failures},null,2));
  console.log('Browser checks: '+count+' passed, '+failures.length+' failed.');
  if(failures.length)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exit(1)});
+

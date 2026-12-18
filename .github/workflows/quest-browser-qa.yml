@@ -9,6 +9,12 @@ jobs:
   chromium:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [day-the-soldiers-came, milling-table, words-we-carry, world-war-one, what-the-box-remembers]
+    env:
+      QA_GAME: ${{ matrix.game }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +29,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: quest-browser-qa
+          name: quest-browser-qa-${{ matrix.game }}
           path: qa-output/
           retention-days: 7

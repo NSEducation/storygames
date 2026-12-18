@@ -691,6 +691,42 @@
  .pq-card .pq-interview,.pq-card .pq-note,.pq-card .pq-explain{padding:.45rem}
  .pq-card .pq-reply{padding:.15em .4em}
 }
+/* A separate control strip leaves the scene clear even on a small phone. */
+.pq-stage{scroll-margin-block:8rem 1rem}
+.pq-stage.pq-roaming{margin-bottom:.55rem;outline:2px solid #336778;outline-offset:2px}
+.pq-roaming:focus-visible{outline:3px solid #236482}
+.pq-roaming .pq-world{cursor:crosshair;touch-action:pan-y pinch-zoom}
+.pq-beacon,.pq-radar span{position:absolute;pointer-events:none;box-sizing:border-box;display:grid;place-items:center;transform:translate(-50%,-50%);border:1.5px solid #fff8df;background:#173e50;color:#fff;border-radius:50%;font:700 13px/1 system-ui,sans-serif}
+.pq-beacon{width:26px;height:26px;transform:translate(-50%,-96%);box-shadow:0 1px 5px #0008}
+.pq-beacon[data-near=true]{transform:translate(-50%,10%);color:#142f3d;background:#ffe49b}
+.pq-travel{max-width:640px;margin:auto}
+.pq-drive{display:flex;align-items:center;justify-content:center;gap:clamp(.36rem,2vw,1.2rem);flex-wrap:wrap}
+.pq-pad{display:grid;grid-template-columns:repeat(3,44px);gap:3px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pq-pad .gamebtn{width:44px;height:44px;box-sizing:border-box;touch-action:none;padding:0;display:grid;place-items:center;font:bold 21px/1 system-ui;background:#204b5f;color:white;border:1px solid #16394a;border-radius:9px;-webkit-touch-callout:none}
+.pq-pad [data-dir=up]{grid-column:2}.pq-pad [data-dir=left]{grid-column:1}
+.pq-pad .gamebtn:active,.pq-pad .gamebtn[data-held=true]{background:#f5d58d;color:#142f3d}
+.pq-radar{width:clamp(108px,26vw,156px);height:82px;position:relative;background:#ede2c8;border:2px solid #8b795d;border-radius:6px;overflow:hidden}
+.pq-radar i{display:block;position:absolute;background:#aa9673;border-radius:2px}
+.pq-radar span{width:17px;height:17px;font-size:11px;border-width:1px}
+.pq-radar .pq-you{width:11px;height:11px;background:#ffc243;border:2px solid #4f3214;box-shadow:0 0 0 1px white}
+.pq-travel .pq-actions{display:flex;flex-wrap:wrap;gap:.36rem;flex:1 1 170px}
+.pq-actions .gamebtn,.pq-targets .gamebtn{flex:1 1 auto;line-height:1.2;font-size:.9em;padding:.38em .55em;height:auto;white-space:normal}
+.pq-actions .pq-near{flex:2 1 110px;background:#245846;color:#fff}
+.pq-actions .pq-near:disabled{background:#eee9dc;color:#5e5442;opacity:1;cursor:default}
+.pq-targets{display:flex;flex-wrap:wrap;gap:.4rem}
+.pq-targets .gamebtn{flex:1 1 130px;text-align:left}
+.pq-targets [data-destination=true]{outline:2px solid #b67a23}
+.pq-travel .pq-guide{margin:.48rem 0;font-size:.86em;line-height:1.38}
+.pq-travel .pq-notice{font-weight:700;margin:.35em 0;line-height:1.35}
+.pq-travel .pq-notice:empty{display:none}
+@media(max-width:540px){
+ .pq-targets .gamebtn{flex:1 1 100%;font-size:.86em}
+ .pq-travel .pq-actions{flex-basis:100%}
+ .pq-modes{display:grid;grid-template-columns:1fr 1fr}
+ .pq-modes .gamebtn{min-height:44px}
+ .pq-beacon{width:21px;height:21px;font-size:12px}
+}
+
 
 
 </style><style id="wide">
@@ -4487,8 +4523,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'wfw-2026-11-15-perspective-review-4';
-const VERSION_LABEL = 'December 17, 2026 · 3D story conversations (review 4)';
+const GAME_VERSION = 'wfw-2026-11-15-perspective-review-5';
+const VERSION_LABEL = 'December 18, 2026 · Walk freely in 3D (review 5)';
 const KEY_COUNTED = 'word-for-word-counted-wfw-2026-11-15-perspective-review-2'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -5002,11 +5038,621 @@ function runSummary() {
 // The 📝 reflection boxes were taken out on 28 November 2026. This removes any answers still saved in this browser.
 try { localStorage.removeItem('word-for-word-reflections'); } catch (e) { /* storage blocked */ }
 const PERSPECTIVE_QUESTS = {
-  "7": {"title":"The price of a basket","intro":"Look beyond the customer's offer at the market and consider Mama's perspective.","clues":[["The offer","The man makes a rude remark about the people who made the basket, then offers half its price."],["The work","Mama says the basket took three days to make."],["Lizzie’s reaction","Lizzie feels angry and wants to say something. Mama stays calm and takes the basket back."]],"question":"How might Lizzie support Mama’s agency?","options":[["Question the unfair offer","Recognize the work and disrespect without assuming Mama needs Lizzie to speak for her."],["Listen before acting","Ask Mama what support she wants. Staying calm does not necessarily mean accepting unfair treatment."]],"reflect":"What does the story reveal, and what does it leave unknown about Mama’s feelings?","location":"Halifax City Market","setting":"market","voices":[["Lizzie","She is angry at the remark and the unfair offer."],["Mama","She explains the time the basket took and chooses to take it back."]],"interview":{"speaker":"Lizzie","turns":[["Why are you so angry?","First he insults the people who made that basket. Then he offers half the price! I can feel my face getting hot.","What do you want to tell him?","I count the basket money. I could work out just how little he’s offering Mama for each day of her work."],["Did Mama accept his offer?","She took the basket right back. She told him it took her three days and kept the price just where it was.","Does she want you to speak up?","I don’t know. She’s already answered him. I could stand right beside her while she waits to see what he’ll do."]],"compare":"Which details show how Lizzie feels, and which show what Mama has chosen to do?"},"profile":{"h":31,"w":4,"kind":"skirt","skin":"#C39A74","hair":"#221912","braid":1,"ribbon":"#3E5C8A","collar":"#EDE7D6","top":"#8A3F32","bot":"#8A3F32","apron":"#EDE7D6","hat":"felt","hatc":"#D8C08A","band":"#3E5C8A"}},
-  "220": {"title":"Who tells the history?","intro":"Compare the textbook’s account with the lives of Theresa and Ruth.","clues":[["Textbook","It says Mi’kmaq once lived in Nova Scotia, depicts inappropriate clothing and omits treaties."],["Living evidence","Theresa is sitting in the classroom. Her family and community are here."],["Ruth","Ruth notices how little space her own people receive in the book."]],"question":"How could the class investigate the account?","options":[["Check representation","Compare what is written and pictured with evidence from the communities themselves."],["Ask who made it","Find out who wrote the textbook, when, and whose experiences were left out."]],"reflect":"What would change your confidence in this account?","location":"History class","setting":"classroom","voices":[["Theresa","Her family and community are living evidence that contradicts the textbook’s framing."],["Ruth","She also notices a gap in whose history the textbook includes."]],"interview":{"speaker":"Theresa","turns":[["Which words made you stop reading?","‘Once lived.’ Once? I’m Mi’kmaw and I’m sitting right here in the third row. Where does the book think I went?","What else would you point out to the class?","I’d ask them to find the treaties on that page. They could look all afternoon. The book leaves them out."],["Who caught your eye?","Ruth. My people get one page in the whole book. Hers get half a page.","What would you ask Ruth?","I’d ask which family story she’d want our class to hear. Her grandfather knew about my great-grandmother’s village from a letter he got in France."]],"compare":"How could Theresa and Ruth use their families’ stories to check what the textbook says and what it leaves out?"},"profile":{"h":29,"kind":"skirt","skin":"#CBA37E","hair":"#221912","braid":1,"ribbon":"#C9584A","top":"#8A3A3A","shirt":"#4F86B0","bot":"#3E4E6E","legs":"#ECE8DE","shoe":"#3A2A22"}},
-  "513": {"title":"An invitation or a responsibility?","intro":"Consider the teacher’s request and what it means for Muin.","clues":[["Teacher’s invitation","The teacher asks Muin to present something for Mi’kmaq History Month."],["Muin’s project","Muin has made a project and is unsure about speaking in front of the grade."],["Choice","The story offers presenting, suggesting another speaker, or declining."]],"question":"What makes an invitation respectful?","options":[["Offer support","Muin may want to present with another person or in another format."],["Respect the option to decline","A student's identity does not make them responsible for teaching everyone else."]],"reflect":"How can an invitation preserve real choice?","location":"At school · Mi’kmaq History Month","setting":"modern","voices":[["Teacher","The teacher invites a contribution about Mi’kmaq History Month."],["Muin","Muin has a project but is unsure about presenting to the grade."]],"interview":{"speaker":"Muin","turns":[["What could you show the grade?","My project has a cove, a hill and a bear in it. I can talk to you about that easily enough.","What makes the grade feel different?","That’s a hundred people looking at me. I’d like to figure out which parts of my family’s story I’m comfortable sharing."],["How did your teacher ask?","She stopped me after class. She was nice about it. But she only asked me. Now I’m wondering what happens if I say no.","What would make the choice easier?","I’d like to hear that she has another plan for Mi’kmaq History Month if I decide to keep my project in class."]],"compare":"How could the teacher’s invitation sound friendly and still leave Muin feeling pressure?"},"profile":{"h":30,"kind":"pants","skin":"#C39A74","hair":"#1A1410","top":"#2E4A7A","bot":"#3D5A80","shoe":"#F4F1E8"}},
-  "721": {"title":"Listening at the council","intro":"Explore why Chickadee is asked to remember promises carefully.","clues":[["Families’ needs","Families come to discuss where they will fish."],["Council","Everyone who wishes to speak is heard, even when listening takes days."],["Nukumi’s instruction","Nukumi asks Chickadee to recall each family, place and promise word for word."]],"question":"What makes listening part of a decision?","options":[["Hear each family","Different needs may explain why a promise is understood differently."],["Remember precisely","Accurate listening preserves what was agreed without speaking for others."]],"reflect":"Whose words would you need to hear before describing an agreement?","location":"The Narrows · summer council","setting":"council","voices":[["Families","Different families have needs and concerns about where to fish."],["Nukumi","Chickadee is asked to remember people, places and promises accurately."]],"interview":{"speaker":"Chickadee","turns":[["What takes so long at the council?","Families came from all along the river to decide who’ll fish where. Anyone who wants to speak gets a turn. It’s been days!","Whose voice is easiest to remember?","The loudest one. But Nukumi wants me to listen for the promises. I could miss one if I only listened to that person."],["What did Nukumi ask you to do?","I had to say it all back to her. Which family, which river mouth, what they promised. Every word.","Would remembering just the places be enough?","Then I’d know where, but who was going there? Nukumi wants all of it. I’m still wondering why it matters so much."]],"compare":"If Chickadee remembers only the loudest speaker, whose promises might be missing from the account Nukumi hears?"},"profile":{"h":30,"kind":"long","skin":"#C39A74","hair":"#1A1410","top":"#8A6A48","bot":"#8A6A48","shoe":"#6A4A30","tail":1,"ribbon":"#7A5A3A"}},
-  "922": {"title":"A language heard differently","intro":"Compare the meaning of a conversation to the people in it and to someone listening from outside.","clues":[["Frank and the others","Frank, Joe and Louis find one another and talk about home in Mi’kmaw."],["Ease","Frank can speak without having to think first about which words to use."],["Order","The sergeant insists on English and assumes that they are talking about him."]],"question":"How could someone distinguish observation from assumption?","options":[["Consider why language matters","Shared language can offer ease and connection without excluding others intentionally."],["Ask what evidence supports the suspicion","Not understanding a conversation does not establish its content or purpose."]],"reflect":"How could language affect a sense of belonging here?","location":"Siege Farm","setting":"farm","voices":[["Frank, Joe and Louis","Speaking Mi’kmaw allows them to talk about home and connect."],["Sergeant","He demands English and assumes they are talking about him; the story does not support that assumption."]],"interview":{"speaker":"Frank","turns":[["What’s different about talking with Joe and Louis?","We speak Mi’kmaw together. For the first time in months I can just start talking without working out the words in my head first.","What do you talk about?","Eels, and whose grandmother is whose cousin. For a little while I can talk the way I would at home."],["Why did the sergeant shout?","He wants us speaking English. He’s sure we’re talking about him.","Were you?","Mostly, no. We’ve even been talking about how the army makes tea. I wonder what he’d say if he knew that."]],"compare":"Which details from Frank’s conversation challenge the sergeant’s guess, and what does ‘mostly’ leave open?"},"profile":{"h":39,"kind":"pants","skin":"#BE9069","hair":"#1A1410","top":"#8C7D54","bot":"#8C7D54","puttee":"#74683F","hat":"cap","hatc":"#8C7D54","badge":1,"btn":1,"shoe":"#3a2a1c"}}
+  "7": {
+    "title": "The price of a basket",
+    "intro": "Look beyond the customer's offer at the market and consider Mama's perspective.",
+    "clues": [
+      [
+        "The offer",
+        "The man makes a rude remark about the people who made the basket, then offers half its price."
+      ],
+      [
+        "The work",
+        "Mama says the basket took three days to make."
+      ],
+      [
+        "Lizzie’s reaction",
+        "Lizzie feels angry and wants to say something. Mama stays calm and takes the basket back."
+      ]
+    ],
+    "question": "How might Lizzie support Mama’s agency?",
+    "options": [
+      [
+        "Question the unfair offer",
+        "Recognize the work and disrespect without assuming Mama needs Lizzie to speak for her."
+      ],
+      [
+        "Listen before acting",
+        "Ask Mama what support she wants. Staying calm does not necessarily mean accepting unfair treatment."
+      ]
+    ],
+    "reflect": "What does the story reveal, and what does it leave unknown about Mama’s feelings?",
+    "location": "Halifax City Market",
+    "setting": "market",
+    "voices": [
+      [
+        "Lizzie",
+        "She is angry at the remark and the unfair offer."
+      ],
+      [
+        "Mama",
+        "She explains the time the basket took and chooses to take it back."
+      ]
+    ],
+    "interview": {
+      "speaker": "Lizzie",
+      "turns": [
+        [
+          "Why are you so angry?",
+          "First he insults the people who made that basket. Then he offers half the price! I can feel my face getting hot.",
+          "What do you want to tell him?",
+          "I count the basket money. I could work out just how little he’s offering Mama for each day of her work."
+        ],
+        [
+          "Did Mama accept his offer?",
+          "She took the basket right back. She told him it took her three days and kept the price just where it was.",
+          "Does she want you to speak up?",
+          "I don’t know. She’s already answered him. I could stand right beside her while she waits to see what he’ll do."
+        ]
+      ],
+      "compare": "Which details show how Lizzie feels, and which show what Mama has chosen to do?"
+    },
+    "profile": {
+      "h": 31,
+      "w": 4,
+      "kind": "skirt",
+      "skin": "#C39A74",
+      "hair": "#221912",
+      "braid": 1,
+      "ribbon": "#3E5C8A",
+      "collar": "#EDE7D6",
+      "top": "#8A3F32",
+      "bot": "#8A3F32",
+      "apron": "#EDE7D6",
+      "hat": "felt",
+      "hatc": "#D8C08A",
+      "band": "#3E5C8A"
+    },
+    "walk": {
+      "bounds": [
+        -233,
+        233,
+        30,
+        162
+      ],
+      "blocks": [
+        [
+          -205,
+          205,
+          30,
+          51
+        ],
+        [
+          -194,
+          -151,
+          47,
+          86
+        ],
+        [
+          153,
+          196,
+          47,
+          86
+        ]
+      ],
+      "stops": [
+        [
+          -128,
+          76
+        ],
+        [
+          4,
+          70
+        ],
+        [
+          124,
+          81
+        ]
+      ]
+    }
+  },
+  "220": {
+    "title": "Who tells the history?",
+    "intro": "Compare the textbook’s account with the lives of Theresa and Ruth.",
+    "clues": [
+      [
+        "Textbook",
+        "It says Mi’kmaq once lived in Nova Scotia, depicts inappropriate clothing and omits treaties."
+      ],
+      [
+        "Living evidence",
+        "Theresa is sitting in the classroom. Her family and community are here."
+      ],
+      [
+        "Ruth",
+        "Ruth notices how little space her own people receive in the book."
+      ]
+    ],
+    "question": "How could the class investigate the account?",
+    "options": [
+      [
+        "Check representation",
+        "Compare what is written and pictured with evidence from the communities themselves."
+      ],
+      [
+        "Ask who made it",
+        "Find out who wrote the textbook, when, and whose experiences were left out."
+      ]
+    ],
+    "reflect": "What would change your confidence in this account?",
+    "location": "History class",
+    "setting": "classroom",
+    "voices": [
+      [
+        "Theresa",
+        "Her family and community are living evidence that contradicts the textbook’s framing."
+      ],
+      [
+        "Ruth",
+        "She also notices a gap in whose history the textbook includes."
+      ]
+    ],
+    "interview": {
+      "speaker": "Theresa",
+      "turns": [
+        [
+          "Which words made you stop reading?",
+          "‘Once lived.’ Once? I’m Mi’kmaw and I’m sitting right here in the third row. Where does the book think I went?",
+          "What else would you point out to the class?",
+          "I’d ask them to find the treaties on that page. They could look all afternoon. The book leaves them out."
+        ],
+        [
+          "Who caught your eye?",
+          "Ruth. My people get one page in the whole book. Hers get half a page.",
+          "What would you ask Ruth?",
+          "I’d ask which family story she’d want our class to hear. Her grandfather knew about my great-grandmother’s village from a letter he got in France."
+        ]
+      ],
+      "compare": "How could Theresa and Ruth use their families’ stories to check what the textbook says and what it leaves out?"
+    },
+    "profile": {
+      "h": 29,
+      "kind": "skirt",
+      "skin": "#CBA37E",
+      "hair": "#221912",
+      "braid": 1,
+      "ribbon": "#C9584A",
+      "top": "#8A3A3A",
+      "shirt": "#4F86B0",
+      "bot": "#3E4E6E",
+      "legs": "#ECE8DE",
+      "shoe": "#3A2A22"
+    },
+    "walk": {
+      "bounds": [
+        -205,
+        205,
+        -86,
+        174
+      ],
+      "blocks": [
+        [
+          -238,
+          -165,
+          -92,
+          -26
+        ],
+        [
+          -53,
+          53,
+          -20,
+          34
+        ],
+        [
+          -170,
+          -82,
+          -70,
+          2
+        ],
+        [
+          82,
+          170,
+          -70,
+          2
+        ],
+        [
+          -170,
+          -82,
+          -2,
+          70
+        ],
+        [
+          82,
+          170,
+          -2,
+          70
+        ],
+        [
+          -170,
+          -82,
+          69,
+          141
+        ],
+        [
+          82,
+          170,
+          69,
+          141
+        ]
+      ],
+      "stops": [
+        [
+          -68,
+          22
+        ],
+        [
+          0,
+          90
+        ],
+        [
+          67,
+          57
+        ]
+      ]
+    }
+  },
+  "513": {
+    "title": "An invitation or a responsibility?",
+    "intro": "Consider the teacher’s request and what it means for Muin.",
+    "clues": [
+      [
+        "Teacher’s invitation",
+        "The teacher asks Muin to present something for Mi’kmaq History Month."
+      ],
+      [
+        "Muin’s project",
+        "Muin has made a project and is unsure about speaking in front of the grade."
+      ],
+      [
+        "Choice",
+        "The story offers presenting, suggesting another speaker, or declining."
+      ]
+    ],
+    "question": "What makes an invitation respectful?",
+    "options": [
+      [
+        "Offer support",
+        "Muin may want to present with another person or in another format."
+      ],
+      [
+        "Respect the option to decline",
+        "A student's identity does not make them responsible for teaching everyone else."
+      ]
+    ],
+    "reflect": "How can an invitation preserve real choice?",
+    "location": "At school · Mi’kmaq History Month",
+    "setting": "modern",
+    "voices": [
+      [
+        "Teacher",
+        "The teacher invites a contribution about Mi’kmaq History Month."
+      ],
+      [
+        "Muin",
+        "Muin has a project but is unsure about presenting to the grade."
+      ]
+    ],
+    "interview": {
+      "speaker": "Muin",
+      "turns": [
+        [
+          "What could you show the grade?",
+          "My project has a cove, a hill and a bear in it. I can talk to you about that easily enough.",
+          "What makes the grade feel different?",
+          "That’s a hundred people looking at me. I’d like to figure out which parts of my family’s story I’m comfortable sharing."
+        ],
+        [
+          "How did your teacher ask?",
+          "She stopped me after class. She was nice about it. But she only asked me. Now I’m wondering what happens if I say no.",
+          "What would make the choice easier?",
+          "I’d like to hear that she has another plan for Mi’kmaq History Month if I decide to keep my project in class."
+        ]
+      ],
+      "compare": "How could the teacher’s invitation sound friendly and still leave Muin feeling pressure?"
+    },
+    "profile": {
+      "h": 30,
+      "kind": "pants",
+      "skin": "#C39A74",
+      "hair": "#1A1410",
+      "top": "#2E4A7A",
+      "bot": "#3D5A80",
+      "shoe": "#F4F1E8"
+    },
+    "walk": {
+      "bounds": [
+        -205,
+        205,
+        -88,
+        170
+      ],
+      "blocks": [
+        [
+          -238,
+          -165,
+          -92,
+          -26
+        ],
+        [
+          -50,
+          50,
+          -49,
+          5
+        ],
+        [
+          -208,
+          -72,
+          8,
+          108
+        ],
+        [
+          72,
+          208,
+          8,
+          108
+        ]
+      ],
+      "stops": [
+        [
+          -91,
+          -23
+        ],
+        [
+          0,
+          28
+        ],
+        [
+          93,
+          -22
+        ]
+      ]
+    }
+  },
+  "721": {
+    "title": "Listening at the council",
+    "intro": "Explore why Chickadee is asked to remember promises carefully.",
+    "clues": [
+      [
+        "Families’ needs",
+        "Families come to discuss where they will fish."
+      ],
+      [
+        "Council",
+        "Everyone who wishes to speak is heard, even when listening takes days."
+      ],
+      [
+        "Nukumi’s instruction",
+        "Nukumi asks Chickadee to recall each family, place and promise word for word."
+      ]
+    ],
+    "question": "What makes listening part of a decision?",
+    "options": [
+      [
+        "Hear each family",
+        "Different needs may explain why a promise is understood differently."
+      ],
+      [
+        "Remember precisely",
+        "Accurate listening preserves what was agreed without speaking for others."
+      ]
+    ],
+    "reflect": "Whose words would you need to hear before describing an agreement?",
+    "location": "The Narrows · summer council",
+    "setting": "council",
+    "voices": [
+      [
+        "Families",
+        "Different families have needs and concerns about where to fish."
+      ],
+      [
+        "Nukumi",
+        "Chickadee is asked to remember people, places and promises accurately."
+      ]
+    ],
+    "interview": {
+      "speaker": "Chickadee",
+      "turns": [
+        [
+          "What takes so long at the council?",
+          "Families came from all along the river to decide who’ll fish where. Anyone who wants to speak gets a turn. It’s been days!",
+          "Whose voice is easiest to remember?",
+          "The loudest one. But Nukumi wants me to listen for the promises. I could miss one if I only listened to that person."
+        ],
+        [
+          "What did Nukumi ask you to do?",
+          "I had to say it all back to her. Which family, which river mouth, what they promised. Every word.",
+          "Would remembering just the places be enough?",
+          "Then I’d know where, but who was going there? Nukumi wants all of it. I’m still wondering why it matters so much."
+        ]
+      ],
+      "compare": "If Chickadee remembers only the loudest speaker, whose promises might be missing from the account Nukumi hears?"
+    },
+    "profile": {
+      "h": 30,
+      "kind": "long",
+      "skin": "#C39A74",
+      "hair": "#1A1410",
+      "top": "#8A6A48",
+      "bot": "#8A6A48",
+      "shoe": "#6A4A30",
+      "tail": 1,
+      "ribbon": "#7A5A3A"
+    },
+    "walk": {
+      "bounds": [
+        -140,
+        140,
+        -30,
+        145
+      ],
+      "blocks": [
+        [
+          -140,
+          -106,
+          71,
+          112
+        ],
+        [
+          87,
+          140,
+          88,
+          132
+        ]
+      ],
+      "stops": [
+        [
+          -111,
+          21
+        ],
+        [
+          0,
+          -9
+        ],
+        [
+          113,
+          47
+        ]
+      ]
+    }
+  },
+  "922": {
+    "title": "A language heard differently",
+    "intro": "Compare the meaning of a conversation to the people in it and to someone listening from outside.",
+    "clues": [
+      [
+        "Frank and the others",
+        "Frank, Joe and Louis find one another and talk about home in Mi’kmaw."
+      ],
+      [
+        "Ease",
+        "Frank can speak without having to think first about which words to use."
+      ],
+      [
+        "Order",
+        "The sergeant insists on English and assumes that they are talking about him."
+      ]
+    ],
+    "question": "How could someone distinguish observation from assumption?",
+    "options": [
+      [
+        "Consider why language matters",
+        "Shared language can offer ease and connection without excluding others intentionally."
+      ],
+      [
+        "Ask what evidence supports the suspicion",
+        "Not understanding a conversation does not establish its content or purpose."
+      ]
+    ],
+    "reflect": "How could language affect a sense of belonging here?",
+    "location": "Siege Farm",
+    "setting": "farm",
+    "voices": [
+      [
+        "Frank, Joe and Louis",
+        "Speaking Mi’kmaw allows them to talk about home and connect."
+      ],
+      [
+        "Sergeant",
+        "He demands English and assumes they are talking about him; the story does not support that assumption."
+      ]
+    ],
+    "interview": {
+      "speaker": "Frank",
+      "turns": [
+        [
+          "What’s different about talking with Joe and Louis?",
+          "We speak Mi’kmaw together. For the first time in months I can just start talking without working out the words in my head first.",
+          "What do you talk about?",
+          "Eels, and whose grandmother is whose cousin. For a little while I can talk the way I would at home."
+        ],
+        [
+          "Why did the sergeant shout?",
+          "He wants us speaking English. He’s sure we’re talking about him.",
+          "Were you?",
+          "Mostly, no. We’ve even been talking about how the army makes tea. I wonder what he’d say if he knew that."
+        ]
+      ],
+      "compare": "Which details from Frank’s conversation challenge the sergeant’s guess, and what does ‘mostly’ leave open?"
+    },
+    "profile": {
+      "h": 39,
+      "kind": "pants",
+      "skin": "#BE9069",
+      "hair": "#1A1410",
+      "top": "#8C7D54",
+      "bot": "#8C7D54",
+      "puttee": "#74683F",
+      "hat": "cap",
+      "hatc": "#8C7D54",
+      "badge": 1,
+      "btn": 1,
+      "shoe": "#3a2a1c"
+    },
+    "walk": {
+      "bounds": [
+        -213,
+        219,
+        -74,
+        163
+      ],
+      "blocks": [
+        [
+          -154,
+          -8,
+          3,
+          41
+        ],
+        [
+          48,
+          155,
+          3,
+          41
+        ],
+        [
+          -155,
+          -120,
+          -74,
+          -67
+        ],
+        [
+          57,
+          149,
+          -74,
+          -62
+        ],
+        [
+          149,
+          219,
+          -74,
+          -44
+        ]
+      ],
+      "stops": [
+        [
+          -144,
+          69
+        ],
+        [
+          -52,
+          -38
+        ],
+        [
+          129,
+          72
+        ]
+      ]
+    }
+  }
 };
 /* Angus-based scene exploration. The settings are interpretive sketches, not verified historical reconstructions. */
 function perspectiveQuest(id) {
@@ -5050,7 +5696,205 @@ function perspectiveQuest(id) {
     const modes=el('div',{class:'pq-modes',role:'group','aria-label':'Scene activities'});
     const explore=el('button',{class:'gamebtn pq-explore',type:'button','aria-pressed':'true',text:'Look around'});
     const talk=el('button',{class:'gamebtn pq-talk',type:'button','aria-pressed':'false',text:'Talk with '+speaker});
-    modes.append(explore,talk,flat);
+    // Free exploration is optional. No extra keys are active in the story.
+    const walk=el('button',{type:'button',class:'gamebtn pq-walk','aria-pressed':'false',text:'Walk freely'});
+    modes.append(explore,walk,talk,flat);
+    const travel=el('div',{class:'pq-travel'}),drive=el('div',{class:'pq-drive'});
+    const pad=el('div',{class:'pq-pad',role:'group','aria-label':'Movement controls'});
+    const actions=el('div',{class:'pq-actions'});
+    const near=el('button',{type:'button',class:'gamebtn pq-near',disabled:''});
+    const home=el('button',{type:'button',class:'gamebtn pq-home',text:'Back to start'});
+    const targets=el('div',{class:'pq-targets',role:'group','aria-label':'Walk to a viewpoint'});
+    const guide=el('p',{class:'readable pq-guide',id:'walk-help-'+id,
+      text:'Move with the arrows or WASD, or tap open ground. You’re the gold dot. Walk to a number and press E to explore, or choose a destination below. Esc leaves walking mode.'});
+    const notice=el('p',{class:'hint pq-notice',role:'status'});
+    const radar=el('div',{class:'pq-radar','aria-hidden':'true'}),you=el('span',{class:'pq-you'});
+    actions.append(near,home);drive.append(pad,radar,actions);travel.append(drive,notice,guide,targets);travel.hidden=true;
+    const {bounds:[xmin,xmax,zmin,zmax],blocks,stops}=q.walk;
+    const paths=pqRoutes(q.walk);
+    const player={x:-56,z:110,yaw:Math.PI,phase:0,moving:false,stops};
+    const held=new Map(),pads={},pins=[],destinations=[];
+    let walking=false,route=[],destination=-1,nearby=-1,moveFrame=null,lastTime=0;
+    const px=x=>7+86*(x-xmin)/(xmax-xmin),pz=z=>12+76*(z-zmin)/(zmax-zmin);
+    function place(obj,x,z){obj.style.left=px(x)+'%';obj.style.top=pz(z)+'%';}
+    for(const [a,b,c,d] of blocks){
+      const rect=el('i');place(rect,a,c);
+      rect.style.width=px(b)-px(a)+'%';rect.style.height=pz(d)-pz(c)+'%';radar.append(rect);
+    }
+    stops.forEach(([x,z],i)=>{
+      const pin=el('span',{class:'pq-beacon','aria-hidden':'true',text:String(i+1)});
+      pin.hidden=true;stage.append(pin);pins.push(pin);
+      const dot=el('span',{text:String(i+1)});place(dot,x,z);radar.append(dot);
+      const button=el('button',{type:'button',class:'gamebtn','data-stop':i,onclick:()=>headTo([x,z],i)});
+      destinations.push(button);targets.append(button);
+    });
+    radar.append(you);
+    function labelStops(){
+      destinations.forEach((button,i)=>{
+        button.textContent=(found.has(i)?'✓ ':'')+(i+1)+' · '+q.clues[i][0];
+        button.setAttribute('aria-label','Walk to '+(i+1)+', '+q.clues[i][0]+(found.has(i)?', explored':''));
+      });
+    }
+    function showPosition(points){
+      stage.dataset.x=player.x.toFixed(3);stage.dataset.z=player.z.toFixed(3);
+      place(you,player.x,player.z);
+      let nearest=-1,dist=22;
+      stops.forEach(([x,z],i)=>{
+        const d=Math.hypot(x-player.x,z-player.z);
+        if(d<=dist&&paths.clear([player.x,player.z],[x,z])){nearest=i;dist=d;}
+      });
+      if(route.length&&nearest!==destination)nearest=-1;
+      if(nearby!==nearest||!near.textContent){
+        nearby=nearest;near.disabled=nearby<0;near.dataset.stop=String(nearby);
+        near.textContent=nearby<0?'Move closer':'Explore '+(nearby+1)+' · '+q.clues[nearby][0];
+        if(!route.length)notice.textContent=nearby<0?'':'Nearby — '+q.clues[nearby][0];
+      }
+      points.forEach((pt,i)=>{
+        const pin=pins[i];
+        pin.hidden=!pt||pt[0]<25||pt[0]>615||pt[1]<49||pt[1]>(nearby===i?311:353);
+        if(!pin.hidden){
+          pin.dataset.near=String(nearby===i);
+          pin.style.left=pt[0]/6.4+'%';pin.style.top=pt[1]/3.6+'%';
+        }
+      });
+    }
+    function selectTarget(i){
+      destination=i;
+      destinations.forEach((b,j)=>b.dataset.destination=String(i===j));
+    }
+    function stopWalk(redraw=true){
+      if(moveFrame!==null)cancelAnimationFrame(moveFrame);
+      moveFrame=null;lastTime=0;route=[];player.moving=false;
+      held.clear();for(const button of Object.values(pads))button.dataset.held='false';
+      selectTarget(-1);notice.textContent='';
+      if(walking&&redraw)paint();
+    }
+    function setWalking(on){
+      if(on&&(!world||textMode))return;
+      stopMotion();stopWalk(false);
+      walking=on;talking=false;closeUp=0;pointerStart=null;
+      panel.hidden=true;markers.hidden=true;travel.hidden=!on;
+      detail.hidden=on||!detail.textContent;
+      status.hidden=clueList.hidden=on;controls.hidden=modeStatus.hidden=on||textMode;
+      stage.classList.remove('pq-speaking');stage.classList.toggle('pq-roaming',on);
+      explore.setAttribute('aria-pressed',String(!on));talk.setAttribute('aria-pressed','false');
+      walk.setAttribute('aria-pressed',String(on));
+      if(on){
+        stage.tabIndex=0;stage.setAttribute('role','group');
+        stage.setAttribute('aria-label','Walk as '+speaker);stage.setAttribute('aria-describedby',guide.id);
+        labelStops();stage.focus({preventScroll:true});stage.scrollIntoView({block:'center'});
+      }else{
+        for(const key of ['tabindex','role','aria-label','aria-describedby'])stage.removeAttribute(key);
+        for(const pin of pins)pin.hidden=true;
+      }
+      paint();
+    }
+    function nextStep(){
+      if(moveFrame===null&&walking){lastTime=performance.now();moveFrame=requestAnimationFrame(step);}
+    }
+    function step(now){
+      moveFrame=null;
+      if(!walking||!world||document.hidden||!section.isConnected){stopWalk(false);return;}
+      const dt=Math.min(.09,Math.max(.001,(now-lastTime)/1000));lastTime=now;
+      const before=[player.x,player.z],quiet=motionOff();
+      const keys=new Set(held.values()),dx=Number(keys.has('right'))-Number(keys.has('left')),dz=Number(keys.has('down'))-Number(keys.has('up'));
+      if(dx||dz){
+        slide(dx,dz,92*dt);
+      }else if(route.length){
+        let distance=quiet?Infinity:112*dt;
+        while(route.length&&distance>0){
+          const [x,z]=route[0],len=Math.hypot(x-player.x,z-player.z);
+          const fraction=len?Math.min(1,distance/len):1;
+          player.x+=(x-player.x)*fraction;player.z+=(z-player.z)*fraction;
+          if(fraction===1)route.shift();
+          distance-=len;
+        }
+        if(!route.length){
+          notice.textContent=destination<0?'':'At '+q.clues[destination][0]+'. Press E or choose Explore.';
+          selectTarget(-1);
+        }
+      }
+      const moved=Math.hypot(player.x-before[0],player.z-before[1]);
+      if(moved){
+        player.yaw=Math.atan2(player.x-before[0],player.z-before[1]);
+        player.phase+=moved*.116;
+      }
+      const running=route.length>0||((dx||dz)&&moved>0);
+      player.moving=!!running&&!quiet;
+      if(!running&&(dx||dz)&&!moved)notice.textContent='Path blocked. Try another direction.';
+      paint();
+      if(running&&walking&&world)moveFrame=requestAnimationFrame(step);
+    }
+    function slide(dx,dz,length){
+      // Small separate steps let students slide past a wall without crossing it.
+      const n=Math.ceil(length/1.5),k=length/(n*Math.hypot(dx,dz));
+      for(let i=0;i<n;i++){
+        if(paths.open(player.x+k*dx,player.z))player.x+=k*dx;
+        if(paths.open(player.x,player.z+k*dz))player.z+=k*dz;
+      }
+    }
+    function headTo(point,i=-1){
+      if(!walking)return;
+      stopWalk(false);stage.focus({preventScroll:true});
+      const path=point&&paths.route([player.x,player.z],point);
+      if(!path){paint();notice.textContent='Choose open ground inside the walking area.';return;}
+      route=path;selectTarget(i);
+      notice.textContent=i<0?'Walking…':'Walking to '+q.clues[i][0]+'…';
+      nextStep();
+    }
+    function press(key,dir){
+      if(!walking||held.has(key))return;
+      if(route.length)stopWalk(false);
+      held.set(key,dir);pads[dir].dataset.held='true';notice.textContent='';
+      // Even a short tap between frames moves the character.
+      if(held.size===1){
+        const [x,z]=moves[dir];slide(x,z,3);
+        player.yaw=Math.atan2(x,z);paint();
+      }
+      nextStep();
+    }
+    function releaseKey(key){
+      if(!held.has(key))return;
+      const dir=held.get(key);held.delete(key);
+      pads[dir].dataset.held=String([...held.values()].includes(dir));
+      if(!held.size)stopWalk();else nextStep();
+    }
+    const moves={up:[0,-1],left:[-1,0],down:[0,1],right:[1,0]};
+    const keys={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowleft:'left',arrowdown:'down',arrowright:'right'};
+    for(const [dir,arrow] of Object.entries({up:'↑',left:'←',down:'↓',right:'→'})){
+      const button=el('button',{class:'gamebtn',type:'button',text:arrow,'aria-label':'Move '+dir,'data-dir':dir});
+      pads[dir]=button;pad.append(button);
+      button.onpointerdown=e=>{
+        if(e.button!==0)return;
+        e.preventDefault();button.setPointerCapture?.(e.pointerId);
+        stage.focus({preventScroll:true});press(e.pointerId,dir);
+      };
+      button.onpointercancel=button.onpointerup=button.onlostpointercapture=e=>releaseKey(e.pointerId);
+      button.oncontextmenu=e=>e.preventDefault();
+      button.onclick=e=>{if(e.detail===0){press('tap',dir);releaseKey('tap');}};
+    }
+    stage.addEventListener('keydown',e=>{
+      if(!walking||e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;
+      const key=e.key.toLowerCase();
+      if(keys[key]){e.preventDefault();e.stopPropagation();if(!e.repeat)press(key,keys[key]);}
+      else if(key==='escape'){e.preventDefault();setWalking(false);walk.focus();}
+      else if(key==='e'&&!e.repeat&&!near.disabled){e.preventDefault();near.click();}
+    });
+    stage.addEventListener('keyup',e=>releaseKey(e.key.toLowerCase()));
+    function pauseWalk(){if(walking&&(held.size||route.length||moveFrame!==null))stopWalk();}
+    stage.addEventListener('blur',pauseWalk);
+    window.addEventListener('blur',pauseWalk);document.addEventListener('visibilitychange',pauseWalk);
+    walk.onclick=()=>setWalking(!walking);
+    home.onclick=()=>{
+      stopWalk(false);Object.assign(player,{x:-56,z:110,yaw:Math.PI,phase:0});
+      stage.focus({preventScroll:true});paint();notice.textContent='Back at the starting point.';
+    };
+    near.onclick=()=>{
+      if(!walking||nearby<0)return;
+      const i=nearby;stopWalk();choose(i);labelStops();
+      notice.textContent='Clue '+(i+1)+' added to your notes.';
+      detail.scrollIntoView({block:'nearest'});
+    };
     const panel=el('section',{class:'pq-interview','aria-label':'Story conversation'});
     panel.id='interview-'+id;panel.hidden=true;
     talk.setAttribute('aria-controls',panel.id);
@@ -5087,6 +5931,7 @@ function perspectiveQuest(id) {
       (questionButtons.find(b=>!b.textContent.startsWith('✓'))||questionButtons[0]).focus({preventScroll:true});
     };
     function switchMode(on){
+      if(walking)setWalking(false);
       if(talking===on)return;
       talking=on;panel.hidden=!on;clueList.hidden=status.hidden=on;
       // Re-enable the targets only after paint has restored the wide camera.
@@ -5183,7 +6028,7 @@ function perspectiveQuest(id) {
       clueCards.push({card,button:evidence});notebook.append(card);
     });
     function release(){
-      stopMotion();
+      stopWalk(false);stopMotion();
       if(world){try{world.dispose();}catch(e){}world=null;}
     }
     function setCameraButtons(){
@@ -5192,7 +6037,8 @@ function perspectiveQuest(id) {
     function paint(gesture=0){
       if(!world||textMode)return;
       try{
-        const positions=world.paint(closeUp,gesture);
+        const positions=world.paint(closeUp,gesture,walking?player:null);
+        if(walking){showPosition(positions);return;}
         if(talking||closeUp>0){markers.hidden=true;return;}
         positions.forEach(([x,y],i)=>{
           markerButtons[i].style.left='clamp(25px, '+(x/640*100)+'%, 100% - 25px)';
@@ -5203,6 +6049,8 @@ function perspectiveQuest(id) {
       catch(e){release();setText(true);}
     }
     function setText(on){
+      if(walking)setWalking(false);
+      walk.hidden=on||!world;
       stopMotion();closeUp=Number(talking);textMode=on||!world;stage.hidden=textMode;left.hidden=reset.hidden=right.hidden=textMode;flat.hidden=!world;
       flat.textContent=textMode?'3D view':'Text view';
       modeStatus.textContent=!world?'Using text view. All questions, clues and story choices are available.':textMode?'Text view: all clue and evidence actions work here.':'Turn with the buttons or swipe. Choose a number or a clue below.';
@@ -5218,15 +6066,22 @@ function perspectiveQuest(id) {
     left.onclick=()=>turn(-1);right.onclick=()=>turn(1);reset.onclick=()=>turn(-viewAngle);flat.onclick=()=>setText(!textMode);
     let pointerStart=null;
     canvas.addEventListener('pointerdown',e=>{if(talking)return;pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture?.(e.pointerId);});
-    canvas.addEventListener('pointerup',e=>{if(pointerStart&&e.pointerId===pointerStart.id){const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))turn(dx>0?-1:1);}pointerStart=null;});
+    canvas.addEventListener('pointerup',e=>{if(pointerStart&&e.pointerId===pointerStart.id){const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(walking){
+        if(Math.hypot(dx,dy)<12){
+          const rect=canvas.getBoundingClientRect();
+          headTo(world.groundPoint((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height));
+        }
+      }else if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))turn(dx>0?-1:1);}pointerStart=null;});
     canvas.addEventListener('pointercancel',()=>{pointerStart=null;});
     let resizeObserver=null;
     if(typeof ResizeObserver==='function'){resizeObserver=new ResizeObserver(()=>paint());resizeObserver.observe(stage);}
     const close=el('button',{type:'button',class:'secondary',text:'Return to the story'});close.onclick=()=>{launch.click();launch.focus();};
-    body.append(instruction,location,modes,stage,detail,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close);
-    const lost=e=>{e.preventDefault();const moveFocus=stage.contains(document.activeElement)||controls.contains(document.activeElement)||document.activeElement===flat;release();setText(true);if(moveFocus)(talking?talk:clueButtons[0]).focus();};canvas.addEventListener('webglcontextlost',lost);
+    body.append(instruction,location,modes,stage,travel,detail,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close);
+    const lost=e=>{e.preventDefault();const moveFocus=walking||stage.contains(document.activeElement)||controls.contains(document.activeElement)||document.activeElement===flat;release();setText(true);if(moveFocus)(talking?talk:clueButtons[0]).focus();};canvas.addEventListener('webglcontextlost',lost);
     // Only viewed clue IDs are saved. Stop any short animation on close or story navigation.
-    cleanup=()=>{resizeObserver?.disconnect();canvas.removeEventListener('webglcontextlost',lost);release();};
+    cleanup=()=>{
+      window.removeEventListener('blur',pauseWalk);document.removeEventListener('visibilitychange',pauseWalk);
+      resizeObserver?.disconnect();canvas.removeEventListener('webglcontextlost',lost);release();};
     const observer=new MutationObserver(()=>{if(!section.isConnected){observer.disconnect();if(cleanup)cleanup();}});
     observer.observe(document.body,{childList:true,subtree:true});
     const dispose=cleanup;cleanup=()=>{observer.disconnect();dispose();};
@@ -5237,8 +6092,48 @@ function perspectiveQuest(id) {
   return section;
 }
 
+// Walking coordinates describe the character's centre, with room for shoulders.
+// Use the same walls for arrow-key movement, taps and optional guided walks.
+function pqRoutes({bounds:[l,r,t,b],blocks}){
+  const open=(x,z)=>x>=l&&x<=r&&z>=t&&z<=b&&!blocks.some(([a,c,d,e])=>x>=a&&x<=c&&z>=d&&z<=e);
+  function clear([x,z],[u,v]){
+    return !blocks.some(([a,c,d,e])=>{
+      if(Math.max(x,u)<a||Math.min(x,u)>c||Math.max(z,v)<d||Math.min(z,v)>e)return false;
+      if(x===u||z===v)return true;
+      const h=(a-x)/(u-x),k=(c-x)/(u-x),j=(d-z)/(v-z),m=(e-z)/(v-z);
+      return Math.max(0,Math.min(h,k),Math.min(j,m))<=Math.min(1,Math.max(h,k),Math.max(j,m));
+    });
+  }
+  // A shortest visible path around the corners of the furniture and scenery.
+  const corners=[];
+  for(const [a,c,d,e] of blocks)for(const x of [a-.4,c+.4])for(const z of [d-.4,e+.4])if(open(x,z))corners.push([x,z]);
+  function route(start,end){
+    if(!open(...end))return null;
+    if(clear(start,end))return [end];
+    const points=[start,end,...corners],cost=points.map(()=>Infinity),prev=[],used=[];
+    cost[0]=0;
+    for(;;){
+      let i=-1;
+      for(let j=0;j<points.length;j++)if(!used[j]&&cost[j]<Infinity&&(i<0||cost[j]<cost[i]))i=j;
+      if(i<0)return null;
+      if(i===1){
+        const path=[];
+        for(let j=i;j!==0;j=prev[j])path.unshift(points[j]);
+        return path;
+      }
+      used[i]=true;
+      points.forEach(([x,z],j)=>{
+        if(used[j])return;
+        const n=cost[i]+Math.hypot(x-points[i][0],z-points[i][1]);
+        if(n<cost[j]&&clear(points[i],points[j])){cost[j]=n;prev[j]=i;}
+      });
+    }
+  }
+  return {open,clear,route};
+}
+
 // Immersive quest renderer. Mesh primitives are reused from createHighlands
-// (Angus); static geometry is uploaded once. Only the short interview transitions need extra frames.
+// (Angus); static geometry is uploaded once. Only active walks and interviews need extra frames.
 function pqWorld(canvas, scene, profile) {
   const gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
   if(!gl)return null;
@@ -5258,25 +6153,43 @@ function pqWorld(canvas, scene, profile) {
     precision highp float;
     uniform vec3 neckPivot,elbowPivot;
     uniform float gesture;
+    uniform mediump vec3 actor;
+    uniform vec3 gait;
+    uniform mediump float ground;
     attribute vec3 pos,normal;attribute vec4 paint;
     uniform mediump vec3 eye;uniform vec3 right,up,back;uniform float focal;uniform mediump float skyPass;
     varying mediump vec3 world,n;varying mediump vec4 col;
+    void bend(vec2 pivot,float angle){
+      mat2 rot=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
+      world.yz=pivot+rot*(world.yz-pivot);
+      n.yz=rot*n.yz;
+    }
     void main(){world=pos;n=normal;col=paint;
       if(skyPass>.5){gl_Position=vec4(pos.xy,1.,1.);return;}
-      // Two rigid joints on the speaker, animated from a single static mesh.
+      // Part numbers are stored in the otherwise unused material channel.
+      // Rigid limb transforms use local coordinates so turns keep the feet grounded.
       if(paint.w>2.5){
-        col.w=0.;
-        if(paint.w<3.5){
-          float nod=.107*gesture;
-          mat2 tilt=mat2(cos(nod),sin(nod),-sin(nod),cos(nod));
-          world.yz=neckPivot.yz+tilt*(pos.yz-neckPivot.yz);
-          n.yz=tilt*n.yz;
-        }else{
-          float a=-.61*gesture;
-          mat2 swing=mat2(cos(a),sin(a),-sin(a),cos(a));
-          world.yz=elbowPivot.yz+swing*(pos.yz-elbowPivot.yz);
-          n.yz=swing*n.yz;
+        col.w=-1.;
+        float part=paint.w;
+        if(part<3.5){
+          bend(neckPivot.yz,.107*gesture);
+        }else if(part<4.5){
+          bend(elbowPivot.yz,-.61*gesture);
         }
+        if(part>5.5&&part<9.5){
+          float side=mod(part,2.)<.5?-1.:1.;
+          float lift=max(0.,side*gait.y);
+          if(part>7.5)bend(vec2(10.4*gait.z+.22,.55*gait.z),.54*lift);
+          bend(vec2(18.*gait.z+.22,0.),-.35*side*gait.x-.24*lift);
+        }else if(part>9.5||(part>3.5&&part<4.5)){
+          float side=part==10.?-1.:1.;
+          bend(vec2(29.*gait.z+.22,0.),.32*side*gait.x);
+        }
+        float c=cos(actor.z),s=sin(actor.z);
+        mat2 turn=mat2(c,-s,s,c);
+        world.xz=turn*world.xz+actor.xy;
+        n.xz=turn*n.xz;
+        world.y+=ground-.75*gait.z*gait.x*gait.x;
       }
       vec3 v=world-eye;float z=-dot(v,back);
       gl_Position=vec4(dot(v,right)*(focal/320.),dot(v,up)*(focal/180.),1.03666*z-73.32,z);
@@ -5285,7 +6198,7 @@ function pqWorld(canvas, scene, profile) {
   const fragment=`
     precision mediump float;
     varying vec3 world,n;varying vec4 col;
-    uniform vec3 eye,skyLow,skyHigh,lightColor;uniform float skyPass,indoor;
+    uniform vec3 eye,skyLow,skyHigh,lightColor,actor;uniform float ground;uniform float skyPass,indoor;
     float hash(vec2 p){return fract(sin(dot(mod(p,151.),vec2(41.7,73.1)))*437.5);}
     float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
     void main(){
@@ -5296,6 +6209,15 @@ function pqWorld(canvas, scene, profile) {
       float grain=noise(world.xz*.48+world.xy*.23);
       vec3 c=col.rgb*(.69+.35*sun+.09*norm.y)*lightColor;
       c*=.96+grain*.075;
+      if(col.a<-.5){
+        // Soft fill reveals faces when the coat or hair is backlit.
+        c+=col.rgb*(.047+.095*pow(max(0.,1.-abs(dot(norm,normalize(eye-world)))),2.));
+      }else if(abs(world.y-max(ground,0.))<1.8){
+        vec2 delta=world.xz-actor.xy;
+        float contact=1.-smoothstep(.38,1.,length(delta/vec2(13.,8.)));
+        float shade=1.-smoothstep(.2,1.,length((delta-vec2(6.,-6.))/vec2(15.,13.)));
+        c*=1.-contact*.33-shade*.17;
+      }
       if(col.a>.5&&col.a<1.5){float wave=noise(world.xz*vec2(.15,.40));c=mix(c,c+vec3(.20,.26,.24),smoothstep(.55,.83,wave));}
       if(col.a>1.5)c=col.rgb;
       float fog=indoor>.5?0.:smoothstep(340.,1150.,length((eye-world)/1024.)*1024.)*.72;
@@ -5313,7 +6235,7 @@ function pqWorld(canvas, scene, profile) {
     gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     const attrs=['pos','normal','paint'].map(n=>gl.getAttribLocation(program,n)),U={};
-    for(const name of ['eye','right','up','back','focal','skyPass','skyLow','skyHigh','lightColor','indoor','neckPivot','elbowPivot','gesture'])U[name]=gl.getUniformLocation(program,name);
+    for(const name of ['eye','right','up','back','focal','skyPass','skyLow','skyHigh','lightColor','indoor','neckPivot','elbowPivot','gesture','actor','gait','ground'])U[name]=gl.getUniformLocation(program,name);
     const sky=gl.createBuffer(),fixed=gl.createBuffer();buffers.push(sky,fixed);
     let vertices=new Float32Array(655360),count=0;
     function upload(buf,usage){gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,vertices.subarray(0,count),usage);buf.points=count/10;count=0;}
@@ -5328,7 +6250,7 @@ function pqWorld(canvas, scene, profile) {
   return colors.get(c);
  }
  const tone=(c,m)=>rgb(c).map(v=>v*m);
- let frame=null,joint=0,neckPivot,elbowPivot;
+ let frame=null,avatar=false,joint=0,neckPivot,elbowPivot;
  function local(x,y,z,angle,scale,fn){
   const old=frame,c=cos(angle)*scale,s=sin(angle)*scale;
   frame=p=>{
@@ -5344,7 +6266,7 @@ function pqWorld(canvas, scene, profile) {
   for(const p of [a,b,d]){
    vertices[count++]=p[0];vertices[count++]=p[1];vertices[count++]=p[2];
    vertices[count++]=u[0];vertices[count++]=u[1];vertices[count++]=u[2];
-   vertices[count++]=col[0];vertices[count++]=col[1];vertices[count++]=col[2];vertices[count++]=joint||mat;
+   vertices[count++]=col[0];vertices[count++]=col[1];vertices[count++]=col[2];vertices[count++]=joint||(avatar?5:mat);
   }
  }
  function quad(c,a,b,d,e,m=0){tri(c,a,b,d,m);tri(c,a,d,e,m);}
@@ -5391,7 +6313,7 @@ function pqWorld(canvas, scene, profile) {
   const stride=walking?sin(phase):0,bob=walking?abs(stride)*.7:sin(t*1.85+x)*.17;
   const hips=(sit?10.8:18)+bob,shoulders=hips+11,neck=hips+13;
   local(x,.22,z,yaw,h/39*1.18*size,()=>{
-   if(!main||scene!=='river')shadow(0,0,6.2,3.8);
+   if(!main)shadow(0,0,6.2,3.8);
    if(sit){
     box('#805033',0,8.4,-1,14,1.8,10);
     for(const a of [-1,1])for(const b of [-1,1])box('#54372a',a*5,0,b*3-1,1.6,9,1.5);
@@ -5401,13 +6323,16 @@ function pqWorld(canvas, scene, profile) {
     const ankle=[side*2.35,2.5+pace*3,sit?7:forward*5.8];
     const knee=[side*2.2,sit?10.7:10.4+pace*1.8,sit?8:forward*2.8+pace*3.5+.55];
     const hip=[side*2,hips,0];
+    if(main)joint=side<0?6:7;
     rod(bot,hip,knee,2.24,1.9,6);
+    if(main)joint=side<0?8:9;
     rod(skirt||sp.kind==='knee'?(sp.legs||'#2a2622'):bot,knee,ankle,1.75,1.35,6);
     if(sp.puttee||sp.socks)rod(sp.puttee||sp.socks,ankle,[side*2.25,sp.socks?5:9,.4],1.48,1.84,7);
     if(sp.kind==='knee')rod(bot,knee,[knee[0],knee[1]-1.6,knee[2]],2,1.9);
     oval(boot,ankle[0],ankle[1]-1,ankle[2]+1,1.85,1.7,3.15);
     box('#261c21',ankle[0],ankle[1]-2.45,ankle[2]+1,3.5,.65,5.5);
    }
+   joint=0;
    if(dress){
     const hem=skirt?9.4:sit?4:2.6;
     taper(bot,0,hem,sit?3:0,7.4,4.15,hips-hem+1,12,1.03);
@@ -5424,119 +6349,286 @@ function pqWorld(canvas, scene, profile) {
     }
    }
    taper(top,0,hips-1,0,4.25,5.6,12.23,10,.76);
+   // Panels and hems follow the shape of the garment, keeping its original cloth palette.
    const nurse=main&&scene.startsWith('ward');
+   const panels=sp.vest||sp.shirt;
+   const edge=tone(top,.76);
    if(nurse){
-    taper(sp.apron,0,neck-.3,0,3.3,2.6,1.5,12);
-    quad(sp.apron,[-2.85,hips,4.4],[2.85,hips,4.4],[2.8,shoulders,4.64],[-2.8,shoulders,4.64]);
-   }else if(sp.shirt&&!sp.vest){
     for(const s of [-1,1]){
-     tri(tone(top,1.17),[s*3.04,neck-.3,4.16],[s*.32,neck-6.31,4.53],[s*4.19,neck-2.7,3.61]);
-     rod(tone(top,.73),[s*.21,hips,3.55],[s*.21,neck-5.38,4.11],.08);
+     quad(sp.apron,[s*2.86,hips,3.67],[0,hips,3.76],[0,shoulders,4.57],[s*2.98,shoulders,4.41]);
+     quad(sp.apron,[s*2.94,shoulders-.45,4.48],[s*1.75,shoulders-.36,4.54],[s*3.45,neck+.18,2.39],[s*4.68,neck-.41,1.64]);
+     rod(tone(sp.apron,.73),[s*2.76,hips,3.78],[s*2.9,shoulders-.11,4.58],.055,.073);
     }
-    for(let j=0;j<3;j++)oval(tone(top,1.46),0,hips+1.2+j*2.6,3.61+j*.28,.24,.26,.23,7);
-   }else if(main&&!sp.btn){
-    taper(tone(top,.78),0,neck-.2,0,3.19,2.85,.7,11,.98);
+   }else if(panels){
+    for(const s of [-1,1]){
+     // Coat lapels, narrow return folds and the front seam.
+     const outer=[s*3.92,neck-2.36,3.23],notch=[s*2.83,neck-2.34,3.86];
+     const collar=[s*2.92,neck+.34,3.88],tip=[s*.14,neck-6.66,4.46];
+     tri(tone(top,1.15),collar,notch,[s*4.19,neck-1.78,3.19]);
+     tri(tone(top,1.23),collar,notch,tip);
+     tri(tone(top,1.08),notch,outer,tip);
+     rod(edge,outer,notch,.047,.067);
+     rod(edge,tip,[s*.12,hips,3.52],.071,.061);
+    }
+    if(!sp.vest)for(let j=0;j<3;j++)oval(tone(top,1.56),0,hips+1.2+j*2.6,3.79+j*.24,.22,.26,.21,6);
+   }else{
+    taper(edge,0,neck-.23,0,3.16,2.92,.64,11,.98);
     taper(tone(top,.86),0,hips+.4,0,4.57,4.73,.62,12,.79);
+    for(const s of [-1,1]){
+     const tx=s*2.55;
+     tri(tone(top,.76),[tx,hips+.9,3.08],[tx+s*.53,hips+1,2.7],[tx+s*.78,hips+7,3.07]);
+     if(sp.btn){
+      quad(top,[s*.8,neck-3.5,4.29],[s*3.79,neck-3.48,3.13],[s*3.57,neck-6.6,3.19],[s*.83,neck-6.63,4.23]);
+      tri(tone(top,.9),[s*.8,neck-3.5,4.39],[s*3.79,neck-3.48,3.28],[s*2.36,neck-4.52,3.98]);
+      oval('#c2a86b',s*2.29,neck-4.26,4.04,.18,.19,.14,6);
+     }
+    }
    }
    taper(top,0,shoulders+.2,0,5.6,2.65,2.5,10,.76);
    if(sp.vest){
     quad(sp.vest,[-2.4,hips,3.65],[2.4,hips,3.65],[2.55,neck,4.19],[-2.55,neck,4.19]);
-    for(let j=0;j<4;j++)box('#dbaf65',0,hips+1.5+j*2.3,3.82+j*.112,.5,.55,.45);
+    for(let j=0;j<4;j++)oval('#dbaf65',0,hips+1.5+j*2.3,3.87+j*.17,.24,.24,.22,6);
    }
    if(sp.shirt){
-    tri(sp.shirt,[-2.9,neck+.1,4.21],[2.9,neck+.1,4.21],[0,neck-5,4.5]);
-    taper(sp.shirt,0,neck-.25,0,3.55,2.8,1.5,9);
+    tri(sp.shirt,[-2.65,neck+.1,4.21],[2.65,neck+.1,4.21],[0,neck-5,4.5]);
+    if(!sp.tie)rod(tone(sp.shirt,.83),[0,neck-4.91,4.56],[0,neck-.7,4.46],.071,.067);
+    if(!sp.tie)for(const y of [1.84,3.58])oval(tone(sp.shirt,.68),0,neck-y,4.63,.145,.14,.12,5);
    }
-   if(sp.collar)for(const s of [-1,1])tri(sp.collar,[s*3.4,neck+.2,3.3],[0,neck-.5,4.6],[s*1.46,neck-2.9,4.21]);
-   if(sp.tie){rod(sp.tie,[0,neck-.3,4.63],[0,neck-5.3,4.61],.45,.76,5);oval(sp.tie,0,neck-.6,4.6,.86,.91,.7);}
-   if(sp.btn)for(let j=0;j<5;j++)oval('#c2a86b',0,hips+j*2.55,3.24+j*.21,.38,.4,.37,6);
+   const collar=sp.collar||sp.shirt||(nurse&&sp.apron);
+   if(!collar&&!sp.btn){
+    const seam=tone(top,.68);
+    for(const s of [-1,1]){
+     rod(seam,[s*2.87,neck-.14,1.41],[s*1.85,neck-1.52,3.97],.096,.08,5);
+     rod(seam,[s*1.85,neck-1.52,3.97],[0,neck-1.88,4.46],.081,.09,5);
+     rod(tone(top,1.1),[s*2.81,neck-.09,1.51],[s*1.79,neck-1.31,3.81],.094,.1,5);
+    }
+   }
+   if(collar){
+    taper(collar,0,neck-.25,0,3.15,2.41,.91,10,.95);
+    if(nurse)quad(collar,[-2.04,neck-2.04,4.71],[2.04,neck-2.04,4.71],[2,neck,4.32],[-2,neck,4.32]);
+    for(const s of [-1,1]){
+     const a=[s*2.29,neck+.62,1.86],b=[s*.09,neck+.21,4.56],c=[s*1.46,neck-1.57,4.78],d=[s*3.1,neck-.47,3.84];
+     quad(tone(collar,1.05),a,b,c,d);
+     rod(tone(collar,.76),b,c,.056,.06);
+     rod(tone(collar,.88),c,d,.06,.061);
+    }
+   }
+   if(sp.tie){rod(sp.tie,[0,neck-.3,4.63],[0,neck-5.3,4.61],.45,.76,5);oval(sp.tie,0,neck-.6,4.6,.78,.78,.56);}
+   if(sp.btn)for(let j=0;j<5;j++)oval('#c2a86b',0,hips+j*2.55,3.46+j*.21,.32,.33,.26,6);
    if(sp.shawl)taper(sp.shawl,0,shoulders-2,0,6.5,3.4,5,9,.92);
    if(sp.apron)taper(sp.apron,0,hips,0,4.7,4.5,1.1,10);
    for(const side of [-1,1]){
     const swing=-side*stride,reach=pose==='reach'||pose==='hold'||sit||(main&&side===1);
     const shoulder=[side*4.8,shoulders,0],elbow=[side*6,shoulders-5,swing*2.2+(reach?2:0)];
     const hand=[side*(reach?4:6.1),reach?hips+4:hips+.5+abs(swing),reach?7:1.2+swing*4.6];
+    if(main)joint=side<0?10:11;
     rod(top,shoulder,elbow,2,1.65);
     oval(top,...shoulder,1.9,2.15,1.85,6);
     if(main&&side===1){joint=4;elbowPivot=frame(elbow);}
     rod(top,elbow,hand,1.7,1.32);
     rod(nurse?sp.apron:tone(top,.81),hand.map((v,i)=>mix(v,elbow[i],.08)),hand.map((v,i)=>mix(v,elbow[i],.28)),1.44,1.51,7);
     oval(skin,hand[0],hand[1]-.8,hand[2],1.24,1.8,1.38,6);
-    oval(skin,hand[0]-side*.6,hand[1]-.45,hand[2]+.94,.62,.89,.7,5);joint=0;
+    for(let d=0;d<4;d++){
+     const p=hand[0]+(d-1.5)*.468,offset=abs(d-1.35)*.2;
+     rod(skin,[p,hand[1]-1+offset,hand[2]+.82],[p,hand[1]-2.14+offset,hand[2]+.58],.31,.23,5);
+    }
+    oval(skin,hand[0]-side*.9,hand[1]-.49,hand[2]+.82,.52,.91,.57,6);joint=0;
    }
 
    taper(skin,0,neck,0,1.97,2.15,3,7);
    if(main){joint=3;neckPivot=frame([0,neck+1.6,0]);}
-   local(0,neck+5.2,0,main?-.11:.10*sin(t*.9+x),child?1.12:1,()=>{
-    const hairLight=tone(hair,1.24);
-    const round=child||sp.bun, firm=sp.hat==='cap'||sp.vest;
-    const worried=main&&['shore','schoolhouse','ward1917','river','office','hall','kitchen','farm','modern','winter'].includes(scene);
-    const tilt=worried?.19:0;
-    const face=(y,rx,rz,z)=>ring(0,y,z,rx,rz,16);
-    const chin=face(round?-3.58:-3.88,firm?2.18:1.74,1.95,1.1),jaw=face(-2.69,firm?3.45:round?3.15:2.94,3.03,.59),
-      cheek=face(-.88,4.03,3.82,.25),brow=face(1.5,4.18,3.91,.12),crown=face(3.86,3.34,3.2,0);
-    cap(tone(skin,.84),chin);join(skin,chin,jaw);join(skin,jaw,cheek);join(skin,cheek,brow);join(skin,brow,crown);cap(skin,crown);
+   // Individual proportions and expression at this point in the story.
+   // Width, chin length, jaw, eye spacing, eyelid opening, brow lift,
+   // mouth corners, hair part, nose length, head turn.
+   const faces={
+    shore:       [ .96,3.65,3.04,1.62,.41, .23,-.13,  .9,1.22, .09],
+    harvest:     [1.01,4.05,3.36,1.70,.37, .07,-.05,  .9,1.39,-.09],
+    river:       [1.02,3.88,3.16,1.66,.36, .18,-.11, -1.5,1.39,-.14],
+    fishing:     [ .94,4.15,3.21,1.57,.36, .05, .01,  1.4,1.47, .14],
+    winter:      [1.03,3.62,3.07,1.70,.43, .12, .15,  -.4,1.15, .07],
+    croft:       [1.04,3.54,3.18,1.65,.41, .08, .09,  1.8,1.23,-.09],
+    schoolhouse: [1.04,4.02,3.44,1.65,.32, .17,-.08,  1.8,1.46, .13],
+    ward:        [ .92,3.82,3.03,1.61,.37, .02, .26, -1.5,1.34, .18],
+    market:      [ .99,3.51,3.02,1.66,.34,-.18,-.12,  -.4,1.18, .08],
+    classroom:   [ .95,3.72,2.91,1.72,.36,-.07,-.03,  1.4,1.23,-.14],
+    modern:      [1.02,3.59,3.25,1.63,.39, .21,-.05,  1.6,1.23, .13],
+    council:     [ .96,3.71,3.01,1.59,.42, .08, .12,  -.1,1.26, .14],
+    farm:        [ .99,4.11,3.49,1.67,.34,-.03, .10,  -.9,1.42,-.15],
+    meetinghouse:[ .98,3.92,3.22,1.71,.38, .17,-.08, -1.2,1.37, .11],
+    office:      [1.01,4.09,3.40,1.64,.37,-.12,-.14,   .6,1.43,-.07],
+    hall:        [1.06,3.49,3.19,1.72,.41, .17,-.07,    0,1.16,-.12],
+    hall1914:    [1.04,3.85,3.58,1.72,.40, .11, .03, -1.6,1.31, .17],
+    office1915:  [ .96,4.18,3.43,1.65,.34, .02,-.05,   .5,1.47,-.12],
+    ward1917:    [1.01,3.74,3.20,1.67,.40, .26,-.09,  1.1,1.29,-.06],
+    kitchen:     [ .95,3.96,3.08,1.69,.34,-.03,-.14,  -.9,1.38, .13]
+   };
+   const likeness=main?scene:who==='afather'?'schoolhouse':'kitchen';
+   const [width,length,jawWidth,space,lid,lift,smile,part,nose,turn]=faces[likeness]||faces.croft;
+   local(0,neck+5.2,0,main?turn-.12:.10*sin(t*.9+x),child?1.12:1,()=>{
+    const parent=frame; // local() restores the previous transform after the head is built.
+    frame=p=>parent([p[0]*width,p[1],p[2]]);
+    const tint=(a,b,k)=>rgb(a).map((v,i)=>mix(v,rgb(b)[i],k));
+    const flush=tint(skin,'#c35d40',.15),lip=tint(skin,'#a73932',.42);
+    const portrait=(y,rx,rz,z)=>ring(0,y,z,rx,rz,20);
+    const chin=portrait(-length,jawWidth-1.42,1.88,1.17),jaw=portrait(-2.72,jawWidth,3.05,.61),
+      cheek=portrait(-1.03,4.01,3.83,.26),brow=portrait(1.42,4.12,3.93,.13),crown=portrait(3.76,3.35,3.25,0);
+    cap(tone(skin,.83),chin);join(skin,chin,jaw);join(skin,jaw,cheek);join(skin,cheek,brow);join(skin,brow,crown);cap(skin,crown);
+    const depth=x=>.26+3.84*sqrt(max(0,1-x*x/16.5));
+    // Eyelids curve with the cheeks. Keep the pupils inside the eye corners.
     for(const s of [-1,1]){
-     oval(skin,s*4,-.48,-.03,.72,1.09,.7,7);
-     oval(tone(skin,.81),s*4.15,-.48,.5,.33,.55,.22,6);
-     oval('#eee2d2',s*1.69,-.24,3.7,.78,.44,.25,9);
-     oval('#3a2925',s*1.61,-.24,3.92,.395,.465,.19,9);
-     oval('#1d1c24',s*1.6,-.23,4.05,.24,.32,.13,7);
-     oval('#fff0d3',s*1.61-.1,-.09,4.19,.09,.09,.04,6);
-     rod(tone(hair,.9),[s*.97,.68+tilt,4.07],[s*1.85,.82,3.78],.145,.18,6);
-     rod(tone(hair,.9),[s*1.85,.82,3.78],[s*2.67,.56-tilt,3.14],.18,.09,6);
-     rod(hair,[s*3.4,2.31,1.6],[s*3.87,-.26,1.2],1.12,.32,7);
-    }
-    tri(tone(skin,.92),[0,.27,4.01],[-.57,-1.26,4.04],[0,-1.34,4.8]);
-    tri(skin,[0,.27,4.01],[0,-1.34,4.8],[.57,-1.26,4.04]);
-    tri(tone(skin,.72),[-.57,-1.26,4.04],[.57,-1.26,4.04],[0,-1.34,4.8]);
-    for(const side of [-1,1])rod(tone(skin,.56),[0,-2.24,3.87],[side*.95,(-2.15-tilt),3.65],.12,.075,6);
-    oval(hair,0,1.56,-1.07,4.52,3.55,4.1,9);
-    oval(hair,0,-.56,-2.15,3.84,3,2.72,8);
-    if(!sp.hat&&(sp.braid||sp.bun||sp.tail)){
-     oval(hair,0,2.6,-.44,4.47,2.81,4.35,14);
-     for(const sign of [-1,1])rod(hair,[.13*sign,3.22,3.21],[3.72*sign,1.18,1.72],1.06,1.47,8);
-    }else if(!sp.hat&&!sp.puffs){
+     oval(skin,s*3.96,-.53,-.15,.64,1.09,.64,7);
+     oval(tone(flush,.81),s*4.13,-.61,.33,.33,.55,.21,6);
+     const eyeY=-.23+(s===1?.02:-.02);
+     const pt=(i,j=0,z=0)=>{const xx=s*(space+i*.83);return [xx,eyeY+j*lid+i*.055,depth(xx)+z];};
+     const raised=s*turn*.75;
+     const browPt=(i,y)=>pt(i,(y+raised)/lid,.12);
+     const arc=[[-1,-.10],[-.64,.66],[0,1],[.65,.76],[1,.01],[.56,-.61],[-.21,-.78],[-.75,-.46]];
      for(let i=0;i<8;i++){
-      const a=i*TAU/8;
-      oval(i%3?hair:hairLight,2.72*cos(a),2.9+.48*sin(i*7),2.7*sin(a),2.28,1.95,2.01,6);
+      const a=arc[i],b=arc[(i+1)%8];
+      tri('#eee1ca',pt(...a,.08),pt(...b,.08),pt(0,0,.24));
+      if(i<4)quad(tone(hair,.87),pt(...a,.11),pt(...b,.11),pt(b[0],b[1]+.25,.11),pt(a[0],a[1]+.25,.11));
      }
-     for(let i=0;i<5;i++)rod(i%2?hair:hairLight,[-2+i,3.42,2.9],[-3.7+i*1.33,1.16+sin(i)*.64,3.65],1.37,.17);
+     const gaze=-turn*s*.88;
+     const disc=(colour,cx,cy,rx,ry,z)=>{
+      const edge=circle(10).map(([a,b])=>pt(cx+a*rx,cy+b*ry,z));
+      for(let j=0;j<10;j++)tri(colour,pt(cx,cy,z+.014),edge[j],edge[(j+1)%10]);
+     };
+     disc('#382a22',gaze,.1,.432,.937,.26);
+     disc('#161923',gaze,.12,.286,.61,.32);
+     disc('#fff1dc',gaze-s*.14,.52,.111,.24,.36);
+     const arch=[browPt(-1,.91+lift*1.35),browPt(-.44,1.09+lift*.5),browPt(.36,1.13),browPt(1.22,.78-lift*.42)];
+     const thick=(sp.hat==='cap'||sp.vest) ? .15 : .12;
+     for(let j=0;j<3;j++)rod(tone(hair,.91),arch[j],arch[j+1],j?thick:thick*.62,j===2?.045:thick,5);
+     rod(hair,[s*3.24,2.51,1.53],[s*3.86,-.1,1.17],.94,.28,7);
+     const tip=[0,-nose+.13,4.59],nostril=[s*.49,-nose-.08,4.15];
+     quad(skin,[0,.32,4.06],[s*.32,-.58,4.07],nostril,tip);
+     tri(tone(flush,.85),tip,nostril,[0,-nose-.21,4.09]);
+     tri(flush,[s*.32,-.58,4.07],[s*.56,-nose,4.03],nostril);
+     const y=-length*.59,edge=[s*(jawWidth*.345),y+smile+raised*.3,3.69];
+     const centre=[0,y,3.97],quarter=[s*.45,y+smile*.17,3.93];
+     tri(tone(lip,.95),[0,y+.12,3.94],[s*.35,y+.18,3.96],centre);
+     tri(tone(lip,.95),[s*.35,y+.18,3.96],edge,centre);
+     tri(lip,[0,y-.18,3.93],centre,edge);
+     rod(tone(lip,.55),centre,quarter,.065,.07,4);
+     rod(tone(lip,.55),quarter,edge,.07,.046,4);
+    }
+    // Layered locks follow each part from the forehead to the temples.
+    const hairLight=tone(hair,1.29),covered=!!sp.hat;
+    oval(hair,0,1.15,-1.26,4.46,3.8,4.08,10);
+    oval(hair,0,-.72,-2.15,3.82,2.62,2.42,8);
+    const swept=!sp.braid&&!sp.tail&&!sp.bun&&!sp.puffs;
+    if(!covered){
+     const base=ring(0,1.64,-.34,4.56,4.17,16);
+     const middle=ring(.04*part,3.52,-.34,4.36,4.15,16);
+     const crest=ring(-.34*part,4.93,-.37,3.31,3.48,16);
+     join(hair,base,middle);join(hair,middle,crest);
+     for(let j=0;j<16;j++)tri(hair,crest[j],crest[(j+1)%16],[-.51*part,5.64,-.62]);
+    }
+    if(main&&scene==='croft'){
+     for(let j=0;j<7;j++){
+      const a=j*.56-.09;
+      oval(j%2?hair:hairLight,3.46*cos(a),3.96+.45*sin(2.4*a),3*sin(a),1.33,1.52,1.37,7);
+     }
+    }
+    for(const s of [-1,1]){
+     const longSide=s*part<0,loose=swept&&longSide;
+     const peak=covered?2.53:sp.tail?3.37:sp.bun?3.51:3.81;
+     const fall=covered?1.18:loose?1.03:1.53;
+     for(let j=0;j<(covered?2:4);j++){
+      const colour=j===1||j===3?hairLight:hair;
+      const a=[part-s*.08,peak+j*.17,(covered?3.79:3.51)-j*.17];
+      const b=[mix(part,s*3.76,.59),mix(peak,fall,.39)+j*.38,3.59-j*.26];
+      const d=[s*(3.89+j*.09),.52+j*.47,1.35-j*.19];
+      const r=covered ? .37 : sp.braid ? .59 : .71;
+      rod(colour,a,b,r,r+.15,6);rod(colour,b,d,r+.15,.14,6);
+     }
+     if(main&&scene==='modern'&&longSide){
+      for(let j=0;j<6;j++){
+       const dx=2.31-j*.78;
+       rod(j%2?hairLight:hair,[dx+.3,3.83,2.83],[dx-.36,1.05+.42*sin(j*1.84),depth(dx-.36)+.22],.76,.07,6);
+      }
+     }else if(loose&&!covered){
+      for(let j=0;j<3;j++){
+       const dx=part+s*(.4+j*.67);
+       rod(j===1?hairLight:hair,[dx,3.26,3.47],[dx+s*.72,1.23+.33*j,depth(dx+s*.72)+.21],.66,.04,6);
+      }
+     }
     }
     if(sp.puffs){
      oval(hair,0,2.45,-.2,4.73,2.94,4.4,12);
      for(const s of [-1,1]){
       oval(sp.ribbon,s*4.14,2.02,-1.2,.9,1.52,1.3);
       oval(hair,s*5.74,2.08,-1.92,2.3,2.73,2.57,9);
+      for(let j=0;j<6;j++){
+       const a=j*TAU/6;
+       oval(j%2?hair:hairLight,s*(5.74+1.52*cos(a)),2.11+1.74*sin(a),-1.34,.91,1.13,1.15,6);
+      }
+      oval(sp.ribbon,s*4.18,2.03,.15,.35,1.04,.24,6);
      }
     }
-    if(sp.tail){oval(sp.ribbon,0,2,-4.9,2.06,1.77,1.3);rod(hair,[0,2,-5],[0,-6,-6],1.9,1.15,8);}
+    if(sp.tail){
+     oval(sp.ribbon,-.47,2,-4.9,2.06,1.77,1.3);
+     rod(hair,[-.72,2,-5],[-2.83,-2.11,-5.6],1.72,1.48,8);
+     rod(hair,[-2.83,-2.11,-5.6],[-4.89,-7.15,-4.1],1.52,.83,8);
+    }
     if(sp.long)rod(hair,[0,2,-2],[0,-7.9,-3.9],4.3,3.7,8);
     if(sp.bun)oval(hair,0,1,-4.4,2.7,2.58,2.5);
     if(sp.braid){
+     const side=scene==='classroom'?1:-1;
      for(let i=0;i<11;i++){
       const p=min(1,i/6);
-      oval(i%2?hair:hairLight,-3.85+i%2*.43,-1.7-i*1.04,-1.49+p*5.75,1.21-i*.052,1.38,1.15,7);
+      oval(i%2?hair:hairLight,side*(3.85-i%2*.43),-1.7-i*1.04,-1.49+p*5.75,1.21-i*.052,1.38,1.15,7);
      }
-     box(sp.ribbon,-3.5,-11.4,4.24,2.78,.91,1.88);
+     box(sp.ribbon,side*3.5,-11.4,4.24,2.78,.91,1.88);
+     for(const s of [-1,1])tri(sp.ribbon,[side*3.5,-10.98,5.23],[side*3.5+s*1.96,-10.47,5.36],[side*3.5+s*1.67,-11.87,5.39]);
     }
     if(sp.hat==='felt'){
-     taper(sp.hatc,0,2,0,6.8,6.94,.45,18,.89);
-     taper(sp.hatc,0,2.3,0,4.75,4.15,3.25,14);
-     taper(sp.band||tone(sp.hatc,.66),0,2.45,0,4.79,4.63,.83,15);
+     taper(sp.hatc,0,2.02,0,6.8,6.94,.34,20,.89);
+     taper(tone(sp.hatc,.86),0,2,0,6.84,6.91,.14,20,.89);
+     taper(sp.hatc,0,2.3,0,4.82,4.15,3.25,16);
+     taper(sp.band||tone(sp.hatc,.66),0,2.45,0,4.97,4.79,.83,16);
     }else if(sp.hat==='cap'){
-     taper(sp.hatc,0,1.82,0,4.45,4.74,1.43,14);
-     oval(tone(sp.hatc,.75),0,1.88,3.32,3.96,.36,2.68,12);
-     oval(sp.hatc,0,3.42,sp.badge?0:1.03,5.1,2.28,5.04,12);
-     if(sp.badge)oval('#b29957',0,3.5,5.03,.68,.81,.26,7);
+     const brim=sp.hatc,low=tone(brim,.72);
+     taper(low,0,1.82,0,4.91,4.99,1.31,16);
+     oval(low,0,1.89,3.46,4.08,.26,2.89,14);
+     const capY=sp.badge?4.51:3.97+turn;
+     const waist=ring(0,2.95,.22,4.85,4.91,16);
+     const crest=ring(sp.badge?0:turn*2.12,capY,sp.badge ? .27 : .45,sp.badge?5.48:5.17,5.26,16);
+     if(!sp.badge)for(const p of crest)p[1]+=-.159*p[2]+turn*p[0]*.44;
+     join(brim,waist,crest);
+     const upper=ring(turn,sp.badge?5.13:4.96,-.5,3.61,3.74,16);
+     join(brim,crest,upper);
+     for(let i=0;i<16;i++)tri(brim,upper[i],upper[(i+1)%16],[0,5.44,-.66]);
+     if(!sp.badge){
+      for(const s of [-1,1])rod(tone(brim,.73),[s*2.81,3.12,4.32],[0,5.41,-.59],.046,.072);
+      oval(brim,0,5.42,-.66,.36,.19,.36);
+     }else{
+      oval('#b29957',0,3.39,5.4,.62,.78,.23,8);
+      rod(low,[-2.74,2.38,4.1],[0,2.28,5.13],.11,.15);
+      rod(low,[2.74,2.38,4.1],[0,2.28,5.13],.11,.15);
+     }
     }else if(sp.hat==='bonnet'){
-     taper(sp.hatc,0,2,0,4.35,4.55,1.4,10);
-     oval(sp.hatc,-.5,3.85,-.7,5.92,1.92,5.29,10);
+     taper(sp.hatc,0,1.86,0,4.93,4.94,1.47,14);
+     oval(sp.hatc,-.5,3.85,-.7,5.92,1.92,5.29,12);
     }else if(sp.hat==='kerchief'){
-     oval(sp.hatc,0,1.6,-1.6,4.94,4.24,4.72,9);
-     taper(sp.hatc,0,1.85,0,4.63,3.7,2.25,10);
-     tri(sp.hatc,[-3,1,-5],[3,1,-5],[.7,-6,-5.7]);
-     if(nurse)for(const s of [-1,1])quad(sp.hatc,[s*4.62,2.5,.1],[s*3,2,-3],[s*4.4,-8,-4],[s*5.72,-8,-1.46]);
+     const cloth=sp.hatc;
+     const wrap=ring(0,nurse?2.97:2.61,-.08,4.98,5.08,20);
+     for(const p of wrap)p[1]-=.049*p[0]*p[0];
+     const fold=wrap.map(([x,y,z])=>[x,y+.25-.06*abs(x),z]);
+     join(tone(cloth,.83),wrap,fold);
+     const underside=wrap.map(([x,y,z])=>[x*.78,y-.1,z*.76]);
+     join(tone(cloth,.71),wrap,underside);
+     taper(hair,0,2.3,-.12,4.12,3.91,1.03,18);
+     const topFold=ring(0,nurse?4.82:4.33,-.77,nurse?4.65:4.19,4.61,20);
+     join(cloth,fold,topFold);
+     for(let i=0;i<20;i++)tri(cloth,topFold[i],topFold[(i+1)%20],[0,5.78,-.96]);
+     for(const s of [-1,1]){
+      const end=nurse?-7.8:-2.46;
+      quad(tone(cloth,.95),[s*4.83,1.84,.65],[s*4.64,1.94,2.29],[s*4.94,end,-.37],[s*5.22,end,-1.14]);
+      quad(cloth,[s*4.89,2.25,.63],[s*3.21,2.15,-3.82],[s*4.4,end,-4.13],[s*(nurse?5.7:4.4),end,-1.02]);
+      tri(tone(cloth,.88),[s*4.87,2.3,.68],[s*(nurse?5.7:4.4),end,-1.02],[s*(nurse?5.94:4.86),end,-.67]);
+     }
+     tri(cloth,[-3,1,-5],[3,1,-5],[.7,-6,-5.7]);
     }else if(sp.hat==='knit')taper(sp.hatc,0,1.54,0,4.68,3.19,4.7,9);
    });
    joint=0;
@@ -5628,11 +6720,30 @@ function pqWorld(canvas, scene, profile) {
       const casing=paleTrim?'#f6eedb':trim;
       const under=(x,z,w,d)=>cap(shade(floor,.59),ring(x,.43,z,w,d,10));
       function book(x,y,z,c,w=13,d=16){
-        box(c,x,y,z,w,2.7,d);box('#ead7af',x-.3,y+.45,z+.4,w-.8,1.8,d-.6);
+        box(c,x,y,z,w,2.7,d);
+        box(shade(c,.78),x+w/2,y,z,1.1,2.9,d+.5);
+        for(const side of [-1,1])box(brass,x+w/2,y+2,z+side*(d*.5-2),1.3,1,1);
+        box('#ead7af',x-.3,y+.45,z+.4,w-.8,1.8,d-.6);
+      }
+      function folio(x,y,z,c){
+        book(x,y,z,c,25,17);
+        for(const side of [-1,1]){
+          const edge=x+side*11.8;
+          quad(ivory,[x,y+2.8,z-8],[edge,y+4.4,z-8],[edge,y+4.4,z+8],[x,y+2.8,z+8]);
+          for(let j=0;j<6;j++){
+            const zz=z-6+j*2;
+            quad('#927d65',[x+side*2,y+3.17,zz],[x+side*10,y+4.26,zz],
+              [x+side*10,y+4.26,zz+.45],[x+side*2,y+3.17,zz+.45]);
+          }
+        }
       }
       function pen(x,y,z){
         taper(ink,x,y,z,3,2.5,4);taper(brass,x,y+4,z,2,2,1.1);
         beam([x,y+4,z],[x+4,y+14,z],.64,ink);
+      }
+      // A small, static pool of warm light. No animation loop or extra lights.
+      function lamplight(x,z,y,r){
+        for(let j=1;j<=6;j++)cap(shade(floor,1+j*.08),ring(x,y+j*.028,z,r*(1-j*.13),r*(1-j*.13)*.6,28));
       }
       function candle(x,y,z){
         taper(brass,x,y,z,4,2,1.6);taper('#f4d596',x,y+1,z,1.6,1.4,8);
@@ -5659,10 +6770,18 @@ function pqWorld(canvas, scene, profile) {
         box(casing,x,bottom-4,z,w+10,h+9,5);
         box(shade(sky,.87),x,bottom,z+3,w,h,1,2);
         box(sky,x,bottom+h*.27,z+3.5,w,h*.72,.8,2);
-        const trees=church?'#c4a27f':evening?'#1d3044':amherst?'#abbdc9':meeting?'#b69c65':'#93b1a5';
+        const trees=church?'#c4a27f':evening?'#1d3044':amherst?'#abbdc9':contemporary?'#b16941':'#93b1a5';
         for(let i=0;i<6;i++){
           const cx=x+w*(i-2.5)/6;
-          box(shade(trees,.82+random()*.18),cx,bottom,z+4.2,w/6+.2,h*(.14+random()*.20),.45,2);
+          const ht=h*(.12+random()*.12);
+          box(shade(trees,.70+random()*.22),cx,bottom,z+4.2,w/6+.2,ht,.45,2);
+          const r=w/8;
+          if(office||rally){
+            tri(trees,[cx-r,bottom+ht,z+4.6],[cx+r,bottom+ht,z+4.6],[cx,bottom+ht+7,z+4.6],2);
+          }else{
+            const c=shade(trees,.88+random()*.28);
+            oval(c,cx,bottom+ht,z+4.5,w/12,h*.14,.22,8,2);
+          }
         }
         for(let j=1;j<=2;j++){
           box(casing,x+w*(j/3-.5),bottom,z+5.2,1.8,h,2);
@@ -5685,6 +6804,13 @@ function pqWorld(canvas, scene, profile) {
             for(let j=0;j<4;j++)box(shade(c,j%2?.82:1.1),x+s*(w/2-8+j*4),bottom-12,z+9+j%2*2,4,h+24,4);
           }
         }
+        // Thin specular slivers on the panes and a darker line under each sill.
+        for(let j=-1;j<=1;j++){
+          const xx=x+j*w/3;
+          quad(shade(sky,1.12),[xx-5,bottom+h*.7,z+4.4],[xx-1,bottom+h*.7,z+4.4],
+            [xx+5,bottom+h*.96,z+4.4],[xx+1,bottom+h*.96,z+4.4],2);
+        }
+        box(shade(panel,.72),x,bottom-8,z+1,w+9,3,4);
         if(!evening){
           // Floor light broken by the window bars. Keep all patches inside.
           const dx=home?-44:amherst?24:52, dz=amherst?115:home?165:214;
@@ -5730,17 +6856,28 @@ function pqWorld(canvas, scene, profile) {
         local(s*128,0,109,-s*PI/2,1,()=>wallSection(464));
         for(let z=-110;z<290;z+=64)box(timberFrame?trim:shade(panel,.88),s*239,0,z,8,132,8);
       }
+      // Mouldings and low side-wall contact shading tie the rooms to the ground.
+      for(const side of [-1,1]){
+        for(let i=0;i<3;i++)flat(shade(floor,.51+i*.14),side*(240-i*4),.22,96,4,426);
+        if(office||church||classroom||contemporary)for(const z of [-48,16,80,144]){
+          // Panelled side walls prevent a blank stage when walking near either edge.
+          for(const h of [47,111])box(shade(wall,.74),side*243,h,z,3,2,46);
+          for(const dz of [-22,22])box(shade(wall,.74),side*243,47,z+dz,3,64,2);
+        }
+      }
+      for(let i=0;i<4;i++)flat(shade(floor,.51+i*.09),0,.22,-114+i*3,480,3);
       if(timberFrame){
         for(const s of [-1,1])for(const x of [84,224]){
           box(trim,s*x,0,-114,8,129,8);
           beam([s*x,94,-111],[s*(x-33),127,-111],4,trim);
         }
       }
+      // Ceiling pendants stay above the walking camera's sight line.
       if(church||office||rally){
         for(const x of [-105,105]){
-          taper(trim,x,100,21,1,1,32);
-          taper(trim,x,98,21,10,3,5,12);
-          oval('#f8dfae',x,96,21,7,6,7,10,2);
+          taper(trim,x,115,-36,1,1,23);
+          taper(trim,x,111,-36,10,3,5,12);
+          oval('#f8dfae',x,109,-36,7,6,7,10,2);
         }
       }
       if(school||classroom||contemporary){
@@ -5749,7 +6886,22 @@ function pqWorld(canvas, scene, profile) {
         box(trim,0,49,-114,157,61,4);box(board,0,53,-111,149,53,3);
         box(casing,0,48,-108,161,3,10);
         for(let i=0;i<3;i++)box(contemporary?['#73372d','#19384e',ink][i]:ivory,33+i*13,51,-105,9,1.6,1.5);
-        if(!school)cupboard(-202,-59,47);
+        if(!school){
+          cupboard(-202,-59,47);
+          // Vertical storage and pinned paper without any invented curriculum text.
+          box(trim,89,53,-113,33,52,3);box('#b58e5f',89,55,-110,29,47,2);
+          for(const dx of [-7,6])for(const y of [60,81]){
+            box(dx<0?'#f2e4ba':'#cdd9d2',89+dx,y,-108,11,15,1);
+            box('#874339',89+dx,y+13,-107,2,2,1);
+          }
+        }else{
+          // The schoolhouse is lit for a meeting at night.
+          lamplight(0,5,.24,81);
+          for(const x of [-148,148]){
+            box(timber,x,35,-103,33,3,10);
+            candle(x,38,-100);
+          }
+        }
         if(contemporary){
           for(const x of [-99,99]){
             box('#919c9e',x,124,36,90,4,18);
@@ -5757,7 +6909,7 @@ function pqWorld(canvas, scene, profile) {
           }
           // Moveable tables and a project board, deliberately left unmarked.
           for(const s of [-1,1]){
-            local(s*128,0,45,-s*.25,1,()=>{
+            local(s*140,0,45,-s*.25,1,()=>{
               desk(0,0,105);box('#e1ce9f',0,32,0,106,1.2,30);
               for(const a of [-28,28]){
                 under(a,30,17,12);box('#386d81',a,15,30,21,3,20);box('#386d81',a,17,39,22,19,3);
@@ -5767,17 +6919,38 @@ function pqWorld(canvas, scene, profile) {
             });
           }
           desk(0,-22,74);box('#599293',0,32,-28,47,29,2);paper(0,32,-17,28,15);
+          // An illustrative cove and hill for Muin's project, not a mapped coastline.
+          box('#abd7d7',0,34,-26.7,43,25,.9);
+          box('#33789c',0,34,-26,43,9,.7);
+          tri('#708c58',[-21,41,-25.5],[21,41,-25.5],[-7,55,-25.5]);
+          tri('#43694d',[-4,40,-25.2],[21,40,-25.2],[9,50,-25.2]);
+          for(const x of [-29,29]){
+            taper('#b44635',x,32,-14,3,3.3,7);
+            for(let j=-1;j<=1;j++)beam([x+j,36,-14],[x+j*3,46+j,-14],.6,j?'#e7b54e':'#3d806e');
+          }
           for(const a of [-1,1])local(a*24,32,-23,-a*.52,1,()=>box('#95b5ab',0,0,0,12,29,2));
         }else{
-          desk(0,7,82);paper(0,32,9,25,19);pen(23,32,7);
-          if(school)candle(-28,32,6);
+          desk(0,7,82);pen(23,32,7);
+          if(school){
+            paper(0,32,9,25,19);candle(-28,32,6);
+            box('#895439',0,17,17,72,11,4);
+          }else{
+            folio(0,32,8,'#884733');
+            for(let i=0;i<3;i++)book(-25,32+i*2.9,8,i%2?'#645946':'#48717a');
+          }
           for(const x of [-126,126])for(const z of [-43,25,96]){
             if(school){
               bench(x,z,83,'#986238');box(timber,x,15,z+9,82,13,3);
+              for(const side of [-1,1]){
+                box(timber,x+side*31,0,z,5,13,16);
+                box(brass,x+side*31,21,z+11,1.4,1.4,1);
+              }
             }else{
               desk(x,z,62);bench(x,z+24,36,'#745238');
-              book(x-11,32,z,'#8b3f2c',25,17);
-              for(const d of [-1,1])box(ivory,x-11+d*6,34.8,z,11,.6,16);
+              folio(x-8,32,z,z===25?'#804133':'#355767');
+              box('#68533f',x,15,z+11,51,13,4);
+              box(brass,x,20,z+14,12,1.8,1.5);
+              box('#855234',x,16,z+33,33,17,3);
               box('#e0af48',x+11,32,z,1,1,15);
             }
           }
@@ -5787,6 +6960,11 @@ function pqWorld(canvas, scene, profile) {
         for(const s of [-1,1]){
           for(const z of [-66,45,149])local(s*136,0,z,-s*PI/2,1,()=>{
             bed(0,0);
+            // Folded bed linen and a card on the foot rail.
+            oval(ivory,0,26,-24,14,3,10,9);
+            box('#e1d6bd',0,27,41.5,13,9,1);
+            for(let i=0;i<3;i++)box('#947e5a',0,29+2*i,42.2,9,.6,.4);
+            for(const k of [-1,1])box('#ebe2ce',k*17,17,9,1.1,9,49);
             box(surgery?'#4d647b':'#638982',0,24,9,35,2,48);
             for(const k of [-1,1]){
               for(const j of [-1,1])box(trim,j*16,22,k*40,2,18,2);
@@ -5802,9 +6980,17 @@ function pqWorld(canvas, scene, profile) {
           }
         }
         desk(0,-50,49);paper(-7,32,-44);
+        box(trim,0,7,-50,43,2,21);
+        for(let i=0;i<4;i++)box(i%2?'#d9dfd8':'#adbfb8',-3+i%2,9+3*i,-50,28,2.9,20);
+        for(const x of [-16,-7]){
+          taper('#714e32',x,32,-58,3,3,8);
+          taper('#724d36',x,40,-58,2,2,3);taper('#f3e7ce',x,34,-58,3.1,3.1,4);
+          taper('#40352e',x,43,-58,2.1,2.1,1.5);
+        }
         taper('#e1e5d8',10,32,-51,6,9,6);taper(trim,10,38,-51,8,8,.8);
         if(surgery){
           bench(68,38,21);
+          for(const x of [-75,75])lamplight(x,-87,.23,35);
           for(const x of [-75,75]){
             box(trim,x,54,-113,8,18,6);
             oval('#ffe2a6',x,68,-106,6,8,6,7,2);
@@ -5836,9 +7022,14 @@ function pqWorld(canvas, scene, profile) {
           bench(113*s,54,34,'#80563b');box(timber,s*113,16,45,34,28,4);
           box('#8e4943',s*113,22,48,26,17,4);
         }
+        // Embroidered edges and a sturdy hem on the cloth over the table.
+        for(const x of [-19,3])box('#ecce98',x,12,31.6,1.3,20,.4);
+        for(let j=-4;j<=4;j++)box(ivory,-8+j*3,9,31,1,3,1);
         for(const x of [61,72]){
           under(x,85,7,11);taper('#45322c',x,1,82,4,5,14);
           oval('#573b30',x,4,87,5,4,8);taper(ink,x,15,82,4,4,.6);
+          box('#2d2526',x,1,86,9,1.6,17);
+          for(const y of [8,10,12])box('#b98d5c',x,y,86.8,5,.8,.8);
         }
       }else if(office){
         for(const x of [-168,168])sash(x,68,50,59);
@@ -5853,15 +7044,26 @@ function pqWorld(canvas, scene, profile) {
             oval(brass,57,46,6,3,3,3);
           });
           flat('#504b43',0,.48,-74,82,49);
+          for(let i=0;i<13;i++)flat('#666560',0,.57,-95+i*3.4,77,1.3);
+          // Slush tracked from the queue outside.
+          for(let i=0;i<6;i++)cap('#acb5b1',ring(21-i*4+i%2*8,.67,-91+i*10,3.3,5.4,9));
         }else{
-          cupboard(-12,-90,75);
+          cupboard(0,-90,70);
+          for(const x of [-18,0,18]){
+            box('#626b51',x,75,-89,16,11,20);
+            box('#443b31',x,85,-89,17,2,21);
+            box(ivory,x,78,-78.8,9,4,1);
+          }
           for(const x of [-97,83,116])poster(x,-113,58);
         }
         const deskX=amherst?-106:93;
         local(deskX,0,4,amherst?.23:-.12,1,()=>{
           desk(0,0,103);box(timber,0,1,11,90,27,5);
           for(const x of [-28,0,28])box('#916147',x,5,14,22,19,1.5);
-          paper(-8,32,0,24,18);pen(13,32,-3);book(32,32,0,'#733528');
+          folio(-8,32,0,'#653944');pen(13,32,-3);book(32,32,0,'#733528');
+          box(timber,-34,32,0,17,1,19);
+          for(let i=0;i<2;i++)paper(-34,33+i,1-i,15,15);
+          for(const a of [-1,1])box(timber,-34+8*a,33,0,1.6,5,19);
           book(32,35,0,'#355045');book(32,38,0,'#674f40');
         });
         for(const z of [-17,44,104]){
@@ -5875,17 +7077,30 @@ function pqWorld(canvas, scene, profile) {
         if(church)sash(0,53,42,50);
         if(rally)for(const x of [-54,54,-211,211])poster(x,-114,53);
         if(meeting){
+          lamplight(0,-38,.23,83);
+          for(const x of [-148,148]){
+            box(timber,x,43,-104,30,3,12);
+            candle(x,46,-103);
+          }
           under(0,-47,31,16);
           box(timber,0,0,-47,44,32,22);
           box('#956441',0,32,-47,51,4,28);paper(0,36,-44,22,18);
           for(const s of [-1,1])candle(19*s,36,-45);
           // A copy of the offer lies on a bench in the story.
-          paper(104,17,90,28,18);
+          paper(-113,17,10,28,18);
         }else{
-          desk(0,-37,103);paper(0,32,-37,22,15);paper(31,32,-37,20,17);
-          if(church)paper(-29,32,-34,16,17);
-          if(rally)pen(-21,32,-38);
-          else box('#687e6a',0,14,-22,105,19,2);
+          desk(0,-37,76);paper(0,32,-37,22,15);paper(24,32,-37,20,17);
+          if(church)paper(-24,32,-34,16,17);
+          if(rally){
+            pen(-21,32,-38);
+            for(const side of [-1,1]){
+              for(let i=0;i<9;i++){
+                const x=side*(101+5*i);
+                box(i%2?'#833f39':'#693235',x,26+i*2,-105+i%2*2,5.3,99-i*2,4);
+              }
+            }
+          }
+          else box('#687e6a',0,14,-22,76,19,2);
         }
         if(!meeting){
           flat(rally?'#8f4036':'#37716f',0,.39,102,82,249);
@@ -5893,17 +7108,31 @@ function pqWorld(canvas, scene, profile) {
         }
         for(const s of [-1,1]){
           const c=church?'#89533b':meeting?'#99633c':'#724632';
-          for(let i=0;i<4;i++){
-            const x=s*(meeting?141:133),z=i*41+(church?12:8),w=meeting?119:105;
+          for(let i=0;i<3;i++){
+            const x=s*(meeting?148:142),z=i*70+10,w=meeting?119:105;
             bench(x,z,w,c);
+            if(meeting){
+              for(const j of [-1,1]){
+                box(timber,x+j*43,0,z,7,13,16);
+                box('#614129',x+j*43,2,z,9,3,17);
+              }
+            }
             if(!meeting){
               box(c,x,15,z+9,w,19,4);box(shade(c,1.32),x,33,z+9,w+2,3,5);
-              if(church)for(const d of [-1,1])box(timber,x+d*w*.5,0,z,5,29,23);
+              if(church){
+                for(const d of [-1,1]){
+                  box(timber,x+d*w*.5,0,z,5,29,23);
+                  box(shade(c,1.17),x+d*w*.5,28,z,6,4,25);
+                }
+                box(timber,x,21,z+13,59,5,6);
+                for(const j of [-1,1])box(j===1?'#3c554d':'#66423c',x+j*15,25,z+12,12,8,3);
+              }else{
+                for(let j=-2;j<=2;j++)box(shade(c,.74),x+j*20,16,z+11,1.8,16,1.3);
+              }
             }
           }
         }
       }
-
     }else{
       // Interpreted landscapes. Keep each layout deterministic when revisiting a clue.
       const night=scene==='river', bay=scene==='fishing', rum=scene==='croft',
@@ -5920,6 +7149,28 @@ function pqWorld(canvas, scene, profile) {
         patch(shade(c,.6),x+r*.4,z-r*.3,r*1.4,r,.32);
         oval(c,x,.1,z,r,r*.62,r*.88,6);
         if(winter)oval('#d4dde1',x,r*.43,z,r*.8,r*.29,r*.7,6);
+      }
+      // Rocks that create obstacles are placed explicitly, as are the two
+      // margins of each path. The scattered flecks are no higher than pebbles.
+      function outcrop(x,z,r,c){
+        for(const [dx,dz,k] of [[0,0,1],[-.81,.23,.58],[.72,-.58,.51],[.42,.71,.36]])
+          rock(x+dx*r,z+dz*r,k*r,shade(c,range(.81,1.15)));
+      }
+      function trail(x1,z1,x2,z2,w,tint){
+        const n=Math.ceil(hypot(x1-x2,z1-z2)/w*1.4);
+        for(let j=0;j<=n;j++){
+          const t=j/n,x=mix(x1,x2,t),z=mix(z1,z2,t);
+          patch(shade(tint,range(.91,1.05)),x,z,w*range(.88,1.2),w*.78,.20+j*.001);
+        }
+      }
+      function bundle(x,z,color){
+        patch(shade(color,.56),x+2,z,14,10,.32);
+        oval(color,x,7,z,12,9,9,9);
+        oval(shade(color,1.15),x,14.3,z,5,4,4,7);
+        for(const side of [-1,1]){
+          beam([x,15,z+3],[x+side*6,10,z+8],.73,'#9b754f');
+          beam([x+side*6,10,z+8],[x+side*6,1,z+7],.73,'#9b754f');
+        }
       }
       function tuft(x,z,h,c){
         for(let i=-2;i<=2;i++){
@@ -6030,7 +7281,9 @@ function pqWorld(canvas, scene, profile) {
             const wheel=(r,d)=>circle(16).map(([a,b])=>[a*r,14+b*r,j*18+d]);
             join('#453126',wheel(14,-2),wheel(14,2));
             for(const d of [-2,2])join('#99623d',wheel(14,d),wheel(11.5,d));
-            for(let i=0;i<5;i++)beam(wheel(12,0)[i*2],wheel(12,0)[(i*2+8)%16],1.1);
+            for(let i=0;i<8;i++)beam(wheel(12,0)[i],wheel(12,0)[i+8],.84,'#ad7950');
+            for(let i=0;i<3;i++)for(let k of [-1,1])
+              oval('#45342a',k*24,21+i*6,j*15,.91,.91,.52,5);
             beam([0,14,j*16],[0,14,j*22],3.4,dark);
             beam([-27,16,j*11],[63,9,j*11],1.7);
             for(let i=-1;i<=1;i++)box('#604432',i*24,17,j*13,2,19,2);
@@ -6049,6 +7302,13 @@ function pqWorld(canvas, scene, profile) {
           local(x,0,z,[-.12,.71,-.41,.2,-.55][i],(field?.63:.93)*[.98,.83,1.14,.93,1.02][i],()=>{
             taper('#453733',0,0,0,38,54,17,10,.26);
             box('#6e523c',-31,16,0,25,7,15);
+            taper('#a17d51',0,13,0,51,52,1.75,10,.262);
+            beam([35,13,0],[71,32,0],1.24,'#443226');
+            beam([71,32,0],[26,72,0],.53,'#57473a');
+            beam([-42,19,0],[-26,73,0],.48,'#57473a');
+            // Broken reflections beneath the boats.
+            for(let k=0;k<9;k++)
+              flat(k%2?'#3e5a63':'#405f64',26*sin(k),.21,17+k*3,35+12*cos(k),1.43);
             for(let j=-1;j<=1;j++){
               const h=91-17*abs(j),x=j*26;
               beam([x,12,0],[x,h,0],1.4,dark);
@@ -6068,19 +7328,63 @@ function pqWorld(canvas, scene, profile) {
             });
           }
           cart(-125,39,false);
-          for(let j=0;j<2;j++)for(let i=0;i<4;i++)flat('#997955',-132+i*69, .24,34+j*36+i*14,72,3);
+          bundle(163,-8,'#968760');
+          for(let j=0;j<2;j++){
+            // The cart left curved, parallel tracks in the damp sand.
+            for(let i=0;i<23;i++){
+              const p=(t,d)=>[-124-t*15,.245,19+j*36+t*1.7+.13*t*t+d];
+              quad('#897253',p(i,0),p(i+1,0),p(i+1,3),p(i,3));
+            }
+          }
+          for(let i=0;i<240;i++){
+            const x=range(-384,384),z=-102+sin(.019*x)*9+sin(.056*x)*6+range(-23,1);
+            flat('#c2cec3',x,.37,z,range(2,12),range(.4,1.8));
+          }
+          for(let i=0;i<85;i++){
+            const x=range(-326,284),z=range(-68,125);
+            if(abs(x)<30)continue;
+            patch('#a48260',x,z,range(1,4),range(.4,1.5),.29);
+          }
+          // Low tufts of autumn grass where the dykelands meet the shore.
+          for(let k=0;k<42;k++){
+            const x=(k%2?1:-1)*range(246,355),z=range(-45,180);
+            patch('#82733f',x,z,range(14,31),8,.3);
+            for(let j=0;j<9;j++)tuft(x+range(-17,17),z+range(-4,4),range(6,22),'#8c7134');
+          }
           for(let i=0;i<62;i++)rock(range(-320,320),range(-93,86),range(.7,3.3),'#877562');
         }else{
           steeple(-201,-158,1.18);
+          for(let i=0;i<24;i++){
+            const x=range(257,537);
+            oval(shade('#777643',range(.73,1.22)),x,7,-168,range(13,24),range(8,18),12,7);
+          }
           for(let j=0;j<40;j++){
             const x=-331+j*6;
             taper('#6f5337',x,0,-103,3,3,28,5);
             taper('#c19765',x,28,-103,3,.1,6,5);
           }
           cart(141,12,true);
-          for(let i=0;i<1450;i++){
+          trail(-188,-72,-24,68,15,'#af8049');
+          trail(-24,68,15,225,15,'#b37f43');
+          trail(-24,68,146,76,12,'#bc8848');
+          // Cut sheaves at the edge of the stubble.
+          local(-38,.1,4,-.19,1,()=>{
+            patch('#765336',3,0,17,10);
+            for(let j=-1;j<=1;j++){
+              const x=j*6;
+              taper('#a56b33',x,0,0,6,3.4,16,8);
+              taper('#b57e35',x,16,0,3.5,6,11,8);
+              taper('#704729',x,14,0,4.2,4.2,2,8);
+              for(let k=0;k<9;k++){
+                const a=k*TAU/9;
+                oval('#eec366',x+4*cos(a),27+sin(k*7)*2,4*sin(a),1.4,5,1,5);
+              }
+            }
+          });
+          for(let i=0;i<1390;i++){
             const x=range(-340,340),z=range(-92,149);
-            if(abs(x+56)<20&&z>80)continue;
+            if(abs(x+56)<20&&z>80||abs(x+38)<19&&abs(z-4)<16)continue;
+            if(abs(x+188-(z+72)*1.17)<21||z>50&&z<89&&x>-58&&x<182)continue;
             if(abs(x-52-z*.23)<33||x>89&&z<68)continue;
             const h=range(13,28),c=shade('#d39a3b',range(.74,1.21));
             tri(c,[x-1,0,z],[x+1,0,z],[x+3,h,z]);
@@ -6103,17 +7407,35 @@ function pqWorld(canvas, scene, profile) {
               for(let i=-3;i<=3;i++)beam([i*13,55,0],[i*18,29,35*d],.87,'#ab926b');
             }
             box('#312a24',-14,0,31,15,27,3);box('#352d28',21,13,31,11,10,3);
+            for(let j=0;j<4;j++)box(shade('#694d3b',.9+.11*(j%2)),j*3.2-19,0,32.7,3.04,25.2,1.1);
+            box('#433730',-14,25.1,33,23,3,4);
+            for(let j=-11;j<=11;j++){
+              const a=j*3.6;
+              tri(j%2?'#a18352':'#927341',[a,55.5,0],[a*1.54,29.3,34.8],[a*1.54+3,31,34.8]);
+            }
           });
         }
-        for(let i=0;i<50;i++)rock(range(-247,247),range(-51,80),range(1,5),'#726e5a');
+        for(let i=0;i<50;i++)rock(range(-247,247),range(-51,80),range(.5,2.5),'#726e5a');
+        trail(-107,222,39,52,14,'#8e8356');
+        trail(39,52,159,-28,15,'#928356');
+        // A low run of loose stone, open towards the family.
+        for(let i=0;i<22;i++)for(let j=0;j<2;j++){
+          const x=79+i*12+j*5;
+          oval(shade('#6b7064',range(.77,1.2)),x,3.5+j*6,103+sin(i),7,5.3,5.8,6);
+        }
         figure('afather',-109,38,.25,0,'stand',false,0,1.4);
         figure('amother',0,15,-.2,0,'stand',false,0,1.4);
 
       }else if(winter){
-        for(let i=0;i<24;i++)spruce(-345+i*30,range(-193,-111),range(67,153));
+        for(let i=0;i<24;i++)spruce(-345+i*30,range(-199,-129),range(67,153));
+        outcrop(-104,75,13,'#798490');outcrop(119,134,13,'#798490');
+        for(let i=0;i<116;i++){
+          const x=range(-320,320),z=range(-211,-102);
+          oval(shade('#c6d1d9',range(.84,1.07)),x,.4,z,range(8,28),range(3,13),range(7,18),6);
+        }
         for(const side of [-1,1])for(let i=0;i<6;i++){
-          spruce(side*range(161,264),range(-105,81),range(87,169));
-          rock(side*range(105,181),range(-55,118),range(8,23),'#697783');
+          spruce(side*range(193,272),range(-105,81),range(87,169));
+          rock(side*range(173,205),range(-55,118),range(8,23),'#697783');
         }
         // Overlapping boughs of the settlers' shelter and a blanket doorway.
         local(119,0,-51,-.43,1.22,()=>{
@@ -6124,6 +7446,16 @@ function pqWorld(canvas, scene, profile) {
             beam([0,66,36],[d*54,0,36],2.3,'#614e40');
           }
           beam([0,66,-39],[0,66,40],4,'#d2dde2');
+          for(const side of [-1,1]){
+            // Short evergreen tips around the shelter's blanket door.
+            for(let k=0;k<67;k++){
+              const y=range(4,56),x=range(0,(62-y)*.75);
+              if(x<16&&y<39)continue;
+              tri(shade('#526257',range(.72,1.25)),[x*side,y+6,33],[x*side-3,y-3,35],[x*side+4,y-2,34]);
+            }
+            beam([side*16,0,35],[side*16,39,35],1.7,'#6d5240');
+          }
+          beam([-17,38,35],[17,38,35],2,'#866349');
           for(let i=0;i<6;i++)box(shade('#81554a',.8+.2*(i%2)),i*5-12.5,.3,33,5,36+(i%2),1);
         });
         for(let i=0;i<24;i++){
@@ -6132,18 +7464,54 @@ function pqWorld(canvas, scene, profile) {
           patch('#b3c6d5',x+1,z+1,4,7,.31);
         }
       }else if(summer){
-        for(let i=0;i<15;i++)spruce((i%2?1:-1)*range(155,338),range(-57,66),range(60,122));
-        branches(-166,-19,107);branches(181,-15,91);
+        for(let i=0;i<15;i++)spruce((i%2?1:-1)*range(196,338),range(-57,66),range(60,122));
+        branches(-208,-19,107);branches(212,-15,91);
+        outcrop(-130,91,10,'#85755c');outcrop(115,112,11,'#85755c');
+        // The visible inlet and wooded headlands tie the clearing to the river.
+        for(const side of [-1,1]){
+          patch('#5d6d43',side*346,-249,235,67,.27);
+          for(let i=0;i<24;i++)spruce(side*range(180,417),range(-277,-228),range(39,96),true);
+        }
+        for(let i=0;i<65;i++){
+          const x=range(-146,146),z=range(-153,-85);
+          flat('#adc6ba',x,.37,z,range(3,18),range(.42,1.02));
+        }
+        for(let j=0;j<23;j++){
+          const d=j%2?-1:1;
+          for(let k=0;k<3;k++){
+            const x=d*range(158,237),z=range(-36,138);
+            const f=[x+1,range(7,15),z];
+            tri('#4b642e',[x-.65,0,z],[x+.65,0,z],f);
+            oval(k%2?'#ebc668':'#dedbc3',...f,1.41,1,1.3,5);
+          }
+        }
         patch('#929858',0,31,145,78,.2);
         patch('#9b995d',0,31,123,64,.21);
         for(let i=0;i<100;i++){
           const a=i*.06283,x=sin(a)*151,z=31+cos(a)*82;
           if(abs(x+56)<19&&abs(z-110)<20)continue;
           tuft(x,z,range(4,13),'#798440');
-          if(i%5===0&&abs(x*1.12+56)>22)rock(x*1.12,z,range(3,10),'#807b68');
+          if(i%5===0&&abs(x)>140)rock(x*1.12,z,range(3,6),'#807b68');
         }
       }else if(night){
         steeple(-123,-305,1.04);
+        // The banks narrow irregularly. Leave the central waterway open for wading.
+        outcrop(-92,-42,13,'#475464');outcrop(86,75,12,'#515668');
+        outcrop(-103,118,10,'#3b5355');
+        for(const [x,z] of [[-92,-42],[86,75],[-103,118]]){
+          for(let i=0;i<20;i++){
+            const a=TAU*i/20,point=(t,r)=>[x+cos(t)*r,.28,z+sin(t)*r*.83];
+            tri('#697e84',point(a,20),point(a,21),point(a+.27,20));
+          }
+        }
+        for(let i=0;i<65;i++){
+          const x=range(-192,-71);
+          flat(i%4?'#6e4632':'#c28647',x,.23,range(-236,-165),range(3,13),range(.38,1.11),2);
+        }
+        for(let i=0;i<85;i++){
+          const x=range(-353,402),z=range(-282,-254);
+          tuft(x,z,range(6,17),'#15261e');
+        }
         for(let i=0;i<19;i++)oval('#ffba55',range(-213,-56),range(4,10),-273,1.7,2.3,1,5,2);
         for(let i=0;i<95;i++){
           const x=range(-637,637),y=range(93,291);
@@ -6151,11 +7519,19 @@ function pqWorld(canvas, scene, profile) {
         }
         for(let d of [-1,1]){
           for(let i=0;i<110;i++){
-            const x=d*range(125,268),z=range(-80,142);
+            const x=d*range(165,277),z=range(-129,167);
             patch('#1d3030',x,z,36,18,.28);
             tuft(x,z,range(13,41),'#3d5037');
           }
-          for(let i=0;i<18;i++)rock(d*range(98,173),range(-41,119),range(4,19),'#384552');
+          for(let i=0;i<18;i++)rock(d*range(144,193),range(-126,155),range(4,19),'#384552');
+        }
+        // Slender paired leaves between the bank stones.
+        for(let j=0;j<114;j++){
+          const x=(j%2?1:-1)*range(143,242),z=range(-146,133),h=range(12,41);
+          const lean=range(-6,6);
+          beam([x,0,z],[x+lean,h,z],.48,'#4e5943');
+          for(const d of [-1,1])
+            tri('#48604f',[x,h*.27,z],[x+lean*d*2,h*.9,z+.27],[x+lean+1,h*.39,z+.52]);
         }
         // Warm, broken torchlight on the water, seen from the wader's position.
         for(let i=0;i<157;i++){
@@ -6208,9 +7584,14 @@ function pqWorld(canvas, scene, profile) {
             tri('#e9be5d',[-31+4*sin(a),37+4*cos(a),39.5],[-31+1.7*sin(a+1.88),37+1.7*cos(a+1.88),39.5],[-31+1.7*sin(a-1.88),37+1.7*cos(a-1.88),39.5],2);
           }
         });
+        // Broken reflections of the pilings under the wharf.
+        for(let i=0;i<160;i++){
+          const x=range(106,278),z=range(70,134);
+          flat(shade('#3f4a51',range(.82,1.17)),x,.24,z,range(3,16),range(.4,1.6));
+        }
         for(let i=0;i<85;i++)flat('#d39b71',range(-170,-66),.22,range(-178,130),range(2,34),range(.35,1.1));
         // Near gunwale, low thwart, and wooden slat trap.
-        const rim=d=>[[-196,30,88],[-139,19,88+d*46],[60,17,88+d*49],[115,29,88+d*19]];
+        const rim=d=>[[-196,30,88],[-139,19,88+d*46],[68,17,88+d*50],[115,29,88+d*19]];
         const base=p=>[p[0]*.95,0,88+(p[2]-88)*.77];
         for(const d of [-1,1]){
           const side=rim(d);
@@ -6224,9 +7605,24 @@ function pqWorld(canvas, scene, profile) {
         quad('#825538',base(starboard[3]),base(port[3]),port[3],starboard[3]);
         const sole=p=>[p[0]*.964,5,88+(p[2]-88)*.84];
         cap('#674e3e',port.concat(starboard.slice(1).reverse()).map(sole));
-        box('#a5805a',-32,12,90,21,3,87);
-        box('#8e6c54',49,12,90,19,3,87);
-        local(-99,5.1,83,.31,1,()=>{
+        // The open boards between the trap and aft thwart form the walking area.
+        for(let i=-4;i<=4;i++){
+          const l=-171+abs(i)*9,r=103-abs(i)*11;
+          flat(shade('#987553',i%2?.92:.98),(l+r)/2,5.06,88+i*8,r-l,7.7);
+        }
+        box('#a5805a',-143,13,88,13,3,58);
+        box('#8e6c54',81,14,88,15,3,63);
+        for(let d of [-1,1])for(let i=-3;i<=3;i++){
+          const x=i*28-34;
+          beam([x,5,88+d*38],[x,18,88+d*46],1.6,'#705441');
+          oval('#594736',x,19,88+d*47,1.24,1.1,1.24,6);
+        }
+        // A small coil of working line resting on the aft seat.
+        for(let i=0;i<51;i++){
+          const coil=t=>[81+5.9*cos(.56*t),18+t*.079,86+11*sin(.56*t)];
+          beam(coil(i),coil(i+1),.74,'#b79968');
+        }
+        local(-115,5.1,85,.09,.92,()=>{
           for(let i=0;i<=12;i++){
             const a=PI*i/12,y=sin(a)*16,z=cos(a)*17;
             box('#b09a70',0,y,z,44,1.7,1.9);
@@ -6255,8 +7651,14 @@ function pqWorld(canvas, scene, profile) {
             box('#473936',-31,0,47,29,48,5);
           });
         }
+        // Bundled goods at the outside of the stalls leave a broad, clear aisle.
+        bundle(-172,66,'#c2b090');bundle(175,66,'#81918d');
+        for(const x of [-211,211]){
+          for(let y=3;y<65;y+=7)box('#5d4436',x,y,-112,50,5,1);
+          box('#372d2a',x,59,-110,60,4,7);
+        }
         for(let i=-1;i<=1;i++){
-          local(i*132,0,8,i*-.05,1,()=>{
+          local(i*132,0,3,i*-.05,1,()=>{
             patch('#483e37',14,-25,74,49);
             desk(0,12,113);
             for(const d of [-1,1]){
@@ -6272,6 +7674,10 @@ function pqWorld(canvas, scene, profile) {
             }
             for(const d of [-36,-10,21,42]){
               const r=range(7,12);basket(d,32,13,r);
+              if(d===-10){
+                taper('#714d32',d,40.3,13,r+.66,r+.78,1,12);
+                taper('#cdab77',d,41.3,13,r,r*.92,1.6,12);
+              }
               if(d!==-10)for(let k=0;k<10;k++){
                 const pt=a=>[d+cos(a)*r,40+sin(a)*r,13];
                 beam(pt(k*PI/10),pt((k+1)*PI/10),.75,'#8b6437');
@@ -6284,7 +7690,7 @@ function pqWorld(canvas, scene, profile) {
         for(let i=0;i<15;i++)branches(-500+66*i,-249,range(45,79));
         for(const x of [-246,-137,339])branches(x,-89,range(84,146));
         for(let i=0;i<55;i++)patch('#b4b5aa',range(-240,240),range(-86,138),range(8,32),range(4,14),.19);
-        local(104,0,-145,-.23,1.19,()=>{
+        local(104,0,-154,-.23,1.19,()=>{
           patch('#544640',0,35,174,47);
           box('#746e62',0,0,0,306,84,95);
           for(let j=0;j<11;j++)for(let i=0;i<14;i++){
@@ -6303,32 +7709,70 @@ function pqWorld(canvas, scene, profile) {
             for(let i=0;i<6;i++)box(shade('#715742',range(.81,1.18)),-14+d*(36+i*5),0,54,4.8,61,3);
           }
         });
-        patch('#564d40',12,12,154,21,.2);
-        for(let j=0;j<3;j++)for(let i=0;i<15;i++)
-          box(shade('#999083',range(.74,1.19)),-136+i*19+j%2*7,j*7,22,18.5,6.8,18);
-        for(let i=0;i<35;i++)rock(range(-240,240),range(-14,85),range(1,4),'#8e8171');
+        // The hedgerow beyond the yard is a muted winter silhouette.
+        for(let k=0;k<74;k++){
+          const x=-438+k*7;
+          oval(shade('#605944',range(.75,1.02)),x,6,-228,range(6,12),range(8,23),8,6);
+        }
+        // Two runs of wall flanking a muddy path to the open barn doors.
+        for(let x of [-81,100]){
+          patch('#564d40',x,16,x<0?67:46,16,.23);
+          const stones=x<0?7:5, first=x-(stones-1)*8;
+          for(let j=0;j<3;j++)for(let i=0;i<stones;i++)
+            box(shade('#999083',range(.74,1.19)),first+i*16+j%2*2,j*7,22,15.7,6.8,18);
+          for(let i=0;i<stones;i++)box('#aba399',first+i*16,21,22,15.7,1.6,20);
+        }
+        trail(-30,164,-49,237,19,'#695844');trail(-30,164,20,20,19,'#695844');trail(20,20,69,-104,19,'#6f5e4c');
+        for(let i=0;i<36;i++){
+          const x=-38+i*3.3+4*(i%2),z=153-i*7;
+          patch('#4e4437',x,z,2,4,.27);
+        }
+        for(let i=0;i<16;i++){
+          const x=-240+i*31;
+          patch('#5c584c',x,-160,34,16,.19);
+          for(let j=0;j<3;j++)
+            tuft(x+j*3,-160,12,'#725535');
+        }
+        for(let i=0;i<35;i++)rock(range(-240,240),range(-14,85),range(.5,2.1),'#8e8171');
       }
-
     }
     // World units match the original Angus cast. Keep the eye line consistent across ages.
-    const baseY=night?-10:dawn?5:.24;
+    const baseY=night?-10:dawn?5:inside?.76:.43;
     const scale=1.18*1.42*profile.h/39;
-    local(0,baseY,0,0,1,()=>figure('speaker',-56,110,.26,0,'stand',false,0,1.42));
+    avatar=true;
+    figure('speaker',0,0,0,0,'stand',false,0,1.42);
+    avatar=false;
+    gl.uniform1f(U.ground,baseY);
+    const stride=profile.kind==='long'?.48:profile.kind==='skirt'?.78:1;
     gl.uniform3fv(U.neckPivot,neckPivot);gl.uniform3fv(U.elbowPivot,elbowPivot);
     upload(fixed,gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
     gl.uniform3fv(U.skyLow,rgb(low));gl.uniform3fv(U.skyHigh,rgb(high));gl.uniform3fv(U.lightColor,inside?[1.06,1.02,.96]:night?[.85,.95,1.14]:dawn?[.93,.96,1.07]:snowy?[.93,1.03,1.12]:[1.12,1.07,.95]);gl.uniform1f(U.indoor,Number(inside));
-    return {turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},paint(closeUp=0,gesture=0){
+    return {turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
+      const u=(x-320)/focal,v=(180-y)/focal;
+      const ray=right.map((k,i)=>k*u+up[i]*v-back[i]);
+      if(ray[1]>=-.02)return null;
+      const step=(max(0,baseY)-eye[1])/ray[1];
+      return [eye[0]+step*ray[0],eye[2]+step*ray[2]];
+    },paint(closeUp=0,gesture=0,player=null){
       // Fixed aspect, bounded pixel count and event-driven redraws.
-      const target=Math.min(960,Math.max(480,Math.round((canvas.clientWidth||640)*Math.min(window.devicePixelRatio||1,1.35))));
+      const target=Math.min(player?720:960,Math.max(480,Math.round((canvas.clientWidth||640)*Math.min(window.devicePixelRatio||1,1.35))));
       if(canvas.width!==target){canvas.width=target;canvas.height=Math.round(target*9/16);}
       const d=closeUp;
-      camera(-56*d,mix(36,baseY+31*scale,d),mix(-5,110,d),mix(324,66,d),mix(angle,.14,d),mix(.16,.055,d),mix(395,466,d));
+      if(player)camera(player.x,25+baseY*.6,player.z,172,0,.46,352);
+      else camera(-56*d,mix(36,baseY+31*scale,d),mix(-5,110,d),mix(324,66,d),mix(angle,.14,d),mix(.16,.055,d),mix(395,466,d));
+      gl.uniform3fv(U.actor,player?[player.x,player.z,player.yaw]:[-56,110,.26]);
+      const active=player&&player.moving;
+      gl.uniform3fv(U.gait,[active?sin(player.phase)*stride:0,active?cos(player.phase)*stride:0,scale]);
       gl.uniform1f(U.gesture,gesture);
       gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.55,.64,.62,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       for(const [key,val] of Object.entries({eye,right,up,back}))gl.uniform3fv(U[key],val);
       gl.uniform1f(U.focal,focal);
       gl.disable(gl.DEPTH_TEST);gl.uniform1f(U.skyPass,1);draw(sky);
       gl.enable(gl.DEPTH_TEST);gl.uniform1f(U.skyPass,0);draw(fixed);
+      if(player)return player.stops.map(([x,z])=>{
+        const p=[x,max(0,baseY)+3,z];
+        return -dot(sub(p,eye),back)>36?project(p):null;
+      });
       return anchors.map(project);
     },dispose};
   }catch(e){dispose();throw e;}
