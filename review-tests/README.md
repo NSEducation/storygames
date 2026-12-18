@@ -1,5 +1,3 @@
-# Storygames browser QA — review 3 only
+# Storygames browser checks
 
-This branch combines the five draft quest pages for integration testing; it is not a merge candidate. No live site deployment or publication is configured. The workflow uses GitHub's hosted Chromium runner, does not sign in as a student, blocks external requests, and stores test screenshots and JSON results as temporary workflow artifacts. Direct scene setup is used to reach all 20 quest scenes, after which real browser input drives interaction. Browser, screen reader, and physical device checks remain outstanding until successful test evidence is available. The five individual draft PRs remain the source of review changes.
-
-To review the test summary, open Actions → Review 3 browser QA (no deployment) and select the run for this branch. A failed check is not a release approval.
+This branch combines the five draft quest pages for testing only. Do not merge or publish it. The hosted Chrome job serves the games on loopback, blocks external requests and saves screenshots and results as temporary artifacts. Tests use direct scene entry followed by browser interactions at 1366 × 768 and 390 × 844. The checks include the title, an opening story, one ending and map per game, all quest interviews, evidence, camera controls, story navigation, a reload, loss of 3D and one adventure per game. They do not reproduce physical Chromebook performance or replace classroom, accessibility, historical or community review.

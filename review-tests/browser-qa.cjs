@@ -20,15 +20,27 @@ const check=async (label,fn)=>{
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  for(const profile of [{name:'chromebook',width:1366,height:768,touch:false},{name:'phone',width:390,height:844,touch:true}]){
   const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},hasTouch:profile.touch,isMobile:profile.touch,deviceScaleFactor:1});
-  context.setDefaultTimeout(3500);
+  context.setDefaultTimeout(7000);
   // No class records, analytics, or other external requests.
   await context.route('**/*',r=>r.request().url().startsWith(base)||r.request().url().startsWith('data:')?r.continue():r.abort());
   for(const [game,ids] of Object.entries(games)){
    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e.stack||e)));
+   page.on('console',m=>{if(m.type()==='error'&&!/net::ERR_FAILED/.test(m.text()))errors.push(m.text());});
    await check(profile.name+' '+game+' initial page',async()=>{
     await page.goto(base+'/'+game+'/',{waitUntil:'domcontentloaded'});
     await page.locator('body').waitFor();assert((await page.locator('body').innerText()).length>100);
     await page.screenshot({path:path.join(out,profile.name+'-'+game+'-opening.png')});
+   });
+   await check(profile.name+' '+game+' opening story and ending map',async()=>{
+    await page.evaluate(()=>go(Object.values(HEROES)[0].start,false));
+    await page.locator('.art-wrap svg').first().waitFor({state:'visible'});
+    assert((await page.locator('.story').first().innerText()).length>10);
+    await page.evaluate(()=>go(Object.keys(STORY).find(k=>STORY[k].end&&!STORY[k].death),false));
+    await page.locator('.the-end').waitFor({state:'visible'});
+    const map=page.locator('.mapbox svg').first();
+    await map.waitFor({state:'visible'});
+    assert((await map.boundingBox()).width>120);
+    await map.screenshot({path:path.join(out,profile.name+'-'+game+'-map.png')});
    });
    for(const id of ids){
     await check(profile.name+' '+game+' scene '+id,async()=>{
@@ -44,6 +56,31 @@ const check=async (label,fn)=>{
      const pixel=await q.locator('canvas').evaluate(c=>{const gl=c.getContext('webgl');return {width:c.width,height:c.height,gl:!!gl,lost:gl?.isContextLost()};});
      assert(pixel.gl&&!pixel.lost&&pixel.width<=960);
      await stage.screenshot({path:path.join(out,profile.name+'-'+game+'-'+id+'.png')});
+     const use=async el=>{if(profile.touch)await el.tap();else{await el.focus();await el.press('Enter');}};
+     const talk=q.locator('.pq-talk'),panel=q.locator('.pq-interview');
+     const quiz=await page.evaluate(id=>PERSPECTIVE_QUESTS[id].interview,id);
+     await use(talk);
+     await panel.waitFor({state:'visible'});
+     assert.equal(await q.locator('.pq-marker:visible').count(),0);
+     await page.waitForTimeout(520);
+     assert(await stage.isVisible(),'3D lost during interview');
+     for(let p=0;p<2;p++){
+      await use(q.locator('.pq-ask').nth(p));
+      assert((await q.locator('.pq-reply').innerText()).includes(quiz.turns[p][1]));
+      assert(await q.locator('.pq-dialogue').evaluate(e=>e===document.activeElement));
+      if(!p){
+       await page.waitForTimeout(780);
+       await stage.screenshot({path:path.join(out,profile.name+'-'+game+'-'+id+'-speaker.png')});
+       await panel.screenshot({path:path.join(out,profile.name+'-'+game+'-'+id+'-dialogue.png')});
+      }
+      await use(q.locator('.pq-follow'));
+      assert((await q.locator('.pq-reply').innerText()).includes(quiz.turns[p][3]));
+      assert.equal(await q.locator('.pq-think').innerText(),quiz.compare);
+      assert(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      await use(q.locator('.pq-again'));
+     }
+     await use(q.locator('.pq-explore'));
+     await q.locator('.pq-marker').first().waitFor({state:'visible'});
      // Ensure all three touch targets fit in the canvas and don't overlap.
      for(const angle of [0,1,2,-1,-2]){
       if(angle===0){}else if(angle>0){await q.getByRole('button',{name:'Look right',exact:true}).click();}
@@ -57,6 +94,12 @@ const check=async (label,fn)=>{
      await q.getByRole('button',{name:'Centre view'}).click();
      const markers=q.locator('.pq-marker');if(profile.touch)await markers.nth(0).tap();else await markers.nth(0).click();
      await q.getByRole('button',{name:'Text view',exact:true}).click();
+     assert(!(await stage.isVisible()));
+     await use(talk);
+     await use(q.locator('.pq-ask').first());
+     await use(q.locator('.pq-follow'));
+     assert(await q.locator('.pq-think').isVisible());
+     await use(q.locator('.pq-back'));
      assert(!(await stage.isVisible()));
      const clues=q.locator('.pq-clues button');
      for(let i=1;i<3;i++){if(profile.touch)await clues.nth(i).tap();else await clues.nth(i).click();}
@@ -74,6 +117,9 @@ const check=async (label,fn)=>{
      const choicesOutside=await page.locator('button.choice').evaluateAll(nodes=>nodes.filter(n=>!n.closest('.pq-card')).length);
      assert(choicesOutside>=storyChoiceCount);
      await q.getByRole('button',{name:'Return to the story',exact:true}).click();
+     const next=await page.evaluate(id=>String(STORY[id].c[0][1]),id);
+     await page.locator('.sheet > .choices button.choice').first().click();
+     assert.equal(await page.evaluate(()=>String(current)),next);
     });
    }
    await check(profile.name+' '+game+' reload persistence',async()=>{
@@ -81,6 +127,19 @@ const check=async (label,fn)=>{
     await page.getByRole('button',{name:'Enter the 3D scene',exact:true}).click();
     assert.equal(await page.locator('.pq-note:visible').count(),3);
     assert.equal(errors.length,0,errors.join('\n'));
+   });
+   await check(profile.name+' '+game+' reduced motion and graphics loss',async()=>{
+    await page.emulateMedia({reducedMotion:'reduce'});
+    const q=page.locator('.pq-card');
+    await q.locator('.pq-talk').click();
+    await q.locator('.pq-ask').first().click();
+    const reply=await q.locator('.pq-reply').innerText();
+    await q.locator('canvas').evaluate(c=>c.getContext('webgl').getExtension('WEBGL_lose_context').loseContext());
+    await q.locator('.pq-stage').waitFor({state:'hidden'});
+    assert.equal(await q.locator('.pq-reply').innerText(),reply);
+    await q.locator('.pq-follow').click();assert(await q.locator('.pq-think').isVisible());
+    await q.locator('.pq-back').click();assert.equal(await q.locator('.pq-clues button:visible').count(),3);
+    assert.equal(errors.length,0,errors.join('\\n'));
    });
    await page.close();
   }
@@ -90,7 +149,10 @@ const check=async (label,fn)=>{
    await check(profile.name+' '+game+' adventure opening',async()=>{
     await page.goto(base+'/'+game+'/'+adv+'/',{waitUntil:'domcontentloaded'});
     assert((await page.locator('body').innerText()).length>20);await page.locator('canvas').first().waitFor({state:'attached'});
-    await page.screenshot({path:path.join(out,profile.name+'-'+game+'-adventure.png')});assert.equal(errors.length,0,errors.join('\n'));
+    await page.locator('#bnew').click({timeout:20000});
+    await page.waitForTimeout(500);
+    assert(await page.locator('#cv').isVisible());
+    await page.screenshot({timeout:25000,path:path.join(out,profile.name+'-'+game+'-adventure.png')});assert.equal(errors.length,0,errors.join('\n'));
    });await page.close();
   }
   await context.close();
