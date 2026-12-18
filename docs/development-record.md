@@ -1,6 +1,6 @@
 # Storygames development record
 
-**18 December 2026** · Game content verified against [`main` at 04f94426](https://github.com/NSEducation/storygames/tree/04f9442666234fcbcb8463dbd98c49e2d28aaee5) · [Later changes](https://github.com/NSEducation/storygames/compare/04f9442666234fcbcb8463dbd98c49e2d28aaee5...main) · [Open pull requests](https://github.com/NSEducation/storygames/pulls)
+**18 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [preceding release](https://github.com/NSEducation/storygames/tree/9ed0d5d).
 
 [Site inventory](#site-inventory) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
@@ -10,68 +10,68 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 ## Site inventory
 
-[Home](https://nseducation.github.io/storygames/) · [Teacher guide](https://nseducation.github.io/storygames/teachers/) · [Quest selector](https://nseducation.github.io/storygames/quest-preview/) · [Art](https://nseducation.github.io/storygames/teachers/#art) · [Recipes](https://nseducation.github.io/storygames/teachers/#recipes) · [Handouts](https://nseducation.github.io/storygames/teachers/#handouts)
+[Home](https://nseducation.github.io/storygames/) · [Teacher guide](https://nseducation.github.io/storygames/teachers/) · [Art](https://nseducation.github.io/storygames/teachers/#art) · [Recipes](https://nseducation.github.io/storygames/teachers/#recipes) · [Handouts](https://nseducation.github.io/storygames/teachers/#handouts)
 
-| Game | Roles | Passages | Ending passages | Quests | Clips | Art | Recipes |
+| Game | Roles | Passages | Ending passages | 3D scenes | Passages with sound | Art | Recipes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [The Words We Carry](https://nseducation.github.io/storygames/words-we-carry/) | 5 | 292 | 75 | 5 | 23 | 20 | 4 |
-| [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/) | 4 | 454 | 89 | 4 | 12 | 24 | 18 |
-| [The Milling Table](https://nseducation.github.io/storygames/milling-table/) | 3 | 117 | 20 | 4 | 22 | 15 | 2 |
-| [What the Box Remembers](https://nseducation.github.io/storygames/what-the-box-remembers/) | 3 | 145 | 48 | 3 | 15 | 24 | 9 |
-| [World War One](https://nseducation.github.io/storygames/world-war-one/) | 4 | 200 | 26 | 4 | 38 | 12 | 6 |
-| **Total** | **19** | **1,208** | **258** | **20** | **110** | **95** | **39** |
+| [The Words We Carry](https://nseducation.github.io/storygames/words-we-carry/) | 5 | 292 | 75 | 10 | 60 | 20 | 4 |
+| [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/) | 4 | 454 | 89 | 8 | 25 | 24 | 18 |
+| [The Milling Table](https://nseducation.github.io/storygames/milling-table/) | 3 | 117 | 20 | 7 | 33 | 15 | 2 |
+| [What the Box Remembers](https://nseducation.github.io/storygames/what-the-box-remembers/) | 3 | 145 | 48 | 6 | 20 | 24 | 9 |
+| [World War One](https://nseducation.github.io/storygames/world-war-one/) | 4 | 200 | 26 | 8 | 26 | 12 | 6 |
+| **Total** | **19** | **1,208** | **258** | **39** | **164** | **95** | **39** |
 
-Each of the 19 roles has one adventure prototype. Angus has two embedded quests. Ending passages are included in the passage count. Clips count embedded entries per game, including shared copies. The teacher guide also provides five paired discussions and eight handout links.
+Each role has one object walk and one perspective quest. Angus also has a second perspective quest. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
 
 ## Storyline links
 
-Use the first column to open a character’s introduction. The numbers are passage IDs within that game. The preview links go directly to the activity for review. To check saved progress, enter the quest from the story itself.
+The first column opens the character’s story. Select the character, read the passage and use **Walk through the scene** when it appears. Students can also keep reading. Story choices determine which passages they reach. The numbers in each row are local to that game.
 
 ### The Words We Carry
 
-| Storyline | Opens at | Optional quest preview | Adventure prototype |
+| Storyline | Opens at | New object walk | Perspective quest |
 | --- | ---: | --- | --- |
-| [Chickadee](https://nseducation.github.io/storygames/words-we-carry/#character=chickadee) | 701 | [721 · Listening at the council](https://nseducation.github.io/storygames/quest-preview/#words-we-carry/721) | [Chickadee’s adventure](https://nseducation.github.io/storygames/words-we-carry/chickadee-adventure/) |
-| [Lizzie](https://nseducation.github.io/storygames/words-we-carry/#character=lizzie) | 1 | [7 · The price of a basket](https://nseducation.github.io/storygames/quest-preview/#words-we-carry/7) | [Lizzie’s adventure](https://nseducation.github.io/storygames/words-we-carry/adventure/) |
-| [Frank](https://nseducation.github.io/storygames/words-we-carry/#character=frank) | 900 | [922 · A language heard differently](https://nseducation.github.io/storygames/quest-preview/#words-we-carry/922) | [Frank’s adventure](https://nseducation.github.io/storygames/words-we-carry/frank-adventure/) |
-| [Theresa](https://nseducation.github.io/storygames/words-we-carry/#character=theresa) | 201 | [220 · Who tells the history?](https://nseducation.github.io/storygames/quest-preview/#words-we-carry/220) | [Theresa’s adventure](https://nseducation.github.io/storygames/words-we-carry/theresa-adventure/) |
-| [Muin](https://nseducation.github.io/storygames/words-we-carry/#character=muin) | 501 | [513 · An invitation or a responsibility?](https://nseducation.github.io/storygames/quest-preview/#words-we-carry/513) | [Muin’s adventure](https://nseducation.github.io/storygames/words-we-carry/muin-adventure/) |
+| [Chickadee](https://nseducation.github.io/storygames/words-we-carry/#character=chickadee) | 701  | 701 · When does winter end? | 721 · Listening at the council |
+| [Lizzie](https://nseducation.github.io/storygames/words-we-carry/#character=lizzie) | 1  | 1 · Who could use Lizzie’s help? | 7 · The price of a basket |
+| [Frank](https://nseducation.github.io/storygames/words-we-carry/#character=frank) | 900  | 900 · How does Frank earn a living? | 922 · A language heard differently |
+| [Theresa](https://nseducation.github.io/storygames/words-we-carry/#character=theresa) | 201  | 201 · Who saw it first? | 220 · Who tells the history? |
+| [Muin](https://nseducation.github.io/storygames/words-we-carry/#character=muin) | 501  | 501 · What does Muin mean? | 513 · An invitation or a responsibility? |
 
 ### The Day the Soldiers Came
 
-| Storyline | Opens at | Optional quest preview | Adventure prototype |
+| Storyline | Opens at | New object walk | Perspective quest |
 | --- | ---: | --- | --- |
-| [Anne](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=anne) | 1 | [5 · What can Anne know?](https://nseducation.github.io/storygames/quest-preview/#day-the-soldiers-came/5) | [Anne’s adventure](https://nseducation.github.io/storygames/day-the-soldiers-came/anne-adventure/) |
-| [Pierre](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=pierre) | 201 | [201 · A notice and a family’s questions](https://nseducation.github.io/storygames/quest-preview/#day-the-soldiers-came/201) | [Pierre’s adventure](https://nseducation.github.io/storygames/day-the-soldiers-came/pierre-adventure/) |
-| [Muin](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=qalipu) | 501 | [501 · Two communities, connected histories](https://nseducation.github.io/storygames/quest-preview/#day-the-soldiers-came/501) | [Muin’s adventure](https://nseducation.github.io/storygames/day-the-soldiers-came/muin-adventure/) |
-| [Émile](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=emile) | 701 | [701 · What a recruiting poster cannot tell you](https://nseducation.github.io/storygames/quest-preview/#day-the-soldiers-came/701) | [Émile’s adventure](https://nseducation.github.io/storygames/day-the-soldiers-came/emile-adventure/) |
+| [Anne](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=anne) | 1  | 1 · What keeps Anne inside? | 5 · What can Anne know? |
+| [Pierre](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=pierre) | 201  | 204 · What does Pierre notice at high tide? | 201 · A notice and a family’s questions |
+| [Muin](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=qalipu) | 501  | 502 · What can Muin see from the trees? | 501 · Two communities, connected histories |
+| [Émile](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=emile) | 701  | 703 · Why keep the snowshoes? | 701 · What a recruiting poster cannot tell you |
 
 ### The Milling Table
 
-| Storyline | Opens at | Optional quest preview | Adventure prototype |
+| Storyline | Opens at | New object walk | Perspective quest |
 | --- | ---: | --- | --- |
-| [Kirsty](https://nseducation.github.io/storygames/milling-table/#character=kirsty) | 1 | [24 · Whose doorway?](https://nseducation.github.io/storygames/quest-preview/#milling-table/24) | [Kirsty’s adventure](https://nseducation.github.io/storygames/milling-table/kirsty-adventure/) |
-| [Angus](https://nseducation.github.io/storygames/milling-table/#character=angus) | 201 | [201 · One island, different stakes](https://nseducation.github.io/storygames/quest-preview/#milling-table/201) · [224 · Whose voice is missing?](https://nseducation.github.io/storygames/quest-preview/#milling-table/224) | [Angus’s adventure](https://nseducation.github.io/storygames/milling-table/angus-adventure/) |
-| [Mary](https://nseducation.github.io/storygames/milling-table/#character=mary) | 501 | [522 · Words that make a ward feel like home](https://nseducation.github.io/storygames/quest-preview/#milling-table/522) | [Mary’s adventure](https://nseducation.github.io/storygames/milling-table/mary-adventure/) |
+| [Kirsty](https://nseducation.github.io/storygames/milling-table/#character=kirsty) | 1  | 1 · A week before sailing | 24 · Whose doorway? |
+| [Angus](https://nseducation.github.io/storygames/milling-table/#character=angus) | 201  | 205 · What can a family carry? | 201 · One island, different stakes / 224 · Whose voice is missing? |
+| [Mary](https://nseducation.github.io/storygames/milling-table/#character=mary) | 501  | 501 · Where can Mary help? | 522 · Words that make a ward feel like home |
 
 ### What the Box Remembers
 
-| Storyline | Opens at | Optional quest preview | Adventure prototype |
+| Storyline | Opens at | New object walk | Perspective quest |
 | --- | ---: | --- | --- |
-| [Sam](https://nseducation.github.io/storygames/what-the-box-remembers/#character=sam) | 1 | [34 · A promise and a choice](https://nseducation.github.io/storygames/quest-preview/#what-the-box-remembers/34) | [Sam’s adventure](https://nseducation.github.io/storygames/what-the-box-remembers/sam-adventure/) |
-| [Isaac](https://nseducation.github.io/storygames/what-the-box-remembers/#character=isaac) | 201 | [201 · Who gets to serve?](https://nseducation.github.io/storygames/quest-preview/#what-the-box-remembers/201) | [Isaac’s adventure](https://nseducation.github.io/storygames/what-the-box-remembers/isaac-adventure/) |
-| [Ruth](https://nseducation.github.io/storygames/what-the-box-remembers/#character=ruth) | 501 | [509 · A community and a city plan](https://nseducation.github.io/storygames/quest-preview/#what-the-box-remembers/509) | [Ruth’s adventure](https://nseducation.github.io/storygames/what-the-box-remembers/ruth-adventure/) |
+| [Sam](https://nseducation.github.io/storygames/what-the-box-remembers/#character=sam) | 1  | 1 · Who gets to leave? | 34 · A promise and a choice |
+| [Isaac](https://nseducation.github.io/storygames/what-the-box-remembers/#character=isaac) | 201  | 205 · On the dock or on deck? | 201 · Who gets to serve? |
+| [Ruth](https://nseducation.github.io/storygames/what-the-box-remembers/#character=ruth) | 501  | 501 · Morning at the Basin | 509 · A community and a city plan |
 
 ### World War One
 
-| Storyline | Opens at | Optional quest preview | Adventure prototype |
+| Storyline | Opens at | New object walk | Perspective quest |
 | --- | ---: | --- | --- |
-| [Vimy Ridge](https://nseducation.github.io/storygames/world-war-one/#character=vimy) | 1 | [3 · What persuades someone?](https://nseducation.github.io/storygames/quest-preview/#world-war-one/3) | [Vimy Ridge](https://nseducation.github.io/storygames/world-war-one/vimy-adventure/) |
-| [The Somme](https://nseducation.github.io/storygames/world-war-one/#character=somme) | 201 | [205 · Different reasons to join](https://nseducation.github.io/storygames/quest-preview/#world-war-one/205) | [Somme](https://nseducation.github.io/storygames/world-war-one/somme-adventure/) |
-| [The Nursing Sister](https://nseducation.github.io/storygames/world-war-one/#character=nurse) | 301 | [313 · Care and uncertainty](https://nseducation.github.io/storygames/quest-preview/#world-war-one/313) | [Nursing Sister](https://nseducation.github.io/storygames/world-war-one/nurse-adventure/) |
-| [The Home Front](https://nseducation.github.io/storygames/world-war-one/#character=home) | 401 | [407 · Work, money and judgement](https://nseducation.github.io/storygames/quest-preview/#world-war-one/407) | [Home Front](https://nseducation.github.io/storygames/world-war-one/home-adventure/) |
+| [Vimy Ridge](https://nseducation.github.io/storygames/world-war-one/#character=vimy) | 1  | 1 · At the end of the row | 3 · What persuades someone? |
+| [The Somme](https://nseducation.github.io/storygames/world-war-one/#character=somme) | 201  | 201 · News in the street | 205 · Different reasons to join |
+| [The Nursing Sister](https://nseducation.github.io/storygames/world-war-one/#character=nurse) | 301  | 301 · A notice at the hospital | 313 · Care and uncertainty |
+| [The Home Front](https://nseducation.github.io/storygames/world-war-one/#character=home) | 401  | 401 · A house by the tracks | 407 · Work, money and judgement |
 
-Present-day Muin uses `words-we-carry/#character=muin`. Muin in 1755 uses `day-the-soldiers-came/#character=qalipu` and the `day-the-soldiers-came/muin-adventure/` folder. Lizzie uses `words-we-carry/adventure/`. In Sam’s quest, Hannah speaks. Always record the game alongside the scene number. Passage 201 belongs to three different quests.
+Present-day Muin uses the key `muin` in The Words We Carry. Muin in 1755 uses `qalipu` in The Day the Soldiers Came. In Sam’s walk at the tavern students move as Sam. Hannah gives the interview in passage 34. Always record the game with the passage number.
 
 ## Change history
 
@@ -84,6 +84,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 17 | [#1](https://github.com/NSEducation/storygames/pull/1) improved Angus’s adventure and the home page. [#2](https://github.com/NSEducation/storygames/pull/2) opened Angus in 3D with a 2D switch. |
 | Dec 18 | [#10](https://github.com/NSEducation/storygames/pull/10) added the standalone quest preview. [#11](https://github.com/NSEducation/storygames/pull/11) added the teacher catalogue. [#17](https://github.com/NSEducation/storygames/pull/17) aligned preview evidence with the stories. [#18](https://github.com/NSEducation/storygames/pull/18) added shareable character links and printable paired prompts. |
 | Dec 18 | The game-specific changes below added optional quests, story illustrations, maps and expressive portraits. [#29](https://github.com/NSEducation/storygames/pull/29) then revised the Gaelic cover, the milling board in Angus 215 and 248, and the Port Hood epilogue. |
+| Dec 18 | Integrated 39 walkable scenes into the 19 storylines, removed separate adventure tiles, improved story illustrations and maps, and connected Dot’s credited recordings. [Shared files](https://github.com/NSEducation/storygames/pull/31) · [Words](https://github.com/NSEducation/storygames/pull/32) · [Soldiers](https://github.com/NSEducation/storygames/pull/33) · [Milling Table](https://github.com/NSEducation/storygames/pull/34) · [Box](https://github.com/NSEducation/storygames/pull/35) · [WWI](https://github.com/NSEducation/storygames/pull/36) |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
@@ -104,8 +105,8 @@ These were the open questions and requests at the baseline. A merge records what
 | Status | Area | What would resolve it |
 | --- | --- | --- |
 | Author decision | Hannah’s children in *What the Box Remembers* | In Sam 1, Moses and Phebe are already with Hannah in New York. Sam 34 says they were born in Birchtown. Confirm the intended history before changing the story or quest. See [#16](https://github.com/NSEducation/storygames/pull/16). |
-| Reported, needs reproduction | Figures and poses across the site | Check people sitting above seats, hands missing desks or keyboards, patients drawn through bedding and stiff raised arms that resemble a salute. Capture the game, character, passage, view and screen size. Check every use of a shared pose, including background figures. [#29](https://github.com/NSEducation/storygames/pull/29) addressed specific milling scenes only. |
-| Requested | 3D environments and character adventures | Start with the quest and inventory experience in *What the Box Remembers*. Distinguish the separate adventure from the embedded activity before editing. Check all games for equivalent screens. Track each conversion individually. Only Angus’s separate prototype has a 3D switch at this baseline. Use it to compare movement, lighting, shadows, depth and character interactions on a Chromebook. |
+| Review after redraw | Figures and poses | Check seated figures, hands on tools and beds, the fishing scene with Ruth and Grandpa Isaac, and the transitions from childhood to adulthood. |
+| Classroom review | 3D environments and character adventures | Check whether the object walks and perspective quests fit the decisions. The 19 older prototypes keep their own inventory, puzzles and saved progress for existing bookmarks. Their menus are no longer offered from the stories. |
 | Open proposals | Angus and visual direction | [#3](https://github.com/NSEducation/storygames/pull/3) proposes Kinloch trails, Bracken and branching conversations. Test both dimensions and return to the original quest. [#4](https://github.com/NSEducation/storygames/pull/4) proposes a visual standard and sample scene and map. Neither proposal was merged at this baseline. |
 | Community review | Illustrations and imagined interviews | Use the game-specific pull requests above to locate each depiction. Record reviewer feedback and unresolved questions before marking a depiction reviewed. |
 | Device testing | School Chromebooks, phones and Google Sites embeds | Check actual devices, blocked storage, touch and keyboard, audio, readable layouts and performance. Record hardware, browser, scene and observed result. |
@@ -124,19 +125,20 @@ Every story is grounded in Mi’kma’ki, the unceded land of the Mi’kmaq. Che
 
 ## Sound library
 
-The five story pages contain 110 entries in `SOUND_CLIPS`, with **42 distinct encoded clips** after identical copies are removed. This count excludes synthesized effects, pronunciation links and separate prototype pages. It measures file reuse. It does not establish ownership or licensing.
+[See all cues by passage](sound-review.md) · [Recording credits](https://nseducation.github.io/storygames/audio/credits.html)
 
-**Dot’s collection brief** requests approximately 150–250 suitable recordings across the historical settings. No new delivery, licence review or installation is recorded here. Collection is separate from changing the games.
+The inventory, audit package and four Web archives agreed on 243 recordings. The five stories use 18 credited files on demand. The 164 passages with recording triggers have 165 events. Optional bird calls remain separate. The 19 short walks use the sound rules of the passage around them. The 20 perspective quests keep their own interactions, including two quiet wards. All 46 passages with explicit silence and all 258 endings are free of automatic cues.
 
-1. Compare candidate files against existing audio. Log the creator, original URL, exact licence and version, attribution, permission to adapt and redistribute, duration, format, file size and proposed game and scene. Separate files received from links still to obtain.
-2. Prioritize authentic local wildlife, movement on different surfaces, water, work, tools and historically appropriate indoor and outdoor ambience. Check cultural permissions separately for language, songs and sensitive recordings. Flag modern sounds in period scenes.
-3. Follow [the project’s recording rules](../AGENTS.md#content-standards-the-most-important-section) before adding or replacing a sound. Keep approved audio self-contained. Check the mute control, read-aloud clarity, gentle transitions, loop seams and repeated effects. Test playback on school devices before expanding the library.
-
-Directional sound, distance changes, indoor acoustics and randomized variations are design goals. Record implementation and device results per game as work lands.
+A modern field recording illustrates a sound. Its use does not establish the historical location, period or practice. The main stories and old bookmarks share recording files and keep their own save formats.
 
 ## Release checks
 
-A source check matched all 19 teacher links to character keys and adventure paths, and all 20 embedded quest records to the standalone preview. Earlier GitHub runs succeeded for the [teacher guide](https://github.com/NSEducation/storygames/actions/runs/50289267124), [story integration](https://github.com/NSEducation/storygames/actions/runs/50292131961), [characters](https://github.com/NSEducation/storygames/actions/runs/50301877470) and [milling scenes](https://github.com/NSEducation/storygames/actions/runs/50305603530). These were separate review runs. No new playthrough or physical-device test was performed for this record.
+The illustrated edition was tested in Chromium 156 on Linux with software WebGL. Desktop checks used 1366 × 768 and keyboard. Mobile checks used 390 × 844 with simulated touch. This was not a hardware or classroom listening test.
+
+- Opened the student journeys for Muin 501 and Ruth 509 through the normal story controls. Checked exploration, narration priority, muted loads, conversation, saved progress, reload and Undo.
+- The main suite exercised 19 character introductions, five maps, five sample prototypes and 20 perspective quests with both inputs. The 19 additional object walks passed 38 sessions across both inputs. All three stops and their text alternatives worked on each walk. Later passages were reached directly for this coverage.
+- Verified the still image, clue and return for all 39 locations with WebGL unavailable. Forced 3D context loss during one walk per game. Checked all 19 teacher links, both gallery layouts and all 66 legacy opening and chapter sessions.
+- The data comparison checked the original story, choices, endings, quizzes, progress keys and prior perspective quest content. It did not play every possible route to an ending. Physical Chromebooks, a Google Sites classroom embed and community review are still outstanding.
 
 Use the checks that apply to the change. For shared changes, list each game and page actually checked.
 
@@ -153,7 +155,7 @@ Contributors update this file alongside the work it describes. Git preserves its
 
 1. Compare the baseline with current `main` and check open pull requests. Link the pull request or commit for each change. Distinguish proposed, merged, deployed, tested and community-reviewed work.
 2. Update the affected rows, including new characters, supporting roles, games and quests. Keep prior decisions and evidence in the history. Move a resolved issue there with the fix and the check that confirmed it.
-3. Recheck counts before advancing the baseline. For each game, count `STORY` keys, entries with a truthy `end`, `HEROES`, `PERSPECTIVE_QUESTS` and embedded `SOUND_CLIPS`. Compare full quest data against [the preview](../quest-preview/index.html) by folder and scene. Match [the teacher guide](../teachers/index.html) to each character key and opening passage. Check the adventure paths and resource totals.
+3. Count story, ending and hero records, both types of embedded activity and passage assignments with at least one recording. Count distinct shared recordings separately.
 4. Keep private records, student details, credentials and unlicensed assets out of this public repository.
 
 Copy this entry when a change needs more detail than a table row.

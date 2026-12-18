@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#163c3d">
-<meta name="VERSION" content="1.1.0">
-<meta name="VERSION_LABEL" content="December 18, 2026 · Teacher guide and student links">
+<meta name="VERSION" content="1.2.0">
+<meta name="VERSION_LABEL" content="December 18, 2026 · Quests in the stories">
 <title>For teachers · Stories of Mi’kma’ki and Nova Scotia</title>
 <meta name="description" content="Choose from 19 character storylines in five Nova Scotia history games. Find discussion questions, content notes, printable art guides, recipes and assessment resources.">
 <style>
@@ -70,6 +70,7 @@ article h2{font-size:1.93rem;margin:.36rem 0}
 .note{font-size:.96rem;color:#643c21;background:#fbf3e8;padding:.65rem .85rem;border-radius:.4rem}
 .label{display:block;margin-bottom:.27rem;color:var(--sea)}
 .note .label{color:#7e4929}
+.quest-count{font-size:.92rem;color:var(--muted);font-weight:bold}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:.56rem;margin-top:auto;padding-top:.3rem}
 .link,.open{min-height:44px;display:inline-flex;justify-content:center;text-align:center;align-items:center;text-decoration:none;line-height:1.2;border:1px solid #6a928d;border-radius:.45rem;min-width:0;font-weight:700;padding:.56rem .76rem;color:var(--sea);font-size:1rem}
 .play,.open,.handout .link{background:var(--sea);color:white;border-color:var(--sea)}
@@ -166,7 +167,7 @@ footer a{font-weight:700}
   <p id="load" role="status"></p>
   <iframe id="source" title="Classroom resource"></iframe>
 </dialog>
-<footer class="wrap"><p>Based on the five <a href="../">Storygames</a> by Mark MacFadyen. Students’ choices can lead to different scenes. Preview the full story before assigning it. The <a href="../quest-preview/">3D activities</a> also appear at selected story choices. Students can skip them or use text view. These imagined scenes are still under review.</p></footer>
+<footer class="wrap"><p>Based on the five <a href="../">Storygames</a> by Mark MacFadyen. Students’ choices can lead to different scenes. Preview the full story before assigning it. Walkable 3D quests appear within the stories at selected choices. Students can skip them or use text view. These imagined scenes are still under review.</p></footer>
 <script>
 'use strict';
 const books=[
@@ -1938,7 +1939,7 @@ const handouts=[
 const get=id=>document.getElementById(id);
 const menu=get('game'),topic=get('topic'),query=get('find'),list=get('results'),viewer=get('viewer');
 const descriptions={
- characters:['Choose a storyline','Find the decisions students will face and the topics to prepare for. Use Copy student link to share one character’s starting page without the teacher notes. Open a 3D preview to try the optional activity on its own.','Name, place or event','storyline'],
+ characters:['Choose a storyline','Find the decisions students will face and the topics to prepare for. Use Copy student link to share one character’s starting page without the teacher notes. Students can explore the optional 3D scenes as they read.','Name, place or event','storyline'],
  art:['Plan an art project','Find a project by game, material or subject. Open the original guide for step-by-step instructions, supplies, a digital option and a printable checklist.','Map, fabric, clay…','art project'],
  recipes:['Explore the kitchens','Find a food story, ingredients and printable steps. Each recipe includes the original, gluten-free, dairy-free and combined versions.','Oatcakes, bread, soup…','recipe'],
  handouts:['Handouts and assessment','Use the same planning sheets, rubrics and presentation resources students find in the games. Each link opens in a new tab.','','handout']
@@ -2002,10 +2003,8 @@ function story(g,a){
  },'copy-link');
  copy.setAttribute('aria-label','Copy student link for '+a.name+' in '+g.title);
  tools.append(play,copy);
- for(const id of a.scenes){
-   const label=a.key==='angus'?(id===201?'3D · Rum':'3D · Schoolhouse'):a.key==='sam'?'3D preview · Hannah':'3D preview';
-   tools.append(link(label,'../quest-preview/#'+g.slug+'/'+id,'preview',true));
- }
+ const count=a.scenes.length+1;
+ tools.append(make('span','quest-count',count+' walkable quests in this story'));
  card.append(tools,status,field);return card;
 }
 function card(g,r,kind){
