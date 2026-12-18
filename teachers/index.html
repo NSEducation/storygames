@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#163c3d">
-<meta name="VERSION" content="1.0.0">
-<meta name="VERSION_LABEL" content="December 18, 2026 · Teacher guide">
+<meta name="VERSION" content="1.1.0">
+<meta name="VERSION_LABEL" content="December 18, 2026 · Teacher guide and student links">
 <title>For teachers · Stories of Mi’kma’ki and Nova Scotia</title>
 <meta name="description" content="Choose from 19 character storylines in five Nova Scotia history games. Find discussion questions, content notes, printable art guides, recipes and assessment resources.">
 <style>
@@ -113,7 +113,12 @@ footer a{font-weight:700}
  #title{font-size:.96rem}
  #bar{padding:.45rem;gap:.4rem}
 }
+.share-status:not(:empty){font-weight:700;color:#174c43;margin-top:.4rem}
+.share-link{width:100%;min-width:0;font-size:1rem}
+.shared-prompt{display:none}
 @media print{
+ .share-status,.share-link{display:none!important}
+ .shared-prompt:not(:empty){display:block;font-weight:700;margin:1em 0}
  body{background:white;font:11pt/1.35 var(--sans);color:black}
  .wrap{width:auto}.top,nav,#filters,footer,.tools,#pairbox,#more,.help,#viewer,#skip{display:none!important}
  header{background:white;color:black}
@@ -151,6 +156,7 @@ footer a{font-weight:700}
   <details id="pairbox"><summary>Pair two perspectives for discussion</summary>
     <div id="pairs"></div><p id="pairprompt" hidden></p>
   </details>
+  <div id="printprompt" class="shared-prompt"></div>
   <div id="more" hidden></div>
   <p role="status" id="count"></p>
   <div id="results" tabindex="-1"></div>
@@ -160,7 +166,7 @@ footer a{font-weight:700}
   <p id="load" role="status"></p>
   <iframe id="source" title="Classroom resource"></iframe>
 </dialog>
-<footer class="wrap"><p>Based on the five <a href="../">Storygames</a> by Mark MacFadyen. Students’ choices can lead to different scenes. Preview the full story before assigning it. The <a href="../quest-preview/">3D activities</a> are separate previews under review.</p></footer>
+<footer class="wrap"><p>Based on the five <a href="../">Storygames</a> by Mark MacFadyen. Students’ choices can lead to different scenes. Preview the full story before assigning it. The <a href="../quest-preview/">3D activities</a> also appear at selected story choices. Students can skip them or use text view. These imagined scenes are still under review.</p></footer>
 <script>
 'use strict';
 const books=[
@@ -1932,7 +1938,7 @@ const handouts=[
 const get=id=>document.getElementById(id);
 const menu=get('game'),topic=get('topic'),query=get('find'),list=get('results'),viewer=get('viewer');
 const descriptions={
- characters:['Choose a storyline','Find the decisions students will face and the topics to prepare for. In the full game, choose Start the story, then select the character or role shown here.','Name, place or event','storyline'],
+ characters:['Choose a storyline','Find the decisions students will face and the topics to prepare for. Use Copy student link to share one character’s starting page without the teacher notes. Open a 3D preview to try the optional activity on its own.','Name, place or event','storyline'],
  art:['Plan an art project','Find a project by game, material or subject. Open the original guide for step-by-step instructions, supplies, a digital option and a printable checklist.','Map, fabric, clay…','art project'],
  recipes:['Explore the kitchens','Find a food story, ingredients and printable steps. Each recipe includes the original, gluten-free, dairy-free and combined versions.','Oatcakes, bread, soup…','recipe'],
  handouts:['Handouts and assessment','Use the same planning sheets, rubrics and presentation resources students find in the games. Each link opens in a new tab.','','handout']
@@ -1975,12 +1981,32 @@ function story(g,a){
  card.style.setProperty('--accent',g.colour);
  card.append(header(g.title,a.name+' · '+a.role,a.setting),labelled('Choose this for',a.focus,'focus'),make('p','summary',a.summary),labelled('Ask students',a.question,'prompt'),labelled('Content to preview',a.note,'note'));
  const tools=make('div','tools');
- tools.append(link('Open full game','../'+g.slug+'/','play',true));
+ const play=link('Open storyline','../'+g.slug+'/#character='+a.key,'play',true);
+ play.setAttribute('aria-label','Open storyline for '+a.name+' in '+g.title);
+ const status=make('div','share-status');
+ status.setAttribute('role','status');
+ const field=make('input','share-link');
+ field.type='text';field.readOnly=true;field.value=play.href;field.hidden=true;
+ field.setAttribute('aria-label','Student link for '+a.name+' in '+g.title);
+ field.addEventListener('click',()=>field.select());
+ const copy=button('Copy student link',async()=>{
+   field.hidden=true;
+   try{
+     await navigator.clipboard.writeText(play.href);
+     status.textContent='Link copied for '+a.name+'.';
+   }catch(e){
+     field.hidden=false;
+     status.textContent='Copy the selected link for '+a.name+'.';
+     field.focus();field.select();
+   }
+ },'copy-link');
+ copy.setAttribute('aria-label','Copy student link for '+a.name+' in '+g.title);
+ tools.append(play,copy);
  for(const id of a.scenes){
    const label=a.key==='angus'?(id===201?'3D · Rum':'3D · Schoolhouse'):a.key==='sam'?'3D preview · Hannah':'3D preview';
    tools.append(link(label,'../quest-preview/#'+g.slug+'/'+id,'preview',true));
  }
- card.append(tools);return card;
+ card.append(tools,status,field);return card;
 }
 function card(g,r,kind){
  const row=make('article','resource'),art=kind==='art';
@@ -2126,6 +2152,10 @@ pairs.forEach(([name],i)=>get('pairs').append(button(name,()=>{setPair(pair===i?
 menu.onchange=()=>{setPair(-1);tips();render();};
 topic.onchange=query.oninput=()=>{setPair(-1);render();};
 get('reset').onclick=()=>{setPair(-1);menu.value=topic.value=query.value='';tips();render();};
+window.addEventListener('beforeprint',()=>{
+ const p=get('pairprompt');
+ get('printprompt').textContent=area==='characters' && !p.hidden ? p.textContent : '';
+});
 get('print').onclick=()=>window.print();
 window.addEventListener('hashchange',changeArea);
 changeArea();
