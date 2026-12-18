@@ -4,6 +4,10 @@
   const root = new URL('.', document.currentScript.src);
   // Gain in dB relative to the Web files. One play only, with fades instead of loop seams.
   const levels = {
+    'bsb-1046': -14, // light waves
+    'bsb-0908': -11, // field breeze
+    'bsb-0227': -23, // steam
+    'bsb-2890': -17, // single snow step
     'bsb-2754': -17, // running water
     'bsb-3053': -22, // oak floor
     'bsb-0164': -19, // paper
@@ -45,7 +49,7 @@
         src.connect(gain);
         gain.connect(output);
         const start = context.currentTime;
-        const duration = buffer.duration;
+        const duration = Math.min(buffer.duration, id === 'bsb-2890' ? 1 : 45);
         const level = 10 ** (levels[id] / 20);
         const edge = duration > 6 ? 1 : 0.015;
         gain.gain.setValueAtTime(0, start);
@@ -57,7 +61,7 @@
           gain.disconnect();
           if (active.get(channel) === item) active.delete(channel);
         };
-        src.start(start);
+        src.start(start, 0, duration);
       } catch (err) {
         // A failed or unsupported file leaves this cue silent. Reading can continue.
         if (!signal.aborted) console.warn('Recording unavailable', id, err.name);

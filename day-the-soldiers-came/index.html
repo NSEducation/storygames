@@ -5358,7 +5358,7 @@ function hearWord(key, btn) {
     btn.classList.add('playing');
     const done = () => {
       SND.duck(false, current);
-      if (current === wordAudio || current.button !== wordAudio?.button) btn.classList.remove('playing');
+      if (current === wordAudio || !wordAudio || current.button !== wordAudio.button) btn.classList.remove('playing');
     };
     current.button = btn;
     current.addEventListener('pause', done, {once:true});
@@ -5557,8 +5557,20 @@ crowd: 'data:audio/ogg;base64,T2dnUwACAAAAAAAAAADTqIZoAAAAAD2IaiwBE09wdXNIZWFkAQ
 };
 const KEY_SOUND = 'soldiers-came-sound';
 const SCENE_RECORDINGS = {
+  "5": {
+    "entry": "bsb-1046"
+  },
+  "201": {
+    "entry": "bsb-0908"
+  },
   "501": {
     "entry": "bsb-2754"
+  },
+  "701": {
+    "entry": "bsb-1046"
+  },
+  "713": {
+    "entry": "bsb-0227"
   }
 };
 const SND = (() => {
@@ -6090,18 +6102,14 @@ function setSound(v) {
   soundBtn.setAttribute('aria-pressed', String(v));
   save(KEY_SOUND, v);
 }
-soundBtn.onclick = () => setSound(!SND.on);
+soundBtn.onclick = () => setSound(soundBtn.getAttribute('aria-pressed') !== 'true');
 // Browsers only allow sound after a click, so a saved "on" waits for the first tap.
 if (load(KEY_SOUND, false)) { soundBtn.textContent = '🔊 Sound: on'; soundBtn.setAttribute('aria-pressed', 'true');
   const first = e => {
     if (e.type === 'keydown' && !['Enter',' '].includes(e.key)) return;
     document.removeEventListener('pointerdown', first, true);
     document.removeEventListener('keydown', first, true);
-    if (soundBtn.contains(e.target)) soundBtn.onclick = () => {
-      setSound(false);
-      soundBtn.onclick = () => setSound(!SND.on);
-    };
-    else setSound(true);
+    if (!soundBtn.contains(e.target)) setSound(true);
   };
   document.addEventListener('pointerdown', first, true);
   document.addEventListener('keydown', first, true);
@@ -17403,7 +17411,7 @@ function todayPage(back) {
 
 // ================= SOURCES (student page) =================
 const SRC_LIST = [
-  { g: 'Field recordings and sound effects', intro: 'These modern sound recordings help you imagine the scene. They do not document these historical events or the people in them.', items: [["Mountain stream #1 · Joseph Sardin", "CC0 1.0 Universal. Resampled, low-cut, edge fades, reduced gain, Opus encode, excerpt.", "https://bigsoundbank.com/mountain-stream-1-s2754.html"], ["CC0 1.0", "Licence for these new recordings.", "https://creativecommons.org/publicdomain/zero/1.0/"]] },
+  { g: 'Field recordings and sound effects', intro: 'These modern sound recordings help you imagine the scene. They do not document these historical events or the people in them.', items: [["Hiss of steam train #1 · Joseph Sardin", "CC0 1.0 Universal. Resampled, low-cut, edge fades, reduced gain, Opus encode, downmixed to mono.", "https://bigsoundbank.com/hiss-of-steam-train-1-s0227.html"], ["Wind in Tall Grass · Joseph Sardin", "CC0 1.0 Universal. Resampled, low-cut, edge fades, reduced gain, Opus encode, excerpt.", "https://bigsoundbank.com/wind-in-tall-grass-s0908.html"], ["Small Waves Facing the Ocean · Joseph Sardin", "CC0 1.0 Universal. Resampled, low-cut, edge fades, reduced gain, Opus encode, excerpt.", "https://bigsoundbank.com/small-waves-facing-the-ocean-s1046.html"], ["Mountain stream #1 · Joseph Sardin", "CC0 1.0 Universal. Resampled, low-cut, edge fades, reduced gain, Opus encode, excerpt.", "https://bigsoundbank.com/mountain-stream-1-s2754.html"], ["CC0 1.0", "Licence for these new recordings.", "https://creativecommons.org/publicdomain/zero/1.0/"]] },
   { g: '📜 Words written at the time', intro: 'These were written in the 1750s by people who were there. Historians call them primary sources.', items: [
     ['Journal of Colonel John Winslow', 'The British officer at Grand-Pré kept a diary. It tells us about the meeting in the church and the escape on October 7.', 'https://ecampusontario.pressbooks.pub/app/uploads/sites/2905/2022/10/Journal-of-Colonel-Winslow.pdf'],
     ['The deportation orders', 'Letters from Charles Lawrence ordering the deportation, including how many people to put on each ship.', 'https://www.acadian.org/history/the-deportation-orders/'],

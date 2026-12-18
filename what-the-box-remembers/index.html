@@ -3893,7 +3893,7 @@ function hearWord(key, btn) {
     btn.classList.add('playing');
     const done = () => {
       SND.duck(false, current);
-      if (current === wordAudio || current.button !== wordAudio?.button) btn.classList.remove('playing');
+      if (current === wordAudio || !wordAudio || current.button !== wordAudio.button) btn.classList.remove('playing');
     };
     current.button = btn;
     current.addEventListener('pause', done, {once:true});
@@ -4096,6 +4096,12 @@ const SOUND_CLIPS = {
 };
 const KEY_SOUND = 'box-remembers-sound';
 const SCENE_RECORDINGS = {
+  "34": {
+    "clue0": "bsb-0164"
+  },
+  "201": {
+    "clue0": "bsb-0164"
+  },
   "509": {
     "entry": "bsb-3053",
     "clue0": "bsb-0164"
@@ -4534,18 +4540,14 @@ function setSound(v) {
   soundBtn.setAttribute('aria-pressed', String(v));
   save(KEY_SOUND, v);
 }
-soundBtn.onclick = () => setSound(!SND.on);
+soundBtn.onclick = () => setSound(soundBtn.getAttribute('aria-pressed') !== 'true');
 // Browsers only allow sound after a click, so a saved "on" waits for the first tap.
 if (load(KEY_SOUND, false)) { soundBtn.textContent = '🔊 Sound: on'; soundBtn.setAttribute('aria-pressed', 'true');
   const first = e => {
     if (e.type === 'keydown' && !['Enter',' '].includes(e.key)) return;
     document.removeEventListener('pointerdown', first, true);
     document.removeEventListener('keydown', first, true);
-    if (soundBtn.contains(e.target)) soundBtn.onclick = () => {
-      setSound(false);
-      soundBtn.onclick = () => setSound(!SND.on);
-    };
-    else setSound(true);
+    if (!soundBtn.contains(e.target)) setSound(true);
   };
   document.addEventListener('pointerdown', first, true);
   document.addEventListener('keydown', first, true);

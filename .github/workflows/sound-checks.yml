@@ -30,3 +30,43 @@ jobs:
           name: student-journeys
           path: pilot_artifacts/
           retention-days: 7
+  all-stories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [words-we-carry, day-the-soldiers-came, milling-table, what-the-box-remembers, world-war-one]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - name: Check student story, map, prototype and embedded quests
+        env:
+          GAME: ${{ matrix.game }}
+        run: CHROME_PATH=$(which google-chrome) python -u review-tests/matrix_test.py --game "$GAME"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audio-${{ matrix.game }}
+          path: matrix-results/
+          retention-days: 7
+
+  private-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: |
+          python review-tests/preview_tool.py
+          CHROME_PATH=$(which google-chrome) python -u review-tests/test_preview.py
