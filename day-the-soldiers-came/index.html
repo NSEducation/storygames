@@ -6331,7 +6331,9 @@ function perspectiveQuest(id) {
     };
     function switchMode(on){
       if(talking===on)return;
-      talking=on;panel.hidden=!on;markers.hidden=clueList.hidden=status.hidden=on;
+      talking=on;panel.hidden=!on;clueList.hidden=status.hidden=on;
+      // Re-enable the targets only after paint has restored the wide camera.
+      markers.hidden=true;
       detail.hidden=on||!detail.textContent;
       explore.setAttribute('aria-pressed',String(!on));talk.setAttribute('aria-pressed',String(on));
       controls.hidden=on||!world||textMode;
@@ -6356,7 +6358,7 @@ function perspectiveQuest(id) {
         frameId=null;
         if(!section.isConnected||!world||textMode)return;
         const t=motionOff()?1:Math.min(1,Math.max(0,(now-start)/duration));
-        closeUp=from+(to-from)*t*t*(3-2*t);
+        closeUp=t===1?to:from+(to-from)*t*t*(3-2*t);
         paint(answering?Math.sin(Math.PI*t):0);
         if(t<1&&world)frameId=requestAnimationFrame(tick);
       }
@@ -6432,7 +6434,15 @@ function perspectiveQuest(id) {
     }
     function paint(gesture=0){
       if(!world||textMode)return;
-      try{const positions=world.paint(closeUp,gesture);markers.hidden=talking||closeUp>0;if(markers.hidden)return;positions.forEach((p,i)=>{markerButtons[i].style.left=(p[0]/640*100)+'%';markerButtons[i].style.top=(p[1]/360*100)+'%';});}
+      try{
+        const positions=world.paint(closeUp,gesture);
+        if(talking||closeUp>0){markers.hidden=true;return;}
+        positions.forEach(([x,y],i)=>{
+          markerButtons[i].style.left='clamp(25px, '+(x/640*100)+'%, 100% - 25px)';
+          markerButtons[i].style.top='clamp(25px, '+(y/360*100)+'%, 100% - 25px)';
+        });
+        markers.hidden=false;
+      }
       catch(e){release();setText(true);}
     }
     function setText(on){

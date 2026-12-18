@@ -62,7 +62,7 @@ const check=async (label,fn)=>{
      await use(talk);
      await panel.waitFor({state:'visible'});
      assert.equal(await q.locator('.pq-marker:visible').count(),0);
-     await page.waitForTimeout(520);
+     await page.waitForTimeout(510);
      assert(await stage.isVisible(),'3D lost during interview');
      for(let p=0;p<2;p++){
       await use(q.locator('.pq-ask').nth(p));
@@ -86,9 +86,13 @@ const check=async (label,fn)=>{
       if(angle===0){}else if(angle>0){await q.getByRole('button',{name:'Look right',exact:true}).click();}
       else if(angle===-1){await q.getByRole('button',{name:'Centre view'}).click();await q.getByRole('button',{name:'Look left',exact:true}).click();}
       else await q.getByRole('button',{name:'Look left',exact:true}).click();
-      const bounds=await q.locator('.pq-marker').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height};}));
-      const sr=await stage.boundingBox();assert.equal(bounds.length,3);
-      bounds.forEach(b=>assert(b.x>=sr.x-1&&b.y>=sr.y-1&&b.x+b.w<=sr.x+sr.width+1&&b.y+b.h<=sr.y+sr.height+1,'marker clipped'));
+      // Measure all targets against the same frame, even if the viewport scrolls.
+      const {bounds,sr}=await stage.evaluate(el=>{
+       const rect=n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};};
+       return {bounds:[...el.querySelectorAll('.pq-marker')].map(rect),sr:rect(el)};
+      });
+      assert.equal(bounds.length,3);
+      bounds.forEach(b=>assert(b.w>=44&&b.h>=44&&b.x>=sr.x-1&&b.y>=sr.y-1&&b.x+b.w<=sr.x+sr.w+1&&b.y+b.h<=sr.y+sr.h+1,'marker clipped '+JSON.stringify({b,sr,angle})));
       for(let i=1;i<bounds.length;i++)assert(bounds[i-1].x+bounds[i-1].w<=bounds[i].x+1,'markers overlap');
      }
      await q.getByRole('button',{name:'Centre view'}).click();
@@ -139,7 +143,7 @@ const check=async (label,fn)=>{
     assert.equal(await q.locator('.pq-reply').innerText(),reply);
     await q.locator('.pq-follow').click();assert(await q.locator('.pq-think').isVisible());
     await q.locator('.pq-back').click();assert.equal(await q.locator('.pq-clues button:visible').count(),3);
-    assert.equal(errors.length,0,errors.join('\\n'));
+    assert.equal(errors.length,0,errors.join('\n'));
    });
    await page.close();
   }
