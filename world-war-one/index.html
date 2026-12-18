@@ -7312,7 +7312,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Follow the wet tracks in from the snowy doorway.",
         "action": "Trace the tracks back to the line",
-        "result": "You stamp your feet while you wait in the snow. You’ve been working in the Springhill mine since you were fourteen."
+        "result": "You stamp your feet while you wait in the snow. You’ve been working in the Springhill mine since you were fourteen.",
+        "view": [
+          4,
+          0,
+          -59,
+          116,
+          0.07,
+          0.86,
+          538
+        ]
       },
       {
         "name": "Recruiter",
@@ -7348,7 +7357,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Look for the iron bed near the left side of the aisle.",
         "action": "List two nursing skills",
-        "result": "You can make forty beds before breakfast. A patient’s cough can tell you when to call a doctor."
+        "result": "You can make forty beds before breakfast. A patient’s cough can tell you when to call a doctor.",
+        "view": [
+          -132,
+          38,
+          -24,
+          124,
+          1.13,
+          0.33,
+          464
+        ]
       },
       {
         "name": "Ship",
@@ -7372,7 +7390,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Check the board next to the dining room door.",
         "action": "Count the nurses needed",
-        "result": "Dalhousie University needs twenty-seven nurses for a hospital overseas. It also needs doctors and orderlies."
+        "result": "Dalhousie University needs twenty-seven nurses for a hospital overseas. It also needs doctors and orderlies.",
+        "view": [
+          134,
+          58,
+          -65,
+          125,
+          -0.22,
+          0.02,
+          607
+        ]
       }
     ],
     "pair": [
@@ -7396,7 +7423,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the young man in the middle bay on the left.",
         "action": "Listen to the question he asks",
-        "result": "The nineteen-year-old from Cape Breton catches your sleeve. He wants a straight answer about his broken leg."
+        "result": "The nineteen-year-old from Cape Breton catches your sleeve. He wants a straight answer about his broken leg.",
+        "view": [
+          -133,
+          47,
+          45,
+          107,
+          1.19,
+          0.32,
+          506
+        ]
       },
       {
         "name": "Ward desk",
@@ -7408,7 +7444,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the small desk between the two lamps.",
         "action": "Mark when a decision can be made",
-        "result": "The surgeon will decide in the morning whether the leg can be saved. The answer is still unknown tonight."
+        "result": "The surgeon will decide in the morning whether the leg can be saved. The answer is still unknown tonight.",
+        "view": [
+          -6,
+          34,
+          -44,
+          94,
+          0.17,
+          0.68,
+          524
+        ]
       },
       {
         "name": "Bedside linen",
@@ -7420,7 +7465,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the folded sheets beside the screen on the right.",
         "action": "Consider the nurse’s role",
-        "result": "You’ve come to know this ward as well as the one in Halifax. The patient has chosen to ask you for help."
+        "result": "You’ve come to know this ward as well as the one in Halifax. The patient has chosen to ask you for help.",
+        "view": [
+          111,
+          38,
+          103,
+          102,
+          -0.29,
+          0.44,
+          608
+        ]
       }
     ],
     "pair": [
@@ -7444,7 +7498,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the blue-rimmed plates above the oil lamp.",
         "action": "Find the source of the hum",
-        "result": "The night freight makes the dishes hum. The family rents this house close to the yard."
+        "result": "The night freight makes the dishes hum. The family rents this house close to the yard.",
+        "view": [
+          -146,
+          78,
+          -93,
+          118,
+          0.18,
+          0.085,
+          561
+        ]
       },
       {
         "name": "Tom",
@@ -7516,7 +7579,16 @@ const FIELD_TASKS = {
         ],
         "hint": "Find the small pair beside the rug.",
         "action": "List what the visitor can see",
-        "result": "She looks at the boots, the stove and the tea shelf. They tell her something about what your family uses every day."
+        "result": "She looks at the boots, the stove and the tea shelf. They tell her something about what your family uses every day.",
+        "view": [
+          67,
+          9,
+          85,
+          92,
+          0.17,
+          0.36,
+          655
+        ]
       }
     ],
     "pair": [
@@ -8090,7 +8162,7 @@ function perspectiveQuest(id) {
     const zoom=button('fq-zoom','Look closer',()=>{
       if(!walking||selectedStop<0)return;
       sceneLabel.hidden=true;
-      player.inspect=player.inspect?null:task.targets[selectedStop].at;
+      player.inspect=player.inspect?null:task.targets[selectedStop];
       zoom.textContent=player.inspect?'Back to view':'Look closer';
       paint();stage.scrollIntoView({block:'center'});
     });
@@ -11528,8 +11600,11 @@ function pqWorld(canvas, scene, profile) {
         const yaw=player.orbit*.145;
         // Keep the back wall behind the subject. In study mode use a longer lens
         // from the open side of the room, so the camera never goes inside a prop.
-        if(player.inspect){
-          const [x,y,z]=player.inspect;
+        // Inspect small objects from above and beds from the aisle, clear of beams and screens.
+        // Each optional view specifies centre, distance, yaw, pitch and focal length.
+        if(player.inspect?.view)camera(...player.inspect.view);
+        else if(player.inspect){
+          const [x,y,z]=player.inspect.at;
           const at=Math.max(22,y);
           const distance=Math.max(132,Math.min(282,238-z*.58));
           camera(x*.94,at,z,distance,yaw*.4,.21,distance*3.43);
