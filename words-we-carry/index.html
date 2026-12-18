@@ -1247,6 +1247,7 @@ const ART = (() => {
       return detail(s,`translate(${x} ${y})`);
     }
     function fascia(x,y,w,h=8) {
+      if(w<=8) return ""; // Some scenes use an almost zero-width surface to omit the table.
       return detail(panel(0,h-3,w,3,ink,.42)+panel(0,0,w,1.7,honey,.46)+panel(4,h,w-8,2,ink,.30)+
         line(`M2 3.3q${w*.22} -1 ${w*.47} 0T${w-2} 3.3`,ink,.42,.85)+
         line(`M${w*.15} 5q${w*.15} -.9 ${w*.5} .3`,honey,.35,.72),`translate(${x} ${y})`);
