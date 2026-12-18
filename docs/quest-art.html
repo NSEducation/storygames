@@ -1,148 +1,690 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.0.0">
-<meta name="VERSION_LABEL" content="Walkable scenes · December 18, 2026">
-<title>The 39 walkable scenes · Storygames</title>
+<meta name="VERSION" content="2.0.0">
+<meta name="VERSION_LABEL" content="December 18, 2026 · Adventure edition 2">
+<title>39 walkable scenes · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
-@font-face{font-family:Fell;src:url(../fonts/im-fell-english-latin-400-normal.woff2)}
-@font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2)}
-@font-face{font-family:Atkinson;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2);font-weight:bold}
-*{box-sizing:border-box}body{margin:0;background:#f3efe5;color:#193731;font:1.12rem/1.48 Atkinson,Arial,sans-serif}
-header{background:#153d3d;color:#fff6df;border-bottom:5px solid #c39c5d}header>div,main,footer{max-width:1110px;margin:auto;padding:clamp(18px,4vw,44px)}
-h1,h2,h3{font-weight:400;font-family:Fell,Georgia,serif;line-height:1.06;text-wrap:balance}
-h1{font-size:clamp(2.4rem,6vw,4.4rem);margin:.23em 0}
-p{max-width:69ch;margin:.35em 0 .9em}h2{font-size:clamp(2rem,4vw,3rem);margin:.6em 0 .2em}h3{font-size:1.85rem;margin:.22em 0 .4em}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.25rem}
-nav a{color:#fff7df;border:1px solid #8daca3;border-radius:4px;text-decoration:none;padding:.6em .84em;font-size:.92rem}
-nav a:hover{background:#275a55}a:focus-visible{outline:4px solid #c98020;outline-offset:3px}
-section{padding-top:.25em;margin-bottom:2.4em}article{padding:clamp(.8rem,2.1vw,1.5rem);margin:1em 0;border:1px solid #d5c9b2;border-top:3px solid #236259;background:#fffdf8;border-radius:5px}
-figure{margin:0}img{width:100%;height:auto;display:block;border-radius:2px;background:#d4e0dc}
-.duo,.new{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:1rem}
-.new{margin-top:1em;background:#f1ebde;padding:.7rem;align-items:center}
-.new p{margin:.25em 0}figcaption{font-size:.91rem;padding-top:.3em;color:#465955}
-small{letter-spacing:.075em;font-weight:700;text-transform:uppercase;font-size:.77rem;color:#825022}
-header small{color:#f0ce91}a{color:#155950;text-underline-offset:.17em}
-.play{display:inline-block;font-size:1.08rem;font-weight:bold;padding:.85em 0 .2em}.back{display:block;width:fit-content;padding:.6em 0}
-summary{padding:.65rem 0;font-weight:bold;color:#155950;cursor:pointer}footer{border-top:1px solid #cfbfa3}
-@media(max-width:665px){.duo,.new{grid-template-columns:1fr}.new{padding:.58rem}article{margin-inline:-.38rem}nav a{flex-grow:1;text-align:center}}
+@font-face{font-family:Fell;font-display:swap;src:url(../fonts/im-fell-english-latin-400-normal.woff2)}
+@font-face{font-family:Atkinson;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2)}
+@font-face{font-family:Atkinson;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2);font-weight:bold}
+:root{--ink:#193731;--paper:#fffdf8;--rule:#c6d2c8;--muted:#48605b;--sea:#15584f;scroll-padding-top:1rem}
+*{box-sizing:border-box}
+body{margin:0;font:1.064rem/1.42 Atkinson,Arial,sans-serif;color:var(--ink);background:#f5f2ea;overflow-wrap:anywhere}
+h1,h2,h3,h4{font:normal 2rem/1.1 Fell,Georgia,serif;text-wrap:balance}
+h1,h2,h3,h4,p,figure{margin:0}
+h1{font-size:clamp(2.5rem,5vw,3.55rem)}
+h2{font-size:clamp(2rem,4vw,2.65rem);color:var(--book)}
+h4{font-size:clamp(1.45rem,2.7vw,1.75rem)}
+a,summary{color:var(--sea);text-underline-offset:.21em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #c77615;outline-offset:4px}
+a[href^="#"],.play,footer a,header a{display:inline-flex;align-items:center;min-height:44px}
+header{background:#153d3d;border-bottom:4px solid #c39c5d;color:#fff9eb;padding:.6rem 0 .55rem}
+header a{color:#fff9eb}
+header p{max-width:78ch;margin:.14rem 0 .38rem;color:#e1ede6}
+header small{letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:#f3d29a}
+.wrap{width:min(95%,1240px);margin-inline:auto}
+.row,nav,.heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.1em 1.1em}
+nav{justify-content:flex-start;gap:0 1.4rem}
+main,footer{padding-block:.6rem}
+section{padding:.8rem 0 1rem}
+section+section{border-top:1px solid var(--rule)}
+.heading{margin-bottom:.6rem}
+.heading a{font-weight:bold;color:var(--book)}
+article{background:var(--paper);border:1px solid #d5d5c7;border-top:4px solid var(--book);border-radius:5px;margin-bottom:1rem}
+.story{padding:.85rem 1.12rem;border-bottom:1px solid var(--rule)}
+.story p,.where{color:var(--muted)}
+.story p{margin:.1rem 0}
+.play{font-weight:bold;color:var(--book);padding:0 .9rem;border:1px solid currentColor;border-radius:5px;text-decoration:none}
+.play:hover{background:#f4f0e6}
+.scene{padding:1.1rem}
+.scene+.scene{border-top:1px solid var(--rule)}
+.where{font-size:1rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:.6rem 0 .75rem}
+figure a{display:block}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#d4e0dc;border-radius:3px}
+figcaption{font-weight:bold;font-size:.96rem;color:var(--muted);margin-bottom:.18rem}
+figure+figure figcaption{color:var(--book)}
+.goal{font-size:1.12rem;max-width:92ch}
+.goal b{color:var(--book);margin-right:.4rem}
+.targets{display:flex;flex-wrap:wrap;gap:.2rem 1em;list-style:none;margin:.35rem 0;padding:0;color:var(--muted)}
+.targets li{display:flex;align-items:center;gap:.35rem}
+.targets span{font-size:.86rem;font-weight:bold;color:var(--book);border:1px solid var(--rule);display:inline-grid;place-items:center;border-radius:50%;width:1.5rem;height:1.5rem}
+summary{cursor:pointer;width:fit-content;min-height:44px;line-height:1.35;padding:.65rem 0;font-weight:bold}
+summary:hover{text-decoration:underline}
+.help{border-bottom:1px solid var(--rule);padding-bottom:.15rem}
+.help p{max-width:82ch;margin-bottom:.8rem}
+footer{background:#e7ece3}
+footer p{max-width:86ch}
+@media(max-width:705px){
+.wrap{width:92%}nav{gap:0 1.1rem}header small{font-size:.76rem}
+header p{margin-top:.45rem}
+.duo{grid-template-columns:1fr;gap:.7rem}
+.scene,.story{padding:.85rem}.story{gap:.6rem}
+.story p{font-size:1rem}
+.where{margin-top:.35rem}
+h2{margin-top:.3rem}
+}
+@media print{
+header,section,body{background:#fff;color:#111}
+header p,header small{color:#111}
+nav,.play,summary,.help,footer,.back{display:none}
+.scene,.duo{break-inside:avoid}
+.duo{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body id="top">
-<header><div><small>Storygames  /  Illustration review  ·  December 2026</small>
-<h1>Walking through the stories</h1>
-<p>Five games, 19 storylines and 39 places to explore. Compare the 20 earlier views with the new illustrations and see the 19 additional walks. The scenes interpret the stories. Their layouts and clothing still need community review.</p>
-<nav aria-label="Choose a story"><a href="#words-we-carry">The Words We Carry</a><a href="#day-the-soldiers-came">The Day the Soldiers Came</a><a href="#milling-table">The Milling Table</a><a href="#what-the-box-remembers">What the Box Remembers</a><a href="#world-war-one">World War I · Nova Scotians at War</a></nav></div></header>
-<main>
-<p>Open a storyline and choose the character to begin. At a scene, select <b>Walk through the scene</b>. Tap a number, or use the arrow keys and press E. Choose <b>Return to the story</b> when ready. The passage numbers below are for reference. Which scenes you reach depends on your choices.</p>
-<section id="words-we-carry"><h2>The Words We Carry</h2><p>10 walkable scenes</p>
-<article><small>Storyline  /  Chickadee</small>
-<h3>Listening at the council</h3><p>The Narrows · summer council  ·  Passage 721</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-council.webp" alt="Earlier illustration of The Narrows · summer council"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/council.webp" alt="Revised illustration of The Narrows · summer council"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-council.jpeg" alt="Previous conversation with Chickadee"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-council.webp" alt="New conversation with Chickadee"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/mapleMoonCamp.webp" alt="New illustration of The winter camp on the lakes · Maple Sugar moon"><figcaption>The winter camp on the lakes · Maple Sugar moon</figcaption></figure><div><small>New walk  ·  Passage 701</small><h3>When does winter end?</h3><p>Find three signs that Chickadee’s family is getting ready to leave the winter camp.</p><p><b>Look for</b> Birchbark sheets · Lakeshore · Maple trees</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/words-we-carry/#character=chickadee">Open the storyline for Chickadee →</a></article>
-<article><small>Storyline  /  Lizzie</small>
-<h3>The price of a basket</h3><p>Halifax City Market  ·  Passage 7</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-market.webp" alt="Earlier illustration of Halifax City Market"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/market.webp" alt="Revised illustration of Halifax City Market"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-market.jpeg" alt="Previous conversation with Lizzie"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-market.webp" alt="New conversation with Lizzie"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/kepekekSummer.webp" alt="New illustration of Kepe’kek, Turtle Grove · July 1916"><figcaption>Kepe’kek, Turtle Grove · July 1916</figcaption></figure><div><small>New walk  ·  Passage 1</small><h3>Who could use Lizzie’s help?</h3><p>Look at the baskets, the harbour and the hockey sticks. Where could each job take Lizzie?</p><p><b>Look for</b> Market baskets · Across the Narrows · Hockey sticks</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/words-we-carry/#character=lizzie">Open the storyline for Lizzie →</a></article>
-<article><small>Storyline  /  Frank</small>
-<h3>A language heard differently</h3><p>Siege Farm  ·  Passage 922</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-farm.webp" alt="Earlier illustration of Siege Farm"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/farm.webp" alt="Revised illustration of Siege Farm"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-farm.jpeg" alt="Previous conversation with Frank"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-farm.webp" alt="New conversation with Frank"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/fishersGrantIce.webp" alt="New illustration of Fisher’s Grant, near Piktuk · January 1915"><figcaption>Fisher’s Grant, near Piktuk · January 1915</figcaption></figure><div><small>New walk  ·  Passage 900</small><h3>How does Frank earn a living?</h3><p>Look for the ash log, the frozen harbour and the strips of wood. How does Frank’s work change in winter?</p><p><b>Look for</b> Ash log · Winter harbour · Ash splints</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/words-we-carry/#character=frank">Open the storyline for Frank →</a></article>
-<article><small>Storyline  /  Theresa</small>
-<h3>Who tells the history?</h3><p>History class  ·  Passage 220</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-classroom.webp" alt="Earlier illustration of History class"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/classroom.webp" alt="Revised illustration of History class"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-classroom.jpeg" alt="Previous conversation with Theresa"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-classroom.webp" alt="New conversation with Theresa"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/indianBrookBank.webp" alt="New illustration of Indian Brook, Sipekne’katik · The last week of summer, 1959"><figcaption>Indian Brook, Sipekne’katik · The last week of summer, 1959</figcaption></figure><div><small>New walk  ·  Passage 201</small><h3>Who saw it first?</h3><p>Follow the race to the bank and look for the eel that Theresa and Mary-Lou spotted.</p><p><b>Look for</b> Last stretch · Water’s edge · Eel</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/words-we-carry/#character=theresa">Open the storyline for Theresa →</a></article>
-<article><small>Storyline  /  Muin</small>
-<h3>An invitation or a responsibility?</h3><p>At school · Mi’kmaq History Month  ·  Passage 513</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-modern.webp" alt="Earlier illustration of At school · Mi’kmaq History Month"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/modern.webp" alt="Revised illustration of At school · Mi’kmaq History Month"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-modern.jpeg" alt="Previous conversation with Muin"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-modern.webp" alt="New conversation with Muin"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/dartmouthRink.webp" alt="New illustration of A rink in Dartmouth · September 2026"><figcaption>A rink in Dartmouth · September 2026</figcaption></figure><div><small>New walk  ·  Passage 501</small><h3>What does Muin mean?</h3><p>Look around the players’ bench to find out how a question at practice leads Muin to a family story.</p><p><b>Look for</b> Sticks · Practice ice · Skates</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/words-we-carry/#character=muin">Open the storyline for Muin →</a></article>
-<a href="#top" class="back">Back to all five games ↑</a></section>
-<section id="day-the-soldiers-came"><h2>The Day the Soldiers Came</h2><p>8 walkable scenes</p>
-<article><small>Storyline  /  Anne</small>
-<h3>What can Anne know?</h3><p>Grand-Pré · the shore, 1755  ·  Passage 5</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-shore.webp" alt="Earlier illustration of Grand-Pré · the shore, 1755"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/shore.webp" alt="Revised illustration of Grand-Pré · the shore, 1755"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-shore.jpeg" alt="Previous conversation with Anne"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-shore.webp" alt="New conversation with Anne"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/landryHearth.webp" alt="New illustration of Grand-Pré · October 8, 1755"><figcaption>Grand-Pré · October 8, 1755</figcaption></figure><div><small>New walk  ·  Passage 1</small><h3>What keeps Anne inside?</h3><p>Walk from the door to the hearth and Grand-mère’s chair. What can Anne learn about the road while staying close enough to help?</p><p><b>Look for</b> The door · The hearth · Grand-mère’s chair</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/day-the-soldiers-came/#character=anne">Open the storyline for Anne →</a></article>
-<article><small>Storyline  /  Pierre</small>
-<h3>A notice and a family’s questions</h3><p>Grand-Pré · September 4, 1755  ·  Passage 201</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-harvest.webp" alt="Earlier illustration of Grand-Pré · September 4, 1755"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/harvest.webp" alt="Revised illustration of Grand-Pré · September 4, 1755"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-harvest.jpeg" alt="Previous conversation with Pierre"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-harvest.webp" alt="New conversation with Pierre"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/minasDyke.webp" alt="New illustration of Minas Basin · September 4, 1755"><figcaption>Minas Basin · September 4, 1755</figcaption></figure><div><small>New walk  ·  Passage 204</small><h3>What does Pierre notice at high tide?</h3><p>Follow the top of the dyke. Compare how the ships sit in the water with what is waiting on the beach.</p><p><b>Look for</b> The dyke · Five ships · The beach</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/day-the-soldiers-came/#character=pierre">Open the storyline for Pierre →</a></article>
-<article><small>Storyline  /  Muin</small>
-<h3>Two communities, connected histories</h3><p>Gaspereau River · a September night, 1755  ·  Passage 501</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-river.webp" alt="Earlier illustration of Gaspereau River · a September night, 1755"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/river.webp" alt="Revised illustration of Gaspereau River · a September night, 1755"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-river.jpeg" alt="Previous conversation with Muin"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-river.webp" alt="New conversation with Muin"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/grandPreLookout.webp" alt="New illustration of Above Grand-Pré · September 5, 1755"><figcaption>Above Grand-Pré · September 5, 1755</figcaption></figure><div><small>New walk  ·  Passage 502</small><h3>What can Muin see from the trees?</h3><p>Stay at the forest edge. Trace the road to the church doors and look for the fence separating families.</p><p><b>Look for</b> The road · Closed doors · The fence</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/day-the-soldiers-came/#character=qalipu">Open the storyline for Muin →</a></article>
-<article><small>Storyline  /  Émile</small>
-<h3>What a recruiting poster cannot tell you</h3><p>West Pubnico · before dawn, May 1916  ·  Passage 701</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-fishing.webp" alt="Earlier illustration of West Pubnico · before dawn, May 1916"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/fishing.webp" alt="Revised illustration of West Pubnico · before dawn, May 1916"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-fishing.jpeg" alt="Previous conversation with Émile"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-fishing.webp" alt="New conversation with Émile"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/pubnicoYard.webp" alt="New illustration of West Pubnico · May 1916"><figcaption>West Pubnico · May 1916</figcaption></figure><div><small>New walk  ·  Passage 703</small><h3>Why keep the snowshoes?</h3><p>Look for Mémère’s net, her seat and the snowshoes above the door. Which parts of the family’s past does she remember?</p><p><b>Look for</b> Fishing net · Upturned barrel · Snowshoes</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/day-the-soldiers-came/#character=emile">Open the storyline for Émile →</a></article>
-<a href="#top" class="back">Back to all five games ↑</a></section>
-<section id="milling-table"><h2>The Milling Table</h2><p>7 walkable scenes</p>
-<article><small>Storyline  /  Kirsty</small>
-<h3>Whose doorway?</h3><p>Piktuk · winter 1773  ·  Passage 24</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-winter.webp" alt="Earlier illustration of Piktuk · winter 1773"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/winter.webp" alt="Revised illustration of Piktuk · winter 1773"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-winter.jpeg" alt="Previous conversation with Kirsty"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-winter.webp" alt="New conversation with Kirsty"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/hectorAtLochBroom.webp" alt="New illustration of Loch Broom, Scotland · July 1773"><figcaption>Loch Broom, Scotland · July 1773</figcaption></figure><div><small>New walk  ·  Passage 1</small><h3>A week before sailing</h3><p>Walk from the house to the water and the church path. What pulls Kirsty towards the ship, and what makes her want to stay?</p><p><b>Look for</b> At the house · The Hector · The path to Clachan</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/milling-table/#character=kirsty">Open the storyline for Kirsty →</a></article>
-<article><small>Storyline  /  Angus</small>
-<h3>One island, different stakes</h3><p>Kinloch, Isle of Rum · June 1826  ·  Passage 201</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-croft.webp" alt="Earlier illustration of Kinloch, Isle of Rum · June 1826"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/croft.webp" alt="Revised illustration of Kinloch, Isle of Rum · June 1826"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-croft.jpeg" alt="Previous conversation with Angus"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-croft.webp" alt="New conversation with Angus"><figcaption>Updated portrait</figcaption></figure></div></details>
-<h3>Whose voice is missing?</h3><p>Whycocomagh schoolhouse · 1855  ·  Passage 224</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-schoolhouse.webp" alt="Earlier illustration of Whycocomagh schoolhouse · 1855"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/schoolhouse.webp" alt="Revised illustration of Whycocomagh schoolhouse · 1855"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-schoolhouse.jpeg" alt="Previous conversation with Angus"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-schoolhouse.webp" alt="New conversation with Angus"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/kinlochEmbarkation.webp" alt="New illustration of Kinloch, Isle of Rum · July 11, 1826"><figcaption>Kinloch, Isle of Rum · July 11, 1826</figcaption></figure><div><small>New walk  ·  Passage 205</small><h3>What can a family carry?</h3><p>Find the small boat, the two ships and the bundles. What does Grandfather say the family has to leave behind?</p><p><b>Look for</b> Down to the boats · Two ships · The bundles</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/milling-table/#character=angus">Open the storyline for Angus →</a></article>
-<article><small>Storyline  /  Mary</small>
-<h3>Words that make a ward feel like home</h3><p>Étaples · summer 1918  ·  Passage 522</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-ward.webp" alt="Earlier illustration of Étaples · summer 1918"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/ward.webp" alt="Revised illustration of Étaples · summer 1918"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-ward.jpeg" alt="Previous conversation with Mary"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-ward.webp" alt="New conversation with Mary"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/portHoodKitchen.webp" alt="New illustration of Port Hood, Cape Breton · February 1916"><figcaption>Port Hood, Cape Breton · February 1916</figcaption></figure><div><small>New walk  ·  Passage 501</small><h3>Where can Mary help?</h3><p>Explore the kitchen, the newspaper and the view of Port Hood. Where might people need Mary’s nursing skills?</p><p><b>Look for</b> At home · The newspaper · Port Hood</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/milling-table/#character=mary">Open the storyline for Mary →</a></article>
-<a href="#top" class="back">Back to all five games ↑</a></section>
-<section id="what-the-box-remembers"><h2>What the Box Remembers</h2><p>6 walkable scenes</p>
-<article><small>Storyline  /  Sam</small>
-<h3>A promise and a choice</h3><p>Birchtown meetinghouse · fall 1791  ·  Passage 34</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-meetinghouse.webp" alt="Earlier illustration of Birchtown meetinghouse · fall 1791"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/meetinghouse.webp" alt="Revised illustration of Birchtown meetinghouse · fall 1791"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-meetinghouse.jpeg" alt="Previous conversation with Hannah"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-meetinghouse.webp" alt="New conversation with Hannah"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/frauncesRegister.webp" alt="New illustration of Fraunces Tavern, New York · July 1783"><figcaption>Fraunces Tavern, New York · July 1783</figcaption></figure><div><small>New walk  ·  Passage 1</small><h3>Who gets to leave?</h3><p>Follow Sam from the doorway to the clerk’s table. Look for two records that matter to his family.</p><p><b>Look for</b> Doorway · Register · Folded paper</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/what-the-box-remembers/#character=sam">Open the storyline for Sam →</a></article>
-<article><small>Storyline  /  Isaac</small>
-<h3>Who gets to serve?</h3><p>Halifax recruiting office · August 1915  ·  Passage 201</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-office.webp" alt="Earlier illustration of Halifax recruiting office · August 1915"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/office.webp" alt="Revised illustration of Halifax recruiting office · August 1915"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-office.jpeg" alt="Previous conversation with Isaac"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-office.webp" alt="New conversation with Isaac"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/halifaxCargoDock.webp" alt="New illustration of Halifax docks · 1915–1916"><figcaption>Halifax docks · 1915–1916</figcaption></figure><div><small>New walk  ·  Passage 205</small><h3>On the dock or on deck?</h3><p>Walk the dock with Isaac. Compare the work he does here with the work he wants to do.</p><p><b>Look for</b> Cargo · Troopship · Water’s edge</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/what-the-box-remembers/#character=isaac">Open the storyline for Isaac →</a></article>
-<article><small>Storyline  /  Ruth</small>
-<h3>A community and a city plan</h3><p>Seaview church, Africville · August 1964  ·  Passage 509</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-hall.webp" alt="Earlier illustration of Seaview church, Africville · August 1964"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/hall.webp" alt="Revised illustration of Seaview church, Africville · August 1964"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-hall.jpeg" alt="Previous conversation with Ruth"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-hall.webp" alt="New conversation with Ruth"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/basinFishingRocks.webp" alt="New illustration of Africville, Bedford Basin · July 1964"><figcaption>Africville, Bedford Basin · July 1964</figcaption></figure><div><small>New walk  ·  Passage 501</small><h3>Morning at the Basin</h3><p>Look for three details that connect Ruth’s morning with Grandpa Isaac to the rest of Africville.</p><p><b>Look for</b> Tracks · Shore rocks · Fishing line</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/what-the-box-remembers/#character=ruth">Open the storyline for Ruth →</a></article>
-<a href="#top" class="back">Back to all five games ↑</a></section>
-<section id="world-war-one"><h2>World War I · Nova Scotians at War</h2><p>8 walkable scenes</p>
-<article><small>Storyline  /  Vimy Ridge</small>
-<h3>What persuades someone?</h3><p>Middleton · March 1916  ·  Passage 3</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-hall1914.webp" alt="Earlier illustration of Middleton · March 1916"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/hall1914.webp" alt="Revised illustration of Middleton · March 1916"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-hall1914.jpeg" alt="Previous conversation with the young farmer"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-hall1914.webp" alt="New conversation with the young farmer"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/middletonOrchard.webp" alt="New illustration of Near Middleton · March 1916"><figcaption>Near Middleton · March 1916</figcaption></figure><div><small>New walk  ·  Passage 1</small><h3>At the end of the row</h3><p>Look at the apple trees, the town below and the snow. What is on the farmer’s mind at the end of this morning’s work?</p><p><b>Look for</b> Apple trees · Town below · Soft snow</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/world-war-one/#character=vimy">Open the storyline for Vimy Ridge →</a></article>
-<article><small>Storyline  /  The Somme</small>
-<h3>Different reasons to join</h3><p>Amherst recruiting office · November 1914  ·  Passage 205</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-office1915.webp" alt="Earlier illustration of Amherst recruiting office · November 1914"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/office1915.webp" alt="Revised illustration of Amherst recruiting office · November 1914"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-office1915.jpeg" alt="Previous conversation with the miner"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-office1915.webp" alt="New conversation with the miner"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/springhillStreet.webp" alt="New illustration of Springhill · August 5, 1914"><figcaption>Springhill · August 5, 1914</figcaption></figure><div><small>New walk  ·  Passage 201</small><h3>News in the street</h3><p>Trace the miner’s route from the pit to the wagon. What news has brought people out into the street?</p><p><b>Look for</b> Coal mine · Wagon · Telegram</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/world-war-one/#character=somme">Open the storyline for The Somme →</a></article>
-<article><small>Storyline  /  The Nursing Sister</small>
-<h3>Care and uncertainty</h3><p>Surgical ward · fall 1916  ·  Passage 313</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-ward1917.webp" alt="Earlier illustration of Surgical ward · fall 1916"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/ward1917.webp" alt="Revised illustration of Surgical ward · fall 1916"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-ward1917.jpeg" alt="Previous conversation with the nursing sister"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-ward1917.webp" alt="New conversation with the nursing sister"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/wardHalifax.webp" alt="New illustration of Victoria General Hospital, Halifax · Fall 1915"><figcaption>Victoria General Hospital, Halifax · Fall 1915</figcaption></figure><div><small>New walk  ·  Passage 301</small><h3>A notice at the hospital</h3><p>Visit a bed, look out over the harbour and find the notice. How is the war reaching a nurse in Halifax?</p><p><b>Look for</b> Ward bed · Harbour · Notice</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/world-war-one/#character=nurse">Open the storyline for The Nursing Sister →</a></article>
-<article><small>Storyline  /  The Home Front</small>
-<h3>Work, money and judgement</h3><p>Front room · spring 1916  ·  Passage 407</p><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/old-kitchen.webp" alt="Earlier illustration of Front room · spring 1916"><figcaption>Earlier scene</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/kitchen.webp" alt="Revised illustration of Front room · spring 1916"><figcaption>Updated scene</figcaption></figure></div>
-<details><summary>Compare the conversation portraits</summary><div class="duo"><figure><img loading="lazy" width="640" height="360" src="plates/before-kitchen.jpeg" alt="Previous conversation with the mill worker"><figcaption>Earlier portrait</figcaption></figure><figure><img loading="lazy" width="640" height="360" src="plates/talk-kitchen.webp" alt="New conversation with the mill worker"><figcaption>Updated portrait</figcaption></figure></div></details>
-<div class="new"><figure><img loading="lazy" width="640" height="360" src="plates/truroRailHouse.webp" alt="New illustration of Truro · Fall 1915"><figcaption>Truro · Fall 1915</figcaption></figure><div><small>New walk  ·  Passage 401</small><h3>A house by the tracks</h3><p>Find the dishes, the railway yard and the coal. Which details help explain why Tom’s news worries you?</p><p><b>Look for</b> Dishes · Railway yard · Coal</p></div></div>
-<a class="play" href="https://nseducation.github.io/storygames/world-war-one/#character=home">Open the storyline for The Home Front →</a></article>
-<a href="#top" class="back">Back to all five games ↑</a></section>
-</main><footer><p>These views were captured from the 3D renderer. The controls and clue markers appear during play. The optional text view works even when 3D is unavailable.</p><a href="../teachers/">Teacher guide</a>  ·  <a href="../audio/credits.html">Recording credits</a></footer></body></html>
+<header><div class="wrap">
+<div class="row"><small>Storygames · Illustration review</small><a href="../teachers/">Teacher guide</a></div>
+<h1>39 walkable scenes</h1>
+<p>Compare the earlier and updated views from five games and 19 storylines. Each scene has a field book task with three stops.</p>
+<nav aria-label="Choose a game">
+<a href="#words-we-carry">The Words We Carry</a>
+<a href="#day-the-soldiers-came">The Day the Soldiers Came</a>
+<a href="#milling-table">The Milling Table</a>
+<a href="#what-the-box-remembers">What the Box Remembers</a>
+<a href="#world-war-one">World War I · Nova Scotians at War</a>
+</nav></div></header>
+<main class="wrap">
+<details class="help"><summary>How to review a scene and try it in the story</summary>
+<p>Choose an image to see it at full size. In scenes with a conversation, expand the portrait comparison to see who speaks. Check the clothing, gestures and surroundings against the passage. These illustrations still need historical and community review.</p>
+<p>Open a storyline and choose the character to begin. Your choices affect which passages you reach. At a walkable passage, select <b>Walk through the scene</b>. Tap a person or object, or press 1, 2 or 3. Follow the prompt at each stop and try using your field book item at a different stop.</p>
+<p>Use <b>Return to the story</b> to leave at any time. You can also explore in text view.</p>
+</details>
+<section id="words-we-carry" style="--book:#175f55">
+<div class="heading"><h2>The Words We Carry</h2><nav aria-label="The Words We Carry storylines">
+<a href="#words-we-carry-chickadee">Chickadee</a>
+<a href="#words-we-carry-lizzie">Lizzie</a>
+<a href="#words-we-carry-frank">Frank</a>
+<a href="#words-we-carry-theresa">Theresa</a>
+<a href="#words-we-carry-muin">Muin</a>
+</nav></div>
+<article id="words-we-carry-chickadee"><div class="row story"><div><h3>Chickadee</h3><p>How oral knowledge guides travel and community decisions</p></div><a class="play" href="../words-we-carry/#character=chickadee" aria-label="Open the storyline for Chickadee">Open storyline →</a></div>
+<div class="scene" id="mapleMoonCamp"><div class="row"><h4>When does winter end?</h4><p class="where">The winter camp on the lakes · Maple Sugar moon · Passage 701</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-mapleMoonCamp.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-mapleMoonCamp.webp" alt="Earlier view of The winter camp on the lakes · Maple Sugar moon"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/mapleMoonCamp.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/mapleMoonCamp.webp" alt="Updated view of The winter camp on the lakes · Maple Sugar moon with Nukumi, Lakeshore, Maples"></a></figure>
+</div><p class="goal"><b>Field book</b> What tells Chickadee that the time to leave winter camp is near?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Nukumi</li>
+<li><span aria-hidden="true">2</span>Lakeshore</li>
+<li><span aria-hidden="true">3</span>Maples</li>
+</ol>
+</div>
+<div class="scene" id="council"><div class="row"><h4>Listening at the council</h4><p class="where">The Narrows · summer council · Passage 721</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-council.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-council.webp" alt="Earlier view of The Narrows · summer council"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/council.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/council.webp" alt="Updated view of The Narrows · summer council with Families, Council, Nukumi"></a></figure>
+</div><p class="goal"><b>Field book</b> What will Chickadee need to remember when everyone has spoken?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Families</li>
+<li><span aria-hidden="true">2</span>Council</li>
+<li><span aria-hidden="true">3</span>Nukumi</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Chickadee</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-council.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-council.webp" alt="Earlier portrait of Chickadee"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-council.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-council.webp" alt="Updated portrait of Chickadee"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="words-we-carry-lizzie"><div class="row story"><div><h3>Lizzie</h3><p>How land disputes shape a community’s options after a disaster</p></div><a class="play" href="../words-we-carry/#character=lizzie" aria-label="Open the storyline for Lizzie">Open storyline →</a></div>
+<div class="scene" id="kepekekSummer"><div class="row"><h4>Who could use Lizzie’s help?</h4><p class="where">Kepe’kek, Turtle Grove · July 1916 · Passage 1</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-kepekekSummer.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-kepekekSummer.webp" alt="Earlier view of Kepe’kek, Turtle Grove · July 1916"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/kepekekSummer.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/kepekekSummer.webp" alt="Updated view of Kepe’kek, Turtle Grove · July 1916 with Mama, Halifax, Hockey sticks"></a></figure>
+</div><p class="goal"><b>Field book</b> Which job could take Lizzie across the Narrows on Saturday?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Mama</li>
+<li><span aria-hidden="true">2</span>Halifax</li>
+<li><span aria-hidden="true">3</span>Hockey sticks</li>
+</ol>
+</div>
+<div class="scene" id="market"><div class="row"><h4>The price of a basket</h4><p class="where">Halifax City Market · Passage 7</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-market.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-market.webp" alt="Earlier view of Halifax City Market"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/market.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/market.webp" alt="Updated view of Halifax City Market with Customer, Mama, Mrs. Ward"></a></figure>
+</div><p class="goal"><b>Field book</b> How much of Mama’s work does the customer’s offer cover?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Customer</li>
+<li><span aria-hidden="true">2</span>Mama</li>
+<li><span aria-hidden="true">3</span>Mrs. Ward</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Lizzie</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-market.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-market.webp" alt="Earlier portrait of Lizzie"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-market.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-market.webp" alt="Updated portrait of Lizzie"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="words-we-carry-frank"><div class="row story"><div><h3>Frank</h3><p>What wartime letters reveal and leave out</p></div><a class="play" href="../words-we-carry/#character=frank" aria-label="Open the storyline for Frank">Open storyline →</a></div>
+<div class="scene" id="fishersGrantIce"><div class="row"><h4>How does Frank earn a living?</h4><p class="where">Fisher’s Grant, near Piktuk · January 1915 · Passage 900</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-fishersGrantIce.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-fishersGrantIce.webp" alt="Earlier view of Fisher’s Grant, near Piktuk · January 1915"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/fishersGrantIce.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/fishersGrantIce.webp" alt="Updated view of Fisher’s Grant, near Piktuk · January 1915 with Ash log, Winter harbour, Ash splints"></a></figure>
+</div><p class="goal"><b>Field book</b> How does a log on the winter shore become material for baskets?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Ash log</li>
+<li><span aria-hidden="true">2</span>Winter harbour</li>
+<li><span aria-hidden="true">3</span>Ash splints</li>
+</ol>
+</div>
+<div class="scene" id="farm"><div class="row"><h4>A language heard differently</h4><p class="where">Siege Farm · Passage 922</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-farm.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-farm.webp" alt="Earlier view of Siege Farm"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/farm.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/farm.webp" alt="Updated view of Siege Farm with Joe and Louis, Tea mugs, Sergeant"></a></figure>
+</div><p class="goal"><b>Field book</b> How does the sergeant’s guess compare with Frank’s conversation?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Joe and Louis</li>
+<li><span aria-hidden="true">2</span>Tea mugs</li>
+<li><span aria-hidden="true">3</span>Sergeant</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Frank</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-farm.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-farm.webp" alt="Earlier portrait of Frank"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-farm.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-farm.webp" alt="Updated portrait of Frank"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="words-we-carry-theresa"><div class="row story"><div><h3>Theresa</h3><p>Listening to a friend and respecting what she chooses to share</p></div><a class="play" href="../words-we-carry/#character=theresa" aria-label="Open the storyline for Theresa">Open storyline →</a></div>
+<div class="scene" id="indianBrookBank"><div class="row"><h4>Who saw it first?</h4><p class="where">Indian Brook, Sipekne’katik · The last week of summer, 1959 · Passage 201</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-indianBrookBank.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-indianBrookBank.webp" alt="Earlier view of Indian Brook, Sipekne’katik · The last week of summer, 1959"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/indianBrookBank.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/indianBrookBank.webp" alt="Updated view of Indian Brook, Sipekne’katik · The last week of summer, 1959 with Mary-Lou, Brook bank, Eel"></a></figure>
+</div><p class="goal"><b>Field book</b> Which part of the girls’ story can you settle by following the race?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Mary-Lou</li>
+<li><span aria-hidden="true">2</span>Brook bank</li>
+<li><span aria-hidden="true">3</span>Eel</li>
+</ol>
+</div>
+<div class="scene" id="classroom"><div class="row"><h4>Who tells the history?</h4><p class="where">History class · Passage 220</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-classroom.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-classroom.webp" alt="Earlier view of History class"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/classroom.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/classroom.webp" alt="Updated view of History class with History book, Third row, Ruth"></a></figure>
+</div><p class="goal"><b>Field book</b> What evidence in the room challenges the history book?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>History book</li>
+<li><span aria-hidden="true">2</span>Third row</li>
+<li><span aria-hidden="true">3</span>Ruth</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Theresa</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-classroom.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-classroom.webp" alt="Earlier portrait of Theresa"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-classroom.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-classroom.webp" alt="Updated portrait of Theresa"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="words-we-carry-muin"><div class="row story"><div><h3>Muin</h3><p>Who decides which family stories to share at school</p></div><a class="play" href="../words-we-carry/#character=muin" aria-label="Open the storyline for Muin">Open storyline →</a></div>
+<div class="scene" id="dartmouthRink"><div class="row"><h4>What does Muin mean?</h4><p class="where">A rink in Dartmouth · September 2026 · Passage 501</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-dartmouthRink.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-dartmouthRink.webp" alt="Earlier view of A rink in Dartmouth · September 2026"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/dartmouthRink.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/dartmouthRink.webp" alt="Updated view of A rink in Dartmouth · September 2026 with Sticks, Ice gate, New winger"></a></figure>
+</div><p class="goal"><b>Field book</b> What does a question at hockey practice bring out about Muin’s family?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Sticks</li>
+<li><span aria-hidden="true">2</span>Ice gate</li>
+<li><span aria-hidden="true">3</span>New winger</li>
+</ol>
+</div>
+<div class="scene" id="modern"><div class="row"><h4>An invitation or a responsibility?</h4><p class="where">At school · Mi’kmaq History Month · Passage 513</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-modern.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-modern.webp" alt="Earlier view of At school · Mi’kmaq History Month"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/modern.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/modern.webp" alt="Updated view of At school · Mi’kmaq History Month with Teacher, Project, Note cards"></a></figure>
+</div><p class="goal"><b>Field book</b> What would Muin want to weigh before answering his teacher?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Teacher</li>
+<li><span aria-hidden="true">2</span>Project</li>
+<li><span aria-hidden="true">3</span>Note cards</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Muin</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-modern.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-modern.webp" alt="Earlier portrait of Muin"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-modern.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-modern.webp" alt="Updated portrait of Muin"></a></figure>
+</div></details>
+</div>
+</article>
+<a class="back" href="#top">Back to all five games ↑</a></section>
+<section id="day-the-soldiers-came" style="--book:#244779">
+<div class="heading"><h2>The Day the Soldiers Came</h2><nav aria-label="The Day the Soldiers Came storylines">
+<a href="#day-the-soldiers-came-anne">Anne</a>
+<a href="#day-the-soldiers-came-pierre">Pierre</a>
+<a href="#day-the-soldiers-came-qalipu">Muin</a>
+<a href="#day-the-soldiers-came-emile">Émile</a>
+</nav></div>
+<article id="day-the-soldiers-came-anne"><div class="row story"><div><h3>Anne</h3><p>Family responsibilities under the threat of forced removal</p></div><a class="play" href="../day-the-soldiers-came/#character=anne" aria-label="Open the storyline for Anne">Open storyline →</a></div>
+<div class="scene" id="landryHearth"><div class="row"><h4>What keeps Anne inside?</h4><p class="where">Grand-Pré · October 8, 1755 · Passage 1</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-landryHearth.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-landryHearth.webp" alt="Earlier view of Grand-Pré · October 8, 1755"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/landryHearth.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/landryHearth.webp" alt="Updated view of Grand-Pré · October 8, 1755 with Closed door, Fricot pot, Grand-mère Cécile"></a></figure>
+</div><p class="goal"><b>Field book</b> What can Anne tell Grand-mère about the road from inside the house?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Closed door</li>
+<li><span aria-hidden="true">2</span>Fricot pot</li>
+<li><span aria-hidden="true">3</span>Grand-mère Cécile</li>
+</ol>
+</div>
+<div class="scene" id="shore"><div class="row"><h4>What can Anne know?</h4><p class="where">Grand-Pré · the shore, 1755 · Passage 5</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-shore.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-shore.webp" alt="Earlier view of Grand-Pré · the shore, 1755"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/shore.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/shore.webp" alt="Updated view of Grand-Pré · the shore, 1755 with Grand-mère, Maman and Jean-Baptiste, Madame Marguerite"></a></figure>
+</div><p class="goal"><b>Field book</b> Who might stay with Grand-mère while Anne tries to reach her family?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Grand-mère</li>
+<li><span aria-hidden="true">2</span>Maman and Jean-Baptiste</li>
+<li><span aria-hidden="true">3</span>Madame Marguerite</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Anne</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-shore.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-shore.webp" alt="Earlier portrait of Anne"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-shore.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-shore.webp" alt="Updated portrait of Anne"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="day-the-soldiers-came-pierre"><div class="row story"><div><h3>Pierre</h3><p>Weighing evidence and risk before the outcome is known</p></div><a class="play" href="../day-the-soldiers-came/#character=pierre" aria-label="Open the storyline for Pierre">Open storyline →</a></div>
+<div class="scene" id="harvest"><div class="row"><h4>A notice and a family’s questions</h4><p class="where">Grand-Pré · September 4, 1755 · Passage 201</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-harvest.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-harvest.webp" alt="Earlier view of Grand-Pré · September 4, 1755"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/harvest.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/harvest.webp" alt="Updated view of Grand-Pré · September 4, 1755 with Man on the road, Cut wheat, Papa"></a></figure>
+</div><p class="goal"><b>Field book</b> Does tomorrow’s order apply to both Pierre and Papa?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Man on the road</li>
+<li><span aria-hidden="true">2</span>Cut wheat</li>
+<li><span aria-hidden="true">3</span>Papa</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Pierre</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-harvest.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-harvest.webp" alt="Earlier portrait of Pierre"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-harvest.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-harvest.webp" alt="Updated portrait of Pierre"></a></figure>
+</div></details>
+</div>
+<div class="scene" id="minasDyke"><div class="row"><h4>What does Pierre notice at high tide?</h4><p class="where">Minas Basin · September 4, 1755 · Passage 204</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-minasDyke.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-minasDyke.webp" alt="Earlier view of Minas Basin · September 4, 1755"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/minasDyke.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/minasDyke.webp" alt="Updated view of Minas Basin · September 4, 1755 with Dyke path, Anchored ships, Bare beach"></a></figure>
+</div><p class="goal"><b>Field book</b> What makes these ships different from the trading ships Pierre knows?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Dyke path</li>
+<li><span aria-hidden="true">2</span>Anchored ships</li>
+<li><span aria-hidden="true">3</span>Bare beach</li>
+</ol>
+</div>
+</article>
+<article id="day-the-soldiers-came-qalipu"><div class="row story"><div><h3>Muin</h3><p>Mi’kmaw decisions about land, safety and alliances during the Deportation</p></div><a class="play" href="../day-the-soldiers-came/#character=qalipu" aria-label="Open the storyline for Muin">Open storyline →</a></div>
+<div class="scene" id="river"><div class="row"><h4>Two communities, connected histories</h4><p class="where">Gaspereau River · a September night, 1755 · Passage 501</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-river.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-river.webp" alt="Earlier view of Gaspereau River · a September night, 1755"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/river.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/river.webp" alt="Updated view of Gaspereau River · a September night, 1755 with Kloqoej, Church lights, Kitpu"></a></figure>
+</div><p class="goal"><b>Field book</b> How does news from Grand-Pré reach Muin’s family on the Gaspereau?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Kloqoej</li>
+<li><span aria-hidden="true">2</span>Church lights</li>
+<li><span aria-hidden="true">3</span>Kitpu</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Muin</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-river.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-river.webp" alt="Earlier portrait of Muin"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-river.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-river.webp" alt="Updated portrait of Muin"></a></figure>
+</div></details>
+</div>
+<div class="scene" id="grandPreLookout"><div class="row"><h4>What can Muin see from the trees?</h4><p class="where">Above Grand-Pré · September 5, 1755 · Passage 502</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-grandPreLookout.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-grandPreLookout.webp" alt="Earlier view of Above Grand-Pré · September 5, 1755"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/grandPreLookout.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/grandPreLookout.webp" alt="Updated view of Above Grand-Pré · September 5, 1755 with Road to the church, Church doors, Women by the fence"></a></figure>
+</div><p class="goal"><b>Field book</b> What did Muin and Kitpu see change between afternoon and dusk?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Road to the church</li>
+<li><span aria-hidden="true">2</span>Church doors</li>
+<li><span aria-hidden="true">3</span>Women by the fence</li>
+</ol>
+</div>
+</article>
+<article id="day-the-soldiers-came-emile"><div class="row story"><div><h3>Émile</h3><p>How family memory and language influence enlistment</p></div><a class="play" href="../day-the-soldiers-came/#character=emile" aria-label="Open the storyline for Émile">Open storyline →</a></div>
+<div class="scene" id="fishing"><div class="row"><h4>What a recruiting poster cannot tell you</h4><p class="where">West Pubnico · before dawn, May 1916 · Passage 701</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-fishing.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-fishing.webp" alt="Earlier view of West Pubnico · before dawn, May 1916"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/fishing.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/fishing.webp" alt="Updated view of West Pubnico · before dawn, May 1916 with Papa, Village doors, Store poster"></a></figure>
+</div><p class="goal"><b>Field book</b> What connects Émile to home as he reads the invitation to enlist?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Papa</li>
+<li><span aria-hidden="true">2</span>Village doors</li>
+<li><span aria-hidden="true">3</span>Store poster</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Émile</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-fishing.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-fishing.webp" alt="Earlier portrait of Émile"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-fishing.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-fishing.webp" alt="Updated portrait of Émile"></a></figure>
+</div></details>
+</div>
+<div class="scene" id="pubnicoYard"><div class="row"><h4>Why keep the snowshoes?</h4><p class="where">West Pubnico · May 1916 · Passage 703</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-pubnicoYard.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-pubnicoYard.webp" alt="Earlier view of West Pubnico · May 1916"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/pubnicoYard.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/pubnicoYard.webp" alt="Updated view of West Pubnico · May 1916 with Fishing net, Mémère, Snowshoes"></a></figure>
+</div><p class="goal"><b>Field book</b> How much of the snowshoes’ story can Mémère pass on to Émile?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Fishing net</li>
+<li><span aria-hidden="true">2</span>Mémère</li>
+<li><span aria-hidden="true">3</span>Snowshoes</li>
+</ol>
+</div>
+</article>
+<a class="back" href="#top">Back to all five games ↑</a></section>
+<section id="milling-table" style="--book:#61447a">
+<div class="heading"><h2>The Milling Table</h2><nav aria-label="The Milling Table storylines">
+<a href="#milling-table-kirsty">Kirsty</a>
+<a href="#milling-table-angus">Angus</a>
+<a href="#milling-table-mary">Mary</a>
+</nav></div>
+<article id="milling-table-kirsty"><div class="row story"><div><h3>Kirsty</h3><p>Questioning what newcomers assume about land and belonging</p></div><a class="play" href="../milling-table/#character=kirsty" aria-label="Open the storyline for Kirsty">Open storyline →</a></div>
+<div class="scene" id="hectorAtLochBroom"><div class="row"><h4>A week before sailing</h4><p class="where">Loch Broom, Scotland · July 1773 · Passage 1</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-hectorAtLochBroom.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-hectorAtLochBroom.webp" alt="Earlier view of Loch Broom, Scotland · July 1773"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/hectorAtLochBroom.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/hectorAtLochBroom.webp" alt="Updated view of Loch Broom, Scotland · July 1773 with House door, The Hector, Clachan church"></a></figure>
+</div><p class="goal"><b>Field book</b> Follow Kirsty’s path from the house to the loch. What would a passenger list leave out?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>House door</li>
+<li><span aria-hidden="true">2</span>The Hector</li>
+<li><span aria-hidden="true">3</span>Clachan church</li>
+</ol>
+</div>
+<div class="scene" id="winter"><div class="row"><h4>Whose doorway?</h4><p class="where">Piktuk · winter 1773 · Passage 24</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-winter.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-winter.webp" alt="Earlier view of Piktuk · winter 1773"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/winter.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/winter.webp" alt="Updated view of Piktuk · winter 1773 with The gift, The girl, Shelter door"></a></figure>
+</div><p class="goal"><b>Field book</b> Follow Kirsty’s first exchange at Piktuk. Which parts can she understand without sharing a language?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>The gift</li>
+<li><span aria-hidden="true">2</span>The girl</li>
+<li><span aria-hidden="true">3</span>Shelter door</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Kirsty</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-winter.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-winter.webp" alt="Earlier portrait of Kirsty"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-winter.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-winter.webp" alt="Updated portrait of Kirsty"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="milling-table-angus"><div class="row story"><div><h3>Angus</h3><p>Examining the responsibilities of displaced Gaels who settle on Mi’kmaw land</p></div><a class="play" href="../milling-table/#character=angus" aria-label="Open the storyline for Angus">Open storyline →</a></div>
+<div class="scene" id="croft"><div class="row"><h4>One island, different stakes</h4><p class="where">Kinloch, Isle of Rum · June 1826 · Passage 201</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-croft.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-croft.webp" alt="Earlier view of Kinloch, Isle of Rum · June 1826"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/croft.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/croft.webp" alt="Updated view of Kinloch, Isle of Rum · June 1826 with Father, Mother, The township"></a></figure>
+</div><p class="goal"><b>Field book</b> Compare Lachlan’s view of the voyage with Mother’s. What will the landlord pay for, and what will the family lose?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Father</li>
+<li><span aria-hidden="true">2</span>Mother</li>
+<li><span aria-hidden="true">3</span>The township</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Angus</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-croft.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-croft.webp" alt="Earlier portrait of Angus"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-croft.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-croft.webp" alt="Updated portrait of Angus"></a></figure>
+</div></details>
+</div>
+<div class="scene" id="kinlochEmbarkation"><div class="row"><h4>What can a family carry?</h4><p class="where">Kinloch, Isle of Rum · July 11, 1826 · Passage 205</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-kinlochEmbarkation.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-kinlochEmbarkation.webp" alt="Earlier view of Kinloch, Isle of Rum · July 11, 1826"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/kinlochEmbarkation.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/kinlochEmbarkation.webp" alt="Updated view of Kinloch, Isle of Rum · July 11, 1826 with Small boat, Ships in the bay, Grandfather"></a></figure>
+</div><p class="goal"><b>Field book</b> Trace the journey from the beach to the ships. Find one thing the family can take and one thing it cannot pack.</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Small boat</li>
+<li><span aria-hidden="true">2</span>Ships in the bay</li>
+<li><span aria-hidden="true">3</span>Grandfather</li>
+</ol>
+</div>
+<div class="scene" id="schoolhouse"><div class="row"><h4>Whose voice is missing?</h4><p class="where">Whycocomagh schoolhouse · 1855 · Passage 224</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-schoolhouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-schoolhouse.webp" alt="Earlier view of Whycocomagh schoolhouse · 1855"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/schoolhouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/schoolhouse.webp" alt="Updated view of Whycocomagh schoolhouse · 1855 with The empty seat, Paper and pen, The neighbour"></a></figure>
+</div><p class="goal"><b>Field book</b> In 1855, two groups ask for very different things. Whose request can Angus hear directly in the room?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>The empty seat</li>
+<li><span aria-hidden="true">2</span>Paper and pen</li>
+<li><span aria-hidden="true">3</span>The neighbour</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Angus</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-schoolhouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-schoolhouse.webp" alt="Earlier portrait of Angus"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-schoolhouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-schoolhouse.webp" alt="Updated portrait of Angus"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="milling-table-mary"><div class="row story"><div><h3>Mary</h3><p>Weighing a nurse’s duties to family, patients and community</p></div><a class="play" href="../milling-table/#character=mary" aria-label="Open the storyline for Mary">Open storyline →</a></div>
+<div class="scene" id="portHoodKitchen"><div class="row"><h4>Where can Mary help?</h4><p class="where">Port Hood, Cape Breton · February 1916 · Passage 501</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-portHoodKitchen.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-portHoodKitchen.webp" alt="Earlier view of Port Hood, Cape Breton · February 1916"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/portHoodKitchen.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/portHoodKitchen.webp" alt="Updated view of Port Hood, Cape Breton · February 1916 with Mother, Newspaper, Port Hood"></a></figure>
+</div><p class="goal"><b>Field book</b> Find the call for nurses and look out at Port Hood. What could Mary do in each place?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Mother</li>
+<li><span aria-hidden="true">2</span>Newspaper</li>
+<li><span aria-hidden="true">3</span>Port Hood</li>
+</ol>
+</div>
+<div class="scene" id="ward"><div class="row"><h4>Words that make a ward feel like home</h4><p class="where">Étaples · summer 1918 · Passage 522</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-ward.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-ward.webp" alt="Earlier view of Étaples · summer 1918"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/ward.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/ward.webp" alt="Updated view of Étaples · summer 1918 with Frank, Nurse’s table, The man in the next bed"></a></figure>
+</div><p class="goal"><b>Field book</b> Follow a joke across the ward. What does Mary learn by asking the man in the next bed?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Frank</li>
+<li><span aria-hidden="true">2</span>Nurse’s table</li>
+<li><span aria-hidden="true">3</span>The man in the next bed</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Mary</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-ward.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-ward.webp" alt="Earlier portrait of Mary"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-ward.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-ward.webp" alt="Updated portrait of Mary"></a></figure>
+</div></details>
+</div>
+</article>
+<a class="back" href="#top">Back to all five games ↑</a></section>
+<section id="what-the-box-remembers" style="--book:#813655">
+<div class="heading"><h2>What the Box Remembers</h2><nav aria-label="What the Box Remembers storylines">
+<a href="#what-the-box-remembers-sam">Sam</a>
+<a href="#what-the-box-remembers-isaac">Isaac</a>
+<a href="#what-the-box-remembers-ruth">Ruth</a>
+</nav></div>
+<article id="what-the-box-remembers-sam"><div class="row story"><div><h3>Sam</h3><p>Tracing how delayed land grants shaped a family’s choices</p></div><a class="play" href="../what-the-box-remembers/#character=sam" aria-label="Open the storyline for Sam">Open storyline →</a></div>
+<div class="scene" id="frauncesRegister"><div class="row"><h4>Who gets to leave?</h4><p class="where">Fraunces Tavern, New York · July 1783 · Passage 1</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-frauncesRegister.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-frauncesRegister.webp" alt="Earlier view of Fraunces Tavern, New York · July 1783"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/frauncesRegister.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/frauncesRegister.webp" alt="Updated view of Fraunces Tavern, New York · July 1783 with Hannah, Clerk, Birch certificate"></a></figure>
+</div><p class="goal"><b>Field book</b> How does Sam show the officers that he can leave New York?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Hannah</li>
+<li><span aria-hidden="true">2</span>Clerk</li>
+<li><span aria-hidden="true">3</span>Birch certificate</li>
+</ol>
+</div>
+<div class="scene" id="meetinghouse"><div class="row"><h4>A promise and a choice</h4><p class="where">Birchtown meetinghouse · fall 1791 · Passage 34</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-meetinghouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-meetinghouse.webp" alt="Earlier view of Birchtown meetinghouse · fall 1791"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/meetinghouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/meetinghouse.webp" alt="Updated view of Birchtown meetinghouse · fall 1791 with John Clarkson, Meetinghouse, Sam"></a></figure>
+</div><p class="goal"><b>Field book</b> What would Hannah want to check before trusting the offer?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>John Clarkson</li>
+<li><span aria-hidden="true">2</span>Meetinghouse</li>
+<li><span aria-hidden="true">3</span>Sam</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Hannah</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-meetinghouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-meetinghouse.webp" alt="Earlier portrait of Hannah"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-meetinghouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-meetinghouse.webp" alt="Updated portrait of Hannah"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="what-the-box-remembers-isaac"><div class="row story"><div><h3>Isaac</h3><p>Examining Black Nova Scotians’ campaign for the right to serve</p></div><a class="play" href="../what-the-box-remembers/#character=isaac" aria-label="Open the storyline for Isaac">Open storyline →</a></div>
+<div class="scene" id="office"><div class="row"><h4>Who gets to serve?</h4><p class="where">Halifax recruiting office · August 1915 · Passage 201</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-office.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-office.webp" alt="Earlier view of Halifax recruiting office · August 1915"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/office.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/office.webp" alt="Updated view of Halifax recruiting office · August 1915 with Poster, Waiting men, Sergeant"></a></figure>
+</div><p class="goal"><b>Field book</b> Who decides whether Isaac can enlist?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Poster</li>
+<li><span aria-hidden="true">2</span>Waiting men</li>
+<li><span aria-hidden="true">3</span>Sergeant</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Isaac</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-office.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-office.webp" alt="Earlier portrait of Isaac"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-office.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-office.webp" alt="Updated portrait of Isaac"></a></figure>
+</div></details>
+</div>
+<div class="scene" id="halifaxCargoDock"><div class="row"><h4>On the dock or on deck?</h4><p class="where">Halifax docks · 1915–1916 · Passage 205</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-halifaxCargoDock.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-halifaxCargoDock.webp" alt="Earlier view of Halifax docks · 1915–1916"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/halifaxCargoDock.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/halifaxCargoDock.webp" alt="Updated view of Halifax docks · 1915–1916 with Foreman, Troopship, Families"></a></figure>
+</div><p class="goal"><b>Field book</b> Why does Isaac picture himself on the deck of a ship he loads?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Foreman</li>
+<li><span aria-hidden="true">2</span>Troopship</li>
+<li><span aria-hidden="true">3</span>Families</li>
+</ol>
+</div>
+</article>
+<article id="what-the-box-remembers-ruth"><div class="row story"><div><h3>Ruth</h3><p>Asking whose voices count when a city plans to move a community</p></div><a class="play" href="../what-the-box-remembers/#character=ruth" aria-label="Open the storyline for Ruth">Open storyline →</a></div>
+<div class="scene" id="basinFishingRocks"><div class="row"><h4>Morning at the Basin</h4><p class="where">Africville, Bedford Basin · July 1964 · Passage 501</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-basinFishingRocks.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-basinFishingRocks.webp" alt="Earlier view of Africville, Bedford Basin · July 1964"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/basinFishingRocks.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/basinFishingRocks.webp" alt="Updated view of Africville, Bedford Basin · July 1964 with Freight train, Grandpa Isaac, Hand line"></a></figure>
+</div><p class="goal"><b>Field book</b> What catches Grandpa’s attention while he and Ruth wait for a bite?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Freight train</li>
+<li><span aria-hidden="true">2</span>Grandpa Isaac</li>
+<li><span aria-hidden="true">3</span>Hand line</li>
+</ol>
+</div>
+<div class="scene" id="hall"><div class="row"><h4>A community and a city plan</h4><p class="where">Seaview church, Africville · August 1964 · Passage 509</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-hall.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-hall.webp" alt="Earlier view of Seaview church, Africville · August 1964"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/hall.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/hall.webp" alt="Updated view of Seaview church, Africville · August 1964 with City representative, Residents, Hymnbook"></a></figure>
+</div><p class="goal"><b>Field book</b> What does Ruth know about home that the city’s plan leaves out?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>City representative</li>
+<li><span aria-hidden="true">2</span>Residents</li>
+<li><span aria-hidden="true">3</span>Hymnbook</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · Ruth</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-hall.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-hall.webp" alt="Earlier portrait of Ruth"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-hall.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-hall.webp" alt="Updated portrait of Ruth"></a></figure>
+</div></details>
+</div>
+</article>
+<a class="back" href="#top">Back to all five games ↑</a></section>
+<section id="world-war-one" style="--book:#923d2b">
+<div class="heading"><h2>World War I · Nova Scotians at War</h2><nav aria-label="World War I · Nova Scotians at War storylines">
+<a href="#world-war-one-vimy">Vimy Ridge</a>
+<a href="#world-war-one-somme">The Somme</a>
+<a href="#world-war-one-nurse">The Nursing Sister</a>
+<a href="#world-war-one-home">The Home Front</a>
+</nav></div>
+<article id="world-war-one-vimy"><div class="row story"><div><h3>Vimy Ridge</h3><p>Weighing orders against the urge to help a friend</p></div><a class="play" href="../world-war-one/#character=vimy" aria-label="Open the storyline for Vimy Ridge">Open storyline →</a></div>
+<div class="scene" id="middletonOrchard"><div class="row"><h4>At the end of the row</h4><p class="where">Near Middleton · March 1916 · Passage 1</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-middletonOrchard.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-middletonOrchard.webp" alt="Earlier view of Near Middleton · March 1916"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/middletonOrchard.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/middletonOrchard.webp" alt="Updated view of Near Middleton · March 1916 with Apple ladder, Father, Thawing snow"></a></figure>
+</div><p class="goal"><b>Field book</b> What did people expect in 1914, and what do you see now?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Apple ladder</li>
+<li><span aria-hidden="true">2</span>Father</li>
+<li><span aria-hidden="true">3</span>Thawing snow</li>
+</ol>
+</div>
+<div class="scene" id="hall1914"><div class="row"><h4>What persuades someone?</h4><p class="where">Middleton · March 1916 · Passage 3</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-hall1914.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-hall1914.webp" alt="Earlier view of Middleton · March 1916"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/hall1914.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/hall1914.webp" alt="Updated view of Middleton · March 1916 with Poster, Sergeant, Audience"></a></figure>
+</div><p class="goal"><b>Field book</b> Find two ways the meeting could make a young person feel pressure to join.</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Poster</li>
+<li><span aria-hidden="true">2</span>Sergeant</li>
+<li><span aria-hidden="true">3</span>Audience</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · the young farmer</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-hall1914.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-hall1914.webp" alt="Earlier portrait of the young farmer"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-hall1914.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-hall1914.webp" alt="Updated portrait of the young farmer"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="world-war-one-somme"><div class="row story"><div><h3>The Somme</h3><p>Exploring how work and friendship influence enlistment</p></div><a class="play" href="../world-war-one/#character=somme" aria-label="Open the storyline for The Somme">Open storyline →</a></div>
+<div class="scene" id="springhillStreet"><div class="row"><h4>News in the street</h4><p class="where">Springhill · August 5, 1914 · Passage 201</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-springhillStreet.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-springhillStreet.webp" alt="Earlier view of Springhill · August 5, 1914"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/springhillStreet.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/springhillStreet.webp" alt="Updated view of Springhill · August 5, 1914 with Coal cart, Reader, Telegram"></a></figure>
+</div><p class="goal"><b>Field book</b> Which part of the news can you check against a telegram?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Coal cart</li>
+<li><span aria-hidden="true">2</span>Reader</li>
+<li><span aria-hidden="true">3</span>Telegram</li>
+</ol>
+</div>
+<div class="scene" id="office1915"><div class="row"><h4>Different reasons to join</h4><p class="where">Amherst recruiting office · November 1914 · Passage 205</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-office1915.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-office1915.webp" alt="Earlier view of Amherst recruiting office · November 1914"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/office1915.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/office1915.webp" alt="Updated view of Amherst recruiting office · November 1914 with Ned, Boot prints, Recruiter"></a></figure>
+</div><p class="goal"><b>Field book</b> How could the same recruiting question bring out different reasons to join?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Ned</li>
+<li><span aria-hidden="true">2</span>Boot prints</li>
+<li><span aria-hidden="true">3</span>Recruiter</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · the miner</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-office1915.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-office1915.webp" alt="Earlier portrait of the miner"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-office1915.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-office1915.webp" alt="Updated portrait of the miner"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="world-war-one-nurse"><div class="row story"><div><h3>The Nursing Sister</h3><p>Balancing honesty and comfort when a patient faces uncertainty</p></div><a class="play" href="../world-war-one/#character=nurse" aria-label="Open the storyline for The Nursing Sister">Open storyline →</a></div>
+<div class="scene" id="wardHalifax"><div class="row"><h4>A notice at the hospital</h4><p class="where">Victoria General Hospital, Halifax · Fall 1915 · Passage 301</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-wardHalifax.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-wardHalifax.webp" alt="Earlier view of Victoria General Hospital, Halifax · Fall 1915"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/wardHalifax.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/wardHalifax.webp" alt="Updated view of Victoria General Hospital, Halifax · Fall 1915 with Ward bed, Ship, Notice"></a></figure>
+</div><p class="goal"><b>Field book</b> What could your training in Halifax help you do overseas?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Ward bed</li>
+<li><span aria-hidden="true">2</span>Ship</li>
+<li><span aria-hidden="true">3</span>Notice</li>
+</ol>
+</div>
+<div class="scene" id="ward1917"><div class="row"><h4>Care and uncertainty</h4><p class="where">Surgical ward · fall 1916 · Passage 313</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-ward1917.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-ward1917.webp" alt="Earlier view of Surgical ward · fall 1916"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/ward1917.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/ward1917.webp" alt="Updated view of Surgical ward · fall 1916 with Patient, Ward desk, Bedside linen"></a></figure>
+</div><p class="goal"><b>Field book</b> What can you honestly tell the patient this evening?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Patient</li>
+<li><span aria-hidden="true">2</span>Ward desk</li>
+<li><span aria-hidden="true">3</span>Bedside linen</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · the nursing sister</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-ward1917.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-ward1917.webp" alt="Earlier portrait of the nursing sister"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-ward1917.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-ward1917.webp" alt="Updated portrait of the nursing sister"></a></figure>
+</div></details>
+</div>
+</article>
+<article id="world-war-one-home"><div class="row story"><div><h3>The Home Front</h3><p>Connecting women’s paid work, family budgets and wartime relief</p></div><a class="play" href="../world-war-one/#character=home" aria-label="Open the storyline for The Home Front">Open storyline →</a></div>
+<div class="scene" id="truroRailHouse"><div class="row"><h4>A house by the tracks</h4><p class="where">Truro · Fall 1915 · Passage 401</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-truroRailHouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-truroRailHouse.webp" alt="Earlier view of Truro · Fall 1915"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/truroRailHouse.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/truroRailHouse.webp" alt="Updated view of Truro · Fall 1915 with Dishes, Tom, Coal pail"></a></figure>
+</div><p class="goal"><b>Field book</b> Which costs will the family still face after Tom leaves the railway yard?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Dishes</li>
+<li><span aria-hidden="true">2</span>Tom</li>
+<li><span aria-hidden="true">3</span>Coal pail</li>
+</ol>
+</div>
+<div class="scene" id="kitchen"><div class="row"><h4>Work, money and judgement</h4><p class="where">Front room · spring 1916 · Passage 407</p></div>
+<div class="duo">
+<figure><figcaption>Earlier scene</figcaption><a href="plates/old-kitchen.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/old-kitchen.webp" alt="Earlier view of Front room · spring 1916"></a></figure>
+<figure><figcaption>Updated scene</figcaption><a href="plates/kitchen.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/kitchen.webp" alt="Updated view of Front room · spring 1916 with Fund visitor, Table, Children’s boots"></a></figure>
+</div><p class="goal"><b>Field book</b> What might the visitor miss by looking around the room?</p>
+<ol class="targets" aria-label="Three stops">
+<li><span aria-hidden="true">1</span>Fund visitor</li>
+<li><span aria-hidden="true">2</span>Table</li>
+<li><span aria-hidden="true">3</span>Children’s boots</li>
+</ol>
+<details class="portraits"><summary>Compare the conversation portraits · the mill worker</summary><div class="duo">
+<figure><figcaption>Earlier portrait</figcaption><a href="plates/prior-talk-kitchen.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/prior-talk-kitchen.webp" alt="Earlier portrait of the mill worker"></a></figure>
+<figure><figcaption>Updated portrait</figcaption><a href="plates/talk-kitchen.webp"><img width="640" height="360" decoding="async" loading="lazy" src="plates/talk-kitchen.webp" alt="Updated portrait of the mill worker"></a></figure>
+</div></details>
+</div>
+</article>
+<a class="back" href="#top">Back to all five games ↑</a></section>
+</main>
+<footer><div class="wrap">
+<p>The pictures show the 3D scenes. Movement controls, markers and the field book appear during play.</p>
+<nav aria-label="More resources"><a href="#top">Back to all five games ↑</a>
+<a href="../teachers/">Teacher guide</a><a href="../audio/credits.html">Recording credits</a></nav>
+</div></footer></body></html>

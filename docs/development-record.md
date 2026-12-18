@@ -1,6 +1,6 @@
 # Storygames development record
 
-**18 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [preceding release](https://github.com/NSEducation/storygames/tree/9ed0d5d).
+**18 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [preceding release](https://github.com/NSEducation/storygames/tree/ec34b0e).
 
 [Site inventory](#site-inventory) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
@@ -22,6 +22,17 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 | **Total** | **19** | **1,208** | **258** | **39** | **164** | **95** | **39** |
 
 Each role has one object walk and one perspective quest. Angus also has a second perspective quest. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
+
+## Playing the 39 quests
+
+Select **Walk through the scene** in a story passage. Every quest has a question, three people or objects to investigate and a page in the field book. Use the action at one stop to save an observation, then try it at another. At Kinloch, for example, ask about the cost of the voyage and compare that answer with what the family stands to lose. A student may visit the stops in any order, use **Hint** more than once or return to the story at any point.
+
+- Tap a marked subject or use the destination buttons. Arrow keys or WASD move freely. Press E nearby to interact. Keys 1, 2 and 3 also lead to the stops.
+- Use **Follow** for a closer walking camera. Drag horizontally or press Q and R to turn. **Look closer** frames a particular object or person. **Markers** hides the numbers.
+- H gives a hint. B opens the field book. Each page records three actions and whether the student applied their item. These notes stay on the device in a separate save. With storage blocked the notes last for the current page visit.
+- **Text view** uses the same actions. When WebGL is unavailable, a still picture from the scene accompanies the clues. The 20 interviews and evidence activities remain available in the corresponding scenes.
+
+The [art gallery](quest-art.html) compares every location with the preceding edition. It lists the passage, task and three stops and includes 20 portrait comparisons. Camera position, clothing and buildings are illustrative. Historical and community review remains open.
 
 ## Storyline links
 
@@ -85,6 +96,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 18 | [#10](https://github.com/NSEducation/storygames/pull/10) added the standalone quest preview. [#11](https://github.com/NSEducation/storygames/pull/11) added the teacher catalogue. [#17](https://github.com/NSEducation/storygames/pull/17) aligned preview evidence with the stories. [#18](https://github.com/NSEducation/storygames/pull/18) added shareable character links and printable paired prompts. |
 | Dec 18 | The game-specific changes below added optional quests, story illustrations, maps and expressive portraits. [#29](https://github.com/NSEducation/storygames/pull/29) then revised the Gaelic cover, the milling board in Angus 215 and 248, and the Port Hood epilogue. |
 | Dec 18 | Integrated 39 walkable scenes into the 19 storylines, removed separate adventure tiles, improved story illustrations and maps, and connected Dot’s credited recordings. [Shared files](https://github.com/NSEducation/storygames/pull/31) · [Words](https://github.com/NSEducation/storygames/pull/32) · [Soldiers](https://github.com/NSEducation/storygames/pull/33) · [Milling Table](https://github.com/NSEducation/storygames/pull/34) · [Box](https://github.com/NSEducation/storygames/pull/35) · [WWI](https://github.com/NSEducation/storygames/pull/36) |
+| Dec 18 | Upgraded all 39 embedded quests with a field book, scene-specific tasks, interactive subjects, closer views and new light and scenery. Words · Soldiers · Milling Table · Box · World War One · Gallery and checks |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
@@ -132,6 +144,14 @@ The inventory, audit package and four Web archives agreed on 243 recordings. The
 A modern field recording illustrates a sound. Its use does not establish the historical location, period or practice. The main stories and old bookmarks share recording files and keep their own save formats.
 
 ## Release checks
+
+### Adventure edition 2
+
+- Compared the five pages with [ec34b0e](https://github.com/NSEducation/storygames/tree/ec34b0e). The original 1,208 passages, 258 endings, choices, interviews and save keys were retained. The field book has its own local key. In Mary’s ward the walk now ends beside the second patient.
+- The [task test](../review-tests/quest_tasks.py) jumps to each passage for repeatable coverage. It exercises markers, alternate camera views, hints, an incorrect and a correct item target, a field book entry, reopening and return. An additional pass disables both WebGL and persistent storage and visits the intended recipient first. The [access test](../review-tests/walk_access.py) also forces context loss in one scene per game.
+- Muin’s river and Ruth’s meeting were tested through student story controls with keyboard and simulated touch, including conversation, evidence, audio, interruption during loading, saving, reloading and Undo. The browser checks ran in Linux Chromium with software WebGL. They do not establish physical Chromebook performance, classroom listening quality or community approval.
+
+### Illustrated edition 1
 
 The illustrated edition was tested in Chromium 156 on Linux with software WebGL. Desktop checks used 1366 × 768 and keyboard. Mobile checks used 390 × 844 with simulated touch. This was not a hardware or classroom listening test.
 

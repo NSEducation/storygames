@@ -1,0 +1,205 @@
+"""Open the 39 passages directly, then complete tasks using the student controls."""
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import shutil
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def exercise(p, passage, task, touch, pictures):
+    name, first, last = task
+    other = 3 - first - last
+    locate = p.locator
+
+    def hit(target):
+        item = locate(target) if isinstance(target, str) else target
+        if touch:
+            item.tap()
+        else:
+            item.press('Enter')
+
+    def visit(i):
+        if touch:
+            hit(locate('.pq-beacon').nth(i))
+        else:
+            locate('.pq-stage').press(str(i+1))
+        p.wait_for_function("""i=>{
+          const el=document.querySelector('.pq-detail');
+          return el.offsetWidth && el.textContent.startsWith(storyActivity(String(current)).clues[i][0]);
+        }""", arg=i)
+
+    p.evaluate('id=>go(id,false)', passage)
+    before = p.evaluate('()=>JSON.stringify([current,trail])')
+    hit('.pq-launch')
+    locate('.pq-stage.pq-roaming').wait_for()
+    assert locate('.pq-beacon:visible').count() == 3
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+    if pictures:
+        p.screenshot(path=pictures/f'{name}-{"phone" if touch else "keys"}.png')
+    if touch:
+        hit('.fq-hint')
+    else:
+        locate('.pq-stage').press('h')
+    assert locate('.fq-advice p').inner_text().strip()
+    hit('.fq-dismiss')
+    if touch:
+        hit('.fq-left')
+    else:
+        locate('.pq-stage').press('q')
+    hit('.fq-follow')
+    assert locate('.fq-follow').get_attribute('aria-pressed') == 'true'
+    hit('.fq-follow')
+    hit('.fq-pins')
+    assert not locate('.pq-beacon:visible').count()
+    hit('.fq-pins')
+    visit(first)
+    hit('.fq-zoom')
+    assert not locate('.pq-beacon:visible').count()
+    hit('.fq-zoom')
+    hit('.fq-act')
+    assert locate('.fq-response').is_visible()
+    hit('.fq-item')
+    visit(other)
+    assert not locate('.fq-item').is_disabled()
+    assert locate('.fq-item-message').is_visible()
+    hit('.fq-act')
+    visit(last)
+    assert locate('.fq-item').is_disabled()
+    assert locate('.fq-finish').is_visible()
+    if touch:
+        hit('.fq-book')
+    else:
+        locate('.pq-stage').press('b')
+    assert locate('.fq-journal[open] .fq-entry').count() == 3
+    assert locate('.fq-journal .fq-tool-name').count() == 2
+    hit('.fq-close')
+    hit('.pq-body > .secondary')
+    assert before == p.evaluate('()=>JSON.stringify([current,trail])')
+    assert p.evaluate("document.activeElement.matches('.pq-launch')")
+    hit('.pq-launch')
+    assert locate('.fq-finish').is_visible()
+    assert locate('.pq-note:visible').count() == 3
+    hit('.pq-modes button:last-child')
+    assert not locate('.pq-stage').is_visible()
+    hit('.pq-clues button:first-child')
+    assert locate('.fq-response').is_visible()
+    hit('.pq-body > .secondary')
+    assert before == p.evaluate('()=>JSON.stringify([current,trail])')
+
+
+def text_tasks(browser, origin, books):
+    """Open the other stop first, use the item last and simulate blocked storage."""
+    page = browser.new_page(reduced_motion='reduce',viewport={'width': 320,'height': 640},
+                            has_touch=True,is_mobile=True)
+    problems = []
+    page.on('pageerror',lambda e: problems.append(str(e)))
+    page.route('**/*',lambda r: r.continue_() if r.request.method=='GET' and r.request.url.startswith(origin) else r.abort())
+    page.add_init_script("""{
+      Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Disabled','SecurityError')}});
+      const get=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        return type.startsWith('webgl')?null:get.call(this,type,...args);
+      };
+    }""")
+    for book in books:
+        page.goto(origin+book['slug']+'/')
+        count = page.evaluate("""()=>{
+          const all={...PERSPECTIVE_QUESTS,...STORY_WALKS};
+          for(const [id,q] of Object.entries(all)){
+            go(id,false);
+            const task=FIELD_TASKS[q.setting], [a,b]=task.pair;
+            const get=s=>document.querySelector('.pq-card '+s);
+            const hit=s=>get(s).click();
+            hit('.pq-launch');
+            if(get('.pq-stage').offsetWidth)throw Error(id+' expected text view');
+            for(const i of [b,3-a-b,a]){
+              hit('.pq-clues button:nth-child('+(i+1)+')');
+              hit('.fq-act');
+              if(get('.fq-response').textContent!==task.targets[i].result)throw Error(id+' task feedback');
+            }
+            if(get('.fq-finish').offsetWidth)throw Error(id+' early finish');
+            hit('.fq-hint');
+            hit('.fq-hint');
+            hit('.fq-hint');
+            if(!get('.fq-advice p').textContent.includes(task.use))throw Error(id+' hint');
+            hit('.fq-dismiss');
+            hit('.fq-book');
+            document.querySelectorAll('.fq-revisit')[b].click();
+            if(!get('.fq-act').offsetWidth || get('.fq-act').textContent!==task.use)throw Error(id+' revisit');
+            hit('.fq-act');
+            if(!get('.fq-finish').offsetWidth)throw Error(id+' item application');
+            if(document.documentElement.scrollWidth>innerWidth+1)throw Error(id+' horizontal overflow');
+            hit('.pq-body > .secondary');
+            hit('.pq-launch');
+            if(!get('.fq-finish').offsetWidth)throw Error(id+' in-memory record');
+            hit('.pq-body > .secondary');
+            if(String(current)!==id)throw Error(id+' return');
+          }
+          return Object.keys(all).length;
+        }""")
+        assert not problems,problems
+        print('Text, reverse order and blocked storage',book['slug'],count,flush=True)
+    page.close()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--pictures', type=Path)
+    parser.add_argument('--game', action='append')
+    parser.add_argument('--input', choices=['keys','touch','text','all'], default='all')
+    args = parser.parse_args()
+    if args.pictures:
+        args.pictures.mkdir(exist_ok=True,parents=True)
+    books = json.JSONDecoder().raw_decode((ROOT/'teachers/index.html').read_text().split('const books=')[1])[0]
+    with ThreadingHTTPServer(('127.0.0.1',0), partial(Quiet, directory=ROOT)) as server, sync_playwright() as pw:
+        Thread(target=server.serve_forever,daemon=True).start()
+        origin = f'http://127.0.0.1:{server.server_port}/'
+        br = pw.chromium.launch(executable_path=os.environ.get('CHROME_PATH') or shutil.which('chromium'),
+                                args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
+        problems = []
+        if args.input in ('text','all'):
+            text_tasks(br,origin,[b for b in books if not args.game or b['slug'] in args.game])
+        for touch in (False,True) if args.input!='text' else ():
+            if args.input == ('keys' if touch else 'touch'):
+                continue
+            count = 0
+            for book in books:
+                slug = book['slug']
+                if args.game and slug not in args.game:
+                    continue
+                p = br.new_page(has_touch=touch,is_mobile=touch,reduced_motion='reduce',
+                                viewport=dict(width=390,height=844) if touch else dict(width=1366,height=768))
+                p.set_default_timeout(18000)
+                p.route('**/*', lambda r: r.continue_() if r.request.method=='GET' and r.request.url.startswith(origin) else r.abort())
+                p.on('pageerror',lambda e: problems.append(str(e)))
+                p.on('response',lambda r: problems.append(str(r.status)) if r.status >= 400 else None)
+                p.on('console',lambda m: problems.append(m.text) if m.type=='error' else None)
+                p.goto(origin+slug+'/')
+                tasks = p.evaluate("""()=>Object.fromEntries(Object.entries({...PERSPECTIVE_QUESTS,...STORY_WALKS})
+                    .map(([id,q])=>[id,[q.setting,...FIELD_TASKS[q.setting].pair]]))""")
+                for passage, task in tasks.items():
+                    print('Starting',slug,passage,task[0],flush=True)
+                    exercise(p,passage,task,touch,args.pictures)
+                    assert not problems,problems
+                    count += 1
+                    print('OK',count,task[0],'touch' if touch else 'keys',flush=True)
+                p.close()
+            if not args.game:
+                assert count == 39
+        br.close()
+        server.shutdown()
+
+
+if __name__ == '__main__':
+    main()

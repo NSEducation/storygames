@@ -16,6 +16,14 @@ The book illustration establishes the place. Students notice details, read the p
 
 *Kinloch, Isle of Rum. The croft, shoreline and parents give Angus three places to look. The specific layout is illustrative.*
 
+## Walking camera and field book
+
+Use [Angus at Kinloch](quest-art.html#croft) as the reference for the walking view. Keep the person the student controls recognizable at both camera distances. A small gold pointer identifies the player. Hold a clear line of sight to all three subjects in the opening view and leave enough space for a 44 pixel touch target. Place each number over the person or object it identifies. Put the walking stop on accessible ground nearby.
+
+Use light and shadow to show the time of day and the contact between people, objects and the ground. Keep figures recognizable in dark scenes. A night river can stay dark and a person alone on a dyke can stay alone. Check the story before adding people, buildings, objects or spoken claims. Treat the arrangement of an interior as an illustration. Share depictions of people with community readers.
+
+A task gives the student a reason to move. Ground each action and its response in the passage. Let the student record something at one stop and apply it at a second. A sketch, observation or reminder in the field book belongs to this activity only. Keep all three stops available in any order, make the hint progressively more specific, and allow a student to leave before finishing. Verify the same task through text view and with local storage blocked.
+
 ## Navigation and discoveries
 
 - Place walks at choices and moments that give students something to notice. Write each observation from the actual passage. A short walk has three details. A perspective quest also offers a conversation, evidence selection and a reflection. Keep all quiz questions, story choices and authored endings separate.
