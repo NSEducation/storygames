@@ -4684,8 +4684,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'box-2026-11-15-character-studies-8';
-const VERSION_LABEL = 'December 18, 2026 · Character portraits and expressions';
+const GAME_VERSION = 'box-2026-11-15-quest-light-9';
+const VERSION_LABEL = 'December 18, 2026 · Light and detail in the 3D quests';
 const KEY_COUNTED = 'box-remembers-counted-box-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -6195,7 +6195,7 @@ function pqRoutes({bounds:[l,r,t,b],blocks}){
 // Immersive quest renderer. Mesh primitives are reused from createHighlands
 // (Angus); static geometry is uploaded once. Only active walks and interviews need extra frames.
 function pqWorld(canvas, scene, profile) {
-  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
+  const gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'low-power'});
   if(!gl)return null;
   const {PI,sin,cos,abs,sqrt,hypot,min,max}=Math,TAU=2*PI;
   const sub=(a,b)=>a.map((v,i)=>v-b[i]);
@@ -6225,6 +6225,12 @@ function pqWorld(canvas, scene, profile) {
       n.yz=rot*n.yz;
     }
     void main(){world=pos;n=normal;col=paint;
+      if(skyPass>1.5){
+        vec2 uv=(pos.xz-pos.y*vec2(-.74,.53))/620.+.5;
+        gl_Position=vec4(uv*2.-1.,(.82-pos.y/330.)*2.-1.,1.);
+        if(paint.w>2.5)col.w=-1.;
+        return;
+      }
       if(skyPass>.5){gl_Position=vec4(pos.xy,1.,1.);return;}
       // Part numbers are stored in the otherwise unused material channel.
       // Rigid limb transforms use local coordinates so turns keep the feet grounded.
@@ -6253,39 +6259,133 @@ function pqWorld(canvas, scene, profile) {
       }
       vec3 v=world-eye;float z=-dot(v,back);
       gl_Position=vec4(dot(v,right)*(focal/320.),dot(v,up)*(focal/180.),1.03666*z-73.32,z);
-      if(dot(n,v)>0.)n=-n; }
-  `;
-  const fragment=`
-    precision mediump float;
-    varying vec3 world,n;varying vec4 col;
-    uniform vec3 eye,skyLow,skyHigh,lightColor,actor;uniform float ground;uniform float skyPass,indoor;
-    float hash(vec2 p){return fract(sin(dot(mod(p,151.),vec2(41.7,73.1)))*437.5);}
-    float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
-    void main(){
-      if(skyPass>.5){float y=clamp(world.y*.5+.5,0.,1.);vec3 c=mix(skyLow,skyHigh,smoothstep(.05,1.,y));
-        float cloud=smoothstep(.52,.8,noise(world.xy*vec2(5.,9.))*.72+noise(world.xy*21.)*.28);
-        gl_FragColor=vec4(mix(c,skyLow*.97+vec3(.13),cloud*.5),1.);return;}
-      vec3 norm=normalize(n);float sun=max(0.,dot(norm,normalize(vec3(-.65,1.,.7))));
-      float grain=noise(world.xz*.48+world.xy*.23);
-      vec3 c=col.rgb*(.69+.35*sun+.09*norm.y)*lightColor;
-      c*=.96+grain*.075;
-      if(col.a<-.5){
-        // Soft fill reveals faces when the coat or hair is backlit.
-        c+=col.rgb*(.047+.095*pow(max(0.,1.-abs(dot(norm,normalize(eye-world)))),2.));
-      }else if(abs(world.y-max(ground,0.))<1.8){
-        vec2 delta=world.xz-actor.xy;
-        float contact=1.-smoothstep(.38,1.,length(delta/vec2(13.,8.)));
-        float shade=1.-smoothstep(.2,1.,length((delta-vec2(6.,-6.))/vec2(15.,13.)));
-        c*=1.-contact*.33-shade*.17;
       }
-      if(col.a>.5&&col.a<1.5){float wave=noise(world.xz*vec2(.15,.40));c=mix(c,c+vec3(.20,.26,.24),smoothstep(.55,.83,wave));}
-      if(col.a>1.5)c=col.rgb;
-      float fog=indoor>.5?0.:smoothstep(340.,1150.,length((eye-world)/1024.)*1024.)*.72;
-      gl_FragColor=vec4(mix(c,skyLow,fog),1.);
+  `;
+  // The dynamic cast and fixed geometry share a vertex buffer. Render static
+  // daylight once per location. The actor's moving contact shadow is analytic.
+  const fragment=`
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
+    precision mediump float;
+    #endif
+    varying mediump vec3 world,n;
+    varying mediump vec4 col;
+    uniform mediump vec3 eye,actor;
+    uniform mediump float ground,skyPass;
+    uniform vec3 skyLow,skyHigh,lightColor;
+    uniform float indoor,evening,shadowStrength;
+    uniform sampler2D shadeMap;
+    float hash(vec2 p){
+      vec3 v=fract(p.xyx*vec3(.1031,.1030,.0973));
+      v+=dot(v,v.yzx+31.32);
+      return fract((v.x+v.y)*v.z);
+    }
+    float noise(vec2 p){
+      vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);
+    }
+    float compareShade(vec2 p,float z){
+      vec2 rg=texture2D(shadeMap,p).rg;
+      return smoothstep(.004,.013,z-dot(rg,vec2(1.,1./255.)));
+    }
+    float castShade(){
+      vec2 uv=(world.xz-world.y*vec2(-.74,.53))/620.+.5;
+      float z=.82-world.y/330.;
+      if(any(greaterThan(abs(uv-.5),vec2(.498)))||shadowStrength<.01)return 0.;
+      // Rotate the footprint to avoid stepped diagonals on low-power GPUs.
+      vec2 d=vec2(.39,.82)/768.;
+      vec2 t=vec2(-d.y,d.x);
+      return .25*shadowStrength*(compareShade(uv+d,z)+compareShade(uv-d,z)+compareShade(uv+t,z)+compareShade(uv-t,z));
+    }
+    void main(){
+      if(skyPass>1.5){
+        if(col.a<-.5||col.a>.5||(indoor>.5&&world.y>125.))discard;
+        float z=gl_FragCoord.z*255.;
+        gl_FragColor=vec4(floor(z)/255.,fract(z),0.,1.);return;
+      }
+      if(skyPass>.5){
+        float y=clamp(world.y*.5+.5,0.,1.);
+        vec3 c=mix(skyLow,skyHigh,smoothstep(.18,1.,y));
+        vec2 p=world.xy*vec2(3.8,10.);
+        float bank=.60*noise(p)+.27*noise(p*2.72)+.13*noise(p*6.46);
+        float cloud=smoothstep(.48,.76,bank);
+        vec3 light=skyLow*1.01+vec3(.13,.11,.08);
+        c=mix(c,light,cloud*.65);
+        c+=vec3(.085,.062,.034)*max(0.,1.-length((world.xy-vec2(-.56,.44))*.93))*(1.-evening);
+        gl_FragColor=vec4(c,1.);return;
+      }
+      vec3 base=col.rgb;
+      vec3 norm=normalize(n);
+      // Keep squared distance within mediump range on mobile GPUs.
+      vec3 eyeVec=(eye-world)*.00390625;
+      vec3 V=normalize(eyeVec),L=normalize(vec3(-.74,1.,.53));
+      if(dot(norm,V)<0.)norm=-norm;
+      float sun=max(0.,dot(norm,L));
+      float silhouette=1.-clamp(dot(norm,V),0.,1.);
+      float rim=silhouette*silhouette*silhouette;
+      float dist=length(eyeVec)*256.;
+      float occlusion=castShade();
+      vec3 painted;
+      if(col.a>1.5){
+        painted=base;
+      }else if(col.a>.5){
+        vec2 p=world.xz*vec2(.047,.34);
+        float wave=noise(p)*.69+noise(p*2.8)*.31;
+        float path=exp(-abs(V.x-.25+.16*(wave-.5))*14.);
+        painted=mix(base*.81,skyLow,.11+.23*rim+.24*wave);
+        painted+=vec3(.85,.70,.51)*path*(.1+.48*smoothstep(.5,.73,wave));
+        painted+=vec3(.19,.24,.25)*smoothstep(.63,.77,wave);
+      }else{
+        float light=1.-occlusion;
+        // Cool ambient sky and warm reflected floor light on downward normals.
+        vec3 fill=vec3(.65,.66,.71)+vec3(.076,.098,.13)*norm.y;
+        vec3 key=vec3(.465,.418,.336)*(sun*light);
+        vec3 ambient=fill+key-occlusion*vec3(.078,.063,.036);
+        if(indoor>.5){
+          vec3 a=(world-vec3(-120.,78.,-83.))*.009;
+          vec3 b=(world-vec3(124.,78.,-83.))*.009;
+          float windows=1./(1.+dot(a,a))+1./(1.+dot(b,b));
+          vec3 pool=(world-vec3(-8.,59.,-6.))*.011;
+          float lamp=1./(1.+dot(pool,pool));
+          vec3 daylight=vec3(.114,.142,.17)*windows;
+          vec3 warm=vec3(.53,.327,.136)*lamp+vec3(.12,.066,.02)*windows;
+          ambient=vec3(.626,.605,.595)+key*.82+norm.y*.06+mix(daylight,warm,evening);
+          ambient-=occlusion*vec3(.084,.066,.046);
+          float wallJoint=exp(-abs(world.y)*.112)*exp(-abs(world.z+116.)*.088);
+          ambient*=1.-wallJoint*.21;
+        }
+        if(col.a<-.5){
+          // Broad portrait fill keeps eyes readable when walking under a roof.
+          ambient=mix(ambient,vec3(.94,.94,.95),.27)+vec3(.054,.049,.038);
+          ambient+=vec3(.172,.133,.090)*rim;
+          float spec=max(dot(norm,normalize(V+L)),0.);
+          painted=base*ambient*lightColor+vec3(.036,.026,.016)*pow(spec,18.);
+        }else{
+          // Stable world-space fibres on boards and coarser mottling on earth.
+          vec2 uv=abs(norm.y)>.67?world.xz:(abs(norm.x)>.67?world.zy:world.xy);
+          float coarse=noise(uv*.122);
+          float fleck=hash(floor(uv*1.33));
+          float woodGrain=noise(vec2(uv.x*.042,uv.y*.76+coarse*1.22));
+          float wood=smoothstep(.04,.19,base.r-base.b);
+          float stain=mix((coarse-.5)*.135,(woodGrain-.5)*.204,wood);
+          painted=base*ambient*lightColor*(1.+stain+(fleck-.5)*.04);
+          painted+=vec3(.058,.047,.031)*rim*sun*light;
+        }
+      }
+      if(col.a>=0.&&col.a<1.5&&abs(world.y-max(ground,0.))<1.9){
+        vec2 delta=world.xz-actor.xy;
+        float contact=1.-smoothstep(.08,1.,length(delta/vec2(12.,7.8)));
+        float along=clamp(dot(delta,vec2(.74,-.53))/.8305,0.,38.);
+        float penumbra=1.-smoothstep(3.,11.+along*.12,length(delta-vec2(.74,-.53)*along));
+        painted*=1.-.32*contact-penumbra*(.25-.003*along)*(1.-occlusion*.77);
+      }
+      float fog=(1.-indoor)*smoothstep(305.,1170.,dist)*.75;
+      gl_FragColor=vec4(mix(painted,skyLow,fog),1.);
     }
   `;
-  let program=null,buffers=[],shaders=[];
-  function dispose(){for(const b of buffers)gl.deleteBuffer(b);for(const s of shaders)gl.deleteShader(s);if(program)gl.deleteProgram(program);buffers=[];shaders=[];program=null;}
+  let program=null,buffers=[],shaders=[],textures=[];
+  function dispose(){for(const texture of textures)gl.deleteTexture(texture);textures=[];for(const b of buffers)gl.deleteBuffer(b);for(const s of shaders)gl.deleteShader(s);if(program)gl.deleteProgram(program);buffers=[];shaders=[];program=null;}
   try{
     program=gl.createProgram();
     for(const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
@@ -6295,7 +6395,7 @@ function pqWorld(canvas, scene, profile) {
     gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     const attrs=['pos','normal','paint'].map(n=>gl.getAttribLocation(program,n)),U={};
-    for(const name of ['eye','right','up','back','focal','skyPass','skyLow','skyHigh','lightColor','indoor','neckPivot','elbowPivot','gesture','actor','gait','ground'])U[name]=gl.getUniformLocation(program,name);
+    for(const name of ['eye','right','up','back','focal','skyPass','skyLow','skyHigh','lightColor','indoor','neckPivot','elbowPivot','gesture','actor','gait','ground','evening','shadeMap','shadowStrength'])U[name]=gl.getUniformLocation(program,name);
     const sky=gl.createBuffer(),fixed=gl.createBuffer();buffers.push(sky,fixed);
     let vertices=new Float32Array(655360),count=0;
     function upload(buf,usage){gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,vertices.subarray(0,count),usage);buf.points=count/10;count=0;}
@@ -6320,12 +6420,21 @@ function pqWorld(canvas, scene, profile) {
   fn();frame=old;
  }
  function tri(c,a,b,d,mat=0){
-  if(frame){a=frame(a);b=frame(b);d=frame(d);}
+  if(frame){
+   if(a.smooth||b.smooth||d.smooth){
+    const point=p=>{
+     const xyz=frame(p);
+     if(p.smooth)xyz.smooth=unit(sub(frame(p.map((v,i)=>v+p.smooth[i])),xyz));
+     return xyz;
+    };
+    a=point(a);b=point(b);d=point(d);
+   }else {a=frame(a);b=frame(b);d=frame(d);}
+  }
   const u=unit(cross(sub(b,a),sub(d,a))),col=rgb(c);
   if(count+30>vertices.length){const v=new Float32Array(vertices.length*2);v.set(vertices);vertices=v;}
   for(const p of [a,b,d]){
    vertices[count++]=p[0];vertices[count++]=p[1];vertices[count++]=p[2];
-   vertices[count++]=u[0];vertices[count++]=u[1];vertices[count++]=u[2];
+   const normal=p.smooth||u;vertices[count++]=normal[0];vertices[count++]=normal[1];vertices[count++]=normal[2];
    vertices[count++]=col[0];vertices[count++]=col[1];vertices[count++]=col[2];vertices[count++]=joint||(avatar?5:mat);
   }
  }
@@ -6529,7 +6638,13 @@ function pqWorld(canvas, scene, profile) {
     frame=p=>parent([p[0]*width,p[1],p[2]]);
     const tint=(a,b,k)=>rgb(a).map((v,i)=>mix(v,rgb(b)[i],k));
     const flush=tint(skin,'#c35d40',.15),lip=tint(skin,'#a73932',.42);
-    const portrait=(y,rx,rz,z)=>ring(0,y,z,rx,rz,20);
+    const portrait=(y,rx,rz,z)=>{
+     const points=ring(0,y,z,rx,rz,28);
+     for(const p of points){
+      p.smooth=unit([p[0]/rx,y<-3?-1.45:y<-2?-.46:y<0?-.055:y<3?.072:.65,(p[2]-z)/rz]);
+     }
+     return points;
+    };
     const chin=portrait(-length,jawWidth-1.42,1.88,1.17),jaw=portrait(-2.72,jawWidth,3.05,.61),
       cheek=portrait(-1.03,4.01,3.83,.26),brow=portrait(1.42,4.12,3.93,.13),crown=portrait(3.76,3.35,3.25,0);
     cap(tone(skin,.83),chin);join(skin,chin,jaw);join(skin,jaw,cheek);join(skin,cheek,brow);join(skin,brow,crown);cap(skin,crown);
@@ -6542,6 +6657,12 @@ function pqWorld(canvas, scene, profile) {
      const pt=(i,j=0,z=0)=>{const xx=s*(space+i*.83);return [xx,eyeY+j*lid+i*.055,depth(xx)+z];};
      const raised=s*turn*.75;
      const browPt=(i,y)=>pt(i,(y+raised)/lid,.12);
+     // Model the eyelid fold and soft shadow below it separately from the iris.
+     const fold=[[-.92,.85],[-.52,1.45],[.04,1.68],[.56,1.46],[.98,.69]];
+     for(let j=0;j<4;j++){
+      const a=fold[j],b=fold[j+1];
+      rod(tone(skin,.82),pt(...a,.058),pt(...b,.058),.031,.028,4);
+     }
      const arc=[[-1,-.10],[-.64,.66],[0,1],[.65,.76],[1,.01],[.56,-.61],[-.21,-.78],[-.75,-.46]];
      for(let i=0;i<8;i++){
       const a=arc[i],b=arc[(i+1)%8];
@@ -6553,9 +6674,10 @@ function pqWorld(canvas, scene, profile) {
       const edge=circle(10).map(([a,b])=>pt(cx+a*rx,cy+b*ry,z));
       for(let j=0;j<10;j++)tri(colour,pt(cx,cy,z+.014),edge[j],edge[(j+1)%10]);
      };
-     disc('#382a22',gaze,.1,.432,.937,.26);
-     disc('#161923',gaze,.12,.286,.61,.32);
-     disc('#fff1dc',gaze-s*.14,.52,.111,.24,.36);
+     disc('#382a22',gaze,.1,.409,.882,.26);
+     disc('#684c35',gaze,.05,.345,.75,.29);
+     disc('#161923',gaze,.12,.247,.554,.32);
+     disc('#fff1dc',gaze-s*.14,.52,.118,.25,.36);
      const arch=[browPt(-1,.91+lift*1.35),browPt(-.44,1.09+lift*.5),browPt(.36,1.13),browPt(1.22,.78-lift*.42)];
      const thick=(sp.hat==='cap'||sp.vest) ? .15 : .12;
      for(let j=0;j<3;j++)rod(tone(hair,.91),arch[j],arch[j+1],j?thick:thick*.62,j===2?.045:thick,5);
@@ -6564,6 +6686,7 @@ function pqWorld(canvas, scene, profile) {
      quad(skin,[0,.32,4.06],[s*.32,-.58,4.07],nostril,tip);
      tri(tone(flush,.85),tip,nostril,[0,-nose-.21,4.09]);
      tri(flush,[s*.32,-.58,4.07],[s*.56,-nose,4.03],nostril);
+     oval(tone(skin,.68),s*.33,-nose-.081,4.28,.112,.048,.095,6);
      const y=-length*.59,edge=[s*(jawWidth*.345),y+smile+raised*.3,3.69];
      const centre=[0,y,3.97],quarter=[s*.45,y+smile*.17,3.93];
      tri(tone(lip,.95),[0,y+.12,3.94],[s*.35,y+.18,3.96],centre);
@@ -6641,6 +6764,16 @@ function pqWorld(canvas, scene, profile) {
      }
      box(sp.ribbon,side*3.5,-11.4,4.24,2.78,.91,1.88);
      for(const s of [-1,1])tri(sp.ribbon,[side*3.5,-10.98,5.23],[side*3.5+s*1.96,-10.47,5.36],[side*3.5+s*1.67,-11.87,5.39]);
+    }
+    // Narrow locks soften the edge of the larger sculpted hair sections.
+    if(!covered&&!sp.puffs){
+     for(const s of [-1,1])for(let i=0;i<4;i++){
+      const start=[part-s*.11,4.04+i*.16,3.21-i*.15];
+      const middle=[mix(part,s*3.76,.59),3.22+i*.27,3.59-i*.13];
+      const finish=[s*(4.03+i*.1),1.27+i*.34,1.31];
+      rod(hairLight,start,middle,.043,.102,4);
+      rod(hairLight,middle,finish,.102,.03,4);
+     }
     }
     if(sp.hat==='felt'){
      taper(sp.hatc,0,2.02,0,6.8,6.94,.34,20,.89);
@@ -7807,6 +7940,42 @@ function pqWorld(canvas, scene, profile) {
     gl.uniform3fv(U.neckPivot,neckPivot);gl.uniform3fv(U.elbowPivot,elbowPivot);
     upload(fixed,gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
     gl.uniform3fv(U.skyLow,rgb(low));gl.uniform3fv(U.skyHigh,rgb(high));gl.uniform3fv(U.lightColor,inside?[1.06,1.02,.96]:night?[.85,.95,1.14]:dawn?[.93,.96,1.07]:snowy?[.93,1.03,1.12]:[1.12,1.07,.95]);gl.uniform1f(U.indoor,Number(inside));
+    // A packed colour attachment works on WebGL 1 without depth extensions.
+    // Keep a complete one-pixel neutral map if the offscreen pass is unavailable.
+    function bakeShadows(){
+      function texture(edge,data){
+        const tex=gl.createTexture();textures.push(tex);
+        gl.bindTexture(gl.TEXTURE_2D,tex);
+        for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+        for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,edge,edge,0,gl.RGBA,gl.UNSIGNED_BYTE,data);
+        return tex;
+      }
+      gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.shadeMap,0);
+      const neutral=texture(1,new Uint8Array([255,255,255,255]));
+      if(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)<768)return;
+      const map=texture(768,null),target=gl.createFramebuffer(),z=gl.createRenderbuffer();
+      gl.bindTexture(gl.TEXTURE_2D,neutral);
+      let ready=false;
+      try{
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,map,0);
+        gl.bindRenderbuffer(gl.RENDERBUFFER,z);
+        gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,768,768);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,z);
+        if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)return;
+        gl.viewport(0,0,768,768);gl.clearColor(1,1,1,1);
+        gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        gl.uniform1f(U.skyPass,2);draw(fixed);ready=true;
+      }finally{
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindRenderbuffer(gl.RENDERBUFFER,null);
+        gl.deleteFramebuffer(target);gl.deleteRenderbuffer(z);
+        gl.bindTexture(gl.TEXTURE_2D,ready?map:neutral);
+        gl.uniform1f(U.shadowStrength,ready?1:0);
+      }
+    }
+    gl.uniform1f(U.evening,['river','schoolhouse','ward1917','meetinghouse'].includes(scene)?1:0);
+    bakeShadows();
     return {turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
       const u=(x-320)/focal,v=(180-y)/focal;
       const ray=right.map((k,i)=>k*u+up[i]*v-back[i]);
@@ -7815,7 +7984,7 @@ function pqWorld(canvas, scene, profile) {
       return [eye[0]+step*ray[0],eye[2]+step*ray[2]];
     },paint(closeUp=0,gesture=0,player=null){
       // Fixed aspect, bounded pixel count and event-driven redraws.
-      const target=Math.min(player?720:960,Math.max(480,Math.round((canvas.clientWidth||640)*Math.min(window.devicePixelRatio||1,1.35))));
+      const target=Math.min(player?720:960,Math.max(480,Math.round((canvas.clientWidth||640)*Math.max(1.22,Math.min(window.devicePixelRatio||1,1.5)))));
       if(canvas.width!==target){canvas.width=target;canvas.height=Math.round(target*9/16);}
       const d=closeUp;
       if(player)camera(player.x,25+baseY*.6,player.z,172,0,.46,352);

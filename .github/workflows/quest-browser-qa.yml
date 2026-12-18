@@ -1,0 +1,54 @@
+name: Walk the perspective quests (no deployment)
+on:
+  push:
+    branches:
+      - review/w9-chrome-r9
+permissions:
+  contents: read
+jobs:
+  public-site:
+    if: contains(github.event.head_commit.message, '[public check]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify that the published pages match the tested versions
+        run: node review-tests/live-site.cjs
+  chromium:
+    if: "!contains(github.event.head_commit.message, '[public check]')"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [milling-table, day-the-soldiers-came, what-the-box-remembers, words-we-carry, world-war-one]
+    env:
+      QA_FOLIO: '1'
+      QA_COMPARE: '1'
+      QA_GAME: ${{ matrix.game }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 04f9442666234fcbcb8463dbd98c49e2d28aaee5
+          path: review-original
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: google-chrome --version
+      - name: Walk the perspective quests
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/storygames-qa-server.log 2>&1 &
+          node review-tests/browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w9-${{ matrix.game }}
+          path: qa-output/
+          retention-days: 7
