@@ -1,4 +1,4 @@
-"""Exercise Émile's yard link, animated tools and return to the walk offline.
+"""Exercise Émile's yard link, action buttons and return to the story offline.
 
 Run with Playwright and Chromium. The shared WebGL probe checks the actual
 uniforms and textures without rasterizing. Review rendered pictures separately.
@@ -44,13 +44,29 @@ def check(browser, root, width, mode):
     stage = find(ROAM)
     canvas = find('.pq-world')
 
+    def show(selector):
+        control = find(selector)
+        if not control.is_visible():
+            if selector in (SELECT, '.fq-pause'):
+                press('.fq-settings')
+            elif selector.startswith(('.fq-view-', '.pq-targets', '.fq-progress')):
+                press('.fq-explore-menu')
+        control.wait_for()
+        return control
+
     def press(selector):
-        button = find(selector)
+        button = show(selector)
         button.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
         if phone:
             button.tap()
         else:
             button.press('Enter')
+
+    def pin(number):
+        if phone:
+            find('.pq-beacon').nth(number-1).tap()
+        else:
+            stage.press(str(number))
 
     def moving():
         stage.evaluate("s=>s.scrollIntoView({block:'center',behavior:'instant'})")
@@ -98,6 +114,7 @@ def check(browser, root, width, mode):
         saved = page.evaluate('localStorage.getItem(PLACE.key)')
         page.goto(url + '?graphics=' + mode + '#quest=703')
         stage.wait_for()
+        assert find('.fq-book, .fq-journal').count() == 0
         assert find('.fq-view-shore').get_attribute('aria-pressed') == 'true'
         assert find(SELECT).input_value() == mode
         start = stage.evaluate(POS)
@@ -124,9 +141,10 @@ def check(browser, root, width, mode):
         moving()
         page.emulate_media(reduced_motion='reduce')
         page.wait_for_function('()=>pubnicoFrame()[0][1]===0')
+        quality = show(SELECT)
         assert not find('.fq-pause').is_visible()
         other = 'high' if mode == 'school' else 'school'
-        find(SELECT).select_option(other)
+        quality.select_option(other)
         assert page.evaluate('pqSchool()') == (other == 'school')
         graphics()
         tools()
@@ -134,16 +152,61 @@ def check(browser, root, width, mode):
         assert find('.fq-view-shoes').get_attribute('aria-pressed') == 'true'
         press('.fq-watch')
         assert stage.evaluate(POS) == start and find('.pq-beacon:visible').count() == 3
+        for action in ('walk', 'look', 'use', 'talk'):
+            assert find('.fq-main-actions [data-v=' + action + ']:visible').count() == 1, action
+        press('.fq-verb-walk')
         if phone:
             press('.pq-targets button:first-child')
         else:
             stage.press('1')
         find('.pq-detail').wait_for()
         assert stage.evaluate(POS) != start and 'Fishing net' in find('.pq-detail').inner_text()
+        press('.fq-verb-walk')
+
+        # Looking at Mémère and asking a question leave the task untouched.
+        press('.fq-verb-look')
+        pin(2)
+        find('.fq-view-face[aria-pressed=true]').wait_for(state='attached')
+        press('.fq-watch')
+        press('.fq-talk-menu')
+        press('.fq-people button:first-of-type')
+        assert find('.fq-chat[open] h3').inner_text() == 'Mémère'
+        press('.fq-bye')
+        assert find('.fq-progress').text_content() == '0/3'
+
+        # The hand performs the first task and shows the net up close.
+        press('.fq-verb-use')
+        pin(1)
+        find('.fq-view-net[aria-pressed=true]').wait_for(state='attached')
+        assert 'wooden needle' in find('.fq-response').inner_text()
+        press('.fq-watch')
+        assert show('.fq-progress').inner_text() == '1/3'
+        press('.fq-explore-menu')
+
+        # Apply the family story note to the snowshoes using the same hand.
+        press('.fq-verb-use')
+        pin(2)
+        find('.fq-view-face[aria-pressed=true]').wait_for(state='attached')
+        press('.fq-watch')
+        assert find('.fq-progress').text_content() == '2/3'
+        press('.fq-item')
+        assert find('.fq-item').get_attribute('aria-pressed') == 'true'
+        pin(3)
+        find('.fq-finish').wait_for()
+        assert find('.fq-item').is_disabled()
+        assert find('.fq-progress').text_content() == '3/3'
+        record = page.evaluate('''JSON.parse(localStorage.getItem(
+            "storygames-perspective-discovery-v1:day-the-soldiers-came:703:field-v1"))''')
+        assert record['used'] and sorted(record['done']) == [0, 1, 2]
         assert page.evaluate('current===null && trail.length===0')
         assert page.evaluate('localStorage.getItem(PLACE.key)') == saved
         graphics()
-        print(width, mode, '→', other, 'yard link, tools, dialogue, pause, reduced motion, walk and save OK', flush=True)
+        press('.fq-return')
+        find('.class-start').wait_for()
+        assert page.evaluate("placeLive('emile').at") == '702'
+        assert page.evaluate('localStorage.getItem(PLACE.key)') == saved
+        assert not errors, errors
+        print(width, mode, '→', other, 'yard actions, tools, dialogue, motion, graphics and story return OK', flush=True)
     finally:
         context.close()
 

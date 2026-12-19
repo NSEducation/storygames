@@ -133,10 +133,22 @@ def run(browser, args, slug):
         stage.wait_for()
         canvas = find('.pq-world')
         quality = find('.fq-graphics select')
+
+        def yard_menu(selector):
+            if passage == '703' and find(selector).get_attribute('aria-expanded') != 'true':
+                find(selector).press('Enter')
+
+        def home():
+            yard_menu('.fq-explore-menu')
+            if passage == '703' and not find('.pq-home').is_visible():
+                find('.fq-navigation > summary').press('Enter')
+            find('.pq-home').press('Enter')
+
         # Alternate the starting mode to rebuild once per passage.
         for mode in (['school', 'high'] if i % 2 else ['high', 'school']):
             if quality.input_value() != mode:
                 previous = stage.evaluate('s=>[s.dataset.x,s.dataset.z]')
+                yard_menu('.fq-settings')
                 quality.select_option(mode)
                 assert previous == stage.evaluate('s=>[s.dataset.x,s.dataset.z]')
             assert page.evaluate('pqSchool()') == (mode == 'school')
@@ -158,6 +170,7 @@ def run(browser, args, slug):
             # In West Pubnico the second tile belongs to Papa, the fisher or Mémère.
             edge = 512 if mode == 'school' else 1024
             assert mesh['face'] == [edge * (2 if passage in ('701', '703') else 1), edge], (tag, mesh)
+            yard_menu('.fq-settings')
             inspect = find('.fq-self')
             assert inspect.is_visible() and inspect.get_attribute('aria-pressed') == 'false'
             position = stage.evaluate('s=>[s.dataset.place,s.dataset.x,s.dataset.z]')
@@ -190,8 +203,9 @@ def run(browser, args, slug):
                 }""", arg=x, timeout=5000)
             finally:
                 page.keyboard.up('ArrowRight')
-            find('.pq-home').press('Enter')
+            home()
             assert float(stage.get_attribute('data-x')) == x
+            yard_menu('.fq-settings')
             find('.fq-follow').press('Enter')
             assert find('.fq-follow').get_attribute('aria-pressed') == 'true'
             find('.fq-follow').press('Enter')
@@ -200,6 +214,7 @@ def run(browser, args, slug):
             if args.rooms:
                 page.emulate_media(reduced_motion='reduce')
                 for exit_button in ['.fq-passage', '.fq-road']:
+                    yard_menu('.fq-explore-menu')
                     if not find(exit_button).is_visible():
                         continue
                     find(exit_button).press('Enter')
@@ -207,13 +222,15 @@ def run(browser, args, slug):
                     # Wait until the walk has actually reached the room.
                     find('.pq-stage.pq-roaming[data-place]:not([data-place=quest])').wait_for()
                     assert canvas.is_visible(), (tag, exit_button)
+                    yard_menu('.fq-settings')
                     inspect.press('Enter')
                     assert inspect.get_attribute('aria-pressed') == 'true'
                     inspect.press('Enter')
                     assert not canvas.evaluate('c=>c.getContext("webgl").getError()')
+                    yard_menu('.fq-explore-menu')
                     find('.fq-passage').press('Enter')
                     find('.pq-stage.pq-roaming[data-place=quest]').wait_for()
-                    find('.pq-home').press('Enter')
+                    home()
                 page.emulate_media(reduced_motion='no-preference')
             records[passage, mode] = mesh
         assert records[passage, 'high']['points'] > records[passage, 'school']['points']
@@ -221,7 +238,7 @@ def run(browser, args, slug):
               'triangles High/School', *(records[passage, m]['points']//3 for m in ('high', 'school')),
               'controls OK', flush=True)
         if story:
-            find('.pq-launch').press('Enter')
+            find('.fq-return' if passage == '703' else '.pq-launch').press('Enter')
             assert page.evaluate('JSON.stringify([current,trail])') == before
     assert not errors, errors
     context.close()

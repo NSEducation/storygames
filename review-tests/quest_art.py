@@ -91,7 +91,10 @@ def quest(slug, hero, page, q, data, preview=False):
     yield row('camera', 'camera', 'Follow and look around · ' + scene)
     if hero == 'emile' and slug == 'day-the-soldiers-came':
         yield row('player', 'self', 'See Émile · ' + scene)
-    yield row('book', 'book', 'Field book · ' + task['goal'])
+    if scene == 'pubnicoYard':
+        yield row('controls', 'controls', 'Walk, Look, Hand and Talk · ' + task['goal'])
+    else:
+        yield row('book', 'book', 'Field book · ' + task['goal'])
     yield row('hint', 'hint', 'Hint · ' + task['goal'])
     if len(q['clues']) != len(task['targets']):
         raise ValueError(f'Clue count mismatch {slug}/{page}')

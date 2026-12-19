@@ -167,6 +167,7 @@ EXERCISE = """async ({id,text})=>{
     }
   }
 
+  const yard=q.setting==='pubnicoYard';
   const [first,last]=task.pair, other=3-first-last;
   for(const i of [first,other,last]){
     hit(text?'.pq-clues button':'.pq-beacon',i);
@@ -176,6 +177,7 @@ EXERCISE = """async ({id,text})=>{
     if(i!==last)hit('.fq-act');
     check(visible(get('.fq-response')) && get('.fq-response').textContent===task.targets[i].result,
       'task response '+i);
+    if(yard && visible(get('.fq-watch')))hit('.fq-watch');
     if(i===first){
       hit('.fq-item');
       check(get('.fq-item').getAttribute('aria-pressed')==='true','item was not selected');
@@ -185,13 +187,25 @@ EXERCISE = """async ({id,text})=>{
     get('.fq-finish').textContent.includes(task.finish),'task incomplete');
   if(!text)healthy();
   fits('task');
-  hit('.fq-book');
-  const entries=list('.fq-journal[open] .fq-entry');
-  check(entries.length===3 && entries.every((n,i)=>n.textContent.includes(task.targets[i].result)),
-    'field book entries');
-  check(get('.fq-journal').textContent.includes(task.finish),'field book completion');
-  hit('.fq-close');
-  hit('.pq-body > .secondary');
+  if(yard){
+    check(!get('.fq-book')&&!get('.fq-journal'),'unexpected field book');
+    if(!text){
+      hit('.fq-explore-menu');
+      check(visible(get('.fq-progress')),'missing progress');
+      check(list('.pq-targets button[data-done=true]').length===3,'completed destinations');
+    }
+    check(get('.fq-progress').textContent==='3/3','completed tasks');
+    check(get('.fq-item').textContent.includes(task.tool),'used item');
+    hit('.fq-return');
+  }else{
+    hit('.fq-book');
+    const entries=list('.fq-journal[open] .fq-entry');
+    check(entries.length===3 && entries.every((n,i)=>n.textContent.includes(task.targets[i].result)),
+      'field book entries');
+    check(get('.fq-journal').textContent.includes(task.finish),'field book completion');
+    hit('.fq-close');
+    hit('.pq-body > .secondary');
+  }
   check(state()===before && document.activeElement===get('.pq-launch'),'story state or focus changed');
   fits('story');
   return exits.length;
@@ -233,7 +247,7 @@ def held_key(page, passage):
         raise RuntimeError(f'{passage} missing person shortcut changed place')
     hold('ArrowLeft', "s.place && s.place!=='quest'")
     hold('ArrowDown', "s.place==='quest'")
-    page.evaluate("document.querySelector('.pq-body > .secondary').click()")
+    page.evaluate("document.querySelector('.fq-classic .fq-return, .pq-body > .secondary').click()")
     print('Held ArrowLeft', passage, kind, flush=True)
 
 
