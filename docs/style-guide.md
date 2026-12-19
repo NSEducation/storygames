@@ -1,6 +1,6 @@
 # Illustrating the stories
 
-[Explore all 209 scenes](https://nseducation.github.io/storygames/docs/quest-art.html) · [Storyline guide](development-record.md#storyline-links)
+[Compare character illustrations](character-art.html#market) · [Explore all 209 scenes](https://nseducation.github.io/storygames/docs/quest-art.html) · [Storyline guide](development-record.md#storyline-links)
 
 The book illustration establishes the place. Students notice details, read the passage and can choose to walk through the scene before making a decision. Every 3D activity is optional. Keep the same location, clothing, season and point of view when moving between the two.
 
@@ -15,6 +15,12 @@ The book illustration establishes the place. Students notice details, read the p
 ![Angus and his parents at Kinloch](plates/croft.webp)
 
 *Kinloch, Isle of Rum. The croft, shoreline and parents give Angus three places to look. The specific layout is illustrative.*
+
+## Character studies
+
+Keep a speaker’s hairline, age, skin tone and clothing consistent between the walk and the conversation. Frame children and adults according to their height. Leave enough room for headwear and keep light on the eyes. Test the darkest scene in the [river interview](character-art.html#river). Check for objects blocking the speaker when switching from a walk to a conversation. Compare the shoulders and sleeves in both standing and seated poses.
+
+Keep the 19 original opening compositions and the hand-drawn milling table separate from the regular figure revisions. Review new character illustrations with community readers and record the affected passages. When rebuilding a 3D character, update the still pictures with [the scene renderer](../review-tests/render_art.py), then check the walking view, text view and gallery together.
 
 ## Walking camera and field book
 

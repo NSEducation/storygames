@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="VERSION" content="1.0.0">
+<meta name="VERSION_LABEL" content="December 19, 2026 · Character illustrations">
+<title>Character illustrations · Storygames</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Fell;font-display:swap;src:url(../fonts/im-fell-english-latin-400-normal.woff2)}
+@font-face{font-family:Atkinson;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2)}
+@font-face{font-family:Atkinson;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2);font-weight:bold}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#193731;background:#f5f2ea;font:1.075rem/1.4 Atkinson,Arial,sans-serif}
+a{color:#16554e;text-underline-offset:.22em}
+.wrap{width:min(94%,1280px);margin-inline:auto}
+header{background:#163c39;color:#fff8e8;border-bottom:4px solid #c59e5f;padding:.72rem 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.45rem 1.4rem;flex-wrap:wrap}
+header nav{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
+header a{display:inline-flex;color:inherit;align-items:center;min-height:44px}
+.brand{font:1.7rem Fell,Georgia,serif;text-decoration:none}
+main{padding:1rem 0 2.5rem}
+h1,h2,p,figure{margin:0}
+h1,h2{font:normal clamp(2.1rem,3.7vw,3.2rem)/1.15 Fell,Georgia,serif}
+h2{font-size:clamp(1.75rem,2.8vw,2.25rem)}
+.lead{margin:.25rem 0 1rem;color:#425750}
+.controls{display:flex;align-items:end;gap:.8rem;border-block:1px solid #bdc9bb;padding:.8rem 0 1rem}
+label{display:grid;flex:1;gap:.2em;min-width:0;font-weight:700}
+select,button{font:inherit;color:inherit;max-width:100%;min-height:46px;cursor:pointer;border:1px solid #68827b;border-radius:5px;padding:.4em .8em;background:#fffdf8}
+select{width:100%;font-weight:400}
+button:hover{background:#e3e9e0}
+button:last-child{background:#194c43;color:white}
+button:last-child:hover{background:#112f2c}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #b76024;outline-offset:4px}
+header a:focus-visible{outline-color:#f4ca86}
+section{margin-top:1.2rem}
+.sub{display:flex;gap:.25rem .8rem;flex-wrap:wrap;align-items:baseline;margin-bottom:.65rem}
+.sub p,.note{color:#485e56}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+figure{position:relative;min-width:0}
+figure a{display:block;border-radius:5px;overflow:hidden;background:#d8d4be;cursor:zoom-in}
+img{display:block;width:100%;height:auto}
+figcaption{position:absolute;top:.7rem;left:.7rem;padding:.2rem .75rem;background:#192f2cef;color:#fff8ea;font-weight:700;border-radius:3px;pointer-events:none}
+figure+figure figcaption{background:#fae4b5f5;color:#212f22}
+footer{padding-top:1.3rem;border-top:1px solid #c3cdbd;margin-top:1.4rem}
+.note{max-width:76ch;font-size:1rem}
+#start{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media(max-width:760px){
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+ label{grid-column:1/-1}
+ .pair{grid-template-columns:1fr;gap:.65rem}
+ body{font-size:1rem}
+ header{padding:.25rem 0}
+ header .row{gap:0 .9rem}
+ main{padding-top:.75rem}
+ figcaption{font-size:.84rem;top:.42rem;left:.42rem;padding:.12rem .5rem}
+}
+@media print{.controls,header,footer{display:none}section{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header><div class="wrap row"><a class="brand" href="../">Storygames</a><nav><a href="quest-art.html">Quest gallery</a><a href="opening-art.html">Opening art</a></nav></div></header>
+<main class="wrap">
+<h1>Character illustrations</h1>
+<p class="lead">Compare the characters in all five games. Select either picture for a closer look.</p>
+<noscript>Enable JavaScript to compare pictures or <a href="quest-art.html">browse all the quest illustrations</a>.</noscript>
+<div class="controls" hidden id="picker">
+<label>Story and character<select id="who"></select></label>
+<button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button>
+</div>
+<div class="row">
+<section><h2 id="heading" aria-live="polite" aria-atomic="true"></h2><p id="book"></p></section>
+<a id="start"></a>
+</div>
+<div id="plates"></div>
+<footer><p class="note">The characters, clothing and settings are artistic interpretations. For classroom discussion, compare the details with the historical notes in the story.</p></footer>
+</main>
+<script>
+const art=[{"id":"council","label":"Chickadee","game":"The Words We Carry","slug":"words-we-carry","key":"chickadee","place":"The Narrows · summer council","quest":721,"passage":"720","desc":"A winter camp at dusk, with one family carrying a bundle toward another wikuom","speaker":"Chickadee","cover":["Sunset over the Narrows of Kjipuktuk, with birchbark wikuoms on the shore, canoes coming in, and five figures from five times standing together","Chickadee, Lizzie, Frank, Theresa and Muin at sunset by the Narrows of Kjipuktuk. The five figures represent different times."]},{"id":"market","label":"Lizzie","game":"The Words We Carry","slug":"words-we-carry","key":"lizzie","place":"Halifax City Market","quest":7,"passage":"7","desc":"A customer faces Mama at the basket stall. Mrs. Ward stands beside Mama as Lizzie watches.","speaker":"Lizzie","cover":["Sunset over the Narrows of Kjipuktuk, with birchbark wikuoms on the shore, canoes coming in, and five figures from five times standing together","Chickadee, Lizzie, Frank, Theresa and Muin at sunset by the Narrows of Kjipuktuk. The five figures represent different times."]},{"id":"farm","label":"Frank","game":"The Words We Carry","slug":"words-we-carry","key":"frank","place":"Siege Farm","quest":922,"passage":"905","desc":"A young man speaking to a sergeant at a desk while the men in line listen","speaker":"Frank","cover":["Sunset over the Narrows of Kjipuktuk, with birchbark wikuoms on the shore, canoes coming in, and five figures from five times standing together","Chickadee, Lizzie, Frank, Theresa and Muin at sunset by the Narrows of Kjipuktuk. The five figures represent different times."]},{"id":"classroom","label":"Theresa","game":"The Words We Carry","slug":"words-we-carry","key":"theresa","place":"History class","quest":220,"passage":"223","desc":"A family packing a parcel at a kitchen table","speaker":"Theresa","cover":["Sunset over the Narrows of Kjipuktuk, with birchbark wikuoms on the shore, canoes coming in, and five figures from five times standing together","Chickadee, Lizzie, Frank, Theresa and Muin at sunset by the Narrows of Kjipuktuk. The five figures represent different times."]},{"id":"modern","label":"Muin","game":"The Words We Carry","slug":"words-we-carry","key":"muin","place":"At school · Mi’kmaq History Month","quest":513,"passage":"532","desc":"A boy standing to speak in a classroom","speaker":"Muin","cover":["Sunset over the Narrows of Kjipuktuk, with birchbark wikuoms on the shore, canoes coming in, and five figures from five times standing together","Chickadee, Lizzie, Frank, Theresa and Muin at sunset by the Narrows of Kjipuktuk. The five figures represent different times."]},{"id":"shore","label":"Anne","game":"The Day the Soldiers Came","slug":"day-the-soldiers-came","key":"anne","place":"Grand-Pré · the shore, 1755","quest":5,"passage":"100","desc":"The captain showing Anne a list of ships and the colonies they are sailing to","speaker":"Anne","cover":["Ships waiting in the Minas Basin beside Grand-Pré, with the church and farmhouses on the shore","Anne and Pierre above the church and farms at Grand-Pré. Ships wait in the Minas Basin."]},{"id":"harvest","label":"Pierre","game":"The Day the Soldiers Came","slug":"day-the-soldiers-came","key":"pierre","place":"Grand-Pré · September 4, 1755","quest":201,"passage":"203","desc":"Pierre and Étienne reading the notice nailed to the fence of sharpened posts around the church","speaker":"Pierre","cover":["Ships waiting in the Minas Basin beside Grand-Pré, with the church and farmhouses on the shore","Anne and Pierre above the church and farms at Grand-Pré. Ships wait in the Minas Basin."]},{"id":"river","label":"Muin","game":"The Day the Soldiers Came","slug":"day-the-soldiers-came","key":"qalipu","place":"Gaspereau River · a September night, 1755","quest":501,"passage":"503","desc":"Nukumi rolling up birchbark covers from the wikuom frame while Muin helps pack","speaker":"Muin","cover":["Ships waiting in the Minas Basin beside Grand-Pré, with the church and farmhouses on the shore","Anne and Pierre above the church and farms at Grand-Pré. Ships wait in the Minas Basin."]},{"id":"fishing","label":"Émile","game":"The Day the Soldiers Came","slug":"day-the-soldiers-came","key":"emile","place":"West Pubnico · before dawn, May 1916","quest":701,"passage":"703","desc":"Behind the house, Émile’s grandmother mends a fishing net. Over the door of the house hang an old pair of snowshoes","speaker":"Émile","cover":["Ships waiting in the Minas Basin beside Grand-Pré, with the church and farmhouses on the shore","Anne and Pierre above the church and farms at Grand-Pré. Ships wait in the Minas Basin."]},{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":"23","desc":"A Mi’kmaw woman and girl in winter clothes standing outside a rough settler shelter in the snow, with a toboggan of meat","speaker":"Kirsty","cover":null},{"id":"croft","label":"Angus at Kinloch","game":"The Milling Table","slug":"milling-table","key":"angus","place":"Kinloch, Isle of Rum · June 1826","quest":201,"passage":"207","desc":"Families being greeted on a forested shore by people who came before them, with a ship in the bay","speaker":"Angus","cover":null},{"id":"schoolhouse","label":"Angus in Cape Breton","game":"The Milling Table","slug":"milling-table","key":"angus","place":"Whycocomagh schoolhouse · 1855","quest":224,"passage":"221","desc":"A line of thin, tired people walking on a muddy road through the woods toward a distant shore","speaker":"Angus","cover":null},{"id":"ward","label":"Mary","game":"The Milling Table","slug":"milling-table","key":"mary","place":"Étaples · summer 1918","quest":522,"passage":"520","desc":"Nurses and orderlies helping wounded soldiers onto a train beside a field of hospital tents","speaker":"Mary","cover":null},{"id":"meetinghouse","label":"Hannah in Sam’s story","game":"What the Box Remembers","slug":"what-the-box-remembers","key":"sam","place":"Birchtown meetinghouse · fall 1791","quest":34,"passage":"35","desc":"Sam and Mercy walking home through Birchtown with their ticket for Sierra Leone","speaker":"Hannah","cover":["Dusk over the Bedford Basin, with a small white church on the shore, three figures from three generations, and an old pine box","Dusk over the Bedford Basin, with a small white church on the shore, three figures from three generations, and an old pine box"]},{"id":"office","label":"Isaac","game":"What the Box Remembers","slug":"what-the-box-remembers","key":"isaac","place":"Halifax recruiting office · August 1915","quest":201,"passage":"227","desc":"A recruiting office in Halifax in 1917, after the government passes the Military Service Act","speaker":"Isaac","cover":["Dusk over the Bedford Basin, with a small white church on the shore, three figures from three generations, and an old pine box","Dusk over the Bedford Basin, with a small white church on the shore, three figures from three generations, and an old pine box"]},{"id":"hall","label":"Ruth","game":"What the Box Remembers","slug":"what-the-box-remembers","key":"ruth","place":"Seaview church, Africville · August 1964","quest":509,"passage":"519","desc":"A shining mackerel coming up out of the water as Grandpa cheers","speaker":"Ruth","cover":["Dusk over the Bedford Basin, with a small white church on the shore, three figures from three generations, and an old pine box","Dusk over the Bedford Basin, with a small white church on the shore, three figures from three generations, and an old pine box"]},{"id":"hall1914","label":"Vimy Ridge · the young farmer","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"vimy","place":"Middleton · March 1916","quest":3,"passage":"57","desc":"A small Valley railway station with a steam train, where a family greets a soldier stepping down onto the platform","speaker":"the young farmer","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"office1915","label":"The Somme · the miner","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"somme","place":"Amherst recruiting office · November 1914","quest":205,"passage":"203","desc":"Old coal miners arguing in front of a wooden pithead tower, with a woman selling pies from a basket","speaker":"the miner","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"ward1917","label":"The Nursing Sister","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"nurse","place":"Surgical ward · fall 1916","quest":313,"passage":"321","desc":"A casualty clearing station of big tents in the mud and rain, with stretcher-bearers on the duckboards and a nursing sister","speaker":"the nursing sister","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"kitchen","label":"The Home Front · the mill worker","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"home","place":"Front room · spring 1916","quest":407,"passage":"419","desc":"A telegraph boy on a bicycle on a street of houses, and a woman watching from her gate","speaker":"the mill worker","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]}];
+const byId=id=>document.getElementById(id);
+const picker=byId('who');
+let group;
+for(const row of art){
+  if(!group||group.label!==row.game){
+    group=document.createElement('optgroup');
+    group.label=row.game;
+    picker.append(group);
+  }
+  group.append(new Option(row.label,row.id));
+}
+function plate(title,where,files,description,dimensions){
+  const section=document.createElement('section'),head=document.createElement('div');
+  const heading=document.createElement('h2'),passage=document.createElement('p');
+  head.className='sub';
+  heading.textContent=title;
+  passage.textContent=where;
+  head.append(heading,passage);
+  const images=document.createElement('div');
+  images.className='pair';
+  files.forEach((file,i)=>{
+    const fig=document.createElement('figure'),caption=document.createElement('figcaption');
+    const link=document.createElement('a'),image=new Image();
+    caption.textContent=i?'Updated':'Earlier';
+    link.href=file;
+    image.width=dimensions[0];image.height=dimensions[1];
+    image.alt=caption.textContent+' illustration. '+(Array.isArray(description)?description[i]:description);
+    image.src=file;
+    link.append(image);fig.append(link,caption);images.append(fig);
+  });
+  section.append(head,images);
+  return section;
+}
+function render(){
+  const row=art.find(r=>r.id===location.hash.slice(1))||art[0];
+  picker.value=row.id;
+  byId('heading').textContent=row.label;
+  byId('book').textContent=row.game;
+  const start=byId('start');
+  start.href='../'+row.slug+'/#character='+row.key;
+  start.textContent='Open storyline →';
+  const pictures=byId('plates');
+  pictures.replaceChildren(
+    plate('3D interview',row.place+' · Passage '+row.quest,
+      ['review-pictures/character-talk-'+row.id+'.webp','plates/talk-'+row.id+'.webp'],
+      row.speaker+' · '+row.place,[640,360]),
+    plate('Story illustration','Passage '+row.passage,
+      ['before','after'].map(edition=>'review-pictures/character-'+row.slug+'-'+row.passage+'-'+edition+'.webp'),
+      row.desc,[1200,500]));
+  if(row.cover)pictures.append(plate('Game cover',row.game,
+    ['before','after'].map(edition=>'review-pictures/character-'+row.slug+'-cover-'+edition+'.jpg'),
+    row.cover,[600,250]));
+}
+function advance(n){location.hash=art[(picker.selectedIndex+n+art.length)%art.length].id}
+byId('prev').onclick=()=>advance(-1);
+byId('next').onclick=()=>advance(1);
+picker.onchange=()=>{location.hash=picker.value};
+window.addEventListener('hashchange',render);
+byId('picker').hidden=false;
+render();
+</script>
+</body>
+</html>

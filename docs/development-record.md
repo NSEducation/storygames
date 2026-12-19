@@ -1,8 +1,8 @@
 # Storygames development record
 
-**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/cbec9e4)
+**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
 
-[Site inventory](#site-inventory) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
+[Site inventory](#site-inventory) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
@@ -22,6 +22,25 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 | **Total** | **19** | **1,208** | **258** | **209** | **164** | **95** | **39** |
 
 Each character has eleven optional quests across their story branches. Most have ten object walks and one perspective quest. Angus has nine object walks and two perspective quests. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
+
+## Character illustrations
+
+[Compare character pictures](character-art.html#market) · [Every 3D scene](quest-art.html) · [Illustration checks](#illustration-checks)
+
+Choose a character to compare an earlier and an updated interview and passage. Angus appears at two stages of his life. Hannah speaks in Sam’s story. These compositions and the imagined interviews are interpretations for discussion.
+
+The regular story figures have more natural shoulders, sleeve shapes and hands. The same characters, expressions, painted portraits, 19 individual openings and custom cloth-milling pictures remain. The four other game covers give the figures more space. Hover over the figures on the Words, Day and Box covers or tap them to see their names. On the Box cover, look for the glint on the shore beside the smaller pine box.
+
+| Game and picture list | Revised passage illustrations | Walks | Adventure prototypes |
+| --- | ---: | ---: | ---: |
+| [The Words We Carry #102](https://github.com/NSEducation/storygames/pull/102) | 277 | 55 | 5 |
+| [The Day the Soldiers Came #103](https://github.com/NSEducation/storygames/pull/103) | 365 | 44 | 4 |
+| [The Milling Table #104](https://github.com/NSEducation/storygames/pull/104) | 104 | 33 | 3 |
+| [What the Box Remembers #105](https://github.com/NSEducation/storygames/pull/105) | 128 | 33 | 3 |
+| [World War One #106](https://github.com/NSEducation/storygames/pull/106) | 191 | 44 | 4 |
+| **Total** | **1,065** | **209** | **19** |
+
+The portraits use the people in the scene. Check Kitpu at the Grand-Pré lookout and Ruth at Seaview church. Each interview now frames the speaker according to height. The map enlargement follows the current location once and still allows manual panning. [Shared pages and review tools #107](https://github.com/NSEducation/storygames/pull/107) include the home page, quest preview and comparison gallery.
 
 ## My Journey
 
@@ -268,6 +287,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 19 | Added the private [location report](#homepage-visits) and updated the homepage privacy notice in [#94](https://github.com/NSEducation/storygames/pull/94). Checked access controls, country and province totals, unknown locations, CSV counting, reloads and the privacy notice at 390 × 844 and 1366 × 768. Location estimates on actual school networks remain unverified. |
 | Dec 19 | Added the public Visitors map, [Nova Scotia regions](#within-nova-scotia) in the private report and a revised homepage privacy notice in [#95](https://github.com/NSEducation/storygames/pull/95). Tested 12 community centres, unknown locations, older totals, owner access controls, CSV totals and the notice at phone and Chromebook sizes. [Map checks](../review-tests/visitor_map.py) covered 320, 390, 768 and 1366 pixel widths, keyboard and touch, refresh, small totals, errors and recovery. Accuracy on actual school networks still needs checking. |
 | Dec 19 | Expanded to [eleven quests per character](#eleven-quests-per-character) with 57 new walks, 112 nearby visits and 114 conversations across all five games. The game reviews are linked in the table above. The [gallery](quest-art.html), teacher guide, home page and shared checks are in [#101](https://github.com/NSEducation/storygames/pull/101). |
+| Dec 19 | Updated [character illustrations](#character-illustrations), cover details, map enlargement, 3D portraits and 19 adventure prototypes. [Compare the pictures](character-art.html). |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
@@ -317,6 +337,13 @@ The inventory, audit package and four Web archives agreed on 243 recordings. The
 A modern field recording illustrates a sound. Its use does not establish the historical location, period or practice. The main stories and old bookmarks share recording files and keep their own save formats.
 
 ## Release checks
+
+### Illustration checks
+
+- Compared all 1,208 passage illustrations with [49e959f](https://github.com/NSEducation/storygames/tree/49e959f) in Chromium. None were blank. All 20,673 hover and tap labels, descriptions, cast assignments and sound cues matched. The [source audit](../review-tests/audit.py) confirmed unchanged story tables and save keys.
+- Rendered 209 scenes and 20 interviews from the games. Checked all 209 accessible stills, touch markers and return to the passage. Tested conversations with 12 speakers across the games and three in the preview. The [rendering script](../review-tests/render_art.py) keeps each game, the preview and gallery together.
+- Tested the five covers, 19 prototype openings, 64 map tour steps, 20 character comparisons, homepage and quest preview in 1366 × 768 and 390 × 844 browser layouts. Also sampled ten destination maps on the smaller screen.
+- Review faces, movement, clothing, scale, gestures and the imagined positions of people with community readers. Check older devices in class. A browser at Chromebook size does not measure performance on a particular school computer.
 
 ### Eleven quests per character checks
 
