@@ -4,6 +4,28 @@
 
 Hold **W**, **↑** or **Hold to row**. The dory starts on a course toward the schooner. Steer freely with **A** and **D**, or tap the compass to follow the ship again. Drag to look around. Tap the schooner or light station for a closer look. Tap the lantern or press **F** when the ship is within 45 metres.
 
+## School Chromebook mode
+
+[Open the classroom link](https://nseducation.github.io/storygames/lantern-reach/?graphics=school). This link starts in School Chromebook mode on any device. The normal game link also starts in this mode on ChromeOS unless the player has selected a different graphics setting. You can change the setting mid-crossing under **Menu → Graphics**. The browser remembers manual choices on that device if it permits local storage.
+
+The menu, lettering and buttons stay sharp as the game adjusts the 3D detail. The dory still rises and falls with the waves. You can steer, watch the gulls, use the spyglass and signal the ship. The water reflects the sky and samples the ship and coast already visible in the frame. Reflections near the edges can fade as their source leaves the view. The boat and rigging keep their shading, with fewer tiny fittings and simpler shadows.
+
+[Compare the original opening](../docs/review-pictures/lantern-automatic.jpg) with [the School Chromebook opening](../docs/review-pictures/lantern-school.jpg). Both show the same instant at a 1366 × 768 window size.
+
+### Performance check
+
+Chromium's software renderer produced these results in one six-frame comparison covering the opening, rowing and spyglass views. The measurements include a synchronizing pixel read. Each mode stayed at its initial resolution for this test.
+
+| Graphics setting | Initial 3D resolution | Average triangles per frame | Median draw time |
+| --- | ---: | ---: | ---: |
+| Automatic | 1366 × 768 | 402,763 | 1,103 ms |
+| Faster | 888 × 499 | 211,183 | 318 ms |
+| School Chromebook | 910 × 512 | 63,952 | 216 ms |
+
+A physical Chromebook can produce very different results. During play the school mode aims for 30 frames per second, reduces detail if rendering falls behind and restores it gradually. If WebGL 2 is disabled, the [short clip](crossing.mp4) is available.
+
+To repeat the same comparison with the local server running, use `python3 review-tests/lantern_performance.py`. Set `PICTURES` to a folder to save the results and matched pictures.
+
 ## The prompts behind the scene
 
 The creators published starting prompts and accounts of how they refined their games. These excerpts were the starting points for the original scene above.

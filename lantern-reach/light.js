@@ -41,6 +41,14 @@ vec3 skyColor(vec3 dir,float spec){
  c+=vec3(1.,.69,.29)*min(110.,pow(.0085/max(dist,.001),7.))*exp(-spec);
  return c;
 }
+#ifdef SCHOOL
+uniform sampler2D sunMap;
+vec3 reflectedSky(vec3 r,float mip){
+ // Rotate a diamond projection of the upper hemisphere into a square.
+ vec2 uv=(r.xz+vec2(r.z,-r.x))/dot(abs(r),vec3(1.));
+ return decode(textureLod(sunMap,uv*.5+.5,mip).rgb);
+}
+#endif
 vec3 atmosphere(vec3 c,vec3 ray,float d){
  float mist=1.-exp(-max(0.,d-4.)*.00165);
  float q=pow(sat(dot(ray,sun)),9.);
@@ -53,6 +61,16 @@ out vec2 st;
 void main(){
  st=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
  gl_Position=vec4(st*2.-1.,.999999,1.);
+}`
+// Precompute the static sky's reflected radiance once. Both the sea
+// and the metalwork can then look up highlights in any direction.
+const sunMapFS=lightGL+`
+in vec2 st;out vec4 outColor;
+void main(){
+ vec2 q=st*2.-1.;
+ vec2 p=vec2(q.x-q.y,q.x+q.y)*.5;
+ vec3 ray=normalize(vec3(p.x,1.-abs(p.x)-abs(p.y),p.y));
+ outColor=vec4(encode(skyColor(ray,1.6)),1.);
 }`
 const skyFS=lightGL+`
 uniform vec3 right,up,forward;
@@ -99,12 +117,22 @@ vec3 surfaceNormal(vec3 N,vec3 r,vec2 xy){
  return unit(N+(T*xy.x-B*xy.y)*inv);
 }
 float shade(vec3 P,vec3 N){
+#ifdef SCHOOL
+ // Only the coast casts a shadow map. The boats retain the precomputed
+ // sky visibility of each surface and the live light from the lantern.
+ if(mode!=1.)return 1.;
+#else
  if(mode==5.||mode==4.)return 1.;
+#endif
  vec3 v=(light*vec4(P,1.)).xyz*.5+.5;
  if(any(greaterThan(abs(v-.5),vec3(.497))))return 1.;
  v.z-=.00021+.00051*(1.-abs(dot(N,sun)));
+#ifdef SCHOOL
+ return texture(shadow,v-vec3(0.,0.,.00035));
+#else
  vec2 d=.63/vec2(textureSize(shadow,0));
  return .25*(texture(shadow,v+vec3(d,0.))+texture(shadow,v-vec3(d,0.))+texture(shadow,v+vec3(d.x,-d.y,0.))+texture(shadow,v+vec3(-d.x,d.y,0.)));
+#endif
 }
 float lobe(vec3 N,vec3 L,vec3 V,float rough){
  vec3 H=unit(V+L);
@@ -114,7 +142,9 @@ float lobe(vec3 N,vec3 L,vec3 V,float rough){
  return min(36.,a/(4.*f*f+.00001));
 }
 void main(){
+#ifndef SCHOOL
  if(mirrored>.5&&point.y<-.03)discard;
+#endif
  vec3 dv=eye-point,V=unit(dv);
  float d=length(dv);
  vec3 N=unit(n);
@@ -122,6 +152,14 @@ void main(){
  vec3 base=color.rgb;
  float t=params.x,rough=params.y,metal=params.z;
  vec3 data=texture(tex,vec3(coords,max(0.,t))).rgb;
+#ifdef SCHOOL
+ // At a distance the dark stitched edges fall between pixels. Mix them
+ // into the canvas colour until the player raises the spyglass.
+ if(t==3.&&base.r<.58){
+  float across=length(vec3(vp[0].y,vp[1].y,vp[2].y))*.5*size.y;
+  base=mix(base,vec3(.81,.72,.56),smoothstep(.018,.15,d/across)*.86);
+ }
+#endif
  float damp=(mode==1.||mode==2.)?1.-smoothstep(.05,.82,point.y+data.z*.29):0.;
  if(t==10.){
   vec4 leaves=texture(trees,coords);
@@ -155,7 +193,11 @@ void main(){
  if(t==3.)s=.56+.44*s;
  vec3 col=indirect+sunColor*lit*s*(diffuse+fresnel*lobe(N,sun,V,rough));
  if(mode==0.||metal>.2){
+#ifdef SCHOOL
+  vec3 env=mix(vec3(.105,.062,.038),min(vec3(3.),reflectedSky(R,2.+rough*4.)),smoothstep(-.14,.22,R.y));
+#else
   vec3 env=mix(vec3(.105,.062,.038),min(vec3(3.),skyColor(R,3.+rough*4.)),smoothstep(-.14,.22,R.y));
+#endif
   col+=fresnel*env*ao*(1.-rough*.71);
  }
  vec3 ld=lantern-point,L=unit(ld);
@@ -171,4 +213,37 @@ void main(){
   outColor=vec4(encode(env*.77+amber*lampPower*vec3(.68,.3,.08)),clamp(.10+edge*.71+env.r*.038,.12,.94));return;
  }
  outColor=vec4(encode(atmosphere(col,-V,d)),1.);
+}`
+
+// Resolve the width of each rope in pixels. A 0.3-pixel stay should
+// show as a light, continuous line as the player or the vessel moves.
+const ropeVS=lightGL+`
+layout(location=0) in vec3 point;
+layout(location=1) in vec3 axis;
+layout(location=2) in vec2 radius;
+layout(location=3) in vec4 tint;
+out vec3 lineColor;
+out vec2 widthAndEdge;
+void main(){
+ vec3 p=(world*vec4(point,1.)).xyz;
+ vec4 q=vp*vec4(p,1.),v=vp*world*vec4(axis,0.);
+ vec2 along=(v.xy*q.w-q.xy*v.w)*size;
+ vec2 normal=vec2(-along.y,along.x)/max(.0001,length(along));
+ float focal=.5*size.y*length(vec3(vp[0].y,vp[1].y,vp[2].y));
+ float width=abs(radius.x)*focal/max(.1,q.w);
+ float edge=(width+.75)*sign(radius.x);
+ q.xy+=normal*(edge*2./size)*q.w;
+ gl_Position=q;
+ widthAndEdge=vec2(width,edge);
+ lineColor=encode(atmosphere(tint.rgb*.35,unit(p-eye),length(p-eye)));
+}`
+const ropeFS=`
+precision highp float;
+in vec3 lineColor;
+in vec2 widthAndEdge;
+out vec4 outColor;
+void main(){
+ float w=widthAndEdge.x, x=abs(widthAndEdge.y);
+ float coverage=clamp(w+.5-x,0.,1.)-clamp(.5-w-x,0.,1.);
+ outColor=vec4(lineColor,coverage);
 }`

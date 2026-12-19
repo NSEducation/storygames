@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="VERSION" content="1.0.0">
-<meta name="VERSION_LABEL" content="December 19, 2026 · Lantern Reach">
+<meta name="VERSION" content="1.1.0">
+<meta name="VERSION_LABEL" content="December 19, 2026 · School Chromebook mode">
 <meta name="theme-color" content="#101e26">
 <title>Lantern Reach · Nova Scotia, 1908 · Storygames</title>
 <link rel="icon" href="data:,">
@@ -70,7 +70,18 @@
   <dt>Look</dt><dd>Drag or use I J K L. Space lifts the spyglass. You can also tap the lighthouse or ship for a closer look. C changes the view.</dd>
   <dt>Signal</dt><dd>Tap the lantern, choose Signal or press F.</dd>
  </dl>
- <div id="prefs"><label><input type="checkbox" id="calm"> Reduce motion</label><label for="quality">Graphics <select id="quality"><option value="auto">Automatic</option><option value="high">Fine detail</option><option value="light">Faster</option></select></label></div>
+ <div id="prefs">
+  <label><input type="checkbox" id="calm"> Reduce motion</label>
+  <label for="quality">Graphics
+   <select id="quality" aria-describedby="schoolHint">
+    <option value="auto">Automatic</option>
+    <option value="school">School Chromebook</option>
+    <option value="high">Fine detail</option>
+    <option value="light">Faster</option>
+   </select>
+  </label>
+ </div>
+ <p id="schoolHint">School Chromebook keeps the moving water and lantern light. It adjusts detail as you row to help the scene run smoothly.</p>
  <div class="actions"><button id="resume">Resume</button><button id="restart">Start over</button><button id="hide">Hide controls</button></div>
  <details><summary>About this scene</summary>
   <p>This short voyage takes place in an imagined harbour in Mi’kma’ki, the unceded territory of the Mi’kmaq. The signal is part of the story. It isn’t a navigation instruction.</p>
@@ -89,6 +100,7 @@
 <script src="instruments.js"></script>
 <script src="light.js"></script>
 <script src="water.js"></script>
+<script src="school-mesh.js"></script>
 <script src="render.js"></script>
 <script src="voyage.js"></script>
 <style>
@@ -156,7 +168,7 @@ dialog.sg-feedback{color:#133639;background:#fffdf5;width:min(29rem,calc(100vw -
 </dialog>
 <script>
 (()=>{
-  const meta={"game":"Lantern Reach","page":"3D scene","character":"","version":"1.0.0"}, inbox="https://storygames-form.artfulmonkey64.chatgpt.site/suggest";
+  const meta={"game":"Lantern Reach","page":"3D scene","character":"","version":"1.1.0"}, inbox="https://storygames-form.artfulmonkey64.chatgpt.site/suggest";
   const by=id=>document.getElementById(id), main=by('sgSuggest'), box=by('sgFeedback'),form=by('sgForm'),
     fields=by('sgFields'),category=by('sgCategory'),note=by('sgMessage'),send=by('sgSend'),
     cancel=by('sgCancel'),result=by('sgResult'),copy=by('sgCopy');
