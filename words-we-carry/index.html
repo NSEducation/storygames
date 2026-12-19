@@ -1250,6 +1250,69 @@ dialog.cast-view::backdrop{background:#0d2425de}
 @media(max-width:380px){#sheet .fq-bar :is(.fq-tools,.fq-lens){flex:auto}#sheet .fq-bar button{flex:auto}}
 
 </style>
+<style>
+/* My Journey uses the game's type controls, local portraits and illustrations. */
+.gamebtn.jr-open{display:inline-flex;align-items:center;gap:.5em;background:var(--sea);border:1px solid var(--sea);color:var(--on-sea);font-weight:700}
+.gamebtn.jr-open:hover{background:var(--sea-hover)}
+.jr-open:before{content:"";width:1.05em;height:.84em;border:1.6px solid currentColor;border-radius:3px;background:linear-gradient(90deg,transparent 43%,currentColor 43% 53%,transparent 53%)}
+dialog.journey{width:min(40rem,96vw);max-width:none;max-height:none;height:min(36rem,93vh);height:min(36rem,93dvh);border:0;border-radius:16px;padding:0;color:var(--ink);background:var(--paper);box-shadow:0 20px 95px #21182059;overflow:hidden;line-height:1.45;overflow-wrap:anywhere}
+.journey[open]{display:flex;flex-direction:column}
+.journey::backdrop{background:rgb(30 19 25 / 58%)}
+body:has(.journey[open]){overflow:hidden}
+.journey button{font:inherit;cursor:pointer;font-weight:700;min-height:44px;line-height:1.15}
+.jr-head{display:flex;align-items:center;gap:.85rem;padding:.85rem 1.25rem;background:var(--sea);color:var(--on-sea);border-bottom:3px solid #dfb273}
+.jr-portrait{height:3.5rem;width:3.5rem;object-fit:cover;border-radius:50%;border:2px solid #f9d497}
+.jr-key{display:block;font-weight:bold;text-transform:uppercase;letter-spacing:.1em;color:#ffe4b5;font-size:.73rem}
+.jr-head h2{font:normal 1.9rem/1.1 "IM Fell English",serif;margin:.12em 0 0;color:inherit}
+.journey .jr-close{margin-left:auto;border:1px solid #ffffffa8;border-radius:2em;color:#fff;background:transparent;font-size:.85rem;padding:.55em 1em}
+.jr-close:hover{background:#ffffff19}
+.jr-close:focus-visible{outline-color:#fff}
+.jr-menu{display:flex;flex-wrap:wrap;justify-content:space-between;background:var(--fog);border-bottom:1px solid var(--rule);padding:0 .8rem}
+.jr-menu button{flex:auto;font-size:.9rem;color:var(--muted);background:none;border:none;border-bottom:3px solid transparent;padding:.55em .4em .45em}
+.jr-menu button:hover,.jr-menu button[aria-pressed=true]{color:var(--sea);background:var(--paper);border-bottom-color:var(--sea)}
+.jr-menu button:focus-visible,.jr-content:focus-visible{outline-offset:-3px}
+.jr-content{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable;flex:1;padding:.95rem 1.35rem 1.4rem}
+.jr-content p,.jr-content h3,.jr-content h4{margin:0;line-height:1.48}
+.jr-info{font-size:.88rem;color:var(--muted);padding-bottom:.7rem}
+.journey .jr-entry{margin:0;padding:0;border:0;border-bottom:1px solid var(--rule)}
+.jr-entry summary{display:flex;align-items:flex-start;padding:.85rem .45rem .85rem .1rem;gap:.8rem;list-style:none;line-height:1.35}
+.jr-entry summary::-webkit-details-marker{display:none}
+.jr-entry summary:after{content:"";width:.43em;height:.43em;margin:.38em .24em 0 auto;flex:none;border:solid var(--sea);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.jr-entry[open] summary:after{transform:rotate(225deg)}
+.jr-entry summary:hover .jr-title{text-decoration:underline}
+.jr-title,.jr-sub{display:block}
+.jr-title{font-size:1.02rem;line-height:1.32;color:var(--ink);font-weight:bold}
+.jr-sub{color:var(--muted);font-size:.9rem;margin-top:.2em;font-weight:400}
+.jr-page .jr-sub{color:var(--sea)}
+.jr-step{display:grid;place-items:center;width:2rem;min-height:2rem;flex:none;font-size:.8rem;font-weight:bold;border-radius:50%;color:var(--sea);background:var(--sea-tint)}
+.journey .jr-now{border:1px solid #dbc3a6;background:var(--ochre-tint);padding:0 .65rem;border-radius:9px}
+.jr-now .jr-step{background:var(--sea);color:#fff}
+.jr-entry[open]{padding-bottom:.8rem}
+.jr-entry[open] summary{border-bottom:1px dashed var(--rule);margin-bottom:.65rem}
+.journey p.jr-prose{margin-top:.5rem}
+.journey p.jr-location,.jr-record summary{color:var(--sea);font-weight:700;font-size:.9rem;margin-top:.7rem}
+.journey details.jr-record{padding:0;border:0;margin:0}
+.jr-record summary{padding:.15rem 0;min-height:2rem}
+.jr-scene{display:flex;align-items:center;gap:.8rem;padding:.45em;background:var(--fog);border-radius:9px}
+.jr-scene img{width:30%;border-radius:5px}
+.jr-note{padding:.8rem 0}
+.jr-note+.jr-note{border-top:1px solid var(--rule)}
+.journey .source{margin:0;padding:.5rem;border:0}
+.journey .source p{margin:.5rem 0}
+@media(max-width:600px){
+  .jr-content{padding:.75rem;scrollbar-gutter:auto}
+  .jr-head{padding:.65rem;gap:.55rem}
+  .jr-head h2{font-size:1.38rem}
+  .jr-menu{padding:0}
+  .jr-menu button{font-size:.82rem;padding-inline:.35em}
+  .jr-entry summary{gap:.45rem}
+  .jr-portrait{width:2.45rem;height:2.45rem}
+  .journey .jr-close{padding:.45em .65em;font-size:.8rem}
+  .jr-step{font-size:.73rem;min-height:1.72rem;width:1.72rem}
+}
+@media(max-width:375px),(max-height:500px){.jr-portrait{display:none}}
+@media(max-height:500px){.jr-head{padding:.26rem .7rem}.jr-head h2{font-size:1.25rem}.jr-key{display:none}}
+</style>
 </head>
 <body>
 <header class="bar">
@@ -4670,6 +4733,7 @@ const termbar = document.getElementById('termbar');
 let termTimer = null;
 function showTerm(key) {
   const g = GLOSSARY[key]; if (!g) return;
+  if (sheet.querySelector('.story')) rememberJourney('words', key);
   addTo('words', key);
   termbar.replaceChildren(
     el('p', {}, [el('strong', { text: g[0] }), document.createTextNode(` (${g[1]}): ${g[2]}`)]),
@@ -4725,6 +4789,7 @@ function hearRow(key) {
 }
 function wordBubble(key, btn) {
   const g = GLOSSARY[key]; if (!g) return;
+  if (sheet.querySelector('.story')) rememberJourney('words', key);
   addTo('words', key); // recorded quietly, so hidden paths that need a word still open
   clearTimeout(wordTimer);
   let pop = document.getElementById('wordpop');
@@ -5163,8 +5228,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'words-we-carry-2026-12-18-perspectives-1';
-const VERSION_LABEL = 'December 18, 2026 · Stories and perspectives';
+const GAME_VERSION = 'words-we-carry-2026-12-19-journey-1';
+const VERSION_LABEL = 'December 19, 2026 · My Journey';
 const KEY_COUNTED = 'word-for-word-counted-wfw-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -5293,7 +5358,7 @@ let SEARCHED = new Set();  // scenes searched on this path
 let GLINTED = new Set();   // glints clicked on this path
 let SECRET_TAKEN = new Set();
 
-function newRun() { RUN = {}; FIRST_AT = {}; PACK = new Set(); SEARCHED = new Set(); GLINTED = new Set(); SECRET_TAKEN = new Set(); FOREST_DONE = new Set(); TRAITS = {}; RUNPATH = []; }
+function newRun() { journeyPages = []; RUN = {}; FIRST_AT = {}; PACK = new Set(); SEARCHED = new Set(); GLINTED = new Set(); SECRET_TAKEN = new Set(); FOREST_DONE = new Set(); TRAITS = {}; RUNPATH = []; }
 
 // ---- toasts ----
 const toastEl = document.getElementById('toast');
@@ -5793,6 +5858,170 @@ function go(id, record = true) {
   current = id;
   if (GAME.auto[id] && !PACK.has(GAME.auto[id])) grant(GAME.auto[id], ({ socks: 'Mary pushes them into your coat.' })[GAME.auto[id]] || 'You have them exactly.');
   render(id);
+}
+
+// My Journey. Only the local saved place holds these page-specific references.
+// The cross-run collection, class packet and shared field books stay separate.
+let journeyPages = [];
+function rememberJourney(kind, key) {
+  if (!current || !STORY[current]) return;
+  const i = trail.length, id = String(current);
+  if (journeyPages[i]?.id !== id) journeyPages[i] = { id };
+  const page = journeyPages[i], keys = page[kind] || (page[kind] = []);
+  if (keys.includes(key)) return;
+  keys.push(key);
+  placeKeep(id);
+}
+
+// Re-read the printed wording without triggering vocabulary, badges or pop-ups.
+function journeyText(para) {
+  return para.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
+    (_, k, shown) => shown || HISTORY_POP[k]?.title || GLOSSARY[k]?.[0] || k);
+}
+function journeyPath() {
+  const route = [...trail, current].map(String);
+  return route.map((id, i) => {
+    const s = STORY[id], entry = journeyPages[i];
+    const keys = kind => entry?.id === id && Array.isArray(entry[kind]) ? entry[kind] : [];
+    const choice = i < route.length - 1 && RUNPATH.find(e => e.idx === i && String(e.from) === id);
+    const text = s.p.map(journeyText);
+    // Some scenes have no date or place. Use their own opening words.
+    const place = s.place || s.end || (text[0].length > 76 ? text[0].slice(0,76).replace(/\s+\S*$/, '') + '…' : text[0]);
+    return { id, i, keys, place, text,
+      choice: choice && choice.label, now: i === route.length - 1 };
+  }).reverse();
+}
+
+function openJourney(origin) {
+  closePop();
+  hideWord();
+  const rows = journeyPath();
+  const key = placeHeroKey(current);
+  const panel = el('dialog', { class:'journey noprint', 'aria-labelledby':'journeyHeading' });
+  const node = (tag, cls, text) => el(tag, { class:cls, text });
+  const close = el('button', { class:'jr-close', type:'button', text:'Back to story', onclick:() => panel.close() });
+  const portrait = el('img', { class:'jr-portrait', src:castPlates[castMoments[current] || key], alt:'' });
+  panel.append(el('div', { class:'jr-head' }, [
+    portrait, el('div', {}, [node('span','jr-key',castTitles[key]),
+      el('h2', { id:'journeyHeading', text:'My Journey' })]), close
+  ]));
+  const nav = el('div', { class:'jr-menu', role:'group', 'aria-label':'Look back through your journey' });
+  const content = el('div', { class:'jr-content', tabindex:'0', role:'region', id:'journeyEntries' });
+  panel.append(nav, content);
+  const info = text => node('p','jr-info',text);
+  function entry(title, sub, step) {
+    const parts = [];
+    if (step) parts.push(node('span','jr-step',step));
+    const heading = node('span','jr-title',title);
+    parts.push(el('span', {class:'jr-words'}, [heading, ...(sub ? [node('span','jr-sub',sub)] : [])]));
+    const detail = el('details', {class:'jr-entry'}, [el('summary',{},parts)]);
+    content.append(detail);
+    return detail;
+  }
+  function story() {
+    content.append(info('Most recent first. Open a page to read it again without changing your choices.'));
+    for (const row of rows) {
+      const detail = entry(row.place, row.choice ? 'You chose “' + row.choice + '”' : '',
+        row.now ? 'Now' : String(row.i + 1));
+      detail.classList.add('jr-page');
+      if (row.now) detail.classList.add('jr-now');
+      for (const para of row.text) detail.append(node('p','jr-prose',para));
+    }
+  }
+  function people() {
+    // Match names actually printed in the narrative, including people remembered in conversation.
+    const names = ["Nukumi", "Uncle", "Papa", "Mama", "Uncle Frank", "Frank", "Lizzie", "Grandpa Joe", "Grandpa", "Johnny", "Mrs. Ward", "Peter Cope", "Paul", "Annie", "Agnes", "Lena", "Mary", "Louis", "Private Morrison", "Sam Glode", "Steve Toney", "Stephen Toney", "Émile Landry", "Grandma Lizzie", "Grandma Theresa", "Grandma", "Mary-Lou", "Ruth", "Mom", "Dad", "Simon Marshall", "Danny", "Kaylee", "Uncle Rob", "Luc Landry", "Luc", "Pierre Landry", "Ursula Johnson", "Chief John Denny Paul", "Peter", "Muin", "Kloqoej", "Theresa", "Chickadee"];
+    const terms = [...names, ...PEOPLE_NAMES.map(([name]) => name)].sort((a,b) => b.length-a.length);
+    const pattern = new RegExp('(?<![\\p{L}\\p{M}-])(' + terms.map(n => n.replace(/\./g,'\\.')).join('|') + ')(?![\\p{L}\\p{M}-])','gu');
+    const index = new Map();
+    for (const row of rows) {
+      for (const p of row.text) for (const [name] of p.matchAll(pattern)) {
+        const label = name;
+        if (!index.has(label)) index.set(label,new Map());
+        const seen = index.get(label);
+        if (!seen.has(row.i)) seen.set(row.i,{p,place:row.place});
+      }
+    }
+    if (!index.size) { content.append(info('No names indexed yet. You can reread each page under Story.')); return; }
+    content.append(info('Open a name to see where it appears. Someone can be mentioned without being there.'));
+    for (const [name, matches] of index) {
+      const detail = entry(name, [...matches.values()][0].place);
+      for (const {p,place} of matches.values()) {
+        if (matches.size > 1) detail.append(node('p','jr-location',place));
+        detail.append(node('p','jr-prose',p));
+      }
+    }
+  }
+  function book() {
+    for (const row of rows) {
+      const q = storyActivity(row.id);
+      if (!q) continue;
+      const stops = row.keys('stops').filter(i => Number.isInteger(i) && q.clues[i]);
+      if (!stops.length) continue;
+      const header = el('div', {class:'jr-scene'}, [
+        el('img',{alt:'',src:stillviews[q.setting]}),
+        el('div',{},[node('h3','jr-title',q.title),node('span','jr-sub',q.location)])
+      ]);
+      content.append(header);
+      for (const i of stops) {
+        const [name,clue] = q.clues[i];
+        const note = node('section','jr-note');
+        note.append(node('h4','jr-title',name),node('p','jr-prose',clue));
+        if (row.keys('recorded').includes(i)) {
+          note.append(el('details',{class:'jr-record'},[
+            el('summary',{text:'Read field book entry'}),
+            node('p','jr-prose',FIELD_TASKS[q.setting].targets[i].result)
+          ]));
+        }
+        content.append(note);
+      }
+    }
+    if (!content.childElementCount) content.append(info('Visit a stop in a walk-through scene to look back at its clues here.'));
+  }
+  function words() {
+    const seen = new Set();
+    for (const row of rows) for (const k of row.keys('words')) {
+      if (seen.has(k) || !Object.hasOwn(GLOSSARY,k)) continue;
+      seen.add(k);
+      const [word,say,meaning] = GLOSSARY[k];
+      const note = node('section','jr-note');
+      note.append(node('h3','jr-title',word), node('span','jr-sub',row.place));
+      if (say) note.append(node('p','jr-location','Say it · ' + say));
+      note.append(node('p','jr-prose',meaning));
+      content.append(note);
+    }
+    if (!seen.size) content.append(info('Open an underlined word in the story to keep its meaning here.'));
+  }
+  function documents() {
+    const seen = new Set();
+    for (const row of rows) for (const [k,src] of sourcesAt(row.id)) {
+      if (seen.has(k) || !row.keys('docs').includes(k)) continue;
+      seen.add(k);
+      const detail = entry(src.title,src.year + ' · ' + src.where);
+      const copy = sourceText(k);
+      copy.querySelector('h2').remove();
+      copy.querySelector('.kind')?.remove();
+      detail.append(copy);
+    }
+    if (!seen.size) content.append(info('When you open a real document in this story, you can read it again here.'));
+  }
+  const views = { Story:story, People:people, 'Field book':book, Words:words, Documents:documents };
+  function showView(label) {
+    for (const b of nav.children) b.setAttribute('aria-pressed',String(label === b.textContent));
+    content.setAttribute('aria-label',label);
+    content.replaceChildren();
+    views[label]();
+    content.scrollTop = 0;
+  }
+  for (const label of Object.keys(views)) nav.append(el('button', {
+    text:label, type:'button', 'aria-controls':content.id, onclick:() => showView(label)
+  }));
+  showView('Story');
+  panel.onclose = () => { panel.remove(); if (origin.isConnected) origin.focus({preventScroll:true}); };
+  panel.addEventListener('keydown', e => e.stopPropagation());
+  document.body.append(panel);
+  panel.showModal();
+  close.focus({preventScroll:true});
 }
 
 function runSummary() {
@@ -7952,6 +8181,8 @@ function perspectiveQuest(id) {
       paint();
     }
     function present(i){
+      rememberJourney('stops',i);
+      if(done.has(i))rememberJourney('recorded',i);
       selectedStop=i;
       hintBox.hidden=true;
       focusTask(i);remember();
@@ -7963,6 +8194,7 @@ function perspectiveQuest(id) {
       if(i<0||!found.has(i))return;
       const apply=i===recipient&&done.has(source)&&!used;
       done.add(i);
+      rememberJourney('recorded',i);
       if(apply){used=true;using=false;}
       writePage();hintBox.hidden=true;
       remember();
@@ -11175,6 +11407,8 @@ function render(id) {
     else toast(['You look around carefully, but there is nothing here you need to carry.', 'You search every corner. Nothing goes in your bag this time.', 'Nothing to pack here, but keep your eyes open.'][Number(id) % 3]);
   };
   if (!quiet) tools.appendChild(searchBtn);
+  tools.appendChild(el('button', { type:'button', class:'gamebtn jr-open', id:'myJourney',
+    'aria-haspopup':'dialog', text:'My Journey', onclick:e => openJourney(e.currentTarget) }));
   nodes.push(tools);
   if (s.rescue) nodes.push(el('p', { class: 'place readable', text: 'Close call!' }));
   if (s.place) nodes.push(el('p', { class: 'place readable', text: s.place }));
@@ -11317,7 +11551,11 @@ function glimpse(otherId, backId, key, who) {
 // ================= YOUR CHOICES MATTERED =================
 let RUNPATH = [];   // the choices made on this path: { from, to, label, door, idx }
 function recordChoice(from, to, label, door) { RUNPATH.push({ from: String(from), to: String(to), label, door: !!door, idx: trail.length }); }
-const trimPath = () => { RUNPATH = RUNPATH.filter((e) => e.idx < trail.length); };
+const trimPath = () => {
+  RUNPATH = RUNPATH.filter(e => e.idx < trail.length);
+  journeyPages = journeyPages.slice(0,trail.length + 1);
+  placeKeep(current);
+};
 // What really happened, for some of the biggest choices (keyed by where the choice leads).
 // ================= YOUR CHOICES MATTERED =================
 // What really happened, for some of the biggest choices (keyed by where the choice leads).
@@ -13291,9 +13529,13 @@ const PROMPTS = {"709": "Chickadee’s nickname comes from something her family 
 const sourcesAt = (id) => Object.entries(SOURCES).filter(([, s]) => s.at.includes(Number(id)));
 
 function sourceCard(key) {
-  const s = SOURCES[key];
+  rememberJourney('docs', key);
   addTo('docs', key);
   checkBadges();
+  return sourceText(key);
+}
+function sourceText(key) {
+  const s = SOURCES[key];
   return el('section', { class: 'source' }, [
     el('h2', { text: `📜 Real document: ${s.title}` }),
     el('p', { class: 'kind', text: '📜 A real record from the past, made at the time. It was not written for this game. Tick “real document” in your booklet.' }),
@@ -19332,7 +19574,7 @@ function placeKeep(id) {
   let next;
   if (STORY[id].end) next = { done: 1 };
   else next = {
-    at: id, tr: trail.map(String).filter((x) => STORY[x]), ru: RUN, fa: FIRST_AT,
+    at: id, tr: trail.map(String).filter((x) => STORY[x]), ru: RUN, fa: FIRST_AT, jr: journeyPages,
     pk: [...PACK], se: [...SEARCHED], gl: [...GLINTED], st: [...SECRET_TAKEN], fd: [...FOREST_DONE],
     tt: TRAITS, rp: RUNPATH, qs: typeof quizSeen === 'function' ? [...quizSeen()] : [],
   };
@@ -19357,6 +19599,7 @@ function placeResume(k) {
   if (!s) { cover(); return; }
   newRun();
   Object.assign(RUN, s.ru || {});
+  journeyPages = Array.isArray(s.jr) ? s.jr.slice() : [];
   Object.assign(FIRST_AT, s.fa || {});
   Object.assign(TRAITS, s.tt || {});
   (s.pk || []).forEach((v) => { if (GAME.items && GAME.items[v]) PACK.add(v); });
