@@ -13,6 +13,25 @@ wavesSound.loop=rowSound.loop=true
 wavesSound.volume=.63;rowSound.volume=0
 reduced.checked=matchMedia('(prefers-reduced-motion: reduce)').matches
 let game,paintScene,gl,ready=false,sound=false,drag=null,lastTime=0,scale=1,average=0,frames=0
+// Only a manual graphics choice is remembered. The classroom link always
+// requests the school preset for this visit, even in a restricted embed.
+const graphicsKey='lanternReach.graphics'
+let schoolLevel=2,nextFrame=0,steadyWindows=0
+function configureGraphics(save=false){
+ if(save){
+  try{localStorage.setItem(graphicsKey,quality.value)}catch{}
+ }else{
+  const chromeOS=/CrOS/.test(navigator.userAgent)||/^Chrome\s?OS$/i.test(navigator.userAgentData?.platform||'')
+  let preference
+  try{preference=localStorage.getItem(graphicsKey)}catch{}
+  const saved=Array.from(quality.options).some(o=>o.value===preference)
+  const shared=new URLSearchParams(location.search).get('graphics')==='school'
+  quality.value=shared?'school':saved?preference:chromeOS?'school':'auto'
+ }
+ document.body.classList.toggle('school',quality.value==='school')
+ scale=1;frames=average=nextFrame=lastTime=steadyWindows=0;schoolLevel=2
+}
+configureGraphics()
 function fresh(){
  return {x:0,z:0,time:0,journey:0,shipTime:0,speed:0,thrust:0,heading:0,turnSpeed:0,stroke:0,follow:true,
   pan:0,tilt:0,look:0,down:.143,scope:false,zoom:0,tracked:false,external:false,
@@ -161,20 +180,45 @@ function scene(){
  label('goal',g.won?'Signal received':g.timer?'Watch the stern':close?'Raise the lantern':'Row to the schooner')
  byId('signal').classList.toggle('ready',close&&!g.timer&&!g.won)
  if(sound)rowSound.volume=clamp(g.thrust*.54)
- return {boat,ship,eye,dir,up,time:t,oars,zoom:g.zoom,speed:g.speed/3.1,heading:g.heading,reply,beaconPower,lampPower,raise,fov,aa:quality.value==='high'||quality.value==='auto'&&scale>=.84}
+ return {boat,ship,eye,dir,up,time:t,oars,zoom:g.zoom,speed:g.speed/3.1,heading:g.heading,reply,beaconPower,lampPower,raise,fov,school:quality.value==='school',aa:quality.value==='high'||quality.value==='auto'&&scale>=.84}
 }
 function sizeScene(){
  const q=quality.value,ratio=q==='high'?min(2,max(1.2,devicePixelRatio)):q==='light'?.65:min(1.55,devicePixelRatio)*scale
  const pixelLimit=q==='high'?4150000:q==='light'?520000:2000000
- const k=min(ratio,sqrt(pixelLimit/(innerWidth*innerHeight)))
+ // Cap by pixel count, not display density. Text and buttons stay native.
+ const budgets=[300000,376000,466000,702000,1050000]
+ const area=max(1,innerWidth*innerHeight)
+ const k=q==='school'?min(1,sqrt(budgets[schoolLevel]/area)):min(ratio,sqrt(pixelLimit/area))
  let w=max(2,Math.round(innerWidth*k)),h=max(2,Math.round(innerHeight*k))
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
 }
+function adaptSchool(dt){
+ // Respond quickly to sustained slow frames, but require three good
+ // windows before increasing resolution. Ignore a single loading stall.
+ average+=min(.15,dt)
+ frames++
+ if((frames>=6&&average/frames>.081)||frames===30){
+  const interval=average/frames
+  if(interval>.043){schoolLevel=max(0,schoolLevel-1);steadyWindows=0}
+  else if(interval<.0355){
+   if(++steadyWindows>=3){schoolLevel=min(4,schoolLevel+1);steadyWindows=0}
+  }else steadyWindows=0
+  frames=average=0
+ }
+}
 function draw(now){
  if(!ready)return
- if(document.hidden||settings.open){lastTime=0;requestAnimationFrame(draw);return}
+ if(document.hidden||settings.open){lastTime=nextFrame=0;requestAnimationFrame(draw);return}
+ const school=quality.value==='school'
+ if(school){
+  if(now<nextFrame-1){requestAnimationFrame(draw);return}
+  // At most thirty frames a second. Simulation still uses elapsed time.
+  const stepMs=1000/30
+  nextFrame=(now-nextFrame>stepMs?now:nextFrame)+stepMs
+ }
  const raw=lastTime?(now-lastTime)*.001:0
  lastTime=now
+ if(raw>0&&school)adaptSchool(raw)
  if(raw>0&&quality.value==='auto'){
   if(raw>.16&&frames>=2)scale=.64
   average+=min(.6,raw)
@@ -187,7 +231,8 @@ function draw(now){
  }
  sizeScene()
  for(let dt=min(.6,raw);dt>0;dt-=1/60)simulate(min(dt,1/60))
- paintScene(scene())
+ try{paintScene(scene())}
+ catch(err){console.error(err);fail('The graphics could not reload. Try again or watch the short clip.');return}
  requestAnimationFrame(draw)
 }
 function down(name){return held.has(name)||Array.from(touch.values()).includes(name)}
@@ -250,7 +295,7 @@ function controls(){
  byId('hide').onclick=hide;byId('reveal').onclick=reveal
  byId('restart').onclick=()=>{reset();settings.close()}
  settings.addEventListener('close',()=>{audioState();lastTime=0;byId('help').blur()})
- quality.onchange=()=>{scale=1;frames=average=0}
+ quality.onchange=()=>configureGraphics(true)
  if(!document.fullscreenEnabled)byId('full').hidden=true
  byId('full').onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
@@ -298,7 +343,7 @@ function controls(){
 }
 async function start(){
  reset()
- gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'})
+ gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:quality.value==='school'?'default':'high-performance'})
  if(!gl)return fail('This scene needs WebGL 2. Here is a still view of the harbour. Try a browser with hardware acceleration turned on.')
  canvas.addEventListener('webglcontextlost',()=>fail('The graphics connection was interrupted. Reload to return to the dory.'))
  try{

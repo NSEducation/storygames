@@ -44,14 +44,35 @@ void main(){
  float nv=clamp(dot(N,V),.0,1.);
  vec3 R=reflect(-V,N);R.y=abs(R.y);
  float fres=.028+.93*pow(1.-nv,4.4);
+#ifdef SCHOOL
+ vec3 env=reflectedSky(R,0.);
+#else
  vec3 env=skyColor(R,1.6);
+#endif
  // Project the mirror view back on the moving, wind-ruffled surface.
+#ifdef SCHOOL
+ // Look back above the horizon into the colour already rendered. Offset
+ // the sightline for the observer's height above the water. The reflected
+ // image fades to the real sky as an object goes off screen.
+ vec2 ray=p-eye.xz;
+ float range=max(12.,length(eye.xz-ship.xz));
+ float rise=eye.y*(1.-2.*min(.5,length(ray)/range));
+ vec4 clip=vp*vec4(ray.x,rise,ray.y,0.);
+#else
  vec4 clip=vp*vec4(point.x,0.,point.z,1.);
+#endif
  vec2 uv=clip.xy/clip.w*.5+.5;
  vec2 shift=(N.xz*.079+delta*.192)*(1.-smoothstep(0.,100.,d)*.54);
+#ifdef SCHOOL
+ uv+=vec2(shift.x,-shift.y-.045*grad.x);
+#else
  uv+=vec2(shift.x,shift.y+.045*grad.x);
+#endif
  vec4 reflected=texture(reflection,clamp(uv,vec2(.001),vec2(.999)));
  float edge=smoothstep(0.,.05,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
+#ifdef SCHOOL
+ edge*=smoothstep(.0,.5,clip.w);
+#endif
  env=mix(env,decode(reflected.rgb),smoothstep(.25,1.,reflected.a)*edge);
  float shoreDist=1000.;
  for(int i=0;i<6;i++)shoreDist=min(shoreDist,length((p-shore[i])/shoreSize[i]));
@@ -73,7 +94,11 @@ void main(){
  float wake=exp(-side*4.-abs(B.z)*.31)*speed*smoothstep(-2.8,-.9,B.z);
  float oars=ring(oarL,p)+ring(oarR,p);
  float energy=max(coast*(.91+point.y*.97),max(wake*.95,oars*1.12));
+#ifdef SCHOOL
+ float bubble=ripples.z;
+#else
  float bubble=layer(p*.51+delta*.115+vec2(0.,time*.024),9.).y;
+#endif
  float foam=smoothstep(.88,1.25,energy*.83+variation.x*.23+bubble*.54);
  color=mix(color,vec3(.75,.79,.76),foam*(.49+bubble*.53));
  color+=amber*lampPower*.036*pow(sat(dot(normalize(lantern-point),R)),16.);

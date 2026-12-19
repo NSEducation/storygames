@@ -2,13 +2,28 @@
 async function renderer(gl){
  const image=async src=>{let im=new Image();im.src=src;await im.decode();return im}
  const [skydome,maps,bake]=await Promise.all([image('sunset.webp'),image('surfaces.webp'),fetch('daylight.bin').then(r=>r.arrayBuffer())])
+ let stage
+ return function paint(state){
+  if(stage?.school!==state.school){
+   stage?.free()
+   stage=makeStage(gl,skydome,maps,bake,state.school)
+  }
+  stage.paint(state)
+ }
+}
+
+// Keep only one set of GPU resources. Changing the preset never resets
+// the crossing or holds both full and school models in graphics memory.
+function makeStage(gl,skydome,maps,bake,school){
+ const buffers=[],arrays=[],programs=[],textures=[]
  let current,offset=0
+ const texture=()=>{const tex=gl.createTexture();textures.push(tex);return tex}
  const active=(i,texture,target=gl.TEXTURE_2D)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(target,texture)}
  function program(vs,fs){
   let p=gl.createProgram()
   for(let [code,type] of [[vs,gl.VERTEX_SHADER],[fs,gl.FRAGMENT_SHADER]]){
    const s=gl.createShader(type)
-   gl.shaderSource(s,'#version 300 es\n'+code);gl.compileShader(s)
+   gl.shaderSource(s,'#version 300 es\n'+(school?'#define SCHOOL\n':'')+code);gl.compileShader(s)
    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
    gl.attachShader(p,s);gl.deleteShader(s)
   }
@@ -20,7 +35,8 @@ async function renderer(gl){
    let info=gl.getActiveUniform(p,i),k=info.name.split('[')[0]
    loc[k]=gl.getUniformLocation(p,k)
   }
-  for(let [k,i] of Object.entries({sky:0,tex:1,reflection:2,shadow:3,scene:4,trees:6}))if(loc[k])gl.uniform1i(loc[k],i)
+  for(let [k,i] of Object.entries({sky:0,tex:1,reflection:2,shadow:3,scene:4,trees:6,sunMap:7}))if(loc[k])gl.uniform1i(loc[k],i)
+  programs.push(p)
   return {p,loc}
  }
  const model=program(modelVS,modelFS),water=program(waterVS,waterFS),sky=program(screenVS,skyFS),
@@ -44,14 +60,25 @@ async function renderer(gl){
  }
  const T=gl.TEXTURE_2D,A=gl.TEXTURE_2D_ARRAY,F=gl.FRAMEBUFFER,R=gl.RENDERBUFFER
  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE)
- active(0,gl.createTexture())
+ // Resize only the copy sent to WebGL. Keep the source maps intact for
+ // switching back to Fine detail. A 512 px array layer uses 44% of the
+ // GPU storage of the original 768 px layer, including its mipmaps.
+ function reducedMap(source,width){
+  if(!school)return source
+  const c=document.createElement('canvas')
+  c.width=width;c.height=Math.round(source.height*width/source.width)
+  c.getContext('2d').drawImage(source,0,0,c.width,c.height)
+  return c
+ }
+ active(0,texture())
  params(T,gl.CLAMP_TO_EDGE,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(T,gl.TEXTURE_WRAP_S,gl.REPEAT)
- gl.texImage2D(T,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,skydome);gl.generateMipmap(T)
- active(1,gl.createTexture(),A);params(A,gl.REPEAT,gl.LINEAR_MIPMAP_LINEAR)
- gl.texImage3D(A,0,gl.RGBA,maps.width,maps.width,10,0,gl.RGBA,gl.UNSIGNED_BYTE,maps);gl.generateMipmap(A)
- active(6,gl.createTexture());params(T,gl.CLAMP_TO_EDGE,gl.LINEAR_MIPMAP_LINEAR)
- gl.texImage2D(T,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,woodland());gl.generateMipmap(T)
- function target(w,h,shadows=false,samples=0){
+ gl.texImage2D(T,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,reducedMap(skydome,2048));gl.generateMipmap(T)
+ const materials=reducedMap(maps,512)
+ active(1,texture(),A);params(A,gl.REPEAT,gl.LINEAR_MIPMAP_LINEAR)
+ gl.texImage3D(A,0,gl.RGBA,materials.width,materials.width,10,0,gl.RGBA,gl.UNSIGNED_BYTE,materials);gl.generateMipmap(A)
+ active(6,texture());params(T,gl.CLAMP_TO_EDGE,gl.LINEAR_MIPMAP_LINEAR)
+ gl.texImage2D(T,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,reducedMap(woodland(),768));gl.generateMipmap(T)
+ function target(w,h,shadows=false,samples=0,colorOnly=false){
   const fb=gl.createFramebuffer(),tex=gl.createTexture();gl.bindFramebuffer(F,fb)
   active(5,tex);params(T,gl.CLAMP_TO_EDGE)
   let db,rb
@@ -61,9 +88,11 @@ async function renderer(gl){
    gl.framebufferTexture2D(F,gl.DEPTH_ATTACHMENT,T,tex,0)
    gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE)
   }else{
-   db=gl.createRenderbuffer();gl.bindRenderbuffer(R,db)
-   gl.renderbufferStorageMultisample(R,samples,gl.DEPTH_COMPONENT24,w,h)
-   gl.framebufferRenderbuffer(F,gl.DEPTH_ATTACHMENT,R,db)
+   if(!colorOnly){
+    db=gl.createRenderbuffer();gl.bindRenderbuffer(R,db)
+    gl.renderbufferStorageMultisample(R,samples,gl.DEPTH_COMPONENT24,w,h)
+    gl.framebufferRenderbuffer(F,gl.DEPTH_ATTACHMENT,R,db)
+   }
    if(samples){
     rb=gl.createRenderbuffer();gl.bindRenderbuffer(R,rb)
     gl.renderbufferStorageMultisample(R,samples,gl.RGBA8,w,h)
@@ -80,10 +109,12 @@ async function renderer(gl){
   gl.bindFramebuffer(F,dst.fb);gl.viewport(0,0,dst.w,dst.h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
  }
  function buffer(data){
-  let v=gl.createVertexArray();gl.bindVertexArray(v)
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
+  let v=gl.createVertexArray(),buf=gl.createBuffer()
+  arrays.push(v);buffers.push(buf);gl.bindVertexArray(v)
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
   return v
  }
+ const lines=[]
  function mesh(build,baked=true){
   const m=new Mesh();build(m)
   if(baked){
@@ -95,11 +126,13 @@ async function renderer(gl){
   // Group nearby triangles in the harbour. Reject whole groups outside
   // the view rather than transforming the coast behind the player.
   let data=m.data.subarray(0,m.count*16),cells
-  if(build===buildCoast){
+  if(school)data=schoolMesh(build,data,lines)
+  if(build===buildCoast||school&&build===buildDory){
+   const width=build===buildCoast?30:.82
    const bins=new Map()
    for(let i=0;i<data.length;i+=48){
     const x=data[i]+data[i+16]+data[i+32],z=data[i+2]+data[i+18]+data[i+34]
-    const key=Math.floor(x/90)+','+Math.floor(z/90)
+    const key=Math.floor(x/(3*width))+','+Math.floor(z/(3*width))
     if(!bins.has(key))bins.set(key,[])
     bins.get(key).push(i)
    }
@@ -117,14 +150,29 @@ async function renderer(gl){
    }
    data=sorted
   }
+  return upload(data,cells)
+ }
+ function upload(data,cells){
   let v=buffer(data)
   for(let [i,n,j] of [[0,3,0],[1,3,3],[2,2,6],[3,4,8],[4,4,12]]){
    gl.vertexAttribPointer(i,n,gl.FLOAT,false,64,j*4);gl.enableVertexAttribArray(i)
   }
-  return {v,count:m.count,cells}
+  if(school&&!cells){
+   const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity]
+   for(let i=0;i<data.length;i+=16)for(let j=0;j<3;j++){
+    lo[j]=min(lo[j],data[i+j]);hi[j]=max(hi[j],data[i+j])
+   }
+   // Allow for the gulls' wing motion and the width of thin stays.
+   for(let j=0;j<3;j++){lo[j]-=.39;hi[j]+=.39}
+   cells=[{first:0,count:data.length/16,lo,hi}]
+  }
+  return {v,count:data.length/16,cells}
  }
  const dory=mesh(buildDory),oar=mesh(buildOar),stationM=mesh(buildStation),schooner=mesh(buildSchooner),
  lamp=mesh(buildLamp),coast=mesh(buildCoast),glass=mesh(buildGlass,false),fire=mesh(buildFlame,false),compass=mesh(buildCompass,false),needle=mesh(buildNeedle,false),gull=mesh(buildGulls,false)
+ const rigging=school?upload(new Float32Array(lines)):null
+ const ropeProgram=school?program(ropeVS,ropeFS):null
+ lines.length=0
  function waves(n){
   let verts=[],id=[]
   for(let j=0;j<=n;j++){
@@ -135,17 +183,22 @@ async function renderer(gl){
    }
   }
   let v=buffer(new Float32Array(verts));gl.vertexAttribPointer(0,2,gl.FLOAT,false,8,0);gl.enableVertexAttribArray(0)
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(id),gl.STATIC_DRAW)
+  const index=gl.createBuffer();buffers.push(index)
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(id),gl.STATIC_DRAW)
   return {v,count:id.length}
  }
- const detailed=waves(180),coarse=waves(98),maxAA=gl.getParameter(gl.MAX_SAMPLES)
- let planes=null
- const landMap=target(2048,2048,true),shipMap=target(1024,1024,true),boatMap=target(1024,1024,true)
+ const detailed=school?null:waves(180),coarse=waves(school?85:98),maxAA=gl.getParameter(gl.MAX_SAMPLES)
+ let worldClip=null
+ const landSide=school?1024:2048
+ const landMap=target(landSide,landSide,true)
+ const shipMap=school?null:target(1024,1024,true),boatMap=school?null:target(1024,1024,true)
  let main,mirror,smooth
  const sun=norm([-.092,.0577,-1]),flip=basis(X,[0,-1,0],Z),ident=basis()
  function draw(mesh,world,mode=0){
   set({world,mode});gl.bindVertexArray(mesh.v)
-  if(!mesh.cells||!planes){gl.drawArrays(gl.TRIANGLES,0,mesh.count);return}
+  if(!mesh.cells||!worldClip){gl.drawArrays(gl.TRIANGLES,0,mesh.count);return}
+  const clip=world===ident?worldClip:M(worldClip,world)
+  const planes=[0,1].flatMap(i=>[1,-1].map(sign=>[0,4,8,12].map(j=>clip[j+3]+sign*clip[j+i])))
   for(let c of mesh.cells){
    if(planes.some(([x,y,z,w])=>x*(x>0?c.hi:c.lo)[0]+y*(y>0?c.hi:c.lo)[1]+z*(z>0?c.hi:c.lo)[2]+w<0))continue
    gl.drawArrays(gl.TRIANGLES,c.first,c.count)
@@ -158,16 +211,35 @@ async function renderer(gl){
   return vp
  }
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)
+ const skyCache=school?target(512,512,false,0,true):null
+ if(school){
+  start(skyCache)
+  use(program(screenVS,sunMapFS),{sun})
+  gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3)
+  gl.bindFramebuffer(F,null)
+  active(7,skyCache.tex)
+  gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+  gl.generateMipmap(T)
+ }
  const land=()=>{draw(coast,ident,1);draw(stationM,tr(station),1)}
  const landLight=makeShadow(landMap,[33,9,-85],35,land)
  const shore=banks.flatMap(p=>p.slice(0,2)),shoreSize=banks.flatMap(p=>p.slice(2,4))
- return function paint(state){
+ function free(){
+  for(const item of [main,mirror,smooth,landMap,shipMap,boatMap,skyCache])item?.free()
+  for(const v of arrays)gl.deleteVertexArray(v)
+  for(const b of buffers)gl.deleteBuffer(b)
+  for(const t of textures)gl.deleteTexture(t)
+  for(const p of programs)gl.deleteProgram(p)
+ }
+ function paint(state){
   const {time,ship,boat,oars,eye,dir,up,fov,zoom,speed,heading,reply,beaconPower,lampPower,raise,aa}=state
   let w=gl.canvas.width,h=gl.canvas.height,size=[w,h],aspect=w/h,msaa=aa&&maxAA>=4
   const ocean=aa?detailed:coarse
   if(!main||w!==main.w||h!==main.h||!!smooth!==msaa){
    for(let item of [main,mirror,smooth])if(item)item.free()
-   main=target(w,h);mirror=target(Math.ceil(w*.5),Math.ceil(h*.5))
+   main=target(w,h)
+   const factor=school?.33:.5
+   mirror=target(Math.ceil(w*factor),Math.ceil(h*factor),false,0,school)
    smooth=msaa?target(w,h,false,4):null
   }
   const vp=camera(eye,dir,up,fov,aspect),right=norm(cross(dir,up)),s=Math.tan(fov*.5)
@@ -185,15 +257,26 @@ async function renderer(gl){
   const boatLight=!aa?noShadow:makeShadow(boatMap,boatPos,3.45,deck)
   const shipShadow=!aa?noShadow:makeShadow(shipMap,add(shipPos,[0,10,0]),21,vessel)
   function solids(reflecting){
-   const clip=reflecting?M(vp,flip):vp
-   planes=[0,1].flatMap(i=>[1,-1].map(sign=>[0,4,8,12].map(j=>clip[j+3]+sign*clip[j+i])))
+   worldClip=reflecting?M(vp,flip):vp
    active(3,landMap.tex);set({light:landLight});land()
-   active(3,shipMap.tex);set({light:shipShadow});vessel()
+   if(shipMap)active(3,shipMap.tex)
+   set({light:shipShadow});vessel()
    if(reflecting&&!aa)return
-   active(3,boatMap.tex);set({light:boatLight});deck()
+   if(school){
+    // The coast and schooner have just been drawn against transparent
+    // black. Reuse this colour layer for reflections before adding the
+    // dory and birds. No second pass through the scene is needed.
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,mirror.fb)
+    gl.blitFramebuffer(0,0,w,h,0,0,mirror.w,mirror.h,gl.COLOR_BUFFER_BIT,gl.LINEAR)
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,main.fb)
+   }
+   if(boatMap)active(3,boatMap.tex)
+   set({light:boatLight});deck()
    flock(time,boatPos).forEach((b,i)=>{set({bird:i});draw(gull,b,5)})
   }
-  start(mirror);use(model,{...globals,vp:M(vp,flip),eye:pos(flip,eye),mirrored:1});solids(true)
+  if(!school){
+   start(mirror);use(model,{...globals,vp:M(vp,flip),eye:pos(flip,eye),mirrored:1});solids(true)
+  }
   start(smooth||main);use(model,globals);solids()
   use(water,{...globals,shore,shoreSize,speed,oarL:pos(oars[0],[1.8,0,0]),oarR:pos(oars[1],[1.8,0,0])})
   active(2,mirror.tex);gl.bindVertexArray(ocean.v);gl.drawElements(gl.TRIANGLES,ocean.count,gl.UNSIGNED_SHORT,0)
@@ -201,6 +284,10 @@ async function renderer(gl){
   gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3)
   use(model,globals);draw(fire,tr(lantern),3)
   gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+  if(school){
+   use(ropeProgram,globals);draw(rigging,ship)
+   use(model,globals)
+  }
   draw(glass,lampWorld,4)
   gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(null);use(glow,{vp,size})
   function shine(p,r,k){
@@ -218,4 +305,5 @@ async function renderer(gl){
   gl.bindFramebuffer(F,null);use(film,{size,zoom});active(4,main.tex)
   gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.DEPTH_TEST)
  }
+ return {paint,free,school}
 }
