@@ -2,11 +2,11 @@
 
 [Lantern Reach](https://nseducation.github.io/storygames/lantern-reach/) sets the visual standard. Look at the way the lantern lights the wood, the changing reflections, the view across the water and the scale of nearby objects. Judge characters just as closely, including their proportions, expressions, hands, clothing, movement and shadows.
 
-## Paused for review
+## Approved visual references
 
 **December 19, 2026** · [Émile in motion and Papa’s compass, #119](https://github.com/NSEducation/storygames/pull/119)
 
-Mark asked to stop after the next scene. The stopping point is passage 702. Wait for his review before starting another scene or restarting the automatic review.
+Mark approved the West Pubnico checkpoint on December 19. The automatic review has resumed. Use Émile’s playable close-up as a reference for people in motion and Papa’s compass in passage 702 as a reference for still illustrations. Keep comparing the lighting, water and depth of each setting with Lantern Reach.
 
 [See the playable Émile](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=emile#day-the-soldiers-came/701) · [School Chromebook view](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=emile#day-the-soldiers-came/701) · [Open his story](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#character=emile) and choose **Ask Papa what he thinks about the war**.
 
@@ -50,13 +50,13 @@ The [CSV](graphics-inventory.csv) now covers 22,652 checks. Shared drawings appe
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
-## Where to resume
+## Next views
 
-1. After review, start with any corrections to Émile and Papa at the wharf. Keep the distinction between their still illustrations and moving 3D figures visible. Revisit Papa and the fisher on foot, Émile’s separate portrait, the dory in 771 and 800 and the next story branch in 703.
+1. Start with Papa and the fisher on foot in passage 701. Compare each person with their conversation portrait and inspect them from several angles indoors and on the wharf. Then check Émile’s separate portrait, the dory in 771 and 800 and the story branch in 703.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 
-## How to continue once Mark resumes the review
+## How to continue the review
 
 - Check the live result from the preceding change first. Read the latest main branch, outstanding PRs, [development record](development-record.md) and last progress notes. Work through related shots in one game at a time.
 - Use the CSV key and area to identify a view. Story links open the character. The key gives the passage to reach. Adventure links open a chapter where supported. Quest keys begin with the originating page. Revisit all relevant states even when they share a picture.
