@@ -1207,6 +1207,74 @@ dialog.cast-view::backdrop{background:#0d2425de}
 /* Gold signposts show optional paths. The numbered stops keep their own style. */
 #sheet .pq-card{--way-icon:polygon(12% 74%,66% 20%,27% 20%,27% 4%,96% 4%,96% 73%,80% 73%,80% 34%,26% 88%)}
 #sheet .pq-radar .fq-gate::after{content:'';width:11px;height:11px;background:currentColor;clip-path:var(--way-icon)}
+/* Speech bubbles have the same 44px hit area as the numbered clues. */
+#sheet .fq-game .fq-people{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;padding:5px 12px;background:#193f3e;border-bottom:1px solid #51736c;font:700 16px/1.2 "Atkinson Hyperlegible",sans-serif}
+#sheet .fq-people span{color:#bce7db}
+#sheet .fq-game .fq-people button{display:flex;align-items:center;justify-content:center;gap:7px;max-width:100%;white-space:normal;min-height:44px;border:1px solid #76aaa0;background:#103231;color:#fff8e5;padding:6px 12px}
+#sheet .fq-game .fq-people button:hover{background:#295855;border-color:#e1fcf5}
+#sheet .fq-people kbd{color:#bbded4;font:inherit;font-size:.85em;border:1px solid #658b82;border-radius:4px;min-width:1.25em}
+#sheet .pq-stage button.fq-bubble{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:44px;height:44px;cursor:pointer;background:transparent;box-shadow:none;border:0;padding:0;z-index:4;filter:drop-shadow(0 2px 2px #0c211cc4)}
+#sheet .pq-stage button.fq-bubble::before,#sheet .fq-people button::before,#sheet .pq-radar .fq-person{content:'';display:block;flex:none;width:32px;height:29px;color:#123735;background:radial-gradient(circle at 31% 40%,currentColor 7%,transparent 9%),radial-gradient(circle at 50% 40%,currentColor 7%,transparent 9%),radial-gradient(circle at 69% 40%,currentColor 7%,transparent 9%),#9bf2df;clip-path:polygon(0 16%,5% 6%,15% 0,85% 0,95% 6%,100% 16%,100% 61%,95% 71%,85% 77%,51% 77%,26% 100%,26% 77%,15% 77%,5% 71%,0 61%)}
+#sheet .fq-people button::before{width:20px;height:19px}
+#sheet .pq-radar .fq-person{width:14px;height:13px;border:0;box-shadow:none;border-radius:0;background-color:#164f4e;color:#fff}
+#sheet .pq-stage button.fq-bubble:is(:hover,[data-near=true])::before{background-color:white}
+@media(max-width:600px){
+ #sheet .fq-game .fq-people{padding:6px;gap:5px;font-size:15px}
+ #sheet .fq-game .fq-people button{padding:6px 8px;flex:1 1 auto}
+ #sheet .fq-people kbd{display:none}
+ #sheet .pq-stage button.fq-bubble::before{width:26px;height:24px}
+}
+dialog.fq-chat{
+  --gold:#ffd690;--cream:#fffaeb;--shade:#123435;
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;
+  width:min(740px,calc(100vw - 24px));max-width:none;
+  max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+  overflow:auto;overscroll-behavior:contain;
+  padding:clamp(14px,2.4vw,24px);border:1px solid #deb579;border-radius:12px;
+  background:var(--shade);color:var(--cream);box-shadow:0 20px 60px #06141388;
+  font:normal clamp(16px,.94rem,23px)/1.35 "Atkinson Hyperlegible",Arial,sans-serif;
+  text-align:left;overflow-wrap:anywhere;
+}
+.fq-chat::backdrop{background:#061a1bd4}
+.fq-chat[open]{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.fq-chat [hidden]{display:none!important}
+.fq-chat:has(.fq-portrait:not([hidden])){grid-template-columns:min(28%,188px) minmax(0,1fr);column-gap:clamp(14px,2vw,24px)}
+.fq-chat .fq-portrait{display:block;grid-row:1/3;width:100%;height:auto;aspect-ratio:4/5;align-self:start;background:#234c49;border:1px solid #ccb07d;border-radius:7px}
+.fq-chat p,.fq-chat h3{margin:0;color:inherit;font:inherit}
+.fq-chat .fq-chat-label{color:var(--gold);font-size:.82em;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.fq-chat h3{font:normal 1.85em/1.06 "IM Fell English",Georgia,serif;margin-top:4px;text-wrap:balance}
+.fq-chat .fq-asked{font-size:.95em;color:#d4e6dc;margin-bottom:8px}
+.fq-chat .fq-said{padding-left:.75em;border-left:3px solid var(--gold);font-size:1.13em;line-height:1.38}
+.fq-chat .fq-said:not([hidden])+.fq-ask{margin-top:1em}
+.fq-chat .fq-ask{margin-bottom:8px;color:var(--gold);font-weight:700}
+.fq-chat .fq-questions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.fq-chat button{font:inherit;font-weight:700;line-height:1.2;min-height:44px;height:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;cursor:pointer;margin:0;padding:9px 13px;border:1px solid #99b6ac;border-radius:6px;background:transparent;color:var(--cream)}
+.fq-chat .fq-questions button{text-align:left;background:#214b49}
+.fq-chat .fq-questions button[data-follow]{border-color:#e2b770;background:#29534e}
+.fq-chat .fq-chat-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;padding-top:13px;border-top:1px solid #64827a;align-items:center;font-size:.92em}
+.fq-chat .fq-bye{margin-left:auto;color:var(--shade);background:var(--gold);border-color:var(--gold)}
+.fq-chat button:hover{background:#37655f;color:white;border-color:var(--gold)}
+.fq-chat .fq-bye:hover{background:var(--cream);color:var(--shade)}
+.fq-chat :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.fq-chat .ra-now{color:#172e2e!important}
+@media(max-width:570px),(max-height:460px){
+  dialog.fq-chat[open]{padding:13px;gap:11px}
+  .fq-chat:has(.fq-portrait:not([hidden])){grid-template-columns:min(22%,72px) minmax(0,1fr)}
+  .fq-chat .fq-portrait{grid-row:1}
+  .fq-chat .fq-chat-head{align-self:center}
+  .fq-chat h3{font-size:1.55em}
+  .fq-chat .fq-exchange{grid-column:1/-1}
+  .fq-chat .fq-chat-actions{padding-top:10px;gap:7px}
+  .fq-chat button{padding:8px 10px}
+  .fq-chat .fq-chat-actions button{flex:1 1 auto}
+}
+@media(min-width:570px) and (max-height:460px){
+  dialog.fq-chat[open]{gap:7px;padding:10px 14px;font-size:clamp(16px,.8rem,23px)}
+  .fq-chat:has(.fq-portrait:not([hidden])){grid-template-columns:48px minmax(0,1fr);column-gap:14px}
+  .fq-chat .fq-said:not([hidden])+.fq-ask{margin-top:.5em}
+  .fq-chat .fq-chat-actions{padding-top:7px}
+}
+
 #sheet .fq-game button.fq-passage,#sheet .fq-game button.fq-widen{color:var(--gold);border:1px solid #dab273;max-width:100%}
 #sheet .fq-game button.fq-passage::before{content:'';display:inline-block;margin-right:.4em;vertical-align:-.05em;width:.95em;height:.95em;background:currentColor;clip-path:var(--way-icon)}
 #sheet .fq-game:has([data-place]:not([data-place=quest])) button.fq-passage::before{transform:rotate(180deg)}
@@ -1224,7 +1292,7 @@ dialog.cast-view::backdrop{background:#0d2425de}
 /* Open the quest out to the width of a landscape illustration. */
 #sheet.sheet:has(.fq-game){overflow:visible}
 #sheet .fq-game{--gold:#ffd690;--cream:#fffaeb;--shade:#123435;position:relative;isolation:isolate;color:var(--cream);background:var(--shade);box-sizing:border-box;border:1px solid #112f30;box-shadow:0 7px 18px #101d1c47, inset 0 0 0 1px #caac71;border-radius:10px;padding:3px;scroll-margin-top:68px;margin-block:.5rem .8rem}
-#sheet.sheet .fq-game{--game:min(calc(100vw - 34px),max(812px,calc(177.77svh - 465px)),1120px);width:var(--game);margin-inline:calc((100% - var(--game)) / 2)}
+#sheet.sheet .fq-game{--game:min(calc(100vw - 34px),max(784px,calc(177.77svh - 565px)),1120px);width:var(--game);margin-inline:calc((100% - var(--game)) / 2)}
 #sheet .fq-game [hidden],#sheet .fq-inline [hidden]{display:none!important}
 #sheet .fq-game .pq-stage{width:100%;max-width:none;margin:0;outline:none;box-shadow:0 1px #c6a367,0 -1px #c6a367;border-radius:1px;scroll-margin-block:80px 56px}
 #sheet .fq-game .pq-stage:focus-visible{outline:3px solid #ffde94;outline-offset:-3px}
@@ -4740,8 +4808,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'what-the-box-remembers-2026-12-19-explore-1';
-const VERSION_LABEL = 'December 19, 2026 · Explore nearby';
+const GAME_VERSION = 'what-the-box-remembers-2026-12-19-talk-1';
+const VERSION_LABEL = 'December 19, 2026 · Conversations';
 const KEY_COUNTED = 'box-remembers-counted-box-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -6491,6 +6559,255 @@ const FIELD_TASKS = {
     "finish": "The city representative talks about finding a home. Which of Ruth’s memories would you want him to hear before he calls the move progress?"
   }
 };
+// Optional, imagined dialogue. No answers are saved as evidence.
+const WALK_PEOPLE = {
+  "frauncesRegister": {
+    "main": [
+      {
+        "name": "Hannah",
+        "at": [-77, 53, -99],
+        "stop": [-88, -65],
+        "turns": [
+          ["Hannah, can I have my hand back?", "Oh, Sam. Have I been squeezing that hard? Give me your other hand. You’ll need this one for your paper.", "Are you frightened too?", "I was all right till I saw those American officers. Now I want to hear our names read back to us."],
+          ["Would you wait till fall?", "Some days I think a few more weeks here would do us good. Then I hear what the Americans want.", "What would you miss if we left next week?", "The people we know in this line. I keep turning round to see who’s still here."]
+        ]
+      },
+      {
+        "name": "Clerk",
+        "at": [-5, 55, -86],
+        "stop": [-7, -9],
+        "turns": [
+          ["Will you read back what you wrote?", "Samuel Ward. Have I got the spelling right?", "Is that a D at the end?", "Yes. See the tall stroke there, just before the ink blot? That’s the D."],
+          ["Why do you need to see my paper?", "The officers are checking who may leave. I need to see the name on your certificate.", "Can I keep it?", "Yes. Fold it up again. My book stays here on the table. That paper goes with you."]
+        ]
+      }
+    ],
+    "side": {
+      "name": "Tavern cook",
+      "model": {
+        "h": 36,
+        "kind": "long",
+        "skin": "#8d5b3a",
+        "hair": "#1e1612",
+        "top": "#586e88",
+        "bot": "#586e88",
+        "apron": "#ede6d4",
+        "hat": "kerchief",
+        "hatc": "#f4efe4"
+      },
+      "turns": [
+        ["Could I get my sister some water?", "Of course. Take the little jug. Mind that paper in your shirt when you pour.", "How do I keep it from dripping?", "Give the jug a little twist at the end. Here, try it over a bowl."],
+        ["How do you get through that crowd?", "I call out ‘Hot supper!’ That generally opens a path.", "Even if you’re carrying empty bowls?", "Especially then. I need them back in the kitchen before anybody gets fed."]
+      ],
+      "at": [-36, 53, -37],
+      "stop": [-36, 0]
+    }
+  },
+  "meetinghouse": {
+    "main": [
+      {
+        "name": "Sam",
+        "at": [68, 57, -101],
+        "stop": [62, -71],
+        "turns": [
+          ["Sam, why are you looking at the walls?", "I’m counting the logs, Hannah. I wonder how long it would take us to put up a meetinghouse all over again.", "What would you need first?", "Someone who knows the trees there. I’d want to know which wood holds up in the rain."],
+          ["Do you believe we’d get the land?", "I believed it the first time. Remember how many winters we spent waiting?", "What would you ask the company now?", "Show me where my land would be. And tell me who I can go to if someone else claims it."]
+        ]
+      },
+      {
+        "name": "Mercy",
+        "at": [101, 53, -101],
+        "stop": [108, -70],
+        "turns": [
+          ["Mercy, did you catch all those numbers?", "Ten acres for a wife, five for each child. I’m still waiting to hear what they’d give a widow.", "You’re thinking of me?", "Of course I am, Hannah. If you like, we can ask together."],
+          ["What would you pack first?", "My needles, my shears and enough thread to mend every shirt on board.", "No room for your checkers?", "I could play with buttons. You’d have to promise to give them back when I win."]
+        ]
+      }
+    ],
+    "side": {
+      "name": "Neighbour",
+      "model": {
+        "h": 38,
+        "kind": "knee",
+        "skin": "#5c3a26",
+        "hair": "#61554d",
+        "top": "#734c43",
+        "shirt": "#ede7d3",
+        "bot": "#403c3d",
+        "legs": "#d9d2c0"
+      },
+      "turns": [
+        ["What are you writing down?", "Questions. People near the door can hardly hear a word over all that shouting.", "Will you add one for me?", "Go on. I’ll read it back to you before I take it in."],
+        ["What did you put at the top?", "Who’s living on that land already? I’d like to hear what they have to say about the company’s offer.", "Could Clarkson tell us?", "He could tell us who he’s spoken to. I’d like to know that much."]
+      ],
+      "at": [36, 56, -37],
+      "stop": [36, 0]
+    }
+  },
+  "office": {
+    "main": [
+      {
+        "name": "Man in line",
+        "at": [-128, 47, -18],
+        "stop": [-70, -17],
+        "turns": [
+          ["Could you hear him from your seat?", "Every word. I heard him turn you away for being Black. I sat here with my mouth shut.", "Why didn’t you say something?", "I was afraid he’d turn me away too. I let you stand there alone."],
+          ["What could you have asked him?", "I could have pointed to that poster and asked him who he thinks it means by ‘men’.", "Would anyone have joined you?", "I don’t know. I kept looking down the line, hoping someone else would start."]
+        ]
+      },
+      {
+        "name": "Sergeant",
+        "at": [67, 50, -24],
+        "stop": [65, 46],
+        "turns": [
+          ["Did you even ask what work I do?", "No. I put my pen down as soon as I saw you.", "So how do you know if I’m fit?", "I don’t. I didn’t test you."],
+          ["Did you put my name on your list?", "No. I’m writing down the men I accept.", "Where does it show you turned me away?", "It doesn’t. There’s no entry here for you."]
+        ]
+      }
+    ],
+    "side": {
+      "name": "Teammate",
+      "model": {
+        "h": 38,
+        "kind": "pants",
+        "skin": "#5c3a26",
+        "hair": "#1e1612",
+        "top": "#526b57",
+        "bot": "#433933",
+        "shirt": "#efe9dc",
+        "hat": "cap",
+        "hatc": "#423d36"
+      },
+      "turns": [
+        ["Will you walk out with me?", "Sure, Isaac. We can take the long way past the ball field.", "Can we just walk for a bit?", "As far as you like. I’ll let you do the talking when you’re ready."],
+        ["Could you hold the pen for me?", "I can write for you. Tell me what you want on the page.", "What if I want to keep it to myself?", "Then I’ll hand you the paper when we’re done. You decide who sees it."]
+      ],
+      "at": [-36, 56, -37],
+      "stop": [-36, 0]
+    }
+  },
+  "halifaxCargoDock": {
+    "main": [
+      {
+        "name": "Foreman",
+        "at": [-186, 57, -39],
+        "stop": [-161, 26],
+        "turns": [
+          ["You said they’ll need everybody. Even me?", "Isaac, I’d have a ship half full of cargo at sailing time if I lost you.", "Do you think the army will take me?", "I wish I knew. I can put you on a loading crew. I’ve got no say at that recruiting desk."],
+          ["How much more can we load tonight?", "We’ve still got food to get aboard. Look how low she’s sitting in the water already.", "How do you know when to stop?", "I take my orders from the ship. When they give the word, we put down the last crate."]
+        ]
+      },
+      {
+        "name": "Child on the dock",
+        "at": [50, 36, -63],
+        "stop": [47, -35],
+        "turns": [
+          ["Can you see who’s waving back?", "I think that’s my big brother. See the one waving with both arms?", "How will he know which one is you?", "Watch. Two quick waves and a big slow one. That’s ours."],
+          ["Your arm must hurt. Want a rest?", "I tried switching arms. What if he looks down the minute I stop?", "Shall I wave with you?", "Yes! You can reach higher. He’ll see us for sure."]
+        ]
+      }
+    ],
+    "side": {
+      "name": "Dockworker",
+      "model": {
+        "h": 39,
+        "kind": "pants",
+        "skin": "#4a2e1f",
+        "hair": "#332820",
+        "top": "#a07751",
+        "bot": "#44434e",
+        "shirt": "#ece6d4",
+        "hat": "cap",
+        "hatc": "#354456"
+      },
+      "turns": [
+        ["Who left this rope in such a tangle?", "I did. The ship pulled away and I was looking up at the deck. Give me a hand?", "Which end should I take?", "The one by the barrel. Walk it back a little and I’ll work the knot loose."],
+        ["Do you know anyone on that ship?", "One of the fellows who used to work this shift. He could make a whole crew laugh at three in the morning.", "Did you spot him?", "No luck. I’ll have to send him a letter and ask who’s telling his jokes now."]
+      ],
+      "at": [36, 58, -37],
+      "stop": [36, 0]
+    }
+  },
+  "basinFishingRocks": {
+    "main": [
+      {
+        "name": "Grandpa Isaac",
+        "at": [-6, 45, -44],
+        "stop": [-15, -8],
+        "turns": [
+          ["Grandpa, was that a bite?", "Could be. Rest a finger on the line, Ruth. Feel those little taps?", "When do I pull?", "Wait for a good steady tug. Then lift your hand. Easy now, I like my hat where it is."],
+          ["How do you wave without looking up?", "I know where that engine will be by the sound. Close your eyes a minute.", "What am I listening for?", "Hear that clatter getting louder? Now wave. I’ll tell you if you waved at the caboose."]
+        ]
+      }
+    ],
+    "side": {
+      "name": "Bev",
+      "model": {
+        "h": 30,
+        "kind": "skirt",
+        "skin": "#7a4e32",
+        "hair": "#1e1612",
+        "top": "#4fa3e0",
+        "bot": "#4fa3e0",
+        "legs": "#7a4e32",
+        "socks": "#ffffff",
+        "shoe": "#2a2622",
+        "puffs": 1,
+        "ribbon": "#f2c230",
+        "belt": "#ffffff"
+      },
+      "turns": [
+        ["Bev, what does that driftwood look like?", "A pair of antlers. Hold it over your head, Ruth.", "How do I look?", "Like the only moose in Africville who knows how to fish."],
+        ["Race you to the beach?", "Over that seaweed? You’ll slide all the way there on the seat of your pants.", "Where should we start, then?", "At the dry patch past the rocks. And this time wait till I say three!"]
+      ],
+      "at": [-36, 44, -37],
+      "stop": [-36, 0]
+    }
+  },
+  "hall": {
+    "main": [
+      {
+        "name": "City representative",
+        "at": [-29, 57, -54],
+        "stop": [-60, -44],
+        "turns": [
+          ["Will Bev and I still be neighbours?", "We’ll help your families look for homes. I can’t tell you which streets you’ll live on.", "Can you promise we’ll be close enough to walk?", "I’m sorry. I can’t promise that."],
+          ["What do you mean by progress?", "The city wants space for roads and factories. That’s what I’m here to explain.", "What about the road we asked for?", "A paved road here in Africville? That’s outside the plan I’ve brought tonight."]
+        ]
+      },
+      {
+        "name": "Neighbour",
+        "at": [-104, 44, 9],
+        "stop": [-61, 15],
+        "turns": [
+          ["Why would anyone take the money?", "Ruth, I’d love to turn a tap in my own kitchen and have water come out. I think about it every morning.", "Do you want to move?", "I want that tap in the kitchen I’ve already got."],
+          ["Have you been to a meeting like this before?", "Right here, two years ago. We took a vote. Almost everybody wanted to stay.", "What did you ask for?", "Water and sewers. I’d like the man up front to tell us what happened to that vote."]
+        ]
+      }
+    ],
+    "side": {
+      "name": "Choir leader",
+      "model": {
+        "h": 36,
+        "kind": "skirt",
+        "skin": "#5c3a26",
+        "hair": "#2a1c14",
+        "top": "#78557b",
+        "bot": "#78557b",
+        "legs": "#5c3a26",
+        "shoe": "#2a2622",
+        "collar": "#fff2dd"
+      },
+      "turns": [
+        ["Do you ever get scared in front of people?", "Every time I stand up to lead the choir. I find one friendly face and look straight at it.", "Could I look at you if I speak?", "Of course. I’ll be the one smiling at you over everybody’s hats."],
+        ["Could I write something down instead?", "There’s paper right here. Sometimes I have to see the words before I know if they sound like me.", "Would you read it out loud?", "Just to you first. Then you can tell me if you want anybody else to hear it."]
+      ],
+      "at": [36, 53, -37],
+      "stop": [36, 0]
+    }
+  }
+};
+
 // Optional places are imagined extensions of the illustration. Each has a
 // reachable approach, a point to mark on screen and two things to look at.
 function nearbyPlace(scene){
@@ -6622,11 +6939,18 @@ function perspectiveQuest(id) {
     actions.append(near,home);drive.append(pad,radar,actions);travel.append(drive,notice,guide,targets);travel.hidden=true;
     // The gold way out is independent of the three numbered story clues.
     const place=nearbyPlace(q.setting);
-    const mainWalk={...q.walk,stops:[...q.walk.stops,place.approach]};
+    const {main,side}=WALK_PEOPLE[q.setting];
+    const mainWalk={...q.walk,blocks:q.walk.blocks.slice(),stops:[...q.walk.stops,place.approach,...main.map(p=>p.stop)]};
+    place.walk.stops.push(side.stop);
+    for(const p of [...main,side]){
+      if(!p.model)continue;
+      const [x,,z]=p.at;
+      (p===side?place.walk:mainWalk).blocks.push([x-12,x+12,z-12,z+12]);
+    }
     // Frank and the patient beside him are both on the left of the aisle.
     if(q.setting==='ward')mainWalk.stops[2]=[-58,54];
-    const mainObjects=[...FIELD_TASKS[q.setting].targets.map(t=>t.at),place.marker];
-    const sideObjects=[...place.sights.map(t=>t.at),[0,1,130]];
+    const mainObjects=[...FIELD_TASKS[q.setting].targets.map(t=>t.at),place.marker,...main.map(p=>p.at)];
+    const sideObjects=[...place.sights.map(t=>t.at),[0,1,130],side.at];
     let visiting=false,paths,stops,placeDot,returnView;
     const player={x:-56,z:110,yaw:.26,phase:0,moving:false,follow:false,orbit:0,
       objects:mainObjects,pins:true,projected:[],inspect:null,ambient:null};
@@ -6635,6 +6959,44 @@ function perspectiveQuest(id) {
     let walking=false,route=[],destination=-1,nearby=-1,moveFrame=null,lastTime=0;
     const way=el('button',{class:'fq-way',type:'button',tabindex:'-1',title:place.action,'aria-label':place.action});
     way.hidden=true;stage.append(way);
+    // Speech stops follow the numbered clues and the way out on each map.
+    const guests=[side];
+    const locals=()=>visiting?guests:main;
+    const firstPerson=()=>visiting?3:4;
+    const personAt=i=>locals()[i-firstPerson()];
+    const people=el('div',{class:'fq-people',role:'group','aria-label':'People you can talk with'});
+    const bubbles=main.map((_,j)=>{
+      const pin=el('button',{class:'fq-bubble',type:'button',tabindex:'-1'});
+      pin.hidden=true;stage.append(pin);
+      pin.onclick=()=>goToObject(firstPerson()+j);
+      pin.onpointerenter=e=>{if(e.pointerType!=='touch')identify(firstPerson()+j);};
+      pin.onpointerleave=()=>identify(-1);
+      return pin;
+    });
+    function showPeople(){
+      for(const pin of bubbles)pin.hidden=true;
+      people.replaceChildren();
+      people.hidden=!walking&&!textMode;
+      if(people.hidden)return;
+      people.append(el('span',{text:'Talk with'}));
+      const addPerson=(person,j)=>{
+        const extra=person===side;
+        const name=person.name+(textMode&&extra?' · '+place.name:'');
+        const b=el('button',{class:'fq-btn',type:'button',text:name,'aria-label':'Talk with '+name,
+          onclick:()=>textMode?startConversation(person,extra):goToObject(firstPerson()+j)});
+        if(walking){
+          const key=String(j+5);
+          b.setAttribute('aria-keyshortcuts',key);
+          b.append(el('kbd',{'aria-hidden':'true',text:key}));
+          const pin=bubbles[j];
+          pin.title='Talk with '+name;
+          pin.setAttribute('aria-label',pin.title);
+        }
+        people.append(b);
+      };
+      locals().forEach(addPerson);
+      if(textMode)addPerson(side);
+    }
     function drawMap(){
       const walk=visiting?place.walk:mainWalk;
       stops=walk.stops;
@@ -6649,7 +7011,8 @@ function perspectiveQuest(id) {
       }
       stops.forEach(([x,z],i)=>{
         const dot=el('span',{text:i===3?'':String(i+1)});
-        if(i===3)dot.className='fq-gate';
+        if(personAt(i)){dot.textContent='';dot.className='fq-person';}
+        else if(i===3)dot.className='fq-gate';
         placeDot(dot,x,z);radar.append(dot);
       });
       radar.append(you);
@@ -6661,7 +7024,7 @@ function perspectiveQuest(id) {
       const button=el('button',{type:'button',class:'gamebtn','data-stop':i});
       destinations.push(button);targets.append(button);
     });
-    const stopName=i=>visiting?(place.sights[i]?.label||'Back to quest'):i===3?place.action:q.clues[i][0];
+    const stopName=i=>personAt(i)?'Talk with '+personAt(i).name:visiting?(place.sights[i]?.label||'Back to quest'):i===3?place.action:q.clues[i][0];
     function labelStops(){
       destinations.forEach((button,i)=>{
         const name=visiting?stopName(i):task.targets[i].name;
@@ -6685,7 +7048,7 @@ function perspectiveQuest(id) {
       if(nearby!==nearest||!near.textContent){
         passage.dataset.near=String(nearest===(visiting?2:3));
         nearby=nearest;near.disabled=nearby<0;near.dataset.stop=String(nearby);
-        near.textContent=nearby<0?'Move closer':nearby===3||visiting?stopName(nearby):'Explore '+(nearby+1)+' · '+stopName(nearby);
+        near.textContent=nearby<0?'Move closer':nearby>=3||visiting?stopName(nearby):'Explore '+(nearby+1)+' · '+stopName(nearby);
         if(!route.length)notice.textContent=nearby<0?'':'Nearby — '+stopName(nearby);
       }
       // Project the things being investigated, independently of where the player can stand.
@@ -6693,23 +7056,26 @@ function perspectiveQuest(id) {
       const placed=[];
       player.projected=points;
       points.forEach((pt,i)=>{
-        const pin=i===3?way:pins[i];
+        const pin=personAt(i)?bubbles[i-firstPerson()]:i===3?way:pins[i];
         pin.hidden=!pt||!player.pins||!!player.inspect;
         if(pin.hidden)return;
         const tx=pt[0]*W/640,ty=pt[1]*H/360;
         const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-        let x=clamp(tx,24,W-24),y=clamp(ty-(i===3||visiting&&i===2?0:Math.min(H*.12+7,player.follow?78:58)),23,H-23);
+        let x=clamp(tx,24,W-24),y=clamp(ty-(personAt(i)?29:i===3||visiting&&i===2?0:Math.min(H*.12+7,player.follow?78:58)),23,H-23);
         // Park a marker against the edge if its subject is just outside a follow shot.
         if(tx<0||tx>W||ty<0||ty>H)pin.dataset.edge=tx<0?'←':tx>W?'→':ty<0?'↑':'↓';
         else delete pin.dataset.edge;
         const free=(u,v)=>placed.every(([a,b])=>Math.abs(a-u)>=44||Math.abs(b-v)>=44);
         // Keep an entrance directly below a nearby clue on narrow screens.
-        if(i===3&&!free(x,y)){
+        if(!visiting&&i===3&&!free(x,y)){
           const below=Math.max(...placed.filter(([u])=>Math.abs(x-u)<44).map(([,v])=>v+45));
           if(below<=H-23)y=below;
         }
         if(!free(x,y)){
-          for(const [a,b] of [[0,-46],[46,0],[-46,0],[0,46],[0,-92],[92,0],[-92,0],[0,92]]){
+          // Keep speech bubbles beside the person's head when a clue is overhead.
+          const offsets=personAt(i)?[[45,0],[-45,0],[45,24],[-45,24],[0,-46],[0,46]]:
+            [[0,-46],[46,0],[-46,0],[0,46]];
+          for(const [a,b] of [...offsets,[46,-46],[-46,-46],[46,46],[-46,46],[0,-92],[92,0],[-92,0],[0,92]]){
             const nx=clamp(x+a,24,W-24),ny=clamp(y+b,23,H-23);
             if(free(nx,ny)){x=nx;y=ny;break;}
           }
@@ -6822,7 +7188,7 @@ function perspectiveQuest(id) {
       const rect=stage.getBoundingClientRect();
       if(rect.bottom<110||rect.top>innerHeight-80)loom.scrollIntoView({block:'center',behavior:'instant'});
       if(inspect)inspectOnArrival=i;
-      notice.textContent=i<0?'Walking…':'Walking to '+stopName(i)+'…';
+      notice.textContent=i<0?'Walking…':personAt(i)?'Walking over to talk with '+personAt(i).name+'…':'Walking to '+stopName(i)+'…';
       nextStep();
     }
     function press(key,dir){
@@ -6860,6 +7226,7 @@ function perspectiveQuest(id) {
       if(!walking||e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;
       const key=e.key.toLowerCase();
       if(/^[123]$/.test(key)&&!e.repeat){e.preventDefault();e.stopPropagation();goToObject(Number(key)-1);}
+      else if(/^[56]$/.test(key)&&!e.repeat){e.preventDefault();goToObject(firstPerson()+Number(key)-5);}
       else if(key==='4'&&!e.repeat){e.preventDefault();goToObject(visiting?2:3);}
       else if(key==='q'||key==='r'){e.preventDefault();if(!e.repeat)orbit(key==='q'?-1:1);}
       else if(key==='h'&&!e.repeat){e.preventDefault();giveHint();}
@@ -6885,6 +7252,12 @@ function perspectiveQuest(id) {
     near.onclick=()=>{
       if(!walking||nearby<0)return;
       const i=nearby;stopWalk(false);
+      if(personAt(i)){
+        clearLook();
+        const [x,,z]=personAt(i).at;
+        player.yaw=Math.atan2(x-player.x,z-player.z);
+        startConversation(personAt(i));return;
+      }
       if(visiting){seeNearby(i);return;}
       if(i===3){changePlace(true);return;}
       choose(i);labelStops();
@@ -7193,6 +7566,92 @@ function perspectiveQuest(id) {
     way.onclick=()=>goToObject(3);
     way.onpointerenter=e=>{if(e.pointerType!=='touch')identify(3);};
     way.onpointerleave=()=>identify(-1);
+    // Take a still from this scene's own camera and restore the walking view.
+    function drawPortrait(person,portrait){
+      if(!world||!walking)return false;
+      const view=world.portraitView(person.at);
+      const ctx=portrait.getContext('2d');
+      if(!view||!ctx)return false;
+      try{
+        world.paint(0,0,{...player,inspect:{view},moving:false,ambientMoving:false});
+        const h=canvas.height,w=h*.8;
+        portrait.width=320;portrait.height=400;
+        ctx.drawImage(canvas,(canvas.width-w)/2,0,w,h,0,0,320,400);
+        return true;
+      }finally{paint();}
+    }
+    const chat=el('dialog',{class:'fq-chat'});
+    function startConversation(person,inSide=visiting){
+      if(chat.open)return;
+      if(window.__ra?.RA.state==='reading')stopSpeaking();
+      const roaming=walking&&!textMode;
+      if(roaming)pauseCrossing();
+      const whatIf=q.setting==='minasDyke'||(inSide&&q.setting==='landryHearth')||(!inSide&&q.setting==='office');
+      const label=whatIf?'Imagined conversation · What if you could talk?':'Imagined conversation';
+      chat.setAttribute('aria-label',label+' · '+person.name);
+      const portrait=el('canvas',{class:'fq-portrait',width:320,height:400,'aria-hidden':'true'});
+      portrait.hidden=!roaming||!drawPortrait(person,portrait);
+      const name=el('h3',{class:'readable',text:person.name,tabindex:'-1',autofocus:''});
+      const heading=el('div',{class:'fq-chat-head'},[el('p',{class:'readable fq-chat-label',text:label}),name]);
+      const asked=el('p',{class:'readable fq-asked'});
+      const said=el('p',{class:'readable fq-said',tabindex:'-1'});
+      const prompt=el('p',{class:'readable fq-ask'});
+      const questions=el('div',{class:'fq-questions'});
+      const again=el('button',{type:'button',class:'fq-again',text:'Ask again',onclick:restart});
+      const bye=el('button',{type:'button',class:'fq-bye',text:'End conversation',onclick:()=>chat.close()});
+      const read=el('button',{type:'button',class:'ra-box',text:'Read aloud',onclick:()=>window.__ra.readChat(chat)});
+      read.hidden=typeof window.__ra?.readChat!=='function';
+      const actions=el('div',{class:'fq-chat-actions'},[read,again,bye]);
+      function hush(){
+        if(window.__ra?.RA?.scope===chat)stopSpeaking();
+      }
+      const choices=person.turns.map(([,answer,follow,reply])=>{
+        const choice=el('button',{type:'button',class:'readable'});
+        choice.onclick=()=>{
+          hush();
+          const second=choice.hasAttribute('data-follow');
+          asked.textContent='You asked “'+choice.textContent+'”';
+          said.textContent=second?reply:answer;
+          asked.hidden=said.hidden=again.hidden=false;
+          if(second)choice.hidden=true;
+          else{
+            choice.textContent=follow;
+            choice.setAttribute('data-follow','');
+          }
+          prompt.textContent='Ask another question';
+          prompt.hidden=questions.hidden=choices.every(b=>b.hidden);
+          // Announce the answer and put the remaining questions next in tab order.
+          said.focus({preventScroll:true});
+          chat.scrollTop=0;
+          if(said.getBoundingClientRect().bottom>chat.getBoundingClientRect().bottom)chat.scrollTop=asked.offsetTop-10;
+        };
+        return choice;
+      });
+      function restart(){
+        hush();
+        asked.hidden=said.hidden=again.hidden=true;
+        asked.textContent=said.textContent='';
+        prompt.hidden=questions.hidden=false;
+        prompt.textContent='What would you like to ask?';
+        choices.forEach((b,i)=>{
+          b.textContent=person.turns[i][0];b.hidden=false;b.removeAttribute('data-follow');
+        });
+        if(chat.open)choices[0].focus();
+      }
+      questions.append(...choices);
+      chat.replaceChildren(portrait,heading,el('div',{class:'fq-exchange'},[asked,said,prompt,questions]),actions);
+      restart();
+      chat.onclose=()=>{
+        hush();
+        if(roaming&&walking&&stage.isConnected){
+          stage.focus({preventScroll:true});
+          refreshCrossing();
+        }
+      };
+      chat.showModal();
+      chat.scrollTop=0;
+    }
+
     function changePlace(enter){
       // Own only one set of meshes at a time, on the original canvas.
       release();
@@ -7208,7 +7667,7 @@ function perspectiveQuest(id) {
       location.textContent=enter?place.name:q.location;
       passage.textContent=enter?'Back to quest':place.action;
       stage.setAttribute('aria-label','Walk as '+speaker+' · '+location.textContent);
-      drawMap();labelStops();cameraLabel();remember();
+      drawMap();showPeople();labelStops();cameraLabel();remember();
       viewAngle=0;
       try{world=pqWorld(canvas,q.setting,q.profile,enter?place:null);}catch(e){world=null;}
       if(!world){fallback.hidden=false;setText(true);return false;}
@@ -7233,7 +7692,7 @@ function perspectiveQuest(id) {
       player.ambientMoving=false;player.ambient=null;
     }
     function crossing(){
-      if(!world?.wildlife||!walking||!inView||player.inspect||info.open||document.hidden){
+      if(!world?.wildlife||!walking||!inView||player.inspect||info.open||chat.open||document.hidden){
         pauseCrossing();return;
       }
       if(motionOff()){pauseCrossing();player.ambient=6.7;return;}
@@ -7415,7 +7874,7 @@ function perspectiveQuest(id) {
       sceneLabel.hidden=i===-1||!walking;
       if(!sceneLabel.hidden){
         if(i===-2){sceneLabel.textContent=world.animal;return;}
-        if(visiting||i===3){sceneLabel.textContent=stopName(i);return;}
+        if(visiting||i>=3){sceneLabel.textContent=stopName(i);return;}
         const t=task.targets[i];
         sceneLabel.textContent=(using?task.use:t.verb+' · '+t.name);
       }
@@ -7451,6 +7910,7 @@ function perspectiveQuest(id) {
       markerButtons[i].setAttribute('aria-label',t.verb+' · '+t.name+' · '+q.clues[i][0]);
     });
     function deckMode(){
+      showPeople();
       lens.hidden=showPins.hidden=!walking;
       if(!walking){player.inspect=null;sceneLabel.hidden=true;pathOverlay.style.display='none';pennant.hidden=true;}
       dock.classList.toggle('fq-talking',talking);
@@ -7458,13 +7918,13 @@ function perspectiveQuest(id) {
       remember();
     }
 
-    loom.append(bar,stage,dock,hintBox);
+    loom.append(bar,stage,people,dock,hintBox);
     goalLine.setAttribute('aria-live','polite');
-    body.append(instruction,loom,compact,travel,reading,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close,info);
+    body.append(instruction,loom,compact,travel,reading,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close,info,chat);
     travel.prepend(targets);
     instruction.textContent=short?'This scene is imagined from the story. You can return at any time.':
       'The scene and conversation are imagined from the story. You can return at any time.';
-    guide.textContent='Tap a person or an object, or press 1, 2 or 3. Use the arrows or WASD to walk and E to explore. Tap the gold arrow or press 4 to explore nearby and come back. Drag or press Q and R to turn. H gives a hint. B opens your field book. Esc leaves walking mode.';
+    guide.textContent='Choose a speech bubble or a name to talk (5 or 6). Tap a clue or press 1, 2 or 3. Use the arrows or WASD to walk and E to explore. Tap the gold arrow or press 4 to explore nearby and come back. Drag or press Q and R to turn. H gives a hint. B opens your field book. Esc leaves walking mode.';
     status.setAttribute('aria-live','polite');
     // A still scene remains available if WebGL cannot start or its context is lost.
     const fallback=el('figure',{class:'pq-vista'},[
@@ -7473,11 +7933,18 @@ function perspectiveQuest(id) {
     ]);
     fallback.hidden=!!world;
     stage.after(fallback);
-    const lost=e=>{fallback.hidden=false;e.preventDefault();const moveFocus=walking||stage.contains(document.activeElement)||controls.contains(document.activeElement)||document.activeElement===flat;release();setText(true);if(moveFocus)(talking?talk:clueButtons[0]).focus();};canvas.addEventListener('webglcontextlost',lost);
+    const lost=e=>{
+      const moveFocus=chat.open||walking||stage.contains(document.activeElement)||controls.contains(document.activeElement)||document.activeElement===flat;
+      if(chat.open)chat.close();
+      fallback.hidden=false;e.preventDefault();release();setText(true);
+      if(moveFocus)(talking?talk:people.querySelector('button')).focus();
+    };
+    canvas.addEventListener('webglcontextlost',lost);
     // Stop gestures and paths on close. The story save and field book stay independent.
     cleanup=()=>{
       window.removeEventListener('blur',pauseWalk);document.removeEventListener('visibilitychange',pauseWalk);
       if(info.open)info.close();
+      if(chat.open)chat.close();
       clearTimeout(animalLabel);visibility?.disconnect();motionWatch.disconnect();
       preference.removeEventListener?.('change',refreshCrossing);
       document.removeEventListener('visibilitychange',refreshCrossing);
@@ -7487,7 +7954,7 @@ function perspectiveQuest(id) {
     const dispose=cleanup;cleanup=()=>{observer.disconnect();dispose();};
     remembered.forEach(i=>choose(i,true));
     if(world)setWalking(true);
-    else{setText(true);clueButtons[0].focus();}
+    else{setText(true);people.querySelector('button').focus();}
   };
   return section;
 }
@@ -7915,6 +8382,7 @@ function pqWorld(canvas, scene, profile, side=null) {
   amother:{h:36,kind:'long',skin:'#EFCDAE',hair:'#5A3E2A',top:'#7A5A3C',bot:'#7A5A3C',apron:'#E8DCC0',hat:'kerchief',hatc:'#F2EDE0'},
   speaker:profile};
   const spOf=who=>cast[who];
+ const portraits=[];
  function figure(who,x,z,yaw,phase,pose,walking,t,size=1){
   const sp=spOf(who),h=sp.h,child=h<34,sit=pose==='sit',skirt=sp.kind==='skirt',dress=sp.kind==='long'||skirt,main=who==='speaker';
   const skin=sp.skin,hair=sp.hair,top=sp.top,bot=sp.bot,boot=sp.shoe||'#30242a';
@@ -8151,12 +8619,24 @@ function pqWorld(canvas, scene, profile, side=null) {
     ward1917:    [1.01,3.74,3.20,1.67,.40, .26,-.09,  1.1,1.29,-.06],
     kitchen:     [ .95,3.96,3.08,1.69,.34,-.03,-.14,  -.9,1.38, .13]
    };
-   const likeness=main?(sp.likeness||scene):who==='afather'?'schoolhouse':'kitchen';
+   const likeness=main?(sp.likeness||scene):who==='visitor'?
+     (sp.old?'schoolhouse':child?'winter':sp.shawl?'market':sp.hat==='kerchief'?'classroom':
+      sp.hat?'office1915':sp.shirt?'hall1914':sp.bun?'meetinghouse':'modern'):
+     who==='afather'?'schoolhouse':'kitchen';
    const [width,length,jawWidth,space,lid,lift,smile,part,nose,turn]=faces[likeness]||faces.croft;
    // Age affects the head-to-body ratio independently of a speaker's height.
    const headSize=child?.865:.748,centreY=neck+(child?4.33:4.08);
    local(0,centreY,.47,main?turn-.19:.1*sin(t*.9+x),headSize,()=>{
     const parent=frame;
+    if(!main){
+      const face=parent([0,0,0]),ahead=sub(parent([0,0,1]),face);
+      const unit=h/39*1.18*size;
+      const pitch=Math.atan2(ahead[1],Math.hypot(ahead[0],ahead[2]));
+      const yaw=Math.atan2(ahead[0],ahead[2]);
+      // Leave room for both people facing each other in the winter scene.
+      const distance=scene==='winter'&&!side?46:53;
+      portraits.push({face,view:[face[0],face[1]-4.5*unit,face[2],distance,yaw-.12,pitch+.07,distance*360/(25*unit)]});
+    }
     const roll=main?turn*.26:who==='afather'?-.035:.045;
     frame=([x,y,z])=>parent([x*width*(child?.99:.957)+y*roll,y-x*roll,z*1.17]);
     const tint=(a,b,k)=>rgb(a).map((v,i)=>mix(v,rgb(b)[i],k));
@@ -10655,6 +11135,8 @@ function pqWorld(canvas, scene, profile, side=null) {
             if(options.buttons)for(let i=0;i<3;i++)box(gold,s*3,hip+2+i*4,4.77,.9,1.1,1);
           }
           local(0,head,.15,turn,1,()=>{
+            const face=frame([0,0,0]);
+            portraits.push({face,view:[face[0],face[1]-8*height,face[2],55,yaw+turn-.21,.11,470/height]});
             const jaw=ring(0,-4,.54,3.82,3.45,9),brow=ring(0,1,0,4.97,4.8,9);
             join(skin,ring(0,-5,1,2.48,2.3,9),jaw);join(skin,jaw,brow);
             join(skin,brow,ring(0,4,0,4.66,4.45,9));
@@ -10906,6 +11388,13 @@ function pqWorld(canvas, scene, profile, side=null) {
     // At the Gaspereau, Muin wades knee-deep. His visible waterline follows
     // the scaled knee joint while walking through the existing channel.
     const baseY=night&&!side?-10.7*1.18*1.42*profile.h/39:dawn?5:inside?.76:.43;
+    const neighbours=WALK_PEOPLE[scene];
+    for(const p of side?[neighbours.side]:neighbours.main){
+      if(!p.model)continue;
+      cast.visitor=p.model;
+      const [x,,z]=p.at;
+      local(0,baseY,0,0,1,()=>figure('visitor',x,z,x>0?-.46:.46,0,'stand',false,0,1.4));
+    }
     const scale=1.18*1.42*profile.h/39;
     const speakerStart=count/10;
     avatar=true;
@@ -11088,7 +11577,15 @@ function pqWorld(canvas, scene, profile, side=null) {
         }
       }
     }
-    return {wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
+    function portraitView([x,y,z]){
+      let view=null,best=36;
+      for(const p of portraits){
+        const d=Math.hypot(x-p.face[0],y-p.face[1],z-p.face[2]);
+        if(d<best){best=d;view=p.view;}
+      }
+      return view;
+    }
+    return {portraitView,wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
       const u=(x-320)/focal,v=(180-y)/focal;
       const ray=right.map((k,i)=>k*u+up[i]*v-back[i]);
       if(ray[1]>=-.02)return null;
@@ -19013,7 +19510,7 @@ const CHAPTERS29 = {};
     const r = n.getBoundingClientRect();
     const bar = document.querySelector('header.bar'); const top = (bar ? bar.offsetHeight : 0) + 10;
     if (r.top >= top && r.bottom <= innerHeight - 70) return;
-    if (n.closest('.poppanel')) { try { n.scrollIntoView({ block: 'nearest' }); } catch (e) { /* stays put */ } return; }
+    if (n.closest('.poppanel, .fq-chat')) { try { n.scrollIntoView({ block: 'nearest' }); } catch (e) { /* stays put */ } return; }
     try { window.scrollTo({ top: Math.max(0, scrollY + r.top - Math.max(top, innerHeight * 0.22)), behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, scrollY + r.top - top)); }
   };
 
@@ -19036,7 +19533,7 @@ const CHAPTERS29 = {};
     speakBtn.setAttribute('aria-pressed', s === 'idle' ? 'false' : 'true');
     speakBtn.textContent = s === 'reading' ? 'Pause reading' : s === 'paused' ? 'Keep reading' : 'Read aloud';
     try { if (typeof SND !== 'undefined') SND.duck(s === 'reading'); } catch (e) { /* no sound engine */ }
-    document.querySelectorAll('.ra-box').forEach((b) => { b.textContent = (RA.scope && RA.scope.contains(b) && s !== 'idle') ? '⏹ Stop reading' : '🔊 Read this box'; });
+    document.querySelectorAll('.ra-box').forEach((b) => { b.textContent = (RA.scope && RA.scope.contains(b) && s !== 'idle') ? '⏹ Stop reading' : b.closest('.fq-chat') ? 'Read aloud' : '🔊 Read this box'; });
     pill();
   };
   const speakPart = () => {
@@ -19100,7 +19597,12 @@ const CHAPTERS29 = {};
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && RA.state !== 'idle') stopSpeaking(); });
   window.addEventListener('resize', pill);
-  window.__ra = { RA, pageList, boxList, parts, clean };
+  function readChat(chat) {
+    if (RA.scope === chat && RA.state !== 'idle') { stopSpeaking(); return; }
+    const lines = Array.from(chat.querySelectorAll('.readable')).filter(vis);
+    start(lines.map(n => ({ n, t: clean(n.textContent) })), chat);
+  }
+  window.__ra = { RA, pageList, boxList, parts, clean, readChat };
 })();
 // ================= HALIFAX EXPLOSION VIDEOS (1 Dec 2026) =================
 // A "🎬 Video" pop-up box on the pages where a character meets the Halifax Explosion (VIDEO_AT).
