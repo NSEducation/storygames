@@ -28,6 +28,8 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 [Try the point-and-click controls in 703](../day-the-soldiers-came/?graphics=high&view=yard#quest=703) · [Review #131](https://github.com/NSEducation/storygames/pull/131) · [Phone](review-pictures/pubnico/toolbar-390.jpg) · [Chromebook size](review-pictures/pubnico/toolbar-1366.jpg)
 
+[Revised controls, #132](https://github.com/NSEducation/storygames/pull/132) · [Phone](review-pictures/pubnico/yard-tools-390.jpg) · [Chromebook size](review-pictures/pubnico/yard-tools-1366.jpg) · [Hand on the net](review-pictures/pubnico/yard-hand.jpg) · [Wharf cat](review-pictures/pubnico/yard-cat.jpg) · [Ask about the fish](review-pictures/pubnico/yard-cat-talk.jpg)
+
 Choose **Look** and tap Mémère to see her face. Choose **Talk** to ask a question. Open **More** and choose **Watch her hands**. Try **Pull the twine**, then **More**, **Fishing net** and **Trace the strand**. Drag to turn the camera. Compare the sun on the water, the breeze, the schooner and the shadows with [Lantern Reach](https://nseducation.github.io/storygames/lantern-reach/?graphics=high). Choose **Walk** to return to the yard and **Hand** to try an action.
 
 | View | Earlier | New |

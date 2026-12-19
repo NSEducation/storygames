@@ -154,6 +154,15 @@ def check(browser, root, width, mode):
         assert stage.evaluate(POS) == start and find('.pq-beacon:visible').count() == 3
         for action in ('walk', 'look', 'use', 'talk'):
             assert find('.fq-main-actions [data-v=' + action + ']:visible').count() == 1, action
+        # Hit the mesh beside the left post, well away from the marker.
+        press('.fq-verb-look')
+        stage.evaluate("s=>s.scrollIntoView({block:'center',behavior:'instant'})")
+        box = canvas.bounding_box()
+        point = (box['x'] + .215 * box['width'], box['y'] + .535 * box['height'])
+        (page.touchscreen.tap if phone else page.mouse.click)(*point)
+        find('.fq-view-net[aria-pressed=true]').wait_for(state='attached')
+        assert find('.fq-progress').text_content() == '0/3'
+        press('.fq-watch')
         press('.fq-verb-walk')
         if phone:
             press('.pq-targets button:first-child')
@@ -165,20 +174,54 @@ def check(browser, root, width, mode):
 
         # Looking at Mémère and asking a question leave the task untouched.
         press('.fq-verb-look')
+        eye = canvas.evaluate('c=>getComputedStyle(c).cursor')
+        assert 'data:image/svg+xml' in eye and '16 16' in eye
+        assert find('.pq-beacon').first.evaluate('b=>getComputedStyle(b).cursor') == eye
         pin(2)
         find('.fq-view-face[aria-pressed=true]').wait_for(state='attached')
         press('.fq-watch')
         press('.fq-talk-menu')
         press('.fq-people button:first-of-type')
         assert find('.fq-chat[open] h3').inner_text() == 'Mémère'
+        assert not find('.fq-chat-label').count()
         press('.fq-bye')
+        assert find('.fq-progress').text_content() == '0/3'
+
+        # The cat stays accessible even if it has walked off screen.
+        press('.fq-explore-menu')
+        press('.fq-cat-look')
+        assert canvas.evaluate('c=>getComputedStyle(c).cursor') == eye
+        press('.fq-verb-use')
+        assert 'Prrrrr' in find('.fq-line').inner_text()
+        press('.fq-talk-menu')
+        assert find('.fq-chat[open] h3').inner_text() == 'The wharf cat'
+        assert find('.fq-talk-menu').get_attribute('aria-pressed') == 'true'
+        assert not find('.fq-chat .sg-full').is_visible()
+        press('.fq-chat .sg-suggest')
+        press('#sgFeedback .sg-cancel')
+        press('.fq-questions button:first-child')
+        assert 'delicious' in find('.fq-said').inner_text()
+        press('.fq-questions button[data-follow]')
+        assert 'gull' in find('.fq-said').inner_text()
+        press('.fq-bye')
+        press('.fq-verb-walk')
+        press('.fq-talk-menu')
+        press('.fq-cat')
+        assert find('.fq-chat[open] h3').inner_text() == 'The wharf cat'
+        press('.fq-bye')
+        press('.fq-verb-walk')
         assert find('.fq-progress').text_content() == '0/3'
 
         # The hand performs the first task and shows the net up close.
         press('.fq-verb-use')
+        stage.evaluate("s=>s.scrollIntoView({block:'center',behavior:'instant'})")
+        before = page.evaluate('scrollY')
         pin(1)
         find('.fq-view-net[aria-pressed=true]').wait_for(state='attached')
         assert 'wooden needle' in find('.fq-response').inner_text()
+        assert 'wooden needle' in find('.fq-line').inner_text()
+        assert abs(page.evaluate('scrollY') - before) <= 1
+        assert find('.fq-verb-use').get_attribute('aria-pressed') == 'true'
         press('.fq-watch')
         assert show('.fq-progress').inner_text() == '1/3'
         press('.fq-explore-menu')
