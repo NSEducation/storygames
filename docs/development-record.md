@@ -51,6 +51,16 @@ The graphics checks caught two problems in the earlier room code. Daylight now h
 
 [Harbour checks](../review-tests/pubnico.py) cover the character entry, preview, trap, poster, rowing, changing modes, clues, conversation, text fallback and return. Pass `--out DIR` to capture the 640 × 360 cover and review images. The new shore and trap use per-vertex lighting from [the existing baker](../review-tests/lantern-ao.cpp) with radii of 3 m and 0.34 m. The [general graphics tests](../review-tests/quest_graphics.py) cover the map, opening, walk, settings and fallback at 1366 × 768 and 390 × 844.
 
+### Working on the wharf in passage 701
+
+[Review #122](https://github.com/NSEducation/storygames/pull/122) · [Papa](../quest-preview/?graphics=high&view=papa#day-the-soldiers-came/701) · [Fisher](../quest-preview/?graphics=high&view=fisher#day-the-soldiers-came/701) · [Measuring stick](../quest-preview/?graphics=high&view=gauge#day-the-soldiers-came/701) · [Comparisons](graphics-review.md#west-pubnico)
+
+In *The Day the Soldiers Came* and its quest preview, choose **Walk freely** and **See Papa**, or go ashore to the shed and choose **See the fisher**. The two new 3D likenesses use generated skin textures based on the existing portraits. The figures turn toward Émile on approach. Their caps, hair, faces, coats, hands and tools can be examined from several angles. The yard, shop poster, lifting gear and wharf also have new detail. The story text and illustrated conversations are unchanged.
+
+**Measure the catch** reuses the lobster from the trap. Move the stick by dragging or using arrow keys, or choose **Line up the stick**. **Return to the water** shows the lobster swimming backwards. Reduced motion shows the submerged pose. Students can also compare and release in text view. The exercise leaves the field book and story choices alone.
+
+[The conversation checks](../review-tests/pubnico_people.py) now cover close-ups, questions, the gauge, release and retry. The browser checks used software WebGL at 390 × 844 and 1366 × 768. Hardware performance needs a school Chromebook check. The people, clothing, wharf and fishing method are interpretations for local review. The marks do not specify a legal length. Other quests and Émile’s separate story portrait still need individual review.
+
 ### Future idea after the graphics work
 
 Consider a First World War aerial observation activity. The [Canadian War Museum](https://www.warmuseum.ca/cwm/exhibitions/chrono/1914air_e.html) documents Canadians serving as reconnaissance pilots and observers in British air services. A pilot could fly a two-seat aircraft while an observer photographs landmarks for a map. A [kite balloon](https://www.warmuseum.ca/firstworldwar/objects-and-photos/photographs/life-at-the-front-photographs/kite-balloon/) would stay tethered to a ground winch. Check the unit, aircraft and date against the storyline before building either version. This is a proposed activity.

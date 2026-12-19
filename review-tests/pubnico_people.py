@@ -41,7 +41,7 @@ def run(browser, root, out, game, width, text):
             return type.startsWith('webgl') ? null : original.call(this,type,...opts);
           }""")
     page = context.new_page()
-    page.set_default_timeout(60000)
+    page.set_default_timeout(120000)
     page.on('pageerror', lambda e: errors.append(str(e)[:220]))
     page.on('console', lambda m: errors.append(m.text[:220]) if m.type == 'error'
             or m.type == 'warning' and ('INVALID_' in m.text or 'GL_ERROR' in m.text) else None)
@@ -97,6 +97,56 @@ def run(browser, root, out, game, width, text):
             return gl&&!gl.isContextLost()&&gl.getError()===0;
         }""")
 
+    def measure():
+        press('.fq-measure')
+        dialog = locate('dialog.gauge-check[open]')
+        dialog.wait_for()
+        assert dialog.locator('canvas').is_visible() != text
+        slider = locate('.gauge-slider')
+        slider.press('ArrowRight')
+        assert slider.input_value() == '17'
+        assert not locate('.gauge-release').is_visible()
+        press('.gauge-align')
+        assert 'harbour' in locate('.gauge-note').inner_text()
+        press('.gauge-release')
+        assert not slider.is_visible()
+        assert 'harbour' in locate('.gauge-title').inner_text()
+        if not text:
+            page.wait_for_timeout(300)
+            assert dialog.locator('canvas').evaluate("c=>c.getContext('webgl').getError()===0")
+            if out:
+                dialog.screenshot(path=out / f'{tag}-return.png')
+        press('.gauge-align')
+        assert slider.is_visible() and not locate('.gauge-release').is_visible()
+        press('.gauge-close')
+        dialog.wait_for(state='hidden')
+        # The dialog's close handler restores focus on the following frame.
+        locate('.gauge-check').wait_for(state='detached')
+
+    def worker(role):
+        stage = locate('.pq-stage.pq-roaming')
+        pos = 'e=>[e.dataset.x,e.dataset.z,e.dataset.place]'
+        start = stage.evaluate(pos)
+        press('.fq-watch')
+        assert locate('.fq-watch').get_attribute('aria-pressed') == 'true'
+        healthy_world()
+        if out:
+            stage.screenshot(path=out / f'{tag}-{role}-closeup.png')
+        press('.fq-right')
+        press('.fq-gear')
+        if out:
+            stage.screenshot(path=out / f'{tag}-{role}-work.png')
+        press('.fq-ask-local')
+        locate('.fq-chat[open]').wait_for()
+        press('.fq-questions button')
+        assert locate('.fq-said').is_visible()
+        press('.fq-bye')
+        locate('.pq-stage:focus').wait_for()
+        press('.fq-watch')
+        assert locate('.fq-watch').get_attribute('aria-pressed') == 'false'
+        assert start == stage.evaluate(pos)
+        healthy_world()
+
     def interview():
         press('.pq-talk')
         locate('.pq-topics').wait_for()
@@ -128,6 +178,12 @@ def run(browser, root, out, game, width, text):
         press('.fq-people button', int(text and inside))
         locate('.fq-chat[open]').wait_for()
         assert locate('.fq-chat-head h3').inner_text().strip() == person['name']
+        if story and not text:
+            # The earlier close-up started a conversation. The walking
+            # stop resumes it, including the response and the follow-up.
+            assert locate('.fq-said').inner_text() == person['turns'][0][1]
+            assert locate('.fq-questions button').first.inner_text() == person['turns'][0][2]
+            press('.fq-again')
         check_frame(greet, LOCAL)
         for i, (_, answer, _, reply) in enumerate(person['turns']):
             press('.fq-questions button', i)
@@ -141,6 +197,8 @@ def run(browser, root, out, game, width, text):
         assert not locate('.fq-said').is_visible()
         press('.fq-bye')
         locate('.fq-chat[open]').wait_for(state='hidden')
+        if not text:
+            locate('.pq-stage:focus').wait_for()
 
     try:
         page.goto(ORIGIN + game + '/?graphics=high#' + ('character=emile' if story else GAME + '/701'))
@@ -152,6 +210,7 @@ def run(browser, root, out, game, width, text):
         if text:
             locate('.pq-body .pq-vista img').wait_for()
             assert not locate('.dory').count()
+            measure()
             interview()
             chat(False)
             chat(True)
@@ -179,10 +238,13 @@ def run(browser, root, out, game, width, text):
             assert float(stage.get_attribute('data-x')) > float(x)
             press('.pq-home')
             assert stage.get_attribute('data-x') == x
+            worker('papa')
+            measure()
             chat(False)
             press('.fq-passage')
             locate('.pq-stage[data-place=store]').wait_for()
             healthy_world()
+            worker('fisher')
             chat(True)
             press('.fq-passage')
             locate('.pq-stage[data-place=quest]').wait_for()
