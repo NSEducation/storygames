@@ -69,6 +69,16 @@ In *The Day the Soldiers Came* and the quest preview, Émile, Papa and the fishe
 
 Use **Pause motion** to hold the view. Reduced motion lets students switch directly between the two positions of each tool. The walk stops drawing idle frames behind conversations, the field book and the measuring activity, and when the scene is out of sight. The [motion checks](../review-tests/pubnico_motion.py) exercise these controls with keyboard and touch. Check the handling of the gear, both boats, the lamp and all three characters with local reviewers. Performance on a school Chromebook still needs a device test.
 
+### Character builds across five games
+
+[#124](https://github.com/NSEducation/storygames/pull/124) · [#125](https://github.com/NSEducation/storygames/pull/125) · [#126](https://github.com/NSEducation/storygames/pull/126) · [#127](https://github.com/NSEducation/storygames/pull/127) · [#128](https://github.com/NSEducation/storygames/pull/128) · [Before and after in the five games](cast-review.md)
+
+The 19 storylines now use individual proportions in the drawn figures, the adventure prototypes and the playable 3D scenes. Family members, classmates, co-workers and other people in the background can have different builds. In a few passages the text describes changes over time, including Frank’s return, Pierre’s thinner wrists and Angus’s community during the blight. The artwork follows those branches. In Lizzie’s ending 109, Frank now appears on the station platform. Passage 39 still shows the family waiting.
+
+The comparison covered 1,208 passage drawings. The generated artwork differed in 1,071 of them. This counts passages, including repeated scenes. The earlier illustration labels remain, and Frank adds three details in 109. The gallery, text fallback and quest preview use pictures from the matching 3D scenes. The separate painted pictures, the first-person dory opening and the original West Pubnico interviews keep their own art.
+
+The [cast checks](../review-tests/cast_adventures.py) cover standing, walking, working and speaking, including six changes that must reverse when returning to an earlier scene. The [3D checks](../review-tests/cast_meshes.py) build 209 players and compare the 20 standalone previews with the matching story scenes. They skip pixel rendering. Review the actual pictures, moving figures and clothing with the community and test on school hardware. [West Pubnico on the dory](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=wharf#day-the-soldiers-came/701) joins Lantern Reach as a visual reference.
+
 ### Future idea after the graphics work
 
 Consider a First World War aerial observation activity. The [Canadian War Museum](https://www.warmuseum.ca/cwm/exhibitions/chrono/1914air_e.html) documents Canadians serving as reconnaissance pilots and observers in British air services. A pilot could fly a two-seat aircraft while an observer photographs landmarks for a map. A [kite balloon](https://www.warmuseum.ca/firstworldwar/objects-and-photos/photographs/life-at-the-front-photographs/kite-balloon/) would stay tethered to a ground winch. Check the unit, aircraft and date against the storyline before building either version. This is a proposed activity.
