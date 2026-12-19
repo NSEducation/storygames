@@ -95,9 +95,12 @@ def review(root):
             ordinary = search(*args, False)
             upper = search(*args, True)
             assert set(ordinary['routes']) == expected == set(upper['routes']), (slug, key, expected, ordinary['routes'].keys())
-            assert len(expected) == 5, (slug, key, expected)
+            assert len(expected) == 8, (slug, key, expected)
             assert set().union(*(set(t['quests']) for t in ordinary['endings'])) == expected
-            assert (ordinary['minimum'], ordinary['maximum']) == (upper['minimum'], upper['maximum']), (slug, key)
+            # Sam can leave early through the vocabulary door at 9 after learning welalin.
+            bounds = (upper["minimum"], upper["maximum"])
+            expected_bounds = (1, 8) if (slug, key) == ("what-the-box-remembers", "sam") else (ordinary["minimum"], ordinary["maximum"])
+            assert bounds == expected_bounds, (slug, key, bounds)
             records.append(dict(game=slug, character=key, start=starts[key],
                                 expanded_bounds=[upper['minimum'], upper['maximum']], **ordinary))
     assert len(records) == 19

@@ -1,8 +1,8 @@
 # Storygames development record
 
-**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [19 December release](https://github.com/NSEducation/storygames/tree/4b2369c).
+**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [five-quest release](https://github.com/NSEducation/storygames/tree/dcbb1e0).
 
-[Site inventory](#site-inventory) · [Five quests](#five-quests-per-character) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
+[Site inventory](#site-inventory) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
@@ -14,14 +14,14 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 | Game | Roles | Passages | Ending passages | 3D scenes | Passages with sound | Art | Recipes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [The Words We Carry](https://nseducation.github.io/storygames/words-we-carry/) | 5 | 292 | 75 | 25 | 60 | 20 | 4 |
-| [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/) | 4 | 454 | 89 | 20 | 25 | 24 | 18 |
-| [The Milling Table](https://nseducation.github.io/storygames/milling-table/) | 3 | 117 | 20 | 15 | 33 | 15 | 2 |
-| [What the Box Remembers](https://nseducation.github.io/storygames/what-the-box-remembers/) | 3 | 145 | 48 | 15 | 20 | 24 | 9 |
-| [World War One](https://nseducation.github.io/storygames/world-war-one/) | 4 | 200 | 26 | 20 | 26 | 12 | 6 |
-| **Total** | **19** | **1,208** | **258** | **95** | **164** | **95** | **39** |
+| [The Words We Carry](https://nseducation.github.io/storygames/words-we-carry/) | 5 | 292 | 75 | 40 | 60 | 20 | 4 |
+| [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/) | 4 | 454 | 89 | 32 | 25 | 24 | 18 |
+| [The Milling Table](https://nseducation.github.io/storygames/milling-table/) | 3 | 117 | 20 | 24 | 33 | 15 | 2 |
+| [What the Box Remembers](https://nseducation.github.io/storygames/what-the-box-remembers/) | 3 | 145 | 48 | 24 | 20 | 24 | 9 |
+| [World War One](https://nseducation.github.io/storygames/world-war-one/) | 4 | 200 | 26 | 32 | 26 | 12 | 6 |
+| **Total** | **19** | **1,208** | **258** | **152** | **164** | **95** | **39** |
 
-Each character has five optional quests across their story branches. Most have four object walks and one perspective quest. Angus has three object walks and two perspective quests. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
+Each character has eight optional quests across their story branches. Most have seven object walks and one perspective quest. Angus has six object walks and two perspective quests. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
 
 ## My Journey
 
@@ -31,11 +31,51 @@ The local bookmark keeps a list of references for each visited page. Undo remove
 
 As before, the game keeps a bookmark after leaving the opening page and retires it on reaching an ending. Review the journey before leaving an ending or restarting. Without browser storage, the reference lasts for the current page session.
 
+## Eight quests per character
+
+[Find a quest by character and passage](#storyline-links) · [Browse the pictures](quest-art.html) · [Checks](#eight-quests-per-character-checks)
+
+Each of the 19 storylines gained three optional walks. All eight quests are reachable. In 15 storylines one route can reach all eight. Anne, Muin in 1755 and Émile can reach up to seven on one route. Mary can reach up to six. Replay those four stories and choose different paths to see the remaining scenes. Students can leave a quest at any time and return to the same story choices.
+
+| Game | Walks added | Quests | One nearby area | Two nearby areas | Conversations | Questions from earlier choices |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| The Words We Carry | 15 | 40 | 9 | 31 | 85 | 14 |
+| The Day the Soldiers Came | 12 | 32 | 10 | 22 | 67 | 12 |
+| The Milling Table | 9 | 24 | 3 | 21 | 52 | 9 |
+| What the Box Remembers | 9 | 24 | 3 | 21 | 53 | 9 |
+| World War One | 12 | 32 | 4 | 28 | 68 | 11 |
+| **Total** | **57** | **152** | **29** | **123** | **325** | **55** |
+
+The 132 object walks and 20 perspective quests have 456 stops. Every quest has a nearby place to visit with **4**. In 123 scenes, **7** opens a second route. The 275 visits offer 550 extra observations. Use **1** or **2** to look around and **3** to return.
+
+- **Earlier choices.** At 20 meetings across the 19 storylines, an earlier choice can unlock a new topic and follow-up. Try Kirsty’s first choice in *The Milling Table*, then talk to Annie at passage 8. Look for **Remember** and **From your choice**. Starting again or undoing a choice can change which question appears. The original story choices and endings stay the same.
+- **Returning to a conversation.** People can turn and greet the player. Visit the same person again to pick up an unfinished question. Across the 325 encounters, two topics per person with a follow-up each give 1,300 replies, plus the 55 choice-dependent exchanges. The game keeps track of questions locally with the journey.
+- **Studying objects.** At a stop, try **Study object**, **Open letter** or the action named for the object. The 113 newer walks have 339 objects to turn and examine from above. The original 39 scenes offer **Compare clues**. Students can compare observations in text view too. Notes on letters and papers interpret the story.
+- **Light and weather.** Try morning, midday, sunset or night, then select **Story light** to restore the scene. The season and story time stay the same. Clouds, rain, mist or snow appear where the scene calls for them. Reduced motion keeps the weather still.
+
+### Maps and photos
+
+Use **Map & photo** in a story. Each game has five places to explore. Choose **Compare pictures**, check both dates and ask what the photograph can tell us about the illustration. The subjects and dates differ. For example, the photograph at Hortonville records a commemoration in 1924, long after the 1755 events in Anne’s story.
+
+| Game | Archive photograph and source | Game illustration |
+| --- | --- | --- |
+| The Words We Carry | [Looking north from Halifax · Around 1900](https://commons.wikimedia.org/wiki/File:Halifax,_Nova_Scotia,_looking_north_from_a_grain_elevator_towards_Acadia_Sugar_Refinery,_ca._1900.jpg) | [Lizzie at Kepe’kek · Summer 1916](quest-art.html#marketWalk9) |
+| The Day the Soldiers Came | [At the Deportation Cross · 19 August 1924](https://commons.wikimedia.org/wiki/File:Croix_Grand-Pr%C3%A9_1924.jpg) | [Anne at the Grand-Pré shore · 1755](quest-art.html#shore) |
+| The Milling Table | [At the Pictou wharf · Around 1912](https://commons.wikimedia.org/wiki/File:PictouCa1912Postcard.jpg) | [Kirsty at Piktuk · Winter 1773](quest-art.html#winter) |
+| What the Box Remembers | [A Company, No. 2 Construction Battalion · 1916](https://commons.wikimedia.org/wiki/File:No._2_Construction_Battalion.jpg) | [Isaac at the Truro training camp · Autumn 1916](quest-art.html#officeWalk211) |
+| World War One | [A model northwest of Lens · September 1918](https://commons.wikimedia.org/wiki/File:Model_reproduction_of_German_lines.jpg) | [Rehearsal behind Vimy Ridge · March 1917](quest-art.html#hall1914Walk28) |
+
+### Suggestions and updates
+
+The home page has a [What’s new section](../index.html#whats-new). **Make a suggestion** is available on the home page, the teacher guide, the quest preview, the five main games and the 19 adventure prototypes. The form shows the current scene. It asks for a topic and a comment and reminds students to omit names and contact details. Opening the form sends nothing.
+
+The [private teacher inbox](https://storygames-suggestions.artfulmonkey64.chatgpt.site/teacher) can group suggestions by topic, track follow-up and download a CSV for a spreadsheet. The [spreadsheet viewer](../teachers/suggestions/) can review downloaded copies locally. The [student form](https://storygames-form.artfulmonkey64.chatgpt.site) only submits comments. It has no database or access to replies. Keep the Sites inbox and exported responses private. Publish only a summary of changes on the home page. Leave names, individual comments and classroom records out of the repository.
+
 ## Five quests per character
 
-Each of the 19 characters has five quests across the branches of their story. The [gallery](quest-art.html) shows where to find them. Students may skip a walk or leave partway through. A route through 17 of the stories can reach all five. Anne’s path to the camp and her journey by ship separate. Mary’s time in Port Hood and her overseas service also lead to different scenes. Replay those stories to see all five.
+In the previous release, each of the 19 characters had five quests across the branches of their story. A route through 17 of the stories could reach all five. Anne’s path to the camp and her journey by ship separate. Mary’s time in Port Hood and her overseas service also lead to different scenes. Replay those stories to see all five.
 
-In **Walk freely**, walk onto a gold arrow, tap it or use the named button. **4** goes to a nearby place with another person. **7** takes a second route when shown. Look around with **1** or **2**, then walk to the return point or use **3**. The 172 nearby visits each have two things to examine. These visits leave the three quest clues and the story choices alone. **Text view** includes the observations and conversations.
+In **Walk freely**, walk onto a gold arrow, tap it or use the named button. **4** goes to a nearby place with another person. **7** takes a second route when shown. Look around with **1** or **2**, then walk to the return point or use **3**. The 172 nearby visits in that release each had two things to examine. These visits leave the three quest clues and the story choices alone. **Text view** includes the observations and conversations.
 
 | Game and review | Added | Quests | One nearby area | Two nearby areas | Conversations |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -48,7 +88,7 @@ In **Walk freely**, walk onto a gold arrow, tap it or use the named button. **4*
 
 The 75 object walks and 20 perspective quests have 285 stops. Each new walk adds a person in the main scene and one in the first nearby area. The 112 additional conversations each have two questions with follow-ups. Students can compare the answers with the passage. The conversations and the layouts of the places are imagined. Each game review lists the figures, clothing and settings that need community or historical review.
 
-## Playing the 95 quests
+## Playing the 152 quests
 
 Select **Walk through the scene** in a story passage. Every quest has a question, three people or objects to investigate and a page in the field book. Use the action at one stop to save an observation, then try it at another. At Kinloch, for example, ask about the cost of the voyage and compare that answer with what the family stands to lose. A student may visit the stops in any order, use **Hint** more than once or return to the story at any point.
 
@@ -57,7 +97,7 @@ Select **Walk through the scene** in a story passage. Every quest has a question
 - H gives a hint. B opens the field book. Each page records three actions and whether the student applied their item. These notes stay on the device in a separate save. With storage blocked the notes last for the current page visit.
 - **Text view** uses the same actions. When WebGL is unavailable, a still picture from the scene accompanies the clues. The 20 interviews and evidence activities remain available in the corresponding scenes.
 
-The [art gallery](quest-art.html) shows all 95 scenes and compares the original 39 with their earlier versions. It lists the passage, task and three stops and includes 20 portrait comparisons. Camera position, clothing and buildings are illustrative. Historical and community review remains open.
+The [art gallery](quest-art.html) shows all 152 scenes and compares the original 39 with their earlier versions. It lists the passage, task and three stops and includes 20 portrait comparisons. Camera position, clothing and buildings are illustrative. Historical and community review remains open.
 
 ### Explore nearby
 
@@ -93,7 +133,7 @@ Choose a speech bubble or a name to walk over. With the walking view focused, pr
 
 Each person offers two topics. Choose a question to hear their point of view, then ask a follow-up, change topics or end the conversation. **Ask again** resets the questions. **Escape** closes the exchange. The games’ **Read aloud** control can read the current exchange and questions. The [standalone preview](../quest-preview/index.html) repeats 55 of these conversations in its 20 perspective quests.
 
-The conversations are imagined for discussion. They make no entries in the field book or My Journey. Where the account describes someone alone or silent, the activity asks students to imagine what a conversation might have been like. Check the voices, relationships, clothing and period details with community readers, particularly the recruiting office, the dyke and the pantry.
+The conversations are imagined for discussion. The game remembers which questions the student asked on that route so a conversation can resume. These exchanges do not count toward the three field book stops. Where the account describes someone alone or silent, the activity asks students to imagine what a conversation might have been like. Check the voices, relationships, clothing and period details with community readers, particularly the recruiting office, the dyke and the pantry.
 
 The Milling Table review also covers the redrawn cover, Angus’s passages 215 and 248 and the 2026 epilogue. Please check the board, the loop of wet wool and how the singers hold and pass it.
 
@@ -116,51 +156,51 @@ Counts include each label once per illustration, including labels listed in **Lo
 
 ## Storyline links
 
-The first column opens the character’s story. Select the character, read the passage and use **Walk through the scene** when it appears. Students can also keep reading. Story choices determine which passages they reach. Each number is a passage in that game. The object walk links show the scene in the gallery.
+The first column opens the character’s story. Select the character, read the passage and use **Walk through the scene** when it appears. Students can also keep reading. Story choices determine which passages they reach. Each number is a passage in that game. Follow a quest title to see the scene in the gallery. Passages are listed by number. The order students encounter them depends on the route.
 
 ### The Words We Carry
 
 | Storyline | Opens at | Object walks | Perspective quests |
 | --- | ---: | --- | --- |
-| [Chickadee](https://nseducation.github.io/storygames/words-we-carry/#character=chickadee) | 701  | [701 · When does winter end?](quest-art.html#mapleMoonCamp)<br>[706 · A basket too heavy to lift](quest-art.html#councilWalk706)<br>[727 · Which way with the copper?](quest-art.html#councilWalk727)<br>[742 · A familiar way of paddling](quest-art.html#councilWalk742) | 721 · Listening at the council |
-| [Lizzie](https://nseducation.github.io/storygames/words-we-carry/#character=lizzie) | 1  | [1 · Who could use Lizzie’s help?](quest-art.html#kepekekSummer)<br>[9 · What a move would change](quest-art.html#marketWalk9)<br>[16 · A place at the meeting](quest-art.html#marketWalk16)<br>[21 · Where can a family go?](quest-art.html#marketWalk21) | 7 · The price of a basket |
-| [Frank](https://nseducation.github.io/storygames/words-we-carry/#character=frank) | 900  | [900 · How does Frank earn a living?](quest-art.html#fishersGrantIce)<br>[906 · Six hours of his own](quest-art.html#farmWalk906)<br>[938 · Before the first line](quest-art.html#farmWalk938)<br>[957 · A welcome on the platform](quest-art.html#farmWalk957) | 922 · A language heard differently |
-| [Theresa](https://nseducation.github.io/storygames/words-we-carry/#character=theresa) | 201  | [201 · Who saw it first?](quest-art.html#indianBrookBank)<br>[214 · While the bread cooks](quest-art.html#classroomWalk214)<br>[217 · Forty-one boxes](quest-art.html#classroomWalk217)<br>[223 · A parcel for Mary-Lou](quest-art.html#classroomWalk223) | 220 · Who tells the history? |
-| [Muin](https://nseducation.github.io/storygames/words-we-carry/#character=muin) | 501  | [501 · What does Muin mean?](quest-art.html#dartmouthRink)<br>[505 · The fifth try](quest-art.html#modernWalk505)<br>[510 · A tap after the game](quest-art.html#modernWalk510)<br>[515 · Standing together at Kepe’kek](quest-art.html#modernWalk515) | 513 · An invitation or a responsibility? |
+| [Chickadee](https://nseducation.github.io/storygames/words-we-carry/#character=chickadee) | 701  | [701 · When does winter end?](quest-art.html#mapleMoonCamp)<br>[706 · A basket too heavy to lift](quest-art.html#councilWalk706)<br>[711 · Where the stones lead](quest-art.html#councilWalk711)<br>[718 · A winter load](quest-art.html#councilWalk718)<br>[727 · Which way with the copper?](quest-art.html#councilWalk727)<br>[737 · A hard winter comes early](quest-art.html#councilWalk737)<br>[742 · A familiar way of paddling](quest-art.html#councilWalk742) | [721 · Listening at the council](quest-art.html#council) |
+| [Lizzie](https://nseducation.github.io/storygames/words-we-carry/#character=lizzie) | 1  | [1 · Who could use Lizzie’s help?](quest-art.html#kepekekSummer)<br>[9 · What a move would change](quest-art.html#marketWalk9)<br>[13 · The pail that tipped](quest-art.html#marketWalk13)<br>[16 · A place at the meeting](quest-art.html#marketWalk16)<br>[21 · Where can a family go?](quest-art.html#marketWalk21)<br>[22 · Fourteen in two rooms](quest-art.html#marketWalk22)<br>[41 · What the tin can hold](quest-art.html#marketWalk41) | [7 · The price of a basket](quest-art.html#market) |
+| [Frank](https://nseducation.github.io/storygames/words-we-carry/#character=frank) | 900  | [900 · How does Frank earn a living?](quest-art.html#fishersGrantIce)<br>[906 · Six hours of his own](quest-art.html#farmWalk906)<br>[914 · Two offers at East Sandling](quest-art.html#farmWalk914)<br>[938 · Before the first line](quest-art.html#farmWalk938)<br>[942 · A message for Turtle Grove](quest-art.html#farmWalk942)<br>[957 · A welcome on the platform](quest-art.html#farmWalk957)<br>[959 · Promises in a shop window](quest-art.html#farmWalk959) | [922 · A language heard differently](quest-art.html#farm) |
+| [Theresa](https://nseducation.github.io/storygames/words-we-carry/#character=theresa) | 201  | [201 · Who saw it first?](quest-art.html#indianBrookBank)<br>[207 · A word at the brook](quest-art.html#classroomWalk207)<br>[211 · A slice of the harbour](quest-art.html#classroomWalk211)<br>[214 · While the bread cooks](quest-art.html#classroomWalk214)<br>[217 · Forty-one boxes](quest-art.html#classroomWalk217)<br>[219 · Looking across the same water](quest-art.html#classroomWalk219)<br>[223 · A parcel for Mary-Lou](quest-art.html#classroomWalk223) | [220 · Who tells the history?](quest-art.html#classroom) |
+| [Muin](https://nseducation.github.io/storygames/words-we-carry/#character=muin) | 501  | [501 · What does Muin mean?](quest-art.html#dartmouthRink)<br>[504 · Say it back](quest-art.html#modernWalk504)<br>[505 · The fifth try](quest-art.html#modernWalk505)<br>[508 · After hauling the traps](quest-art.html#modernWalk508)<br>[510 · A tap after the game](quest-art.html#modernWalk510)<br>[512 · The third strip](quest-art.html#modernWalk512)<br>[515 · Standing together at Kepe’kek](quest-art.html#modernWalk515) | [513 · An invitation or a responsibility?](quest-art.html#modern) |
 
 ### The Day the Soldiers Came
 
 | Storyline | Opens at | Object walks | Perspective quests |
 | --- | ---: | --- | --- |
-| [Anne](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=anne) | 1  | [1 · What keeps Anne inside?](quest-art.html#landryHearth)<br>[8 · A bed at the farm](quest-art.html#shoreWalk8)<br>[10 · Bread on the third day](quest-art.html#shoreWalk10)<br>[32 · A welcome in the valley](quest-art.html#shoreWalk32) | 5 · What can Anne know? |
-| [Pierre](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=pierre) | 201  | [204 · What does Pierre notice at high tide?](quest-art.html#minasDyke)<br>[211 · Twenty names before sunset](quest-art.html#harvestWalk211)<br>[230 · Two boats at dusk](quest-art.html#harvestWalk230)<br>[287 · Through the prison gates](quest-art.html#harvestWalk287) | 201 · A notice and a family’s questions |
-| [Muin](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=qalipu) | 501  | [502 · What can Muin see from the trees?](quest-art.html#grandPreLookout)<br>[520 · Where the water ends](quest-art.html#riverWalk520)<br>[522 · Across the snow crust](quest-art.html#riverWalk522)<br>[532 · The spring run](quest-art.html#riverWalk532) | 501 · Two communities, connected histories |
-| [Émile](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=emile) | 701  | [703 · Why keep the snowshoes?](quest-art.html#pubnicoYard)<br>[704 · At the parish hall door](quest-art.html#fishingWalk704)<br>[717 · Christmas leave](quest-art.html#fishingWalk717)<br>[723 · The order in camp](quest-art.html#fishingWalk723) | 701 · What a recruiting poster cannot tell you |
+| [Anne](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=anne) | 1  | [1 · What keeps Anne inside?](quest-art.html#landryHearth)<br>[8 · A bed at the farm](quest-art.html#shoreWalk8)<br>[10 · Bread on the third day](quest-art.html#shoreWalk10)<br>[24 · Small enough for a pocket](quest-art.html#shoreWalk24)<br>[28 · One last look?](quest-art.html#shoreWalk28)<br>[32 · A welcome in the valley](quest-art.html#shoreWalk32)<br>[88 · Lessons on a Sunday](quest-art.html#shoreWalk88) | [5 · What can Anne know?](quest-art.html#shore) |
+| [Pierre](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=pierre) | 201  | [204 · What does Pierre notice at high tide?](quest-art.html#minasDyke)<br>[205 · The quiet veillée](quest-art.html#harvestWalk205)<br>[211 · Twenty names before sunset](quest-art.html#harvestWalk211)<br>[219 · A ship on the mud](quest-art.html#harvestWalk219)<br>[230 · Two boats at dusk](quest-art.html#harvestWalk230)<br>[280 · A spade and a second helping](quest-art.html#harvestWalk280)<br>[287 · Through the prison gates](quest-art.html#harvestWalk287) | [201 · A notice and a family’s questions](quest-art.html#harvest) |
+| [Muin](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=qalipu) | 501  | [502 · What can Muin see from the trees?](quest-art.html#grandPreLookout)<br>[504 · A warning carried upriver](quest-art.html#riverWalk504)<br>[508 · What the searchers noticed](quest-art.html#riverWalk508)<br>[520 · Where the water ends](quest-art.html#riverWalk520)<br>[522 · Across the snow crust](quest-art.html#riverWalk522)<br>[526 · Lace it again](quest-art.html#riverWalk526)<br>[532 · The spring run](quest-art.html#riverWalk532) | [501 · Two communities, connected histories](quest-art.html#river) |
+| [Émile](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=emile) | 701  | [703 · Why keep the snowshoes?](quest-art.html#pubnicoYard)<br>[704 · At the parish hall door](quest-art.html#fishingWalk704)<br>[710 · A step behind](quest-art.html#fishingWalk710)<br>[717 · Christmas leave](quest-art.html#fishingWalk717)<br>[722 · A fisherman on the Metagama](quest-art.html#fishingWalk722)<br>[723 · The order in camp](quest-art.html#fishingWalk723)<br>[770 · Work that goes on at home](quest-art.html#fishingWalk770) | [701 · What a recruiting poster cannot tell you](quest-art.html#fishing) |
 
 ### The Milling Table
 
 | Storyline | Opens at | Object walks | Perspective quests |
 | --- | ---: | --- | --- |
-| [Kirsty](https://nseducation.github.io/storygames/milling-table/#character=kirsty) | 1  | [1 · A week before sailing](quest-art.html#hectorAtLochBroom)<br>[8 · A share for the piper](quest-art.html#winterWalk8)<br>[20 · A list for the land company](quest-art.html#winterWalk20)<br>[32 · Mother asks Kirsty](quest-art.html#winterWalk32) | 24 · Whose doorway? |
-| [Angus](https://nseducation.github.io/storygames/milling-table/#character=angus) | 201  | [205 · What can a family carry?](quest-art.html#kinlochEmbarkation)<br>[215 · Catch the chorus](quest-art.html#schoolhouseWalk215)<br>[220 · What can wait until spring?](quest-art.html#schoolhouseWalk220) | 201 · One island, different stakes / 224 · Whose voice is missing? |
-| [Mary](https://nseducation.github.io/storygames/milling-table/#character=mary) | 501  | [501 · Where can Mary help?](quest-art.html#portHoodKitchen)<br>[514 · News from Vimy Ridge](quest-art.html#wardWalk514)<br>[527 · Back at the kitchen door](quest-art.html#wardWalk527)<br>[532 · A message from Halifax](quest-art.html#wardWalk532) | 522 · Words that make a ward feel like home |
+| [Kirsty](https://nseducation.github.io/storygames/milling-table/#character=kirsty) | 1  | [1 · A week before sailing](quest-art.html#hectorAtLochBroom)<br>[4 · The last boats out](quest-art.html#winterWalk4)<br>[8 · A share for the piper](quest-art.html#winterWalk8)<br>[17 · A view from the rail](quest-art.html#winterWalk17)<br>[20 · A list for the land company](quest-art.html#winterWalk20)<br>[32 · Mother asks Kirsty](quest-art.html#winterWalk32)<br>[50 · Room for another spinner](quest-art.html#winterWalk50) | [24 · Whose doorway?](quest-art.html#winter) |
+| [Angus](https://nseducation.github.io/storygames/milling-table/#character=angus) | 201  | [205 · What can a family carry?](quest-art.html#kinlochEmbarkation)<br>[207 · Someone knows our names](quest-art.html#croftWalk207)<br>[210 · A day for the stump](quest-art.html#croftWalk210)<br>[215 · Catch the chorus](quest-art.html#schoolhouseWalk215)<br>[217 · Two crossings at a wedding](quest-art.html#schoolhouseWalk217)<br>[220 · What can wait until spring?](quest-art.html#schoolhouseWalk220) | [201 · One island, different stakes](quest-art.html#croft)<br>[224 · Whose voice is missing?](quest-art.html#schoolhouse) |
+| [Mary](https://nseducation.github.io/storygames/milling-table/#character=mary) | 501  | [501 · Where can Mary help?](quest-art.html#portHoodKitchen)<br>[505 · A sandwich for the journey](quest-art.html#wardWalk505)<br>[514 · News from Vimy Ridge](quest-art.html#wardWalk514)<br>[519 · Boots at the ward door](quest-art.html#wardWalk519)<br>[527 · Back at the kitchen door](quest-art.html#wardWalk527)<br>[532 · A message from Halifax](quest-art.html#wardWalk532)<br>[534 · A quilt for Halifax](quest-art.html#wardWalk534) | [522 · Words that make a ward feel like home](quest-art.html#ward) |
 
 ### What the Box Remembers
 
 | Storyline | Opens at | Object walks | Perspective quests |
 | --- | ---: | --- | --- |
-| [Sam](https://nseducation.github.io/storygames/what-the-box-remembers/#character=sam) | 1  | [1 · Who gets to leave?](quest-art.html#frauncesRegister)<br>[6 · A roof of spruce](quest-art.html#meetinghouseWalk6)<br>[18 · Between the rocks](quest-art.html#meetinghouseWalk18)<br>[29 · Work that carried us through](quest-art.html#meetinghouseWalk29) | 34 · A promise and a choice |
-| [Isaac](https://nseducation.github.io/storygames/what-the-box-remembers/#character=isaac) | 201  | [205 · On the dock or on deck?](quest-art.html#halifaxCargoDock)<br>[211 · After drill](quest-art.html#officeWalk211)<br>[217 · From tree to railway](quest-art.html#officeWalk217)<br>[230 · The wharf again](quest-art.html#officeWalk230) | 201 · Who gets to serve? |
-| [Ruth](https://nseducation.github.io/storygames/what-the-box-remembers/#character=ruth) | 501  | [501 · Morning at the Basin](quest-art.html#basinFishingRocks)<br>[505 · After the singing](quest-art.html#hallWalk505)<br>[513 · The next desk](quest-art.html#hallWalk513)<br>[520 · The click of the lid](quest-art.html#hallWalk520) | 509 · A community and a city plan |
+| [Sam](https://nseducation.github.io/storygames/what-the-box-remembers/#character=sam) | 1  | [1 · Who gets to leave?](quest-art.html#frauncesRegister)<br>[4 · A few lines on the ground](quest-art.html#meetinghouseWalk4)<br>[6 · A roof of spruce](quest-art.html#meetinghouseWalk6)<br>[8 · Two boats on the same beach](quest-art.html#meetinghouseWalk8)<br>[18 · Between the rocks](quest-art.html#meetinghouseWalk18)<br>[27 · One winter, seven years](quest-art.html#meetinghouseWalk27)<br>[29 · Work that carried us through](quest-art.html#meetinghouseWalk29) | [34 · A promise and a choice](quest-art.html#meetinghouse) |
+| [Isaac](https://nseducation.github.io/storygames/what-the-box-remembers/#character=isaac) | 201  | [205 · On the dock or on deck?](quest-art.html#halifaxCargoDock)<br>[207 · Names at the door](quest-art.html#officeWalk207)<br>[211 · After drill](quest-art.html#officeWalk211)<br>[215 · From the other side of the rail](quest-art.html#officeWalk215)<br>[217 · From tree to railway](quest-art.html#officeWalk217)<br>[221 · A page of one’s own](quest-art.html#officeWalk221)<br>[230 · The wharf again](quest-art.html#officeWalk230) | [201 · Who gets to serve?](quest-art.html#office) |
+| [Ruth](https://nseducation.github.io/storygames/what-the-box-remembers/#character=ruth) | 501  | [501 · Morning at the Basin](quest-art.html#basinFishingRocks)<br>[505 · After the singing](quest-art.html#hallWalk505)<br>[508 · The evening after the move](quest-art.html#hallWalk508)<br>[513 · The next desk](quest-art.html#hallWalk513)<br>[517 · What the papers leave out](quest-art.html#hallWalk517)<br>[519 · Four mackerel in one morning](quest-art.html#hallWalk519)<br>[520 · The click of the lid](quest-art.html#hallWalk520) | [509 · A community and a city plan](quest-art.html#hall) |
 
 ### World War One
 
 | Storyline | Opens at | Object walks | Perspective quests |
 | --- | ---: | --- | --- |
-| [Vimy Ridge](https://nseducation.github.io/storygames/world-war-one/#character=vimy) | 1  | [1 · At the end of the row](quest-art.html#middletonOrchard)<br>[9 · After the morning drill](quest-art.html#hall1914Walk9)<br>[28 · A ridge drawn on a field](quest-art.html#hall1914Walk28)<br>[48 · After the roll call](quest-art.html#hall1914Walk48) | 3 · What persuades someone? |
-| [The Somme](https://nseducation.github.io/storygames/world-war-one/#character=somme) | 201  | [201 · News in the street](quest-art.html#springhillStreet)<br>[212 · The last harbour lights](quest-art.html#office1915Walk212)<br>[226 · Christmas at the farm](quest-art.html#office1915Walk226)<br>[231 · On the road past Albert](quest-art.html#office1915Walk231) | 205 · Different reasons to join |
-| [The Nursing Sister](https://nseducation.github.io/storygames/world-war-one/#character=nurse) | 301  | [301 · A notice at the hospital](quest-art.html#wardHalifax)<br>[307 · Forty arrivals](quest-art.html#ward1917Walk307)<br>[320 · Three papers on the desk](quest-art.html#ward1917Walk320)<br>[336 · What travels home?](quest-art.html#ward1917Walk336) | 313 · Care and uncertainty |
-| [The Home Front](https://nseducation.github.io/storygames/world-war-one/#character=home) | 401  | [401 · A house by the tracks](quest-art.html#truroRailHouse)<br>[414 · A pay envelope in winter](quest-art.html#kitchenWalk414)<br>[420 · A lawn or a garden?](quest-art.html#kitchenWalk420)<br>[439 · Two places at the table](quest-art.html#kitchenWalk439) | 407 · Work, money and judgement |
+| [Vimy Ridge](https://nseducation.github.io/storygames/world-war-one/#character=vimy) | 1  | [1 · At the end of the row](quest-art.html#middletonOrchard)<br>[9 · After the morning drill](quest-art.html#hall1914Walk9)<br>[13 · A name in the crowd](quest-art.html#hall1914Walk13)<br>[21 · Inside your tunic](quest-art.html#hall1914Walk21)<br>[28 · A ridge drawn on a field](quest-art.html#hall1914Walk28)<br>[34 · After the music](quest-art.html#hall1914Walk34)<br>[48 · After the roll call](quest-art.html#hall1914Walk48) | [3 · What persuades someone?](quest-art.html#hall1914) |
+| [The Somme](https://nseducation.github.io/storygames/world-war-one/#character=somme) | 201  | [201 · News in the street](quest-art.html#springhillStreet)<br>[212 · The last harbour lights](quest-art.html#office1915Walk212)<br>[215 · A rumble across the water](quest-art.html#office1915Walk215)<br>[220 · A trench above ground](quest-art.html#office1915Walk220)<br>[226 · Christmas at the farm](quest-art.html#office1915Walk226)<br>[231 · On the road past Albert](quest-art.html#office1915Walk231)<br>[246 · When a name goes unanswered](quest-art.html#office1915Walk246) | [205 · Different reasons to join](quest-art.html#office1915) |
+| [The Nursing Sister](https://nseducation.github.io/storygames/world-war-one/#character=nurse) | 301  | [301 · A notice at the hospital](quest-art.html#wardHalifax)<br>[304 · Your third day at sea](quest-art.html#ward1917Walk304)<br>[307 · Forty arrivals](quest-art.html#ward1917Walk307)<br>[310 · Between the siding and the ward](quest-art.html#ward1917Walk310)<br>[316 · Forty pieces of cake](quest-art.html#ward1917Walk316)<br>[320 · Three papers on the desk](quest-art.html#ward1917Walk320)<br>[336 · What travels home?](quest-art.html#ward1917Walk336) | [313 · Care and uncertainty](quest-art.html#ward1917) |
+| [The Home Front](https://nseducation.github.io/storygames/world-war-one/#character=home) | 401  | [401 · A house by the tracks](quest-art.html#truroRailHouse)<br>[410 · A Sunday pass](quest-art.html#kitchenWalk410)<br>[414 · A pay envelope in winter](quest-art.html#kitchenWalk414)<br>[420 · A lawn or a garden?](quest-art.html#kitchenWalk420)<br>[424 · When the bobbins shook](quest-art.html#kitchenWalk424)<br>[437 · A place on the next shift](quest-art.html#kitchenWalk437)<br>[439 · Two places at the table](quest-art.html#kitchenWalk439) | [407 · Work, money and judgement](quest-art.html#kitchen) |
 
 Present-day Muin uses the key `muin` in The Words We Carry. Muin in 1755 uses `qalipu` in The Day the Soldiers Came. In Sam’s walk at the tavern students move as Sam. Hannah gives the interview in passage 34. Always record the game with the passage number.
 
@@ -184,6 +224,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 19 | Published [19 opening illustrations](#opening-illustrations) and the [comparison gallery](https://nseducation.github.io/storygames/docs/opening-art.html). |
 | Dec 19 | Updated the [publishing instructions](../AGENTS.md#preview-and-publishing) to include publication and live checks in each requested update unless Mark asks to hold it. |
 | Dec 19 | Added [five quests per character](#five-quests-per-character) across all five stories, including 56 new walks, 112 new conversations and 172 nearby visits in all. Updated the [gallery](quest-art.html), teacher counts and browser checks in [#86](https://github.com/NSEducation/storygames/pull/86). |
+| Dec 19 | Expanded to [eight quests per character](#eight-quests-per-character) and added choice-dependent conversations, object study, weather and light, maps, archive photographs, suggestions and What’s new. [#87](https://github.com/NSEducation/storygames/pull/87), [#88](https://github.com/NSEducation/storygames/pull/88), [#89](https://github.com/NSEducation/storygames/pull/89), [#90](https://github.com/NSEducation/storygames/pull/90), [#91](https://github.com/NSEducation/storygames/pull/91), [#92](https://github.com/NSEducation/storygames/pull/92) |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
@@ -234,6 +275,15 @@ A modern field recording illustrates a sound. Its use does not establish the his
 
 ## Release checks
 
+### Eight quests per character checks
+
+- [Story audit](../review-tests/audit.py) compared the games with [dcbb1e0](https://github.com/NSEducation/storygames/tree/dcbb1e0). Original story tables and save keys matched. [Route checks](../review-tests/walk_routes.py) reached all 152 quests from the correct openings on paths to endings.
+- [Walking checks](../review-tests/five_walks.py) covered all 152 text views and the 57 new walks in 3D at 1366 × 768 and 390 × 844 in Chromium. The 3D tests used a smaller drawing buffer. They covered 103 nearby visits, task completion, field book entries and the return to reading.
+- Checked the 55 questions from earlier choices and their follow-ups in text view. Used actual story choices to reach each of the 20 meetings and sampled one in 3D per game. Checked object rotation, overhead views, return focus and the text alternative in all five games at both sizes.
+- [Suggestion checks](../review-tests/suggestions.py) opened the form on all 27 pages at both sizes, including the main games’ quest text and endings. Used sample comments to check duplicate handling, filtering, review status and CSV export and reimport.
+- Checked the student form on the live site with one labelled delivery test. The public form returned only a receipt. The test reached the separate owner-only inbox. Anonymous access and the delivery service were both denied access to response rows. The owner’s personal sign-in was not exercised.
+- Check the imagined conversations, gestures, period objects, lighting, maps and use of archive images with historians and community readers. Test on real school devices, with screen readers and in the Google Sites embed. Confirm the school’s rules for collecting, keeping and deleting comments before classroom use.
+
 ### Five quests per character checks
 
 - [Route checks](../review-tests/walk_routes.py) traced choices from each character’s opening to endings and checked the five passage numbers against that character’s quests. Anne and Mary can reach up to four in one run. Every quest has a route from the correct opening.
@@ -251,7 +301,7 @@ A modern field recording illustrates a sound. Its use does not establish the his
 
 ### Conversation checks
 
-- The [conversation checks](../review-tests/conversations.py) now visit all 95 walks in Chromium. They open each conversation, compare all four replies with the written lines, repeat the questions, close the conversation and return to the story. They check the clue total, field book, local save entries and story route.
+- The [conversation checks](../review-tests/conversations.py) now visit all 152 walks in Chromium. They open each conversation, compare all four replies with the written lines, repeat the questions, close the conversation and return to the story. They check the clue total, field book, local save entries and story route.
 - Run `python3 review-tests/conversations.py` for keyboard play at 1366 × 768. Repeat with `--touch` for simulated touch at 390 × 844, `--text` for blocked 3D and `--preview` for the 20 standalone quests. Add `--pictures DIR` to save the conversation portraits for inspection. The five games and the preview can be reviewed separately. The complete test uses all six revised pages.
 - Local checks covered 99 conversations and 396 replies with keyboard, touch and 3D disabled in separate passes. Rechecked the lakeshore after fixing the cousin’s hair and the recruiting office after adding a camera for seated bystanders. The 20 preview walks passed with a keyboard and with 3D disabled.
 - Checked an opening, map and adventure per game at both sizes. Checked all four milling illustrations at both sizes, including reduced motion and the enlarged pictures in Angus’s story. Compared story passages, original quests, tasks, storage key names and embedded recordings against 21c1e6e. They matched.

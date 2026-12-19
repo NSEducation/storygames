@@ -185,7 +185,7 @@ def main():
                     assert before == page.evaluate('JSON.stringify([current,trail])')
                     assert not errors, errors
                     total += 1
-            assert args.game or total == 95
+            assert args.game or total == 152
         browser.close()
         server.shutdown()
 

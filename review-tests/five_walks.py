@@ -1,14 +1,17 @@
-"""Check all five walks per character in Chromium, offline.
+"""Check all eight walks per character in Chromium, offline.
 
 Run with no arguments for the full desktop set, or try
 python3 review-tests/five_walks.py --game milling-table --phone
 Phone mode checks the mobile layout with DOM clicks. Use --full-size for the
 original supersampled WebGL buffer instead of the faster 160 × 90 render.
+For a quicker pass, --since dcbb1e0 checks every text fallback and runs the
+3D checks on just the newly added walks, plus a held-key crossing.
 """
 from argparse import ArgumentParser
 import os
 from pathlib import Path
 import shutil
+import subprocess
 from time import monotonic
 from urllib.parse import unquote, urlsplit
 
@@ -78,7 +81,7 @@ INVENTORY = """()=>{
     throw Error('Two walks share a passage');
   for(const [key,hero] of Object.entries(HEROES)) {
     const pages=ids.filter(id=>heroOf(id)===hero);
-    if(pages.length!==5)throw Error(key+' expected five walks, got '+pages);
+    if(pages.length!==8)throw Error(key+' expected eight walks, got '+pages);
   }
   const added=ids.find(id=>WALK_LANDSCAPES[all[id].setting]?.land);
   if(!added)throw Error('No new walk available for held-key test');
@@ -233,29 +236,47 @@ def held_key(page, passage):
     print('Held ArrowLeft', passage, kind, flush=True)
 
 
+def previous_walks(game, revision):
+    """Read the two quest tables from an earlier local checkout revision."""
+    from walk_routes import table
+    page = subprocess.check_output(
+        ['git', 'show', '--end-of-options', f'{revision}:{game}/index.html'],
+        cwd=ROOT, encoding='utf-8')
+    return set(table(page, 'STORY_WALKS')) | set(table(page, 'PERSPECTIVE_QUESTS'))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--game', action='append', choices=GAMES)
     parser.add_argument('--phone', action='store_true')
     parser.add_argument('--full-size', action='store_true')
-    parser.add_argument('--entry-only', action='store_true', help='Only check the held-key crossing for each game')
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument('--entry-only', action='store_true', help='Only check the held-key crossing for each game')
+    subset.add_argument('--since', metavar='REV', help='Check all text views and the 3D walks added since REV')
     args = parser.parse_args()
     since = monotonic()
-    total = nearby = 0
+    total = nearby = text_total = 0
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROME_PATH') or shutil.which('chromium'),
             args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'])
         for game in args.game or GAMES:
             errors = []
+            previous = previous_walks(game, args.since) if args.since else set()
             for text in ((False,) if args.entry_only else (True, False)):
                 page = offline_page(browser, game, args.phone, errors, text, args.full_size)
                 walks = page.evaluate(INVENTORY)
                 mode = 'text' if text else '3D'
                 print(game, mode, flush=True)
-                for passage in ([] if args.entry_only else walks['ids']):
+                missing = previous.difference(walks['ids'])
+                if missing:
+                    raise RuntimeError(f'{game} missing previous quest passages: {sorted(missing)}')
+                ids = [i for i in walks['ids'] if text or i not in previous]
+                for passage in ([] if args.entry_only else ids):
                     try:
                         n = page.evaluate(EXERCISE, dict(id=passage, text=text))
-                        if not text:
+                        if text:
+                            text_total += 1
+                        else:
                             total += 1
                             nearby += n
                             if total % 5 == 0:
@@ -265,18 +286,20 @@ def main():
                     except Exception as exc:
                         raise RuntimeError(f'{game} {passage} {mode} {errors}') from exc
                 if not text and (args.entry_only or game == (args.game or GAMES)[0]):
-                    held_key(page, walks['added'])
+                    held_key(page, ids[0] if args.since and ids else walks['added'])
                 page.close()
                 if errors:
                     raise RuntimeError(errors)
                 if not args.entry_only:
-                    print('OK', len(walks['ids']), 'walks', round(monotonic()-since, 1), 's elapsed', flush=True)
+                    print('OK', len(ids), 'walks', round(monotonic()-since, 1), 's elapsed', flush=True)
         browser.close()
     if args.entry_only:
         return
-    if not args.game and total != 95:
-        raise RuntimeError(f'Expected 95 walks, got {total}')
-    print('Phone' if args.phone else 'Desktop', total, 'walks,', nearby, 'detours, 3D and text passed')
+    if not args.game and text_total != 152:
+        raise RuntimeError(f'Expected 152 text views, got {text_total}')
+    if not total or (not args.since and total != text_total):
+        raise RuntimeError(f'Unexpected 3D coverage: {total} walks for {text_total} text views')
+    print('Phone' if args.phone else 'Desktop', total, '3D walks,', nearby, 'detours,', text_total, 'text views passed')
 
 
 if __name__ == '__main__':

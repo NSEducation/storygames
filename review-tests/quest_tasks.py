@@ -1,4 +1,4 @@
-"""Open the 95 passages directly, then complete tasks using the student controls."""
+"""Open the 152 passages directly, then complete tasks using the student controls."""
 import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -261,7 +261,7 @@ def main():
                     print('OK',count,task[0],'touch' if touch else 'keys',flush=True)
                 p.close()
             if not args.game:
-                assert count == 95
+                assert count == 152
         br.close()
         server.shutdown()
 
