@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 27 | 527–727 |
-| Hands-on time | 30–50 hours | 108 minutes | 31 h 48 min to 51 h 48 min |
+| Prompts or tasks | 500–700 | 28 | 528–728 |
+| Hands-on time | 30–50 hours | 112 minutes | 31 h 52 min to 51 h 52 min |
 | Active days | 29 | 0 new dates | 29 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 21 min to 52 h 15 min**. December 19 already counts as an active day.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 24 min to 52 h 20 min**. December 19 already counts as an active day.
 
 ## Work since the baseline
 
@@ -32,6 +32,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-19 | Codex | 1 | 4 estimated | Recorded the West Pubnico walking view as a reference alongside Lantern Reach and checked how the two progress counts work. | [#128](https://github.com/NSEducation/storygames/pull/128) |
 | 2026-12-19 | Codex | 1 | 4 estimated | Integrated movement, individual builds and the West Pubnico reference into the continuing graphics review. | [#128](https://github.com/NSEducation/storygames/pull/128) |
 | 2026-12-19 | Codex | 1 | 4 estimated | Rebuilt Émile’s next walk with Mémère and Odile, illustrated the net-mending scene and added a direct link for comparison with Lantern Reach. | [#129](https://github.com/NSEducation/storygames/pull/129) |
+| 2026-12-19 | Codex | 1 | 4 estimated | Compared the earlier and current quest controls in Émile’s yard at phone and Chromebook sizes. | [#130](https://github.com/NSEducation/storygames/pull/130) |
 
 ## Starting point
 
