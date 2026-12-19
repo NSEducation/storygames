@@ -1,7 +1,9 @@
 """Rebuild the illustrated quest views from their original WebGL scenes.
-Run with Python Playwright and Chromium. Nothing leaves the browser.
+Refresh the game stills, full gallery pictures and quest-preview thumbnails
+together. Run with Python Playwright and Chromium. All rendering is offline.
 """
 import ast
+import base64
 import json
 import argparse
 import os
@@ -20,8 +22,14 @@ RENDER = """q => {
     if (!world) throw new Error('WebGL is required to render the plates');
     const copy = document.createElement('canvas');
     const context = copy.getContext('2d');
+    // On object walks start on the opposite side from the nearest speaker,
+    // using the same position and camera as the walkthrough.
+    const player=q.objectWalk ? {
+        x:WALK_PEOPLE[q.setting].main[0].at[0]<0?56:-56, z:110, yaw:.26,
+        phase:0, moving:false, follow:false, orbit:0, pins:false,
+        objects:[], projected:[], inspect:null, ambient:null
+    } : null;
     function capture(portrait) {
-        world.paint(portrait ? 1 : 0);
         copy.width = portrait ? 144 : 640;
         copy.height = portrait ? 144 : 360;
         const width = portrait ? scene.height : scene.width;
@@ -29,10 +37,14 @@ RENDER = """q => {
         context.drawImage(scene, (scene.width-width)/2, 0, width, scene.height, 0, 0, copy.width, copy.height);
         if (!context.getImageData(0,0,copy.width,copy.height).data.some((v,i)=>i%4!==3 && v>60))
             throw new Error('Blank rendering: '+q.setting);
-        return copy.toDataURL('image/webp', portrait ? .90 : .84);
+        return copy.toDataURL('image/webp', portrait ? .92 : .87);
     }
     try {
-        return [capture(false), capture(true)];
+        world.paint(0,0,player);
+        const view=capture(false);
+        if(player)return [view,null,null];
+        world.paint(1,0);
+        return [view,capture(true),capture(false)];
     } finally {
         world.dispose();
         scene.getContext('webgl').getExtension('WEBGL_lose_context')?.loseContext();
@@ -43,7 +55,13 @@ RENDER = """q => {
 def replace_table(source, prefix, data):
     start = source.index(prefix) + len(prefix)
     _, size = json.JSONDecoder().raw_decode(source[start:])
-    return source[:start] + json.dumps(data, separators=(',', ':')) + source[start+size:]
+    # Preserve the line breaks and order of the existing in-page image tables.
+    def update(match):
+        return match[1] + json.dumps(data[match[2]])
+    rewritten, count = re.subn(r'("([^"]+)":\s*)"data:image/webp;base64,[^"]+"',
+                               update, source[start:start+size])
+    assert count == len(data) and json.loads(rewritten) == data
+    return source[:start] + rewritten + source[start+size:]
 
 
 def main():
@@ -55,7 +73,7 @@ def main():
     books, _ = json.JSONDecoder().raw_decode(source.split('const games=')[1])
     folders = ast.literal_eval(re.search('const folders=(.*?);', source)[1])
     assert len(books) == len(folders)
-    portraits, views, updates = {}, {}, {}
+    portraits, views, updates, plates = {}, {}, {}, {}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
             executable_path=os.environ.get('CHROME_PATH') or shutil.which('chromium'),
@@ -86,14 +104,16 @@ def main():
                     local[key] = previous[key]
                     continue
                 assert key not in views
-                views[key], portraits[key] = page.evaluate(RENDER, quest)
+                views[key], portraits[key], plates['talk-'+key] = page.evaluate(RENDER, quest)
+                plates[key] = views[key]
                 local[key] = views[key]
                 print(name, key, len(views[key]))
             for walk in walks.values():
                 key = walk['setting']
                 role = table[walk['from']]
                 profile = {**role['profile'], 'likeness': role['setting'], **walk.get('profile', {})}
-                local[key], _ = page.evaluate(RENDER, dict(setting=key,profile=profile))
+                local[key], _, _ = page.evaluate(RENDER, dict(setting=key, profile=profile, objectWalk=True))
+                plates[key] = local[key]
                 print(name, key, len(local[key]))
             updates[path] = replace_table(html, 'const stillviews=', local)
         browser.close()
@@ -102,6 +122,8 @@ def main():
             previous, _ = json.JSONDecoder().raw_decode(source.split(prefix)[1])
             source = replace_table(source, prefix, {**previous, **table})
         updates[PREVIEW] = source
+    for key, image in plates.items():
+        (ROOT / 'docs' / 'plates' / (key+'.webp')).write_bytes(base64.b64decode(image.split(',', 1)[1]))
     for path, html in updates.items():
         path.write_text(html, encoding='utf-8')
 
