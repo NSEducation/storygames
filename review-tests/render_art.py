@@ -71,6 +71,30 @@ def replace_table(source, prefix, data):
     return source[:start] + rewritten + source[start+size:]
 
 
+def pubnico_plates(page, html):
+    """Use the actual interview art for the thumbnail and the review gallery."""
+    start = html.index('function pubnicoPictures(')
+    page.add_script_tag(content=html[start:html.index('function perspectiveQuest(', start)])
+    return page.evaluate("""async () => {
+        const scene = document.createElement('canvas');
+        scene.width = 1672;
+        scene.height = 941;
+        await pubnicoPictures()(scene, 'emile');
+        if (!scene.dataset.shown) throw Error('Missing interview artwork');
+        const small = document.createElement('canvas');
+        const ctx = small.getContext('2d');
+        function copy(badge) {
+            small.width = badge ? 144 : 640;
+            small.height = badge ? 144 : 360;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(scene, badge ? 628 : 0, 0, badge ? scene.height : scene.width,
+                          scene.height, 0, 0, small.width, small.height);
+            return small.toDataURL('image/webp', .92);
+        }
+        return [copy(true), copy(false)];
+    }""")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--walks-only', action='store_true')
@@ -99,6 +123,8 @@ def main():
             for key in ('WALK_LANDSCAPES', 'FIELD_TASKS', 'WALK_PEOPLE'):
                 data[key], _ = json.JSONDecoder().raw_decode(html.split('const ' + key + ' = ')[1])
             page.evaluate('data => {Object.assign(window, data)}', data)
+            if 'function pubnicoImages(' in html:
+                page.add_script_tag(content=html[html.index('function pubnicoImages('):html.index('function pubnico(')])
             start = html.index('function pqWorld(')
             end = html.index('\n}', html.index('}catch(e){dispose();throw e;}', start))+2
             page.add_script_tag(content=html[start:end])
@@ -111,11 +137,12 @@ def main():
                     local[key] = previous[key]
                     continue
                 assert key not in views
-                views[key], portraits[key], plates['talk-'+key] = page.evaluate(RENDER, quest)
-                # Passage 701 opens on a separate WebGL 2 scene. Its cover
-                # comes from pubnico.py. The walker still supplies the interview.
-                if key == 'fishing' and 'function pubnico(' in html:
+                if key == 'fishing' and 'function pubnicoPictures(' in html:
+                    # The first-person cover is captured by pubnico.py.
                     views[key] = previous[key]
+                    portraits[key], plates['talk-'+key] = pubnico_plates(page, html)
+                else:
+                    views[key], portraits[key], plates['talk-'+key] = page.evaluate(RENDER, quest)
                 plates[key] = views[key]
                 local[key] = views[key]
                 print(name, key, len(views[key]))

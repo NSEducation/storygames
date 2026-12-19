@@ -100,7 +100,19 @@ def scene(page, passage):
 def exercise(page, passage, original, phone):
     art = scene(page, passage)
     assert art.get_attribute('aria-label'), 'no illustration description'
-    assert art.evaluate("s=>!/(NaN|undefined)/.test(s.outerHTML)"), 'invalid SVG values'
+    # Arbitrary base64 bytes can spell "NaN". Validate decoded illustrations
+    # separately and keep checking the actual SVG, including image geometry.
+    assert art.evaluate("""async s=>{
+      const copy = s.cloneNode(true);
+      for(const layer of copy.querySelectorAll('image[href^="data:image/"]')){
+        const img = new Image();
+        img.src = layer.getAttribute('href');
+        await img.decode();
+        if(!img.naturalWidth || !img.naturalHeight) return false;
+        layer.removeAttribute('href');
+      }
+      return !/(NaN|undefined)/.test(copy.outerHTML);
+    }"""), 'invalid SVG values or illustration'
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), 'page overflow'
     all_tips = art.evaluate(TIPS)
     missing = set(original) - set(all_tips)
