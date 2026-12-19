@@ -26,7 +26,9 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 **December 19, 2026** · [Why keep the snowshoes?, #129](https://github.com/NSEducation/storygames/pull/129) · [High](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=703) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=703) · [Phone](review-pictures/pubnico/yard-phone.jpg)
 
-Watch Mémère draw the needle through the mesh. Choose **Watch her hands** and **Pull the twine**, then follow a knot with **Fishing net** and **Trace the strand**. Drag to turn the camera. Compare the sun on the water, the breeze, the schooner and the shadows with [Lantern Reach](https://nseducation.github.io/storygames/lantern-reach/?graphics=high). Choose **Walk the yard** to collect evidence, talk or change rooms.
+[Try the point-and-click controls in 703](../day-the-soldiers-came/?graphics=high&view=yard#quest=703) · [Review #131](https://github.com/NSEducation/storygames/pull/131) · [Phone](review-pictures/pubnico/toolbar-390.jpg) · [Chromebook size](review-pictures/pubnico/toolbar-1366.jpg)
+
+Choose **Look** and tap Mémère to see her face. Choose **Talk** to ask a question. Open **More** and choose **Watch her hands**. Try **Pull the twine**, then **More**, **Fishing net** and **Trace the strand**. Drag to turn the camera. Compare the sun on the water, the breeze, the schooner and the shadows with [Lantern Reach](https://nseducation.github.io/storygames/lantern-reach/?graphics=high). Choose **Walk** to return to the yard and **Hand** to try an action.
 
 | View | Earlier | New |
 |---|---|---|
