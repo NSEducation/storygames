@@ -155,7 +155,9 @@ def run(browser, args, slug):
             # Face, eyes, hair, cap, torso, articulated arms and legs.
             assert all(str(key) in mesh['joints'] for key in
                        [306, 312, 323, 334, 400, 500, 600, 700, 800, 900, 1000, 1100]), (tag, mesh)
-            assert mesh['face'] == [512 if mode == 'school' else 1024] * 2, (tag, mesh)
+            # In West Pubnico the second tile belongs to Papa or the fisher.
+            edge = 512 if mode == 'school' else 1024
+            assert mesh['face'] == [edge * (2 if passage == '701' else 1), edge], (tag, mesh)
             inspect = find('.fq-self')
             assert inspect.is_visible() and inspect.get_attribute('aria-pressed') == 'false'
             position = stage.evaluate('s=>[s.dataset.place,s.dataset.x,s.dataset.z]')

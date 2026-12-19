@@ -55,6 +55,10 @@ def quest(slug, hero, page, q, data, preview=False):
         if preview and scene == 'fishing':
             if key == 'self':
                 url = base + '?graphics=high&view=emile' + anchor
+            elif key.startswith('watch/'):
+                url = base + '?graphics=high&view=' + key.split('/')[1] + anchor
+            elif key.startswith('measure/'):
+                url = base + '?graphics=high&view=gauge' + anchor
             elif key.startswith(('side', 'picture/fisher', 'picture/speaking')):
                 url = base + '?graphics=high&view=shed' + anchor
             elif key.startswith(('interview', 'picture/')):
@@ -131,6 +135,12 @@ def quest(slug, hero, page, q, data, preview=False):
         yield row('reflection', 'reflection', q['reflect'])
 
     if scene == 'fishing':
+        for role, name, tool in [('papa', 'Papa', 'carved gauge'), ('fisher', 'The fisher', 'coiled line')]:
+            yield row('closeup', 'watch/' + role, name + ' · face and camera turns')
+            yield row('closeup', 'watch/' + role + '/gear', name + ' · ' + tool)
+        for key, label in [('stick', 'Line up the stick'), ('compare', 'Check the shell'),
+                           ('release', 'Return the lobster to the harbour')]:
+            yield row('activity', 'measure/' + key, label)
         for key, label in [('bow', 'Bow and horizon'), ('look', 'Pan across the harbour'),
                            ('row', 'Row closer along the shore'), ('trap', 'Raise and lower the trap'),
                            ('catch', 'Inspect the lobster'), ('store', 'Look ashore at the poster'),

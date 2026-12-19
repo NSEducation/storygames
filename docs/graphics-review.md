@@ -18,6 +18,20 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 19, 2026** · [At work on the wharf, #122](https://github.com/NSEducation/storygames/pull/122)
+
+[See Papa on the wharf](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=papa#day-the-soldiers-came/701) · [Meet the fisher in the shed](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=fisher#day-the-soldiers-came/701) · [Measure the catch](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=gauge#day-the-soldiers-came/701)
+
+The same figures stand in the walk and turn in the close-ups. Drag or use the curved arrows, look at the gear and ask a question. The illustrated replies stay in place. The camera returns to Émile’s position. The earlier figures below were captured with a test camera at the same distance.
+
+| Subject | Before | After |
+|---|---|---|
+| Papa | [Wharf](review-pictures/pubnico/before-papa.webp) | [Face](review-pictures/pubnico/worker-papa.png) · [Measuring stick](review-pictures/pubnico/work-papa.png) |
+| Fisher | [Shed](review-pictures/pubnico/before-fisher.webp) | [Face](review-pictures/pubnico/worker-fisher.png) · [Coiled line](review-pictures/pubnico/work-fisher.png) |
+| Hands-on activity | New | [Compare the shell](review-pictures/pubnico/gauge.png) · [Return the lobster](review-pictures/pubnico/return.png) |
+
+Review Papa and the fisher with the community, particularly the work clothes, how they hold the tools and the layout of the landing. The two marks on the stick illustrate Papa’s answer. Confirm the measuring method and period equipment before treating them as historical evidence. Test performance on a school device.
+
 **December 19, 2026** · [West Pubnico changes in #118](https://github.com/NSEducation/storygames/pull/118) · [Download the review list](https://nseducation.github.io/storygames/docs/graphics-inventory.csv)
 
 [Start in the dory](https://nseducation.github.io/storygames/quest-preview/?graphics=high#day-the-soldiers-came/701) · [Walk into the shed](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=shed#day-the-soldiers-came/701) · [Ask Émile a question](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=talk#day-the-soldiers-came/701) · [Try the School setting](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=shed#day-the-soldiers-came/701)
@@ -36,23 +50,23 @@ The nine interview pictures and Papa’s gift are illustrated stills. [Émile in
 
 ## Coverage
 
-The [CSV](graphics-inventory.csv) now covers 22,652 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
+The [CSV](graphics-inventory.csv) now covers 22,666 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
 
 | Game | Story passages | Adventure rooms | Quests | Checks across all views |
 |---|---:|---:|---:|---:|
 | The Words We Carry | 292 | 117 | 55 | 5,808 |
-| The Day the Soldiers Came | 454 | 173 | 44 | 6,189 |
+| The Day the Soldiers Came | 454 | 173 | 44 | 6,203 |
 | The Milling Table | 117 | 58 | 33 | 3,143 |
 | What the Box Remembers | 145 | 45 | 33 | 3,031 |
 | World War One | 200 | 91 | 44 | 4,457 |
 | Home and Lantern Reach | — | — | — | 24 |
-| **Total** | **1,208** | **484** | **209** | **22,652** |
+| **Total** | **1,208** | **484** | **209** | **22,666** |
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
 ## Next views
 
-1. Start with Papa and the fisher on foot in passage 701. Compare each person with their conversation portrait and inspect them from several angles indoors and on the wharf. Then check Émile’s separate portrait, the dory in 771 and 800 and the story branch in 703.
+1. Check the live 701 close-ups and catch activity first. Next compare Émile’s separate story portrait with the approved reference, then inspect the dory in 771 and 800 and the story branch in 703. Continue checking each individual clue and sight against the inventory.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 
