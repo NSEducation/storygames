@@ -14,8 +14,12 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW = ROOT / 'quest-preview/index.html'
-RENDER = """q => {
-    const scene = document.createElement('canvas');
+RENDER = """async q => {
+    // Reuse a context so the browser can retain the compiled shaders.
+    // Downsample the detailed scenery to 640 by 360 in a single step.
+    const scene = window.plateCanvas ||= document.createElement('canvas');
+    scene.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
+    Object.defineProperty(scene,'clientWidth',{configurable:true,value:534});
     scene.width = 640;
     scene.height = 360;
     const world = pqWorld(scene, q.setting, q.profile);
@@ -37,9 +41,13 @@ RENDER = """q => {
         context.drawImage(scene, (scene.width-width)/2, 0, width, scene.height, 0, 0, copy.width, copy.height);
         if (!context.getImageData(0,0,copy.width,copy.height).data.some((v,i)=>i%4!==3 && v>60))
             throw new Error('Blank rendering: '+q.setting);
+        const gl = scene.getContext('webgl');
+        if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR)
+            throw new Error('WebGL error in '+q.setting);
         return copy.toDataURL('image/webp', portrait ? .92 : .87);
     }
     try {
+        await world.ready;
         world.paint(0,0,player);
         const view=capture(false);
         if(player)return [view,null,null];
@@ -47,7 +55,6 @@ RENDER = """q => {
         return [view,capture(true),capture(false)];
     } finally {
         world.dispose();
-        scene.getContext('webgl').getExtension('WEBGL_lose_context')?.loseContext();
     }
 }"""
 
