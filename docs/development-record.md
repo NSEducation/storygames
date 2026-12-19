@@ -2,7 +2,7 @@
 
 **19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
 
-[Site inventory](#site-inventory) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
+[Site inventory](#site-inventory) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
@@ -22,6 +22,16 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 | **Total** | **19** | **1,208** | **258** | **209** | **164** | **95** | **39** |
 
 Each character has eleven optional quests across their story branches. Most have ten object walks and one perspective quest. Angus has nine object walks and two perspective quests. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
+
+## Lantern Reach
+
+[Play Lantern Reach](../lantern-reach/) · [Watch a short clip](../lantern-reach/crossing.mp4) · [Read the prompts and see the sources](../lantern-reach/README.md)
+
+This standalone scene opens from What’s new on the home page. It takes place in a fictional Nova Scotia harbour in 1908. The five stories still have 209 quests. The crossing has no saved progress and changes no story choices or class records.
+
+- **On the water** — Hold the rowing control until the schooner is within 45 metres. Tap the lantern and watch for two flashes from the stern. Use the arrows to steer or the compass to follow the ship. Tap the light station or schooner to look through the spyglass.
+- **Controls** — The menu pauses the scene, offers three graphics settings, reduced camera motion, recording credits and a suggestion form. The sound button plays wind, waves, oars and a gull from the existing recording library. The scene needs WebGL 2. The still image and a link to the 10-second film remain available if it cannot start.
+- **Checks** — [Desktop and touch tests](../review-tests/lantern_reach.py) cover the crossing, free steering, camera, spyglass, signal response, settings, feedback without submission and the fallback at 1366 × 768 and 390 × 844. A separate real-time run confirmed the reply with no WebGL errors. The software renderer was slow. Physical Chromebook, phone and embedded-page performance need checking. The light station, rigging, dory equipment and invented signal remain open for local maritime review.
 
 ## Character illustrations
 
@@ -288,6 +298,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 19 | Added the public Visitors map, [Nova Scotia regions](#within-nova-scotia) in the private report and a revised homepage privacy notice in [#95](https://github.com/NSEducation/storygames/pull/95). Tested 12 community centres, unknown locations, older totals, owner access controls, CSV totals and the notice at phone and Chromebook sizes. [Map checks](../review-tests/visitor_map.py) covered 320, 390, 768 and 1366 pixel widths, keyboard and touch, refresh, small totals, errors and recovery. Accuracy on actual school networks still needs checking. |
 | Dec 19 | Expanded to [eleven quests per character](#eleven-quests-per-character) with 57 new walks, 112 nearby visits and 114 conversations across all five games. The game reviews are linked in the table above. The [gallery](quest-art.html), teacher guide, home page and shared checks are in [#101](https://github.com/NSEducation/storygames/pull/101). |
 | Dec 19 | Updated [character illustrations](#character-illustrations), cover details, map enlargement, 3D portraits and 19 adventure prototypes. [Compare the pictures](character-art.html). |
+| Dec 19 | Added [Lantern Reach](#lantern-reach), a short 3D rowing scene and filmed preview, with links under What’s new. [Review](https://github.com/NSEducation/storygames/pull/108). |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
