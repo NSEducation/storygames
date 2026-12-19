@@ -780,7 +780,7 @@ dialog.fq-chat{
 #sheet .fq-game .pq-modes button{flex:1 1 auto;border-color:transparent;background:transparent;color:#edeee4;justify-content:center}
 #sheet .fq-game button:is(.fq-btn,.gamebtn):hover,#sheet .fq-game button:is(.fq-btn,.gamebtn)[aria-pressed=true]{background:#305955;color:white;border-color:#9cbaac}
 #sheet .fq-game button:is(.gamebtn,.fq-item)[aria-pressed=true],#sheet .fq-btn.fq-book,#sheet .fq-game button.fq-book:hover{background:#ffe0a4;color:#173b3b;border-color:#ebbf77}
-#sheet .fq-game button.fq-pins::before{display:none}
+#sheet .fq-game button:is(.fq-pins,.fq-pause)::before{display:none}
 #sheet .fq-game .fq-light{font:700 15px/1.2 "Atkinson Hyperlegible",Arial,sans-serif;color:#ffdf9c;background:#16403f;border:1px solid #b2a583;min-height:44px;padding:3px 6px;max-width:100%;border-radius:5px;cursor:pointer}
 #sheet .fq-game .fq-light:focus-visible{outline:3px solid #fcde84;outline-offset:2px}
 #sheet .fq-game .fq-light[hidden]{display:none}
@@ -6659,8 +6659,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-19-harbour-1';
-const VERSION_LABEL = 'December 19, 2026 · At work in West Pubnico';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-19-tide-1';
+const VERSION_LABEL = 'December 19, 2026 · A moving tide in West Pubnico';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -10652,6 +10652,8 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
     const deep=shell('#192f33'),green=shell('#364934'),blue=shell('#24424a');
     const copper=shell('#ae5925'),ochre=shell('#c5823d'),cream=shell('#dab888'),socket=shell('#462f21');
     const eye={c:'#0d1214',rough:.116};
+    // A negative glow value flags flexible antennae in the dory shaders.
+    const feeler=onBench?ochre:{...ochre,glow:-1};
     m.group(onBench?[0,.004,0]:[.011,.058,-.013],onBench?O:[0,.073,0],()=>{
       // Axial sections from tail toward head. The upper half is fuller
       // and the edge of the carapace overlaps the ochre ventral plates.
@@ -10691,7 +10693,7 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
         smooth(onBench?[[i*.023,.041,.052],[i*.038,.053,.077],[i*.062,.052,.118],
           [i*.086,.044,.165],[i*.093,.016,.198],[i*.091,.008,.222]]:
           [[i*.023,.041,.052],[i*.038,.068,.077],[i*.071,.091,.11],
-          [i*.109,.123,.131],[i*.137,.155,.137],[i*.158,.17,.119]],.00151,ochre,6,5,.00038);
+          [i*.109,.123,.131],[i*.137,.155,.137],[i*.158,.17,.119]],.00151,feeler,6,5,.00038);
         for(let j=0;j<2;j++)smooth([[i*.006,.033,.044],[i*(.011+.006*j),.04,.067],
           [i*(.02+.017*j),.052+.008*j,.091],[i*(.027+.021*j),.054,.117]],.00087,copper,5,4,.00031);
       }
@@ -11793,7 +11795,22 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
    vec3 d=normalize(forward+right*(st.x*2.-1.)+up*(st.y*2.-1.));
    outColor=vec4(encode(skyColor(d,0.)),1.);
   }`
-  const modelVS=lightGL+`
+  // Only the long feelers are tagged. Flex them from the two sockets,
+  // using the same bend for the image, reflection and cast shadow.
+  const feelers=`
+  mat3 flex(vec3 p,float t){
+    float side=sign(p.x-.015);
+    vec3 hinge=vec3(.015+.023*side,.099,.039);
+    float tip=smoothstep(.002,.19,length(p-hinge));
+    float f=t*2.6+.93*side-1.45*tip;
+    float a=tip*(.164*sin(f)+.083*sin(f*1.53+side));
+    float b=tip*side*(.074*sin(.63*f)+.061*sin(f*1.37));
+    float x=cos(a),y=sin(a),u=cos(b),v=sin(b);
+    return mat3(u,v,0.,-v,u,0.,0.,0.,1.)*mat3(1.,0.,0.,0.,x,y,0.,-y,x);
+  }
+  vec3 socketAt(vec3 p){return vec3(.015+.023*sign(p.x-.015),.099,.039);}
+  `;
+  const modelVS=lightGL+feelers+`
   layout(location=0) in vec3 p;
   layout(location=1) in vec3 normal;
   layout(location=2) in vec2 uv;
@@ -11803,21 +11820,34 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
   out vec4 color;flat out vec4 params;
   out vec2 coords;
   void main(){
-   vec3 q=p;
+   vec3 q=p,normalAt=normal;
+   if(material.w<0.){
+    vec3 base=socketAt(p);
+    mat3 bend=flex(p,time);
+    q=base+bend*(p-base);normalAt=bend*normal;
+   }
    if(mode==5.){
     float x=max(0.,abs(p.x)-.065), phase=time*19.+bird*4.;
     float a=(.08+.50*smoothstep(.35,.90,sin(.94*time+bird*4.)))*sin(phase-.98*x);
     q.y+=x*sin(a);q.x+=sign(q.x)*x*(cos(a)-1.);
    }
    point=(world*vec4(q,1.)).xyz;
-   n=mat3(world)*normal;color=tint;params=material;coords=uv;
+   n=mat3(world)*normalAt;color=tint;params=vec4(material.xyz,max(0.,material.w));coords=uv;
    gl_Position=vp*vec4(point,1.);
   }`
-  const depthVS=`
-  precision highp float;
+  const depthVS='precision highp float;'+feelers+`
   layout(location=0) in vec3 p;
+  layout(location=4) in vec4 material;
   uniform mat4 vp,world;
-  void main(){gl_Position=vp*world*vec4(p,1.);}`
+  uniform float time;
+  void main(){
+    vec3 q=p;
+    if(material.w<0.){
+      vec3 base=socketAt(p);
+      q=base+flex(p,time)*(p-base);
+    }
+    gl_Position=vp*world*vec4(q,1.);
+  }`
   const modelFS=lightGL+`
   in vec3 point,n;
   in vec2 coords;
@@ -11962,6 +11992,79 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
    outColor=vec4(lineColor,coverage);
   }`
 
+  // Water clings to the two runners and end sills as the trap breaks the
+  // surface. The first rivulets taper off into individual drops. One draw
+  // builds the streams, ballistic drops and rings on the same moving swells.
+  const dripVS=lightGL+`
+  uniform float drain;
+  out vec2 uv;
+  flat out vec3 style;
+  float sea(vec2 p){
+   float phase,h=0.;vec2 slope=vec2(0.);
+   `+waveField+`
+   return h;
+  }
+  float hash(float x){return fract(sin(x*37.172+13.9)*2397.23);}
+  void main(){
+   float id=float(gl_InstanceID);
+   float side=mod(id,2.)*2.-1.;
+   float u=hash(id+.15),v=hash(id+4.2),k=hash(id+.3);
+   vec2 rail=v<.72?vec2(.198*side,.885*(u-.5)):vec2(.36*(u-.5),.423*side);
+   vec3 lip=(world*vec4(rail.x,.0005,rail.y,1.)).xyz;
+   float waterY=sea(lip.xz);
+   float gap=lip.y-waterY;
+   float wet=1.-smoothstep(.0,3.9,drain);
+   float interval= .31+.29*k;
+   float elapsed=fract(time/interval+v)*interval;
+   float life=1.-smoothstep(.0,.16,drain-.22-3.53*v*v);
+   bool stream=id<12. && drain<.22+.76*k;
+   float head=sqrt(max(0.,gap)/4.905);
+   float age=elapsed-head;
+   bool ring=!stream&&age>0.;
+   int j=gl_VertexID;
+   uv=vec2(j==1||j==2||j==4?1.:-1.,j==2||j==4||j==5?1.:-1.);
+   vec3 q=lip;
+   float alpha=life*smoothstep(.008,.082,gap);
+   if(ring){
+    float width=.014+.43*age;
+    q.xz+=width*uv;
+    q.y=sea(q.xz)+.004;
+    alpha*=.46*(1.-smoothstep(.01,.31,age));
+   }else{
+    float h=stream?gap*.5:.003+.071*elapsed;
+    float w=stream?(.0021+.0047*u)*(.43+.57*wet):.0023+.0017*k;
+    float y=stream?h:4.905*elapsed*elapsed;
+    vec3 right=normalize(vec3(eye.z-lip.z,0.,lip.x-eye.x));
+    q+=right*(w*uv.x);
+    q.y+=h*uv.y-y;
+    alpha*=stream?.66:.89;
+   }
+   style=vec3(ring?2.:stream?1.:0.,alpha,fract(k+time*(.9+u)));
+   gl_Position=alpha>.001?vp*vec4(q,1.):vec4(2.,2.,2.,1.);
+  }`;
+  const dripFS=`
+  precision highp float;
+  in vec2 uv;
+  flat in vec3 style;
+  out vec4 outColor;
+  void main(){
+    float glint=.5+.5*cos(6.283*style.z);
+    float a=style.y;
+    if(style.x==2.){
+      float r=length(uv);
+      a*=1.-smoothstep(.015,.17,abs(r-.79));
+      glint*=.5+.5*uv.x;
+    }else if(style.x==1.){
+      float wave=sin(13.*uv.y+6.283*style.z);
+      float edge=abs(uv.x+.19*wave);
+      a*=(1.-smoothstep(.24,.9,edge))*(.63+.37*wave);
+      glint=.56+.44*wave;
+    }else{
+      a*=1.-smoothstep(.37,1.,length(uv));
+    }
+    vec3 c=mix(vec3(.32,.53,.67),vec3(.991,.945,.826),glint);
+    outColor=vec4(c,a);
+  }`;
   const waterVS=lightGL+`
   layout(location=0) in vec2 vertex;
   out vec3 point;
@@ -12315,6 +12418,7 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
     programs.push(p)
     return {p,loc}
    }
+   const drip=program(dripVS,dripFS);
    const model=program(modelVS,modelFS),water=program(waterVS,waterFS),sky=program(screenVS,skyFS),
    depth=program(depthVS,'precision highp float;void main(){}'),film=program(screenVS,filmFS),glow=program(bloomVS,bloomFS)
    function set(vars){
@@ -12480,9 +12584,9 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
      gl.drawArrays(gl.TRIANGLES,c.first,c.count)
     }
    }
-   function makeShadow(map,centre,radius,drawWorld){
+   function makeShadow(map,centre,radius,drawWorld,time=0){
     let vp=M(basis([1/radius,0,0],[0,1/radius,0],[0,0,-.71/radius]),view(centre,mul(sun,-1),Y))
-    start(map);use(depth,{vp});gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.1,2)
+    start(map);use(depth,{vp,time});gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.1,2)
     drawWorld();gl.disable(gl.POLYGON_OFFSET_FILL)
     return vp
    }
@@ -12535,7 +12639,7 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
     }
     const vessel=()=>draw(schooner,ship,2)
     const noShadow=tr([5,5,5])
-    const boatLight=!aa?noShadow:makeShadow(boatMap,boatPos,3.45,deck)
+    const boatLight=!aa?noShadow:makeShadow(boatMap,boatPos,3.45,deck,time)
     const shipShadow=!aa?noShadow:makeShadow(shipMap,add(shipPos,[0,10,0]),21,vessel)
     function solids(reflecting){
      worldClip=reflecting?M(vp,flip):vp
@@ -12570,6 +12674,10 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
      use(model,globals)
     }
     draw(glass,lampWorld,4)
+    if(state.drain<4&&state.rise>.52){
+      use(drip,{vp,eye,time,world:state.trap,drain:state.drain});
+      gl.bindVertexArray(null);gl.drawArraysInstanced(gl.TRIANGLES,0,6,school?36:78);
+    }
     gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(null);use(glow,{vp,size})
     function shine(p,r,k){
      if(k<.01)return
@@ -12622,7 +12730,7 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const stillWater=()=>reduced.matches||document.documentElement.classList.contains('still');
   let game=null,closed=false,paused=false,inSight=true,frame=0,last=0,t=.34,pan=0,tilt=.154,zoom=0;
-  let goal=0,lift=0,focus='',tug=0,headingAngle=0,distance=0,stroke=0,lastDraw=0;
+  let goal=0,lift=0,drain=4,focus='',tug=0,headingAngle=0,distance=0,stroke=0,lastDraw=0;
   let budget=2,total=0,count=0,slow=0,dirty=true,lookStart;
   const chosen=new Set();
   function find(i){
@@ -12750,6 +12858,8 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
     t+=dt;
     const before=lift;
     lift=calm?goal:clamp(lift+Math.sign(goal-lift)*min(abs(goal-lift),dt*.55));
+    if(stillWater())drain=4;
+    else if(!paused)drain=goal&&before<1?0:min(4,drain+dt);
     if(lift===1&&before<1)measure();
     const rise=lift*lift*(3-2*lift);
     if(tug>0&&!calm){
@@ -12778,16 +12888,16 @@ function pubnico(body,locationLabel,still,record,enter,measureCanvas=null){
       return M(boat,M(tr([side*.79,.573,.30],[0,(side<0?Math.PI:0)+side*b,0]),tr(O,[0,0,a])));
     });
     const trap=M(boat,tr([1.22+.031*sin(2*t),mix(-1.05,.33,rise),-.59],[.032*cos(t*3),-.16,.028*sin(3*t)]));
-    const eye=focus==='catch'?pos(trap,[.01,.249,.696]):pos(boat,[focus==='trap'?.44:0,focus==='trap'?1.42:1.21,focus==='trap'?.91:1.18]);
-    const aim=focus==='catch'?pos(trap,[0,.112,.005]):focus==='trap'?pos(trap,[0,.22,0]):focus==='store'?[20.9,4.6,-45]:null;
+    const eye=focus==='catch'?pos(trap,[.01,.249,.696]):pos(boat,[focus==='trap'?.06:0,focus==='trap'?1.31:1.21,focus==='trap'?.66:1.18]);
+    const aim=focus==='catch'?pos(trap,[0,.112,.005]):focus==='trap'?pos(trap,[0,.125,0]):focus==='store'?[20.9,4.6,-45]:null;
     const dir=aim?norm(sub(aim,eye)):[sin(pan)*cos(tilt-pitch*.31),-sin(tilt-pitch*.31),-cos(pan)*cos(tilt-pitch*.31)];
     const up=focus==='store'?Y:norm(add(Y,mul(D,-roll*.31)));
-    const fov=focus==='catch'?.428:focus==='trap'?.584:focus==='store'?2*Math.atan(5.3/hypot(...sub(aim,eye))):.974;
+    const fov=focus==='catch'?.428:focus==='trap'?.658:focus==='store'?2*Math.atan(5.3/hypot(...sub(aim,eye))):.974;
     zoom=focus==='store'?1:0;
     try{
       game.paint({boat,ship,eye,dir,up,time:t,oars,zoom,speed:tug*.65,heading:yaw,
         reply:0,beaconPower:.39,lampPower:.91+.064*sin(13*t)+.029*sin(17.7*t),raise:0,fov,
-        school,aa:!school,trap,rise});
+        school,aa:!school,trap,rise,drain});
       if(!plate.hidden)plate.hidden=note.hidden=true;
     }catch(err){console.warn('Harbour view unavailable',err);go();return;}
     if(!calm&&!frame)frame=requestAnimationFrame(update);
@@ -13574,8 +13684,12 @@ function perspectiveQuest(id) {
     function setCameraButtons(){
       left.disabled=viewAngle<=-2;right.disabled=viewAngle>=2;reset.disabled=viewAngle===0;
     }
-    function paint(gesture=0){
+    function paint(gesture=0,ambientOnly=false){
       if(!world||textMode)return;
+      if(wharf){
+        if(!ambientOnly)stillHarbour.hidden=motionOff()||talking;
+        if(talking)pauseCrossing();
+      }
       if(illustrate&&talking){
         markers.hidden=true;
         illustrate(still,shot);
@@ -13584,7 +13698,10 @@ function perspectiveQuest(id) {
       try{
         crossing();player.route=route;player.stepping=held.size>0;
         player.turning=!!pointerStart?.dragging;
-        const positions=world.paint(closeUp,gesture,walking?player:null,task.targets.map(t=>t.at),movingWidth());
+        const positions=world.paint(closeUp,gesture,walking?player:null,task.targets.map(t=>t.at),movingWidth(),wharf?player:null);
+        // No camera or route change on an idle tick. Leave map dots, live
+        // captions and action buttons alone until the next user action.
+        if(ambientOnly)return;
         if(walking){showPosition(positions);return;}
         if(talking||closeUp>0){markers.hidden=true;return;}
         positions.forEach(([x,y],i)=>{
@@ -13687,13 +13804,20 @@ function perspectiveQuest(id) {
     const watchWork=button('fq-gear','See the gauge',()=>{
       if(!player.inspect?.watch)return;
       player.inspect.gear=!player.inspect.gear;
+      player.inspect.lifted=false;
       remember();paint();stage.focus({preventScroll:true});
+    });
+    const liftWork=button('fq-lift','Lift the gauge',()=>{
+      const look=player.inspect;
+      if(!look?.watch||!look.gear)return;
+      look.lifted=!look.lifted;
+      remember();paint();
     });
     const askLocal=button('fq-ask-local','Ask Papa',()=>{
       if(player.inspect?.watch)startConversation(visiting?side:main[0]);
     });
     const wharf=q.setting==='fishing'?el('div',{class:'fq-wharf'}):null;
-    if(wharf)wharf.append(people,watch,watchWork,askLocal);
+    if(wharf)wharf.append(people,watch,watchWork,liftWork,askLocal);
     const showPins=button('fq-pins','Markers',()=>{
       player.pins=!player.pins;
       showPins.setAttribute('aria-pressed',String(player.pins));
@@ -13862,6 +13986,13 @@ function perspectiveQuest(id) {
       notice.textContent=lightStudy.value==='story'?'Back to the light in the story.':
         lightStudy.selectedOptions[0].textContent+'. The story time stays the same.';
     };
+    const stillHarbour=button('fq-pause','Pause motion',()=>{
+      player.holdTime=!player.holdTime;
+      stillHarbour.textContent=player.holdTime?'Resume motion':'Pause motion';
+      if(player.holdTime)pauseCrossing();
+      paint();
+    });
+    if(wharf)modes.insertBefore(stillHarbour,flat);
     modes.insertBefore(showPins,flat);
     if(q.setting==='fishing'||q.profile.likeness==='fishing'){
       modes.insertBefore(selfView,flat);
@@ -14142,11 +14273,61 @@ function perspectiveQuest(id) {
     // One timer for animal crossings, shifting light and precipitation.
     // Moving characters supply their own frames. Pause out of sight and in close-ups.
     let animalLabel=0,crossingTimer=0,crossingTime=0,lastTick=0,inView=true;
+    let harbourFrame=0,harbourNext=0,lastIdle=0;
     function pauseCrossing(){
+      if(harbourFrame)cancelAnimationFrame(harbourFrame);
+      harbourFrame=harbourNext=lastIdle=0;
       clearTimeout(crossingTimer);crossingTimer=0;lastTick=0;
-      player.ambientMoving=false;player.ambient=null;
+      player.ambientMoving=player.harbourLive=false;
+      if(!wharf)player.ambient=null;
+    }
+    // The hull, crew, wind and water share one clock. A walking frame or
+    // camera drag already draws the scene, so never queue a competing draw.
+    function harbourTick(now){
+      harbourFrame=0;
+      if(!section.isConnected||!world||textMode||talking||!inView||document.hidden){
+        pauseCrossing();return;
+      }
+      const ms=1000/(pqSchool()?24:30);
+      if(now>=harbourNext-1){
+        harbourNext=(now-harbourNext>ms?now:harbourNext)+ms;
+        if(moveFrame===null&&frameId===null&&!pointerStart?.dragging){
+          // Reuse the walking budget, correcting for the slower idle cadence.
+          // Never resize a High picture in response to the timing samples.
+          if(lastIdle)sampleWalk((now-lastIdle)*(pqSchool()?1000/30:1000/60)/ms);
+          lastIdle=now;
+          paint(0,true);return;
+        }
+        lastIdle=0;
+      }
+      harbourFrame=requestAnimationFrame(harbourTick);
+    }
+    function animateHarbour(){
+      const look=player.inspect,quiet=motionOff();
+      const target=look?.lifted?1:0;
+      if(quiet||player.holdTime)player.lift=player.work=target;
+      if(!world||!inView||document.hidden||textMode||talking||info.open||chat.open||gauge?.open||study.open||
+         (look&&!look.watch&&!look.self)||quiet||player.holdTime){
+        pauseCrossing();
+        if(quiet)player.ambient=world?.wildlife?6.7:null;
+        return;
+      }
+      const now=performance.now();
+      const step=lastTick?Math.min(.18,Math.max(0,(now-lastTick)*.001)):0;
+      lastTick=now;
+      player.harbourTime=(player.harbourTime||0)+step;
+      player.lightStudy.time=player.harbourTime;
+      // Ease the forearms and their prop as one continuous movement.
+      const reach=(player.lift||0)+(target?1:-1)*step*1.28;
+      const t=player.lift=Math.max(0,Math.min(1,reach));
+      player.work=t*t*(3-2*t);
+      crossingTime=player.harbourTime%25;
+      player.harbourLive=player.ambientMoving=true;
+      player.ambient=world.wildlife&&crossingTime<10?crossingTime:null;
+      if(!harbourFrame)harbourFrame=requestAnimationFrame(harbourTick);
     }
     function crossing(){
+      if(wharf){animateHarbour();return;}
       if(!world||!walking||!inView||player.inspect||info.open||chat.open||gauge?.open||study.open||document.hidden){
         pauseCrossing();return;
       }
@@ -14174,7 +14355,7 @@ function perspectiveQuest(id) {
       }
     }
     function refreshCrossing(){
-      if(world&&walking)paint();
+      if(world&&(walking||wharf))paint();
     }
     const visibility=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
       const visible=entries[entries.length-1].isIntersecting;
@@ -14204,9 +14385,13 @@ function perspectiveQuest(id) {
         watch.textContent=watching?'Back to view':visiting?'See the fisher':'See Papa';
         watchWork.hidden=askLocal.hidden=!watching;
         watchWork.textContent=player.inspect?.gear?'See face':visiting?'See the line':'See the gauge';
+        const lifted=!!player.inspect?.lifted;
+        liftWork.hidden=!watching||!player.inspect.gear;
+        liftWork.textContent=(lifted?'Lower':'Lift')+(visiting?' the line':' the gauge');
         askLocal.textContent=visiting?'Ask the fisher':'Ask Papa';
         cameraLabel();
       }
+      stillHarbour.hidden=textMode||motionOff()||talking;
       measureCatch.hidden=!walking&&!textMode;
       selfView.hidden=!walking;
       selfView.setAttribute('aria-pressed',String(!!player.inspect?.self));
@@ -14234,7 +14419,7 @@ function perspectiveQuest(id) {
       }
       if(watching){
         objectiveLabel.textContent=visiting?'In the shed':'With Papa';
-        goalLine.textContent=player.inspect.gear?(visiting?'Look at the twists in the line.':'Look for the two cuts on the measuring stick.'):'Swipe or use the curved arrows to turn the camera.';
+        goalLine.textContent=player.inspect.gear?(visiting?'Lift the line to see how the coils hang.':'Lift the measuring stick and look for the two cuts.'):'Drag or use the curved arrows to turn the camera.';
       }
       if(!finish.hidden)finish.replaceChildren(el('strong',{text:'Quest complete'}),el('span',{class:'readable',text:task.finish}));
       action.hidden=selectedStop<0;
@@ -14629,6 +14814,11 @@ function pqWorld(canvas, scene, profile, side=null) {
     uniform mediump vec3 actor;
 #ifdef PUBNICO
     uniform vec4 neighbour;
+    uniform mediump vec4 oilFlame;
+    uniform vec4 workAxis,workPose,eyePose;
+    uniform vec3 workGrip;
+    uniform vec4 harbourMotion,keel;
+    uniform vec4 flight[5];
 #endif
     uniform vec3 gait;
     uniform mediump vec2 castDir;
@@ -14657,7 +14847,9 @@ function pqWorld(canvas, scene, profile, side=null) {
       float beat=gait.x,across=gait.y;
       bool moving=dot(gait.xy,gait.xy)>.01;
       float quiet=0.;
-#ifdef HIGH
+#ifdef PUBNICO
+      quiet=harbourMotion.x*harbourMotion.y;
+#elif defined(HIGH)
       quiet=tideTime;
 #endif
       float rest=moving?0.:sin(quiet*1.72);
@@ -14711,6 +14903,12 @@ function pqWorld(canvas, scene, profile, side=null) {
           vec3 neck=(neckPivot-vec3(0.,.22,0.))/gait.z;
           mat2 look=pivotTurn(moving?.052*beat:-.133+.12*sin(.69*quiet)+.039*sin(1.89*quiet));
           mat2 nod=pivotTurn(.107*gesture+(moving?-.071+.025*beat*across:.014*rest));
+#ifdef PUBNICO
+          if(!moving){
+            look=pivotTurn(-.133+eyePose.y);
+            nod=pivotTurn(.107*gesture+.014*rest+.051*abs(eyePose.y));
+          }
+#endif
           p-=neck;
           p.xz=look*p.xz;n.xz=look*n.xz;
           p.yz=nod*p.yz;n.yz=nod*n.yz;
@@ -14809,16 +15007,100 @@ function pqWorld(canvas, scene, profile, side=null) {
         col.w=-1.;
       }
 #ifdef PUBNICO
-      if(paint.w==-1.25)tailor.w=5.;
-      // A harbour worker turns to meet the visitor. His head has the same
-      // finishes as the player but rotates in place around his own neck.
-      if(paint.w< -31.9 && paint.w> -32.5){
-        float c=cos(neighbour.w),s=sin(neighbour.w);
-        mat2 look=mat2(c,-s,s,c);
-        world.xz=neighbour.xz+look*(world.xz-neighbour.xz);
-        n.xz=look*n.xz;
-        tailor.w=-paint.w-29.;
-        col.w=-1.;
+      bool workerHead=paint.w< -31.9 && paint.w> -32.5;
+      float lid=workerHead?-29.-paint.w:paint.w;
+      if(lid>3.43&&lid<3.47){
+        float blink=workerHead?eyePose.z:eyePose.w;
+        world-=paint.xyz*(1.-blink);
+        col.rgb=lid>3.45?vec3(.17,.092,.075):vec3(.61,.376,.296);
+      }
+      bool workArm=paint.w<=-40. && paint.w>=-43.;
+      if(workerHead||workArm||paint.w==-44.||paint.w==-1.25){
+        // The two forearms and the measure share a common hinge. The
+        // line hangs from the hand and lags behind the lift under gravity.
+        if(workArm){
+          bool gear=paint.w<=-42.;
+          weave.z=gear?(paint.w==-42.?0.:6.):paint.w==-40.?3.:-1.;
+          col.w=gear?0.:-1.;
+          if(paint.w==-43.){
+            mat2 swing=pivotTurn(workPose.y);
+            world.xy=workGrip.xy+swing*(world.xy-workGrip.xy);
+            n.xy=swing*n.xy;
+          }
+          mat2 localTurn=pivotTurn(workAxis.w);
+          mat2 restore=pivotTurn(-workAxis.w);
+          world-=workAxis.xyz;
+          world.xz=localTurn*world.xz;
+          n.xz=localTurn*n.xz;
+          if(paint.w==-43.){
+            // Counter-rotate around the grip before raising the forearm.
+            vec2 mid=localTurn*(workGrip.xz-workAxis.xz);
+            bend(vec2(workGrip.y-workAxis.y,mid.y),workPose.x);
+          }
+          bend(vec2(0.),-workPose.x);
+          world.xz=restore*world.xz;
+          n.xz=restore*n.xz;
+          world+=workAxis.xyz;
+          if(gear)weave.xy=vec2(pos.x+.65*pos.z,pos.y+.22*pos.z);
+        }
+        if(paint.w==-1.25||paint.w==-40.)tailor.w=5.;
+        if(workerHead){
+          // Flex at the nape before looking toward an approaching visitor.
+          vec3 neck=neighbour.xyz-vec3(0.,2.4,0.);
+          mat2 localTurn=pivotTurn(workAxis.w);
+          mat2 look=pivotTurn(-workAxis.w-neighbour.w-eyePose.x);
+          world-=neck;
+          world.xz=localTurn*world.xz;n.xz=localTurn*n.xz;
+          bend(vec2(0.),workPose.z);
+          world.xz=look*world.xz;n.xz=look*n.xz;
+          world+=neck;
+          tailor.w=-paint.w-29.;
+          col.w=-1.;
+        }
+        // Keep the feet planted. At the elbow the sleeve and gauge
+        // already rise together, so carry the same breath to both hands.
+        float chest=workArm?1.:smoothstep(-8.,-.9,pos.y-workAxis.y);
+        world.y+=workPose.w*chest;
+      }
+      // Wind runs along the washing line. Rotation about each hanging point
+      // preserves the length of a sheet and leaves its pegs in place.
+      if(paint.w==-50.){
+        float t=harbourMotion.x;
+        float span=clamp((pos.x-104.)*.0114,0.,1.);
+        float drop=max(0.,50.-4.4*sin(3.14159*span)-pos.y-.1);
+        float gust=sin(t*1.64-span*3.7)+.39*sin(t*2.82+span*7.1);
+        float ripple=sin(span*31.+drop*.23-t*4.36);
+        float lean=(.226*gust+.135*ripple)*harbourMotion.y;
+        mat2 swing=pivotTurn(lean);
+        vec2 tip=swing*vec2(drop,0.);
+        world.y+=drop-tip.x;
+        world.xz+=tip.y*vec2(.69,.724);
+        n.yz=swing*n.yz;
+        col.w=0.;weave.z=3.;
+      }
+      // The lower sheave and hook hang from the short doubled line.
+      if(paint.w<=-52. && paint.w>=-58.){
+        float t=harbourMotion.x;
+        float sway=.122*sin(3.85*t+.22*sin(.73*t))+.026*sin(1.57*t);
+        float a=harbourMotion.y*sway*smoothstep(0.,4.,91.-pos.y);
+        mat2 swing=pivotTurn(a);
+        vec2 block=vec2(283.81,91.);
+        world.xy=block+swing*(world.xy-block);
+        n.xy=swing*n.xy;
+        col.w=0.;weave.z=-paint.w-52.;
+      }
+      if(paint.w<=-60. && paint.w>=-64.){
+        // The bail pivots on the hook. Its light moves with the chimney.
+        mat2 swing=pivotTurn(oilFlame.w);
+        vec2 hook=vec2(-136.58,103.45);
+        world.xy=hook+swing*(world.xy-hook);
+        n.xy=swing*n.xy;
+        col.w=paint.w==-64.?2.45:0.;
+        weave.z=-paint.w-60.;
+      }
+      if(col.w>2.34&&harbourMotion.z>.5){
+        float fire=world.z>0.?oilFlame.z:world.x>0.?oilFlame.y:oilFlame.x;
+        col.rgb*=vec3(1.,.938,.87)+vec3(.42,.81,1.04)*(fire-1.);
       }
 #endif
       // Part numbers are stored in the otherwise unused material channel.
@@ -14854,6 +15136,43 @@ function pqWorld(canvas, scene, profile, side=null) {
         world.y+=ground-.75*gait.z*gait.x*gait.x;
 #endif
       }
+#ifdef PUBNICO
+      // Gull wings fold at the wrist between downbeats, then lock
+      // into a glide. Bank the entire bird into the elliptical turn.
+      if(paint.w<=-90.&&paint.w>=-94.){
+        float i=-90.-paint.w;
+        vec4 path=flight[int(i)];
+        float t=harbourMotion.x+i*.61;
+        float beat=(.12+.88*max(0.,sin(2.04*t)))*harbourMotion.y;
+        float span=abs(pos.x);
+        float side=sign(pos.x);
+        if(span>1.21){
+          float lag=smoothstep(5.,13.,span);
+          float fold=beat*sin(11.47*t-lag*.79)*.53*side;
+          mat2 flap=pivotTurn(fold);
+          world.xy=flap*world.xy;
+          n.xy=flap*n.xy;
+        }
+        mat2 bank=pivotTurn(.15*sin(path.w+.4)+.09);
+        world.xy=bank*world.xy;n.xy=bank*n.xy;
+        mat2 yaw=pivotTurn(-path.w);
+        world.xz=yaw*world.xz;n.xz=yaw*n.xz;
+        world+=path.xyz;
+        col.w=-1.;weave.z=-1.;
+      }
+      // Apply one small-angle rotation to the vessel, passengers and gear,
+      // after all the leg and arm joints. The shore and camera stay steady.
+      if(keel.w!=0.){
+        vec2 axis=keel.w>0.?vec2(-41.,88.):vec2(-506.,-648.);
+        vec2 slope=keel.yz;
+        float above=world.y-5.;
+        world.y+=keel.x+dot(world.xz-axis,slope);
+        world.xz-=above*slope;
+        float vertical=n.y;
+        n.y+=dot(n.xz,slope);
+        n.xz-=vertical*slope;
+      }
+#endif
       // Project the same animated pose as the colour pass, including turns.
       if(skyPass>1.5){
         vec2 point=world.xz-castDir*(world.y-max(0.,ground));
@@ -14871,7 +15190,7 @@ function pqWorld(canvas, scene, profile, side=null) {
     }
   `;
   const fragment=(gradients?'#extension GL_OES_standard_derivatives : enable\n#extension GL_EXT_shader_texture_lod : enable\n#define GRADIENTS\n':'')+
-    playerSource+(full?(gearLight?'#define GEAR_SHED\n':'')+(reflectWater?'#define MIRROR\n':'')+`
+    (deluxe?'#define PUBNICO\n':'')+playerSource+(full?(gearLight?'#define GEAR_SHED\n':'')+(reflectWater?'#define MIRROR\n':'')+`
     // Linear-light material model for High. Use the same logarithmic sky,
     // roughness response and reversible radiance encoding as Lantern Reach.
     precision highp float;
@@ -14888,6 +15207,9 @@ function pqWorld(canvas, scene, profile, side=null) {
     uniform float indoor,sunX,sunY,direct,hasCast,dusk,lamps;
     uniform float mirrorDraw,mirrorY,focusOnFace;
     uniform vec4 lights[4],windows[3];
+#ifdef GEAR_SHED
+    uniform mediump vec4 oilFlame;
+#endif
 #ifdef MIRROR
     uniform sampler2D coast;
 #endif
@@ -15283,9 +15605,9 @@ function pqWorld(canvas, scene, profile, side=null) {
           (diff*3.05+spec*highlight(N,west,V,rough));
         for(int i=0;i<3;i++){
           vec3 toFire=lights[i].xyz-world;
+          if(i==2)toFire.x+=oilFlame.w*14.45;
           float d=dot(toFire,toFire);
-          float sway=1.+.033*sin(31.*currents.x+float(i)*11.)+.017*sin(43.*currents.x);
-          float power=lights[i].w*sway/(97.+d);
+          float power=lights[i].w*oilFlame[i]/(97.+d);
           vec3 F=unit(toFire);
           float face=sat(dot(N,F));
           float slope=.09+.91*face;
@@ -15411,10 +15733,11 @@ function pqWorld(canvas, scene, profile, side=null) {
           vec3(.91,.64,.36)*(.00028*strand+.00012*path));
         for(int i=0;i<3;i++){
           vec3 lamp=eye-lights[i].xyz;
+          if(i==2)lamp.x-=oilFlame.w*14.45;
           float reach=clamp(dot(lamp,V),0.,dist);
           vec3 off=lamp-V*reach;
           float d=dot(off,off);
-          radiance+=vec3(1.,.357,.066)*(19./(32.+d)+.085*exp(-.002*d));
+          radiance+=vec3(1.,.357,.066)*oilFlame[i]*(19./(32.+d)+.085*exp(-.002*d));
         }
         if(V.z>.09&&path>0.){
           float travel=(eye.z+23.)/V.z;
@@ -15448,6 +15771,9 @@ function pqWorld(canvas, scene, profile, side=null) {
     uniform vec4 currents;
     uniform float sunX,sunY,direct,hasCast;
     uniform float dusk,lamps;
+#ifdef PUBNICO
+    uniform mediump vec4 oilFlame;
+#endif
     // Moving cloud offset, signed precipitation, mist and sky warmth.
     uniform vec4 air;
     uniform sampler2D plants;
@@ -15771,6 +16097,20 @@ function pqWorld(canvas, scene, profile, side=null) {
         }
         c*=1.-block.y*vec3(.295,.272,.23);
       }
+#ifdef PUBNICO
+      // School mode keeps a short, inexpensive pool of firelight. The
+      // scaled offsets stay in range on mediump fragment processors.
+      if(oilFlame.x>0.&&col.a>2.34)c=col.rgb*vec3(1.25,1.15,1.05);
+      if(oilFlame.x>0.&&col.a<1.5){
+        vec3 p=world-vec3(-167.,47.,-32.);
+        vec3 q=world-vec3(124.,52.,-42.);
+        vec3 r=world-vec3(-136.+14.45*oilFlame.w,89.,58.);
+        p*=.029;q*=.029;r*=.037;
+        float heat=oilFlame.x/(.38+dot(p,p))+oilFlame.y/(.38+dot(q,q))+
+          oilFlame.z/(.55+dot(r,r));
+        c+=vec3(.34,.132,.026)*heat*(.18+c);
+      }
+#endif
       if(col.a>=0. && abs(world.y-max(ground,0.))<1.85){
         vec2 delta=world.xz-actor.xy;
         float contact=1.-smoothstep(.2,1.,length(delta/vec2(13.,8.)));
@@ -15976,7 +16316,11 @@ function pqWorld(canvas, scene, profile, side=null) {
       if(image.complete&&image.naturalWidth)uploadImage(true);
       else pending.push(load.then(uploadImage));
     });
-    const ready=pending.length?Promise.all(pending):null;
+    // Retain the defocused background while the same person moves. A
+    // room, lens or lighting change invalidates the plate, as do late images.
+    let backdrop=null,backdropKey='';
+    if(deluxe)extra.push(()=>{if(backdrop)gl.deleteTexture(backdrop);});
+    const ready=pending.length?Promise.all(pending).then(()=>{backdropKey='';}):null;
     U.overhead=gl.getUniformLocation(program,'overhead');
     U.viewSize=gl.getUniformLocation(program,'viewSize');
     const grain=new Uint8Array(128*128);
@@ -16005,7 +16349,36 @@ function pqWorld(canvas, scene, profile, side=null) {
     const sky=gl.createBuffer(),fixed=gl.createBuffer();buffers.push(sky,fixed);
     let vertices=new Float32Array(655360),count=0;
     function upload(buf,usage){gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,vertices.subarray(0,count),usage);buf.points=count/10;count=0;}
-    function draw(buf,start=0,points=buf.points){gl.bindBuffer(gl.ARRAY_BUFFER,buf);attrs.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,i===2?4:3,gl.FLOAT,false,40,i*12);});gl.drawArrays(gl.TRIANGLES,start,points);}
+    const flock=[],flight=new Float32Array(20);
+    const vessels=[],doryPose=new Float32Array(4),shipPose=new Float32Array(4);
+    if(deluxe){
+      U.keel=gl.getUniformLocation(program,'keel');
+      U.flight=gl.getUniformLocation(program,'flight[0]');
+      U.harbourMotion=gl.getUniformLocation(program,'harbourMotion');
+    }
+    function draw(buf,start=0,points=buf.points){
+      gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+      attrs.forEach((a,i)=>{
+        gl.enableVertexAttribArray(a);
+        gl.vertexAttribPointer(a,i===2?4:3,gl.FLOAT,false,40,i*12);
+      });
+      // The static vertex buffer never changes. Split only the batches
+      // crossing a deck boundary, including the mirrored water pass.
+      const end=start+points;
+      if(buf===fixed&&doryPose[3]){
+        for(const part of vessels){
+          if(part.start>=end)break;
+          if(part.end<=start)continue;
+          if(part.start>start)gl.drawArrays(gl.TRIANGLES,start,part.start-start);
+          gl.uniform4fv(U.keel,part.pose);
+          const a=max(start,part.start);
+          start=min(end,part.end);
+          gl.drawArrays(gl.TRIANGLES,a,start-a);
+          gl.uniform4f(U.keel,0,0,0,0);
+        }
+      }
+      if(end>start)gl.drawArrays(gl.TRIANGLES,start,end-start);
+    }
      const colors=new Map();
  function rgb(c){
   if(Array.isArray(c))return c;
@@ -16582,7 +16955,14 @@ function pqWorld(canvas, scene, profile, side=null) {
       });
     }
     if(!main){
-      figurePaint=papa?-3:-9;
+      // Record the world-space crease through both elbows on Papa,
+      // or the elbow carrying the coil in the shed. The forward axis
+      // also includes the rotation of the boatbuilder’s outer frame.
+      const hinge=frame(papa?[0,hips+4.48,1.07]:[-6.08,hips+4.347,1.444]);
+      const ahead=sub(base([0,0,1]),base([0,0,0]));
+      gl.uniform4f(gl.getUniformLocation(program,'workAxis'),...hinge,Math.atan2(ahead[0],ahead[2]));
+      gl.uniform3fv(gl.getUniformLocation(program,'workGrip'),frame([-4.56,hips+4.68,8.04]));
+      figurePaint=papa?-42:-43;
       if(papa){
         // A worn hardwood lobster measure. The same axis runs through
         // both palms, the bevelled edges and the cuts in the front face.
@@ -16661,6 +17041,7 @@ function pqWorld(canvas, scene, profile, side=null) {
         path(tone(top,1.31),.029,18,u=>arm(join(u)+.01,TAU*u,.015));
       }
       if(main&&side===1){joint=4;elbowPivot=frame(elbow);}
+      if(raised)figurePaint=-40;
       const end=(t)=>wrist.map((v,i)=>mix(v,elbow[i],t));
       limb(top,elbow,end(.21),[1.484,1.546,1.606,1.633,1.57,1.584,1.496,1.478,1.452],side,.154,true);
       dome(tone(top,.954),...elbow,1.621,1.598,1.624,13,8);
@@ -16684,7 +17065,7 @@ function pqWorld(canvas, scene, profile, side=null) {
         }
       }
      if(main)joint+=.25; // Hands follow the wrist.
-     else figurePaint=-1;
+     else figurePaint=raised?-41:-1;
      if(raised){
        // The heel of the palm emerges along the sleeve axis, then cups
        // the tool. Flex each finger around it and oppose the thumb.
@@ -16970,6 +17351,22 @@ function pqWorld(canvas, scene, profile, side=null) {
         const p=at(t,0)[0],q=at(t+.047,1)[0];
         tri(lash,p,q,[q[0]+.057*s,q[1]+.042*d,q[2]+.074]);
        }
+      }
+      if(deluxe){
+       // Two thin strips follow the curvature of each eye. Store travel
+       // from the lash line to the closed position in the colour field.
+       // A folded lid has zero area, leaving the original eye untouched.
+       for(const rim of [false,true]){
+        joint=rim?3.46:3.44;
+        skinPatch(24,rim?1:5,(u,v)=>{
+         const t=s*(u*2-1),h=rim?.89+.11*(1-v):.89*(1-v);
+         const top=upper(t)+.024*arch(t);
+         const at=k=>edge(t,mix(top,lower(t)-.022*arch(t),k),.083+.053*arch(t)*sin(PI*k));
+         const p=at(h);
+         return [p,sub(frame(p),frame(at(0)))];
+        });
+       }
+       joint=3;
       }
       if(!mapped){
       // Slightly irregular brow arches and individual hairs at the outer ends.
@@ -19045,7 +19442,12 @@ function pqWorld(canvas, scene, profile, side=null) {
         barrel(124,-42,1);
         barrel(84,-83,.78);
         // The hook passes through the lantern's wire bail and into the tie beam.
+        const hanging=count;
         lamp(-136,80,58,.66);
+        // Only this lamp hangs from the roof. Leave the wall hook fixed.
+        for(let j=hanging+9;j<count;j+=10){
+          vertices[j]=vertices[j]>2?-64:vertices[j]===-3?-60:-62;
+        }
         line(black,[[-136,106,57],[-136,102.5,57],[-137,102.3,57],[-137.38,103.63,57]],.41,-5);
         lamp(-167,37,-32,.16);
         lamp(124,42,-42,-.25);
@@ -21966,7 +22368,7 @@ function pqWorld(canvas, scene, profile, side=null) {
         let tideSeed=191605;
         const variation=()=>((tideSeed=Math.imul(tideSeed,1664525)+1013904223>>>0)/4294967296);
         const pick=(a,b)=>mix(a,b,variation()), weather=(c,v=.14)=>tone(c,pick(1-v,1+v));
-        const timber=-3, enamel=-4, metal=-5, sailcloth=-6, rockFace=-7, hempFibre=-9;
+        const timber=-3, enamel=-4, metal=-5, washing=-50, rockFace=-7, hempFibre=-9;
         const both=[-1,1], seam='#35271f',tar='#302b29',oak='#865033',cedar='#bd8e57',hemp='#b49566',iron='#433c38';
         const point=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
         const offset=([x,y,z],u=0,v=0,w=0)=>[x+u,y+v,z+w];
@@ -22456,7 +22858,7 @@ function pqWorld(canvas, scene, profile, side=null) {
               return offset(p,t*(2+fold*.53),-h*t+1.3*t*sin(u*PI),t*(3+2.7*sin(PI*u))+fold*(.23+t*.51));
             };
             const n=school?5:15;
-            for(let i=0;i<n;i++)loft(4,t=>[sheet(i/n,t),sheet((i+1)/n,t)],[[dyed,sailcloth]]);
+            for(let i=0;i<n;i++)loft(7,t=>[sheet(i/n,t),sheet((i+1)/n,t)],[[dyed,washing]]);
             if(!school)for(const u of [.04,.96])rod('#886849',offset(sheet(u,0),0,.78,.28),offset(sheet(u,0),0,-1.13,.28),.25,.14,4);
           }
         });
@@ -22481,6 +22883,7 @@ function pqWorld(canvas, scene, profile, side=null) {
             rod('#3c352f',[0,17,side*4.3],[9.5,29,side*3.6],1.21,1.08,4);
             stud([9,28,side*3.7],[0,0,side],.89,'#b48b56');
           }
+          const tackleStart=count;
           for(const h of [70,39]){
             oval('#453831',46,h,0,2.54,4.4,1.84,6,metal);
             if(!school)for(const side of both){
@@ -22492,6 +22895,11 @@ function pqWorld(canvas, scene, profile, side=null) {
           cord([[-5,14,0],[-3.7,98,0],[0,100,0],[42,73,0],[44,71,0],[44,38,0],
             [46,36,0],[48,38,0],[48,70,0]],.53,hemp);
           cord([[46,37,0],[46,33,0],[44,31,0],[45,28,0],[48,28,0],[49,31,0]],.71,iron);
+          // Timber, iron and line below the top block turn together.
+          // Tag the tackle, leaving the winch and shrouds untouched.
+          for(let j=tackleStart+9;j<count;j+=10){
+            if(vertices[j-9]>276)vertices[j]=vertices[j]===timber?-52:vertices[j]===hempFibre?-58:-54;
+          }
           if(school)return;
           // Turns of the hauling line between the iron ends of the drum.
           rod(iron,[-6,15,-8],[-6,15,9],1.21,1.21,8);
@@ -22511,6 +22919,7 @@ function pqWorld(canvas, scene, profile, side=null) {
 
         // Two-masted fishing schooner lying at anchor beyond the headland.
         // Curved topsides carry the sheer to the stem, canvas lashed to booms.
+        const shipStart=count/10;
         local(-506,0,-648,.21,.91,()=>{
           const section=(t,d,h)=>{
             const width=47*(t<0?1-.98*t*t:1-.58*t*t*t);
@@ -22550,8 +22959,13 @@ function pqWorld(canvas, scene, profile, side=null) {
           cord([[-249,62,0],[-189,23,0]],1.09,tar);
           strand(t=>[-193-56*t,56-61*t-9*sin(PI*t),0],8,1.62,tar);
         });
+        vessels.push({start:shipStart,end:count/10,pose:shipPose});
+        let birdNumber=0;
         for(const [x,y,z,s] of [[-182,123,-197,1.2],[-248,92,-122,.79],[-36,111,-236,.94],[17,125,-250,.68],[65,120,-279,.57]]){
-          local(x,y,z,pick(.1,1.1),s,()=>{
+          const first=count;
+          flock.push([x,y,z]);
+          pick(.1,1.1); // Keep the subsequent timber/weather variation.
+          local(0,0,0,0,s,()=>{
             oval('#c3bcae',0,0,0,1.2,1.23,3.65);
             rod('#c9b65e',[0,0,3],[0,0,4.65],.53,.14);
             for(const d of both){
@@ -22561,8 +22975,11 @@ function pqWorld(canvas, scene, profile, side=null) {
               tri('#928f86',[0,0,-1],[0,0,-5],[d*2,0,-5.3]);
             }
           });
+          for(let i=first+9;i<count;i+=10)vertices[i]=-90-birdNumber;
+          birdNumber++;
         }
 
+        const hullStart=count/10;
         // Émile's working dory. As in Lantern Reach, loft the laps, bevels, cap
         // rail and inwale from the same sections. Keep the sole level at y=5.06
         // for the original walking area, and clear the two feet of the trap.
@@ -22732,6 +23149,7 @@ function pqWorld(canvas, scene, profile, side=null) {
           }
           cord([[0,22.9,5],[-7,23,11],[-18,18,14],[-24,11,18],[-24,4,19],[-15,2,21],[11,1,22],[29,1,17]],.64);
         });
+        vessels.push({start:hullStart,end:count/10,pose:doryPose});
       }else if(bay){
         // A harbour view from the dory. No invented recruiting slogans.
         for(let i=0;i<51;i++)spruce(-615+i*24,-370,range(34,78),true);
@@ -23516,6 +23934,12 @@ function pqWorld(canvas, scene, profile, side=null) {
     const worker=deluxe?portraits[0]:null;
     if(worker){
       U.neighbour=gl.getUniformLocation(program,'neighbour');
+      if(side)U.oilFlame=gl.getUniformLocation(program,'oilFlame');
+      U.workPose=gl.getUniformLocation(program,'workPose');
+      U.eyePose=gl.getUniformLocation(program,'eyePose');
+      // Separate the ungloved skin from the animal silhouettes. All
+      // sleeves, hands and tools stay in the original static buffer.
+      for(let i=worker.begin+9;i<worker.first;i+=10)if(vertices[i]===-1)vertices[i]=-44;
       // Keep separate material numbers for the eyes, complexion, hair and cap.
       for(let i=worker.first+9;i<worker.end;i+=10)vertices[i]=-29-vertices[i];
     }
@@ -23535,6 +23959,10 @@ function pqWorld(canvas, scene, profile, side=null) {
     const stride=profile.kind==='long'?.48:profile.kind==='skirt'?.78:1;
     gl.uniform3fv(U.neckPivot,neckPivot);gl.uniform3fv(U.elbowPivot,elbowPivot);
     upload(fixed,gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+    if(deluxe&&!side&&worker){
+      vessels.push({start:worker.begin/10,end:worker.end/10,pose:doryPose},
+        {start:speakerStart,end:fixed.points,pose:doryPose});
+    }
     gl.uniform3fv(U.skyLow,rgb(low));gl.uniform3fv(U.skyHigh,rgb(high));gl.uniform3fv(U.lightColor,scene==='grandPreLookout'?[.91,.88,.96]:inside?[1.06,1.02,.96]:night?[.85,.95,1.14]:dawn?[.93,.96,1.07]:snowy?[.93,1.03,1.12]:[1.12,1.07,.95]);gl.uniform1f(U.indoor,Number(inside));
     // The broad daylight source is high enough for a readable westward
     // shadow. Cool overcast and indoor light are more diffuse and shorter.
@@ -23554,6 +23982,18 @@ function pqWorld(canvas, scene, profile, side=null) {
     // requiring depth textures. Contact lighting stays available on fallback.
     const media=window.matchMedia('(prefers-reduced-motion: reduce)');
     const stillCap=school?960:full?2048:1440;
+    function breeze(t){
+      for(let i=0;i<flock.length;i++){
+        const [x,y,z]=flock[i],p=i*.42-.87,a=p+t*(.189+.009*i);
+        const r=263-11*i;
+        flight[i*4]=x+r*(sin(a)-sin(p));
+        flight[i*4+1]=y+12*sin(2*a)+4*sin(t*1.6+i);
+        flight[i*4+2]=z-134*(cos(a)-cos(p));
+        flight[i*4+3]=Math.atan2(r*cos(a),134*sin(a));
+      }
+      if(flock.length)gl.uniform4fv(U.flight,flight);
+    }
+    if(deluxe)breeze(0);
     let casts=!night,lastYaw=null,lastPhase=null,lastGesture=null,elapsed=0,lastDraw=performance.now();
     if(hasPlants){
       plantTexture=gl.createTexture();
@@ -24003,11 +24443,11 @@ function pqWorld(canvas, scene, profile, side=null) {
       if(ray[1]>=-.02)return null;
       const step=(max(0,baseY)-eye[1])/ray[1];
       return [eye[0]+step*ray[0],eye[2]+step*ray[2]];
-    },paint(closeUp=0,gesture=0,player=null,subjects=null,frameWidth=school?640:864){
+    },paint(closeUp=0,gesture=0,player=null,subjects=null,frameWidth=school?640:864,clock=player){
       // Fixed aspect, bounded pixel count and event-driven redraws.
       // Supersample the still illustration. Keep live walking and gestures
       // at the lower resolution. The CSS stage and marker coordinates never move.
-      const moving=!!player?.turning || !!player?.moving || !!player?.stepping || !!player?.ambientMoving || gesture>.0001 || (closeUp>0 && closeUp<1);
+      const moving=!!clock?.harbourLive || !!player?.turning || !!player?.moving || !!player?.stepping || !!player?.ambientMoving || gesture>.0001 || (closeUp>0 && closeUp<1);
       const ratio=school&&moving?1.3:Math.min(2,Math.max(1.8,window.devicePixelRatio||1));
       // Keep continuous snowfall and rain in the walking budget.
       const precipitation=shower&&player&&!player.inspect&&!media.matches&&!document.documentElement.classList.contains('still');
@@ -24083,7 +24523,51 @@ function pqWorld(canvas, scene, profile, side=null) {
       gl.uniform3fv(U.gait,[active?sin(player.phase)*stride:0,active?cos(player.phase)*stride:0,scale]);
       gl.uniform1f(U.gesture,gesture);
       const calm=document.documentElement.classList.contains('still')||media.matches;
-      if(!calm&&!document.hidden){
+      if(deluxe){
+        elapsed=calm?0:clock?.harbourTime||0;
+        const work=clock?.work||0;
+        gl.uniform4f(U.harbourMotion,elapsed,calm?0:1,side?1:0,work);
+        if(worker){
+          // Compute the performance once per frame. Papa reads the notches.
+          // In the shed the fisher gathers the loose turns in one hand.
+          const t=calm?0:elapsed,breath=sin(1.6*t+.231*sin(t*.81));
+          const weight=.5-.5*cos(t*(side?1.19:.988)+.46*sin(t*.53));
+          const lift=weight*weight*(3-2*weight);
+          const examining=player?.inspect?.watch&&!player.inspect.gear;
+          const gesture=min(1,work);
+          const amount=mix(lift,1,gesture);
+          const elbow=(side?.297:.241)*amount+.021*breath+gesture*.154;
+          const sway=.12*sin(t*2.076+.14*sin(t*.47))+.058*sin(t*1.12)-.1*gesture;
+          const bendHead=(examining?.071:.195)*lift+.014*breath+.084*gesture;
+          const glance=(side?-.21:.099)*lift+.044*sin(t*1.46);
+          const emile=.249*sin(.77*t+.383*sin(.59*t))+.061*sin(1.94*t);
+          gl.uniform4f(U.workPose,elbow,sway,bendHead,.16*breath+.071*lift);
+          // Independent blinks, with a faster closing stroke than opening.
+          function blink(period,offset){
+            const x=(t+offset+.11*sin(.84*t+offset))%period;
+            const a=max(0,1-(x<.092?(.092-x)/.092:(x-.092)/.163));
+            return a*a*(3-2*a);
+          }
+          gl.uniform4f(U.eyePose,glance,emile,blink(3.91,side?1.62:2.7),blink(4.53,.87));
+        }
+        if(!side){
+          const t=elapsed;
+          breeze(t);
+          // A long, slow lift with a shorter cross swell. Dampen the
+          // apparent motion when the lens travels with a person on deck.
+          const aboard=player?.inspect?.watch||player?.inspect?.self;
+          const strength=calm?0:aboard ? .1 : 1;
+          const lift=.91*sin(1.64*t)+.41*sin(2.23*t+.52);
+          doryPose[0]=strength*lift;
+          doryPose[1]=strength*(.0092*cos(1.64*t)+.0031*sin(2.23*t));
+          doryPose[2]=strength*(.023*sin(1.87*t+.29)+.0064*sin(2.81*t));
+          doryPose[3]=strength;
+          shipPose[0]=1.63*sin(.96*t);
+          shipPose[1]=.0071*cos(.96*t);
+          shipPose[2]=.013*sin(1.11*t+.21);
+          shipPose[3]=-1;
+        }
+      }else if(!calm&&!document.hidden){
         const now=performance.now();
         // A long gap (hidden tab or idle view) never jumps the water ahead.
         elapsed+=Math.min(.2,(now-lastDraw)*.001);
@@ -24092,6 +24576,16 @@ function pqWorld(canvas, scene, profile, side=null) {
       // Wrap each texture offset at the grain tile boundary so mediump
       // shaders still resolve small changes during a long session.
       atmosphere(player?.lightStudy);
+      if(U.oilFlame){
+        // Three sheltered wicks, each with a different draft. Compute the
+        // flame response once per frame, even for the large window view.
+        const t=elapsed;
+        const flame=phase=>1+.089*sin(t*6.82+phase+sin(1.91*t+phase))+
+          .051*sin(t*10.77-phase)+.041*sin(t*2.211+phase);
+        const drift=.122*sin(t*4.34+.27*sin(t*1.42))+.031*sin(t*2.36);
+        if(calm)gl.uniform4f(U.oilFlame,1,1,1,0);
+        else gl.uniform4f(U.oilFlame,flame(.13),flame(2.8),flame(4.7),drift);
+      }
       gl.uniform4f(U.currents,(elapsed*.28)%128,(elapsed*.095)%128,(elapsed*.16)%128,(elapsed*.10)%128);
       // The shadow, reflection and visible mesh all use this same pose.
       if(full)gl.uniform1f(U.tideTime,elapsed);
@@ -24099,7 +24593,7 @@ function pqWorld(canvas, scene, profile, side=null) {
         // Translation cancels in the actor-relative texture. Only changes
         // to posture require another small shadow draw.
         const yaw=player?player.yaw:.26;
-        const phase=active?player.phase:emilePlayer&&full?elapsed:null;
+        const phase=active?player.phase:emilePlayer&&full&&!player?.inspect?elapsed:null;
         if(yaw!==lastYaw||phase!==lastPhase||gesture!==lastGesture){
           shadowPass(3,128,speakerStart,fixed.points-speakerStart);
           lastYaw=yaw;lastPhase=phase;lastGesture=gesture;
@@ -24118,8 +24612,9 @@ function pqWorld(canvas, scene, profile, side=null) {
         {begin:10*speakerStart,end:10*fixed.points}:player?.inspect?.subject;
       if(subject){
         const start=subject.begin/10, end=subject.end/10;
-        const plate=gl.createTexture();
-        if(plate){
+        const key=deluxe?[start,end,...eye,...back,focal,player?.lightStudy?.mode].join('/'):null;
+        const plate=deluxe?(backdrop||(backdrop=gl.createTexture())):gl.createTexture();
+        if(plate&&key!==backdropKey){
           gl.viewport(0,0,192,108);
           gl.uniform1f(U.skyPass,0);
           if(start)draw(fixed,0,start);
@@ -24132,10 +24627,14 @@ function pqWorld(canvas, scene, profile, side=null) {
           gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
           gl.copyTexImage2D(gl.TEXTURE_2D,0,gl.RGB,0,0,192,108,0);
           gl.viewport(0,0,canvas.width,canvas.height);
+          if(deluxe)backdropKey=key;
+        }
+        if(plate){
+          gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,plate);
           gl.clear(gl.DEPTH_BUFFER_BIT);
           gl.uniform1f(U.skyPass,-2);draw(sky);
           gl.bindTexture(gl.TEXTURE_2D,textures[0]);
-          gl.deleteTexture(plate);
+          if(!deluxe)gl.deleteTexture(plate);
         }
         gl.uniform1f(U.skyPass,-1);draw(fixed,start,end-start);
         gl.uniform1f(U.skyPass,0);
@@ -34984,7 +35483,7 @@ dialog.sg-feedback{color:#133639;background:#fffdf5;width:min(29rem,calc(100vw -
 </dialog>
 <script>
 (()=>{
-  const meta={"game":"The Day the Soldiers Came","page":"Story","character":"","version":"day-the-soldiers-came-2026-12-19-harbour-1"}, inbox="https://storygames-form.artfulmonkey64.chatgpt.site/suggest";
+  const meta={"game":"The Day the Soldiers Came","page":"Story","character":"","version":"day-the-soldiers-came-2026-12-19-tide-1"}, inbox="https://storygames-form.artfulmonkey64.chatgpt.site/suggest";
   const by=id=>document.getElementById(id), main=by('sgSuggest'), box=by('sgFeedback'),form=by('sgForm'),
     fields=by('sgFields'),category=by('sgCategory'),note=by('sgMessage'),send=by('sgSend'),
     cancel=by('sgCancel'),result=by('sgResult'),copy=by('sgCopy');

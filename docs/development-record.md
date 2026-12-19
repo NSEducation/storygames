@@ -61,6 +61,14 @@ In *The Day the Soldiers Came* and its quest preview, choose **Walk freely** and
 
 [The conversation checks](../review-tests/pubnico_people.py) now cover close-ups, questions, the gauge, release and retry. The browser checks used software WebGL at 390 × 844 and 1366 × 768. Hardware performance needs a school Chromebook check. The people, clothing, wharf and fishing method are interpretations for local review. The marks do not specify a legal length. Other quests and Émile’s separate story portrait still need individual review.
 
+### Motion in West Pubnico, passage 701
+
+[Review #123](https://github.com/NSEducation/storygames/pull/123) · [Walk on the dory](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=wharf#day-the-soldiers-came/701) · [Enter the shed](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=shed#day-the-soldiers-came/701) · [Short video](review-pictures/pubnico/wharf-motion.mp4)
+
+In *The Day the Soldiers Came* and the quest preview, Émile, Papa and the fisher breathe, glance and blink. The boats move on the swell, gulls turn over the harbour and the hanging lamp sways in the shed. Raising the lobster trap from the first-person dory lets water run back into the harbour. In **Walk freely**, choose **See Papa** then **See the gauge** to lift his measuring stick. Try **See the fisher** and **See the line** in the shed.
+
+Use **Pause motion** to hold the view. Reduced motion lets students switch directly between the two positions of each tool. The walk stops drawing idle frames behind conversations, the field book and the measuring activity, and when the scene is out of sight. The [motion checks](../review-tests/pubnico_motion.py) exercise these controls with keyboard and touch. Check the handling of the gear, both boats, the lamp and all three characters with local reviewers. Performance on a school Chromebook still needs a device test.
+
 ### Future idea after the graphics work
 
 Consider a First World War aerial observation activity. The [Canadian War Museum](https://www.warmuseum.ca/cwm/exhibitions/chrono/1914air_e.html) documents Canadians serving as reconnaissance pilots and observers in British air services. A pilot could fly a two-seat aircraft while an observer photographs landmarks for a map. A [kite balloon](https://www.warmuseum.ca/firstworldwar/objects-and-photos/photographs/life-at-the-front-photographs/kite-balloon/) would stay tethered to a ground winch. Check the unit, aircraft and date against the storyline before building either version. This is a proposed activity.

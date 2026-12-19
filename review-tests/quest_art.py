@@ -138,6 +138,7 @@ def quest(slug, hero, page, q, data, preview=False):
         for role, name, tool in [('papa', 'Papa', 'carved gauge'), ('fisher', 'The fisher', 'coiled line')]:
             yield row('closeup', 'watch/' + role, name + ' · face and camera turns')
             yield row('closeup', 'watch/' + role + '/gear', name + ' · ' + tool)
+            yield row("closeup", "watch/" + role + "/lift", name + " · lift and lower the " + tool)
         for key, label in [('stick', 'Line up the stick'), ('compare', 'Check the shell'),
                            ('release', 'Return the lobster to the harbour')]:
             yield row('activity', 'measure/' + key, label)
