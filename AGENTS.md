@@ -73,6 +73,7 @@ Read the [Storygames development record](docs/development-record.md) for sitewid
 
 - The site is plain files with no build step. To preview, run `python3 -m http.server 8000` in the repository root and open a page such as `http://localhost:8000/world-war-one/`.
 - `main` is the live site. Merging into it publishes through GitHub Pages within a few minutes. Work on a branch and open a pull request. Never push straight to `main`.
+- Mark wants requested Storygames changes published as part of the work unless he asks to hold them. After the checks pass, merge the pull requests for that update, verify the changed pages on the live site and share the links. Leave unrelated work alone.
 
 ## Current project: graphics upgrade (December 2026)
 
