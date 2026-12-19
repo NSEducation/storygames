@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 23 | 523–723 |
-| Hands-on time | 30–50 hours | 92 minutes | 31 h 32 min to 51 h 32 min |
+| Prompts or tasks | 500–700 | 26 | 526–726 |
+| Hands-on time | 30–50 hours | 104 minutes | 31 h 44 min to 51 h 44 min |
 | Active days | 29 | 0 new dates | 29 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 9 min to 51 h 55 min**. December 19 already counts as an active day.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 18 min to 52 h 10 min**. December 19 already counts as an active day.
 
 ## Work since the baseline
 
@@ -28,6 +28,9 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-19 | ChatGPT chat | 1 | 4 estimated | Clarified the difference between the longer harbour request and the adapted Lantern Reach prompt. | — |
 | 2026-12-19 | Codex | 1 | 4 estimated | Rebuilt Papa and the fisher in West Pubnico, added close-ups and let players measure and return the lobster. | [#122](https://github.com/NSEducation/storygames/pull/122) |
 | 2026-12-19 | Codex | 1 | 4 estimated | Animated Émile, Papa, the fisher and the harbour in West Pubnico. Added controls to lift the gear and pause movement. | [#123](https://github.com/NSEducation/storygames/pull/123) |
+| 2026-12-19 | Codex | 1 | 4 estimated | Varied character builds across the five games, 19 adventure prototypes and 3D quests. Updated the gallery and fallback pictures. | [#124](https://github.com/NSEducation/storygames/pull/124) · [#125](https://github.com/NSEducation/storygames/pull/125) · [#126](https://github.com/NSEducation/storygames/pull/126) · [#127](https://github.com/NSEducation/storygames/pull/127) · [#128](https://github.com/NSEducation/storygames/pull/128) |
+| 2026-12-19 | Codex | 1 | 4 estimated | Recorded the West Pubnico walking view as a reference alongside Lantern Reach and checked how the two progress counts work. | [#128](https://github.com/NSEducation/storygames/pull/128) |
+| 2026-12-19 | Codex | 1 | 4 estimated | Integrated movement, individual builds and the West Pubnico reference into the continuing graphics review. | [#128](https://github.com/NSEducation/storygames/pull/128) |
 
 ## Starting point
 

@@ -4,6 +4,12 @@
 
 ## Approved visual references
 
+**December 19, 2026** · [West Pubnico in motion](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=wharf#day-the-soldiers-came/701) · [Video](review-pictures/pubnico/wharf-motion.mp4)
+
+Keep the view of Émile and Papa on the dory with the sun behind the wharf as a second reference alongside Lantern Reach. Compare movement, depth, local detail and the clarity of the people and controls on a phone. In this view the number found counts the clues. The field book counts completed tasks.
+
+[Compare the casts of all five games](cast-review.md). The latest pass adjusts individual proportions and how clothing fits in illustrations, adventure figures and 3D scenes. A change recorded in this pass still needs a full scene review. Check the earlier issues with special pictures, faces and composition separately.
+
 **December 19, 2026** · [Émile in motion and Papa’s compass, #119](https://github.com/NSEducation/storygames/pull/119)
 
 Mark approved the West Pubnico checkpoint on December 19. The automatic review has resumed. Use Émile’s playable close-up as a reference for people in motion and Papa’s compass in passage 702 as a reference for still illustrations. Keep comparing the lighting, water and depth of each setting with Lantern Reach.
@@ -77,6 +83,8 @@ The first comparison sheets show [all 19 story openings](review-pictures/story-f
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 
 ## How to continue the review
+
+- Build each change into the finished scene. Keep the same character proportions when upgrading the face, clothing and movement. Reuse the model for every angle, costume and appearance that shares it. Leave a view on the review list if it still needs work on the people, light, depth or interaction after a shared change.
 
 - Check the live result from the preceding change first. Read the latest main branch, outstanding PRs, [development record](development-record.md) and last progress notes. Work through related shots in one game at a time.
 - Use the CSV key and area to identify a view. Story links open the character. The key gives the passage to reach. Adventure links open a chapter where supported. Quest keys begin with the originating page. Revisit all relevant states even when they share a picture.

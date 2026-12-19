@@ -18,9 +18,15 @@ The book illustration establishes the place. Students notice details, read the p
 
 ## Character studies
 
+Use the [cast comparisons](cast-review.md) to match a person’s build in the story, the adventure and the 3D walk. Vary stature, shoulder width, torso, hips and depth. Keep a character recognizable when they turn, change clothes or sit. Check the hand against the handle or line, the seat against the chair and the feet against the ground.
+
+Use the passage to decide when to draw a change in someone’s appearance. A period of hunger can affect people of different builds. Keep the effects specific to the people, time and branch described. Never assign a body type by culture, occupation or income. Show the surrounding conditions through objects, portions and actions where the story supports them.
+
 Keep a speaker’s hairline, age, skin tone and clothing consistent between the walk and the conversation. Frame children and adults according to their height. Leave enough room for headwear and keep light on the eyes. Test the darkest scene in the [river interview](character-art.html#river). Check for objects blocking the speaker when switching from a walk to a conversation. Compare the shoulders and sleeves in both standing and seated poses.
 
 Keep the 19 original opening compositions and the hand-drawn milling table separate from the regular figure revisions. Review new character illustrations with community readers and record the affected passages. When rebuilding a 3D character, update the still pictures with [the scene renderer](../review-tests/render_art.py), then check the walking view, text view and gallery together.
+
+When replacing a drawing or model, carry its proportions forward. In each story page, `castFit8` gives the ratios used by the illustrations. For an adventure, `figureCuts` also gives front-to-back depth. In the 3D scenes, `playerFits` applies to the character’s original setting across later walks. Review changes at each age and on each route, especially after a change of clothes.
 
 ## Walking camera and field book
 

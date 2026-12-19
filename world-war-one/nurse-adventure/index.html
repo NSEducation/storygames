@@ -251,7 +251,7 @@ button:enabled:hover{filter:brightness(1.1)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.5.0', VERSION_LABEL='The Nursing Sister story as an adventure · December 19, 2026 · Character illustrations';
+const VERSION='1.6.0', VERSION_LABEL='The Nursing Sister story as an adventure · December 19, 2026 · Character proportions';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -546,7 +546,42 @@ async function cutaway(id,fn){const back=[S.room,hero.x,hero.y,hero.dir];enterRo
 // ---------- people ----------
 const SPR={};
 const spOf=who=>val(CAST[who].sp);
-function sprite(who,dir,f,pose,fx){const sp=spOf(who),k=who+'|'+sp.id+'|'+dir+f+(pose||'')+(fx||'');if(!SPR[k]){const c=mk(32,sp.h+10);parts2(c.getContext('2d',{willReadFrequently:true}),personParts(sp,dir==='left'?'right':dir,f,pose,fx),16,sp.h+6,dir==='left');enamelFigure(c,sp);SPR[k]=c;}return SPR[k];}
+// Art only. Keep the original age, hit boxes, walk paths and tool grips.
+// Each set gives relative height, shoulders, waist, hips and side depth.
+const figureCuts={
+ gboy:[0.98,0.945,0.92,0.95,0.93],
+ matronvg:[1.035,1.14,1.14,1.09,1.13],
+ ned:[0.975,1.115,1.13,1.065,1.12],
+ nurse1:[1.02,1.03,0.98,1.015,1.01],
+ pr1:[1.025,0.955,0.93,0.94,0.94],
+ pr2:[1,0.975,0.92,0.93,0.94],
+ pr3:[0.985,0.94,0.91,0.96,0.925]
+};
+function figureCut(who,lean=false){
+ if(!figureCuts[who]){
+  // A stable cut for each background performer, independent of costume.
+  let seed=0;
+  for(const ch of who)seed=(seed*31+ch.charCodeAt(0))>>>0;
+  figureCuts[who]=[
+   [.97,.96,.94,.97,.95],[1.03,1.025,1,1,.99],[1,1.06,1.08,1.05,1.07],
+   [.985,1.04,.98,.99,1.02],[1.015,.965,.98,1.01,.98],[.995,.99,1.04,1.03,1.045]
+  ][seed%6];
+ }
+ const fit=figureCuts[who];
+ return lean?[fit[0],Math.min(1,fit[1]),.91,.94,.91]:fit;
+}
+function sprite(who,dir,f,pose,fx){
+ const sp=spOf(who),lean=false,k=who+'|'+sp.id+'|'+dir+f+(pose||'')+(fx||'')+(lean?'|lean':'');
+ if(!SPR[k]){
+  const fit=figureCut(who,lean),h=Math.round(sp.h*fit[0]);
+  const c=mk(32,h+10);
+  parts2(c.getContext('2d',{willReadFrequently:true}),
+   personParts(sp,dir==='left'?'right':dir,f,pose,fx,h,fit),16,h+6,dir==='left');
+  enamelFigure(c,sp);
+  SPR[k]=c;
+ }
+ return SPR[k];
+}
 function fxOf(who,x,idle){if(motionOff)return 0;if(msgCur&&msgCur.who===who&&performance.now()-shownAt<1700)return Math.floor(tNow*8)%2?2:0;return idle&&((tNow*1000+x*53)%4300)<130?1:0;}
 function scaleAt(y){const sc=room&&room.scale;if(!sc)return 1;const t=clamp((y-sc[0])/(sc[2]-sc[0]),0,1);return sc[1]+(sc[3]-sc[1])*t;}
 function drawFig(who,x,y,dir,f,pose,k,fx){const c=sprite(who,dir,f,pose,fx),s=k||scaleAt(y),dw=Math.round(32*s),dh=Math.round(c.height*s);x=Math.round(x);y=Math.round(y);g=ctx;groundShadow(x,y,s);ctx.drawImage(c,x-Math.round(16*s),y-Math.round((c.height-4)*s)-(f===1||f===3?1:0),dw,dh);}
@@ -863,11 +898,50 @@ function parts2(c,list,ox,oy,mir){const X=p=>mir?ox-p[0]-p[2]:ox+p[0];for(const 
 const lum=c=>parseInt(c.slice(1,3),16)+parseInt(c.slice(3,5),16)+parseInt(c.slice(5,7),16);
 const sheen=c=>lum(c)<300?shade(c,1.7):shade(c,.84);
 // fx: 1 = blink, 2 = mouth open (talking).
-function personParts(sp,dir,f,pose,fx){
- const L=[],h=sp.h,hh=h<27?7:8,hw=hh===7?3:4,th=Math.round((h-hh)*.45),w=sp.w||(h<27?3:h<34?4:5),sit=pose==='sit',M=Math.max;
+function personParts(sp,dir,f,pose,fx,h,fit){
+ const L=[],hh=sp.h<27?7:8,hw=hh===7?3:4,th=Math.round((h-hh)*.45),w=sp.w||(sp.h<27?3:sp.h<34?4:5),sit=pose==='sit',M=Math.max;
+ // Keep hands fixed to benches, ropes and carried objects.
+ const oldTorso=Math.round((sp.h-hh)*.45);
+ const gripY=hh-sp.h+(sit?Math.round((sp.h-hh-oldTorso)*.42):0);
  const lh0=h-hh-th,drop=sit?Math.round(lh0*.42):0,lh=lh0-drop,yH=-h+drop,yT=yH+hh,yW=yT+th;
  const sk=sp.skin,sk2=shade(sk,.87),sk3=shade(sk,.68),ha=sp.hair,hl=sheen(ha),tp=sp.top,t2=shade(tp,.78),t1=shade(tp,1.14),bt=sp.bot,b2=shade(bt,.75),b1=shade(bt,1.18),sh=sp.shoe||'#241a14',s1=shade(sh,1.7),lg=sp.legs||'#2a2622',E='#1a1420',hc=sp.hatc,rb=sp.ribbon||ha;
  const long=sp.kind==='long',skirt=sp.kind==='skirt',knee=sp.kind==='knee',kl=M(3,Math.round((h-hh-th)*.5)),ac=sp.vest?sp.shirt:tp,a2=shade(ac,.78),band=sp.band||shade(hc||'#000000',.6),BR='#c8a040',coat=sp.coat,sl=M(3,Math.round(lh*.45)),cl=coat?Math.round(lh*.55):0,tw=2*w,mouth=fx===2?'#5a2622':shade(sk,.74);
+ // Fit the cloth in whole pixels before drawing its dark outline.
+ // The side view uses depth, while the front and back use chest and hip span.
+ const profile=dir==='right',gauge=w===3?8:profile?12:15;
+ const pixels=ratio=>Math.round((ratio-1)*gauge);
+ const chest=pixels(profile?fit[4]:fit[1]),waist=pixels(profile?fit[4]:fit[2]);
+ const hip=pixels(profile?fit[4]:fit[3]);
+ // The sleeves hang straight from the shoulder. Keep the cuffs and
+ // hands on the same seam, including the two raised walking frames.
+ const sleeveX=left=>left?-w-2-Math.trunc(chest/2):w+chest-Math.trunc(chest/2);
+ function clothStart(){
+  // Skirt panels follow the hips. Leave stockings and shoes untouched.
+  if(!long&&!skirt)return L.length;
+  const panel=L.findIndex(r=>r[1]===yW&&r[2]>=tw-2);
+  return panel<0?L.length:panel;
+ }
+ function cut(first){
+  if(!chest&&!waist&&!hip)return;
+  const edge=w-(profile?2:1);
+  for(const part of L.splice(first)){
+   const [x,y,width,height,col,mode]=part;
+   if(y<yT||height<1||(x>-edge&&x+width<edge)){
+    L.push(part);continue;
+   }
+   let prev;
+   for(let i=0;i<height;i++){
+    const row=y+i-yT;
+    const shift=row>=th?hip:row<th*.35?chest:waist;
+    // Move stripes with the seam. Stretch only full-width panels.
+    const lo=x<=-edge?-Math.trunc(shift/2):0;
+    const hi=x+width>=edge?shift-Math.trunc(shift/2):0;
+    const left=x+(x>=0?hi:lo),right=x+width+(x+width<=0?lo:hi);
+    if(prev&&prev[0]===left&&prev[2]===right-left)prev[3]++;
+    else{prev=[left,y+i,right-left,1,col,mode];L.push(prev);}
+   }
+  }
+ }
  if(dir!=='right'){
   const front=dir==='down',lu=f===1?2:0,ru=f===3?2:0;
   if(long)L.push([-w+1,-2,w-2,2,sh],[1,-2,w-2,2,sh],[-w-1,yW,tw+2,lh-2,bt],[-w-2,-5,tw+4,3,bt],[w-1,yW,2,lh-2,b2,1],[-w,yW+1,1,M(1,lh-5),b1,1],[-2,yW+3,1,M(1,lh-6),b2,1],[2,yW+2,1,M(1,lh-5),b2,1],[-w-2,-3,tw+4,1,b2,1]);
@@ -875,6 +949,7 @@ function personParts(sp,dir,f,pose,fx){
    if(knee)L.push([-w+1,yW,w-2,kl,bt,1],[1,yW,w-2,kl,bt,1],[-w+1,yW,tw-2,2,bt,1],[-w+1,yW+kl-1,w-2,1,b2,1],[1,yW+kl-1,w-2,1,b2,1]);
    else if(!skirt){L.push([-w+1,top+1,1,M(1,-5-lu-top),b1,1],[w-2,top+1,1,M(1,-5-ru-top),b2,1]);if(sp.puttee){const ph=Math.round(lh*.42);L.push([-w+1,-3-lu-ph,w-2,ph,sp.puttee,1],[1,-3-ru-ph,w-2,ph,sp.puttee,1]);}}
    else L.push([-w-1,yW,tw+2,sl+1,bt],[w-1,yW,2,sl+1,b2,1],[-w,yW+1,1,M(1,sl-1),b1,1],[-1,yW+2,1,M(1,sl-2),b2,1],[-w-1,yW+sl,tw+2,1,b2,1]);}
+  const cloth=clothStart();
   L.push([-w,yT,tw,th+cl,tp]);if(coat)L.push([-w-1,yW,tw+2,cl,tp]);
   L.push(front?[w-2,yT,2,th+cl,t2,1]:[-w,yT,2,th+cl,t2,1],front?[-w,yT+1,1,th+cl-2,t1,1]:[w-1,yT+1,1,th+cl-2,t1,1]);
   if(front){
@@ -889,10 +964,11 @@ function personParts(sp,dir,f,pose,fx){
   }else{if(sp.susp)L.push([-2,yT,1,th,sp.susp,1],[1,yT,1,th,sp.susp,1]);if(sp.apron&&!coat)L.push([-w,yW-1,tw,1,sp.apron,1],[-1,yW,2,2,sp.apron,1]);else if(!coat&&(long||skirt))L.push([-w,yW-1,tw,1,t2,1]);if(coat)L.push([0,yT+3,1,th+cl-4,t2,1]);}
   if(sp.shawl)L.push([-w-1,yT,tw+2,4,sp.shawl],front?[-2,yT+4,4,3,sp.shawl,1]:[-w,yT+4,tw,2,sp.shawl,1],[-w-1,yT+3,tw+2,1,shade(sp.shawl,.8),1]);
   if(sp.scarf)L.push([-w+1,yT-1,tw-2,2,sp.scarf,2],front?[w-3,yT+1,2,5,sp.scarf,1]:[-1,yT+1,2,4,sp.scarf,1]);
+  cut(cloth);
   const al=th-1;
-  if(pose==='reach')L.push([-w-2,yT-6,2,8,ac,2],[w,yT-6,2,8,ac,2],[-w-2,yT-8,2,2,sk,2],[w,yT-8,2,2,sk,2]);
-  else if(pose==='hold'||sit){L.push([-w-2,yT,2,al-2,ac,2],[w,yT,2,al-2,ac,2]);if(front)L.push([-w-1,yT+al-3,w,2,ac,1],[1,yT+al-3,w,2,ac,1],[-2,yT+al-3,4,2,sk,1],[-2,yT+al-2,4,1,sk2,1]);}
-  else{const la=al+(f===1?1:f===3?-1:0),ra=al+(f===3?1:f===1?-1:0);L.push([-w-2,yT,2,la,ac,2],[w,yT,2,ra,ac,2],[-w-2,yT+la,2,2,sk,2],[w,yT+ra,2,2,sk,2],[-w-2,yT+la-1,2,1,a2,1],[w,yT+ra-1,2,1,a2,1]);if(sp.garter)L.push([-w-2,yT+3,2,1,E,1],[w,yT+3,2,1,E,1]);}
+  if(pose==='reach')L.push([-w-2,gripY-6,2,8,ac,2],[w,gripY-6,2,8,ac,2],[-w-2,gripY-8,2,2,sk,2],[w,gripY-8,2,2,sk,2]);
+  else if(pose==='hold'||sit){L.push([-w-2,yT,2,gripY-yT+oldTorso-3,ac,2],[w,yT,2,gripY-yT+oldTorso-3,ac,2]);if(front)L.push([-w-1,gripY+oldTorso-4,w,2,ac,1],[1,gripY+oldTorso-4,w,2,ac,1],[-2,gripY+oldTorso-4,4,2,sk,1],[-2,yT+gripY-yT+oldTorso-3,4,1,sk2,1]);}
+  else{const la=al+(f===1?1:f===3?-1:0),ra=al+(f===3?1:f===1?-1:0);L.push([sleeveX(true),yT,2,la,ac,2],[sleeveX(false),yT,2,ra,ac,2],[sleeveX(true),yT+la,2,2,sk,2],[sleeveX(false),yT+ra,2,2,sk,2],[sleeveX(true),yT+la-1,2,1,a2,1],[sleeveX(false),yT+ra-1,2,1,a2,1]);if(sp.garter)L.push([sleeveX(true),yT+3,2,1,E,1],[sleeveX(false),yT+3,2,1,E,1]);}
   if(front){
    L.push([-hw+1,yH,2*hw-2,hh,sk],[-hw,yH+1,2*hw,hh-2,sk],[hw-1,yH+2,1,hh-4,sk2,1],[-hw+1,yH,2*hw-2,1,ha,1],[-hw,yH+1,2*hw,1,ha,1],[-hw,yH+2,1,2,ha,1],[hw-1,yH+2,1,2,ha,1],[-1,yH,2,1,hl,1]);
    if(fx===1)L.push([-2,yH+4,1,1,sk3,1],[1,yH+4,1,1,sk3,1]);else L.push([-2,yH+3,1,2,E,1],[1,yH+3,1,2,E,1]);
@@ -940,12 +1016,14 @@ function personParts(sp,dir,f,pose,fx){
    step(st[1],false);step(st[0],true);
    if(skirt)L.push([-w+1,yW,tw-2,sl+1,bt],[-w+1,yW,2,sl+1,b2,1],[w-3,yW+1,1,M(1,sl-1),b1,1],[-w+1,yW+sl,tw-2,1,b2,1]);
   }
+  const cloth=clothStart();
   L.push([-w+1,yT,tw-2,th+cl,tp],[-w+1,yT,2,th+cl,t2,1],[w-2,yT+1,1,th+cl-2,t1,1]);
   if(sp.shirt&&!coat)L.push([w-2,yT,1,3,sp.shirt,1]);
   if(sp.susp)L.push([0,yT,1,th,sp.susp,1]);
   if(sp.apron&&!coat)L.push([w-2,yT+3,1,th-3+(long?lh-4:skirt?sl:0),sp.apron,1]);else if(!coat&&(long||skirt))L.push([-w+1,yW-1,tw-2,1,t2,1]);
   if(sp.shawl)L.push([-w,yT,tw,4,sp.shawl],[-w,yT+3,tw,1,shade(sp.shawl,.8),1]);
   if(sp.scarf)L.push([-w+2,yT-1,tw-3,2,sp.scarf,2],[-w+1,yT+1,2,4,sp.scarf,1]);
+  cut(cloth);
   L.push([-2,yH,5,hh,sk],[-3,yH+1,7,hh-2,sk],[4,yH+4,1,1,sk],[-2,yH,5,1,ha,1],[-3,yH+1,6,1,ha,1],[-3,yH+2,3,hh-4,ha,1],[0,yH,2,1,hl,1],[0,yH+4,1,2,sk2,1]);
   if(fx===1)L.push([2,yH+4,1,1,sk3,1]);else L.push([2,yH+3,1,2,E,1]);
   L.push([3,yH+hh-2,1,1,mouth,1]);
@@ -962,16 +1040,16 @@ function personParts(sp,dir,f,pose,fx){
   if(sp.hat==='kerchief')L.push([-4,yH-1,6,hh-1,hc],[-4,yH+hh-2,3,2,hc,1]);
   if(sp.hat==='tricorn')L.push([-3,yH-3,7,2,hc],[-5,yH-1,11,2,hc],[5,yH-2,1,1,hc]);
   if(sp.hat==='knit')L.push([-3,yH-2,7,4,hc],[-1,yH-4,2,2,shade(hc,1.3)],[-3,yH+1,7,1,shade(hc,.7),1]);
-  if(pose==='reach')L.push([-1,yT+1,3,3,ac,2],[1,yT+2,6,3,ac,2],[7,yT+2,2,3,sk,2]);
-  else if(pose==='wind')L.push([-2,yT+1,3,3,ac,2],[-4,yT-3,3,5,ac,2],[-4,yT-6,2,3,sk,2]);
-  else if(pose==='hold'||sit)L.push([-1,yT+1,3,4,ac,2],[0,yT+4,5,3,ac,2],[5,yT+4,2,3,sk,2],[4,yT+4,1,3,a2,1]);
+  if(pose==='reach')L.push([-1,yT+1,3,3,ac,2],[1,gripY+2,6,3,ac,2],[7,gripY+2,2,3,sk,2]);
+  else if(pose==='wind')L.push([-2,yT+1,3,3,ac,2],[-4,gripY-3,3,5,ac,2],[-4,gripY-6,2,3,sk,2]);
+  else if(pose==='hold'||sit)L.push([-1,yT+1,3,4+gripY-yT,ac,2],[0,gripY+4,5,3,ac,2],[5,gripY+4,2,3,sk,2],[4,gripY+4,1,3,a2,1]);
   else{const ax=[0,-2,0,2][f];L.push([-1,yT+1,3,4,ac,2],[-1+ax,yT+4,3,M(1,th-5),ac,2],[-1+ax,yT+th-1,3,2,sk,2],[-1+ax,yT+th-2,3,1,a2,1]);}
  }
  // Add cloth folds and a turned cuff without shifting the hands in object poses.
  if(dir!=='right'){
   const front=dir==='down';
   if(!pose&&th>=7)for(const left of [true,false]){
-   const x=left?-w-2:w,dy=(f===1?1:f===3?-1:0)*(left?1:-1),wrist=yT+th-1+dy;
+   const x=sleeveX(left),dy=(f===1?1:f===3?-1:0)*(left?1:-1),wrist=yT+th-1+dy;
    L.push([x,yT,2,1,shade(ac,1.1),1],[x+(left?0:1),yT+1,1,th-4+dy,a2,1],
           [x,wrist+1,2,1,sk2,1],[x+(left?1:0),wrist,1,1,sk,1]);
   }
@@ -1010,7 +1088,7 @@ function personParts(sp,dir,f,pose,fx){
 // Paint each expression once at its display size. The game clock controls blinking and speech.
 const POR={};
 function portrait(who,blink,open){
- const sp=spOf(who),key=who+'|'+sp.id+'|'+(+!!blink)+(+!!open);
+ const sp=spOf(who),lean=false,key=who+'|'+sp.id+'|'+(+!!blink)+(+!!open)+(lean?'|lean':'');
  if(POR[key])return POR[key];
  const c=mk(64,64),p=c.getContext('2d'),skin=sp.skin,hair=sp.hair,h=sp.hat,hc=sp.hatc,top=sp.top;
  const older=sp.old||lum(hair)>410&&Math.abs(parseInt(hair.slice(1,3),16)-parseInt(hair.slice(5),16))<22;
@@ -1039,7 +1117,12 @@ function portrait(who,blink,open){
   edge('#fff4cc33','M'+(x-6)+' 13 q1 -4 5 -5',1.5);
   edge(sp.ribbon||hair,'M'+(x<32?16:48)+' 11 v9',3);
  }
- // Shoulders, seams and the existing clothing layers.
+ // Adjust the clothing at the shoulder seam without stretching the face.
+ const fit=figureCut(who,lean);
+ p.save();
+ p.translate(32,45);
+ p.scale(fit[1],1+(fit[2]-1)*.48);
+ p.translate(-32,-45);
  fill(cloth,'M1 65 Q3 53 10 51 L25 45 H39 L54 51 Q61 53 63 65Z');
  if(sp.vest){
   fill(wash(sp.shirt,32,30),'M1 65 Q3 53 10 51 L17 48 Q12 57 15 65 M63 65 Q61 53 54 51 L47 48 Q52 57 49 65');
@@ -1070,6 +1153,7 @@ function portrait(who,blink,open){
   fill(wash(sp.scarf,32,13),'M20 43 Q32 48 44 43 L45 51 42 52 44 63 H37 L35 53 20 51Z');
   edge(shade(sp.scarf,.63),'M23 48 Q33 52 43 48');
  }
+ p.restore();
  // The face is modelled in the speaker's own palette, lit from the upper left.
  for(const x of [18,46]){oval(x===18?skin:shadow,x,29,3,4.5);oval(shadow,x,29,1.3,2.5);}
  p.save();
