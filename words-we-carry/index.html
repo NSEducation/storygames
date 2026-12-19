@@ -3038,7 +3038,8 @@ const ART = (() => {
       if (L.snowshoes) s.push(`<g fill="none" stroke="${A('#8A6A44')}" stroke-width="0.9"><ellipse cx="-2" cy="-0.6" rx="10.5" ry="2.3"/><ellipse cx="8" cy="-0.2" rx="10.5" ry="2.3"/><path d="M-6,-2.6 L-6,1.4 M2,-2.7 L2,1.5 M4,-2.3 L4,1.9 M12,-2.4 L12,2" stroke-width="0.6"/></g>`);   // snowshoes with frames of ash or beech
       s.push(RC(-Gm.neck, Gm.hy + Gm.hr - 2.2, Gm.neck * 2, Gm.sh - Gm.hy - Gm.hr + 3, L.skin));
       s.push(stitch8(wash(0,Gm.hy+Gm.hr-2,Gm.neck,Gm.sh-Gm.hy-Gm.hr+2.5)('M-100 0 L100 0 L97 57 L-48 87 L-99 98Z',umber,.31)));
-      s.push(head(0.3, Gm.hy, Gm.hr, L));
+      const portrait = head(0.3, Gm.hy, Gm.hr, L);
+      s.push(opt.tilt ? piece8(Gm.hy-Gm.hr,Gm.hy+Gm.hr,'<g transform="rotate('+opt.tilt+' 0 '+Gm.hy+')">'+portrait+'</g>') : portrait);
       return s.join('');
     }
     // an old person: a little shorter, leaning on a stick
@@ -3119,6 +3120,100 @@ const ART = (() => {
         P('M-22,0 L-22,-17.6 L-17.6,-18.7 L-17,0 Z', fold) +
         LN([[-6, -16.4], [1, -7]], crease, 0.9) + LN([[13, -13.2], [18, -5]], crease, 0.9) + LN([[30, -13.8], [33, -6]], crease, 0.8) +
         sleeve8([[-28, -15.6], [-10.5, -13.4]], L.sleeveC || L.top, 4.2) + storyPalm(-8.6, -13.2, 2.2, L.skin, 9, 1);
+    }
+    // Opening scenes use the same cast and clothing as the rest of each story.
+    // Keep tools and their grips together, in the figure's local coordinates.
+    function openingPose(L, action) {
+      const face = (x,y,r,a) => '<g data-bounds="'+(y-r)+','+(y+r)+'" transform="rotate('+a+' '+x+' '+y+')">'+head(x,y,r,L)+'</g>';
+      const armAt = (S,E,H,far=false) => bent(L,far,S,E,H,L.kid?2:2.35);
+      const cream = '#F2E8CD', ink = '#232932';
+      if (action === 'watch' || action === 'point') {
+        const point = action === 'point', dress = L.top, cloth = L.cardigan || dress;
+        const sock = (x,y,a,c) => g(x,y,1,RC(-2,-1,4,8,cream,1)+RC(-2,-1,4,2,'#CBC9B7')+
+          P('M-2 4L-2 7Q0 9 6 7Q6 4 2 4L2 3Z',c)+LN([[-1.8,7],[5.5,7.2]],'#352623',.7),{rot:a});
+        return EL(-18,-.2,35,2.6,'#31452E') +
+          LN([[-32,-5],[-42,-4],[-48,-16]],sh(L.skin,.8),5)+sock(-47,-14,143,L.shoes)+
+          LN([[-32,-5],[-45,-2],point?[-58,-6]:[-54,-13]],L.skin,5)+
+          (point?sock(-58,-6,98,L.shoes):sock(-53,-12,134,L.shoes))+
+          P('M-40 -10Q-35 -14 -28 -13L-14 -10L-12 0L-41 0Z',dress)+
+          P('M-40 -5L-23 -10L-38 -3L-26 -4L-41 0Z',sh(dress,.77))+
+          LN([[-39,-10],[-39,-1]],sh(dress,1.22),.8)+
+          armAt([0,-13],[6,-3],point?[18,4]:[15,-2],true)+
+          P('M-26 -12Q-13 -11 -6 -17Q3 -21 5 -9L2 -1L-27 0Z',cloth)+
+          P('M-26 -3Q-13 -3 0 -12L2 -1L-27 0Z',sh(cloth,.79))+
+          P('M-20 -11L-7 -15L-17 -10L-12 -9Z',sh(cloth,1.16))+
+          LN([[-23,-11],[-22,-1]],sh(cloth,.74),1.1)+
+          LN([[1,-15],[4,-20]],L.skin,5)+face(5,-22,7.5,point?27:20)+
+          armAt([-3,-14],[-4,-1],point?[8,0]:[6,-13])+
+          (point?LN([[18,4],[21,6]],sh(L.skin,.9),1.3):'');
+      }
+      if (action === 'skate') return run({...L,cardigan:'',over:'',sleeve:'long',style:'crop'})+
+        RC(16,-65,8,6,ink,2)+RC(22,-51,6,6,ink,2);
+      if (action === 'lace') {
+        // One skate rests on the opposite knee. Both lengths of lace run to the boot.
+        L = {...L,sex:'m',style:'crop',skin:'#DFAC87',hair:'#5B3622',hat:'',over:'',outfit:'hockey',top:'#234063',bottom:ink,sleeve:'long'};
+        return LN([[1,-25],[13,-22],[15,-5]],ink,9)+
+          LN([[14,-19],[15,-7]],L.top,8)+LN([[11,-14],[18,-15]],cream,1.8)+
+          P('M11 -8L18 -9L20 -6Q27 -5 25 -2H11Z',ink)+
+          LN([[14,-2],[14,0],[23,0],[23,-2]],'#ACB8BA',1)+
+          LN([[-3,-23],[7,-13],[19,-23]],ink,10)+LN([[10,-16],[20,-24]],'#395876',8)+
+          LN([[12,-22],[17,-16]],cream,1.8)+
+          P('M15 -26L21 -31L27 -26Q35 -25 33 -21L21 -20Z',ink)+
+          LN([[22,-20],[22,-18],[31,-19],[32,-22]],'#CED6D1',1)+
+          upper(L,[[1,-51],[15,-46],[6,-22],[-10,-23]])+
+          LN([[9,-48],[15,-52]],L.skin,6)+face(16,-55,7.5,22)+
+          stk('M17 -29L25 -24L30 -33M21 -29l4 -1m-2 3l4 -1m-3 3l5 -1',.65,cream)+
+          armAt([14,-43],[26,-41],[30,-33],true)+armAt([2,-46],[6,-32],[17,-29])+
+          LN([[2,-34],[8,-36]],cream,1.4);
+      }
+      if (action === 'listen') {
+        L = {...L,outfit:'hockey',top:'#28466B',bottom:ink,bt:'hockey',shoes:ink,hat:'hockey',hatC:ink,sleeve:'long'};
+        return stand(L,{armN:armAt([7,-59],[11,-47],[18,-43]),tilt:10})+
+          RC(-12,-41,7,6,ink,2)+LN([[-11,-40],[-6,-40]],'#AC493A',1)+
+          stk('M-7 -73Q-6 -77 0 -77M-7 -71l4 -1M3 -68l5 1M5 -70l-1 6',.58,'#929DA1')+
+          [3.1,-3.6].map(x=>g(x,0,1,
+            RC(-3,-29,6,10,ink,1)+RC(-2.8,-19,5.6,13,L.top,1)+RC(-2.8,-15,5.6,1.5,cream)+RC(-2.8,-13,5.6,1,'#AE4338')+
+            P('M-3 -8H3L4 -5L5 -4L5 -2H-3Z',ink)+stk('M0 -7l3 -1M1 -5l3 -1M-2 -2v2h6l1 -1',.65,'#C9D6D6'))).join('')+
+          wcW('stickS',stk('M17 -62L20 -1H33',2,ink)+stk('M17 -62l.5 9M24 -1h9',2.2,'#C4C8BE'))+
+          RC(14,-47,7,6,ink,2)+LN([[15,-45],[20,-44]],'#AB4733',1.1);
+      }
+      if (action === 'offer') return stand(L,{armN:armAt([6,-52],[10,-43],[21,-46]),tilt:-8});
+      if (action === 'count') return stand(L,{armN:armAt([7,-60],[10,-47],[17,-51]),tilt:-6});
+      if (action === 'roll' || action === 'weave') {
+        const bark = action === 'roll';
+        const work = bark ?
+          P('M6 -55L27 -57L41 -28Q28 -24 19 -30Z','#CDAE81')+
+          P('M6 -55L27 -57L32 -47L11 -44Z','#E3CDA8')+
+          P('M6 -56L25 -58Q30 -53 26 -50L6 -49Z','#F5E3C4')+
+          EL(6,-52.5,3.6,3.9,'#996F4F')+EL(6,-52.5,2.5,2.8,'#E5CAA2')+
+          stk('M6 -52q0 -2 1 -1M11 -53l6 -.5m4 2h3M17 -48h4M18 -41h5m5 4h4M24 -45l3 -.5M30 -33l6 1M32 -31l3 .5M21 -36l5 .5',.8,'#90674A') :
+          openingBasket(17,-42,.95)+stk('M21 -53Q29 -62 36 -59M14 -52Q5 -67 7 -71',1,'#C69853');
+        return stand(L,{armN:' ',armF:' ',tilt:21})+
+          armAt([7,-74],[18,-68],[24,-55],true)+work+storyPalm(24,-55,2.3,L.skin,-1,3)+
+          armAt([-6,-74],[-7,-58],[9,-53])+
+          stk('M-9 -69L-9 -57L4 -52',.8,bark?'#72543D':'#9D7A60')+
+          stk('M-5 -71L-5 -60L4 -56',.7,'#EFDFC2');
+      }
+      // Working from a wide stance, with the weight forward over the front foot.
+      const chop = action === 'pound', carve = action === 'shape', T = geoOf(L);
+      const body = SHADOW+'<g data-bounds="-44,0" transform="translate(-8 0) skewX(-10)">'+leg(T,L,-7,-1,true)+'</g>'+
+        '<g data-bounds="-44,0" transform="translate(6 0) skewX(8)">'+leg(T,L,1,7,false)+'</g>'+
+        upper(L,[[-1,-77],[17,-72],[9,-40],[-11,-41]])+
+        LN([[10,-74],[12,-80]],L.skin,5)+face(12,-82,7.8,chop?28:20);
+      if (chop) return body+
+        LN([[11,-52],[46,-34]],'#67422E',3.1)+LN([[11,-53],[46,-35]],'#C99958',1.4)+
+        P('M43 -31L47 -29L54 -39Q50 -39 46 -43Z','#38434B')+
+        P('M46 -43L45 -41L53 -37L54 -39Z','#A9B7BB')+
+        armAt([15,-70],[27,-60],[30,-42],true)+armAt([1,-71],[3,-56],[16,-49]);
+      if (carve) return body+
+        wcW('stickS',P('M6 -50L56 -40L68 -45L69 -41L56 -36L6 -47Z','#906636')+
+          stk('M7 -49L56 -39L67 -43',1.7,'#EBD29E'))+
+        armAt([14,-70],[26,-60],[29,-45],true)+
+        stk('M12 -54L21 -47',2,'#482E23')+stk('M20 -48q3 4 5 1',1.3,'#CCD3CA')+
+        armAt([0,-71],[0,-56],[15,-52])+stk('M-2 -69L-2 -54L11 -50',.9,'#36281F')+stk('M2 -70L2 -58L10 -56',.8,'#9F7A55');
+      return body+stk('M13 -52Q40 -53 43 -29M25 -49Q56 -54 63 -47',2.4,'#C3985E')+
+        stk('M14 -53Q40 -54 44 -29M24 -50Q56 -55 63 -48',1.1,'#FFE3A9')+
+        armAt([15,-70],[25,-61],[28,-49],true)+armAt([0,-71],[1,-57],[14,-52]);
     }
     function draw(L) {
       switch (L.pose) {
@@ -3237,7 +3332,7 @@ const ART = (() => {
       if (!L) return wrap(FIG[kind], o);
       if (ctx.key === '807') L.snowshoes = 1;
       if (L.era === 'long' && L.beads) L.copper = (Number(ctx.key) >= 726 && Number(ctx.key) < 745) || Number(ctx.key) >= 800;
-      return wrap(wcSplit(draw(L), L), { flip: o.flip, rot: o.rot, op: o.op }, growOf(L, h, o));
+      return wrap(wcSplit(o.opening ? openingPose(L,o.opening) : draw(L), L), { flip: o.flip, rot: o.rot, op: o.op }, growOf(L, h, o));
     }
     // Each picture is drawn twice. The first time nothing is kept: it only finds out who is in the picture and how it is lit.
     function begin(key) {
@@ -3614,7 +3709,7 @@ const ART = (() => {
     <path stroke="#f8edd7" opacity=".7" fill="none" d="M0 47H600M0 5L100 46 200 5 300 46 400 5 500 46 600 5"/>
     ${[100,300,500].map(x=>'<g transform="translate('+x+',0)"><path d="M0 3V26" stroke="#a6bdc8" stroke-width="2"/><path d="M-15 31H15L6 24H-6Z" fill="#12242b"/><path d="M-12 31H12" stroke="#fff9cd" stroke-width="3"/><path d="M-10 33H10L90 119H-90Z" fill="#fffde5" opacity=".11"/></g>').join('')}
     ${Array.from({length:14},(_,i)=>'<path d="M'+(18+i*44)+' 72v38" stroke="#d4eeed" opacity=".66" stroke-width="1.6"/>').join('')}
-    <path d="M0 109H600" stroke="#bb4531" stroke-width="3"/></g>${wcOpen('rinkice')}<rect y="126" width="600" height="124" fill="#E4EEF2"/><path opacity=".37" fill="#9bbbcb" d="M0 126H600V147Q300 133 0 156Z"/><path fill="none" stroke="white" stroke-width="1.4" opacity=".81" d="M6 245Q224 188 291 218T565 243M70 223Q108 204 189 210M185 181Q307 134 511 163M222 225Q334 221 417 215M5 194Q100 188 184 160M347 234q126 -24 224 -28M150 246Q220 228 242 235M400 242Q510 196 589 216"/><path fill="none" stroke="#fff" stroke-width="12" opacity=".44" d="M110 138l-27 71M308 138l-12 102M510 136l39 80"/>${wcClose('rinkice')}<rect y="110" width="600" height="18" fill="#F4F4F0"/><rect y="124" width="600" height="4" fill="#C9A23B"/><rect x="296" y="128" width="8" height="122" fill="#C9472F" opacity="0.6"/><circle cx="300" cy="190" r="34" fill="none" stroke="#3E6FA8" stroke-width="3" opacity="0.6"/>` + [140, 230, 380, 470].map((x, i) => fig('RUN', x, 230 - (i % 2) * 14, 70, { c: o.game && i > 1 ? '#7A2A20' : '#1E3A5A', flip: i > 1 }) + stickS(x + (i > 1 ? -14 : 14), 232 - (i % 2) * 14, i > 1)).join('') + `<ellipse cx="302" cy="228" rx="5" ry="2.4" fill="${INK}"/>`, alt),
+    <path d="M0 109H600" stroke="#bb4531" stroke-width="3"/></g>${wcOpen('rinkice')}<rect y="126" width="600" height="124" fill="#E4EEF2"/><path opacity=".37" fill="#9bbbcb" d="M0 126H600V147Q300 133 0 156Z"/><path fill="none" stroke="white" stroke-width="1.4" opacity=".81" d="M6 245Q224 188 291 218T565 243M70 223Q108 204 189 210M185 181Q307 134 511 163M222 225Q334 221 417 215M5 194Q100 188 184 160M347 234q126 -24 224 -28M150 246Q220 228 242 235M400 242Q510 196 589 216"/><path fill="none" stroke="#fff" stroke-width="12" opacity=".44" d="M110 138l-27 71M308 138l-12 102M510 136l39 80"/>${wcClose('rinkice')}<rect y="110" width="600" height="18" fill="#F4F4F0"/><rect y="124" width="600" height="4" fill="#C9A23B"/><rect x="296" y="128" width="8" height="122" fill="#C9472F" opacity="0.6"/><circle cx="300" cy="190" r="34" fill="none" stroke="#3E6FA8" stroke-width="3" opacity="0.6"/>` + (o.opening ? practiceBench() : [140, 230, 380, 470].map((x, i) => fig('RUN', x, 230 - (i % 2) * 14, 70, { c: o.game && i > 1 ? '#7A2A20' : '#1E3A5A', flip: i > 1 }) + stickS(x + (i > 1 ? -14 : 14), 232 - (i % 2) * 14, i > 1)).join('') + `<ellipse cx="302" cy="228" rx="5" ry="2.4" fill="${INK}"/>`), alt),
     tufts: (alt, o = {}) => frame(o.sky || SKY.grey, [400, 450, 500].map((x) => chimney(x, 130, 68, '#D9D3C4') + `<rect x="${x - 9}" y="66" width="18" height="10" fill="#B5442E"/><rect x="${x - 9}" y="88" width="18" height="10" fill="#B5442E"/>`).join('') + `<rect x="370" y="96" width="170" height="36" fill="#8A8F92"/>` + farShore(130, '#6E7A6A') + water(132, SEA.grey) + gr(200, '#7A7A6A', 4) + rocks(216, '#6E6A60') + ppl(o, 150, 240, 78), alt),
     boat: (alt) => frame(SKY.grey, farShore(118, '#5E6E66') + water(120, SEA.grey) + `<g class="anim-bob">${wcOpen('hull')}<path d="M170,192 L440,192 L418,220 L196,220 Z" fill="#F4F1EA" stroke="${INK}" stroke-width="2"/><rect x="350" y="150" width="60" height="42" fill="#DAD4C4" stroke="${INK}" stroke-width="2"/><rect x="358" y="158" width="20" height="14" fill="#9FB8C4"/>${wcClose('hull')}${wcOpen('trap')}<rect x="214" y="170" width="44" height="22" fill="none" stroke="#C99A3B" stroke-width="3"/>${wcClose('trap')}${fig('PM', 310, 192, 62)}${fig('CHILD', 276, 192, 62)}</g>`, alt),
     wharf: (alt, o = {}) => frame(o.sky || SKY.morning, farShore(138) + water(140, o.sky === SKY.dusk ? SEA.dusk : SEA.day) + smallboat(480, 184, 0.9) + wharf(200) + wcW('trap', [[400, 200], [440, 200], [420, 180]].map(([x, y]) => `<rect x="${x - 18}" y="${y - 20}" width="36" height="20" fill="none" stroke="#C99A3B" stroke-width="3"/>`).join('')) + ppl(o, 180, 240, 80, 50), alt),
@@ -3921,7 +4016,7 @@ const ART = (() => {
   const sam = SET, P = (set, alt, o) => () => SET[set](alt, o);
 
   const SPEC = {
-    1: ['cove', "Small houses and birchbark wikuoms on the shore of a harbour, with a city across the water and a man carving beside a canoe", {figs:['M','W','GIRL','CHILD']}],
+    1: ['cove', "At Kepe’kek, Lizzie and Johnny stand between Papa carving a hockey stick and Mama weaving a basket. Halifax lies across the harbour.", {figs:['M','W','GIRL','CHILD']}],
     2: ['train', "A steam train crossing green countryside, with a girl and an old man at a window", {}],
     3: ['parade', "A town street hung with flags, with soldiers in a crowd and an old man selling baskets", {basket:true}],
     4: ['letters', "A letter and an envelope on a table under a lamp", {}],
@@ -4028,7 +4123,7 @@ const ART = (() => {
     312: ['kitchen', "A woman cooking at a stove with a small boy standing on a chair beside her", {figs:['PW','CHILD']}],
     313: ['gym', "A crowded meeting hall with a speaker at the front", {lead:'PW'}],
     314: ['city', "A girl looking out over a harbour from a window", {figs:['GIRL']}],
-    501: ['rink', "Hockey players on the ice at practice, with one sitting on the bench tying a skate", {}],
+    501: ['rink', "Muin holds his stick on the ice while the new winger leans over a skate lace on the bench. Two players practise behind them.", {}],
     502: ['classroom', "A classroom of students in orange shirts, with one boy looking down at his desk", {teacher:true}],
     503: ['park', "Two older women and a boy standing in a park beside a tall sculpture that casts a patterned shadow", {figs:['PW','PW','CHILD']}],
     504: ['gathering', "A crowd with flags in a city square, with an older woman and a boy at the front", {}],
@@ -4070,7 +4165,7 @@ const ART = (() => {
     612: ['tufts', "A boy standing alone on a shore looking across the harbour", {figs:['CHILD'], sky: SKY.winter}],
     613: ['gathering', "A crowd cheering at a sports field in summer", {sports:true}],
     614: ['tufts', "A family walking away along a shore in morning light", {figs:['PW','CHILD','GIRL']}],
-    701: ['wcamp', "Birchbark wikuoms in the snow beside a frozen lake, with smoke rising and people rolling up bundles", {figs:['LW','CHILD','LM']}],
+    701: ['wcamp', "Chickadee steadies a sheet of birchbark as Nukumi rolls it beside a loaded sled. Wikuoms stand in the snow by the lake.", {figs:['LW','CHILD','LM']}],
     702: ['wcamp', "A grandmother and a girl rolling birchbark sheets beside a wikuom in the snow", {figs:['LE','CHILD']}],
     703: ['brook', "A brook at night lit by a birchbark torch, with people lifting baskets full of small silver fish", {night:true, figs:['LM','CHILD']}],
     704: ['birch', "Children in the snowy woods beside tall trees, with small bark dishes at the roots", {snow:true, figs:['CHILD','CHILD','LG']}],
@@ -4229,6 +4324,136 @@ const ART = (() => {
   });
   const MAP = {};
   Object.entries(SPEC).forEach(([n, [set, alt, o]]) => { MAP[Number(n)] = () => SET[set](alt, o || {}); });
+  // Close views of the five first mornings. Keep the original set keys for
+  // lighting, cast selection, sound and picture notes in the two drawing passes.
+  const openingBasket = (x,y,s) => wcW('basketS',g(x,y,s,`
+    <path fill="#875737" d="M-11 -12Q-1 -15 11 -12L9 -1Q0 2 -9 -1Z"/>
+    <path fill="#D6A05B" d="M-11 -12Q0 -9 11 -12L9 -2Q0 1 -9 -2Z"/>
+    <path fill="none" stroke="#96503C" stroke-width="1.3" d="M-10 -9Q0 -6 10 -9M-9 -5Q0 -2 9 -5"/>
+    <path fill="none" stroke="#F5D698" stroke-width=".8" d="M-11 -12Q0 -9 11 -12M-10 -7Q0 -4 10 -7M-8 -11l2 9M-4 -11l1 10M0 -11v10M4 -11l-1 10M8 -11l-1 9"/>
+    <path fill="#40241E" opacity=".23" d="M-11 -12Q-10 -3 4 0L-9 -1Z"/>`));
+  const shoreGrass = (x,y,s) => g(x,y,s,`
+    <path fill="#394C34" d="M-25 -7Q-12 -8 -6 -2L-15 -22L-4 -9Q-6 -21 -1 -35L2 -9Q6 -21 16 -25L7 -8L21 -11L5 0H-6Z"/>
+    <path fill="#99A357" d="M-11 -15L-1 -3L-4 -18L1 -5L10 -19L3 -3Z"/>
+    <path fill="#EAC879" d="M-3 -20l3 -13l1 10ZM8 -18l8 -7l-5 7Z"/>`);
+  const openingShade = (x,y,r) => '<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="5" fill="#193442" opacity=".28"/>';
+  MAP[1] = () => frame(SKY.morning,
+    '<g opacity=".74" transform="translate(0 24) scale(1 .55)">'+skyline(FAR,128,false)+'</g>'+water(95)+`
+    <path fill="#516462" d="M0 94Q75 99 107 116L157 117L182 122L244 127L161 139H0Z"/>
+    <path fill="#FEF0D1" d="M318 107L335 86L335 107ZM338 108V94L351 108Z"/>
+    <path stroke="#46565D" stroke-width="1.2" d="M337 85V109"/>
+    <path fill="#434849" d="M313 109Q333 112 356 109L351 114H320Z"/>
+    <path fill="#516036" d="M0 132Q64 150 144 148L211 169L265 177L0 201Z"/>
+    <path fill="#A59E65" d="M0 134Q150 147 206 172L323 184H0Z"/>`+
+    spruce(6,144,126,'#324936')+spruce(114,137,69,'#526744')+
+    cabin(53,156,1.02)+cabin(119,151,.66)+wikuom(172,160,.8)+wikuom(587,183,1.45)+
+    gr(179,'#86864B',4)+`
+    <path fill="#E4C98C" opacity=".44" d="M0 161Q109 151 224 191L346 207Q148 179 0 200Z"/>
+    <path fill="#344A32" opacity=".43" d="M0 227Q158 217 213 240Q427 226 600 213V250H0Z"/>
+    <path fill="#ECD295" d="M223 219l26 -6l-4 4ZM260 218l16 -4l-6 5ZM213 230l16 -4l-3 4ZM251 229l12 -3l-2 3Z"/>`+
+    openingShade(108,222,86)+canoe(108,215,2.26)+shoreGrass(12,237,1.6)+shoreGrass(166,244,.82)+
+    fig('M',220,225,144,{opening:'shape'})+fig('CHILD',349,218,118,{flip:true})+
+    fig('GIRL',401,237,152,{opening:'count'})+fig('W',514,232,148,{flip:true,opening:'weave'})+
+    openingShade(464,236,29)+openingBasket(455,236,1.5)+openingBasket(481,235,1.2)+
+    shoreGrass(573,248,1.3),SPEC[1][1]);
+
+  MAP[201] = () => frame(SKY.morning,tallForest('#304D35')+`
+    <path fill="#F4E199" opacity=".13" d="M215 0H265L418 189H278ZM292 0H308L473 189H441Z"/>
+    <path fill="#435938" d="M0 124Q71 109 136 136T366 148Q521 126 600 92V194H0Z"/>
+    <path fill="#78834D" d="M0 148L111 133Q245 171 404 152T600 143V210H0Z"/>
+    <path fill="#A4A457" d="M0 159Q80 182 240 145Q366 151 432 166L551 159L600 191H0Z"/>
+    <path fill="#DED583" opacity=".62" d="M201 153L273 140L350 154L296 148L270 150L313 154L271 157ZM325 163L349 160L333 166ZM77 158L131 153L120 157Z"/>
+    <path fill="#5C693A" d="M0 174L178 185L294 177L420 184L507 174L600 159V226H0Z"/>
+    <g data-extra-note="1" data-tip="Brook|Follow the water through the picture. What could someone see from the bank that a person farther back in the woods might miss?">
+      <g transform="translate(0 -250) scale(1 2)">`+sg7Brook(false)+`</g>
+      <path fill="#BCD6D0" d="M242 216Q264 207 281 214L273 214Q260 212 242 216M257 223Q299 234 351 220Q312 237 257 223M329 204Q355 200 382 212Q355 207 329 204Z"/>
+      <path fill="#385053" d="M0 200L62 188L97 202L88 218L42 221L0 215ZM441 215L455 195L498 190L531 204L523 219L466 225Z"/>
+      <path fill="#84877D" d="M0 200L62 188L97 202L45 212ZM441 215L455 195L498 190L495 205Z"/>
+      <path fill="#B0AF96" d="M455 195L498 190L472 198ZM16 199L62 188L43 199Z"/>
+      <path fill="none" stroke="#CDD7CA" stroke-width="1.5" d="M430 217q24 15 82 5m-43 9l34 -3M32 223q42 4 77 -7"/>
+    </g>`+
+    shoreGrass(82,152,1.4)+shoreGrass(496,143,1.8)+shoreGrass(534,169,1.1)+
+    fig('GIRL',234,177,226,{opening:'point'})+fig('GIRL',365,181,218,{opening:'watch',flip:true})+
+    shoreGrass(159,184,.61)+shoreGrass(440,187,.53)+shoreGrass(5,245,2.8)+shoreGrass(572,240,2.3),
+    'Theresa and Mary-Lou lie on the grassy bank, watching an eel swim through the brook');
+
+  function practiceBench() {
+    const teammate = (x,y,s,flip) =>
+      g(x,y,s,wcW('stickS',stk('M18 -68L42 0H57',2.7,'#23333E')+stk('M48 0h9',3,'#7C8C97')),{flip})+
+      fig('RUN',x,y,s*100,{flip,bg:true,opening:'skate',c:'#254267'});
+    return teammate(82,151,.61,false)+teammate(224,162,.8,true)+`
+      <ellipse cx="167" cy="167" rx="4" ry="2" fill="#1D262A"/>
+      <path fill="#24313C" d="M0 198H600V250H0Z"/>
+      <path fill="#506067" d="M0 212H600V250H0Z"/>
+      <path fill="#354653" d="M0 242L274 212H347L132 250H0ZM395 250L454 213H512L476 250Z"/>
+      <path fill="#E4E3D9" d="M0 169H252V214H0ZM380 169H600V214H380Z"/>
+      <path fill="#A43F36" d="M0 166H252V173H0ZM380 166H600V173H380Z"/>
+      <path fill="#293C4B" d="M0 166H235V214H0ZM401 166H600V214H401Z"/>
+      <path fill="#536877" d="M0 173H235V179H0ZM401 173H600V179H401Z"/>
+      <path fill="#222D37" d="M13 190H24V235H13ZM179 190H192V235H179ZM426 190H441V235H426ZM570 190H585V235H570Z"/>
+      <path fill="#B88354" d="M0 181H205L225 192V201H0ZM421 181H600V201H403V192Z"/>
+      <path fill="#EDC48D" d="M0 181H205L225 192H0ZM421 181H600V192H403Z"/>
+      <path fill="none" stroke="#8A593E" d="M0 186H215M414 186H600"/>
+      <path fill="#AC4437" d="M61 157H71V163L75 166V186H57V166L61 163Z"/>
+      <path fill="#F3EACD" d="M60 160H72V164H60ZM57 172H75V175H57Z"/>
+      <path fill="#151F2B" d="M136 186Q131 162 156 161Q178 162 175 182L162 183L162 189Z"/>
+      <path fill="none" stroke="#9DAEB1" d="M155 175L174 177L178 187L158 187ZM163 176V188M169 176L170 187M156 181H176"/>
+      <path fill="none" stroke="#556371" stroke-width="2" d="M143 174Q149 164 163 166M141 179l12 -1"/>`+
+      openingShade(303,236,30)+openingShade(449,239,25)+
+      fig('CHILD',304,236,234,{opening:'listen',role:'muin'})+
+      fig('CHILD',485,238,206,{opening:'lace',flip:true,bg:true});
+  }
+  MAP[501] = () => SET.rink(SPEC[501][1],{opening:true});
+
+  const winterBranch = (x,y,s) => g(x,y,s,`
+    <path fill="#454444" d="M-24 3L-11 -13L-5 -110L-44 -157L-86 -173L-44 -164L-18 -211L-36 -160L-3 -128L3 -208L-30 -269L-17 -274L10 -218L23 -277L28 -274L12 -186L17 -134L51 -165L95 -178L53 -158L19 -116L11 -21L30 0L3 -5Z"/>
+    <path fill="#806852" d="M2 -14L3 -122L-35 -159L8 -127L6 -183L14 -116L9 -59L60 -101L8 -48ZM-7 -5L-1 -31L-2 -9Z"/>
+    <path fill="none" stroke="#4A4741" stroke-width="2" d="M15 -141L51 -213L47 -252M46 -202L95 -219L122 -248M95 -219L161 -222M51 -164L90 -196M73 -172L116 -166M26 -75L72 -91M38 -85L42 -125"/>`);
+  const lakeIce = `
+    <path fill="#A0B9CB" d="M0 126H600V198H0Z"/>
+    <path fill="#D8E5EA" d="M0 129Q342 136 600 130V201H0Z"/>
+    <path fill="#F4F0DF" d="M0 148L160 148L232 141L436 142L231 145L166 152ZM303 164L423 159L503 163L600 158V165Z"/>
+    <path fill="#7F9BA9" d="M232 152L396 149L362 152ZM12 165L124 162L151 164Z"/>`;
+  MAP[701] = () => frame(SKY.winter,
+    forest(122,64,18,'#64785F')+lakeIce+snowfield(179)+
+    spruce(6,175,201,'#293E35')+spruce(98,166,119,'#344638')+
+    openingShade(125,184,87)+wikuom(65,178,1.14)+wikuom(156,183,1.7)+
+    smoke(156,87,.8,'#829296',.32)+wikuom(226,171,.89)+
+    winterBranch(583,210,1.1)+openingShade(567,211,40)+`
+    <path fill="#869FAC" opacity=".42" d="M0 200L183 192L58 205L202 218L0 228ZM600 208L443 227L570 217L535 236L600 223Z"/>
+    <path fill="#73624F" d="M0 239L49 228L35 236L109 244L164 250H0ZM523 250L577 235L600 237V250Z"/>`+
+    `<path fill="#8FA2AC" opacity=".65" d="M269 208l14 -3l-6 5h-9ZM288 202l14 -3l-4 4h-8ZM264 198l12 -2l-4 3h-10ZM280 192l10 -3l-1 3l-10 1ZM262 187l11 -1l-4 3h-7Z"/>`+
+    openingShade(196,230,94)+sled(184,229,1.74)+
+    wcW('sled',`<path fill="#AB714B" d="M114 224L255 224Q273 224 274 211Q275 226 256 228H114Z"/>
+    <path fill="#D8B691" d="M127 219L134 191L214 193L238 223L126 224Z"/>
+    <path fill="#F0DEC1" d="M129 216L127 205L210 205L207 219ZM134 201L136 191L217 191L214 204Z"/>
+    <path fill="#9C754C" d="M140 196h12v2h-12ZM149 209h17v2h-17ZM172 201h11v1h-11ZM183 213h13v2h-13Z"/>
+    <path fill="none" stroke="#614531" stroke-width="2" d="M152 190L149 222M194 191L197 223M274 212Q297 230 320 232"/>`)+
+    fig('LW',337,231,171,{role:'cnukumi',opening:'roll'})+
+    fig('CHILD',427,231,164,{flip:true,opening:'offer'}),SPEC[701][1]);
+
+  MAP[900] = () => frame(SKY.winter,farShore(126,'#A3B4B8')+
+    wcW('pictou','<g opacity=".73" transform="translate(183 81) scale(.71 .36)">'+skyline('#82959E',123,false)+'</g>')+
+    lakeIce+snowfield(169)+spruce(6,161,122,'#334A41')+
+    cabin(119,166,.85)+cabin(42,172,.69)+
+    stk('M134 122v-12M55 140v-15',5,'#664A39')+
+    smoke(134,108,.67,'#99A5A5',.53)+smoke(55,122,.43,'#808B8F',.4)+
+    winterBranch(601,202,.81)+`
+    <path fill="#678294" opacity=".41" d="M0 245L189 216L119 233L375 229L255 250H0ZM378 242L600 211V221Z"/>
+    <path fill="#514134" d="M213 195L219 224L250 222L256 193ZM400 202L405 224L442 226L448 202Z"/>
+    <path fill="#9E7959" d="M239 196L240 223L250 222L256 193ZM432 202L430 225L442 226L448 202Z"/>`+
+    openingShade(331,224,138)+openingShade(502,230,33)+openingShade(199,230,33)+
+    fig('M',199,230,170,{opening:'lift'})+fig('EM',503,230,166,{flip:true,opening:'pound'})+
+    wcW('ashlog',`<path fill="#674E38" d="M213 181L465 181Q478 198 465 215L213 212Z"/>
+    <path fill="#B49363" d="M213 181L465 181Q470 185 470 193L437 198L460 199L338 205L232 200Z"/>
+    <path fill="#E8C991" d="M213 181Q295 176 363 180L465 181L467 186L309 190L263 186L233 191Z"/>
+    <path stroke="#EFD4A5" stroke-width="2" fill="none" d="M268 183Q316 154 360 173Q377 179 394 180"/>
+    <path stroke="#7C5A38" stroke-width="1.4" fill="none" d="M245 193Q295 190 321 195L385 191M321 188L399 185M387 199L441 194M275 197L323 200"/>
+    <ellipse cx="215" cy="196.5" rx="11" ry="16" fill="#CEA765" stroke="#6C5239" stroke-width="2"/>
+    <ellipse cx="215" cy="196.5" rx="7" ry="12" stroke="#96704B" stroke-width="1.5" fill="none"/>
+    <ellipse cx="215" cy="196.5" rx="4" ry="7" stroke="#96704B" stroke-width="1.5" fill="none"/>
+    <path fill="none" stroke="#AD8654" stroke-width="3" d="M316 235Q339 223 388 226L475 239M333 239L394 231L457 243M294 235Q299 228 308 228L399 242"/>`),
+    'Frank lifts a splint from an ash log as his father pounds the wood beside the frozen harbour at Fisher’s Grant');
   // ---------- figures by era: the engine's W, M, E and SEAT silhouettes are dressed for the 1700s, so the later stories get their own ----------
   FIG.EM = FIG.E;
   const FIG0 = { ...FIG };
@@ -5313,8 +5538,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'words-we-carry-2026-12-19-talk-1';
-const VERSION_LABEL = 'December 19, 2026 · Conversations';
+const GAME_VERSION = 'words-we-carry-2026-12-19-openings-1';
+const VERSION_LABEL = 'December 19, 2026 · Illustrated openings';
 const KEY_COUNTED = 'word-for-word-counted-wfw-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
