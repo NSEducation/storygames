@@ -171,12 +171,16 @@ def run(page, args, origin):
             if args.preview:
                 page.evaluate('([slug, id]) => {book.value = folders.indexOf(slug); changeBook(id)}',
                               [slug, passage])
+                if page.locator('.dory-walk').count():
+                    activate(page.locator('.dory-walk'), args.touch)
                 if not args.text:
                     activate(page.locator('.pq-walk'), args.touch)
             else:
                 page.evaluate('id => go(id, false)', passage)
                 route = page.evaluate('JSON.stringify([current, trail])')
                 activate(page.locator('.pq-launch'), args.touch)
+                if page.locator('.dory-walk').count():
+                    activate(page.locator('.dory-walk'), args.touch)
             count = visit(page, args, slug, setting)
             if not args.preview:
                 activate(page.locator('.pq-body > .secondary'), args.touch)

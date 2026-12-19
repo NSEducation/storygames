@@ -188,6 +188,8 @@ def exercise(browser, slug, who, ids, touch, out, test_map=False):
                 assert labels, "no story navigation"
                 row["opened"].append([sid,entry])
                 hit(".pq-launch")
+                if p.locator(".dory-walk").count():
+                    hit(".dory-walk")
                 assert p.locator(".pq-stage").is_visible(), p.locator(".pq-mode").inner_text()
                 shot(".pq-stage",sid)
                 assert p.locator(".pq-stage.pq-roaming").is_visible(), "walk unavailable"

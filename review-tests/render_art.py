@@ -112,6 +112,10 @@ def main():
                     continue
                 assert key not in views
                 views[key], portraits[key], plates['talk-'+key] = page.evaluate(RENDER, quest)
+                # Passage 701 opens on a separate WebGL 2 scene. Its cover
+                # comes from pubnico.py. The walker still supplies the interview.
+                if key == 'fishing' and 'function pubnico(' in html:
+                    views[key] = previous[key]
                 plates[key] = views[key]
                 local[key] = views[key]
                 print(name, key, len(views[key]))

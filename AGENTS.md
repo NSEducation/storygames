@@ -78,6 +78,7 @@ Read the [Storygames development record](docs/development-record.md) for sitewid
 
 ## Current project: graphics upgrade (December 2026)
 
+- For 3D quests across all five games, Mark wants the highest achievable realism in High mode, with a separate School Chromebook setting. Use the playable [Lantern Reach](lantern-reach/README.md) scene as the visual benchmark. Inspect the full-size opening, motion, close-ups and interaction in the actual game. Work one quest at a time when needed. Record which parts still use earlier graphics in the [development record](docs/development-record.md#graphics-in-the-209-quests).
 - Goal: richer, more detailed illustrations and maps across all five games, with more things students can hover over or tap.
 - Step 1: write `docs/style-guide.md` covering colours, line and shading, how faces, hands and clothing are drawn, how maps look, and how hover labels are used. Include one sample scene with people and one sample map redrawn in the new style. Change nothing else. Wait for Mark's approval.
 - Step 2: once the style is approved, apply it one game at a time, the story page first and then its adventures, keeping all five games consistent with the style guide.

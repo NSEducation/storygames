@@ -168,6 +168,8 @@ def main():
             assert len(scenes) == 20
             for index, passage, scene in scenes:
                 page.evaluate('([i,id])=>{book.value=i;changeBook(id)}', [index, passage])
+                if page.locator('.dory-walk').count():
+                    page.locator('.dory-walk').press('Enter')
                 page.locator('.pq-walk').press('Enter')
                 visit(page, scene, args.touch, args.pictures)
                 assert not errors, errors
@@ -182,6 +184,8 @@ def main():
                     page.evaluate('id=>go(id,false)', passage)
                     before = page.evaluate('JSON.stringify([current,trail])')
                     page.locator('.pq-launch').press('Enter')
+                    if page.locator('.dory-walk').count():
+                        page.locator('.dory-walk').press('Enter')
                     visit(page, scene, args.touch, args.pictures)
                     page.locator('.pq-body > .secondary').press('Enter')
                     assert before == page.evaluate('JSON.stringify([current,trail])')

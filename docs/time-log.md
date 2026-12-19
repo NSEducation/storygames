@@ -4,17 +4,19 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 1 | 501–701 |
-| Hands-on time | 30–50 hours | 4 minutes | 30 h 04 min to 50 h 04 min |
+| Prompts or tasks | 500–700 | 5 | 505–705 |
+| Hands-on time | 30–50 hours | 20 minutes | 30 h 20 min to 50 h 20 min |
 | Active days | 29 | 0 new dates | 29 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **30 h 03 min to 50 h 05 min**. December 19 already counts as an active day.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **30 h 15 min to 50 h 25 min**. December 19 already counts as an active day.
 
 ## Work since the baseline
 
 | Date | Tool or activity | Prompts or tasks | Hands-on minutes | What changed | PR |
 | --- | --- | ---: | ---: | --- | --- |
 | 2026-12-19 | Codex | 1 | 4 estimated | Started this log and added the after-task rule to AGENTS.md. | [#116](https://github.com/NSEducation/storygames/pull/116) |
+| 2026-12-19 | Codex | 3 | 12 estimated | Rebuilt the opening of Émile’s harbour quest in Lantern Reach’s engine and recorded the graphics standard for the remaining quests. | [#117](https://github.com/NSEducation/storygames/pull/117) |
+| 2026-12-19 | Codex | 1 | 4 estimated | Checked Canadian reconnaissance service and recorded a possible future First World War flight activity. | [#117](https://github.com/NSEducation/storygames/pull/117) |
 
 ## Starting point
 
