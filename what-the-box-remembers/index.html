@@ -2514,7 +2514,7 @@ const ART = (() => {
   const sam = SET, P = (set, alt, o) => () => SET[set](alt, o);
 
   const SPEC = {
-    1: ['tavern', 'A long line of Black Loyalists outside a New York tavern, waiting to be written into the Book of Negroes'],
+    1: ['tavern', 'Sam holds his certificate and takes Hannah’s hand. A line of Black Loyalists waits outside a New York tavern to be entered in the Book of Negroes.'],
     2: ['deck', 'A crowded ship at sea, full of Black Loyalist families sailing to Nova Scotia', { n: 13 }],
     3: ['town', 'A frightening street in New York in the fall of 1783, with ships waiting in the harbour', { sky: SKY.fog }],
     4: ['harbour', 'Ships anchored in a wide harbour, with dark spruce forest along the shore', { ships: true }],
@@ -2568,7 +2568,7 @@ const ART = (() => {
     134: ['pitIn', 'A cold, dark pit house on a winter night', { dark: true, lie: true }],
     135: ['meeting', 'Sam starting the hymn in the nearly empty Birchtown meetinghouse', { preach: false, sing: true, n: 4, px: 190 }],
     190: ['pitIn', 'Sam wrapped in a thick wool blanket beside the fire in the pit house', { figs: ['SITS', 'SITS'], x: 330, cam: [200, 106, 340] }],
-    201: ['recruit', 'A recruiting office in Halifax in 1915, with posters on the walls and a sergeant at the desk'],
+    201: ['recruit', 'In a Halifax recruiting office in 1915, Isaac faces a sergeant across a desk. The pen rests on the paper. Two men wait behind Isaac.'],
     202: ['recruit', 'Another recruiting office, where white men are signed up while Isaac waits', { line: true, x: 220, wall: '#6E7466' }],
     203: ['churchIn', 'Zion Baptist Church in Truro, full of people listening to Reverend William White', { win: '#E9C89E' }],
     204: ['roomIn', 'Isaac and Lena writing a letter at the table in his rented room', { figs: ['M', 'W'], paper: true, lamp: true, night: true }],
@@ -2614,7 +2614,7 @@ const ART = (() => {
     315: ['hospital', 'A big military hospital with rows of beds', { lamp: true, wall: '#C9D3D0', cam: [130, 16, 460] }],
     316: ['hospital', 'The camp hospital on a dark winter night', { night: true, lamp: true, add: () => fig('SEAT', 150, 240, 88) }],
     390: ['hospital', 'Isaac warming up under his blanket in the camp hospital', { night: true, lamp: true, nurse: true, cam: [60, 60, 420] }],
-    501: ['afShore', 'Ruth and Grandpa fishing from the rocks on the shore of the Bedford Basin early in the morning', { figs: ['GIRL', 'E'], line: true, x: 270 }],
+    501: ['afShore', 'Ruth holds a fishing line taut as Grandpa Isaac lowers a hand towards her. They sit on the rocks above Bedford Basin at sunrise.', { figs: ['GIRL', 'E'], line: true, x: 270 }],
     502: ['roomIn', 'Grandpa’s front room, with a view of the Basin and the old pine box on the table', { box: true, water: true, figs: ['GIRL', 'E'] }],
     503: ['store', 'The little store in a neighbour’s front room, with shelves of tins and a cooler of pop'],
     504: ['afShore', 'Ruth and Bev lying on the warm rocks by the little beach in the summer sun', { figs: ['GIRL', 'GIRL'], x: 280 }],
@@ -3520,6 +3520,403 @@ const ART = (() => {
         ${head(0,-16,5.35,person,{calm:true})}
       </g>`;
     }
+
+    // Opening plates. The same faces and clothing keys as the rest of the book,
+    // with hands, layers of cloth and contact shadows drawn for each encounter.
+    function plate(key,paint) {
+      MAP[key]=()=> {
+        const line=(d,c,w=.8,a=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="${w}" opacity="${a}"/>`;
+        const tint=(d,c,a)=>`<path d="${d}" fill="${c}" opacity="${a}" pointer-events="none"/>`;
+        const shade=(d,a=.35)=>tint(d,'#151727',a), sun=(d,a=.38)=>tint(d,'#ffe4a2',a);
+        const layer=(d,a)=>`<g opacity="${a}">${d}</g>`;
+        const tip=(t,art)=>t?`<g data-tip="${t}">${art}</g>`:art;
+        const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+        let defs='';
+        function blend(colors,axis='x2="0" y2="1"',tag='linearGradient',opacity=[]){
+          const name=id('wash');
+          defs+='<'+tag+' id="'+name+'" '+axis+'>'+colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}" stop-opacity="${opacity[i]??1}"/>`).join('')+'</'+tag+'>';
+          return 'url(#'+name+')';
+        }
+        function cast(i,kind,role){
+          ctx.i=i;
+          const spec=role?{role}:specFor(ctx.key,i);
+          const l=look(kind,{},spec);
+          l.role=spec.role;
+          l.tip=bxPeople(l);
+          return l;
+        }
+        function profile(l,x,y,r,tilt=0,left=false){
+          return tip(l.tip.head,g(x,y,r/8,head(0,0,8,l),{flip:left,rot:tilt}));
+        }
+        const tools={line,tint,shade,sun,layer,tip,rect,blend,cast,profile};
+        const body=paint(tools);
+        return frame(key===201?SKY.hall:SKY.morning,'<defs>'+defs+'</defs>'+body,SPEC[key][1]);
+      };
+    }
+
+    plate(501,({line,tint,shade,sun,layer,rect,blend,cast,profile})=>{
+      const ruth=cast(0,'GIRL'),isaac=cast(1,'E');
+      const waterline=95;
+      const random=seeded(501);
+      const sky=blend(['#7197a6','#ebba90','#ffdf9d']);
+      const haze=blend(['#fffbc0','#ffd589','#ffbd82'],'','radialGradient',[1,.72,0]);
+      const sea=blend(['#aab9ad','#739899','#436f7b','#265366']);
+      let view=rect(0,0,600,98,sky)+layer(EL(289,65,174,60,haze),.58)+C(289,62,17,'#fff7c9');
+      view+=sun('M0 24Q85 20 138 28L222 32L52 29ZM202 54L270 49L339 52L250 55ZM310 41Q401 33 464 26L565 28L384 40Z',.62)
+        +line('M34 37Q92 36 146 39M181 31L249 34M340 58L447 49M474 39Q546 36 600 32','#ffe7bb',1.3,.78)
+        +P('M0 65Q58 59 114 76L146 73Q182 63 243 74T312 76Q343 72 370 65L428 56L447 57Q513 47 576 65L600 62V96H0Z','#a39183')
+        +P('M0 67L69 72Q151 64 211 78Q302 87 363 78T460 72Q516 61 565 69L600 68V99H0Z','#687a75')
+        +P('M0 71Q126 76 200 88L273 93L322 89Q435 73 502 80L600 72V96H0Z','#465d61');
+      for(let i=0;i<145;i++){
+        const x=Math.floor(random()*600),y=88+Math.floor(random()*6),w=1+Math.floor(random()*5);
+        view+=rect(x,y,w,1+Math.floor(random()*2),['#859288','#d2ba96','#abbaaa','#698482'][i%4]);
+      }
+      view+=rect(0,waterline,600,157,sea);
+      // The reflection breaks into small facets, widening towards shore.
+      for(let j=0;j<64;j++){
+        const y=96+j*2.45,a=4+Math.floor(j*.25);
+        for(let i=0;i<5;i++){
+          const x=Math.floor(random()*610)-10;
+          view+=tint(`M${x} ${y}l${a*2} -.6l${a} 1l${-a*2} .7Z`,(i+j)%2?'#234554':'#e4e4c5',.35);
+        }
+        const x=291+Math.floor((random()-.5)*(50+j*.82));
+        view+=tint(`M${x-a*2} ${y}l${3*a} -1l${a} .85l${-a} 2Z`,j%4?'#ffe6ab':'#fffac4',.95-j*.009);
+      }
+      // A freight train rounds the shore, beyond the near rocks.
+      view+=bxW('tracks',P('M0 81L69 96L143 107L154 113L0 140Z','#3a5052')
+        +line('M0 110L136 108L0 104','#cca775',2)
+        +P('M0 67L44 78L44 99L0 101ZM46 79L80 86V101L46 99ZM82 87L112 93L112 103L82 101Z','#804b3c')
+        +P('M0 67L44 78L40 80L0 71ZM46 79L80 86L76 88L46 82ZM82 87L111 93L82 89Z','#edbd82')
+        +P('M38 80L44 78V99H38ZM75 88L80 86V101L75 100ZM0 98L112 102L114 105L0 104Z','#24343b')
+        +line('M5 75V97M19 78V97M33 80V97M50 85V98M61 86V99M71 89V99M89 91V99M98 93V100','#432c31',1.6)
+        +line('M0 115L118 110M83 122L139 115M0 139L65 132','#efc48a',1.4,.7));
+      // A ship at anchor in the Basin.
+      view+=P('M476 98L520 99L576 96L570 106H491L485 104Z M541 98V88H556V98Z','#354955')
+        +P('M484 99L502 99L502 102L490 102ZM539 98V91H553V98ZM541 90V86H550V90Z','#ddcaa4')
+        +line('M488 99V77M518 99V82M560 97V81M543 87V76M540 79H547M491 84L507 98M518 89L531 98M562 90L571 96','#384d55',1.1)
+        +line('M487 104H569','#b96148',1.7)+line('M486 109L571 108M495 112H569M505 115L550 114M526 120H568M493 118H510','#334555',1.6,.6);
+      // Split granite. Each broad facet supports a seated figure or a shoe.
+      function granite(x,y,s,flip){
+        let stone=P('M-32 20L-10 16L10 0L83 -2L114 6L127 31L109 46L68 52L-32 51Z','#3b3e46')
+          +P('M-30 21L10 0L82 -2L114 6L92 14L31 12L15 21Z','#aa8c73')
+          +P('M-30 21L12 4L73 0L43 5L76 8L20 9L12 17Z','#e6bb88')
+          +P('M-18 21L15 21L31 12L40 32L26 39L14 49L-20 44ZM58 13L93 15L111 9L96 21L82 22L59 35Z','#69615c')
+          +shade('M8 23L28 16L14 31L21 29L10 44L0 45ZM52 16L62 26L58 31L84 23L52 39L42 28Z',.56)
+          +line('M25 1L35 6L47 7L60 17L58 24M80 15L91 19L84 31L70 40M14 28L-4 32','#272c38',.9)
+          +line('M1 10L18 4L30 4M51 4L85 2L107 7M28 19L36 27M62 36L78 30','#ffd499',.95,.65);
+        return g(x,y,s,stone,{flip});
+      }
+      view+=P('M0 150L175 175L230 239L239 250H0ZM600 157L441 165L354 236L351 250H600Z','#303340')
+        +granite(0,131,1.29)+granite(600,127,1.31,true)+granite(103,162,1.18)+granite(500,146,1.23,true)
+        +granite(0,197,1.53)+granite(118,227,1.04)+granite(600,201,1.63,true)+granite(468,218,1.13,true)
+        +layer(EL(415,154,57,7,'#191820')+EL(166,169,48,6,'#191820')+EL(372,223,42,4,'#191820')+EL(202,233,36,4,'#191820'),.65);
+      // The line is tied to a notched wooden winder. A raised fingertip reads
+      // the tug. The clear strip around each line gives a larger touch target.
+      const trace='M216 149Q240 159 257 130L264 224M355 134Q343 141 324 131Q312 161 315 206';
+      view+=bxW('line',line(trace,'transparent',12)+line(trace,'#223f48',2.2)+line(trace,'#f9eac3',1.13)
+        +line('M251 225q13 4 27 0M244 226q-7-6 11-7M270 220q18 2 11 7M250 231q21 6 34-1M305 206q10 4 22 0','#fff4cc',1.4));
+      function winder(x,y,rot){
+        const wood=P('M-18 -4L-15 -2L-18 4H18L15 1L18 -4Z','#75482a')+P('M-18 -5L-15 -2H15L18 -5Z','#ecb373')
+          +line('M-11 -4L-9 4M-8 -4L-6 4M-5 -4L-3 4M-2 -4L-1 4M2 -4L4 4M5 -4L7 4M8 -4L10 4','#efe1b7',2);
+        return bxW('line',g(x,y,1,wood,{rot}));
+      }
+      // Small chips and strands of wrack soften the broken rock edges.
+      for(let i=0;i<72;i++){
+        const edge=i%2?0:600, x=edge+(i%2?1:-1)*Math.floor(random()*134), y=164+Math.floor(random()*89);
+        view+=tint(`M${x} ${y}l-3 2l7 .5l3 -2Z`,i%3?'#222f37':'#edc996',.55);
+      }
+      view+=line('M4 241Q21 215 24 212L11 238Q23 231 36 212M584 242Q574 221 564 213L591 237L590 212M14 240Q32 229 61 226','#283c37',3)
+        +line('M4 241Q15 222 22 215M14 240Q34 229 61 226M588 238Q587 220 590 215','#b78952',1.1);
+      const shoe=(x,y,s,left)=>g(x,y,s,P('M-11 -12L1 -12Q7 -5 19 -5Q25 -3 23 1Q12 4 3 2L-5 1L-6 3H-12Z','#261e24')
+        +line('M-10 -10L-6 -8L1 -10L9 -6M3 -6L6 -9M7 -5L10 -7M-11 0L-4 -1L6 1H21','#957666',1.1)
+        +sun('M9 -5Q23 -6 22 -2L19 -3Z'),{flip:left});
+      // Grandpa leans in, palm low over the water. His other hand keeps his line.
+      let elder=P('M416 123L358 129Q347 133 348 151L361 200L384 198L375 151L421 148Z','#323c50')
+        +shoe(372,212,.98,true)
+        +P('M437 122L445 142Q441 160 416 158L383 158L391 210L366 212L354 160Q349 140 369 139L409 132Z',isaac.bottom)
+        +shade('M443 133L421 149L369 151L375 196L366 210L355 157L360 145L397 140ZM386 158L390 190L384 183L378 159Z')
+        +sun('M405 133L373 144L359 146L362 142ZM359 157L365 175L370 201L361 179Z')
+        +line('M380 148L430 143M374 202L390 200M366 206L391 205M369 164L375 189M383 162L375 159','#273947',1.3)
+        +shoe(379,220,1.12,true)
+        +P('M390 74Q374 79 371 102L365 117L340 122L345 137L383 128L405 91Z','#922f26')
+        +P('M348 119L326 123L319 130L325 136L348 134Z',isaac.skin)
+        +winder(339,132,-10)
+        +P('M347 119Q335 119 332 126L342 128L342 134L330 135Q327 140 339 140L350 136Z',isaac.skin)
+        +line('M333 125L341 126M334 136L340 136M327 124L324 128','#e8aa73',1.5)
+        +P('M390 50L410 45L414 64L394 75L393 62Z',isaac.skin)
+        +P('M388 67L410 61Q431 62 440 87Q445 114 449 137L418 143L388 129Q397 117 386 102L380 82Z',isaac.top)
+        +shade('M431 72L440 86L449 137L418 143L388 129L402 119L430 106L409 126L437 122ZM390 78L408 82L388 94Z')
+        +sun('M391 67L412 62L425 66L412 66L390 81L383 96L381 81Z')
+        +P('M390 62L391 80L383 72ZM394 77L413 59L418 63L405 82Z','#da6243')
+        +line('M394 76L390 107M386 83L391 87M432 85L435 103M402 130L436 135M399 134L423 139','#7a352c',1.3)
+        +profile(isaac,392,44,19,15,true)
+        +P('M421 74Q400 68 397 91L386 109L348 96L341 114Q369 132 392 131Q408 129 422 99Q431 79 421 74Z','#bc412d')
+        +shade('M425 85Q413 108 389 123L345 109L341 114Q374 134 395 130Q413 121 425 85Z')
+        +sun('M419 74Q402 71 396 99Q402 87 414 84L405 84ZM350 96L375 105L353 102Z')
+        +line('M403 107L387 114L398 113M394 107L387 109M360 102L354 118M355 99L348 116M410 76Q395 80 397 99','#732d29',1.4)
+        +P('M348 99L333 95Q324 89 316 91L301 96Q295 97 298 101L306 101Q299 106 303 108L318 104L311 111Q310 115 317 113L327 107L343 112Z',isaac.skin)
+        +line('M300 100L314 97L324 95M306 104L318 100L324 99M313 111L322 105M332 96L343 100','#ca8052',1.25)
+        +line('M301 96L317 91L324 92M342 99L347 101','#f1b572',1.7);
+      view+=elder;
+      // Ruth has the cord between thumb and forefinger, with the wooden
+      // winder in her nearer hand. Shadows follow the turned knees.
+      let child=P('M178 154L212 152Q222 152 220 166L225 209L211 212L200 168H175Z','#523224')
+        +P('M207 202L223 200L226 213L211 214Z','#c2c4bc')+shoe(218,222,.88,false)
+        +P('M187 161L210 164L206 183L199 217L185 216L188 178Z',ruth.skin)
+        +sun('M202 183L207 180L198 211L194 214Z')
+        +P('M184 203L202 205L200 221H184Z','#eee7d3')+line('M186 207L201 209M187 212L200 214','#b7afa0')
+        +shoe(192,229,.95,false)
+        +P('M175 93Q197 89 202 119L215 136L243 125L251 137L212 153Q203 153 185 129Z','#623923')
+        +sun('M210 133L243 125L215 138ZM195 113L203 122L209 135Z')
+        +P('M237 129Q244 118 253 120L260 125Q263 132 258 134L248 138L240 136Z',ruth.skin)
+        +line('M243 126L251 122L258 128L256 130L251 128M253 134L252 131M249 135L248 132','#d28c55',1.4)
+        +P('M160 72L178 75L173 96L157 96Z',ruth.skin)
+        +P('M156 87L175 91Q196 95 202 120L190 125L180 142L212 150Q227 158 221 180Q194 191 175 178L149 170Q130 164 137 136L139 103Z',ruth.top)
+        +shade('M141 104L164 103L166 135L178 144L210 153L166 145L186 155L155 151L205 168L167 163L189 181L147 170Q128 163 138 138Z',.46)
+        +sun('M182 99L193 102L200 118L192 120ZM187 147L213 151L219 159L213 157L215 170L209 156ZM151 164L184 175L200 182L173 176Z')
+        +P('M154 82L175 94L171 105Q153 101 149 89ZM176 92L185 94L187 101L178 99Z','#f5e6c8')
+        +line('M180 108L178 133M140 151L164 156M184 162L200 178M201 159L208 172M150 165L172 175Q204 187 220 177','#17493d',1.2)
+        +profile(ruth,174,67,16,18)
+        +P('M152 111L166 118L166 138L203 143L203 154L165 155Q149 154 148 148Z',ruth.skin)
+        +sun('M164 122L166 138L193 142L163 142L160 129Z')
+        +P('M151 95Q134 98 139 125L168 121Q169 95 151 95Z','#318e70')
+        +shade('M148 96Q140 107 148 119L167 119L139 125Q132 103 148 96Z')
+        +line('M141 121L166 118M148 115L152 106M156 111L163 117','#195845',1)
+        +winder(210,148,-6)
+        +P('M197 142L208 138Q217 137 218 143L209 144L212 148L218 149Q221 154 214 156L207 158L196 153Z',ruth.skin)
+        +line('M201 141L211 139L215 141M210 148L217 150M208 151L216 153M207 154L211 156','#df9a5a',1.25);
+      return view+child
+        +P('M159 48Q148 38 148 47L154 52L149 56L155 54L159 49Q169 41 165 40Q161 41 159 48Z','#e76740')
+        +line('M152 45L157 49L164 42','#ffd795',.9)
+        +line('M380 33L398 31L406 33M384 26Q392 30 404 30M384 37L370 48','#b3baa9',1)
+        +sun('M141 132L144 126L151 126L143 128ZM404 76L399 86L395 100L400 95L402 84L411 76ZM358 143L370 141L356 149ZM193 183L200 184L198 193Z',.34)
+        +line('M171 144L192 145M309 99Q318 95 322 96M320 105L326 102M247 125L250 124M317 92L323 92','#f7c288',.75);
+    });
+
+    plate(201,({line,shade,sun,layer,tip,rect,blend,cast,profile})=>{
+      const sergeant=cast(0,'SEAT'),isaac=cast(1,'M');
+      const ink='#392927',wood='#77462d';
+      const windowLight=blend(['#97b9be','#fff6db','#e4c895']);
+      const wall=blend(['#807862','#c2a673','#796957','#51433a'],'x2="1" y2=".1"');
+      let room=rect(0,0,600,183,wall)+rect(0,166,600,84,blend(['#50382e','#976b4b','#695041']));
+      room+=P('M0 3H600V10H0ZM0 109H600V170H0Z','#5b4132')+inlay.fascia(0,101,600,10)
+        +rect(0,170,600,7,ink)+inlay.timber(0,178,600,72)
+        +line('M0 12H600M0 109H600M0 166H600','#ddb980',1.4,.65);
+      for(let x=-60;x<620;x+=58){
+        room+=line(`M${x+5} 162v-46h47`,'#37292c',3)+line(`M${x+52} 116v46h-47`,'#a08258',1.8)
+          +line(`M${x} 177L${x+(x-300)*.82} 250`,'#261d21',1.4,.7);
+      }
+      room+=rect(41,15,79,105,'#453633')+rect(45,19,71,92,windowLight)
+        +P('M45 88L67 69L81 87L91 73L114 70V110H45Z','#927966')
+        +line('M46 45H116M46 79H116M69 19V110M92 19V110','#574334',2.6)
+        +line('M45 19V108M48 77H116M90 20V108','#fbdfaa',1.7)
+        +rect(34,111,94,7,'#ae8660')
+        +shade('M0 0H40V125L0 145ZM0 178L169 175L362 250H0Z')
+        +sun('M47 20L70 20L347 174L288 175ZM73 20H115L463 174L356 173ZM118 112L281 174L197 174Z',.16)
+        +sun('M201 179H268L427 250H342ZM278 179H346L536 250H445ZM360 179H405L600 244V250H555Z',.25);
+      // Illustrative printed panels, without attributing a slogan or unit insignia.
+      for(const [x,y,w,h] of [[258,18,71,75],[477,19,58,71],[540,31,37,50]]){
+        room+=layer(rect(x+3,y+3,w,h,'#291c1d'),.55)+poster(x,y,w,h)
+          +g(x+w*.5,y+h*.27,w/67,P('M-22 -9H22V10H-22Z','#973b30')+line('M-17 -5H16M-18 -2H11M-12 5H16','#f3d3a3',1.7),{op:.8});
+      }
+      // A silent line at the edge of the light.
+      room+=layer(EL(81,195,74,6,ink),.72);
+      for(const [i,x,y,h] of [[2,41,194,133],[3,103,205,156]]){
+        ctx.i=i;
+        const l=look('M',{c:MID},{g:'Wt'});
+        const clothes=draw('M',l);
+        room+=g(x,y,h/100,bxSplit(clothes,l));
+      }
+      room+=shade('M0 0H23L162 218L0 237ZM39 112L175 202L124 215Z',.19);
+      room+=layer(EL(369,228,156,13,'#261c22')+EL(185,237,69,6,'#261c22'),.6);
+      // Isaac in his good shirt. His shoulders stay square, one hand tensing
+      // against his trouser seam while the farther hand has just opened.
+      const trousers=tip(isaac.tip.feet,
+        P('M175 127L224 129L219 180L227 224H202L186 160L184 230H158L160 183Z','#4c403b')
+        +shade('M205 151L213 199L217 225H202L186 161L184 230H171L174 182L168 155Z')
+        +line('M167 159L163 202L183 210M159 214L182 220M218 166L209 192L222 214','#a58568',1.7,.61)
+        +P('M201 218H224L236 225Q249 226 247 233H214L212 231V234H200ZM157 225L181 224L192 231Q207 232 206 239H174L171 237L170 240H156Z','#241e20')
+        +line('M205 220L220 223L228 228L243 229M160 226L180 228L191 234L201 235M158 237H202M201 231H244','#a6886c',1));
+      const jacket=tip(isaac.tip.body,
+        P('M219 69Q232 70 232 92L239 120L249 144L234 150L212 117Z','#384454')
+        +P('M236 146L236 159L241 167Q243 170 244 165L242 159L248 172Q252 175 250 166Q256 173 254 166Q259 168 255 157L248 142Z',isaac.skin)
+        +line('M249 161L251 168M252 159L255 166M247 146L252 157','#e4ad73',1.15)
+        +P('M190 42H209L212 71L182 68Z',isaac.skin)
+        +P('M158 84Q158 71 186 61L206 60L224 71Q232 90 225 122L231 157L199 152L191 160L153 155L162 116Z',isaac.top)
+        +P('M182 58L209 62L217 70L207 115L187 77Z','#ede5ce')
+        +P('M201 69L209 68L211 73L208 77L216 97L207 109L202 77Z','#933c36')
+        +P('M180 61L193 68L209 114L173 83L180 80L167 72ZM213 65L224 78L218 83L224 87L208 114Z','#5b6a79')
+        +shade('M158 82L174 84L187 135L204 144L191 160L153 155L162 116ZM177 83L187 89L205 114Z')
+        +line('M213 109L203 128L203 149M183 58L200 76L205 69M217 90H225M212 133L226 131','#9ca9ae',1.3)
+        +C(209,119,1.9,'#b29a76')+C(206,137,1.9,'#bcaa85')
+        +P('M175 72Q158 70 154 91L145 128L149 165L171 163L168 130L180 99Q185 79 175 72Z','#45596b')
+        +shade('M176 86L162 127L166 156L149 161L171 163L168 130L180 99Z')
+        +line('M156 89Q162 74 174 75M159 92L153 116M149 128L164 122M150 134L157 129M151 157L169 155','#a3a8a3',1.3)
+        +P('M151 163L169 161L170 166L153 168Z','#eee6d2')
+        +P('M154 168L168 166L175 179Q177 184 173 183L169 178L171 187Q169 193 160 187L156 185L153 178Z',isaac.skin)
+        +line('M159 179L161 184L165 187M163 180L167 186M168 168L173 178','#e7a466',1.2));
+      room+=trousers+jacket+profile(isaac,201,42,18,4);
+      // The desk sits between the men. The pen has left the sergeant’s hand.
+      let seat=P('M453 87H463L468 221H459ZM386 151L460 149V162H395V219H387Z','#4d3026')
+        +line('M455 90L462 215M388 154H456','#97734a',2);
+      seat+=P('M395 145L354 143Q335 141 330 160L317 192L332 196L355 160L405 161Z','#595036')
+        +P('M328 166L344 171L331 201L312 197Z','#736144')
+        +line('M327 170L342 176M324 175L340 181M322 181L337 187M318 187L334 193','#3e382c',1.6)
+        +P('M316 188L335 194L331 207H320V205H292Q290 200 299 199L313 196Z','#332724')
+        +line('M311 196L316 199M306 198L311 201M295 203H328','#927651',1.1)
+        +layer(EL(347,213,68,5,'#24191f'),.52);
+      seat+=tip(sergeant.tip.feet,
+        P('M432 127L447 150Q452 163 417 162L384 159L374 197H350L354 148Q357 129 378 131Z','#686343')
+        +P('M383 153L370 207L348 203L356 151Z','#8c7451')
+        +line('M355 157L380 163M354 164L378 170M352 171L375 177M350 178L374 184M351 185L373 191M349 193L371 198','#413b2c',2)
+        +P('M349 192L375 196L374 215H363L360 213H328Q321 208 331 205L344 201Z','#372a24')
+        +line('M347 200L353 202M342 203L352 206M330 209H371','#9e7d56',1.7));
+      seat+=tip(sergeant.tip.body,
+        P('M397 74L419 69L424 92L404 92Z',sergeant.skin)
+        +P('M402 81L425 76Q451 80 451 117L454 151L408 152L379 143L386 118L370 125L336 121L339 107L366 106Q385 83 402 81Z',sergeant.top)
+        +shade('M445 94Q451 107 454 149L408 152L378 138L406 108L424 115L444 109Z')
+        +P('M392 83L395 73L422 71L427 80L399 89Z','#796c49')
+        +line('M395 74L409 78L422 72M390 85L383 102L385 128M386 95L399 96L396 107H384M393 88L412 79','#d1ba81',1.5)
+        +C(391,90,1.5,'#ecd083')+C(389,100,1.6,'#ecd083'));
+      room+=seat+profile(sergeant,404,61,18,-4,true);
+      const desktop=P('M265 121H391L433 151H250Z',blend(['#a97848','#c8925b']))
+        +P('M260 157H273L270 227H258ZM407 157H419V227H407ZM251 151H433V164H251Z',wood)
+        +P('M273 164H405V174H273ZM407 164L418 174V224L407 228ZM265 165L271 174V228H263Z','#4c3127')
+        +inlay.fascia(250,151,183,13)+line('M253 150H429M259 165V223M408 167V222','#dfaf6a',2)
+        +line('M261 144L306 145M279 126H328M382 147L415 148','#845537',.9);
+      room+=desktop
+        +bxW('desk',P('M280 128L343 126L364 142L289 145Z','#fff0c9')
+          +line('M286 130L339 129M290 134L346 133M292 137L348 136M294 140L353 139M320 128L326 142','#b69e7d',.8))
+        +EL(290,127,14,3,'#604432')+P('M282 115L284 112H294L298 116V126H280Z','#263436')
+        +line('M284 116H291M282 119V124','#95ac9d',1.4)
+        +line('M311 140L348 132','#3c2c27',3)+line('M308 141L315 139','#98764f',2)
+        +line('M322 137L343 132','#a9794b',1);
+      room+=tip(sergeant.tip.body,
+        P('M422 84Q397 78 403 116L382 114L367 126L375 139L416 145Q441 144 438 126L437 104Q437 87 422 84Z','#908357')
+        +shade('M422 93L431 99L437 122Q442 151 410 145L376 140L372 132L407 135L422 131Z')
+        +sun('M403 102Q404 81 420 85L429 91L419 89L412 100ZM384 115L405 116L394 121L375 123Z')
+        +line('M402 94L420 102L436 96M403 99L420 107L436 101M403 104L420 112L437 106','#e0c893',2)
+        +line('M388 116L383 138M391 117L386 139M403 116L419 125L409 125M433 127L422 138','#554831',1.4)
+        +P('M371 121L351 119L339 124L333 129Q331 133 336 132L346 127L350 128L343 132Q342 136 348 135L359 131L373 134Z','#d3a181')
+        +line('M334 130L345 123L354 122M348 126L357 125M345 134L355 129','#895743',1.1));
+      return room;
+    });
+
+    plate(1,({line,tint,shade,sun,layer,tip,rect,blend,cast,profile})=>{
+      const sam=cast(10,'M'),hannah=cast(0,'W','hannah');
+      const bricks=id('bond'),walk=blend(['#897462','#c2a47b','#92735c']);
+      // Looking along the front of the tavern. The queue bends from the
+      // threshold into the light of the street, behind Sam and Hannah.
+      let street=`<defs><pattern id="${bricks}" width="109" height="28" patternUnits="userSpaceOnUse">
+        <path fill="#814532" d="M2 2H34V13H2ZM53 15H89V27H53Z"/>
+        <path fill="#ab6545" d="M38 2H69V12H38ZM18 16H51V26H18Z"/>
+        <path stroke="#c9916c" d="M0 1H109M0 14H109M1 1V14M36 1V14M71 1V14M18 14V28M53 14V28M90 14V28"/>
+        </pattern></defs>`+rect(0,0,600,184,'#96533c')+rect(0,0,600,184,'url(#'+bricks+')')
+        +shade('M0 0H600V13L0 32ZM0 0H42V183H0ZM480 0H600V185H560Z')
+        +rect(0,162,600,21,'#513e32')+line('M0 162H600M0 5H600','#c29c6d',3)
+        +P('M13 0H31V179H13ZM572 0H589V177H572Z','#dfc193')
+        +line('M27 0V179M586 0V176','#815e44',4);
+      for(const x of [47,302,409,510]){
+        street+=shade(`M${x-7} 31h65l12 8v100h-64Z`)
+          +g(x,40,1.54,g(0,-96,1,inlay.sash(0)))
+          +rect(x-6,111,67,5,'#896545')+line(`M${x-5} 111h65`,'#fbe1a2',2);
+      }
+      street+=P('M137 27H238V182H137Z','#e0c798')+rect(146,43,82,136,'#281d23')
+        +P('M146 43L174 50V171L146 179Z','#634031')
+        +P('M186 67H211V124H186Z','#624d42')
+        +line('M189 69H209V99H189ZM199 69V99M189 84H209','#a8895d',1)
+        +line('M150 48L171 53V103L150 102ZM150 111L171 112V166L150 171Z','#956341',1.9)
+        +C(168,107,2,'#d9ac57')+rect(126,19,122,15,'#eacfa5')+inlay.fascia(126,21,122,13)
+        +shade('M126 34H248L254 42H137ZM238 44L250 52V177H238Z')
+        +line('M138 44V177M224 44V177','#fff2c1',2)
+        +rect(0,183,600,67,walk)+rect(127,175,119,12,'#948570')
+        +P('M137 175L145 170H229L243 175Z','#d9b78a')
+        +line('M128 177H244M22 181H112M259 182H475','#dbbf90',1.3);
+      const random=seeded(1783);
+      for(let i=0;i<120;i++){
+        const x=Math.floor(random()*610-10),y=Math.floor(random()*63+187);
+        street+=tint(`M${x} ${y}l-4 3l12 1l11 -4Z`,i%3?'#f4cc8f':'#4e3728',random()*.34);
+      }
+      // A bracket and glazed lantern against the brickwork.
+      street+=line('M251 13V37M251 28Q261 31 266 20M249 19H281L285 21M277 20V28','#33272a',2.5)
+        +P('M265 38L277 27L289 38L285 62L277 68L269 62Z','#302928')
+        +P('M268 40H276V60H271ZM278 40H286L283 60H278Z','#b68954')
+        +line('M269 40L275 56M281 42L279 47M267 37H283','#e4c68f',1.4);
+      // Vary height, turn and distance. The first figure is already in the doorway.
+      const queue=[[1,'M',202,172,80,false],[2,'W',310,186,97,true],[3,'M',344,190,113,true],
+        [4,'AMU',383,198,107,false],[5,'W',419,204,118,true],[6,'M',453,210,132,true],
+        [7,'W',494,217,141,false],[8,'M',538,223,153,true],[9,'AMU',586,232,150,true]];
+      for(const [i,kind,x,y,h,flip] of queue){
+        ctx.i=i;
+        street+=layer(EL(x+16,y,38,3.7,'#402932',2),.47)
+          +figC(kind,x,y,h,{flip,c:i<6?MID:INK});
+      }
+      street+=shade('M73 238L156 228L275 222L337 238L262 242L152 237L116 243Z',.47)
+        +layer(EL(128,239,49,4,'#35232b')+EL(253,235,52,4,'#35232b'),.44);
+      const shoes=P('M98 222H115Q119 228 129 230Q136 231 135 238H111L110 236L108 239H95ZM146 223H161L168 227Q182 230 179 235H157L152 233V236H144Z','#291f21')
+        +line('M119 226L124 230L119 234L115 230ZM164 226L169 229L165 232L161 229Z','#d1a14c',1.6)
+        +line('M98 235H131M149 232H158M103 225L111 225M170 230L176 231','#99795d',1.1);
+      const legs=P('M105 166H126L114 225H99L97 210ZM137 167L157 163L162 224L146 226L139 198Z','#e1d6b8')
+        +shade('M106 173L112 183L101 214L111 218L100 225L97 210ZM138 174L151 194L155 221L146 225Z')
+        +P('M103 127L158 130L164 162L160 186L138 187L129 151L125 186H101L97 156Z','#815836')
+        +line('M105 183H123M141 183L159 182M108 192L116 194M148 190L154 192','#ac8f65',1.8)
+        +line('M99 220H113M145 218L160 217','#807467',1);
+      let siblings=tip(sam.tip.feet,legs+shoes);
+      const coat=blend(['#354969','#527593','#293b52'],'x2="1" y2=".25"');
+      siblings+=tip(sam.tip.body,
+        P('M150 84Q171 83 176 105L181 128L195 146L180 158L159 137L145 99Z','#314258')
+        +P('M174 147L189 134L196 143L182 157Z','#587793')
+        +P('M183 154L193 144L198 148L188 158Z','#f0dfb9')
+        +P('M126 61L147 70L149 89L123 90Z',sam.skin)
+        +P('M109 83L127 76L148 81L164 90L172 136L177 189L150 187L130 142L111 190L80 189L97 139L94 105Q90 88 109 83Z',coat)
+        +P('M119 78L136 87L154 84L161 127L155 156L143 148L137 156L115 144Z','#d7a963')
+        +P('M123 72L148 77L153 88L144 101L133 90L118 84Z','#f3e6c8')
+        +P('M110 80L128 78L128 87L141 144L109 97L116 93L101 88ZM154 85L166 91L162 96L170 101L162 135Z','#6585a2')
+        +shade('M97 91L108 108L119 150L96 187L80 189L98 135ZM145 102L157 92L160 123L150 147Z')
+        +line('M104 86L111 85M123 77L132 86L142 87M126 109L140 138M141 102L145 139M159 136L172 183M106 155L91 184','#deb67e',1.4)
+        +[106,114,122,130,138].map((y,i)=>C(146+i,y,1.6,'#88502a')).join(''));
+      siblings+=profile(sam,138,60,17,-2)
+        +line('M117 32L141 31M116 43L155 42M112 46L163 45','#a48369',1.1,.69);
+      const skirt=blend(['#7c302c','#b35442','#853230'],'x2="1" y2="0"');
+      siblings+=tip(hannah.tip.body,
+        P('M220 224L233 222V235H208Q205 231 220 224ZM263 224H277L280 235H251Q252 229 263 224Z','#302328')
+        +P('M232 86Q218 85 217 112L214 124L229 129L243 95Z','#8c372c')
+        +P('M219 119L227 123L221 142L206 162L196 153L209 134Z',hannah.skin)
+        +P('M242 73L262 67L263 95L241 102Z',hannah.skin)
+        +P('M220 110Q216 97 232 87L246 84L272 87Q284 94 282 116L271 143Q298 172 305 223Q259 236 206 226L222 145Z',skirt)
+        +shade('M221 95L236 112L226 145L221 195L214 221L223 226H205L221 143ZM280 165L293 215L299 221L287 220Z')
+        +P('M222 141L262 143Q281 181 280 225L212 221Q216 166 222 141Z',hannah.apron)
+        +shade('M226 143L219 213L236 214L231 166L247 217L258 219L247 154L267 218L280 224L212 221Z',.19)
+        +line('M226 148L219 212M242 151L244 170M263 152L277 214M282 183L291 220M221 133L252 138','#f1c897',1.8)
+        +P('M238 82L239 103L258 82L271 88L240 116L222 92Z','#ebd4a1')
+        +line('M231 89L238 108L264 86M216 217L277 221M219 140L268 143','#b89166',1.5)
+        +P('M267 89Q285 88 286 121L287 131L263 134L263 111Q260 98 267 89Z','#af493a')
+        +shade('M280 98L286 124L265 127L273 121Z')
+        +P('M264 126L287 124L288 132L265 135Z','#ecdaba')
+        +P('M267 133L284 132L279 148L252 164L240 166L237 161L242 155L253 150L265 143Z',hannah.skin)
+        +line('M278 137L276 146L248 160M242 161L248 159M251 152L242 156M271 136L269 141','#bf7a54',1.2));
+      siblings+=profile(hannah,246,69,16,7,true);
+      // Hannah's fingers close around Sam's hand. His free hand holds the
+      // folded certificate flat against the front of his coat.
+      siblings+=P('M185 153L195 146L210 155L214 166L203 173L192 165Z',sam.skin)
+        +P('M210 144L221 143L212 162L200 170L195 168L190 163L192 156L199 154L195 151Q197 146 202 150L206 150Z',hannah.skin)
+        +line('M193 157L198 155L206 161M194 161L200 159L205 164M197 165L202 163M198 151L206 154L210 151M213 143L204 151','#d5955d',1.3)
+        +tip(bxTip('birchcert'),P('M136 101L170 96L175 123L141 129Z','#e6c898')
+          +P('M133 99L169 94L172 108L137 114Z','#f6e5bb')
+          +line('M137 115L173 110M142 105L166 101M141 108L159 106M154 121L168 118','#ab8558',1))
+        +tip(sam.tip.body,P('M112 85Q92 81 89 109L87 132Q86 142 96 145L138 132L133 112L110 119Q116 89 112 85Z','#496987')
+          +shade('M91 92Q84 127 97 134L132 123L138 132L96 145Q83 140 87 116Z')
+          +line('M92 101Q98 85 108 87M109 119L97 129L107 125M120 114L127 136M127 113L133 131','#96a6a4',1.4)
+          +P('M132 114L139 112L145 129L136 132Z','#eee1c1'))
+        +P('M138 115L142 108L148 103Q152 103 148 111L161 107Q167 106 165 112L163 118Q166 120 158 124L143 127Z',sam.skin)
+        +line('M146 114L163 109M151 116L162 114M153 120L162 118M143 109L147 105','#ca8354',1.4);
+      // Shallow folds pick up light from the upper left.
+      siblings+=sun('M94 111Q96 86 107 87L101 92L97 110L92 121ZM108 163L95 182L100 165L108 146ZM114 114L110 103L111 114L98 129ZM224 110L227 119L225 130L222 127ZM262 101L271 92L267 104L270 117L267 119Z',.28)
+        +shade('M89 180L98 145L109 139L90 187L80 189ZM150 156L156 159L164 183L154 176ZM242 113L253 112L242 117ZM284 170L299 218L289 223L293 213ZM253 137L264 124L267 137ZM223 176L222 211L237 219L217 215Z',.2)
+        +line('M161 94L159 101M124 149L130 152M225 135L232 130M264 99L265 117M263 127L285 125M275 102L278 120M115 226L105 227M226 231L219 231','#f7cd8c',1.05,.7)
+        +line('M224 119L229 126L224 123M277 181L281 209M222 156L221 171M109 115L104 118M117 145L109 170M158 192L158 208','#48232c',1.05,.4);
+      return street+siblings;
+    });
 
     return { fig: figC, heads: headsC, boat: boatFolk, set: setScene, ROLE, CAST };
   })();
@@ -4808,8 +5205,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'what-the-box-remembers-2026-12-19-talk-1';
-const VERSION_LABEL = 'December 19, 2026 · Conversations';
+const GAME_VERSION = 'what-the-box-remembers-2026-12-19-openings-1';
+const VERSION_LABEL = 'December 19, 2026 · Illustrated openings';
 const KEY_COUNTED = 'box-remembers-counted-box-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
