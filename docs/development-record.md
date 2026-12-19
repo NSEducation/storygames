@@ -42,6 +42,23 @@ Select **Walk through the scene** in a story passage. Every quest has a question
 
 The [art gallery](quest-art.html) compares every location with the preceding edition. It lists the passage, task and three stops and includes 20 portrait comparisons. Camera position, clothing and buildings are illustrative. Historical and community review remains open.
 
+### Explore nearby
+
+Proposed 19 December 2026. These changes are in review against [0e93eb6](https://github.com/NSEducation/storygames/tree/0e93eb6). Check the individual reviews for merge status and before-and-after pictures. The five games keep their 19 storylines, 1,208 passages, 258 endings, 39 quest entrances and 164 passages with sound. The extra places use the existing walking character and recordings. No new people, dialogue or story choices.
+
+| Game review | Quests with a detour | Animal crossings | Where to try it |
+| --- | ---: | ---: | --- |
+| [The Words We Carry #62](https://github.com/NSEducation/storygames/pull/62) | 10 | 7 | Lizzie’s house at Kepe’kek (1), Chickadee’s lakeshore (701), Frank’s barn at Siege Farm (922) |
+| [The Day the Soldiers Came #63](https://github.com/NSEducation/storygames/pull/63) | 8 | 6 | Anne’s pantry (1), Muin’s quiet riverbank (501), Émile’s kitchen (703) |
+| [The Milling Table #64](https://github.com/NSEducation/storygames/pull/64) | 7 | 4 | The croft house at Loch Broom (1), the shore at Kinloch (205), Mary’s linen room (522) |
+| [What the Box Remembers #65](https://github.com/NSEducation/storygames/pull/65) | 6 | 2 | Sam’s tavern pantry (1), Isaac’s dock shed (205), the rocks with Ruth (501) |
+| [World War One #66](https://github.com/NSEducation/storygames/pull/66) | 8 | 2 | The barn near Middleton (1), the shop in Springhill (201), the hospital linen room (301) |
+| **Total** | **39** | **21** | **29 indoor visits and 10 outdoor walks** |
+
+In **Walk freely**, choose the gold arrow, press **4**, or walk to the entrance and use **E**. The same controls work in the [standalone review page](../quest-preview/index.html) after selecting **Walk freely**. In the new area, walk around, use **1** and **2** to look closer, and use **3** or **Back to quest** to return. An entrance can lead to a place just beyond the picture. The two extra observations are optional. They do not add to the three clue records or change the story route.
+
+The rooms, paths and sightings are imagined for the activity. Please check the furniture, tools, architecture, foliage, animals and sight lines with historians and community reviewers. Some settings use the same kind of room or trail, with observations specific to the passage. Indoor scenes and the night river have no passing animals. Reduced motion holds a still pose. Text view includes the extra observations under **Explore nearby**.
+
 ## Storyline links
 
 The first column opens the character’s story. Select the character, read the passage and use **Walk through the scene** when it appears. Students can also keep reading. Story choices determine which passages they reach. The numbers in each row are local to that game.
@@ -108,6 +125,8 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 18 | [Cultural review](cultural-review.md) across all five games and supporting pages, including teaching activities, image descriptions and revised end-of-path questions. |
 | Dec 19 | [My Journey](#my-journey) for the 19 storylines. [Browser checks and game reviews](#my-journey-checks). |
 
+The [Explore nearby proposal](#explore-nearby) includes the five game reviews and the [preview and browser checks](https://github.com/NSEducation/storygames/commit/2af85a85439c1f588b4886b8aba19c82903996c1).
+
 The game names below open the source files. Only the last three columns represent merged releases.
 
 | Source | Earlier draft | Embedded quests | Art and maps | Portraits |
@@ -156,6 +175,14 @@ The inventory, audit package and four Web archives agreed on 243 recordings. The
 A modern field recording illustrates a sound. Its use does not establish the historical location, period or practice. The main stories and old bookmarks share recording files and keep their own save formats.
 
 ## Release checks
+
+### Explore nearby checks
+
+- [Browser checks](../review-tests/nearby.py) use direct passage jumps, Linux Chromium and software 3D. Keyboard at 1366 × 768 and simulated touch at 390 × 844 covered all 39 visits, both observations in each, the walk back, the first original clue and the return to the same story. The phone pass included an earlier version of the entrance marker. The keyboard pass covered the revised placements. The keyboard pass also covered all 20 walks in the standalone preview.
+- Used the original quest checks for the 117 clue close-ups and all 39 text alternatives with storage and WebGL blocked. Checked one opening, map and prototype per story at both sizes. Compared files with 0e93eb6 to verify changes outside the quest code were limited to quest styles and version information.
+- In Émile’s 703 scene, observed a moving cat and stopped motion, walked using the keyboard, revisited a clue through the field book, used the quest item and forced loss of 3D inside the house. Text view kept the completed quest and My Journey held three clues and three recorded actions.
+- Three local trials at Loch Broom measured a median 508 ms before and 578 ms after to open and reach the second frame. Median walking frame intervals were 172 ms and 146 ms. Software rendering was slow and timings varied. Check actual school Chromebooks, phones, classroom embeds and assistive technology before relying on these timings.
+- For repeat checks use `python3 review-tests/nearby.py`, then repeat with `--touch`, `--preview` and `--crossing` separately. The five game changes and the preview can be reviewed separately. Run the full suite with all six pages updated.
 
 ### My Journey checks
 
