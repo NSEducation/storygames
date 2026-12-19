@@ -1,0 +1,283 @@
+"""Check all five walks per character in Chromium, offline.
+
+Run with no arguments for the full desktop set, or try
+python3 review-tests/five_walks.py --game milling-table --phone
+Phone mode checks the mobile layout with DOM clicks. Use --full-size for the
+original supersampled WebGL buffer instead of the faster 160 × 90 render.
+"""
+from argparse import ArgumentParser
+import os
+from pathlib import Path
+import shutil
+from time import monotonic
+from urllib.parse import unquote, urlsplit
+
+from playwright.sync_api import sync_playwright
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+GAMES = ('words-we-carry', 'day-the-soldiers-came', 'milling-table',
+         'what-the-box-remembers', 'world-war-one')
+ORIGIN = 'https://walks.test/'
+
+
+def offline_page(browser, game, phone, errors, text, full_size):
+    """Serve local game assets, without a web server."""
+    page = browser.new_page(reduced_motion='reduce', service_workers='block',
+                            viewport=dict(width=390, height=844) if phone else dict(width=1366, height=768),
+                            is_mobile=phone, has_touch=phone)
+    page.set_default_timeout(18000)
+    url = ORIGIN + game + '/'
+    def handle(route):
+        target = route.request.url
+        path = (ROOT / unquote(urlsplit(target).path.lstrip('/'))).resolve()
+        if path.is_dir():
+            path = path / 'index.html'
+        if target.startswith(ORIGIN) and route.request.method == 'GET' and path.is_relative_to(ROOT) and path.is_file():
+            route.fulfill(path=path)
+        else:
+            route.abort()
+
+    page.route('**/*', handle)
+    page.on('pageerror', lambda exc: errors.append(str(exc)))
+    page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
+    page.on('crash', lambda _: errors.append('Renderer crashed'))
+    if text:
+        page.add_init_script("""{
+          const get=HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext=function(kind,...args) {
+            return /webgl/i.test(kind) ? null : get.call(this,kind,...args);
+          };
+        }""")
+    elif not full_size:
+        # This is a control/route test. Only limit the backing buffer for the
+        # walking canvas. Keep the real WebGL shaders, geometry, CSS layout,
+        # texture canvases and projected pin coordinates.
+        page.add_init_script("""{
+          const canvas=HTMLCanvasElement.prototype;
+          for(const [key,limit] of [['width',160],['height',90]]){
+            const d=Object.getOwnPropertyDescriptor(canvas,key);
+            Object.defineProperty(canvas,key,{...d,set(value){
+              if(this.classList.contains('pq-world')){
+                if(d.get.call(this)===limit)return;
+                value=limit;
+              }
+              d.set.call(this,value);
+            }});
+          }
+        }""")
+    page.goto(url, timeout=40000)
+    page.evaluate('document.fonts.ready')
+    return page
+
+
+INVENTORY = """()=>{
+  const all={...PERSPECTIVE_QUESTS,...STORY_WALKS}, ids=Object.keys(all);
+  if(ids.length!==Object.keys(PERSPECTIVE_QUESTS).length+Object.keys(STORY_WALKS).length)
+    throw Error('Two walks share a passage');
+  for(const [key,hero] of Object.entries(HEROES)) {
+    const pages=ids.filter(id=>heroOf(id)===hero);
+    if(pages.length!==5)throw Error(key+' expected five walks, got '+pages);
+  }
+  const added=ids.find(id=>WALK_LANDSCAPES[all[id].setting]?.land);
+  if(!added)throw Error('No new walk available for held-key test');
+  return {ids,added};
+}"""
+
+# Run each scene in the page to avoid round trips for each marker. The game still
+# controls movement, route finding, arrival, switching views and task completion.
+EXERCISE = """async ({id,text})=>{
+  go(String(id),false);
+  const root=document.querySelector('.pq-card');
+  const get=s=>root.querySelector(s), list=s=>[...root.querySelectorAll(s)];
+  const visible=n=>!!n?.offsetWidth && !!n.offsetHeight;
+  const state=()=>JSON.stringify([current,trail,RUNPATH,[...PACK],
+      [...document.querySelectorAll('#sheet .choices button')].filter(n=>!n.closest('.pq-card'))
+        .map(n=>[n.textContent,n.disabled])]);
+  const before=state(), q=storyActivity(id), task=FIELD_TASKS[q.setting];
+  function check(ok,what){
+    if(!ok)throw Error(id+' '+q.setting+' · '+what);
+  }
+  function hit(s,i=0){
+    const n=list(s)[i];
+    check(visible(n)&&!n.disabled,'unavailable '+s+' ['+i+']');
+    n.click();
+  }
+  async function until(test,what){
+    const limit=performance.now()+9000;
+    while(!test()){
+      check(performance.now()<limit,what+' timed out at '+get('.pq-notice')?.textContent);
+      await new Promise(requestAnimationFrame);
+    }
+  }
+  function fits(where){
+    check(document.documentElement.scrollWidth<=innerWidth+1,where+' horizontal overflow');
+  }
+  check(String(current)===id && !STORY[id].end,'incorrect passage '+JSON.stringify([id,current,STORY[id].end]));
+  hit('.pq-launch');
+  const stage=get('.pq-stage'), pins=()=>list('.pq-beacon').filter(visible);
+  const count=()=>get('.pq-count').textContent;
+  const exits=[nearbyPlace(q.setting)];
+  if(WALK_LANDSCAPES[q.setting]?.extra)exits.push(nearbyPlace(q.setting,true));
+  const main=()=>visible(get('.pq-stage.pq-roaming')) && pins().length===3 &&
+    get('.pq-location').textContent===q.location;
+  function press(key){
+    stage.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+  }
+  function healthy(){
+    const gl=get('.pq-world').getContext('webgl');
+    check(visible(get('.pq-world')) && gl && !gl.isContextLost() && !gl.getError(),'WebGL');
+  }
+  if(text){
+    check(!visible(stage)&&visible(get('.pq-body .pq-vista'))&&visible(get('.fq-reading')),'text fallback');
+    hit('.fq-reading summary');
+    const notes=list('.fq-reading p').filter(visible);
+    check(notes.length===2*exits.length,'nearby text count');
+    for(const place of exits)for(const sight of place.sights)
+      check(notes.some(n=>n.textContent.includes(sight.note)),place.name+' missing '+sight.label);
+    fits('text');
+  }else{
+    await until(main,'launch');
+    check(!!get('.fq-exit')===(exits.length===2),'extra exit count');
+    const start=count();
+    fits('start');
+    for(const [j,place] of exits.entries()){
+      hit(j?'.fq-exit':'.fq-way');
+      await until(()=>stage.dataset.place===place.kind && visible(stage),'enter '+place.name);
+      check(get('.pq-location').textContent===place.name && place.sights.length===2,'place or sights');
+      check(!visible(get('.fq-way'))&&!visible(get('.fq-exit')),'exit still shown');
+      fits(place.name);
+      for(const [i,sight] of place.sights.entries()){
+        check(pins()[i]?.title===sight.label,'missing '+sight.label);
+        hit('.pq-beacon',i);
+        await until(()=>visible(get('.fq-widen')),sight.label);
+        check(!pins().length && get('.fq-line').textContent===sight.note,'wrong sight '+sight.label);
+        fits(sight.label);
+        hit('.fq-widen');
+      }
+      healthy();
+      press('3');
+      await until(()=>stage.dataset.place==='quest' && main(),'return from '+place.name);
+      check(count()===start,'detour changed clue count');
+    }
+  }
+
+  const [first,last]=task.pair, other=3-first-last;
+  for(const i of [first,other,last]){
+    hit(text?'.pq-clues button':'.pq-beacon',i);
+    await until(()=>visible(get('.pq-detail')) &&
+      get('.pq-detail').textContent.startsWith(q.clues[i][0]),'clue '+i);
+    if(i===other)check(visible(get('.fq-item-message'))&&!get('.fq-item').disabled,'incorrect target');
+    if(i!==last)hit('.fq-act');
+    check(visible(get('.fq-response')) && get('.fq-response').textContent===task.targets[i].result,
+      'task response '+i);
+    if(i===first){
+      hit('.fq-item');
+      check(get('.fq-item').getAttribute('aria-pressed')==='true','item was not selected');
+    }
+  }
+  check(count()==='3 of 3 found' && get('.fq-item').disabled && visible(get('.fq-finish')) &&
+    get('.fq-finish').textContent.includes(task.finish),'task incomplete');
+  if(!text)healthy();
+  fits('task');
+  hit('.fq-book');
+  const entries=list('.fq-journal[open] .fq-entry');
+  check(entries.length===3 && entries.every((n,i)=>n.textContent.includes(task.targets[i].result)),
+    'field book entries');
+  check(get('.fq-journal').textContent.includes(task.finish),'field book completion');
+  hit('.fq-close');
+  hit('.pq-body > .secondary');
+  check(state()===before && document.activeElement===get('.pq-launch'),'story state or focus changed');
+  fits('story');
+  return exits.length;
+}"""
+
+
+def held_key(page, passage):
+    """Cross the first left-hand threshold on foot without selecting a destination."""
+    kind = page.evaluate("""id=>{
+      go(String(id),false);
+      document.querySelector('.pq-launch').click();
+      return nearbyPlace(storyActivity(id).setting).kind;
+    }""", passage)
+    stage = page.locator('.pq-stage.pq-roaming')
+    stage.wait_for()
+    stage.focus()
+    def hold(key, condition):
+        page.keyboard.down(key)
+        try:
+            page.wait_for_function("() => {const s=document.querySelector('.pq-stage').dataset; return " +
+                                   condition + ";}")
+        finally:
+            page.keyboard.up(key)
+
+    hold('ArrowLeft', "s.place && s.place!=='quest'")
+    if stage.get_attribute('data-place') != kind:
+        raise RuntimeError(f'{passage} wrong exit')
+    page.keyboard.press('3')
+    page.wait_for_function("document.querySelector('.pq-stage').dataset.place==='quest'")
+    # A tap further into this threshold must not bounce the player back inside.
+    page.keyboard.press('ArrowLeft')
+    if stage.get_attribute('data-place') != 'quest':
+        raise RuntimeError(f'{passage} exit re-triggered before stepping clear')
+    hold('ArrowRight', "s.place==='quest' && Number(s.x)>-144")
+    # There is one nearby speaker. Pressing 6 must not select the second exit.
+    page.keyboard.press('6')
+    page.evaluate("()=>new Promise(requestAnimationFrame)")
+    if stage.get_attribute('data-place') != 'quest' or page.locator('.fq-chat[open]').count():
+        raise RuntimeError(f'{passage} missing person shortcut changed place')
+    hold('ArrowLeft', "s.place && s.place!=='quest'")
+    hold('ArrowDown', "s.place==='quest'")
+    page.evaluate("document.querySelector('.pq-body > .secondary').click()")
+    print('Held ArrowLeft', passage, kind, flush=True)
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--game', action='append', choices=GAMES)
+    parser.add_argument('--phone', action='store_true')
+    parser.add_argument('--full-size', action='store_true')
+    parser.add_argument('--entry-only', action='store_true', help='Only check the held-key crossing for each game')
+    args = parser.parse_args()
+    since = monotonic()
+    total = nearby = 0
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.environ.get('CHROME_PATH') or shutil.which('chromium'),
+            args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'])
+        for game in args.game or GAMES:
+            errors = []
+            for text in ((False,) if args.entry_only else (True, False)):
+                page = offline_page(browser, game, args.phone, errors, text, args.full_size)
+                walks = page.evaluate(INVENTORY)
+                mode = 'text' if text else '3D'
+                print(game, mode, flush=True)
+                for passage in ([] if args.entry_only else walks['ids']):
+                    try:
+                        n = page.evaluate(EXERCISE, dict(id=passage, text=text))
+                        if not text:
+                            total += 1
+                            nearby += n
+                            if total % 5 == 0:
+                                print(total, 'walks checked,', round(monotonic()-since, 1), 's elapsed', flush=True)
+                        if errors:
+                            raise RuntimeError(errors)
+                    except Exception as exc:
+                        raise RuntimeError(f'{game} {passage} {mode} {errors}') from exc
+                if not text and (args.entry_only or game == (args.game or GAMES)[0]):
+                    held_key(page, walks['added'])
+                page.close()
+                if errors:
+                    raise RuntimeError(errors)
+                if not args.entry_only:
+                    print('OK', len(walks['ids']), 'walks', round(monotonic()-since, 1), 's elapsed', flush=True)
+        browser.close()
+    if args.entry_only:
+        return
+    if not args.game and total != 95:
+        raise RuntimeError(f'Expected 95 walks, got {total}')
+    print('Phone' if args.phone else 'Desktop', total, 'walks,', nearby, 'detours, 3D and text passed')
+
+
+if __name__ == '__main__':
+    main()

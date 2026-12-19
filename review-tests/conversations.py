@@ -1,6 +1,6 @@
 """Check every walk-up conversation in Chromium. All requests stay local.
 
-Default: 39 embedded quests with a Chromebook viewport and keyboard.
+Default: 95 embedded quests with a Chromebook viewport and keyboard.
 Combine --preview, --touch and --text to check the standalone page, phone
 controls and WebGL fallback. Use --pictures DIR to collect walking portraits.
 """
@@ -179,7 +179,7 @@ def run(page, args, origin):
             total += 1
             speakers += count
             print(f'OK {setting}, {count} speakers, {monotonic()-start:.1f}s', flush=True)
-    assert total and (args.game or args.scene or total == (20 if args.preview else 39)), total
+    assert total and (args.game or args.scene or total == (20 if args.preview else 95)), total
     return total, speakers
 
 
