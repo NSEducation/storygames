@@ -97,6 +97,13 @@ def exercise(p, passage, task, touch, pictures):
     hit('.pq-body > .secondary')
     assert before == p.evaluate('()=>JSON.stringify([current,trail])')
 
+    hit('#myJourney')
+    hit('.jr-menu button:has-text("Field book")')
+    assert locate('.jr-note').count() == 3
+    assert locate('.jr-record').count() == 3
+    hit('.jr-close')
+    assert before == p.evaluate('()=>JSON.stringify([current,trail])')
+
 
 def text_tasks(browser, origin, books):
     """Open the other stop first, use the item last and simulate blocked storage."""

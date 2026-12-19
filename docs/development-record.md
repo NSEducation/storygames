@@ -1,6 +1,6 @@
 # Storygames development record
 
-**18 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [preceding release](https://github.com/NSEducation/storygames/tree/ec34b0e).
+**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [preceding release](https://github.com/NSEducation/storygames/tree/7e4be8b).
 
 [Site inventory](#site-inventory) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
@@ -22,6 +22,14 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 | **Total** | **19** | **1,208** | **258** | **39** | **164** | **95** | **39** |
 
 Each role has one object walk and one perspective quest. Angus also has a second perspective quest. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
+
+## My Journey
+
+Every character has **My Journey** in the tools beneath the story illustration. It is an optional reference for the paper booklet. Students can reread the current route, find the paragraphs that mention a name, revisit clues, and reopen words and documents. No written response or new sign-in is required. The People list includes mentions in the story, so a name alone does not imply a meeting. Dates and places come from the passage. An ending title or the opening words identify pages with no location.
+
+The local bookmark keeps a list of references for each visited page. Undo removes references from the discarded path. The original field book keeps its own records across visits. My Journey shows only stops visited on the current route. The new references stay off the class record. An older bookmark can restore its pages and choices, but cannot reconstruct optional lookups made before this release.
+
+As before, the game keeps a bookmark after leaving the opening page and retires it on reaching an ending. Review the journey before leaving an ending or restarting. Without browser storage, the reference lasts for the current page session.
 
 ## Playing the 39 quests
 
@@ -98,6 +106,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 18 | Integrated 39 walkable scenes into the 19 storylines, removed separate adventure tiles, improved story illustrations and maps, and connected Dot’s credited recordings. [Shared files](https://github.com/NSEducation/storygames/pull/31) · [Words](https://github.com/NSEducation/storygames/pull/32) · [Soldiers](https://github.com/NSEducation/storygames/pull/33) · [Milling Table](https://github.com/NSEducation/storygames/pull/34) · [Box](https://github.com/NSEducation/storygames/pull/35) · [WWI](https://github.com/NSEducation/storygames/pull/36) |
 | Dec 18 | Upgraded all 39 embedded quests with a field book, scene-specific tasks, interactive subjects, closer views and new light and scenery. [Words #38](https://github.com/NSEducation/storygames/pull/38) · [Soldiers #39](https://github.com/NSEducation/storygames/pull/39) · [Milling Table #40](https://github.com/NSEducation/storygames/pull/40) · [Box #41](https://github.com/NSEducation/storygames/pull/41) · [World War One #42](https://github.com/NSEducation/storygames/pull/42) · [Gallery and checks #43](https://github.com/NSEducation/storygames/pull/43) |
 | Dec 18 | [Cultural review](cultural-review.md) across all five games and supporting pages, including teaching activities, image descriptions and revised end-of-path questions. |
+| Dec 19 | [My Journey](#my-journey) for the 19 storylines. [Browser checks and game reviews](#my-journey-checks). |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
@@ -147,6 +156,15 @@ The inventory, audit package and four Web archives agreed on 243 recordings. The
 A modern field recording illustrates a sound. Its use does not establish the historical location, period or practice. The main stories and old bookmarks share recording files and keep their own save formats.
 
 ## Release checks
+
+### My Journey checks
+
+[Words #56](https://github.com/NSEducation/storygames/pull/56) · [Soldiers #57](https://github.com/NSEducation/storygames/pull/57) · [Milling Table #58](https://github.com/NSEducation/storygames/pull/58) · [Box #59](https://github.com/NSEducation/storygames/pull/59) · [World War I #60](https://github.com/NSEducation/storygames/pull/60)
+
+- Checked all 1,208 passages directly and followed one route to an ending for each character in Chromium. Compared original text and choice labels. Tested keyboard at 1366 × 768, simulated touch at 390 × 844, large type on a 320-pixel screen and 19 bookmarked routes from the previous build.
+- Checked Theresa’s summary, both of Angus’s ships, Ruth’s meeting and beach routes, branching after Undo, restarting, blocked storage and class packet isolation. For repeat checks use `review-tests/my_journey.py` and `review-tests/box_journey.py`.
+- Ran all 39 quests with keyboard and simulated touch. Checked the three recorded observations after each return to reading, the text alternative and 117 close-ups. The two student journeys through the night river and Seaview included sound events and interrupted loads. Verified unchanged story records, quiet scenes, credits and save keys against 7e4be8b.
+- Physical Chromebook, classroom listening, Google Sites and assistive technology checks remain open. Check the names students search for and how they consult the booklet. No new pictures of people were created.
 
 ### Stories and perspectives
 
