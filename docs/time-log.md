@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 26 | 526–726 |
-| Hands-on time | 30–50 hours | 104 minutes | 31 h 44 min to 51 h 44 min |
+| Prompts or tasks | 500–700 | 27 | 527–727 |
+| Hands-on time | 30–50 hours | 108 minutes | 31 h 48 min to 51 h 48 min |
 | Active days | 29 | 0 new dates | 29 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 18 min to 52 h 10 min**. December 19 already counts as an active day.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 21 min to 52 h 15 min**. December 19 already counts as an active day.
 
 ## Work since the baseline
 
@@ -31,6 +31,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-19 | Codex | 1 | 4 estimated | Varied character builds across the five games, 19 adventure prototypes and 3D quests. Updated the gallery and fallback pictures. | [#124](https://github.com/NSEducation/storygames/pull/124) · [#125](https://github.com/NSEducation/storygames/pull/125) · [#126](https://github.com/NSEducation/storygames/pull/126) · [#127](https://github.com/NSEducation/storygames/pull/127) · [#128](https://github.com/NSEducation/storygames/pull/128) |
 | 2026-12-19 | Codex | 1 | 4 estimated | Recorded the West Pubnico walking view as a reference alongside Lantern Reach and checked how the two progress counts work. | [#128](https://github.com/NSEducation/storygames/pull/128) |
 | 2026-12-19 | Codex | 1 | 4 estimated | Integrated movement, individual builds and the West Pubnico reference into the continuing graphics review. | [#128](https://github.com/NSEducation/storygames/pull/128) |
+| 2026-12-19 | Codex | 1 | 4 estimated | Rebuilt Émile’s next walk with Mémère and Odile, illustrated the net-mending scene and added a direct link for comparison with Lantern Reach. | [#129](https://github.com/NSEducation/storygames/pull/129) |
 
 ## Starting point
 

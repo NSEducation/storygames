@@ -24,6 +24,20 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 19, 2026** · [Why keep the snowshoes?, #129](https://github.com/NSEducation/storygames/pull/129) · [High](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=703) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=703) · [Phone](review-pictures/pubnico/yard-phone.jpg)
+
+Watch Mémère draw the needle through the mesh. Choose **Watch her hands** and **Pull the twine**, then follow a knot with **Fishing net** and **Trace the strand**. Drag to turn the camera. Compare the sun on the water, the breeze, the schooner and the shadows with [Lantern Reach](https://nseducation.github.io/storygames/lantern-reach/?graphics=high). Choose **Walk the yard** to collect evidence, talk or change rooms.
+
+| View | Earlier | New |
+|---|---|---|
+| Passages 703 and 890 | [Drawing](review-pictures/pubnico/yard-illustration-old.webp) | [Illustration](review-pictures/pubnico/yard-illustration.webp) |
+| Yard | [Earlier walk](review-pictures/pubnico/yard-old.webp) | [By the water](review-pictures/pubnico/yard-water.webp) · [Walk](review-pictures/pubnico/yard-walk.webp) |
+| Mémère and her work | [Earlier yard](review-pictures/pubnico/yard-old.webp) | [Face](review-pictures/pubnico/yard-face.webp) · [Needle](review-pictures/pubnico/yard-hands.webp) · [Net](review-pictures/pubnico/yard-line.webp) · [Snowshoes](review-pictures/pubnico/yard-shoes.webp) |
+| Kitchen | [Earlier interior](review-pictures/pubnico/yard-kitchen-old.webp) | [Kitchen](review-pictures/pubnico/yard-kitchen.webp) · [Odile](review-pictures/pubnico/yard-odile.webp) |
+| Waterside shed | [Earlier shed](review-pictures/pubnico/yard-shed-old.webp) | [Lamps and wharf](review-pictures/pubnico/yard-shed.webp) |
+
+The interiors above show the School setting. Check the faces and working clothes with community reviewers, along with the lacing, net repair, house and fishing gear. The household and shoreline are interpretations. Keep the close-up checks on the interior objects open. Check performance on an actual classroom Chromebook.
+
 **December 19, 2026** · [Motion in passage 701, #123](https://github.com/NSEducation/storygames/pull/123) · [Watch the clip](review-pictures/pubnico/wharf-motion.mp4) · [High](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=wharf#day-the-soldiers-came/701) · [School Chromebook](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=wharf#day-the-soldiers-came/701)
 
 Watch the waterline as Émile crosses the dory. Look up at the gulls, the block and hook and the washing on shore. In the shed, follow the light as the hanging lamp swings. Check the weight and movement of the measuring stick in [Papa’s hands](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=papa#day-the-soldiers-came/701) and the hanging coil in [the fisher’s hand](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=fisher#day-the-soldiers-came/701). Compare with the earlier [gauge](review-pictures/pubnico/work-papa.png) and [line](review-pictures/pubnico/work-fisher.png). Use **Pause motion** to study a pose. Lifting and lowering the gear still works with reduced motion.
@@ -62,23 +76,23 @@ The nine interview pictures and Papa’s gift are illustrated stills. [Émile in
 
 ## Coverage
 
-The [CSV](graphics-inventory.csv) now covers 22,670 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
+The [CSV](graphics-inventory.csv) now covers 22,677 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
 
 | Game | Story passages | Adventure rooms | Quests | Checks across all views |
 |---|---:|---:|---:|---:|
 | The Words We Carry | 292 | 117 | 55 | 5,808 |
-| The Day the Soldiers Came | 454 | 173 | 44 | 6,207 |
+| The Day the Soldiers Came | 454 | 173 | 44 | 6,214 |
 | The Milling Table | 117 | 58 | 33 | 3,143 |
 | What the Box Remembers | 145 | 45 | 33 | 3,031 |
 | World War One | 200 | 91 | 44 | 4,457 |
 | Home and Lantern Reach | — | — | — | 24 |
-| **Total** | **1,208** | **484** | **209** | **22,670** |
+| **Total** | **1,208** | **484** | **209** | **22,677** |
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
 ## Next views
 
-1. Check the live 701 animations, close-ups and catch activity first. Next compare Émile’s separate story portrait with the approved reference, then inspect the dory in 771 and 800 and the story branch in 703. Continue checking each individual clue and sight against the inventory.
+1. Revisit the live yard in 703, including the two kitchen sights and the two shed sights. Check Émile’s separate story portrait, the next scene in the hall in 704 and the dory in 771 and 800. Continue checking each individual clue and sight against the inventory.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 

@@ -52,6 +52,8 @@ def quest(slug, hero, page, q, data, preview=False):
 
     def row(area, key, label, quality=''):
         url = base + ('?graphics=' + quality if quality else '') + anchor
+        if scene == 'pubnicoYard' and key.startswith('watch/'):
+            url = base + '?graphics=high&view=' + key.split('/')[1] + '#quest=' + page
         if preview and scene == 'fishing':
             if key == 'self':
                 url = base + '?graphics=high&view=emile' + anchor
@@ -134,6 +136,12 @@ def quest(slug, hero, page, q, data, preview=False):
             yield row('choice', f'choice/{i}', idea)
         yield row('reflection', 'reflection', q['reflect'])
 
+    if scene == 'pubnicoYard':
+        for view, label in [('shore', 'By the water'), ('face', 'See Mémère'),
+                            ('hands', 'Watch her hands'), ('net', 'Fishing net'),
+                            ('shoes', 'Snowshoes'), ('hands/pull', 'Pull the twine'),
+                            ('net/trace', 'Trace the strand')]:
+            yield row('closeup', 'watch/' + view, label)
     if scene == 'fishing':
         for role, name, tool in [('papa', 'Papa', 'carved gauge'), ('fisher', 'The fisher', 'coiled line')]:
             yield row('closeup', 'watch/' + role, name + ' · face and camera turns')

@@ -155,9 +155,9 @@ def run(browser, args, slug):
             # Face, eyes, hair, cap, torso, articulated arms and legs.
             assert all(str(key) in mesh['joints'] for key in
                        [306, 312, 323, 334, 400, 500, 600, 700, 800, 900, 1000, 1100]), (tag, mesh)
-            # In West Pubnico the second tile belongs to Papa or the fisher.
+            # In West Pubnico the second tile belongs to Papa, the fisher or Mémère.
             edge = 512 if mode == 'school' else 1024
-            assert mesh['face'] == [edge * (2 if passage == '701' else 1), edge], (tag, mesh)
+            assert mesh['face'] == [edge * (2 if passage in ('701', '703') else 1), edge], (tag, mesh)
             inspect = find('.fq-self')
             assert inspect.is_visible() and inspect.get_attribute('aria-pressed') == 'false'
             position = stage.evaluate('s=>[s.dataset.place,s.dataset.x,s.dataset.z]')
@@ -203,7 +203,9 @@ def run(browser, args, slug):
                     if not find(exit_button).is_visible():
                         continue
                     find(exit_button).press('Enter')
-                    find('.pq-stage.pq-roaming:not([data-place=quest])').wait_for()
+                    # The preview has no data-place until the first transition.
+                    # Wait until the walk has actually reached the room.
+                    find('.pq-stage.pq-roaming[data-place]:not([data-place=quest])').wait_for()
                     assert canvas.is_visible(), (tag, exit_button)
                     inspect.press('Enter')
                     assert inspect.get_attribute('aria-pressed') == 'true'

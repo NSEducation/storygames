@@ -29,7 +29,7 @@ RENDER = """async q => {
     // On object walks start on the opposite side from the nearest speaker,
     // using the same position and camera as the walkthrough.
     const player=q.objectWalk ? {
-        x:WALK_PEOPLE[q.setting].main[0].at[0]<0?56:-56, z:110, yaw:.26,
+        x:q.setting==='pubnicoYard'?29:WALK_PEOPLE[q.setting].main[0].at[0]<0?56:-56, z:110, yaw:.26,
         phase:0, moving:false, follow:false, orbit:0, pins:false,
         objects:[], projected:[], inspect:null, ambient:null
     } : null;
