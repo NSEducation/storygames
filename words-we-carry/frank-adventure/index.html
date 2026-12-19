@@ -251,7 +251,7 @@ button:enabled:hover{filter:brightness(1.1)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.3.0', VERSION_LABEL='Frank’s story as an adventure · December 18, 2026 · Stories and perspectives';
+const VERSION='1.4.0', VERSION_LABEL='Frank’s story as an adventure · December 19, 2026 · Suggestions';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -359,6 +359,7 @@ const QUIZ={"900h": ["m", "In 1915, how did most Mi’kmaw families at Fisher’
 const plainWord=(s,q)=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[’']/g,'').replace(q?/[^a-z0-9? ]/g:/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 window.STORY_LINE='Frank’s story';const HERO='frank1',HERO_NAME='You',ME_LOOK="That is you: Frank, twenty-two, from Fisher’s Grant.",STORY_TITLE="The Words We Carry",SHARED_KEY='wwc-adv-shared';
 // ================= ENGINE 2: scenes, cast, dialogue, tone, saves, mini-games =================
+window.sgAdventureContext=()=>[String(S?.scene||''),String(S?.room||mode)];
 let S=null,room=null,mode='title',busy=false,hold=false,actSeq=0,tNow=0,tAmb=0,motionOff=false,transition=null,shake=0,flash=null,mini=null,checkpoint=null,saveSlot=null,MAXS=0;
 const hero={x:160,y:160,dir:'down',frame:0,dist:0,path:[],arrive:null,pose:null,hidden:false,keyDir:null,trapTarget:false};
 const ROOMS={},SCENES={},ITEMS={},CAST={},PTS={};
@@ -3138,5 +3139,175 @@ window.__gp={S:()=>S,rooms:()=>Object.keys(ROOMS),ra:()=>raOn,motion:v=>{if(v!==
 
 })();
 </script>
+<!-- Student suggestions. Only an explicit submission contacts the inbox. -->
+<style>
+#sgSuggest,.sg-suggest,.sg-feedback button,.sg-feedback textarea,.sg-feedback select{font:600 16px/1.28 "Atkinson Hyperlegible",Atkinson,system-ui,sans-serif}
+#sgSuggest,.sg-suggest,.sg-feedback button{display:inline-flex;align-items:center;justify-content:center;gap:.4em;color:#fff9e9;background:#143f40;min-height:42px;padding:.45em .78em;border:1px solid #bad0c5;border-radius:6px;cursor:pointer;letter-spacing:normal;text-transform:none}
+#sgSuggest,.sg-suggest{white-space:nowrap;font-size:15px}
+#sgSuggest{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:1001;box-shadow:0 2px 7px #11282e35}
+#sgSuggest svg,.sg-suggest svg{flex:none;color:#ffdb88;width:20px;height:20px}
+.sg-suggest{margin:.35rem auto;grid-column:1/-1}
+#sgSuggest:hover,.sg-suggest:hover,.sg-feedback button:hover{background:#215b58;color:white}
+#sgSuggest:focus-visible,.sg-suggest:focus-visible,.sg-feedback :focus-visible{outline:3px solid #ad441d;outline-offset:3px;box-shadow:0 0 0 6px #fff4cd}
+#sgSuggest .sg-brief,.sg-suggest .sg-brief,#sgSuggest[hidden],.sg-feedback [hidden]{display:none!important}
+body:has(#game #status) #sgSuggest{position:relative;inset:auto;box-shadow:none;z-index:8;font-size:14px;padding:.3em .48em;min-height:30px}
+body:has(#game.cover) #sgSuggest,body:has(#ov.show) #game #sgSuggest{position:fixed;inset:8px 8px auto auto;height:36px}
+body:has(#game.cover) #game #status{position:absolute;top:0;display:flex;visibility:hidden}
+#game #sgSuggest{visibility:visible}
+@media(max-width:1180px){
+ .bar-inner #sgSuggest{position:static;box-shadow:none;order:2;font-size:14px;padding:.38em .54em;min-height:36px;flex-shrink:0}
+ .bar-inner #sgSuggest .sg-brief{display:inline!important}
+ .bar-inner #sgSuggest .sg-full,body:has(#game #status) #sgSuggest span{display:none!important}
+ body:has(#game #status) #sgSuggest{padding:.25em;min-width:31px}
+}
+@media(max-width:410px){.bar-inner #sgSuggest .sg-brief{display:none!important}}
+@media(min-width:641px) and (max-width:1180px){.bar-inner #sgSuggest{order:0}}
+@media(max-width:720px){
+ #sgSuggest .sg-full{display:none!important}
+ #sgSuggest .sg-brief{display:inline!important}
+ body:has(#game #status) #sgSuggest .sg-brief{display:none!important}
+}
+dialog.sg-feedback{color:#133639;background:#fffdf5;width:min(29rem,calc(100vw - 24px));box-sizing:border-box;max-width:100%;max-height:92dvh;overflow:auto;overscroll-behavior:contain;position:fixed;inset:0;padding:clamp(.9rem,4vw,1.55rem);border:0;border-top:6px solid #bd743b;border-radius:10px;margin:auto;box-shadow:0 10px 60px #052c36aa;text-align:left;letter-spacing:normal;font:17px/1.4 "Atkinson Hyperlegible",Atkinson,system-ui,sans-serif;user-select:text;touch-action:auto}
+.sg-feedback::backdrop{background:#061c22bd}
+.sg-feedback h2{font:normal 1.9rem/1.1 "IM Fell English",Fell,Georgia,serif;color:#143c3c;margin:0 0 .45em;letter-spacing:normal}
+.sg-feedback p,.sg-feedback label{font:inherit;color:inherit;display:block;margin:.65em 0 .35em}
+.sg-feedback label{font-weight:700}
+.sg-feedback #sgWhere{font-size:.94em;color:#325e60;border-left:3px solid #c89059;padding-left:.6rem}
+.sg-feedback :is(textarea,select){appearance:auto;display:block;background:white;padding:.62rem;border:1px solid #507476;border-radius:5px;width:100%;color:#102e32;box-sizing:border-box;font-weight:400;user-select:text;touch-action:auto}
+.sg-feedback textarea{resize:vertical;min-height:5rem}
+.sg-feedback .sg-note{font-size:.9em}
+.sg-feedback .sg-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.sg-feedback button.sg-cancel{background:#fffdf5;color:#19484b;border-color:#527878}
+.sg-feedback button:disabled{opacity:.55}
+.sg-feedback #sgResult{color:#6a3511;font-weight:bold}
+@media print{#sgSuggest,.sg-suggest,dialog.sg-feedback{display:none!important}}
+</style>
+<button id="sgSuggest" type="button" aria-label="Make a suggestion" title="Make a suggestion" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 13h7"/></svg><span class="sg-full">Make a suggestion</span><span class="sg-brief">Suggest</span></button>
+<dialog id="sgFeedback" class="sg-feedback" aria-labelledby="sgTitle" aria-describedby="sgWhere sgPrivacy">
+<form id="sgForm">
+<h2 id="sgTitle">Make a suggestion</h2>
+<p id="sgWhere"></p>
+<div id="sgFields">
+<label for="sgCategory">What is this about?</label>
+<select id="sgCategory" required autofocus>
+<option value="">Choose a topic</option>
+<option>Something isn’t working</option><option>Graphics or illustrations</option>
+<option>Story or historical accuracy</option><option>Gameplay or controls</option>
+<option>Something is confusing</option><option>A new idea</option><option>Something I enjoyed</option>
+</select>
+<label for="sgMessage">What did you notice? What would you change?</label>
+<textarea rows="4" maxlength="800" id="sgMessage" required autocomplete="off" placeholder="Tell us in your own words."></textarea>
+<p id="sgPrivacy" class="sg-note">Leave out names, schools, contact details and other personal information. Sending shares your comment, topic, game version and scene with the Storygames teacher in a private ChatGPT Sites inbox.</p>
+</div>
+<p role="status" id="sgResult" tabindex="-1"></p>
+<div class="sg-actions"><button type="submit" id="sgSend">Send suggestion</button><button type="button" id="sgCopy" hidden>Copy instead</button><button type="button" class="sg-cancel" id="sgCancel">Cancel</button></div>
+</form>
+</dialog>
+<script>
+(()=>{
+  const meta={"game":"The Words We Carry","page":"Adventure","character":"Frank","version":"1.4.0"}, inbox="https://storygames-form.artfulmonkey64.chatgpt.site/suggest";
+  const by=id=>document.getElementById(id), main=by('sgSuggest'), box=by('sgFeedback'),form=by('sgForm'),
+    fields=by('sgFields'),category=by('sgCategory'),note=by('sgMessage'),send=by('sgSend'),
+    cancel=by('sgCancel'),result=by('sgResult'),copy=by('sgCopy');
+  const page=meta.page;
+  if(page==='Adventure')by('status').append(main);
+  else if(page==='Story')document.querySelector('.bar-inner').append(main);
+  const visible=q=>Array.from(document.querySelectorAll(q)).find(n=>n.getClientRects().length);
+  function context(){
+    const d={...meta};
+    const loc=visible('.pq-location'),dialog=visible('dialog[open] h3,dialog[open] h2');
+    if(page==='Story'){
+      const id=typeof current==='undefined'?'':String(current||'');
+      if(id && typeof STORY!=='undefined' && STORY[id]){
+        d.passage=id;d.character=heroOf(id)?.name||'';
+        d.page=STORY[id].end?'Ending':'Story';
+      }else d.page='Game menu';
+      if(d.page!=='Ending'&&visible('.mapwrap,.mapbox,.journey-map,.worldmap,.bigmap')&&!visible('.choices'))d.page='Map';
+      const heading=visible('#sheet h1,#sheet h2');
+      if(!id&&heading)d.screen=heading.textContent.trim().slice(0,90);
+    }else if(page==='Adventure'){
+      const here=window.sgAdventureContext?.();
+      if(here){d.passage=here[0];d.screen=here[1];}
+    }else if(page==='Quest preview'){
+      d.game=by('book').selectedOptions[0]?.textContent||d.game;
+      d.passage=by('picker').value;
+    }
+    if(visible('.pq-body')){
+      d.page=visible('.pq-stage')?'3D quest':'Quest text';
+      d.screen=(loc?.textContent||visible('.pq-card h2')?.textContent||'').trim();
+    }
+    if(dialog)d.screen=[d.screen,dialog.textContent.trim()].filter(Boolean).join(' · ');
+    if(visible('.fq-chat[open]'))d.page='Conversation';
+    if(visible('.fq-journal[open]'))d.page='Field book';
+    if(visible('.sg-study[open]'))d.page='Object study';
+    if(visible('.history-atlas[open]'))d.page='Map & photo';
+    d.screen=(d.screen||'').slice(0,140);
+    return d;
+  }
+  let origin,details,where,attempt;
+  function open(e){
+    if(box.open)return;
+    origin=e.currentTarget;details=context();
+    where=[details.game,details.character,details.passage?'Passage '+details.passage:'',details.page,details.screen].filter(Boolean).join(' · ');
+    by('sgWhere').textContent=where;
+    cancel.textContent='Cancel';fields.hidden=send.hidden=false;copy.hidden=true;
+    result.textContent='';send.disabled=false;form.reset();box.showModal();box.scrollTop=0;
+  }
+  function install(){
+    document.querySelectorAll('dialog[open]:not(#sgFeedback)').forEach(d=>{
+      if(d.querySelector('.sg-suggest'))return;
+      const b=main.cloneNode(true);b.removeAttribute('id');b.className='sg-suggest';b.onclick=open;d.append(b);
+    });
+  }
+  new MutationObserver(install).observe(document.body,{subtree:true,attributeFilter:['open']});
+  main.onclick=open;
+  for(const t of ['keydown','keyup','keypress'])window.addEventListener(t,e=>{
+    if(box.open||e.target===main||e.target?.closest?.('.sg-suggest'))e.stopPropagation();
+  },true);
+  cancel.onclick=()=>box.close();
+  box.addEventListener('close',()=>{
+    if(box.open)return;
+    attempt?.abort();attempt=null;note.setCustomValidity('');form.reset();
+    if(origin?.isConnected)origin.focus({preventScroll:true});
+  });
+  note.oninput=()=>note.setCustomValidity('');
+  const summary=()=>[where,'Version '+details.version,category.value,note.value.trim()].join('\n');
+  function announce(s){result.textContent=s;result.focus({preventScroll:true});result.scrollIntoView({block:'nearest'});}
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(summary());announce('Copied. Share this with your teacher.');}
+    catch{note.focus();note.select();announce('Copy your text and share it with your teacher.');note.focus();}
+  };
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(send.disabled)return;
+    const message=note.value.trim();
+    if(!message||/\S+@\S+\.\S+|\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/.test(message)){
+      note.setCustomValidity(message?'Please remove email addresses and phone numbers.':'Please enter a comment.');
+      note.reportValidity();return;
+    }
+    const data={...details,category:category.value,message};
+    if(!inbox){
+      const url=URL.createObjectURL(new Blob([JSON.stringify({...data,date:new Date().toISOString()})],{type:'application/json'}));
+      const a=document.createElement('a');a.download='story-suggestion-'+Date.now()+'.json';a.href=url;a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),15000);copy.hidden=false;
+      announce('Share the saved file with your teacher. No suggestion was sent online.');cancel.textContent='Close';return;
+    }
+    const ctrl=attempt=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),15000);
+    send.disabled=true;result.textContent='Sending…';copy.hidden=true;
+    try{
+      const r=await fetch(inbox,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)});
+      if(!r.ok||!(await r.json()).ok)throw Error();
+      if(attempt!==ctrl)return;
+      fields.hidden=send.hidden=true;cancel.textContent='Back to the game';
+      announce('Thank you! Your suggestion has been received.');
+    }catch{
+      if(attempt!==ctrl)return;
+      send.disabled=false;copy.hidden=false;
+      announce('Delivery could not be confirmed. Your words are still here. Try again or copy them for your teacher.');
+    }finally{clearTimeout(timeout);}
+  };
+})();
+</script>
+
 </body>
 </html>
