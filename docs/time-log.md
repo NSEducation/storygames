@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 19 | 519–719 |
-| Hands-on time | 30–50 hours | 76 minutes | 31 h 16 min to 51 h 16 min |
+| Prompts or tasks | 500–700 | 20 | 520–720 |
+| Hands-on time | 30–50 hours | 80 minutes | 31 h 20 min to 51 h 20 min |
 | Active days | 29 | 0 new dates | 29 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **30 h 57 min to 51 h 35 min**. December 19 already counts as an active day.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h to 51 h 40 min**. December 19 already counts as an active day.
 
 ## Work since the baseline
 
@@ -24,6 +24,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-19 | Codex | 1 | 4 estimated | Rebuilt Émile’s playable figure, added a close-up in his eleven quests and fixed two room transitions. | [#119](https://github.com/NSEducation/storygames/pull/119) |
 | 2026-12-19 | Codex | 2 | 8 estimated | Illustrated Papa’s compass in the next passage and paused the automatic review at this scene. | [#119](https://github.com/NSEducation/storygames/pull/119) |
 | 2026-12-19 | Codex | 1 | 4 estimated | Recorded approval of Émile and Papa’s compass and resumed the automatic artwork review. | [#120](https://github.com/NSEducation/storygames/pull/120) |
+| 2026-12-19 | Codex | 1 | 4 estimated | Located the [harbour prompt](../lantern-reach/README.md#adapted-prompt-for-this-build) and checked it against the original Lantern Reach release. | [#121](https://github.com/NSEducation/storygames/pull/121) |
 
 ## Starting point
 
