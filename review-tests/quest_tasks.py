@@ -43,6 +43,8 @@ def exercise(p, passage, task, touch, pictures):
     p.evaluate('id=>go(id,false)', passage)
     before = p.evaluate('()=>JSON.stringify([current,trail])')
     hit('.pq-launch')
+    if locate('.dory-walk').count():
+        hit('.dory-walk')
     locate('.pq-stage.pq-roaming').wait_for()
     assert locate('.pq-beacon:visible').count() == 3
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
@@ -187,6 +189,7 @@ def detail_views(browser, origin, books):
             const root=document.querySelector('.pq-card');
             const get=s=>root.querySelector(s);
             get('.pq-launch').click();
+            get('.dory-walk')?.click();
             const gl=get('.pq-world').getContext('webgl');
             for(const [i,t] of FIELD_TASKS[q.setting].targets.entries()){
               const tag=q.setting+' '+t.name;

@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#E9EEEC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10171B" media="(prefers-color-scheme: dark)">
-<meta name="VERSION" content="2.8.0">
-<meta name="VERSION_LABEL" content="December 19, 2026 · Quest graphics">
+<meta name="VERSION" content="2.9.0">
+<meta name="VERSION_LABEL" content="December 19, 2026 · In Émile’s dory">
 <title>Stories of Mi’kma’ki and Nova Scotia</title>
 <meta name="description" content="Explore five stories connected to Mi’kma’ki and Nova Scotia through the decisions facing 19 characters. Written for Nova Scotia Social Studies 7 and 8.">
 <meta property="og:title" content="Stories of Mi’kma’ki and Nova Scotia">
@@ -348,6 +348,8 @@
       <section class="row" id="whats-new">
         <h2>What’s new</h2>
         <div>
+          <p><strong><a href="quest-preview/#day-the-soldiers-came/701" data-harbour>Haul a trap with Émile</a></strong> · 19 December 2026</p>
+          <p>From a dory in West Pubnico in 1916, check the catch and look ashore for a gold star. What makes the decision to enlist so difficult? Try <a href="quest-preview/?graphics=high#day-the-soldiers-came/701">High</a> or <a href="quest-preview/?graphics=school#day-the-soldiers-came/701">School Chromebook</a> graphics.</p>
           <p><strong>New lighting in all 209 quests</strong> · 19 December 2026</p>
           <p>Look for snow on the branches, moving reflections and sunlight across the floor. In any 3D quest, open <strong>Graphics</strong> to choose <strong>Auto</strong>, <strong>School Chromebook</strong> or <strong>High</strong>. Auto uses the lighter setting on Chromebooks.</p>
           <p><a href="quest-preview/?graphics=school#milling-table/24">Try a winter walk</a> or share the <a href="?graphics=school">classroom link for all five games</a>.</p>
@@ -561,11 +563,12 @@
   var BASE = 'https://nseducation.github.io/storygames/';
   // A classroom link applies to this visit, including a resumed story.
   // Leave the student's saved graphics choice alone.
-  var school = new URLSearchParams(location.search).get('graphics') === 'school';
-  if (school) {
-    document.querySelectorAll('.wheel a.pz').forEach(function (link) {
+  var requested = new URLSearchParams(location.search).get('graphics');
+  var graphics = requested === 'school' || requested === 'high' ? requested : '';
+  if (graphics) {
+    document.querySelectorAll('.wheel a.pz, a[data-harbour]').forEach(function (link) {
       var target = new URL(link.getAttribute('href'), document.baseURI);
-      target.searchParams.set('graphics', 'school');
+      target.searchParams.set('graphics', graphics);
       link.setAttribute('href', target.href);
     });
   }
@@ -595,7 +598,7 @@
     box.hidden = true;
     if (!best) return;
     var a = document.createElement('a');
-    a.href = BASE + best.g.dir + '/?continue=' + best.k + (school ? '&graphics=school' : '');
+    a.href = BASE + best.g.dir + '/?continue=' + best.k + (graphics ? '&graphics=' + graphics : '');
     a.appendChild(document.createTextNode('Continue your story: ' + best.g.who[best.k]));
     var sm = document.createElement('small');
     sm.textContent = 'in ' + best.g.title;
@@ -727,7 +730,7 @@ dialog.sg-feedback{color:#133639;background:#fffdf5;width:min(29rem,calc(100vw -
 </dialog>
 <script>
 (()=>{
-  const meta={"game":"Storygames","page":"Home","character":"","version":"2.8.0"}, inbox="https://storygames-form.artfulmonkey64.chatgpt.site/suggest";
+  const meta={"game":"Storygames","page":"Home","character":"","version":"2.9.0"}, inbox="https://storygames-form.artfulmonkey64.chatgpt.site/suggest";
   const by=id=>document.getElementById(id), main=by('sgSuggest'), box=by('sgFeedback'),form=by('sgForm'),
     fields=by('sgFields'),category=by('sgCategory'),note=by('sgMessage'),send=by('sgSend'),
     cancel=by('sgCancel'),result=by('sgResult'),copy=by('sgCopy');

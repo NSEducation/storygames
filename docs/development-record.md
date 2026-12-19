@@ -25,6 +25,26 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### West Pubnico in the dory
+
+[Play in High](../quest-preview/?graphics=high#day-the-soldiers-came/701) · [School Chromebook](../quest-preview/?graphics=school#day-the-soldiers-came/701) · [Play Émile’s story](../day-the-soldiers-came/#character=emile) · [Review #117](https://github.com/NSEducation/storygames/pull/117)
+
+The opening of passage 701 in *The Day the Soldiers Came* is the first quest view rebuilt with the full Lantern Reach renderer. Start in Émile’s dory before dawn in May 1916. Drag or use the arrow keys to look around. Haul the trap, inspect the lobster and look ashore for the poster. Lower the trap to row. **Walk and talk** carries the two discoveries into the existing activity with Papa. **Text view** keeps the questions and evidence available.
+
+The home page links to the dory under **What’s new**. Links with `?graphics=high` or `?graphics=school` keep that setting when starting or resuming any of the five games.
+
+The WebGL 2 scene uses the boat, lighting, waves, materials and gulls from [Lantern Reach](../lantern-reach/README.md). The wharves, shop, houses, trap and lobster have new models. The shore layout, vessel, poster and equipment are interpretations for community and historical review. No text purports to transcribe a recruiting poster. The two pages embed their own assets. The dory releases its graphics resources before opening the walk. Browsers without WebGL 2 go straight to the earlier walk or text view.
+
+The rest of passage 701, including the walk and interviews, and the other 208 quests still use the previous graphics. For each future scene, compare the actual playable view, lighting, scale, surfaces and movement against Lantern Reach. Keep the same story evidence, access to nearby places, text mode and graphics selector. Test on a school Chromebook before reporting a classroom frame rate.
+
+[Harbour checks](../review-tests/pubnico.py) cover the character entry, preview, trap, poster, rowing, changing modes, clues, conversation, text fallback and return. Pass `--out DIR` to capture the 640 × 360 cover and review images. The new shore and trap use per-vertex lighting from [the existing baker](../review-tests/lantern-ao.cpp) with radii of 3 m and 0.34 m. The [general graphics tests](../review-tests/quest_graphics.py) cover the map, opening, walk, settings and fallback at 1366 × 768 and 390 × 844.
+
+### Future idea after the graphics work
+
+Consider a First World War aerial observation activity. The [Canadian War Museum](https://www.warmuseum.ca/cwm/exhibitions/chrono/1914air_e.html) documents Canadians serving as reconnaissance pilots and observers in British air services. A pilot could fly a two-seat aircraft while an observer photographs landmarks for a map. A [kite balloon](https://www.warmuseum.ca/firstworldwar/objects-and-photos/photographs/life-at-the-front-photographs/kite-balloon/) would stay tethered to a ground winch. Check the unit, aircraft and date against the storyline before building either version. This is a proposed activity.
+
+### Earlier shared graphics release
+
 [Share the classroom link](../?graphics=school) · [Try the winter scene](../quest-preview/?graphics=school#milling-table/24) · [Browse all the scenes](quest-art.html)
 
 The five stories use a lighter version of the sky, reflected light, wood, fabric and ground textures from [Lantern Reach](../lantern-reach/README.md#materials-and-recordings). The games keep their third-person cameras, historical settings and illustrated characters. Each game includes the graphics it needs. Its nearby rooms and outdoor paths use the same controls as the main quest.
