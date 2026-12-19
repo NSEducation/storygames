@@ -1,0 +1,41 @@
+# Story games time and effort log
+
+## Running totals through December 19, 2026
+
+| Measure | Starting estimate | Logged since baseline | Combined |
+| --- | --- | --- | --- |
+| Prompts or tasks | 500–700 | 1 | 501–701 |
+| Hands-on time | 30–50 hours | 4 minutes | 30 h 04 min to 50 h 04 min |
+| Active days | 29 | 0 new dates | 29 |
+
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **30 h 03 min to 50 h 05 min**. December 19 already counts as an active day.
+
+## Work since the baseline
+
+| Date | Tool or activity | Prompts or tasks | Hands-on minutes | What changed | PR |
+| --- | --- | ---: | ---: | --- | --- |
+| 2026-12-19 | Codex | 1 | 4 estimated | Started this log and added the after-task rule to AGENTS.md. | [#116](https://github.com/NSEducation/storygames/pull/116) |
+
+## Starting point
+
+[Story games for Grade 7 Social Studies](https://nseducation.github.io/storygames/) · [NSEducation/storygames](https://github.com/NSEducation/storygames)
+
+On December 18, 2026, the project covered 5 games, 19 storylines, 1,208 passages, 258 endings and 39 3D scenes.
+
+Claude estimated the following from the repository history on December 19, 2026.
+
+| Period in 2026 | Source | Activity | Estimated prompts |
+| --- | --- | --- | --- |
+| November 17 to December 19 | Repository | 304 commits on 29 separate days | 500–700 overall |
+| November 17 to December 16 | Claude | About 210 commits | 350–550 |
+| December 17 to 19 | ChatGPT and Codex | 115 pull requests opened, 93 merged | 120–150 |
+
+Before November 17, the first four games were built as Claude artifacts outside the repository. That work took an estimated 20–30 hours of elapsed time. Elapsed time is separate from the original **30–50 hours of hands-on time**. The overall prompt estimate is rounded independently of the tool estimates. Commits and pull requests measure activity and do not count as extra prompts.
+
+## How to maintain the log
+
+- Add one row per completed task and update the totals above. Count the user's prompts when known or use one task when the prompt count is unavailable. Link all related pull requests in that row. Use a dash when there is no PR.
+- Hands-on time covers writing prompts, checking results and testing. Use 4 minutes per prompt or task, with a 3–5 minute range for summaries. Replace estimates with reported minutes when available. Exclude time spent waiting for AI work.
+- Keep Codex, ChatGPT chat and Claude entries separate. Log reported reviewer meetings, classroom testing and emails in their own labelled rows with the time provided. Total these activities separately from prompt time. Keep public entries free of personal details.
+- Count each calendar date once across tools. Preserve the original 29 active days. Flag any overlap with earlier estimates before adding historical entries.
+- For summaries, group entries by tool and by week (Monday through Sunday). Give the default estimate and the range, keeping reported times fixed. Show the historical baseline separately where a weekly or tool split is unknown.

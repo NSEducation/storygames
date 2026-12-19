@@ -59,6 +59,7 @@ Read the [Storygames development record](docs/development-record.md) for sitewid
 
 ## How to work
 
+- After each task, add one row to docs/time-log.md and update the running totals.
 - One game per pull request, in small steps Mark can review.
 - Every pull request includes:
   1. a plain-language summary,
