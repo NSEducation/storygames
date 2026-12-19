@@ -18,6 +18,12 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 19, 2026** · [Motion in passage 701, #123](https://github.com/NSEducation/storygames/pull/123) · [Watch the clip](review-pictures/pubnico/wharf-motion.mp4) · [High](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=wharf#day-the-soldiers-came/701) · [School Chromebook](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=wharf#day-the-soldiers-came/701)
+
+Watch the waterline as Émile crosses the dory. Look up at the gulls, the block and hook and the washing on shore. In the shed, follow the light as the hanging lamp swings. Check the weight and movement of the measuring stick in [Papa’s hands](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=papa#day-the-soldiers-came/701) and the hanging coil in [the fisher’s hand](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=fisher#day-the-soldiers-came/701). Compare with the earlier [gauge](review-pictures/pubnico/work-papa.png) and [line](review-pictures/pubnico/work-fisher.png). Use **Pause motion** to study a pose. Lifting and lowering the gear still works with reduced motion.
+
+The silent clip uses the game renderer with a scripted camera and timing. The game loads neither the clip nor any new outside assets. Check the movement and clothing of all three figures with community reviewers. The interview illustrations remain still.
+
 **December 19, 2026** · [At work on the wharf, #122](https://github.com/NSEducation/storygames/pull/122)
 
 [See Papa on the wharf](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=papa#day-the-soldiers-came/701) · [Meet the fisher in the shed](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=fisher#day-the-soldiers-came/701) · [Measure the catch](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=gauge#day-the-soldiers-came/701)
@@ -50,23 +56,23 @@ The nine interview pictures and Papa’s gift are illustrated stills. [Émile in
 
 ## Coverage
 
-The [CSV](graphics-inventory.csv) now covers 22,666 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
+The [CSV](graphics-inventory.csv) now covers 22,670 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
 
 | Game | Story passages | Adventure rooms | Quests | Checks across all views |
 |---|---:|---:|---:|---:|
 | The Words We Carry | 292 | 117 | 55 | 5,808 |
-| The Day the Soldiers Came | 454 | 173 | 44 | 6,203 |
+| The Day the Soldiers Came | 454 | 173 | 44 | 6,207 |
 | The Milling Table | 117 | 58 | 33 | 3,143 |
 | What the Box Remembers | 145 | 45 | 33 | 3,031 |
 | World War One | 200 | 91 | 44 | 4,457 |
 | Home and Lantern Reach | — | — | — | 24 |
-| **Total** | **1,208** | **484** | **209** | **22,666** |
+| **Total** | **1,208** | **484** | **209** | **22,670** |
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
 ## Next views
 
-1. Check the live 701 close-ups and catch activity first. Next compare Émile’s separate story portrait with the approved reference, then inspect the dory in 771 and 800 and the story branch in 703. Continue checking each individual clue and sight against the inventory.
+1. Check the live 701 animations, close-ups and catch activity first. Next compare Émile’s separate story portrait with the approved reference, then inspect the dory in 771 and 800 and the story branch in 703. Continue checking each individual clue and sight against the inventory.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 
@@ -74,6 +80,7 @@ The first comparison sheets show [all 19 story openings](review-pictures/story-f
 
 - Check the live result from the preceding change first. Read the latest main branch, outstanding PRs, [development record](development-record.md) and last progress notes. Work through related shots in one game at a time.
 - Use the CSV key and area to identify a view. Story links open the character. The key gives the passage to reach. Adventure links open a chapter where supported. Quest keys begin with the originating page. Revisit all relevant states even when they share a picture.
+- Watch each playable scene at rest and in motion. Look for a natural way to show what people are doing, where the wind or water moves and how objects respond to a student’s actions. Keep the controls usable with reduced motion.
 - Compare full-size before and after captures at 390 × 844 and 1366 × 768. Exercise movement, both graphic settings, labels, keyboard, touch, reduced motion, interviews and text fallback. Compare the actual camera in motion with the harbour. Inspect the result visually even when all automated checks pass.
 - Record evidence in the last three columns of the CSV. Use **open** for unchecked, **needs-work** for a visible shortfall, **updated** for a changed view awaiting review, **verified** for a published view that passes the visual comparison and **blocked** with a reason. Record the numeric PR and the check or remaining issue. Never mark a whole scene verified from its opening alone.
 - Run `python3 review-tests/graphics_inventory.py` for totals and consistency. After changing what the games display, refresh the appropriate snapshot using `python3 review-tests/story_art.py --refresh` or `python3 review-tests/adventure_art.py --refresh` with Chromium and Python Playwright. Quest data is read directly. Inspect changes and run `python3 review-tests/graphics_inventory.py --write`. This preserves previous decisions, rejects duplicate targets and flags retired or changed reviewed keys for reconciliation.
