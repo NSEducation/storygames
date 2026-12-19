@@ -1,6 +1,7 @@
 """Check every walk-up conversation in Chromium. All requests stay local.
 
-Default: 152 embedded quests with a Chromebook viewport and keyboard.
+The default run checks all embedded quests with a Chromebook viewport and keyboard.
+Use --since cbec9e4 to check only newly added quest passages.
 Combine --preview, --touch and --text to check the standalone page, phone
 controls and WebGL fallback. Use --pictures DIR to collect walking portraits.
 """
@@ -14,11 +15,9 @@ from threading import Thread
 from time import monotonic
 
 from playwright.sync_api import sync_playwright
+from five_walks import GAMES, previous_walks
 from quest_tasks import ROOT, Quiet
-
-
-GAMES = ['milling-table', 'words-we-carry', 'day-the-soldiers-came',
-         'world-war-one', 'what-the-box-remembers']
+from walk_routes import QUESTS_PER_GAME, TOTAL_QUESTS
 
 
 def activate(button, touch):
@@ -146,7 +145,7 @@ def run(page, args, origin):
                 return type.startsWith('webgl') ? null : get.call(this, type, ...args);
             };
         }""")
-    total = speakers = 0
+    total = speakers = skipped = 0
     if args.preview:
         page.goto(origin + 'quest-preview/')
     for slug in args.game or GAMES:
@@ -157,6 +156,13 @@ def run(page, args, origin):
             page.goto(origin + slug + '/')
             scenes = page.evaluate("""Object.entries({...STORY_WALKS, ...PERSPECTIVE_QUESTS})
                 .map(([id, q]) => [id, q.setting])""")
+            assert len(scenes) == QUESTS_PER_GAME[slug], (slug, len(scenes))
+            if args.since:
+                previous = previous_walks(slug, args.since)
+                missing = previous - dict(scenes).keys()
+                assert not missing, (slug, 'missing previous walks', missing)
+                scenes = [(i, setting) for i, setting in scenes if i not in previous]
+                skipped += len(previous)
         for passage, setting in scenes:
             if args.scene and args.scene != setting:
                 continue
@@ -179,14 +185,16 @@ def run(page, args, origin):
             total += 1
             speakers += count
             print(f'OK {setting}, {count} speakers, {monotonic()-start:.1f}s', flush=True)
-    assert total and (args.game or args.scene or total == (20 if args.preview else 152)), total
+    assert total and (args.game or args.scene or total + skipped == (20 if args.preview else TOTAL_QUESTS)), total
     return total, speakers
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--touch', action='store_true')
-    parser.add_argument('--preview', action='store_true')
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--preview', action='store_true')
+    source.add_argument('--since', metavar='REV', help='Only test walks added since REV')
     parser.add_argument('--text', action='store_true', help='Disable WebGL before loading pages')
     parser.add_argument('--pictures', type=Path)
     parser.add_argument('--game', action='append', choices=GAMES)

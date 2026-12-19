@@ -11,6 +11,8 @@ import shutil
 from threading import Thread
 from playwright.sync_api import sync_playwright
 
+from walk_routes import QUESTS_PER_CHARACTER, QUESTS_PER_GAME
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -40,7 +42,7 @@ def main():
                 page.goto(origin+'teachers/')
                 assert page.locator('a.play[href*="#character="]').count()==19
                 counts = page.locator('.quest-count').all_text_contents()
-                assert len(counts) == 19 and all(label.startswith('8 ') for label in counts), counts
+                assert len(counts) == 19 and all(label.startswith(f'{QUESTS_PER_CHARACTER} ') for label in counts), counts
                 assert not page.locator('a[href*="quest-preview"],a[href*="adventure/"]').count()
                 print('Teacher links and counts OK')
             books = json.JSONDecoder().raw_decode((ROOT/'teachers/index.html').read_text().split('const books=')[1])[0]
@@ -50,7 +52,7 @@ def main():
                 assert page.locator('.hp-play').is_visible()
                 assert not page.locator('.hp-adv,a[href*="adventure/"],a[href*="quest-preview"]').count()
                 if fallback:
-                    # Test all 152 scenes using the real no-WebGL branch, including still decoding.
+                    # Test every scene using the real no-WebGL branch, including still decoding.
                     count = page.evaluate("""async()=>{
                       const ids=Object.keys({...PERSPECTIVE_QUESTS,...STORY_WALKS});
                       for(const id of ids) {
@@ -70,7 +72,7 @@ def main():
                       }
                       return ids.length;
                     }""")
-                    assert count == 8 * len(book['characters']), (slug, count)
+                    assert count == QUESTS_PER_GAME[slug], (slug, count)
                     print(slug, count, 'still views, clues and return OK')
                 else:
                     # Start the first storyline from its own character link.

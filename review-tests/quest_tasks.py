@@ -1,4 +1,4 @@
-"""Open the 152 passages directly, then complete tasks using the student controls."""
+"""Open each quest passage directly, then complete tasks using the student controls."""
 import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from walk_routes import QUESTS_PER_GAME, TOTAL_QUESTS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -219,7 +220,7 @@ def detail_views(browser, origin, books):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--pictures', type=Path)
-    parser.add_argument('--game', action='append')
+    parser.add_argument('--game', action='append', choices=QUESTS_PER_GAME)
     parser.add_argument('--input', choices=['keys','touch','text','zoom','all'], default='all')
     args = parser.parse_args()
     if args.pictures:
@@ -253,6 +254,7 @@ def main():
                 p.goto(origin+slug+'/')
                 tasks = p.evaluate("""()=>Object.fromEntries(Object.entries({...PERSPECTIVE_QUESTS,...STORY_WALKS})
                     .map(([id,q])=>[id,[q.setting,...FIELD_TASKS[q.setting].pair]]))""")
+                assert len(tasks) == QUESTS_PER_GAME[slug], (slug, len(tasks))
                 for passage, task in tasks.items():
                     print('Starting',slug,passage,task[0],flush=True)
                     exercise(p,passage,task,touch,args.pictures)
@@ -261,7 +263,7 @@ def main():
                     print('OK',count,task[0],'touch' if touch else 'keys',flush=True)
                 p.close()
             if not args.game:
-                assert count == 152
+                assert count == TOTAL_QUESTS, count
         br.close()
         server.shutdown()
 

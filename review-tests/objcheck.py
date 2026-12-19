@@ -19,6 +19,15 @@ from five_walks import offline_page, GAMES
 
 # Each pair gives the new passage and the zero-based target to turn, followed
 # by an earlier object walk with a paper prompt for the no-WebGL branch.
+ELEVEN_CASES = {
+    'words-we-carry': ('15', 2, '16', 0),
+    'day-the-soldiers-came': ('27', 0, '287', 1),
+    'milling-table': ('28', 0, '20', 1),
+    'what-the-box-remembers': ('16', 2, '520', 1),
+    'world-war-one': ('31', 2, '28', 0),
+}
+
+
 CASES = {
     'words-we-carry': ('13', 0, '16', 0),
     'day-the-soldiers-came': ('24', 0, '287', 1),
@@ -62,7 +71,10 @@ def study(page, meta, i, text, phone):
 def close_study(page):
     page.keyboard.press('Escape')
     page.locator('.sg-study[open]').wait_for(state='hidden')
-    page.wait_for_function("document.activeElement.matches('.fq-handle')")
+    # Escape restores focus before the native close event clears the study
+    # and restores focus itself. Let that callback finish before pressing Enter.
+    page.wait_for_function("""document.activeElement.matches('.fq-handle') &&
+        !document.querySelector('.sg-study .sg-fold')""")
 
 
 def back(page, meta):
@@ -93,8 +105,8 @@ def compare(page, text, phone):
     back(page, meta)
 
 
-def turn(page, game, text, phone, pictures):
-    new, index, paper, reading = CASES[game]
+def turn(page, game, text, phone, pictures, cases):
+    new, index, paper, reading = cases[game]
     passage, i = (paper, reading) if text else (new, index)
     meta = open_walk(page, passage, text)
     box = study(page, meta, i, text, phone)
@@ -150,6 +162,8 @@ def main():
     parser.add_argument('--full-size', action='store_true')
     parser.add_argument('--phone', action='store_true')
     parser.add_argument('--pictures', type=Path)
+    parser.add_argument('--new', action='store_true',
+                        help='Pick a 3D object from the eleven-quest update in each game')
     args = parser.parse_args()
     if args.pictures:
         args.pictures.mkdir(parents=True, exist_ok=True)
@@ -161,7 +175,7 @@ def main():
             for text in (True, False):
                 page = offline_page(browser, game, args.phone, errors, text, args.full_size)
                 compare(page, text, args.phone)
-                turn(page, game, text, args.phone, args.pictures)
+                turn(page, game, text, args.phone, args.pictures, ELEVEN_CASES if args.new else CASES)
                 page.close()
                 assert not errors, errors
                 print(game, 'text' if text else '3D', 'OK', flush=True)
