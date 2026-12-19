@@ -2,7 +2,21 @@
 
 [Lantern Reach](https://nseducation.github.io/storygames/lantern-reach/) sets the visual standard. Look at the way the lantern lights the wood, the changing reflections, the view across the water and the scale of nearby objects. Judge characters just as closely, including their proportions, expressions, hands, clothing, movement and shadows.
 
-## Current work
+## Paused for review
+
+**December 19, 2026** · [Émile in motion and Papa’s compass, #119](https://github.com/NSEducation/storygames/pull/119)
+
+Mark asked to stop after the next scene. The stopping point is passage 702. Wait for his review before starting another scene or restarting the automatic review.
+
+[See the playable Émile](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=emile#day-the-soldiers-came/701) · [School Chromebook view](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=emile#day-the-soldiers-came/701) · [Open his story](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#character=emile) and choose **Ask Papa what he thinks about the war**.
+
+| View | Previous | Updated |
+|---|---|---|
+| 3D face | [Isolated figure](review-pictures/pubnico/earlier-head.webp) | [In the shed](review-pictures/pubnico/emile-self-1366.png) |
+| Walking | [Earlier shed view](review-pictures/pubnico/shed-118.png) | [Follow camera](review-pictures/pubnico/emile-follow-1366.png) |
+| Papa’s gift | [Earlier dory](review-pictures/pubnico/compass-1366-before.png) | [Compass](review-pictures/pubnico/compass-1366-after.png) · [Phone](review-pictures/pubnico/compass-390-after.png) |
+
+## West Pubnico
 
 **December 19, 2026** · [West Pubnico changes in #118](https://github.com/NSEducation/storygames/pull/118) · [Download the review list](https://nseducation.github.io/storygames/docs/graphics-inventory.csv)
 
@@ -18,31 +32,31 @@
 
 [Earlier opening picture](review-pictures/pubnico/story-1366-before.png) · [Émile hauling the trap with Papa](review-pictures/pubnico/story-1366-after.png)
 
-The new portraits are illustrated stills. In motion, the people in the boat and shed are separate 3D models. They need another pass, especially up close. No complete quest has received a final visual sign-off. The other 208 quests still await their individual rebuilds.
+The nine interview pictures and Papa’s gift are illustrated stills. [Émile in his working coat](review-pictures/pubnico/emile-self-390.jpg) and [Émile in uniform](review-pictures/pubnico/service.png) show the playable 3D figure. **See Émile** draws him where he stands. **Back to view** returns to the walk. Papa and the fisher still have earlier walking models. No complete quest has received a final visual sign-off. The other 208 environments still await their individual rebuilds, including ten that now use the new player.
 
 ## Coverage
 
-The [CSV](graphics-inventory.csv) starts with 22,640 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
+The [CSV](graphics-inventory.csv) now covers 22,652 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
 
 | Game | Story passages | Adventure rooms | Quests | Checks across all views |
 |---|---:|---:|---:|---:|
 | The Words We Carry | 292 | 117 | 55 | 5,808 |
-| The Day the Soldiers Came | 454 | 173 | 44 | 6,177 |
+| The Day the Soldiers Came | 454 | 173 | 44 | 6,189 |
 | The Milling Table | 117 | 58 | 33 | 3,143 |
 | What the Box Remembers | 145 | 45 | 33 | 3,031 |
 | World War One | 200 | 91 | 44 | 4,457 |
 | Home and Lantern Reach | — | — | — | 24 |
-| **Total** | **1,208** | **484** | **209** | **22,640** |
+| **Total** | **1,208** | **484** | **209** | **22,652** |
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
 ## Where to resume
 
-1. Revisit the playable Émile in the shed and on the water. Check him from behind, walking, turning and talking. Follow the same person into later scenes, including the change into uniform. Revisit his separate portrait and the dory artwork in passages 702, 771 and 800.
+1. After review, start with any corrections to Émile and Papa at the wharf. Keep the distinction between their still illustrations and moving 3D figures visible. Revisit Papa and the fisher on foot, Émile’s separate portrait, the dory in 771 and 800 and the next story branch in 703.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 
-## How to continue automatically
+## How to continue once Mark resumes the review
 
 - Check the live result from the preceding change first. Read the latest main branch, outstanding PRs, [development record](development-record.md) and last progress notes. Work through related shots in one game at a time.
 - Use the CSV key and area to identify a view. Story links open the character. The key gives the passage to reach. Adventure links open a chapter where supported. Quest keys begin with the originating page. Revisit all relevant states even when they share a picture.

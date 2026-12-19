@@ -53,7 +53,9 @@ def quest(slug, hero, page, q, data, preview=False):
     def row(area, key, label, quality=''):
         url = base + ('?graphics=' + quality if quality else '') + anchor
         if preview and scene == 'fishing':
-            if key.startswith(('side', 'picture/fisher', 'picture/speaking')):
+            if key == 'self':
+                url = base + '?graphics=high&view=emile' + anchor
+            elif key.startswith(('side', 'picture/fisher', 'picture/speaking')):
                 url = base + '?graphics=high&view=shed' + anchor
             elif key.startswith(('interview', 'picture/')):
                 url = base + '?graphics=high&view=talk' + anchor
@@ -81,6 +83,8 @@ def quest(slug, hero, page, q, data, preview=False):
     yield row('text', 'text', 'Text view and graphics fallback · ' + q['title'])
     yield row('walk', 'walk', 'Walk freely · ' + q['location'])
     yield row('camera', 'camera', 'Follow and look around · ' + scene)
+    if hero == 'emile' and slug == 'day-the-soldiers-came':
+        yield row('player', 'self', 'See Émile · ' + scene)
     yield row('book', 'book', 'Field book · ' + task['goal'])
     yield row('hint', 'hint', 'Hint · ' + task['goal'])
     if len(q['clues']) != len(task['targets']):
