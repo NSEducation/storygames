@@ -75,7 +75,11 @@ The [private teacher inbox](https://storygames-suggestions.artfulmonkey64.chatgp
 
 **Homepage visits** counts each opening or reload of the live homepage, including a return from the browser’s back and forward cache. Moving between sections does not add visits. Counting began with this release. Repeat visits count, and direct links to the games skip the homepage.
 
-The public Site receives an empty request and updates one running total. The counter keeps no visitor profiles or visit history. If a network blocks the request, the number stays hidden and the games remain available.
+The public Site receives an empty request and updates one running total. If a network blocks the request, the number stays hidden and the games remain available.
+
+The owner can open [Visit locations](https://storygames-suggestions.artfulmonkey64.chatgpt.site/locations) from the private suggestion inbox to see visits by country and, in Canada, province or territory. These are approximate network locations. School networks and VPNs can make them inaccurate. The counter never requests GPS access. It keeps no IP addresses, individual visit records or links to suggestions. Only totals by area are kept in the private report.
+
+Visits before this feature and reports that could not reach the private Site are absent from the breakdown. Missing locations appear as Unknown. A Canadian visit contributes to both tables on screen and one row in the CSV. The public homepage still shows only the overall count.
 
 ## Five quests per character
 
@@ -232,6 +236,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 19 | Added [five quests per character](#five-quests-per-character) across all five stories, including 56 new walks, 112 new conversations and 172 nearby visits in all. Updated the [gallery](quest-art.html), teacher counts and browser checks in [#86](https://github.com/NSEducation/storygames/pull/86). |
 | Dec 19 | Expanded to [eight quests per character](#eight-quests-per-character) and added choice-dependent conversations, object study, weather and light, maps, archive photographs, suggestions and What’s new. [#87](https://github.com/NSEducation/storygames/pull/87), [#88](https://github.com/NSEducation/storygames/pull/88), [#89](https://github.com/NSEducation/storygames/pull/89), [#90](https://github.com/NSEducation/storygames/pull/90), [#91](https://github.com/NSEducation/storygames/pull/91), [#92](https://github.com/NSEducation/storygames/pull/92) |
 | Dec 19 | Added [homepage visits](#homepage-visits) in [#93](https://github.com/NSEducation/storygames/pull/93). Checked reloads, section links, blocked requests, all five game links and the suggestion form at 390 × 844 and 1366 × 768. Physical school devices and embedded pages still need a check. |
+| Dec 19 | Added the private [location report](#homepage-visits) and updated the homepage privacy notice in [#94](https://github.com/NSEducation/storygames/pull/94). Checked access controls, country and province totals, unknown locations, CSV counting, reloads and the privacy notice at 390 × 844 and 1366 × 768. Location estimates on actual school networks remain unverified. |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
