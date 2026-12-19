@@ -69,7 +69,11 @@ def main():
             html = path.read_text(encoding='utf-8')
             table, _ = json.JSONDecoder().raw_decode(html.split('const PERSPECTIVE_QUESTS = ')[1])
             assert table == book['quests'], name
-            # Run just the renderer, with no navigation, sound or game initialization.
+            # Supply each game's own scene data without starting navigation or sound.
+            data = {}
+            for key in ('WALK_LANDSCAPES', 'FIELD_TASKS', 'WALK_PEOPLE'):
+                data[key], _ = json.JSONDecoder().raw_decode(html.split('const ' + key + ' = ')[1])
+            page.evaluate('data => {Object.assign(window, data)}', data)
             start = html.index('function pqWorld(')
             end = html.index('\n}', html.index('}catch(e){dispose();throw e;}', start))+2
             page.add_script_tag(content=html[start:end])
