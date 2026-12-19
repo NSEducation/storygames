@@ -120,6 +120,8 @@ def run(browser, root, out, game, width, text):
         assert slider.is_visible() and not locate('.gauge-release').is_visible()
         press('.gauge-close')
         dialog.wait_for(state='hidden')
+        # The dialog's close handler restores focus on the following frame.
+        locate('.gauge-check').wait_for(state='detached')
 
     def worker(role):
         stage = locate('.pq-stage.pq-roaming')
@@ -139,6 +141,7 @@ def run(browser, root, out, game, width, text):
         press('.fq-questions button')
         assert locate('.fq-said').is_visible()
         press('.fq-bye')
+        locate('.pq-stage:focus').wait_for()
         press('.fq-watch')
         assert locate('.fq-watch').get_attribute('aria-pressed') == 'false'
         assert start == stage.evaluate(pos)
@@ -194,6 +197,8 @@ def run(browser, root, out, game, width, text):
         assert not locate('.fq-said').is_visible()
         press('.fq-bye')
         locate('.fq-chat[open]').wait_for(state='hidden')
+        if not text:
+            locate('.pq-stage:focus').wait_for()
 
     try:
         page.goto(ORIGIN + game + '/?graphics=high#' + ('character=emile' if story else GAME + '/701'))
