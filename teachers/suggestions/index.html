@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="VERSION" content="1.0.0">
+<meta name="VERSION_LABEL" content="December 19, 2026 · Suggestion dashboard">
+<meta name="referrer" content="no-referrer">
+<title>Suggestion dashboard · Storygames</title>
+<style>
+@font-face{font-family:Atkinson;src:url('../../fonts/atkinson-hyperlegible-latin-400-normal.woff2')}
+@font-face{font-family:Fell;src:url('../../fonts/im-fell-english-latin-400-normal.woff2')}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;font:17px/1.45 Atkinson,system-ui,sans-serif;color:#193c3d;background:#fcfaf3}
+main,header>div{max-width:75rem;margin:auto;padding:1.4rem clamp(.85rem,3vw,2.5rem)}
+header{color:#fff9e9;background:#143c3d;border-bottom:5px solid #c88c55}a{color:#125858;text-underline-offset:3px}
+header a,header small{color:#ffdb94}h1,h2,h3,p{margin:0 0 .55em}h1,h2,h3{font-family:Fell,Georgia,serif;font-weight:400;line-height:1.15}
+h1{margin:.5em 0 .2em;font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:1.6rem}
+button,select,input,.upload{font:inherit;min-height:44px;max-width:100%;padding:.55rem .8rem;border-radius:6px;background:white;color:inherit;border:1px solid #739090}
+button,.upload,summary{font-weight:700;cursor:pointer}button:hover,.upload:hover{box-shadow:0 0 0 2px #779c92}button:disabled{opacity:.54;cursor:default}
+button.major,.upload{background:#164c48;color:#fffdf5;border-color:#164c48}
+:focus-visible,.upload:focus-within{outline:3px solid #ac4e1e;outline-offset:3px}
+.upload input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.actions,.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}small{font-size:.94rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.35rem 0}
+.tiles div{background:#e7efe9;padding:.75rem 1rem;border-top:3px solid #49746a}
+.tiles div:nth-child(3){background:#f6ead9;border-color:#b46732}
+.tiles b{display:block;font:2.35rem/1.1 Fell,Georgia,serif}
+#filters{display:grid;grid-template-columns:1.1fr 1fr 1.1fr .8fr;gap:.65rem}
+#filters label{min-width:0;font-weight:bold}#filters label>*{width:100%;display:block;margin-top:.23rem;font-weight:400}
+#message{min-height:1.5em;margin:.8rem 0 .4rem;color:#743617}summary{color:#214f4d;padding:.6rem 0}
+details{border-block:1px solid #bbcbc5;margin:1rem 0}li{margin:.38em 0}
+#topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.7rem;padding-bottom:1rem}
+#topics button{background:#f0f6f2;text-align:left;font-size:.98rem;overflow-wrap:anywhere}
+#entries{padding:0;margin:1rem 0}article{border-top:1px solid #bbcbc5;padding:1.05rem 0;overflow-wrap:anywhere}
+article .badge{color:#834219;font-weight:700}article p{white-space:pre-wrap;margin:.6em 0;font-size:1.13rem}
+#blank{padding:1.35rem;background:#f6eedf;border-left:4px solid #c08243;margin:1.3rem 0}
+#blank p{max-width:65ch}#blank h2{margin-bottom:.35em}
+@media(max-width:760px){#filters,.tiles{grid-template-columns:1fr 1fr}.tiles div{padding:.65em}.actions>*{flex:1;text-align:center}article label{width:100%}}
+@media(max-width:420px){#filters{grid-template-columns:1fr}.actions>*{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="row"><a href="../">Teacher guide</a><small>Storygames · For teachers</small></div>
+<h1>Suggestion dashboard</h1>
+<p><a href="https://storygames-suggestions.artfulmonkey64.chatgpt.site/teacher" target="_blank" rel="noopener noreferrer">Open the private inbox</a> to read new comments and download the spreadsheet. Only the Storygames owner can sign in.</p>
+</div></header>
+<main>
+<div class="actions">
+<label class="upload">Import suggestions<input type="file" accept=".csv,.json" multiple id="files"></label>
+<button id="export" disabled>Download all as CSV</button>
+<button id="subset" disabled>Download filtered</button>
+<button id="clear" disabled>Clear view</button>
+</div>
+<p id="message" role="status">Files stay in this tab. Download your changes before leaving.</p>
+<div class="tiles" aria-label="Summary of imported suggestions">
+<div><b id="total">0</b>Suggestions</div><div><b id="unseen">0</b>New</div><div><b id="review">0</b>History to review</div><div><b id="fixed">0</b>Addressed</div>
+</div>
+<div id="filters">
+<label>Search<input type="search" placeholder="Character, place or words" id="search"></label>
+<label>Game<select id="game"></select></label>
+<label>Topic<select id="category"></select></label>
+<label>Status<select id="status"></select></label>
+</div>
+<div id="blank">
+<h2>Start with a suggestion</h2>
+<p>Choose Import suggestions and open one or more saved CSV files to review them here. This page works on your copies. It cannot change the private inbox.</p>
+<p>Remove identifying details before sharing a spreadsheet for review. Keep the original files private.</p>
+<button id="template">Download a blank spreadsheet</button>
+</div>
+<details id="trends" hidden open><summary>Repeated topics by scene</summary><div id="topics"></div></details>
+<div class="row"><strong id="showing" aria-live="polite"></strong><button id="reset">Reset filters</button></div>
+<div id="entries"></div>
+<div class="row" id="paging" hidden><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+<details>
+<summary>How to review a class set</summary>
+<ol><li>Combine files from different classes. Identical rows with the same timestamp are included once.</li>
+<li>Choose a repeated topic to see the reports together. Review historical questions with a community member or historian before revising a story.</li>
+<li>Set individual reports to Reviewing or Addressed. Use Download all as CSV to keep the updated list, then import that file next time. This page never writes to your original files.</li>
+<li>To prepare a What’s New entry, filter by Addressed. Summarize the change in your own words and leave out names and identifying details.</li></ol>
+</details>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), columns=['Date','Game','Character','Page','Passage','Screen','Version','Category','Message','Status'];
+const states=['New','Reviewing','Addressed','Closed'],size=30;
+let records=[],filtered=[],page=0,dirty=false,selected='',busy=false;
+const make=(tag,value)=>{const node=document.createElement(tag);node.textContent=value;return node};
+const norm=v=>String(v??'').trim().toLowerCase();
+function parse(text){
+  const result=[];let row=[],field='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"'){
+      if(quoted&&text[i+1]==='"'){field+='"';i++;}
+      else if(quoted||field==='')quoted=!quoted;
+      else field+=c;
+    }else if(!quoted&&c===','){row.push(field);field='';}
+    else if(!quoted&&(c==='\n'||c==='\r')){
+      row.push(field);if(row.some(x=>x.trim()))result.push(row);
+      field='';row=[];if(c==='\r'&&text[i+1]==='\n')i++;
+    }else field+=c;
+  }
+  if(quoted)throw Error('unfinished field');
+  row.push(field);if(row.some(x=>x.trim()))result.push(row);
+  return result;
+}
+function decode(text){
+  text=text.replace(/^\uFEFF/,'').trim();
+  let input;
+  if(text.startsWith('{')||text.startsWith('[')){
+    const data=JSON.parse(text);input=Array.isArray(data)?data:[data];
+  }else{
+    const [keys,...rows]=parse(text);
+    if(!keys||!['message','game','category'].every(c=>keys.map(norm).includes(c)))throw Error();
+    input=rows.map(r=>Object.fromEntries(keys.map((v,i)=>[norm(v),r[i]||''])));
+  }
+  return input.map(raw=>{
+    const row={};
+    for(const col of columns){
+      const key=col.toLowerCase(),v=raw[key]??raw[col]??'';
+      if(!['string','number'].includes(typeof v)||String(v).length>3000)throw Error();
+      row[key]=String(v).trim();
+    }
+    if(!row.message||!row.game||!row.category)throw Error();
+    if(!states.includes(row.status))row.status='New';
+    return row;
+  });
+}
+const group=r=>JSON.stringify([r.game,r.character,r.passage,r.screen,r.category]);
+const identity=r=>JSON.stringify(columns.slice(0,-1).map(k=>r[norm(k)]));
+function options(){
+  for(const id of ['game','category','status']){
+    const node=by(id),value=node.value;
+    const entries=id==='status'?states:[...new Set(records.map(r=>r[id]))].sort();
+    node.replaceChildren(new Option('All',''),...entries.map(x=>new Option(x,x)));
+    if(entries.includes(value))node.value=value;
+  }
+}
+function update(){
+  for(const [id,n] of Object.entries({total:records.length,unseen:records.filter(r=>r.status==='New').length,
+    fixed:records.filter(r=>r.status==='Addressed').length,
+    review:records.filter(r=>/history|historical/i.test(r.category)&&states.indexOf(r.status)<2).length}))by(id).textContent=n;
+  by('blank').hidden=!!records.length;
+  by('export').disabled=by('clear').disabled=!records.length;
+  const counts=new Map();
+  for(const r of records)counts.set(group(r),(counts.get(group(r))||0)+1);
+  by('topics').replaceChildren();
+  for(const [key,n] of [...counts].filter(e=>e[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,8)){
+    const b=make('button',[n+' reports',...JSON.parse(key)].filter(Boolean).join(' · '));
+    b.setAttribute('aria-pressed',String(key===selected));
+    b.onclick=()=>{reset();selected=key;update();};
+    by('topics').append(b);
+  }
+  by('trends').hidden=!by('topics').childElementCount;
+  filtered=records.filter(r=>(!selected||group(r)===selected)&&
+    ['game','category','status'].every(k=>!by(k).value||by(k).value===r[k])&&
+    norm(Object.values(r).join(' ')).includes(norm(by('search').value)));
+  page=Math.min(page,Math.max(0,Math.ceil(filtered.length/size)-1));
+  by('subset').disabled=!filtered.length;
+  by('showing').textContent=filtered.length+' of '+records.length+' suggestions'+(selected?' · One scene and topic':'');
+  const list=by('entries');list.replaceChildren();
+  for(const r of filtered.slice(page*size,(page+1)*size)){
+    const block=document.createElement('article'),row=document.createElement('div');row.className='row';
+    const badge=make('span',r.category);badge.className='badge';
+    const select=document.createElement('select'),label=make('label','Status ');
+    for(const v of states)select.add(new Option(v,v));select.value=r.status;
+    select.onchange=()=>{
+      r.status=select.value;dirty=true;by('message').textContent='Status changed. Download all to keep your changes.';
+      const i=Array.from(list.children).indexOf(block);
+      update();(list.children[i]?.querySelector('select')||by('reset')).focus({preventScroll:true});
+    };
+    label.append(select);row.append(badge,label);
+    block.append(row,make('strong',[r.game,r.character,r.passage?'Passage '+r.passage:'',r.page,r.screen].filter(Boolean).join(' · ')),
+      make('p',r.message),make('small',[r.date,r.version].filter(Boolean).join(' · ')));
+    list.append(block);
+  }
+  by('paging').hidden=filtered.length<=size;
+  by('prev').disabled=!page;by('next').disabled=(page+1)*size>=filtered.length;
+  by('page').textContent=(page+1)+' / '+Math.ceil(filtered.length/size);
+}
+function reset(){for(const k of ['game','category','status','search'])by(k).value='';page=0;selected='';}
+by('reset').onclick=()=>{reset();update();};
+for(const k of ['game','category','status','search'])by(k).oninput=()=>{page=0;selected='';update();};
+for(const k of ['prev','next'])by(k).onclick=()=>{page+=k==='prev'?-1:1;update();by('showing').scrollIntoView();};
+by('clear').onclick=()=>{
+  if(dirty&&!confirm('Clear the view without saving your changes?'))return;
+  records=[];dirty=false;reset();options();update();by('message').textContent='View cleared. Original files are unchanged.';
+};
+by('files').onchange=async e=>{
+  if(busy)return;
+  busy=true;
+  const files=Array.from(e.target.files),ids=new Set(records.map(identity));
+  let added=0,errors=0,repeats=0;
+  for(const file of files){
+    try{
+      if(file.size>5e6)throw Error();
+      const rows=decode(await file.text());
+      if(rows.length+records.length>20000)throw Error();
+      for(const r of rows){
+        if(ids.has(identity(r))){repeats++;continue;}
+        records.push(r);ids.add(identity(r));added++;
+      }
+    }catch{errors++;}
+  }
+  by('message').textContent=added+' added · '+repeats+' duplicates skipped'+(errors?' · Could not read '+errors+' files. Use suggestion JSON or CSV up to 5 MB each.':'');
+  e.target.value='';busy=false;reset();options();update();
+};
+function download(rows,name){
+  function cell(s){
+    const check=s.normalize('NFKC').replace(/[\u0000-\u0020\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g,'');
+    if(/^[=+\-@]/.test(check))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  const csv=[columns.join(','),...rows.map(r=>columns.map(k=>cell(r[norm(k)])).join(','))].join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=name+'.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+by('template').onclick=()=>download([],'suggestion-template');
+by('export').onclick=()=>{download(records,'story-suggestions');dirty=false;};
+by('subset').onclick=()=>download(filtered,'selected-suggestions');
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+options();update();
+</script>
+</body>
+</html>

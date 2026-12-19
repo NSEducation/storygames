@@ -134,10 +134,10 @@ def stories(library, base):
         check(not set(quests).intersection(walks) and set(walks) <= story.keys(), f'{game}: invalid walk placement')
         check(len(settings) == len(quests)+len(walks) and set(stills)==settings and
               all(src.startswith('data:image/webp;base64,') for src in stills.values()), f'{game}: missing 3D art')
-        check(len(walks) + len(quests) == 5 * len(book['characters']) and
-              all(len(c['scenes']) + sum(int(q['from']) in c['scenes'] for q in walks.values()) == 5
+        check(len(walks) + len(quests) == 8 * len(book['characters']) and
+              all(len(c['scenes']) + sum(int(q['from']) in c['scenes'] for q in walks.values()) == 8
                   for c in book['characters']),
-              f'{game}: expected five quests per storyline')
+              f'{game}: expected eight quests per storyline')
         check(all(len(q['walk']['stops'])==len(q['clues'])==3 for q in walks.values()), f'{game}: missing objects')
         check('hp-adv' not in text and 'quest-preview/' not in text, f'{game}: standalone launcher')
         scenes = table(text, 'const SCENE_RECORDINGS')
