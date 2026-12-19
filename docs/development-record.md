@@ -79,7 +79,17 @@ The public Site receives an empty request and updates one running total. If a ne
 
 The owner can open [Visit locations](https://storygames-suggestions.artfulmonkey64.chatgpt.site/locations) from the private suggestion inbox to see visits by country and, in Canada, province or territory. These are approximate network locations. School networks and VPNs can make them inaccurate. The counter never requests GPS access. It keeps no IP addresses, individual visit records or links to suggestions. Only totals by area are kept in the private report.
 
-Visits before this feature and reports that could not reach the private Site are absent from the breakdown. Missing locations appear as Unknown. A Canadian visit contributes to both tables on screen and one row in the CSV. The public homepage still shows only the overall count.
+Visits before this feature and reports that could not reach the private Site are absent from the breakdown. Missing locations appear as Unknown. A Canadian visit contributes to each relevant table on screen and only one row in the CSV. On the homepage, **Visitors** opens a map directly under the count. “Thank you for visiting me!” introduces the five regional totals. Opening the map, refreshing it and closing it never add visits. The map requests new figures when opened, every minute while visible and when the reader chooses **Refresh map**.
+
+Only the five broad Nova Scotia totals appear on the public map. Counts from zero through four all display as **Under 5**, including when an area has no visits yet. The private report shows exact counts. An unavailable service leaves figures blank or marks the last figures as older. The games remain available.
+
+#### Within Nova Scotia
+
+[The private Nova Scotia map](https://storygames-suggestions.artfulmonkey64.chatgpt.site/locations#nova-scotia) groups visits by Statistics Canada’s [2021 economic regions](https://www23.statcan.gc.ca/imdb/p3VD.pl?CLV=2&CPV=12&CST=01012021&CVD=1368932&Function=getVD&MLV=5&TVD=1368923). The regions are Cape Breton, North Shore, Annapolis Valley, Southern and Halifax. Shares use all Nova Scotia visits, including **Region unknown**. This includes earlier visits without a regional estimate. The CSV has a separate Nova Scotia region column.
+
+For a visit identified as Nova Scotian, the counter compares the network’s estimated location with the region boundaries in memory. Only a broad region code accompanies the country and province. Towns, coordinates and IP addresses are never saved by the counter. A school network may appear to be elsewhere. The map cannot identify the school or the number of different students.
+
+The map and region lookup are adapted from Statistics Canada, 2021 Census [cartographic](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/2) and [digital](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Digital_boundary_files/MapServer/2) economic region boundaries. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
 
 ## Five quests per character
 
@@ -237,6 +247,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 19 | Expanded to [eight quests per character](#eight-quests-per-character) and added choice-dependent conversations, object study, weather and light, maps, archive photographs, suggestions and What’s new. [#87](https://github.com/NSEducation/storygames/pull/87), [#88](https://github.com/NSEducation/storygames/pull/88), [#89](https://github.com/NSEducation/storygames/pull/89), [#90](https://github.com/NSEducation/storygames/pull/90), [#91](https://github.com/NSEducation/storygames/pull/91), [#92](https://github.com/NSEducation/storygames/pull/92) |
 | Dec 19 | Added [homepage visits](#homepage-visits) in [#93](https://github.com/NSEducation/storygames/pull/93). Checked reloads, section links, blocked requests, all five game links and the suggestion form at 390 × 844 and 1366 × 768. Physical school devices and embedded pages still need a check. |
 | Dec 19 | Added the private [location report](#homepage-visits) and updated the homepage privacy notice in [#94](https://github.com/NSEducation/storygames/pull/94). Checked access controls, country and province totals, unknown locations, CSV counting, reloads and the privacy notice at 390 × 844 and 1366 × 768. Location estimates on actual school networks remain unverified. |
+| Dec 19 | Added the public Visitors map, [Nova Scotia regions](#within-nova-scotia) in the private report and a revised homepage privacy notice in [#95](https://github.com/NSEducation/storygames/pull/95). Tested 12 community centres, unknown locations, older totals, owner access controls, CSV totals and the notice at phone and Chromebook sizes. [Map checks](../review-tests/visitor_map.py) covered 320, 390, 768 and 1366 pixel widths, keyboard and touch, refresh, small totals, errors and recovery. Accuracy on actual school networks still needs checking. |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
