@@ -69,7 +69,13 @@ Use **Map & photo** in a story. Each game has five places to explore. Choose **C
 
 The home page has a [What’s new section](../index.html#whats-new). **Make a suggestion** is available on the home page, the teacher guide, the quest preview, the five main games and the 19 adventure prototypes. The form shows the current scene. It asks for a topic and a comment and reminds students to omit names and contact details. Opening the form sends nothing.
 
-The [private teacher inbox](https://storygames-suggestions.artfulmonkey64.chatgpt.site/teacher) can group suggestions by topic, track follow-up and download a CSV for a spreadsheet. The [spreadsheet viewer](../teachers/suggestions/) can review downloaded copies locally. The [student form](https://storygames-form.artfulmonkey64.chatgpt.site) only submits comments. It has no database or access to replies. Keep the Sites inbox and exported responses private. Publish only a summary of changes on the home page. Leave names, individual comments and classroom records out of the repository.
+The [private teacher inbox](https://storygames-suggestions.artfulmonkey64.chatgpt.site/teacher) can group suggestions by topic, track follow-up and download a CSV for a spreadsheet. The [spreadsheet viewer](../teachers/suggestions/) can review downloaded copies locally. The [student form](https://storygames-form.artfulmonkey64.chatgpt.site) only submits comments. It cannot read suggestions. The only data stored on the public Site is the homepage visit total. Keep the Sites inbox and exported responses private. Publish only a summary of changes on the home page. Leave names, individual comments and classroom records out of the repository.
+
+### Homepage visits
+
+**Homepage visits** counts each opening or reload of the live homepage, including a return from the browser’s back and forward cache. Moving between sections does not add visits. Counting began with this release. Repeat visits count, and direct links to the games skip the homepage.
+
+The public Site receives an empty request and updates one running total. The counter keeps no visitor profiles or visit history. If a network blocks the request, the number stays hidden and the games remain available.
 
 ## Five quests per character
 
@@ -225,6 +231,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 19 | Updated the [publishing instructions](../AGENTS.md#preview-and-publishing) to include publication and live checks in each requested update unless Mark asks to hold it. |
 | Dec 19 | Added [five quests per character](#five-quests-per-character) across all five stories, including 56 new walks, 112 new conversations and 172 nearby visits in all. Updated the [gallery](quest-art.html), teacher counts and browser checks in [#86](https://github.com/NSEducation/storygames/pull/86). |
 | Dec 19 | Expanded to [eight quests per character](#eight-quests-per-character) and added choice-dependent conversations, object study, weather and light, maps, archive photographs, suggestions and What’s new. [#87](https://github.com/NSEducation/storygames/pull/87), [#88](https://github.com/NSEducation/storygames/pull/88), [#89](https://github.com/NSEducation/storygames/pull/89), [#90](https://github.com/NSEducation/storygames/pull/90), [#91](https://github.com/NSEducation/storygames/pull/91), [#92](https://github.com/NSEducation/storygames/pull/92) |
+| Dec 19 | Added [homepage visits](#homepage-visits) in [#93](https://github.com/NSEducation/storygames/pull/93). Checked reloads, section links, blocked requests, all five game links and the suggestion form at 390 × 844 and 1366 × 768. Physical school devices and embedded pages still need a check. |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
