@@ -2,7 +2,7 @@
 
 **19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
 
-[Site inventory](#site-inventory) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
+[Site inventory](#site-inventory) · [Quest graphics](#graphics-in-the-209-quests) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
@@ -22,6 +22,31 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 | **Total** | **19** | **1,208** | **258** | **209** | **164** | **95** | **39** |
 
 Each character has eleven optional quests across their story branches. Most have ten object walks and one perspective quest. Angus has nine object walks and two perspective quests. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
+
+## Graphics in the 209 quests
+
+[Share the classroom link](../?graphics=school) · [Try the winter scene](../quest-preview/?graphics=school#milling-table/24) · [Browse all the scenes](quest-art.html)
+
+The five stories use a lighter version of the sky, reflected light, wood, fabric and ground textures from [Lantern Reach](../lantern-reach/README.md#materials-and-recordings). The games keep their third-person cameras, historical settings and illustrated characters. Each game includes the graphics it needs. Its nearby rooms and outdoor paths use the same controls as the main quest.
+
+- **Auto** starts in School Chromebook mode on ChromeOS and on devices reporting four or fewer processor threads or at most 4 GB of memory. Other devices start with more detail. Both automatic settings can lower the picture resolution as students walk.
+- **School Chromebook** aims for 30 frames a second during movement. It draws fewer layers of vegetation, uses smaller shadow maps and adjusts the picture to the device. Text and interactive labels stay at the screen’s resolution.
+- **High** uses finer shadows, more layers of foliage and smoother edges where available. Select it in **Graphics** on a faster device. Students can change the setting without restarting a walk.
+- The browser remembers a manual choice across the five stories and the preview when local storage is available. The classroom link selects School Chromebook for that visit, including **Continue your story**. Students can change it. Each game keeps its illustrated text view for devices where 3D is unavailable.
+
+### Picture lists and checks
+
+- [The Words We Carry #110](https://github.com/NSEducation/storygames/pull/110)
+- [The Day the Soldiers Came #111](https://github.com/NSEducation/storygames/pull/111)
+- [The Milling Table #112](https://github.com/NSEducation/storygames/pull/112)
+- [What the Box Remembers #113](https://github.com/NSEducation/storygames/pull/113)
+- [World War One #114](https://github.com/NSEducation/storygames/pull/114)
+
+The updated [quest preview](../quest-preview/) covers 20 interviews. The [gallery tool](../review-tests/render_art.py) waits for the textures before drawing the 209 stills and 20 interview comparisons. Source tables, class data settings, saved progress keys and sound assignments were checked against [the preceding release](https://github.com/NSEducation/storygames/tree/6e846f9).
+
+The [offline Chromium checks](../review-tests/quest_graphics.py) covered all five stories and the preview at 1366 × 768 and 390 × 844. They checked switching modes with a clue, visiting a nearby place, a conversation and follow-up, returning, remembered settings and the text fallback. The story checks also opened each map, a story illustration and an adventure prototype.
+
+Separate geometry checks covered every main scene and all 387 nearby visits. The scenery used about 15% fewer triangles overall in School mode than in the preceding release. In five sample walks at 900 CSS pixels wide, the initial moving picture used 640 × 360 pixels in School mode and 1280 × 720 in High. Injected delays reduced School mode to 448 × 252 before it returned to 960 × 540 at rest in the test scene. These are software checks. Please try the busiest walks on a managed school Chromebook and review people, materials and seasonal details with community members.
 
 ## Lantern Reach
 
