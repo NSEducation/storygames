@@ -1,8 +1,8 @@
 # Storygames development record
 
-**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [19 December release](https://github.com/NSEducation/storygames/tree/21c1e6e).
+**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [19 December release](https://github.com/NSEducation/storygames/tree/35708cd).
 
-[Site inventory](#site-inventory) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
+[Site inventory](#site-inventory) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
@@ -61,7 +61,7 @@ The rooms, paths and sightings are imagined for the activity. Please check the f
 
 ### Conversations on the walk
 
-In review against [21c1e6e](https://github.com/NSEducation/storygames/tree/21c1e6e). The reviews list each new figure and close view, the passages where they appear and questions for community readers. Check the individual reviews for publication status.
+Published on 19 December with the [quest preview and checks](https://github.com/NSEducation/storygames/pull/73). The five reviews list each new figure and close view, the passages where they appear and questions for community readers.
 
 | Game review | Quests | Conversations | Try it |
 | --- | ---: | ---: | --- |
@@ -79,6 +79,23 @@ Each person offers two topics. Choose a question to hear their point of view, th
 The conversations are imagined for discussion. They make no entries in the field book or My Journey. Where the account describes someone alone or silent, the activity asks students to imagine what a conversation might have been like. Check the voices, relationships, clothing and period details with community readers, particularly the recruiting office, the dyke and the pantry.
 
 The Milling Table review also covers the redrawn cover, Angus’s passages 215 and 248 and the 2026 epilogue. Please check the board, the loop of wet wool and how the singers hold and pass it.
+
+## Opening illustrations
+
+[Compare the 19 opening pictures](opening-art.html) · [Checks](#opening-illustration-checks)
+
+The artwork reviews below compare the first picture of each storyline with the [published conversation release](https://github.com/NSEducation/storygames/tree/35708cd). Choose a name, switch between **Before**, **Compare** and **After**, or select **Open story** to try the picture labels in the game. Each review identifies the people shown and gives questions for community readers. The reviews track publication separately for each game.
+
+| Game and review | Pictures | Original labels kept | Labels added | Details to check with readers |
+| --- | ---: | ---: | ---: | --- |
+| [The Words We Carry #74](https://github.com/NSEducation/storygames/pull/74) | 5 | 16 | 3 | Basket work, ash splints, birchbark handling and the families’ clothing. |
+| [The Day the Soldiers Came #75](https://github.com/NSEducation/storygames/pull/75) | 4 | 23 | 13 | The full paintings of Anne, Pierre and Muin, and Émile’s dory, lobster trap and measuring stick. |
+| [The Milling Table #76](https://github.com/NSEducation/storygames/pull/76) | 3 | 12 | 4 | Spinning, the anchored Hector, cattle, clothing and winter streets. The cloth-milling pictures stay as published. |
+| [What the Box Remembers #77](https://github.com/NSEducation/storygames/pull/77) | 3 | 16 | 3 | The line outside the tavern, the recruiting office, the gestures of Ruth and Grandpa Isaac and the fishing lines. |
+| [World War One #78](https://github.com/NSEducation/storygames/pull/78) | 4 | 27 | 4 | Orchard tools, the Springhill crowd, the combined ward and notice board view, and the Truro kitchen. |
+| **Total** | **19** | **94** | **27** | **121 label entries across the openings** |
+
+Counts include each label once per illustration, including labels listed in **Look closer**. The pictures interpret the passages. Building arrangements, gestures and clothing details still need independent review.
 
 ## Storyline links
 
@@ -146,6 +163,8 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 18 | [Cultural review](cultural-review.md) across all five games and supporting pages, including teaching activities, image descriptions and revised end-of-path questions. |
 | Dec 19 | [My Journey](#my-journey) for the 19 storylines. [Browser checks and game reviews](#my-journey-checks). |
 | Dec 19 | Published [Explore nearby](#explore-nearby) with 39 places to enter and 21 animal crossings. [Preview and checks](https://github.com/NSEducation/storygames/pull/67). |
+| Dec 19 | Published [99 conversations](#conversations-on-the-walk) across the 39 walks, along with the revised milling pictures. |
+| Dec 19 | Submitted [19 opening illustrations](#opening-illustrations) for review. |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
@@ -195,6 +214,13 @@ The inventory, audit package and four Web archives agreed on 243 recordings. The
 A modern field recording illustrates a sound. Its use does not establish the historical location, period or practice. The main stories and old bookmarks share recording files and keep their own save formats.
 
 ## Release checks
+
+### Opening illustration checks
+
+- Run `python3 review-tests/opening_art.py` with Chromium and Python Playwright. The check compares each picture with the embedded game page at [35708cd](https://github.com/NSEducation/storygames/tree/35708cd). It blocks external requests, including class services.
+- All 19 openings passed at 1366 × 768 with a mouse and 390 × 844 with simulated touch and reduced motion. Checked picture descriptions, original labels, one object per picture, label dismissal, enlarged views, zoom, Escape and restored keyboard focus. Moved two birds clear of Kirsty and Angus and enlarged the touch area on the pithead.
+- In each game, checked one map and one adventure at both sizes. No browser errors appeared. Verified all 19 pairs of gallery pictures and the comparison controls at widths of 1366, 390 and 320 pixels.
+- Compared the story, original quest and conversation data, tasks, saved progress key names and embedded recordings with the published version. They match. The tests do not establish cultural accuracy, screen reader behaviour or performance on physical classroom devices.
 
 ### Conversation checks
 

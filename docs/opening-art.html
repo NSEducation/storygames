@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="VERSION" content="1.0.0">
+<meta name="VERSION_LABEL" content="December 19, 2026 · Illustrated openings">
+<title>Opening illustrations · Storygames</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Fell;font-display:swap;src:url(../fonts/im-fell-english-latin-400-normal.woff2)}
+@font-face{font-family:Atkinson;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2)}
+@font-face{font-family:Atkinson;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2);font-weight:bold}
+:root{--ink:#193731;--gold:#e2b668;--paper:#fffdf8;--line:#c2c6b9;--sea:#15584f}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3ea;color:var(--ink);font:1.06rem/1.4 Atkinson,Arial,sans-serif}
+main,header div{width:min(100% - 3rem,79rem);margin:auto}
+header{background:var(--ink);color:var(--paper);border-bottom:3px solid #b48741}
+header div,.row,nav,.tabs{display:flex;align-items:center;gap:.6rem}
+header div,.row,nav{justify-content:space-between}
+header div{padding:.8rem 0}
+header a{color:inherit;text-decoration:none;font:1.55rem Fell,Georgia,serif}
+header a:hover{text-decoration:underline}
+header span,#book,figcaption{font-weight:bold;text-transform:uppercase;letter-spacing:.11em;font-size:.82rem}
+header span{color:var(--gold)}
+main{padding:1.6rem 0}
+#book{color:#74511b}
+h1{font:clamp(1.8rem,3.35vw,2.9rem)/1.1 Fell,Georgia,serif;margin:.36rem 0 0}
+button,select,#play{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:.32rem;padding:.55rem .95rem;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid #b46b0f;outline-offset:3px}
+button:hover,select:hover,#play:hover{background:#e7ecdf;border-color:var(--sea)}
+.tabs{gap:0}
+.tabs button{border-radius:0;margin-left:-1px}
+.tabs button:first-child{border-radius:.32rem 0 0 .32rem;margin-left:0}
+.tabs button:last-child{border-radius:0 .32rem .32rem 0}
+button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+nav{margin:1.25rem 0 1.1rem;border-block:1px solid var(--line);padding:.82rem 0}
+select{max-width:100%;width:17rem;font-weight:bold}
+.manage button{display:grid;place-items:center;min-width:44px;padding:.4rem}
+#number{font-variant-numeric:tabular-nums;text-align:center;min-width:5.25rem}
+#play{font-weight:bold;text-decoration:none;color:var(--sea)}
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.38rem;align-items:start}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;height:auto;box-shadow:0 4px 10px #25382a1a;background:#dedfd3}
+figcaption{margin:0 0 .5rem;color:#53625c}
+#after figcaption{color:var(--sea)}
+#gallery.single{max-width:55rem;grid-template-columns:1fr;margin-inline:auto}
+#gallery.single figcaption{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+#note{max-width:53rem;margin:1.2rem auto 0;text-align:center;font-size:1.16rem}
+footer{text-align:center;font-size:.95rem;color:#425851;margin:1.45rem 0 .3rem}
+[hidden]{display:none!important}
+@media(max-width:850px){
+  #gallery{grid-template-columns:1fr}
+  .row{flex-wrap:wrap}
+  nav{display:grid;grid-template-columns:1fr auto;gap:.8rem}
+  .tabs{grid-row:2;grid-column:1/-1;justify-content:center}
+  #play{font-size:.95rem;padding:.55rem .65rem}
+  #number{min-width:4rem}
+  select{width:100%}
+}
+@media(max-width:560px){
+  main,header div{width:calc(100% - 1.5rem)}
+  main{padding:.95rem 0}
+  header span,#book{font-size:.74rem;letter-spacing:.07em}
+  nav{gap:.6rem;margin:.8rem 0}
+  button,select{font-size:1rem;padding:.5rem .68rem}
+  .tabs button{flex:1;padding-inline:.45rem}
+  .row.manage{gap:.25rem;flex-wrap:nowrap}
+  #number{min-width:auto;font-size:.93rem}
+  #play{display:inline-block}
+  #note{font-size:1.04rem;text-align:left}
+  #gallery{gap:.9rem}
+  footer{margin-top:1rem;text-align:left}
+}
+@media(max-width:360px){nav{display:flex;flex-wrap:wrap}.tabs{width:100%}.manage{width:100%}}
+</style>
+</head>
+<body>
+<header><div><a href="../">Storygames</a><span>Illustration review</span></div></header>
+<main>
+  <div class="row">
+    <div aria-live="polite"><div id="book"></div><h1 id="title">Opening illustrations</h1></div>
+    <a id="play" href="../">Open story</a>
+  </div>
+  <nav aria-label="Illustrations">
+    <select id="role" aria-label="Choose a storyline"></select>
+    <div role="group" aria-label="Artwork version" class="tabs">
+      <button data-mode="before">Before</button>
+      <button data-mode="both">Compare</button>
+      <button data-mode="after">After</button>
+    </div>
+    <div class="row manage">
+      <button id="prev" aria-label="Previous illustration"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M19 12H5M12 5L5 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span id="number"></span>
+      <button id="next" aria-label="Next illustration"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M5 12H19M12 5L19 12l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </nav>
+  <noscript>Turn on JavaScript to browse the 19 illustrations.</noscript>
+  <div id="gallery">
+    <figure id="before"><figcaption>Before</figcaption><img alt=""></figure>
+    <figure id="after"><figcaption>After</figcaption><img alt=""></figure>
+  </div>
+  <p id="note"></p>
+  <footer>Choose a name or use the left and right arrows to browse. Open the story to try the picture labels.</footer>
+</main>
+<script>
+// Screenshot pairs by game, passage, book, character link, name, heading and picture descriptions.
+const plates = [
+  ["words-we-carry", 1, "The Words We Carry", "lizzie", "Lizzie", "Making a stick at Kepe’kek", "Small houses and birchbark wikuoms on the shore of a harbour, with a city across the water and a man carving beside a canoe", "At Kepe’kek, Lizzie and Johnny stand between Papa carving a hockey stick and Mama weaving a basket. Halifax lies across the harbour."],
+  ["words-we-carry", 201, "The Words We Carry", "theresa", "Theresa", "An eel in the brook", "Two girls racing each other along a brook in the woods on a sunny day", "Theresa and Mary-Lou lie on the grassy bank, watching an eel swim through the brook"],
+  ["words-we-carry", 501, "The Words We Carry", "muin", "Muin", "Early practice", "Hockey players on the ice at practice, with one sitting on the bench tying a skate", "Muin holds his stick on the ice while the new winger leans over a skate lace on the bench. Two players practise behind them."],
+  ["words-we-carry", 701, "The Words We Carry", "chickadee", "Chickadee", "Rolling birchbark", "Birchbark wikuoms in the snow beside a frozen lake, with smoke rising and people rolling up bundles", "Chickadee steadies a sheet of birchbark as Nukumi rolls it beside a loaded sled. Wikuoms stand in the snow by the lake."],
+  ["words-we-carry", 900, "The Words We Carry", "frank", "Frank", "Splints for baskets", "Small houses on a frozen shore in winter, with smoke rising and two men pounding an ash log", "Frank lifts a splint from an ash log as his father pounds the wood beside the frozen harbour at Fisher’s Grant"],
+  ["day-the-soldiers-came", 1, "The Day the Soldiers Came", "anne", "Anne", "Listening at the hearth", "Inside the farmhouse, Grand-mère sits by the hearth holding her rosary while Anne stands beside her chair, looking out the window toward a cart on the road.", "Inside the farmhouse, Grand-mère sits by the hearth holding her rosary while Anne stands beside her chair, looking out the window toward a cart on the road."],
+  ["day-the-soldiers-came", 201, "The Day the Soldiers Came", "pierre", "Pierre", "A pause in the harvest", "Pierre pauses with his scythe in the golden wheat while his father forks wheat onto an ox cart. Behind them, soldiers stand by a fence around the church, and five ships wait in the basin.", "Pierre pauses with his scythe in the golden wheat while his father forks wheat onto an ox cart. Behind them, soldiers stand by a fence around the church, and five ships wait in the basin."],
+  ["day-the-soldiers-came", 501, "The Day the Soldiers Came", "qalipu", "Muin", "Torchlight on the Gaspereau", "Muin stands knee-deep in the river at night, holding up a torch and an eel spear, while his sister Kloqoej kneels on the bank with a basket of eels.", "Muin stands knee-deep in the river at night, holding up a torch and an eel spear, while his sister Kloqoej kneels on the bank with a basket of eels."],
+  ["day-the-soldiers-came", 701, "The Day the Soldiers Came", "emile", "Émile", "Hauling the trap", "Dawn on Pubnico Harbour: a father and son haul a lobster trap into their dory, with houses and a church on the shore", "Before dawn at Pubnico Harbour, Émile hauls a lobster trap up to the dory while Papa holds a lobster against his carved measuring stick. The store and church stand behind the wharf."],
+  ["milling-table", 1, "The Milling Table", "kirsty", "Kirsty", "Spinning above Loch Broom", "A girl with a drop spindle on a green hillside above a long sea loch, with an old ship anchored far below", "Kirsty draws wool into a fine thread with a drop spindle. Sheep graze nearby and the Hector lies at anchor in Loch Broom."],
+  ["milling-table", 201, "The Milling Table", "angus", "Angus", "Watching the cattle on Rum", "A boy with a stick watching black cattle on a green hillside above a bay, with steep mountains behind", "Angus holds his stick and watches two cattle on the hillside. Below the mountains of Rum, thatched homes overlook a bay."],
+  ["milling-table", 501, "The Milling Table", "mary", "Mary", "A winter walk in Port Hood", "A young woman in a winter coat walking along a snowy village road above the sea, with white houses and a church", "Mary walks through snowy Port Hood in a winter coat. Sleigh tracks curve between houses and a church above the sea."],
+  ["what-the-box-remembers", 1, "What the Box Remembers", "sam", "Sam", "Waiting outside the tavern", "A long line of Black Loyalists outside a New York tavern, waiting to be written into the Book of Negroes", "Sam holds his certificate and takes Hannah’s hand. A line of Black Loyalists waits outside a New York tavern to be entered in the Book of Negroes."],
+  ["what-the-box-remembers", 201, "What the Box Remembers", "isaac", "Isaac", "At the recruiting desk", "A recruiting office in Halifax in 1915, with posters on the walls and a sergeant at the desk", "In a Halifax recruiting office in 1915, Isaac faces a sergeant across a desk. The pen rests on the paper. Two men wait behind Isaac."],
+  ["what-the-box-remembers", 501, "What the Box Remembers", "ruth", "Ruth", "Fishing on Bedford Basin", "Ruth and Grandpa fishing from the rocks on the shore of the Bedford Basin early in the morning", "Ruth holds a fishing line taut as Grandpa Isaac lowers a hand towards her. They sit on the rocks above Bedford Basin at sunrise."],
+  ["world-war-one", 1, "World War One", "vimy", "Vimy Ridge", "Pruning near Middleton", "A young person and a father pruning apple trees in a snowy orchard above a small Valley town", "An orchard worker prunes an apple branch as his father holds a saw. Beyond the snowy rows lies a town in the Annapolis Valley."],
+  ["world-war-one", 201, "World War One", "somme", "The Somme", "A telegram in Springhill", "A crowd in the main street of a coal-mining town in summer, with a man reading a telegram from a wagon and a pithead tower behind", "A man reads a telegram from a wagon in Springhill. Ned throws his cap in the air. A miner watches and a woman wipes her eyes below the pithead."],
+  ["world-war-one", 301, "World War One", "nurse", "The Nursing Sister", "A notice in Halifax", "A young nurse on a hospital ward with iron beds, looking at a notice on the wall", "A nurse studies a notice. Through the doorway, two patients lie in iron beds with Halifax Harbour beyond the ward windows."],
+  ["world-war-one", 401, "World War One", "home", "The Home Front", "Tom comes home", "A railway worker with his cap in his hands, in a kitchen with his wife, two children and his mother", "Tom holds his cap in both hands as he faces his wife in their Truro kitchen. Ellie, Hugh and their grandmother stand nearby."]
+];
+const $ = key => document.getElementById(key);
+const views = [...document.querySelectorAll('[data-mode]')];
+let group;
+for (const [i, [, ,book, ,name]] of plates.entries()) {
+  if (!group || group.label !== book) {
+    group = document.createElement('optgroup');
+    group.label = book;
+    $('role').append(group);
+  }
+  group.append(new Option(name, i));
+}
+let index = Math.max(0, plates.findIndex(p => p[3] === location.hash.slice(1)));
+let mode = 'both';
+function show() {
+  const [slug, passage, book, role, name, title, before, after] = plates[index];
+  $('book').textContent = book + '  ·  ' + name;
+  $('title').textContent = title;
+  $('play').href = '../' + slug + '/#character=' + role;
+  $('number').textContent = (index + 1) + ' / ' + plates.length;
+  $('role').value = index;
+  for (const button of views) button.setAttribute('aria-pressed',button.dataset.mode === mode);
+  $('gallery').classList.toggle('single',mode !== 'both');
+  for (const side of ['before','after']) {
+    const figure = $(side), image = figure.querySelector('img');
+    figure.hidden = !(mode === 'both' || mode === side);
+    image.alt = side === 'before' ? before : after;
+    image.src = 'review-pictures/opening-' + slug + '-' + passage + '-' + side + '.jpg';
+  }
+  $('note').textContent = mode === 'before' ? before : after;
+  history.replaceState(null,'','#'+role);
+}
+function shift(delta) {
+  index = (index + delta + plates.length) % plates.length;
+  show();
+}
+$('role').onchange = e => { index = Number(e.target.value); show(); };
+$('prev').onclick = () => shift(-1);
+$('next').onclick = () => shift(1);
+for (const button of views) button.onclick = () => { mode = button.dataset.mode; show(); };
+document.addEventListener('keydown',e => {
+  if (e.target === $('role') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    shift(e.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+show();
+</script>
+</body>
+</html>
