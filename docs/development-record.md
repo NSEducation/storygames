@@ -1,8 +1,8 @@
 # Storygames development record
 
-**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [preceding release](https://github.com/NSEducation/storygames/tree/7e4be8b).
+**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · Story tables compared with the [19 December release](https://github.com/NSEducation/storygames/tree/21c1e6e).
 
-[Site inventory](#site-inventory) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
+[Site inventory](#site-inventory) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
@@ -44,7 +44,7 @@ The [art gallery](quest-art.html) compares every location with the preceding edi
 
 ### Explore nearby
 
-Proposed 19 December 2026. These changes are in review against [0e93eb6](https://github.com/NSEducation/storygames/tree/0e93eb6). Check the individual reviews for merge status and before-and-after pictures. The five games keep their 19 storylines, 1,208 passages, 258 endings, 39 quest entrances and 164 passages with sound. The extra places use the existing walking character and recordings. No new people, dialogue or story choices.
+Published 19 December 2026 with the [preview and browser checks in #67](https://github.com/NSEducation/storygames/pull/67). The five reviews include before and after pictures. The five games keep their 19 storylines, 1,208 passages, 258 endings, 39 quest entrances and 164 passages with sound. The extra places use the existing walking character and recordings.
 
 | Game review | Quests with a detour | Animal crossings | Where to try it |
 | --- | ---: | ---: | --- |
@@ -58,6 +58,27 @@ Proposed 19 December 2026. These changes are in review against [0e93eb6](https:/
 In **Walk freely**, choose the gold arrow, press **4**, or walk to the entrance and use **E**. The same controls work in the [standalone review page](../quest-preview/index.html) after selecting **Walk freely**. In the new area, walk around, use **1** and **2** to look closer, and use **3** or **Back to quest** to return. An entrance can lead to a place just beyond the picture. The two extra observations are optional. They do not add to the three clue records or change the story route.
 
 The rooms, paths and sightings are imagined for the activity. Please check the furniture, tools, architecture, foliage, animals and sight lines with historians and community reviewers. Some settings use the same kind of room or trail, with observations specific to the passage. Indoor scenes and the night river have no passing animals. Reduced motion holds a still pose. Text view includes the extra observations under **Explore nearby**.
+
+### Conversations on the walk
+
+In review against [21c1e6e](https://github.com/NSEducation/storygames/tree/21c1e6e). The reviews list each new figure and close view, the passages where they appear and questions for community readers. Check the individual reviews for publication status.
+
+| Game review | Quests | Conversations | Try it |
+| --- | ---: | ---: | --- |
+| [The Words We Carry #68](https://github.com/NSEducation/storygames/pull/68) | 10 | 25 | Start with Lizzie at Kepe’kek (1). |
+| [The Day the Soldiers Came #69](https://github.com/NSEducation/storygames/pull/69) | 8 | 19 | Start with Anne (1). |
+| [The Milling Table #70](https://github.com/NSEducation/storygames/pull/70) | 7 | 18 | Try Kirsty at Loch Broom (1). |
+| [What the Box Remembers #72](https://github.com/NSEducation/storygames/pull/72) | 6 | 17 | Try Isaac’s recruiting office (201) and Ruth at the rocks (501). |
+| [World War One #71](https://github.com/NSEducation/storygames/pull/71) | 8 | 20 | Start at the orchard (1) with Father, then enter the barn and meet Grandmother. |
+| **Total** | **39** | **99** | **60 conversations on the main walks and 39 in additional places** |
+
+Choose a speech bubble or a name to walk over. With the walking view focused, press **5** for the first person or **6** for a second when available. **E** talks to a person close by. Use **4** to reach the extra place, where another conversation is available. **Text view** lists both areas together. A name may appear again if the same person joins the student in a new place.
+
+Each person offers two topics. Choose a question to hear their point of view, then ask a follow-up, change topics or end the conversation. **Ask again** resets the questions. **Escape** closes the exchange. The games’ **Read aloud** control can read the current exchange and questions. The [standalone preview](../quest-preview/index.html) repeats 55 of these conversations in its 20 perspective quests.
+
+The conversations are imagined for discussion. They make no entries in the field book or My Journey. Where the account describes someone alone or silent, the activity asks students to imagine what a conversation might have been like. Check the voices, relationships, clothing and period details with community readers, particularly the recruiting office, the dyke and the pantry.
+
+The Milling Table review also covers the redrawn cover, Angus’s passages 215 and 248 and the 2026 epilogue. Please check the board, the loop of wet wool and how the singers hold and pass it.
 
 ## Storyline links
 
@@ -124,8 +145,7 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 18 | Upgraded all 39 embedded quests with a field book, scene-specific tasks, interactive subjects, closer views and new light and scenery. [Words #38](https://github.com/NSEducation/storygames/pull/38) · [Soldiers #39](https://github.com/NSEducation/storygames/pull/39) · [Milling Table #40](https://github.com/NSEducation/storygames/pull/40) · [Box #41](https://github.com/NSEducation/storygames/pull/41) · [World War One #42](https://github.com/NSEducation/storygames/pull/42) · [Gallery and checks #43](https://github.com/NSEducation/storygames/pull/43) |
 | Dec 18 | [Cultural review](cultural-review.md) across all five games and supporting pages, including teaching activities, image descriptions and revised end-of-path questions. |
 | Dec 19 | [My Journey](#my-journey) for the 19 storylines. [Browser checks and game reviews](#my-journey-checks). |
-
-The [Explore nearby proposal](#explore-nearby) includes the five game reviews and the [preview and browser checks](https://github.com/NSEducation/storygames/commit/2af85a85439c1f588b4886b8aba19c82903996c1).
+| Dec 19 | Published [Explore nearby](#explore-nearby) with 39 places to enter and 21 animal crossings. [Preview and checks](https://github.com/NSEducation/storygames/pull/67). |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
@@ -175,6 +195,14 @@ The inventory, audit package and four Web archives agreed on 243 recordings. The
 A modern field recording illustrates a sound. Its use does not establish the historical location, period or practice. The main stories and old bookmarks share recording files and keep their own save formats.
 
 ## Release checks
+
+### Conversation checks
+
+- The [conversation checks](../review-tests/conversations.py) visit all 39 walks in Chromium. They open each conversation, compare all four replies with the written lines, repeat the questions, close the conversation and return to the story. They check the clue total, field book, local save entries and story route.
+- Run `python3 review-tests/conversations.py` for keyboard play at 1366 × 768. Repeat with `--touch` for simulated touch at 390 × 844, `--text` for blocked 3D and `--preview` for the 20 standalone quests. Add `--pictures DIR` to save the conversation portraits for inspection. The five games and the preview can be reviewed separately. The complete test uses all six revised pages.
+- Local checks covered 99 conversations and 396 replies with keyboard, touch and 3D disabled in separate passes. Rechecked the lakeshore after fixing the cousin’s hair and the recruiting office after adding a camera for seated bystanders. The 20 preview walks passed with a keyboard and with 3D disabled.
+- Checked an opening, map and adventure per game at both sizes. Checked all four milling illustrations at both sizes, including reduced motion and the enlarged pictures in Angus’s story. Compared story passages, original quests, tasks, storage key names and embedded recordings against 21c1e6e. They matched.
+- Software rendering and simulated screens do not establish performance on school devices. Check read-aloud voices, screen readers, actual Chromebooks, phones and Google Sites embeds in the classroom.
 
 ### Explore nearby checks
 
