@@ -84,7 +84,7 @@ The Milling Table review also covers the redrawn cover, Angus’s passages 215 a
 
 [Compare the 19 opening pictures](opening-art.html) · [Checks](#opening-illustration-checks)
 
-The artwork reviews below compare the first picture of each storyline with the [published conversation release](https://github.com/NSEducation/storygames/tree/35708cd). Choose a name, switch between **Before**, **Compare** and **After**, or select **Open story** to try the picture labels in the game. Each review identifies the people shown and gives questions for community readers. The reviews track publication separately for each game.
+The [gallery and checks](https://github.com/NSEducation/storygames/pull/79) went live with the five game updates on 19 December. The gallery compares the first picture of each storyline with the [conversation release](https://github.com/NSEducation/storygames/tree/35708cd). Choose a name, switch between **Before**, **Compare** and **After**, or select **Open story** to try the picture labels in the game. Each review identifies the people shown and gives questions for community readers.
 
 | Game and review | Pictures | Original labels kept | Labels added | Details to check with readers |
 | --- | ---: | ---: | ---: | --- |
@@ -164,7 +164,8 @@ The links below point to the GitHub changes behind this baseline. Use the [commi
 | Dec 19 | [My Journey](#my-journey) for the 19 storylines. [Browser checks and game reviews](#my-journey-checks). |
 | Dec 19 | Published [Explore nearby](#explore-nearby) with 39 places to enter and 21 animal crossings. [Preview and checks](https://github.com/NSEducation/storygames/pull/67). |
 | Dec 19 | Published [99 conversations](#conversations-on-the-walk) across the 39 walks, along with the revised milling pictures. |
-| Dec 19 | Submitted [19 opening illustrations](#opening-illustrations) for review. |
+| Dec 19 | Published [19 opening illustrations](#opening-illustrations) and the [comparison gallery](https://nseducation.github.io/storygames/docs/opening-art.html). |
+| Dec 19 | Updated the [publishing instructions](../AGENTS.md#preview-and-publishing) to include publication and live checks in each requested update unless Mark asks to hold it. |
 
 The game names below open the source files. Only the last three columns represent merged releases.
 
@@ -217,6 +218,7 @@ A modern field recording illustrates a sound. Its use does not establish the his
 
 ### Opening illustration checks
 
+- Verified the [19 December deployment](https://github.com/NSEducation/storygames/actions/runs/50484024495) against the tested files. The five game pages, gallery and all 38 comparison images matched byte for byte.
 - Run `python3 review-tests/opening_art.py` with Chromium and Python Playwright. The check compares each picture with the embedded game page at [35708cd](https://github.com/NSEducation/storygames/tree/35708cd). It blocks external requests, including class services.
 - All 19 openings passed at 1366 × 768 with a mouse and 390 × 844 with simulated touch and reduced motion. Checked picture descriptions, original labels, one object per picture, label dismissal, enlarged views, zoom, Escape and restored keyboard focus. Moved two birds clear of Kirsty and Angus and enlarged the touch area on the pithead.
 - In each game, checked one map and one adventure at both sizes. No browser errors appeared. Verified all 19 pairs of gallery pictures and the comparison controls at widths of 1366, 390 and 320 pixels.
