@@ -1,10 +1,10 @@
-"""Check all eight walks per character in Chromium, offline.
+"""Check every character's walks in Chromium, offline.
 
 Run with no arguments for the full desktop set, or try
 python3 review-tests/five_walks.py --game milling-table --phone
 Phone mode checks the mobile layout with DOM clicks. Use --full-size for the
 original supersampled WebGL buffer instead of the faster 160 × 90 render.
-For a quicker pass, --since dcbb1e0 checks every text fallback and runs the
+For a quicker pass, --since cbec9e4 checks every text fallback and runs the
 3D checks on just the newly added walks, plus a held-key crossing.
 """
 from argparse import ArgumentParser
@@ -16,12 +16,12 @@ from time import monotonic
 from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
+from walk_routes import QUESTS_PER_CHARACTER, QUESTS_PER_GAME, table
 
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-GAMES = ('words-we-carry', 'day-the-soldiers-came', 'milling-table',
-         'what-the-box-remembers', 'world-war-one')
+GAMES = tuple(QUESTS_PER_GAME)
 ORIGIN = 'https://walks.test/'
 
 
@@ -75,13 +75,13 @@ def offline_page(browser, game, phone, errors, text, full_size):
     return page
 
 
-INVENTORY = """()=>{
+INVENTORY = """expected=>{
   const all={...PERSPECTIVE_QUESTS,...STORY_WALKS}, ids=Object.keys(all);
   if(ids.length!==Object.keys(PERSPECTIVE_QUESTS).length+Object.keys(STORY_WALKS).length)
     throw Error('Two walks share a passage');
   for(const [key,hero] of Object.entries(HEROES)) {
     const pages=ids.filter(id=>heroOf(id)===hero);
-    if(pages.length!==8)throw Error(key+' expected eight walks, got '+pages);
+    if(pages.length!==expected)throw Error(key+' expected '+expected+' walks, got '+pages);
   }
   const added=ids.find(id=>WALK_LANDSCAPES[all[id].setting]?.land);
   if(!added)throw Error('No new walk available for held-key test');
@@ -238,7 +238,6 @@ def held_key(page, passage):
 
 def previous_walks(game, revision):
     """Read the two quest tables from an earlier local checkout revision."""
-    from walk_routes import table
     page = subprocess.check_output(
         ['git', 'show', '--end-of-options', f'{revision}:{game}/index.html'],
         cwd=ROOT, encoding='utf-8')
@@ -264,7 +263,7 @@ def main():
             previous = previous_walks(game, args.since) if args.since else set()
             for text in ((False,) if args.entry_only else (True, False)):
                 page = offline_page(browser, game, args.phone, errors, text, args.full_size)
-                walks = page.evaluate(INVENTORY)
+                walks = page.evaluate(INVENTORY, QUESTS_PER_CHARACTER)
                 mode = 'text' if text else '3D'
                 print(game, mode, flush=True)
                 missing = previous.difference(walks['ids'])
@@ -295,8 +294,9 @@ def main():
         browser.close()
     if args.entry_only:
         return
-    if not args.game and text_total != 152:
-        raise RuntimeError(f'Expected 152 text views, got {text_total}')
+    expected = sum(QUESTS_PER_GAME[g] for g in args.game or GAMES)
+    if text_total != expected:
+        raise RuntimeError(f'Expected {expected} text views, got {text_total}')
     if not total or (not args.since and total != text_total):
         raise RuntimeError(f'Unexpected 3D coverage: {total} walks for {text_total} text views')
     print('Phone' if args.phone else 'Desktop', total, '3D walks,', nearby, 'detours,', text_total, 'text views passed')

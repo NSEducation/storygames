@@ -8,6 +8,7 @@ from threading import Thread
 
 from playwright.sync_api import sync_playwright
 from quest_tasks import ROOT, Quiet
+from walk_routes import QUESTS_PER_GAME, TOTAL_QUESTS
 
 
 def visit(page, scene, touch, pictures):
@@ -140,7 +141,7 @@ def main():
     parser.add_argument('--touch', action='store_true')
     parser.add_argument('--preview', action='store_true')
     parser.add_argument('--pictures', type=Path)
-    parser.add_argument('--game', action='append')
+    parser.add_argument('--game', action='append', choices=QUESTS_PER_GAME)
     args = parser.parse_args()
     if args.pictures:
         args.pictures.mkdir(exist_ok=True, parents=True)
@@ -172,9 +173,10 @@ def main():
                 assert not errors, errors
         else:
             total = 0
-            for slug in args.game or ['milling-table', 'words-we-carry', 'day-the-soldiers-came', 'world-war-one', 'what-the-box-remembers']:
+            for slug in args.game or QUESTS_PER_GAME:
                 page.goto(origin + slug + '/')
                 scenes = page.evaluate('Object.entries({...STORY_WALKS,...PERSPECTIVE_QUESTS}).map(([id,q])=>[id,q.setting])')
+                assert len(scenes) == QUESTS_PER_GAME[slug], (slug, len(scenes))
                 for passage, scene in scenes:
                     print('Opening', scene, flush=True)
                     page.evaluate('id=>go(id,false)', passage)
@@ -185,7 +187,7 @@ def main():
                     assert before == page.evaluate('JSON.stringify([current,trail])')
                     assert not errors, errors
                     total += 1
-            assert args.game or total == 152
+            assert args.game or total == TOTAL_QUESTS, total
         browser.close()
         server.shutdown()
 

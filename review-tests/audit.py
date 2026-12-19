@@ -18,6 +18,8 @@ from pathlib import Path
 import re
 import subprocess
 
+from walk_routes import QUESTS_PER_CHARACTER, QUESTS_PER_GAME
+
 ROOT = Path(__file__).resolve().parents[1]
 CREDIT = ('original_title', 'creator', 'source_url', 'license', 'license_url',
           'attribution', 'web_changes', 'category')
@@ -132,13 +134,31 @@ def stories(library, base):
         stills = table(text, 'const stillviews')
         settings = {q['setting'] for q in [*quests.values(), *walks.values()]}
         check(not set(quests).intersection(walks) and set(walks) <= story.keys(), f'{game}: invalid walk placement')
-        check(len(settings) == len(quests)+len(walks) and set(stills)==settings and
-              all(src.startswith('data:image/webp;base64,') for src in stills.values()), f'{game}: missing 3D art')
-        check(len(walks) + len(quests) == 8 * len(book['characters']) and
-              all(len(c['scenes']) + sum(int(q['from']) in c['scenes'] for q in walks.values()) == 8
-                  for c in book['characters']),
-              f'{game}: expected eight quests per storyline')
+        check(len(settings) == len(quests) + len(walks) == len(set(stills.values())) and set(stills) == settings
+              and all(src.startswith('data:image/webp;base64,') for src in stills.values()),
+              f'{game}: missing or duplicate 3D art')
+        check(len(walks) + len(quests) == QUESTS_PER_GAME[game], f'{game}: unexpected quest total')
+        for page, walk in walks.items():
+            check(walk['from'] in quests and not (story[page].get('end') or story[page].get('death')),
+                  f'{game}/{page}: invalid walk source or ending passage')
+        for role in book['characters']:
+            count = len(role['scenes']) + sum(int(q['from']) in role['scenes'] for q in walks.values())
+            check(count == QUESTS_PER_CHARACTER,
+                  f"{game}/{role['key']}: expected {QUESTS_PER_CHARACTER} quests, got {count}")
         check(all(len(q['walk']['stops'])==len(q['clues'])==3 for q in walks.values()), f'{game}: missing objects')
+        tasks = table(text, 'const FIELD_TASKS')
+        people = table(text, 'const WALK_PEOPLE')
+        check(settings == tasks.keys() == people.keys(), f'{game}: check tasks and conversations')
+        for setting, task in tasks.items():
+            check(len(task['targets']) == 3 and len(task['pair']) == len(set(task['pair'])) == 2
+                  and set(task['pair']) <= {0, 1, 2}, f'{game}/{setting}: invalid task targets')
+            group = people[setting]
+            check(group['main'] and group['side'], f'{game}/{setting}: missing speaker')
+            for speaker in [*group['main'], group['side']]:
+                turns = speaker['turns']
+                check(all(len(turn) == 4 and all(line.strip() for line in turn) for turn in turns)
+                      and len({turn[0] for turn in turns}) >= 2,
+                      f'{game}/{setting}: missing conversation choices or replies')
         check('hp-adv' not in text and 'quest-preview/' not in text, f'{game}: standalone launcher')
         scenes = table(text, 'const SCENE_RECORDINGS')
         birds = table(text, 'const BIRD_RECORDINGS')

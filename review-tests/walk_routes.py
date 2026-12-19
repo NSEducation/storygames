@@ -15,6 +15,27 @@ from pathlib import Path
 import re
 
 
+# Keep the release target independent of the game data under test.
+QUESTS_PER_CHARACTER = 11
+QUESTS_PER_GAME = {
+    'words-we-carry': 5 * QUESTS_PER_CHARACTER,
+    'day-the-soldiers-came': 4 * QUESTS_PER_CHARACTER,
+    'milling-table': 3 * QUESTS_PER_CHARACTER,
+    'what-the-box-remembers': 3 * QUESTS_PER_CHARACTER,
+    'world-war-one': 4 * QUESTS_PER_CHARACTER,
+}
+TOTAL_QUESTS = sum(QUESTS_PER_GAME.values())
+
+# These story paths split before rejoining. All offers must still appear on
+# complete routes, even when one playthrough cannot include every branch.
+BRANCH_GAPS = {
+    ('day-the-soldiers-came', 'anne'): 1,
+    ('day-the-soldiers-came', 'qalipu'): 1,
+    ('day-the-soldiers-came', 'emile'): 1,
+    ('milling-table', 'mary'): 2,
+}
+
+
 def table(text, name):
     match = re.search(r'^const ' + name + r'\s*=\s*', text, re.M)
     return json.JSONDecoder().raw_decode(text, match.end())[0]
@@ -66,6 +87,7 @@ def search(story, start, offers, automatic, saves, doors, generous):
 def review(root):
     records = []
     books = table((root / 'teachers/index.html').read_text(), 'books')
+    assert {b['slug'] for b in books} == QUESTS_PER_GAME.keys()
     for book in books:
         slug = book['slug']
         text = (root / slug / 'index.html').read_text()
@@ -87,6 +109,7 @@ def review(root):
             doors[i] = (to, re.findall(r'\d+', test[1]) if test else [])
         assert len(doors) == block.count(' to: ')
         offers = set(walks) | set(quests)
+        assert len(offers) == QUESTS_PER_GAME[slug], (slug, len(offers))
         for role in book['characters']:
             key = role['key']
             expected = set(map(str, role['scenes']))
@@ -95,12 +118,15 @@ def review(root):
             ordinary = search(*args, False)
             upper = search(*args, True)
             assert set(ordinary['routes']) == expected == set(upper['routes']), (slug, key, expected, ordinary['routes'].keys())
-            assert len(expected) == 8, (slug, key, expected)
-            assert set().union(*(set(t['quests']) for t in ordinary['endings'])) == expected
+            assert len(expected) == QUESTS_PER_CHARACTER, (slug, key, expected)
+            complete = set().union(*(set(t['quests']) for t in ordinary['endings']))
+            assert complete == expected, (slug, key, expected - complete)
+            maximum = QUESTS_PER_CHARACTER - BRANCH_GAPS.get((slug, key), 0)
+            assert ordinary['maximum'] == maximum, (slug, key, ordinary['maximum'], maximum)
             # Sam can leave early through the vocabulary door at 9 after learning welalin.
-            bounds = (upper["minimum"], upper["maximum"])
-            expected_bounds = (1, 8) if (slug, key) == ("what-the-box-remembers", "sam") else (ordinary["minimum"], ordinary["maximum"])
-            assert bounds == expected_bounds, (slug, key, bounds)
+            minimum = 1 if (slug, key) == ('what-the-box-remembers', 'sam') else ordinary['minimum']
+            bounds = (upper['minimum'], upper['maximum'])
+            assert bounds == (minimum, maximum), (slug, key, bounds)
             records.append(dict(game=slug, character=key, start=starts[key],
                                 expanded_bounds=[upper['minimum'], upper['maximum']], **ordinary))
     assert len(records) == 19
