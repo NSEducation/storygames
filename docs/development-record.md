@@ -69,6 +69,16 @@ In *The Day the Soldiers Came* and the quest preview, Émile, Papa and the fishe
 
 Use **Pause motion** to hold the view. Reduced motion lets students switch directly between the two positions of each tool. The walk stops drawing idle frames behind conversations, the field book and the measuring activity, and when the scene is out of sight. The [motion checks](../review-tests/pubnico_motion.py) exercise these controls with keyboard and touch. Check the handling of the gear, both boats, the lamp and all three characters with local reviewers. Performance on a school Chromebook still needs a device test.
 
+### Mémère’s fishing net, passage 703
+
+[Review #129](https://github.com/NSEducation/storygames/pull/129) · [By the water](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=703) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=703) · [Compare views](graphics-review.md#west-pubnico)
+
+In *The Day the Soldiers Came*, start Émile’s story and choose **Sit with Mémère**. The illustration in 703 and the alternate branch in 890 keeps all six details. **Look closer** adds a schooner, net, wooden needle and barrel. The quest invitation, gallery and fallback use a new view of the yard.
+
+The shared link opens the optional walk at the water without starting or resuming a story. In the story the walk opens with Émile in the yard. Five views let students watch Mémère at work, ask a question, pull the twine, trace a strand and examine the snowshoes. Returning to the walk restores Émile’s position. The house opens into a kitchen with Odile, morning light, bread and a steaming kettle. The other path leads to a lamp-lit shed. The yard shares the earlier walk’s harbour rendering and schooner. The first-person crossing in Lantern Reach uses its own renderer.
+
+The [yard checks](../review-tests/pubnico_yard.py) cover movement, both graphics settings, pause, reduced motion, questions, follow-ups and a saved branch. Rendered at 1366 × 768 and 390 × 844 in Chromium. The story checks covered the map, artwork, both rooms, field book, text fallback and the adventure prototype. The page audit against ea247af found the same story tables and save keys. Physical Chromebook performance and community review remain open. The two settings, clothing and faces are imagined. Review the wooden needle, mesh, snowshoe lacing and household details before using them as historical evidence. The 207 other quests beyond 701 and 703 still need individual review against the harbour.
+
 ### Character builds across five games
 
 [#124](https://github.com/NSEducation/storygames/pull/124) · [#125](https://github.com/NSEducation/storygames/pull/125) · [#126](https://github.com/NSEducation/storygames/pull/126) · [#127](https://github.com/NSEducation/storygames/pull/127) · [#128](https://github.com/NSEducation/storygames/pull/128) · [Before and after in the five games](cast-review.md)
