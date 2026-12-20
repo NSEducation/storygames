@@ -25,6 +25,16 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Émile at the parish meeting, the wharf and Halifax
+
+**20 December 2026** · [#168](https://github.com/NSEducation/storygames/pull/168) · [Visual comparisons and outstanding work](graphics-review.md#émile-in-west-pubnico-and-halifax--20-december-2026)
+
+In 704 the old fisherman opens his hand and his neighbour leans in. The officer turns to address both sides of the aisle. Their new face colours and Basile’s share the existing texture slot with the local cast. The models stay three-dimensional, including the seated hands and the fisherman’s blink. Motion stops when the student pauses or asks for reduced motion. The close-up reuses the soft background until the view changes. The still invitation and gallery now show the same hall.
+
+Émile’s adventure prototype draws the wharf at four times the old width and height while keeping the walking grid and hotspots. The light, reflections and dory respond to the scene. The village lights come on in 783. A tap on Papa now leaves the choice list open.
+
+Four story passages no longer share a single picture. The Camp Hill corridor and steps, the Starr factory and rebuilding in Richmond show different points in Émile’s story. Blinks, smoke, snow and light follow the motion setting. In the enlarged viewer the selected label stays in view even when a longer description appears.
+
 ### A Little History at the parish hall
 
 **20 December 2026** · [#167](https://github.com/NSEducation/storygames/pull/167) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/hall-history.jpg)
