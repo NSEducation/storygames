@@ -23,6 +23,18 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 Each character has eleven optional quests across their story branches. Most have ten object walks and one perspective quest. Angus has nine object walks and two perspective quests. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
 
+## Carrying objects between quests
+
+Choose the hand and tap an object or person. A find appears in one of nine slots above the tools. In a later walk, pick an item and tap where you want to use it. A checkmark records a solution in that scene. Tap the item again to put it away. Hint suggests a problem if you have a suitable object. Use More to choose a named target, press 1–3 in the scene or choose a clue in text view. Extra pages appear for more than nine items.
+
+The same belongings appear below the story picture. Select one there to read about it. Search, riddles, secret passages and gifts still work. Continuing a character restores their items and solutions, including first-page finds. Undo retains finds as before. Starting again clears them. The original story can still spend a protective item. Optional puzzles never spend one. Each branch has its own opportunities, and some objects arrive after the last walk.
+
+| Game | Hand pickups | Later quests | Solutions | Try this path | Review |
+| --- | ---: | ---: | ---: | --- | --- |
+| [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=emile) | 12 | 40 | 90 | At the wharf (701) use the hand on Papa or search the story. Take the rope to the crowded bench in the parish hall (704). | [#170](https://github.com/NSEducation/storygames/pull/170) · [Phone](review-pictures/inventory/day-the-soldiers-came-390.webp) · [Laptop](review-pictures/inventory/day-the-soldiers-came-1366.webp) |
+
+[Inventory checks](../review-tests/inventory.py) exercise both the toolbar and text view, correct and incorrect targets, extra pages and saved items. The tests supply the items for each solution and use a camera substitute. We separately checked actual rendered examples at 390 × 844 and 1366 × 768, opening scenes, maps and adventure prototypes. The class save was tested locally without submitting student data. The new objects and interactions are illustrative. Period and community review, testing on classroom hardware and the live class sign-in remain open.
+
 ## Graphics in the 209 quests
 
 ### Émile at the parish meeting, the wharf and Halifax
