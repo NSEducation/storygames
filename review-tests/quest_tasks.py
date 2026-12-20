@@ -69,8 +69,14 @@ def exercise(p, passage, task, touch, pictures):
         hit('.fq-hint')
     else:
         locate('.pq-stage').press('h')
-    assert locate('.fq-advice p').inner_text().strip()
-    hit('.fq-dismiss')
+    if hall:
+        assert locate('.fq-goal .fq-task-hint').is_visible()
+        assert not locate('.fq-line').is_visible()
+        hit('.fq-verb-walk')
+        assert locate('.fq-line').is_visible()
+    else:
+        assert locate('.fq-advice p').inner_text().strip()
+        hit('.fq-dismiss')
     if classic:
         hit('.fq-settings')
     if touch:
@@ -191,8 +197,10 @@ def text_tasks(browser, origin, books):
             hit('.fq-hint');
             hit('.fq-hint');
             hit('.fq-hint');
-            if(!get('.fq-advice p').textContent.includes(task.use))throw Error(id+' hint');
-            hit('.fq-dismiss');
+            const hall=q.setting==='fishingWalk704';
+            const hint=get(hall?'.fq-task-hint':'.fq-advice p');
+            if(!hint.offsetWidth||!hint.textContent.includes(task.use))throw Error(id+' hint');
+            hit(hall?'.fq-hint':'.fq-dismiss');
             const classic=!!document.querySelector('.pq-card.fq-classic');
             const leave=classic?'.fq-return':'.pq-body > .secondary';
             if(classic){
