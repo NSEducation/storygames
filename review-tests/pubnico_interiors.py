@@ -92,7 +92,11 @@ def check(browser, width, pictures):
                 else:
                     stage.press('Escape')
                 assert not find('.fq-widen').is_visible()
-                assert find('.pq-beacon:visible').count() == 3
+                if slug == PREVIEW:
+                    assert find('.pq-beacon:visible').count() == 3
+                else:
+                    assert not stage.locator('.pq-beacon,.pq-marker,.fq-way,.fq-exit,.fq-bubble,.fq-pennant').count()
+                    assert find('.fq-passage').inner_text() == 'Back to yard'
                 if slug == GAME:
                     assert find('.fq-progress').text_content() == '0/3'
                     assert page.evaluate('current===null && trail.length===0')

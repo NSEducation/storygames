@@ -83,7 +83,7 @@ Use **Pause motion** to hold the view. Reduced motion lets students switch direc
 
 [Try the controls](../day-the-soldiers-came/?graphics=high&view=yard#quest=703) · [School Chromebook](../day-the-soldiers-came/?graphics=school&view=yard#quest=703) · [Review #131](https://github.com/NSEducation/storygames/pull/131)
 
-Only passage **703** in *The Day the Soldiers Came* uses the adventure toolbar. In the story, choose **Sit with Mémère** and open the optional quest. Choose **Walk** to move, **Look** to see a person or object up close, **Hand** to do an action and **Talk** to ask questions. **Hint** highlights what to try next. **More** has alternative destinations, camera views and the map. The upper right menu has the graphics, motion and text settings.
+Only passage **703** in *The Day the Soldiers Came* uses the adventure toolbar. In the story, choose **Sit with Mémère** and open the optional quest. Choose **Walk** to move, **Look** to see a person or object up close, **Hand** to do an action and **Talk** to ask questions. **Hint** gives a written clue on request. **More** has alternative destinations, camera views and the map. The upper right menu has the graphics, motion and text settings.
 
 The yard, kitchen and waterside shed share this one toolbar. The quest field book is gone here. Tasks, the family story note, conversations and the saved journey still work. The direct link leaves a saved story alone. **Story** on that link opens Émile’s story selection. From the story it closes the walk and returns focus to the launch button.
 
@@ -91,9 +91,17 @@ Chromium checks covered phone touch at 390 × 844 and keyboard at 1366 × 768. T
 
 [Review #132](https://github.com/NSEducation/storygames/pull/132) keeps the same pilot and matches the story page’s colours. The selected tool stays on the pointer over objects, people and the passing cat. **Hand** acts immediately and shows the result just below the controls. Conversations use the speaker’s name. The smaller **Suggest** control keeps a 44-pixel touch target.
 
-Choose **Talk** and **Wharf cat**, or use **More** and **Find the cat** for a close-up. Try **Hand** to scratch its ears. The cat’s jokes are a fictional aside. They add no clues or saved answers. The story, historical dialogue and pictures of people are unchanged.
+Choose **Talk** and tap the cat, or use **More** and **Find the cat** for a close-up. Try **Hand** to scratch its ears. The cat’s jokes are a fictional aside. They add no clues or saved answers. The story, historical dialogue and pictures of people are unchanged.
 
 A tap on the net originally scrolled a short phone page by 413 pixels. Retesting at 390 × 660 and 1366 × 768 confirmed that the stage stayed put when using Hand from both the direct link and the story. The room checks included the kitchen stove and table and the shed’s net and barrel. [Compare the pictures](graphics-review.md#west-pubnico). Student feedback and a check on a school device are still outstanding.
+
+[Review #134](https://github.com/NSEducation/storygames/pull/134) · [Compare the yard and dialogue](graphics-review.md#west-pubnico)
+
+The 703 trial now leaves the yard, kitchen and shed free of floating hands, numbers, arrows and speech bubbles. Students can use the picture directly. The pointer keeps the chosen action. **More** still lists people and places, and **Back to yard** sits below the scene in both rooms. The 701 shed keeps its existing interface.
+
+**Talk** selects the tool. Tap Mémère, Odile or the wharf cat and pick a question. The small portrait and choices follow Émile’s original adventure. Each reply appears on its own. Tap the reply or press Enter to see the next choices. **Goodbye** returns to the game. The speaker reads the current screen aloud. The student’s question no longer repeats above the reply.
+
+Checked the 3D rooms, direct taps, both conversation branches, both graphics settings, the text fallback, saved progress, the story opening, map and Anne’s adventure. A touch that opens a conversation can no longer choose an answer in the same gesture. The story tables and save keys match #133. The other quests still await feedback on this trial.
 
 ### Mémère’s fishing net, passage 703
 

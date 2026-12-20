@@ -15,13 +15,27 @@ def visit(page, scene, touch, pictures):
     find = page.locator
     stage = find('.pq-stage')
     stage.wait_for()
-    assert find('.fq-way').is_visible(), scene
-    assert find('.pq-beacon:visible').count() == 3
+    yard = scene == 'pubnicoYard'
+
+    def more(selector):
+        find('.fq-explore-menu').tap()
+        find(selector).tap()
+
+    def check_markers():
+        if yard:
+            assert not stage.locator(':is(.pq-beacon,.pq-marker,.fq-way,.fq-exit,.fq-bubble):visible').count()
+        else:
+            assert find('.fq-way').is_visible(), scene
+            assert find('.pq-beacon:visible').count() == 3
+
+    check_markers()
     start = find('.pq-count').text_content()
     label = find('.pq-location').inner_text()
     if pictures:
         find('.fq-game').screenshot(path=pictures / (scene + '.png'))
-    if touch:
+    if touch and yard:
+        more('.fq-passage')
+    elif touch:
         find('.fq-way').tap()
     else:
         stage.press('4')
@@ -32,7 +46,11 @@ def visit(page, scene, touch, pictures):
     if pictures:
         find('.fq-game').screenshot(path=pictures / (scene + '-nearby.png'))
     for i in range(2):
-        if touch:
+        if yard:
+            check_markers()
+        if touch and yard:
+            more(f'.pq-targets button[data-stop="{i}"]')
+        elif touch:
             find('.pq-beacon').nth(i).tap()
         else:
             stage.press(str(i + 1))
@@ -47,17 +65,21 @@ def visit(page, scene, touch, pictures):
             find('.fq-widen').tap()
         else:
             stage.press('Escape')
+    if yard:
+        assert find('.fq-passage').inner_text() == 'Back to yard'
     if touch:
         find('.fq-passage').tap()
     else:
         stage.press('3')
-    find('.fq-way').wait_for()
+    find('.pq-stage[data-place=quest]').wait_for()
+    check_markers()
     assert find('.pq-count').text_content() == start
     assert find('.pq-location').inner_text() == label
     assert find('.pq-near').get_attribute('data-stop') == '3'
     stage.press('1')
     find('.pq-detail').wait_for()
-    assert find('.pq-detail').inner_text().startswith(find('.pq-beacon').first.get_attribute('title'))
+    clue = page.evaluate('STORY_WALKS[703].clues[0][0]') if yard else find('.pq-beacon').first.get_attribute('title')
+    assert find('.pq-detail').inner_text().startswith(clue)
     print('OK', scene, flush=True)
 
 
@@ -83,23 +105,30 @@ def check_crossing(browser, origin):
     find('.pq-launch').tap()
     page.wait_for_function('new Set(crossingPositions).size>3')
     page.emulate_media(reduced_motion='reduce')
-    page.wait_for_timeout(600)
+    find('.fq-pause[hidden]').wait_for(state='attached')
     count = page.evaluate('crossingPositions.length')
     page.wait_for_timeout(600)
-    assert page.evaluate('crossingPositions.length') == count
+    # A late texture load may redraw the stationary cat.
+    assert page.evaluate('n=>new Set(crossingPositions.slice(n-1)).size===1', count)
     stage.press('4')
     inside = find('.pq-stage[data-place=kitchen]')
     inside.wait_for()
-    stage.press('ArrowRight')
-    assert float(stage.get_attribute('data-x')) > 0
+    page.keyboard.down('ArrowRight')
+    try:
+        page.wait_for_function("Number(document.querySelector('.pq-stage').dataset.x)>0")
+    finally:
+        page.keyboard.up('ArrowRight')
     stage.press('1')
     find('.fq-widen').wait_for()
     stage.press('Escape')
     stage.press('e')
     find('.fq-widen').wait_for()
     find('.fq-widen').tap()
-    find('.fq-book').tap()
-    find('.fq-revisit').first.tap()
+    assert not find('.fq-book').count()
+    stage.press('3')
+    find('.pq-stage[data-place=quest]').wait_for()
+    find('.fq-explore-menu').tap()
+    find('.pq-targets button').first.tap()
     find('.pq-detail').wait_for()
     assert stage.get_attribute('data-place') == 'quest'
     source, recipient = page.evaluate('FIELD_TASKS.pubnicoYard.pair')
@@ -118,6 +147,8 @@ def check_crossing(browser, origin):
             find('.fq-item').tap()
             assert find('.fq-item').get_attribute('aria-pressed') == 'true'
         elif i == recipient:
+            find('.fq-explore-menu').tap()
+            find('.fq-navigation > summary').tap()
             find('.pq-home').tap()
             assert stage.get_attribute('data-place') == 'quest'
     page.evaluate("""document.querySelector('.pq-world').getContext('webgl')
@@ -126,7 +157,7 @@ def check_crossing(browser, origin):
     assert find('.fq-reading').is_visible()
     assert 'Pubnico' in find('.pq-location').inner_text()
     assert find('.fq-finish').is_visible()
-    find('.pq-body > .secondary').tap()
+    find('.fq-return').tap()
     find('#myJourney').tap()
     find('.jr-menu button:has-text("Field book")').tap()
     assert find('.jr-note').count() == find('.jr-record').count() == 3
@@ -187,7 +218,7 @@ def main():
                     if page.locator('.dory-walk').count():
                         page.locator('.dory-walk').press('Enter')
                     visit(page, scene, args.touch, args.pictures)
-                    page.locator('.pq-body > .secondary').press('Enter')
+                    page.locator('.fq-return' if scene == 'pubnicoYard' else '.pq-body > .secondary').press('Enter')
                     assert before == page.evaluate('JSON.stringify([current,trail])')
                     assert not errors, errors
                     total += 1

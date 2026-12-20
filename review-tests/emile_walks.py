@@ -152,7 +152,8 @@ def run(browser, args, slug):
                 quality.select_option(mode)
                 assert previous == stage.evaluate('s=>[s.dataset.x,s.dataset.z]')
             assert page.evaluate('pqSchool()') == (mode == 'school')
-            assert canvas.is_visible() and find('.pq-beacon:visible').count() == 3
+            assert canvas.is_visible()
+            assert find('.pq-beacon:visible').count() == (0 if passage == '703' else 3)
             assert not find('.pq-body .pq-vista').is_visible()
             assert not errors, errors
             page.wait_for_function("() => document.querySelector('.pq-world').face")

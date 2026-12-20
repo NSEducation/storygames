@@ -62,11 +62,31 @@ def check(browser, root, width, mode):
         else:
             button.press('Enter')
 
-    def pin(number):
+    def clear_scene():
+        assert not stage.locator('.pq-beacon,.pq-marker,.fq-way,.fq-exit,.fq-bubble,.fq-pennant,.fq-route').count()
+        assert not find('.fq-pins').count()
+
+    def point(x, y):
+        stage.evaluate("s=>s.scrollIntoView({block:'center',behavior:'instant'})")
+        box = canvas.bounding_box()
+        (page.touchscreen.tap if phone else page.mouse.click)(
+            box['x'] + x * box['width'], box['y'] + y * box['height'])
+
+    def target(number):
+        clear_scene()
         if phone:
-            find('.pq-beacon').nth(number-1).tap()
+            point(*[(.215, .535), (.485, .52), (.695, .36)][number-1])
         else:
             stage.press(str(number))
+
+    def reply(text):
+        assert text in find('.fq-said').inner_text()
+        assert not find('.fq-questions').is_visible()
+        assert not find('.fq-asked').count()
+        assert not find('.fq-bye').is_visible()
+        press('.fq-continue')
+        assert find('.fq-bye').is_visible()
+        assert not find('.fq-said').is_visible()
 
     def moving():
         stage.evaluate("s=>s.scrollIntoView({block:'center',behavior:'instant'})")
@@ -134,9 +154,9 @@ def check(browser, root, width, mode):
         assert find('.fq-chat[open] h3').inner_text() == 'Mémère'
         frozen()
         press('.fq-questions button:first-child')
-        assert 'wooden needle' in find('.fq-said').inner_text()
+        reply('wooden needle')
         press('.fq-questions button[data-follow]')
-        assert 'practise' in find('.fq-said').inner_text()
+        reply('practise')
         press('.fq-bye')
         moving()
         page.emulate_media(reduced_motion='reduce')
@@ -151,15 +171,19 @@ def check(browser, root, width, mode):
         press('.fq-view-shoes')
         assert find('.fq-view-shoes').get_attribute('aria-pressed') == 'true'
         press('.fq-watch')
-        assert stage.evaluate(POS) == start and find('.pq-beacon:visible').count() == 3
+        assert stage.evaluate(POS) == start
+        clear_scene()
+        for _ in range(3):
+            press('.fq-hint')
+            hint = find('.fq-advice').inner_text().lower()
+            assert 'marker' not in hint and 'highlighted hand' not in hint
+            clear_scene()
+        press('.fq-dismiss')
         for action in ('walk', 'look', 'use', 'talk'):
             assert find('.fq-main-actions [data-v=' + action + ']:visible').count() == 1, action
-        # Hit the mesh beside the left post, well away from the marker.
+        # Hit the mesh beside the left post, away from the centre.
         press('.fq-verb-look')
-        stage.evaluate("s=>s.scrollIntoView({block:'center',behavior:'instant'})")
-        box = canvas.bounding_box()
-        point = (box['x'] + .215 * box['width'], box['y'] + .535 * box['height'])
-        (page.touchscreen.tap if phone else page.mouse.click)(*point)
+        point(.215, .535)
         find('.fq-view-net[aria-pressed=true]').wait_for(state='attached')
         assert find('.fq-progress').text_content() == '0/3'
         press('.fq-watch')
@@ -176,14 +200,18 @@ def check(browser, root, width, mode):
         press('.fq-verb-look')
         eye = canvas.evaluate('c=>getComputedStyle(c).cursor')
         assert 'data:image/svg+xml' in eye and '16 16' in eye
-        assert find('.pq-beacon').first.evaluate('b=>getComputedStyle(b).cursor') == eye
-        pin(2)
+        clear_scene()
+        target(2)
         find('.fq-view-face[aria-pressed=true]').wait_for(state='attached')
         press('.fq-watch')
         press('.fq-talk-menu')
-        press('.fq-people button:first-of-type')
+        assert not find('.fq-people').is_visible()
+        point(.485, .52)
+        find('.fq-chat[open]').wait_for()
         assert find('.fq-chat[open] h3').inner_text() == 'Mémère'
         assert not find('.fq-chat-label').count()
+        assert find('.fq-questions button:visible').count() == 2
+        assert find('.fq-bye').inner_text() == 'Goodbye'
         press('.fq-bye')
         assert find('.fq-progress').text_content() == '0/3'
 
@@ -200,18 +228,20 @@ def check(browser, root, width, mode):
         press('.fq-chat .sg-suggest')
         press('#sgFeedback .sg-cancel')
         press('.fq-questions button:first-child')
-        assert 'delicious' in find('.fq-said').inner_text()
+        reply('delicious')
         press('.fq-questions button[data-follow]')
-        assert 'gull' in find('.fq-said').inner_text()
+        reply('gull')
         press('.fq-bye')
         press('.fq-verb-walk')
         press('.fq-talk-menu')
-        press('.fq-cat')
+        # The same tap that opens the chat must never select a question.
+        point(.34, .80)
+        assert find('.fq-questions button:visible').count() == 2
         assert find('.fq-chat[open] h3').inner_text() == 'The wharf cat'
         press('.fq-questions button:last-child')
-        assert 'tying knots' in find('.fq-said').inner_text()
+        reply('tying knots')
         press('.fq-questions button[data-follow]')
-        assert 'two of you' in find('.fq-said').inner_text()
+        reply('two of you')
         press('.fq-bye')
         press('.fq-verb-walk')
         assert find('.fq-progress').text_content() == '0/3'
@@ -220,7 +250,7 @@ def check(browser, root, width, mode):
         press('.fq-verb-use')
         stage.evaluate("s=>s.scrollIntoView({block:'center',behavior:'instant'})")
         before = page.evaluate('scrollY')
-        pin(1)
+        target(1)
         find('.fq-view-net[aria-pressed=true]').wait_for(state='attached')
         assert 'wooden needle' in find('.fq-response').inner_text()
         assert 'wooden needle' in find('.fq-line').inner_text()
@@ -232,13 +262,13 @@ def check(browser, root, width, mode):
 
         # Apply the family story note to the snowshoes using the same hand.
         press('.fq-verb-use')
-        pin(2)
+        target(2)
         find('.fq-view-face[aria-pressed=true]').wait_for(state='attached')
         press('.fq-watch')
         assert find('.fq-progress').text_content() == '2/3'
         press('.fq-item')
         assert find('.fq-item').get_attribute('aria-pressed') == 'true'
-        pin(3)
+        target(3)
         find('.fq-finish').wait_for()
         assert find('.fq-item').is_disabled()
         assert find('.fq-progress').text_content() == '3/3'

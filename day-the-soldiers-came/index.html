@@ -952,13 +952,7 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-main-actions>button:is([aria-pressed=true],[aria-expanded=true],:hover){background:#ffe19b;color:#153335;border-color:#ffeab7;text-decoration:none;box-shadow:inset 0 -3px #bf8736}
 
 #sheet .fq-classic .fq-main-actions>button:hover{background:#fff0c3}
-#sheet .fq-classic .fq-game .pq-stage .pq-beacon .fq-icon{width:21px;height:21px;filter:drop-shadow(0 1px 1px #24190688)}
-#sheet .fq-classic .fq-game .pq-stage button.pq-beacon::after{inset:7px;background:#193938}
-#sheet .fq-classic .fq-game .pq-stage button.pq-beacon[data-done=true]::after{background:#457049}
-#sheet .fq-classic .fq-game .pq-stage button.pq-beacon:is(:hover,:focus-visible,.fq-next,[data-near=true])::after{border-color:white;background:#ffcd5b}
-#sheet .fq-classic .fq-number{position:absolute;right:0;top:0;font:bold 12px/16px "Atkinson Hyperlegible",sans-serif;width:16px;border-radius:50%;background:#fff4d0;color:#173334;box-shadow:0 1px 3px #1824127a;pointer-events:none}
-#sheet .fq-classic .fq-back{font-size:21px}
-
+#sheet .fq-classic .fq-detail-controls button.fq-passage::before{display:none}
 #sheet .fq-classic .fq-drawer,#sheet .fq-classic .fq-access{padding:9px 12px;background:#1c4241;border-block:1px solid #617f77;color:#fff9ec}
 #sheet .fq-classic .fq-settings-panel,#sheet .fq-classic .fq-talk-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 #sheet .fq-classic .fq-settings-panel .pq-modes{justify-content:center;padding:0;align-items:center;flex-wrap:wrap}
@@ -996,7 +990,6 @@ body:has(.journey[open]){overflow:hidden}
  #sheet .fq-classic .fq-drawer .fq-options{gap:5px}
  #sheet .fq-classic .fq-drawer .pq-targets button{flex-basis:100%;text-align:left}
 }
-#sheet .fq-classic .pq-stage.fq-inspecting :is(.fq-bubble,.pq-beacon,.fq-pennant,.fq-way,.fq-exit,.fq-route){display:none!important}
 #sheet .fq-classic .fq-game.fq-landry button.fq-watch:not(:hover){background:#214748;color:#fff9ec}
 
 /* Use the story's paper, navy and gold for the yard and its dialogue. */
@@ -1011,10 +1004,6 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-main-actions>button:is([aria-pressed=true],[aria-expanded=true],:hover),
 #sheet .fq-classic .fq-bar button.fq-hint{background:linear-gradient(#fff0c7,#f7ce7b);border-color:#d0a060;color:#192f46;box-shadow:inset 0 -2px #bc8945}
 #sheet .fq-classic .fq-icon{width:32px;height:32px;object-fit:contain;margin:0;filter:drop-shadow(0 1px 1px #05172a88)}
-#sheet .fq-classic .pq-stage .fq-bubble::before{display:none}
-#sheet .fq-classic .fq-game .pq-stage button.pq-beacon::after{inset:5px;background:#152e47;border-color:#f2d8a0}
-#sheet .fq-classic .fq-game .pq-stage button.pq-beacon .fq-icon{width:25px;height:25px}
-#sheet .fq-classic .fq-game .pq-stage button.fq-bubble .fq-icon{width:36px;height:36px}
 #sheet .fq-classic .fq-game .pq-stage.pq-roaming,
 #sheet .fq-classic .fq-game .pq-stage.pq-roaming :is(canvas.pq-world,button,button::before,button::after){cursor:var(--yard-pointer,auto)!important}
 #sheet .fq-classic .fq-game .pq-stage .fq-scene-label{top:3%;bottom:auto}
@@ -1026,19 +1015,35 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-drawer,#sheet .fq-classic .fq-access{background:#203851}
 #sheet .fq-classic .fq-cat{display:inline-flex;gap:6px;align-items:center;justify-content:center}
 #sheet .fq-classic .fq-talk-panel .fq-cat{flex:auto}
-#sheet .fq-classic .fq-chat{background:var(--paper);color:var(--ink);border:1px solid #b59454}
-#sheet .fq-classic .fq-chat :is(h3,.fq-ask,.fq-asked){color:var(--sea)}
-#sheet .fq-classic .fq-chat .fq-said{border-color:#c4a063}
-#sheet .fq-classic .fq-chat .fq-questions button{background:var(--sea);color:white}
-#sheet .fq-classic .fq-chat .fq-questions button:hover{background:var(--sea-hover)}
-#sheet .fq-classic .fq-chat button:focus-visible{outline-color:var(--sea)}
-#sheet .fq-classic .fq-chat .fq-chat-actions{border-color:var(--rule)}
-#sheet .fq-classic .fq-chat .fq-chat-actions button{color:var(--sea);background:#fffcf3;border-color:#94a5b1}
-#sheet .fq-classic .fq-chat .fq-chat-actions button:hover{background:#e4ebf0}
-#sheet .fq-classic .fq-chat .sg-suggest{background-color:#143f40;color:white;background-clip:padding-box}
-#sheet .fq-classic .fq-chat .sg-suggest:hover{background-color:#215b58}
-#sheet .fq-classic .fq-chat .fq-chat-actions .fq-bye{background:#ffdf9c;color:#142e43}
-#sheet .fq-classic .fq-chat .fq-chat-actions .fq-bye:hover{background:#ffcc64}
+/* Keep the picture visible behind the small speaker box from Émile’s adventure. */
+#sheet .fq-classic dialog.fq-chat[open]{
+  width:min(25em,calc(100vw - 24px));padding:.85em;gap:.45em;
+  grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;
+  background:#fbf3e2;color:#1d2e30;border:1px solid #cba76a;border-radius:8px;
+  box-shadow:inset 0 0 0 4px #fbf3e2,inset 0 0 0 5px #d7bf94,0 14px 42px #07111660;
+  font:normal clamp(18px,1rem,24px)/1.35 "Atkinson Hyperlegible",Arial,sans-serif
+}
+#sheet .fq-classic .fq-chat::backdrop{background:#0c202943}
+/* Keep the speaker's face in sight when talking from a close-up. */
+#sheet .fq-classic dialog.fq-chat[open]:has(.fq-portrait:not([hidden])){inset:auto 0 12px}
+#sheet .fq-classic:has(.fq-chat[open]) .fq-greeting{visibility:hidden}
+#sheet .fq-classic .fq-chat .fq-portrait{grid-area:1/1;width:clamp(50px,14vw,64px);aspect-ratio:1;object-fit:cover;border:1px solid #846d4a;border-radius:6px}
+#sheet .fq-classic .fq-chat .fq-chat-head{grid-area:1/2}
+#sheet .fq-classic .fq-chat h3{margin:0;font:normal 1.35em/1.1 "IM Fell English",Georgia,serif}
+#sheet .fq-classic .fq-chat .fq-exchange{grid-area:2/1/3/-1;border-top:1px solid #c4a875;padding-top:.5em}
+#sheet .fq-classic .fq-chat .fq-ask{font-weight:400;color:inherit}
+#sheet .fq-classic .fq-chat .fq-chat-actions{display:grid;grid-template-columns:minmax(0,1fr);grid-area:3/1/4/-1;padding:0;border:0;font:inherit}
+#sheet .fq-classic .fq-chat button{font:inherit;color:#14313a;background:#f1e5c8;border:1px solid #ad9369;box-shadow:none;border-radius:5px;padding:.38em .65em;min-height:44px}
+#sheet .fq-classic .fq-chat button:hover{background:#f1ce8a}
+#sheet .fq-classic .fq-chat button:focus-visible{outline:3px solid #214a67;outline-offset:1px}
+#sheet .fq-classic .fq-chat button.fq-bye{margin:0}
+#sheet .fq-classic .fq-chat button.fq-continue{display:block;text-align:left;width:100%;background:transparent;color:inherit;border:0;padding:0}
+#sheet .fq-classic .fq-chat .fq-said{font:inherit;padding:0;border:0}
+#sheet .fq-classic .fq-chat .fq-next-line{display:block;text-align:right;color:#804122;margin-top:.35em}
+#sheet .fq-classic .fq-chat .fq-next-line::after{content:" ▾"}
+#sheet .fq-classic .fq-chat .ra-box{grid-area:1/3;margin:0;width:44px;padding:0;font-size:0}
+#sheet .fq-classic .fq-chat .ra-box::before{display:block;content:"";margin:auto;width:22px;height:22px;background:currentColor;mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M2 8h4l6-5v18l-6-5H2Z'/%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M15 8q4 4 0 8M18 4q8 8 0 16'/%3E%3C/svg%3E")}
+#sheet .fq-classic .fq-chat .ra-box[data-speaking]::before{mask:none;width:14px;height:14px}
 body:has(#perspective-activity-703:not([hidden])) #toast{pointer-events:none}
 @media(max-width:650px){
  #sheet .fq-classic .fq-main-actions{padding-block:5px}
@@ -1071,7 +1076,10 @@ body:has(#perspective-activity-703:not([hidden])) #sgSuggest svg,
 body:has(#perspective-activity-703:not([hidden])) #sgSuggest .sg-full,
 #perspective-activity-703 dialog > .sg-suggest .sg-full {display:none!important}
 body:has(#perspective-activity-703:not([hidden])) #sgSuggest .sg-brief,
-#perspective-activity-703 dialog > .sg-suggest .sg-brief {display:inline!important}
+#perspective-activity-703 dialog:not(.fq-chat) > .sg-suggest .sg-brief {display:inline!important}
+#sheet #perspective-activity-703 .fq-chat > .sg-suggest{grid-area:1/4;padding:0;width:44px;height:44px;color:#14313a;background:#f1e5c8;border:1px solid #ad9369;border-radius:5px}
+#sheet #perspective-activity-703 .fq-chat > .sg-suggest:hover{background:#f1ce8a}
+#sheet #perspective-activity-703 .fq-chat > .sg-suggest svg{color:inherit;width:20px;height:20px}
 @media(max-width:640px){
   body:has(#perspective-activity-703:not([hidden])) #sgSuggest {padding:0}
   body:has(#perspective-activity-703:not([hidden])) #sgSuggest .sg-brief {display:none!important}
@@ -6919,8 +6927,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-kitchen-1';
-const VERSION_LABEL = 'December 20, 2026 · In the kitchen and the waterside shed';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-explore-1';
+const VERSION_LABEL = 'December 20, 2026 · Explore the yard';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -13374,7 +13382,7 @@ function perspectiveQuest(id, standalone=false) {
       stage.classList.add('pq-illustrated');
       stage.append(still);
     }
-    const markers=el('div',{class:'pq-markers'});stage.append(markers);
+    const markers=el('div',{class:'pq-markers'});if(!yard)stage.append(markers);
     const controls=el('div',{class:'row tight pq-camera'});
     const left=el('button',{type:'button',class:'gamebtn',text:'← Turn view', 'aria-label':'Look left'});
     const reset=el('button',{type:'button',class:'gamebtn',text:'Centre view'});
@@ -13432,8 +13440,7 @@ function perspectiveQuest(id, standalone=false) {
     let lastExit=null;
     if(extra){mainObjects.push(extra.marker);mainWalk.stops.push(extra.approach);}
     let visiting=false,paths,stops,placeDot,returnView;
-    // Enter the open lane opposite the speaker so their speech bubble
-    // stays clear of the player's face, including on a narrow phone.
+    // Start in the open lane, clear of the other people in the scene.
     const startX=yard?29:WALK_LANDSCAPES[q.setting]?.land&&main[0].at[0]<0?56:-56;
     const player={x:startX,z:110,yaw:.26,phase:0,moving:false,follow:false,orbit:0,
       objects:mainObjects,pins:true,projected:[],inspect:null,ambient:null};
@@ -13445,7 +13452,7 @@ function perspectiveQuest(id, standalone=false) {
     const otherWay=extra?el('button',{class:'fq-exit',type:'button',tabindex:'-1',title:extra.name,'aria-label':extra.name}):null;
     function faceExit(pin,target){
       pin.dataset.dir=target.approach[0]<-35?'left':target.approach[0]>35?'right':'down';
-      pin.hidden=true;stage.append(pin);
+      pin.hidden=true;if(!yard)stage.append(pin);
     }
     faceExit(way,primary);
     if(extra){
@@ -13488,7 +13495,7 @@ function perspectiveQuest(id, standalone=false) {
     const people=el('div',{class:'fq-people',role:'group','aria-label':'People you can talk with'});
     const bubbles=main.map((_,j)=>{
       const pin=el('button',{class:'fq-bubble',type:'button',tabindex:'-1'});
-      pin.hidden=true;stage.append(pin);
+      pin.hidden=true;if(!yard)stage.append(pin);
       pin.onclick=()=>goToObject(firstPerson()+j);
       pin.onpointerenter=e=>{if(e.pointerType!=='touch')identify(firstPerson()+j);};
       pin.onpointerleave=()=>identify(-1);
@@ -13543,7 +13550,7 @@ function perspectiveQuest(id, standalone=false) {
     drawMap();
     q.clues.forEach((_,i)=>{
       const pin=el('button',{class:'pq-beacon',type:'button',text:String(i+1),tabindex:'-1'});
-      pin.hidden=true;stage.append(pin);pins.push(pin);
+      pin.hidden=true;if(!yard)stage.append(pin);pins.push(pin);
       const button=el('button',{type:'button',class:'gamebtn','data-stop':i});
       destinations.push(button);targets.append(button);
     });
@@ -13583,9 +13590,11 @@ function perspectiveQuest(id, standalone=false) {
         greeting.hidden=true;
       }
       // Project the things being investigated, independently of where the player can stand.
+      // Keep projections for tapping, even when the yard has no markers.
+      player.projected=points;
+      if(yard)return;
       const W=stage.clientWidth||640,H=stage.clientHeight||360;
       const placed=[];
-      player.projected=points;
       points.forEach((pt,i)=>{
         const pin=personAt(i)?bubbles[i-firstPerson()]:i===3?way:i===exitIndex?otherWay:pins[i];
         pin.hidden=!pt||!player.pins||!!player.inspect;
@@ -13593,10 +13602,6 @@ function perspectiveQuest(id, standalone=false) {
         const tx=pt[0]*W/640,ty=pt[1]*H/360;
         const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
         let x=clamp(tx,24,W-24),y=clamp(ty-(personAt(i)?29:i===3||i===exitIndex||visiting&&i===2?0:Math.min(H*.12+7,player.follow?78:58)),23,H-23);
-        if(yard&&!visiting&&personAt(i)&&!player.follow){
-          x=clamp(x-45,24,W-24);
-          if(W<490)y=clamp(ty+7,23,H-23);
-        }
         // Park a marker against the edge if its subject is just outside a follow shot.
         if(tx<0||tx>W||ty<0||ty>H)pin.dataset.edge=tx<0?'←':tx>W?'→':ty<0?'↑':'↓';
         else delete pin.dataset.edge;
@@ -14041,7 +14046,7 @@ function perspectiveQuest(id, standalone=false) {
         // captions and action buttons alone until the next user action.
         if(ambientOnly)return;
         if(walking){showPosition(positions);return;}
-        if(talking||closeUp>0){markers.hidden=true;return;}
+        if(yard||talking||closeUp>0){markers.hidden=true;return;}
         positions.forEach(([x,y],i)=>{
           markerButtons[i].style.left='clamp(25px, '+(x/640*100)+'%, 100% - 25px)';
           markerButtons[i].style.top='clamp(25px, '+(y/360*100)+'%, 100% - 25px)';
@@ -14061,7 +14066,7 @@ function perspectiveQuest(id, standalone=false) {
       stopMotion();closeUp=illustrate?0:Number(talking);textMode=on||!world;stage.hidden=textMode;left.hidden=reset.hidden=right.hidden=textMode;flat.hidden=!world;
       graphics.hidden=textMode;
       flat.textContent=textMode?'3D view':'Text view';
-      modeStatus.textContent=!world?'Using text view. All questions, clues and story choices are available.':textMode?'Text view: all clue and evidence actions work here.':'Turn with the buttons or swipe. Choose a number or a clue below.';
+      modeStatus.textContent=!world?'Using text view. All questions, clues and story choices are available.':textMode?'Text view: all clue and evidence actions work here.':yard?'Swipe to turn. Tap something in the picture or choose a clue below.':'Turn with the buttons or swipe. Choose a number or a clue below.';
       controls.hidden=talking||textMode;modeStatus.hidden=talking&&!!world;
       reading.hidden=!textMode;
       deckMode();if(!textMode){setCameraButtons();paint();}
@@ -14303,7 +14308,8 @@ function perspectiveQuest(id, standalone=false) {
     pathOverlay.setAttribute('class','fq-route');pathOverlay.setAttribute('aria-hidden','true');
     const track=document.createElementNS(pathOverlay.namespaceURI,'polyline');pathOverlay.append(track);
     const pennant=el('div',{class:'fq-pennant','aria-hidden':'true'});pennant.hidden=true;
-    stage.append(pathOverlay,pennant,sceneLabel);
+    if(!yard)stage.append(pathOverlay,pennant);
+    stage.append(sceneLabel);
     const info=yard?null:el('dialog',{class:'fq-journal','aria-label':'My field book'});
     // Native dialog focus restoration also lets a revisit move focus into the scene.
     const progress=el('span',{class:'fq-total'});
@@ -14368,7 +14374,7 @@ function perspectiveQuest(id, standalone=false) {
     });
     if(yard)loom.classList.add('fq-landry');
     if(wharf)modes.insertBefore(stillHarbour,flat);
-    modes.insertBefore(showPins,flat);
+    if(!yard)modes.insertBefore(showPins,flat);
     if(q.setting==='fishing'||q.profile.likeness==='fishing'){
       modes.insertBefore(selfView,flat);
     }
@@ -14522,14 +14528,27 @@ function perspectiveQuest(id, standalone=false) {
       const name=el('h3',{class:'readable',text:person.name,tabindex:'-1',autofocus:''});
       const heading=el('div',{class:'fq-chat-head'},yard?[name]:[el('p',{class:'readable fq-chat-label',text:label}),name]);
       const asked=el('p',{class:'readable fq-asked'});
-      const said=el('p',{class:'readable fq-said',tabindex:'-1'});
+      const said=el(yard?'span':'p',{class:'readable fq-said',tabindex:'-1'});
       const prompt=el('p',{class:'readable fq-ask'});
       const questions=el('div',{class:'fq-questions'});
       const again=el('button',{type:'button',class:'fq-again',text:'Ask again',onclick:restart});
-      const bye=el('button',{type:'button',class:'fq-bye',text:'End conversation',onclick:()=>chat.close()});
+      const bye=el('button',{type:'button',class:'fq-bye',text:yard?'Goodbye':'End conversation',onclick:()=>chat.close()});
       const read=el('button',{type:'button',class:'ra-box',text:'Read aloud',onclick:()=>window.__ra.readChat(chat)});
       read.hidden=typeof window.__ra?.readChat!=='function';
-      const actions=el('div',{class:'fq-chat-actions'},[read,again,bye]);
+      if(yard)read.title=read.textContent;
+      const actions=el('div',{class:'fq-chat-actions'},yard?[again,bye]:[read,again,bye]);
+      // Like the adventure, show either a short list of things to say or
+      // one reply. The entire reply is a keyboard and touch target.
+      const next=yard?el('button',{class:'fq-continue',type:'button',onclick:()=>{
+        hush();
+        next.hidden=said.hidden=true;
+        const remaining=choices.find(b=>!b.hidden);
+        questions.hidden=!remaining;
+        actions.hidden=false;
+        again.hidden=!!remaining;
+        chat.scrollTop=0;
+        (remaining||bye).focus({preventScroll:true});
+      }},[said,el('span',{text:'Next',class:'fq-next-line'})]):null;
       function hush(){
         if(window.__ra?.RA?.scope===chat)stopSpeaking();
       }
@@ -14553,6 +14572,13 @@ function perspectiveQuest(id, standalone=false) {
             choice.textContent=follow;
             choice.setAttribute('data-follow','');
           }
+          if(yard){
+            questions.hidden=prompt.hidden=actions.hidden=true;
+            next.hidden=false;
+            chat.scrollTop=0;
+            next.focus({preventScroll:true});
+            return;
+          }
           prompt.textContent='Ask another question';
           prompt.hidden=questions.hidden=choices.every(b=>b.hidden);
           // Announce the answer and put the remaining questions next in tab order.
@@ -14575,7 +14601,10 @@ function perspectiveQuest(id, standalone=false) {
         if(chat.open)choices[0].focus();
       }
       questions.append(...choices);
-      chat.replaceChildren(portrait,heading,el('div',{class:'fq-exchange'},[asked,said,prompt,questions]),actions);
+      if(yard){
+        next.hidden=true;
+        chat.replaceChildren(portrait,heading,read,el('div',{class:'fq-exchange'},[prompt,questions,next]),actions);
+      }else chat.replaceChildren(portrait,heading,el('div',{class:'fq-exchange'},[asked,said,prompt,questions]),actions);
       restart();
       if(prior.length){
         // Let a student resume an unfinished exchange, with the previous
@@ -14595,7 +14624,10 @@ function perspectiveQuest(id, standalone=false) {
         }else prompt.textContent='Welcome back. Which question would you like to revisit?';
         const [topic,lastStep]=prior[prior.length-1].split('.').map(Number);
         const previous=topics[unfinished<0?topic:unfinished];
-        if(previous){
+        if(yard){
+          // Resume on the remaining choices without repeating the last exchange.
+          again.hidden=prompt.hidden=true;
+        }else if(previous){
           const first=unfinished>=0||lastStep===1;
           asked.textContent='Last time you asked “'+previous[first?0:2]+'”';
           said.textContent=previous[first?1:3];
@@ -14630,7 +14662,7 @@ function perspectiveQuest(id, standalone=false) {
       }else Object.assign(player,returnView,{objects:mainObjects});
       stage.dataset.place=enter?place.kind:'quest';
       location.textContent=enter?place.name:q.location;
-      passage.textContent=enter?'Back to quest':place.action;
+      passage.textContent=enter?(yard?'Back to yard':'Back to quest'):place.action;
       stage.setAttribute('aria-label','Walk as '+speaker+' · '+location.textContent);
       drawMap();showPeople();labelStops();cameraLabel();remember();
       viewAngle=0;
@@ -14813,7 +14845,8 @@ function perspectiveQuest(id, standalone=false) {
       finish.hidden=visiting||!allDone();
       if(visiting&&walking){
         objectiveLabel.textContent=player.inspect?.label||'Explore nearby';
-        goalLine.textContent=player.inspect?.note||'Look at the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'. Choose 3 to return.';
+        goalLine.textContent=player.inspect?.note||(yard?'Choose an action and tap the picture.':
+          'Look at the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'. Choose 3 to return.');
         tool.hidden=true;
       }
       if(watching){
@@ -14904,7 +14937,7 @@ function perspectiveQuest(id, standalone=false) {
     }
     function giveHint(){
       if(yard&&visiting&&walking){
-        toolbar.tip('Use the eye to look at the '+place.sights[0].label.toLowerCase()+' or the '+place.sights[1].label.toLowerCase()+'. Tap the return arrow to go outside.');return;
+        toolbar.tip('Use the eye to look at the '+place.sights[0].label.toLowerCase()+' or the '+place.sights[1].label.toLowerCase()+'. Choose Back to yard to go outside.');return;
       }
       if(yard&&allDone()){toolbar.tip('You found all three clues. Choose Story when you are ready.');return;}
       if(visiting&&walking){notice.textContent='Choose 1 or 2 to look closer, or 3 to return to the quest.';return;}
@@ -14916,7 +14949,8 @@ function perspectiveQuest(id, standalone=false) {
         const hints=[t.hint,'Find '+t.name+' at marker '+(i+1)+'.',
           'Choose '+(i+1)+' · '+t.name+', then select “'+(useHere?task.use:t.action)+'”.'];
         if(yard){
-          hints[1]='Look for '+t.name+' by the highlighted hand.';
+          hints[1]=['Look for the net beside the water.','Look beside the house for Mémère working on the net.',
+            'Look just above the front door for the pair of snowshoes.'][i];
           hints[2]='Choose Hand, then tap '+t.name+' to try “'+(useHere?task.use:t.action)+'”.';
           if(textMode)hints[1]=hints[2]='Choose '+q.clues[i][0]+', then “'+(useHere?task.use:t.action)+'”.';
         }
@@ -14992,15 +15026,10 @@ function perspectiveQuest(id, standalone=false) {
           y>pt[1]*box.height/360-12&&y<pt[1]*box.height/360+box.height*(player.follow?.47:.22);
         if(onFigure(player.projected[firstPerson()]))return visiting||toolbar.verb==='talk'?firstPerson():1;
         if(toolbar.verb==='look'&&onFigure(player.here))return -3;
-        // A tap near either end of the mesh is as useful as one on the marker.
-        if(!visiting&&player.netCorners?.every(Boolean)){
-          const px=x*640/box.width,py=y*360/box.height;
-          const sides=player.netCorners.map(([a,b],i,points)=>{
-            const [c,d]=points[(i+1)%4];
-            return (c-a)*(py-b)-(d-b)*(px-a);
-          });
-          if(sides.every(n=>n>=0)||sides.every(n=>n<=0))return 0;
-        }
+      }
+      if(yard){
+        const target=world.yardHit(x*640/box.width,y*360/box.height);
+        if(target>=0)return target;
       }
       let best=-1,distance=Infinity;
       for(const [i,pt] of player.projected.entries()){
@@ -15115,7 +15144,18 @@ function perspectiveQuest(id, standalone=false) {
             else if(player.inspect){clearLook();paint();}
             else (toolbar?.ground||headTo)(world.groundPoint((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height));
           }else if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy))orbit(dx>0?-1:1);
-        }else if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))turn(dx>0?-1:1);}pointerStart=null;});
+        }else if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))turn(dx>0?-1:1);
+        else if(yard&&!talking&&world&&Math.hypot(dx,dy)<12){
+          const rect=canvas.getBoundingClientRect();
+          const i=world.yardHit((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
+          if(i>=0&&i<3)choose(i);
+        }
+      }pointerStart=null;});
+      // A tap already acts on pointerup. Suppress its compatibility click
+      // so it cannot also choose an answer in a newly opened conversation.
+      if(yard)canvas.addEventListener('touchend',e=>{
+        if(e.cancelable)e.preventDefault();
+      },{passive:false});
       canvas.addEventListener('pointercancel',finishTurn);
       canvas.addEventListener('pointermove',e=>{
         if(walking&&canTurnDetail()&&pointerStart?.id===e.pointerId&&pointerStart.angle!=null){
@@ -15158,9 +15198,7 @@ function perspectiveQuest(id, standalone=false) {
         if(player.inspect?.person){
           verb='talk';sync();startConversation(player.inspect.person);return;
         }
-        if(!talkPanel.hidden){select('walk');return;}
         select('talk');
-        show(talkPanel);
       });
       talkMode.classList.add('fq-talk-menu');
       const more=make('more','More','inv',()=>toggle(places));
@@ -15185,7 +15223,7 @@ function perspectiveQuest(id, standalone=false) {
           box.hidden=open!==box;
           trigger.setAttribute('aria-expanded',String(!box.hidden));
         }
-        if(open&&open!==talkPanel)open.scrollIntoView({block:'nearest',behavior:'instant'});
+        if(open)open.scrollIntoView({block:'nearest',behavior:'instant'});
       }
       function toggle(box){show(box.hidden?box:null);}
       function centre(){
@@ -15255,7 +15293,7 @@ function perspectiveQuest(id, standalone=false) {
         }
         if(verb==='talk'&&!visiting&&i===1)i=firstPerson();
         if(verb==='talk'&&!personAt(i)&&i<(visiting?2:3)){
-          tip('Choose a person or a speech bubble to talk.');return;
+          tip('Tap someone you want to talk to.');return;
         }
         goToObject(i);
       }
@@ -15265,8 +15303,8 @@ function perspectiveQuest(id, standalone=false) {
       }
       function ground(point){
         if(verb==='walk')headTo(point);
-        else tip(verb==='talk'?'Tap the person or the speech bubble.':verb==='look'?
-          'Tap a person or an object for a close-up.':'Tap a hand in the scene to use or examine that object.');
+        else tip(verb==='talk'?'Tap someone you want to talk to.':verb==='look'?
+          'Tap a person or an object for a close-up.':'Tap an object to use or examine it.');
       }
       // The cat is a playful aside, separate from the story and its saved evidence.
       const cat={
@@ -15298,13 +15336,13 @@ function perspectiveQuest(id, standalone=false) {
       const turnNote=el('span',{class:'readable',text:'Drag to turn or press Q or R.'});
       const contextRow=el('div',{class:'fq-options fq-detail-controls'},[liftWork,turnNote,widen]);
       const flatBox=el('div',{class:'fq-options fq-access'});
-      const talkPanel=panel('talk','People',talkMode,people,catTalk);
+      const talkPanel=el('div',{class:'fq-talk-panel'},[people,catTalk]);
       const places=panel('explore','Places and views',more,travel);
-      const viewOptions=el('div',{class:'fq-options'},[lens,showPins,selfView,stillHarbour]);
+      const viewOptions=el('div',{class:'fq-options'},[lens,selfView,stillHarbour]);
       const options=panel('settings','Settings',settings,
         el('div',{class:'fq-options'},[graphics,lightStudy]),viewOptions,modes);
       // The extra destinations and accessible equivalents are always available under More.
-      travel.replaceChildren(goLine,targets,pathsRow,yardLens,catLook,movesBox,explore);
+      travel.replaceChildren(goLine,targets,pathsRow,talkPanel,yardLens,catLook,movesBox,explore);
       movesBox.append(home);
       modes.replaceChildren(flat);
       flat.classList.add('pq-text-toggle');
@@ -15330,20 +15368,12 @@ function perspectiveQuest(id, standalone=false) {
       titlebar.replaceChildren(location);
       bar.replaceChildren(close,titlebar,tools);
       bar.after(options);
-      dock.replaceChildren(mainBar,hintBox,objective,contextRow,greeting,places,talkPanel,flatBox);
+      dock.replaceChildren(mainBar,hintBox,objective,contextRow,greeting,places,flatBox);
       wharf.remove();
       notice.classList.add('fq-live');
       loom.append(notice);
-      // All targets keep their original touch area and keyboard equivalents.
-      for(const [i,pin] of pins.entries()){
-        pin.onclick=()=>pick(i);
-        pin.replaceChildren(questIcon('use'),el('span',{class:'fq-number',text:String(i+1)}));
-        destinations[i].onclick=()=>pick(i);
-      }
-      for(const [i,bubble] of bubbles.entries()){
-        bubble.append(questIcon('talk'));
-        bubble.onclick=()=>pick(firstPerson()+i);
-      }
+      // Named alternatives and keyboard shortcuts use the same action as a tap.
+      destinations.forEach((button,i)=>button.onclick=()=>pick(i));
       for(const b of [walkMode,lookMode,useMode,talkMode])b.title=b.textContent+' · choose this, then tap the picture';
       function sync(){
         const watching=!!player.inspect?.watch;
@@ -15358,23 +15388,16 @@ function perspectiveQuest(id, standalone=false) {
         if(!watching&&!visiting&&walking&&verb!=='walk'&&!allDone()&&!using&&!player.inspect&&selectedStop<0){
           objectiveLabel.textContent=verb==='look'?'Look':verb==='use'?'Hand':'Talk';
           goalLine.textContent=verb==='look'?'Tap a person or an object to look closer.':
-            verb==='use'?'Tap a hand to try an action, or pet the cat.':'Tap Mémère or the cat to start a conversation.';
+            verb==='use'?'Tap something to try an action.':'Tap someone to start a conversation.';
         }
         if(stage.dataset.verb!==verb){
           stage.dataset.verb=verb;
           const hotspot={walk:'16 16',look:'16 16',use:'13 2',talk:'6 29'}[verb];
           stage.style.setProperty('--yard-pointer','url("'+yardTools[verb]+'") '+hotspot+', pointer');
         }
-        stage.classList.toggle('fq-inspecting',!!player.inspect);
         for(const b of [walkMode,lookMode,useMode,talkMode]){
           b.hidden=!walking;
           b.setAttribute('aria-pressed',String(b.dataset.v===verb));
-        }
-        for(const [i,pin] of pins.entries()){
-          const icon=visiting&&i===2?'back':verb==='look'?'look':verb==='talk'&&!visiting&&i===1?'talk':'use';
-          if(pin.dataset.icon===icon)continue;
-          pin.dataset.icon=icon;
-          pin.firstElementChild.replaceWith(icon==='back'?el('span',{class:'fq-back',text:'↩'}):questIcon(icon));
         }
         talkMode.hidden=!walking||watching||people.hidden;
         if(watching){
@@ -15396,6 +15419,9 @@ function perspectiveQuest(id, standalone=false) {
           if(flat.parentNode!==modes)modes.append(flat);
           if(people.parentNode!==talkPanel)talkPanel.append(people,catTalk);
         }
+        // Keep a way back on touch screens, even with the map closed.
+        const returnRow=visiting&&!player.inspect?contextRow:pathsRow;
+        if(passage.parentNode!==returnRow)returnRow.append(passage);
         const viewRow=player.inspect?.self?contextRow:viewOptions;
         if(selfView.parentNode!==viewRow)viewRow.append(selfView);
         if(!walking||entries.some(e=>e.trigger.hidden&&!e.box.hidden))show(null);
@@ -15410,7 +15436,7 @@ function perspectiveQuest(id, standalone=false) {
       loom.addEventListener('click',e=>{
         const b=e.target.closest('button');
         if(!b||entries.some(e=>b===e.trigger)||b.closest('.pq-pad,.fq-lens')||
-            b===showPins||b===stillHarbour||b===home)return;
+            b===stillHarbour||b===home)return;
         const fromPanel=b.closest('.fq-drawer');
         show(null);
         if(fromPanel&&stage.getBoundingClientRect().top<55)loom.scrollIntoView({block:'center',behavior:'instant'});
@@ -27699,9 +27725,47 @@ function pqWorld(canvas, scene, profile, side=null) {
       }
       return view;
     }
-    return {objectView,ready,portraitView,weatherDelay:shower?(school?154:104):inside?(rain||flurry?350:820):school?720:514,wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
+    // Hit the full objects, even at an angle or in Follow view. Bounds use
+    // the same coordinates as the models, with separate parts for the coil
+    // and lantern so empty floor stays walkable between the props.
+    const yardObjects=scene!=='pubnicoYard'?[]:yard?[
+      [0,[-178,9,-60],[-57,56,-49]],     // net between its two posts
+      [1,[-25,0,-23],[6,60,5]],          // Mémère and the upturned barrel
+      [2,[108,74,-61],[144,106,-49]],    // pair of snowshoes
+      [3,[105,1,-61],[147,71,-50]]       // kitchen door
+    ]:landryKitchen?[
+      [0,[-155,0,-62],[-69,39,-15]],    // range
+      [0,[-101,38,-53],[-76,61,-24]],   // kettle
+      [1,[63,0,-64],[160,48,-8]]         // table and dishes
+    ]:[
+      [0,[-155,0,-55],[-69,75,-34]],    // net and floats
+      [1,[103,0,-63],[145,44,-21]],      // barrel
+      [1,[113,41,-53],[135,68,-31]],     // lantern
+      [1,[66,0,-49],[111,23,-5]]         // rope
+    ];
+    function viewRay(x,y){
       const u=(x-320)/focal,v=(180-y)/focal;
-      const ray=right.map((k,i)=>k*u+up[i]*v-back[i]);
+      return right.map((k,i)=>k*u+up[i]*v-back[i]);
+    }
+    function yardHit(x,y){
+      const ray=viewRay(x,y);
+      let hit=-1,nearest=Infinity;
+      for(const [index,low,high] of yardObjects){
+        let enter=0,leave=nearest;
+        for(let i=0;i<3;i++){
+          if(abs(ray[i])<1e-7){
+            if(eye[i]<low[i]||eye[i]>high[i])leave=-1;
+            continue;
+          }
+          const a=(low[i]-eye[i])/ray[i],b=(high[i]-eye[i])/ray[i];
+          enter=max(enter,min(a,b));leave=min(leave,max(a,b));
+        }
+        if(enter<leave){hit=index;nearest=enter;}
+      }
+      return hit;
+    }
+    return {objectView,ready,portraitView,yardHit,weatherDelay:shower?(school?154:104):inside?(rain||flurry?350:820):school?720:514,wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
+      const ray=viewRay(x,y);
       if(ray[1]>=-.02)return null;
       const step=(max(0,baseY)-eye[1])/ray[1];
       return [eye[0]+step*ray[0],eye[2]+step*ray[2]];
@@ -27973,8 +28037,6 @@ function pqWorld(canvas, scene, profile, side=null) {
         player.here=visible([player.x,baseY+43*scale,player.z]);
         player.guidePath=player.route?.length?
           [[player.x,player.z],...player.route].map(([x,z])=>visible([x,ground,z])).filter(Boolean):[];
-        // Use the repair net’s two posts and lowest sag for the clickable area.
-        if(yard&&!player.inspect)player.netCorners=[[-176,54,-56],[-59,54,-56],[-59,11,-56],[-176,11,-56]].map(visible);
         return player.objects.map(visible);
       }
       if(subjects)return subjects.map((p,i)=>{
@@ -37761,7 +37823,14 @@ const CHAPTERS29 = {};
     speakBtn.setAttribute('aria-pressed', s === 'idle' ? 'false' : 'true');
     speakBtn.textContent = s === 'reading' ? 'Pause reading' : s === 'paused' ? 'Keep reading' : 'Read aloud';
     try { if (typeof SND !== 'undefined') SND.duck(s === 'reading'); } catch (e) { /* no sound engine */ }
-    document.querySelectorAll('.ra-box').forEach((b) => { b.textContent = (RA.scope && RA.scope.contains(b) && s !== 'idle') ? '⏹ Stop reading' : b.closest('.fq-chat') ? 'Read aloud' : '🔊 Read this box'; });
+    document.querySelectorAll('.ra-box').forEach((b) => {
+      const speaking = !!RA.scope?.contains(b) && s !== 'idle';
+      b.textContent = speaking ? '⏹ Stop reading' : b.closest('.fq-chat') ? 'Read aloud' : '🔊 Read this box';
+      if (b.closest('.fq-classic .fq-chat')) {
+        b.toggleAttribute('data-speaking', speaking);
+        b.title = speaking ? 'Stop reading' : 'Read aloud';
+      }
+    });
     pill();
   };
   const speakPart = () => {
