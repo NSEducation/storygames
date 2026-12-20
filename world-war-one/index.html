@@ -1661,6 +1661,185 @@ body:has(.journey[open]){overflow:hidden}
 @media(max-width:375px),(max-height:500px){.jr-portrait{display:none}}
 @media(max-height:500px){.jr-head{padding:.26rem .7rem}.jr-head h2{font-size:1.25rem}.jr-key{display:none}}
 </style>
+<style>
+/* Match the action strip in the character adventures. */
+#sheet .fq-classic:not(.pq-folded)>.pq-launch,
+#sheet .fq-classic:not(.pq-folded)>.pq-invitation .pq-count{display:none}
+#sheet .fq-classic .fq-bar{flex-wrap:nowrap;gap:9px;padding:6px 9px}
+#sheet .fq-classic .fq-titlebar{flex:1 1 auto}
+#sheet .fq-classic .fq-titlebar .pq-location{text-align:center;margin:0;text-wrap:balance}
+#sheet .fq-classic .fq-tools{flex-wrap:nowrap;gap:6px;flex:none}
+#sheet .fq-classic .fq-bar button{min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:.4em}
+#sheet .fq-classic .fq-bar button.fq-return{color:#fff8df;background:#234847;text-decoration:none}
+#sheet .fq-classic .fq-return:before{content:'←'}
+#sheet .fq-classic .fq-bar .fq-hint{color:#193335;background:#ffe278;border-color:#f8c048}
+#sheet .fq-classic button.fq-settings{background:transparent;border-color:transparent;font-size:0;padding:0}
+#sheet .fq-classic button.fq-settings:before{content:'☰';font:normal 24px/1 Arial}
+#sheet .fq-classic .fq-bar button:is(:hover,:focus-visible,[aria-expanded=true]){background:#f7efd2;color:#163438}
+#sheet .fq-classic .fq-goal{display:flex;align-items:center;padding:7px 12px;gap:6px}
+#sheet .fq-classic .fq-goal .fq-heading{flex:1 1 15ch;line-height:1.22;font-size:clamp(16px,1.32vw,19px);overflow-wrap:anywhere}
+#sheet .fq-classic .fq-item{max-width:100%}
+#sheet .fq-classic .fq-options,#sheet .fq-classic .fq-main-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px}
+#sheet .fq-classic .fq-main-actions{padding:2px 9px 9px;flex-wrap:nowrap}
+#sheet .fq-classic .fq-main-actions>button{
+ display:flex;align-items:center;justify-content:center;flex:1 1 0;
+ min-width:0;min-height:50px;padding:6px;line-height:1.1;text-align:center;
+ border-radius:6px;border:1px solid #72928e;background:#214748;color:#fff9ec;
+ font:bold 1rem/1.12 "Atkinson Hyperlegible",Arial,sans-serif
+}
+#sheet .fq-classic .fq-icon{flex:none;pointer-events:none;vertical-align:middle}
+#sheet .fq-classic .fq-main-actions>button::before{display:none}
+#sheet .fq-classic .fq-main-actions>button:is([aria-pressed=true],[aria-expanded=true],:hover){background:#ffe19b;color:#153335;border-color:#ffeab7;text-decoration:none;box-shadow:inset 0 -3px #bf8736}
+
+#sheet .fq-classic .fq-main-actions>button:hover{background:#fff0c3}
+#sheet .fq-classic .fq-detail-controls button.fq-passage::before{display:none}
+#sheet .fq-classic .fq-drawer,#sheet .fq-classic .fq-access{padding:9px 12px;background:#1c4241;border-block:1px solid #617f77;color:#fff9ec}
+#sheet .fq-classic .fq-settings-panel,#sheet .fq-classic .fq-talk-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+#sheet .fq-classic .fq-settings-panel .pq-modes{justify-content:center;padding:0;align-items:center;flex-wrap:wrap}
+#sheet .fq-classic .fq-settings-panel .pq-modes button{border-color:#8aa6a3}
+#sheet .fq-classic .fq-options{align-items:center;justify-content:center}
+#sheet .fq-classic .fq-options>button{flex:1 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#sheet .fq-classic .fq-detail-controls:has(>button:not([hidden])){padding:0 9px 6px}
+#sheet .fq-classic .fq-detail-controls .fq-watch{background:#ffe0a4;color:#173636}
+#sheet .fq-classic .fq-drawer .pq-travel{margin:0 auto;max-width:none}
+#sheet .fq-classic .fq-drawer .pq-targets{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 7px}
+#sheet .fq-classic .fq-drawer .pq-targets button{flex:1 1 140px;min-height:44px;font:bold 1rem/1.25 "Atkinson Hyperlegible",Arial,sans-serif;background:#fdf7e9;color:#183d3a;padding:6px 10px;border:1px solid #d8c7a5;overflow-wrap:anywhere;min-width:0}
+#sheet .fq-classic .fq-drawer .pq-targets button:is(:focus-visible,:hover){background:#ffde9b;color:#133532}
+#sheet .fq-classic :is(.fq-talk-panel,.fq-access) .fq-people{flex:1 1 auto;padding:0;border:0;background:transparent}
+#sheet .fq-classic .fq-go-line{display:flex;gap:8px;color:#ffe3ad;font:bold 1rem/1.3 "Atkinson Hyperlegible",Arial,sans-serif}
+#sheet .fq-classic .fq-drawer .pq-guide{color:#faf4df;text-align:left;margin:10px 0;font:normal 1rem/1.3 "Atkinson Hyperlegible",Arial,sans-serif}
+#sheet .fq-classic .fq-drawer details.fq-navigation{display:block;background:transparent;border:0;margin:3px 0;padding:0;color:#fff}
+#sheet .fq-classic .fq-navigation summary{padding:11px 0;cursor:pointer;font:bold 1rem/1.35 "Atkinson Hyperlegible",Arial,sans-serif;color:#c7eae0}
+#sheet .fq-classic .fq-navigation .pq-drive{margin:0 auto}
+#sheet .fq-classic .fq-live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#sheet .fq-classic .fq-drawer .fq-yard{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#sheet .fq-classic .fq-drawer .fq-yard button{flex:auto}
+#sheet .fq-classic .fq-game button:focus-visible,#sheet .fq-classic .fq-game summary:focus-visible{outline:3px solid #ffe299;outline-offset:2px}
+#sheet .fq-classic .fq-advice{font-size:1rem;line-height:1.25}
+#sheet .fq-classic .fq-advice button{background:#194240;color:#fff7e8}
+@media(max-width:650px){
+ #sheet .fq-classic .fq-bar{gap:4px;padding:4px}
+ #sheet .fq-classic .fq-titlebar .pq-location{font-size:16px;line-height:1.05}
+ #sheet .fq-classic .fq-tools{gap:1px}
+ #sheet .fq-classic .fq-bar button:not(.fq-settings){font-size:15px;padding:4px 7px}
+ #sheet .fq-classic .fq-goal{padding:6px 8px;gap:4px}
+ #sheet .fq-classic .fq-main-actions{gap:4px;padding:2px 5px 6px}
+ #sheet .fq-classic .fq-options .fq-graphics{min-width:0}
+ #sheet .fq-classic .fq-settings-panel{gap:6px;padding:7px 5px}
+ #sheet .fq-classic .fq-drawer .fq-options{gap:5px}
+ #sheet .fq-classic .fq-drawer .pq-targets button{flex-basis:100%;text-align:left}
+}
+#sheet .fq-classic .fq-game.fq-landry button.fq-watch:not(:hover){background:#214748;color:#fff9ec}
+
+/* Use the story's paper, navy and gold for the adventure controls and dialogue. */
+#sheet .fq-classic .fq-game{--shade:#182f49;--cream:#fffaf0;--gold:#ffda89;background:var(--shade);border-color:#14273a}
+#sheet .fq-classic .fq-game .pq-vista figcaption{color:var(--cream);padding:6px 10px}
+#sheet .fq-classic .fq-bar{background:var(--paper);border-bottom:2px solid #bc985e}
+#sheet .fq-classic .fq-titlebar .pq-location,#sheet .fq-classic button.fq-settings{color:var(--sea)}
+#sheet .fq-classic .fq-bar button.fq-return,#sheet .fq-classic .fq-main-actions>button,#sheet .fq-classic .fq-game.fq-landry button.fq-watch:not(:hover){color:#fff9ed;background:linear-gradient(#304f70,#203c5b);border:1px solid #637d97}
+#sheet .fq-classic .fq-main-actions{padding-block:7px}
+#sheet .fq-classic .fq-game .pq-stage,#sheet .fq-classic .fq-main-actions{-webkit-tap-highlight-color:transparent}
+#sheet .fq-classic .fq-main-actions>button:active{box-shadow:inset 0 0 0 2px #b98b42}
+#sheet .fq-classic .fq-main-actions>button:is([aria-pressed=true],[aria-expanded=true],:hover),
+#sheet .fq-classic .fq-bar button.fq-hint{background:linear-gradient(#fff0c7,#f7ce7b);border-color:#d0a060;color:#192f46;box-shadow:inset 0 -2px #bc8945}
+#sheet .fq-classic .fq-icon{width:36px;height:36px;object-fit:contain;margin:0;filter:drop-shadow(0 1px 1px #05172a88)}
+#sheet .fq-classic .fq-game .pq-stage.pq-roaming,
+#sheet .fq-classic .fq-game .pq-stage.pq-roaming :is(canvas.pq-world,button,button::before,button::after){cursor:var(--yard-pointer,auto)!important}
+/* The pointer sits above the picture but can never intercept a tap. */
+#sheet .fq-classic .pq-stage .fq-pointer{position:absolute;left:0;top:0;z-index:20;width:36px;height:36px;pointer-events:none;filter:drop-shadow(0 1px 1px #100a24) drop-shadow(0 0 1px #fff);transition:none}
+#sheet .fq-classic .fq-game .pq-stage.pq-roaming:has(.fq-pointer:not([hidden])) canvas.pq-world{cursor:none!important}
+#sheet .fq-classic .fq-game .pq-stage .fq-scene-label{top:3%;bottom:auto}
+#sheet .fq-classic .fq-goal{background:var(--paper);border-top:1px solid #bd995e}
+#sheet .fq-classic .fq-goal .fq-heading{color:var(--ink);line-height:1.3}
+#sheet .fq-classic .fq-goal .fq-label{color:var(--sea)}
+#sheet .fq-classic .fq-task-hint:not([hidden]) + .fq-heading{display:none}
+@media(max-width:540px){
+ #sheet .fq-classic .fq-goal .fq-task-hint{min-height:2.6em}
+}
+#sheet .fq-classic .fq-goal .fq-item{background:var(--sea);color:white}
+#sheet .fq-classic .fq-detail-controls:has(>button:not([hidden])){padding-block:6px}
+#sheet .fq-classic .fq-drawer,#sheet .fq-classic .fq-access{background:#203851}
+#sheet .fq-classic .fq-cat{display:inline-flex;gap:6px;align-items:center;justify-content:center}
+#sheet .fq-classic .fq-talk-panel .fq-cat{flex:auto}
+/* Keep the picture visible behind the small speaker box from the adventures. */
+#sheet .fq-classic dialog.fq-chat[open]{
+  width:min(25em,calc(100vw - 24px));padding:.85em;gap:.45em;
+  grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;
+  background:#fbf3e2;color:#1d2e30;border:1px solid #cba76a;border-radius:8px;
+  box-shadow:inset 0 0 0 4px #fbf3e2,inset 0 0 0 5px #d7bf94,0 14px 42px #07111660;
+  font:normal clamp(18px,1rem,24px)/1.35 "Atkinson Hyperlegible",Arial,sans-serif
+}
+#sheet .fq-classic .fq-chat::backdrop{background:#0c202943}
+/* Keep the speaker's face in sight when talking from a close-up. */
+#sheet .fq-classic dialog.fq-chat[open]:has(.fq-portrait:not([hidden])){inset:auto 0 12px}
+#sheet .fq-classic:has(.fq-chat[open]) .fq-greeting{visibility:hidden}
+#sheet .fq-classic .fq-chat .fq-portrait{grid-area:1/1;width:clamp(50px,14vw,64px);aspect-ratio:1;object-fit:cover;border:1px solid #846d4a;border-radius:6px}
+#sheet .fq-classic .fq-chat .fq-chat-head{grid-area:1/2}
+#sheet .fq-classic .fq-chat h3{margin:0;font:normal 1.35em/1.1 "IM Fell English",Georgia,serif}
+#sheet .fq-classic .fq-chat .fq-exchange{grid-area:2/1/3/-1;border-top:1px solid #c4a875;padding-top:.5em}
+#sheet .fq-classic .fq-chat .fq-ask{font-weight:400;color:inherit}
+#sheet .fq-classic .fq-chat .fq-chat-actions{display:grid;grid-template-columns:minmax(0,1fr);grid-area:3/1/4/-1;padding:0;border:0;font:inherit}
+#sheet .fq-classic .fq-chat button{font:inherit;color:#14313a;background:#f1e5c8;border:1px solid #ad9369;box-shadow:none;border-radius:5px;padding:.38em .65em;min-height:44px}
+#sheet .fq-classic .fq-chat button:hover{background:#f1ce8a}
+#sheet .fq-classic .fq-chat .fq-recall::before{color:inherit;font-weight:700}
+#sheet .fq-classic .fq-chat button:focus-visible{outline:3px solid #214a67;outline-offset:1px}
+#sheet .fq-classic .fq-chat button.fq-bye{margin:0}
+#sheet .fq-classic .fq-chat button.fq-continue{display:block;text-align:left;width:100%;background:transparent;color:inherit;border:0;padding:0}
+#sheet .fq-classic .fq-chat .fq-said{font:inherit;padding:0;border:0}
+#sheet .fq-classic .fq-chat .fq-next-line{display:block;text-align:right;color:#804122;margin-top:.35em}
+#sheet .fq-classic .fq-chat .fq-next-line::after{content:" ▾"}
+#sheet .fq-classic .fq-chat .ra-box{grid-area:1/3;margin:0;width:44px;padding:0;font-size:0}
+#sheet .fq-classic .fq-chat .ra-box::before{display:block;content:"";margin:auto;width:22px;height:22px;background:currentColor;mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M2 8h4l6-5v18l-6-5H2Z'/%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M15 8q4 4 0 8M18 4q8 8 0 16'/%3E%3C/svg%3E")}
+#sheet .fq-classic .fq-chat .ra-box[data-speaking]::before{mask:none;width:14px;height:14px}
+body:has(.fq-classic .pq-body:not([hidden])) #toast{pointer-events:none}
+@media(max-width:650px){
+ #sheet .fq-classic .fq-main-actions{padding-block:5px}
+ #sheet .fq-classic .fq-icon{width:34px;height:34px}
+ #sheet .fq-classic .fq-main-actions>button{padding:4px 0}
+}
+
+/* Use the existing short feedback label while the yard is open.
+   A transparent border leaves a 44px target around the smaller control. */
+body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest,
+.fq-classic .pq-body dialog > .sg-suggest {
+  box-sizing:border-box;
+  min-width:44px;
+  min-height:44px;
+  padding:2px 9px;
+  gap:5px;
+  font-size:14px;
+  line-height:1.2;
+  border:6px solid transparent;
+  background-clip:padding-box;
+  border-radius:22px;
+  box-shadow:none;
+}
+.fq-classic .pq-body dialog > .sg-suggest {
+  margin:0 auto;
+  justify-self:center;
+}
+body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest svg,
+.fq-classic .pq-body dialog > .sg-suggest svg {width:17px;height:17px}
+body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest .sg-full,
+.fq-classic .pq-body dialog > .sg-suggest .sg-full {display:none!important}
+body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest .sg-brief,
+.fq-classic .pq-body dialog:not(.fq-chat) > .sg-suggest .sg-brief {display:inline!important}
+#sheet .fq-classic .pq-body .fq-chat > .sg-suggest{grid-area:1/4;padding:0;width:44px;height:44px;color:#14313a;background:#f1e5c8;border:1px solid #ad9369;border-radius:5px}
+#sheet .fq-classic .pq-body .fq-chat > .sg-suggest:hover{background:#f1ce8a}
+#sheet .fq-classic .pq-body .fq-chat > .sg-suggest svg{color:inherit;width:20px;height:20px}
+@media(max-width:640px){
+  body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest {padding:0}
+  body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest .sg-brief {display:none!important}
+}
+
+#sheet .fq-classic .fq-goal .fq-heading{color:var(--ink,#202630)}
+#sheet .fq-classic .fq-goal .fq-label{color:var(--sea,#203851)}
+#sheet .fq-classic .fq-goal .fq-item{background:var(--sea,#203851)}
+#sheet .fq-classic .fq-goal .fq-line{overflow-wrap:anywhere}
+#sheet .fq-classic .fq-bar button.fq-return{white-space:nowrap;flex:none;overflow-wrap:normal;width:auto}
+#sheet .fq-classic .fq-talk-panel:empty{display:none}
+#sheet .fq-classic .fq-talk-panel .pq-talk{margin:0}
+</style>
 </head>
 <body>
 <header class="bar">
@@ -6349,8 +6528,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'world-war-one-2026-12-19-cast-1';
-const VERSION_LABEL = 'December 19, 2026 · Character proportions';
+const GAME_VERSION = 'world-war-one-2026-12-20-quest-controls-1';
+const VERSION_LABEL = 'December 20, 2026 · Walk up for a closer look';
 const KEY_COUNTED = 'ww1-game-counted-ww1-2026-11-23'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -9104,6 +9283,63 @@ let pqGraphics=(()=>{
 })();
 function pqSchool(){return pqGraphics==='school'||(pqGraphics==='auto'&&pqClassroom);}
 
+const questTools=(()=>{
+  const art={
+    walk:`<circle cx="32" cy="32" r="21" fill="#133539" stroke="url(#rim)" stroke-width="3"/>
+      <circle cx="32" cy="32" r="16" fill="none" stroke="#a67c41" stroke-width="1.3" stroke-dasharray="1 4"/>
+      <path fill="url(#gold)" d="M32 2 41 15 36 15 36 28 49 28 49 23 62 32 49 41 49 36 36 36 36 49 41 49 32 62 23 49 28 49 28 36 15 36 15 41 2 32 15 23 15 28 28 28 28 15 23 15Z"/>
+      <path fill="#fff4cc" stroke="none" d="M32 5 32 31 5 32 15 26 15 30 30 30 30 13 26 13Z"/>
+      <path fill="#9d5f28" stroke="none" d="M32 59 32 32 59 32 51 38 51 34 34 34 34 51 38 51Z"/>
+      <circle cx="32" cy="32" r="8" fill="url(#sea)" stroke="#ffefb2" stroke-width="2"/><circle cx="30" cy="29" r="2.4" fill="white" stroke="none"/>`,
+    look:`<path d="M2 32Q14 11 32 11T62 32Q49 52 32 52T2 32Z" fill="url(#gold)"/>
+      <path d="M5 32Q18 16 32 16T59 32Q46 48 32 48T5 32Z" fill="url(#ivory)"/>
+      <circle cx="32" cy="32" r="14.7" fill="url(#sea)"/>
+      <circle cx="32" cy="32" r="10.8" fill="none" stroke="#83dad0" stroke-width="4" stroke-dasharray="1 2"/>
+      <circle cx="32" cy="32" r="7.5" fill="#072326"/>
+      <path d="M5 32Q17 11 32 13T59 32Q47 20 32 20T5 32" fill="#2a2526" stroke="none"/>
+      <circle cx="26.6" cy="26" r="4.3" fill="white" stroke="none"/>
+      <circle cx="38" cy="36" r="1.7" fill="#fffde7" stroke="none"/>`,
+    hand:`<g transform="rotate(-24 32 36)">
+      <path id="finger" d="M24 59C23 54 19 52 16 47L7 32C4 26 10 23 14 27L20 34 20 8C20 1 29 1 29 8L30 24Q35 20 39 25Q45 22 48 29Q55 27 55 35L54 44C53 51 49 54 49 59Q36 63 24 59Z"/>
+      <use href="#finger" stroke="#ffdfa1" stroke-width="5"/>
+      <use href="#finger" fill="url(#brown)" stroke="#351d18" stroke-width="2.6"/>
+      <path d="M22 30V8Q22 5 25 6M10 30L15 37M32 26L33 31M41 27L42 32M50 31L50 34" fill="none" stroke="#edae79" stroke-width="2.4"/>
+      <path d="M30 24V33M39 25L39 34M48 29L47 36M20 34Q25 38 25 44" stroke="#71371e" stroke-width="2" fill="none"/>
+      <path d="M22 11V8Q24 4 27 8V11Q25 12 22 11Z" fill="#e4a476" stroke="none"/>
+      <path d="M26 57Q44 56 51 44L47 58Q36 61 26 57" stroke="none" fill="#743920" opacity=".55"/>
+    </g>`,
+    talk:`<path fill="url(#rim)" d="M11 44Q3 39 3 28C3-2 61-2 61 28Q61 50 30 50L12 60 15 46Z"/>
+      <path fill="url(#ivory)" d="M17 41Q7 37 7 27C7 3 57 3 57 27Q57 45 29 45L17 53 20 42Z" stroke="#bd8b4c" stroke-width="1.5"/>
+      <path d="M13 22Q20 10 39 13" stroke="#fff" fill="none" stroke-width="3"/>
+      <g fill="#17393a" stroke="none"><circle cx="19" cy="28" r="4"/><circle cx="32" cy="28" r="4"/><circle cx="45" cy="28" r="4"/></g>`,
+    inv:`<path fill="none" stroke-width="9" d="M21 20V12Q21 6 27 6H37Q43 6 43 12V20"/>
+      <path fill="none" stroke="#d9a15d" stroke-width="4" d="M21 20V12Q21 6 27 6H37Q43 6 43 12V20"/>
+      <rect x="5" y="16" width="54" height="41" rx="7" fill="url(#leather)"/>
+      <path d="M5 30V20Q5 14 12 14H52Q59 14 59 20V30Q38 42 5 30Z" fill="url(#leather)"/>
+      <path d="M9 28Q32 39 55 28M9 19H55M11 52H53" stroke="#ffd99b" stroke-dasharray="2.5 3.2" fill="none" stroke-width="1.6"/>
+      <path d="M26 29H38V46L32 50 26 46Z" fill="#7b4020"/><rect x="25" y="33" width="14" height="10" rx="2" fill="url(#rim)"/>
+      <path d="M32 36V40" stroke-width="3"/>`
+  };
+  const palette={
+    gold:['#ffffdf','#f5d58b','#b96b2c'],rim:['#fff5c4','#daa557','#895020','#ffe5a2'],
+    ivory:['#c2bda6','#fffef5','#f5e3bb'],
+    brown:['#cf8754','#b86d3e','#98522d'],
+    sea:['#0e292b','#236466','#58b5a8'],leather:['#f6c47a','#af5d2c','#61351e']
+  };
+  const tools={};
+  for(const [key,shape] of Object.entries(art)){
+    const defs=Object.entries(palette).filter(([id])=>shape.includes('#'+id+')')).map(([id,stops])=>
+      '<linearGradient id="'+id+'" x2="0" y2="1">'+stops.map((c,i)=>
+        '<stop offset="'+i/(stops.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>').join('');
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" stroke="#231c14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><defs>'+defs+'</defs>'+shape+'</svg>';
+    tools[key]='data:image/svg+xml,'+encodeURIComponent(svg);
+  }
+  return tools;
+})();
+function questIcon(verb){
+  return el('img',{class:'fq-icon','data-verb':verb,src:questTools[verb],alt:'','aria-hidden':'true',draggable:'false',width:32,height:32});
+}
+
 function perspectiveQuest(id) {
   const activity=storyActivity(String(id));
   const memory=activity&&walkMemory(id);
@@ -9111,6 +9347,7 @@ function perspectiveQuest(id) {
   const short=!!STORY_WALKS[id];
   if (!q) return null;
   const section = el('section', { class: 'pq-card noprint', 'aria-label': 'Story quest' });
+  section.classList.add('fq-classic');
   const h = el('h2', {class:'readable',text:q.title});
   const intro = el('p',{class:'readable pq-intro',text:q.intro});
   const launch = el('button',{class:'gamebtn pq-launch',type:'button',text:'Walk through the scene', 'aria-expanded':'false'});
@@ -9128,6 +9365,7 @@ function perspectiveQuest(id) {
   if(memory)intro.append(el('span',{class:'fq-echo-hook',text:'Your earlier choice opens a question for '+WALK_PEOPLE[q.setting].main[0].name+'.'}));
   section.append(vista,invitation,h,intro,launch,body);
   let cleanup = null;
+    const discoveryKey='storygames-perspective-discovery-v1:world-war-one:'+id;
   launch.onclick = () => {
     vista.hidden=body.hidden;
     section.classList.toggle('pq-folded',!body.hidden);
@@ -9138,14 +9376,14 @@ function perspectiveQuest(id) {
       body.replaceChildren(); body.hidden=true; launch.textContent='Walk through the scene'; launch.setAttribute('aria-expanded','false'); return;
     }
     body.hidden=false; launch.textContent='Close quest and return to the story'; launch.setAttribute('aria-expanded','true');
-    const instruction=el('p',{class:'readable pq-instruction',text:short?
-      'Explore three details in this imagined scene. Return to your story at any time.':
-      'Find three clues or talk with a character. The scene and conversations are imagined from the story.'});
+    openQuestWalk();
+  };
+  function openQuestWalk(caught=[],readOnly=false){
     const location=el('h3',{class:'readable pq-location',text:q.location});
     const stage=el('div',{class:'pq-stage','data-place':'quest'});
     const makeCanvas=()=>el('canvas',{class:'pq-world','aria-hidden':'true',width:640,height:360});
     let canvas=makeCanvas();stage.append(canvas);
-    const markers=el('div',{class:'pq-markers'});stage.append(markers);
+    const markers=el('div',{class:'pq-markers'});
     const controls=el('div',{class:'row tight pq-camera'});
     const left=el('button',{type:'button',class:'gamebtn',text:'← Turn view', 'aria-label':'Look left'});
     const reset=el('button',{type:'button',class:'gamebtn',text:'Centre view'});
@@ -9153,7 +9391,6 @@ function perspectiveQuest(id) {
     const flat=el('button',{type:'button',class:'gamebtn',text:'Text view'});controls.append(left,reset,right);
     const modeStatus=el('p',{class:'hint pq-mode',role:'status'});
     const clueList=el('div',{class:'pq-clues', 'aria-label':'Clues'});
-    const discoveryKey='storygames-perspective-discovery-v1:world-war-one:'+id;
     let remembered=[];
     try{const saved=load(discoveryKey,[]);if(Array.isArray(saved))remembered=saved.filter(i=>Number.isInteger(i)&&i>=0&&i<q.clues.length);}catch(e){/* storage unavailable */}
     const found=new Set(), selected=new Set(), clueCards=[], markerButtons=[], clueButtons=[];
@@ -9203,8 +9440,7 @@ function perspectiveQuest(id) {
     let lastExit=null;
     if(extra){mainObjects.push(extra.marker);mainWalk.stops.push(extra.approach);}
     let visiting=false,paths,stops,placeDot,returnView;
-    // Enter the open lane opposite the speaker so their speech bubble
-    // stays clear of the player's face, including on a narrow phone.
+    // Start in the open lane, clear of the other people in the scene.
     const startX=WALK_LANDSCAPES[q.setting]?.land&&main[0].at[0]<0?56:-56;
     const player={x:startX,z:110,yaw:.26,phase:0,moving:false,follow:false,orbit:0,
       objects:mainObjects,pins:true,projected:[],inspect:null,ambient:null};
@@ -9216,7 +9452,7 @@ function perspectiveQuest(id) {
     const otherWay=extra?el('button',{class:'fq-exit',type:'button',tabindex:'-1',title:extra.name,'aria-label':extra.name}):null;
     function faceExit(pin,target){
       pin.dataset.dir=target.approach[0]<-35?'left':target.approach[0]>35?'right':'down';
-      pin.hidden=true;stage.append(pin);
+      pin.hidden=true;
     }
     faceExit(way,primary);
     if(extra){
@@ -9230,6 +9466,34 @@ function perspectiveQuest(id) {
     const locals=()=>visiting?(place.secondary?[]:guests):main;
     const firstPerson=()=>visiting?3:4;
     const personAt=i=>locals()[i-firstPerson()];
+    // A character can also be a clue. Use the story's positions to associate
+    // their conversation with the close-up without changing either activity.
+    const speakerClues=main.map(person=>taskIndex(person));
+    function taskIndex(person){
+      return FIELD_TASKS[q.setting].targets.findIndex(({at})=>
+        Math.hypot(at[0]-person.at[0],at[2]-person.at[2])<=10);
+    }
+    const canPreview=i=>i>=0&&(i<(visiting?2:3)||!!personAt(i));
+    const dismissed=new Set();
+    function inReach(i,margin=0){
+      const [x,z]=stops[i],person=personAt(i);
+      const radius=17;
+      if(person&&Math.hypot(person.at[0]-player.x,person.at[2]-player.z)<=27+margin)return true;
+      return Math.hypot(x-player.x,z-player.z)<=radius+margin&&paths.clear([player.x,player.z],stops[i]);
+    }
+    // A single visit can reach both a person and an object. Don't reopen
+    // either when stepping away. Direct requests still work immediately.
+    function markVisit(){
+      stops.forEach((_,i)=>{if(canPreview(i)&&inReach(i))dismissed.add(i);});
+    }
+    function approachView(arrival=-1){
+      if(!walking||player.inspect||route.length||inspectOnArrival>=0)return false;
+      for(const i of dismissed)if(!inReach(i,9))dismissed.delete(i);
+      const i=canPreview(arrival)?arrival:stops.findIndex((_,j)=>canPreview(j)&&!dismissed.has(j)&&inReach(j));
+      if(i<0)return false;
+      toolbar.inspect(i);
+      return true;
+    }
     // Store only a speaker slot, topic and step alongside this route’s
     // other local references. A fresh journey starts with no questions.
     const voiceKey=person=>person===side?'away':String(main.indexOf(person));
@@ -9242,32 +9506,13 @@ function perspectiveQuest(id) {
     let memoryPanel=null;
     const greeting=el('p',{class:'readable fq-greeting',role:'status'});
     greeting.hidden=true;
-    function greetingFor(person,again){
-      if(again)return 'You’re back. Shall we pick up where we left off?';
-      const greetings=['I’m listening. What would you like to ask?','What’s on your mind?','Did you want to ask me something?','I have a moment. Go ahead.'];
-      return greetings[(Number(id)+person.name.length+(person===side?1:0))%greetings.length];
-    }
-    function greet(person){
-      if(!person||!walking||player.inspect){greeting.hidden=true;return;}
-      const prev=historyFor(person);
-      const words=greetingFor(person,prev.length);
-      const text=person.name+' — “'+words+'”';
-      if(greeting.textContent!==text)greeting.textContent=text;
-      greeting.hidden=false;
+    function greetingFor(){
+      return /^the /i.test(speaker)?'Hello!':'Hello, '+speaker+'!';
     }
     const people=el('div',{class:'fq-people',role:'group','aria-label':'People you can talk with'});
-    const bubbles=main.map((_,j)=>{
-      const pin=el('button',{class:'fq-bubble',type:'button',tabindex:'-1'});
-      pin.hidden=true;stage.append(pin);
-      pin.onclick=()=>goToObject(firstPerson()+j);
-      pin.onpointerenter=e=>{if(e.pointerType!=='touch')identify(firstPerson()+j);};
-      pin.onpointerleave=()=>identify(-1);
-      return pin;
-    });
     function showPeople(){
       greeting.hidden=true;
       if(memoryPanel)memoryPanel.hidden=visiting||talking;
-      for(const pin of bubbles)pin.hidden=true;
       people.replaceChildren();
       people.hidden=(!walking&&!textMode)||(visiting&&place.secondary);
       if(people.hidden)return;
@@ -9281,9 +9526,6 @@ function perspectiveQuest(id) {
           const key=String(j+5);
           b.setAttribute('aria-keyshortcuts',key);
           b.append(el('kbd',{'aria-hidden':'true',text:key}));
-          const pin=bubbles[j];
-          pin.title='Talk with '+name;
-          pin.setAttribute('aria-label',pin.title);
         }
         people.append(b);
       };
@@ -9313,7 +9555,7 @@ function perspectiveQuest(id) {
     drawMap();
     q.clues.forEach((_,i)=>{
       const pin=el('button',{class:'pq-beacon',type:'button',text:String(i+1),tabindex:'-1'});
-      pin.hidden=true;stage.append(pin);pins.push(pin);
+      pin.hidden=true;pins.push(pin);
       const button=el('button',{type:'button',class:'gamebtn','data-stop':i});
       destinations.push(button);targets.append(button);
     });
@@ -9345,58 +9587,8 @@ function perspectiveQuest(id) {
         near.textContent=nearby<0?'Move closer':nearby>=3||visiting?stopName(nearby):'Explore '+(nearby+1)+' · '+stopName(nearby);
         if(!route.length)notice.textContent=nearby<0?'':'Nearby — '+stopName(nearby);
       }
-      if(!player.inspect&&walking&&!route.length){
-        // An on-foot greeting is tied to the conversation stop, never a
-        // passing character on the other side of a wall.
-        greet(personAt(nearby));
-      }else{
-        greeting.hidden=true;
-      }
-      // Project the things being investigated, independently of where the player can stand.
-      const W=stage.clientWidth||640,H=stage.clientHeight||360;
-      const placed=[];
+    // Projected centres remain available to mouse and touch without markers.
       player.projected=points;
-      points.forEach((pt,i)=>{
-        const pin=personAt(i)?bubbles[i-firstPerson()]:i===3?way:i===exitIndex?otherWay:pins[i];
-        pin.hidden=!pt||!player.pins||!!player.inspect;
-        if(pin.hidden)return;
-        const tx=pt[0]*W/640,ty=pt[1]*H/360;
-        const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-        let x=clamp(tx,24,W-24),y=clamp(ty-(personAt(i)?29:i===3||i===exitIndex||visiting&&i===2?0:Math.min(H*.12+7,player.follow?78:58)),23,H-23);
-        // Park a marker against the edge if its subject is just outside a follow shot.
-        if(tx<0||tx>W||ty<0||ty>H)pin.dataset.edge=tx<0?'←':tx>W?'→':ty<0?'↑':'↓';
-        else delete pin.dataset.edge;
-        const free=(u,v)=>placed.every(([a,b])=>Math.abs(a-u)>=44||Math.abs(b-v)>=44);
-        // Keep an entrance directly below a nearby clue on narrow screens.
-        if(!visiting&&i===3&&!free(x,y)){
-          const below=Math.max(...placed.filter(([u])=>Math.abs(x-u)<44).map(([,v])=>v+45));
-          if(below<=H-23)y=below;
-        }
-        if(!free(x,y)){
-          // Keep speech bubbles beside the person's head when a clue is overhead.
-          const offsets=personAt(i)?[[45,0],[-45,0],[45,24],[-45,24],[0,-46],[0,46]]:
-            [[0,-46],[46,0],[-46,0],[0,46]];
-          for(const [a,b] of [...offsets,[46,-46],[-46,-46],[46,46],[-46,46],[0,-92],[92,0],[-92,0],[0,92]]){
-            const nx=clamp(x+a,24,W-24),ny=clamp(y+b,23,H-23);
-            if(free(nx,ny)){x=nx;y=ny;break;}
-          }
-        }
-        placed.push([x,y]);
-        pin.dataset.near=String(nearby===i);
-        pin.style.left=x+'px';pin.style.top=y+'px';
-      });
-      const path=player.guidePath||[];
-      pathOverlay.style.display=path.length?'':'none';
-      if(path.length){
-        pathOverlay.setAttribute('viewBox','0 0 640 360');
-        track.setAttribute('points',path.map(p=>p.join(',')).join(' '));
-      }
-      const focus=player.here;
-      pennant.hidden=!focus||!!player.inspect;
-      if(focus){
-        pennant.style.left=focus[0]/6.4+'%';
-        pennant.style.top=focus[1]/3.6+'%';
-      }
     }
     function selectTarget(i){
       destination=i;
@@ -9483,7 +9675,7 @@ function perspectiveQuest(id) {
         }
         if(!route.length){
           notice.textContent=destination<0?'':'At '+stopName(destination)+'. Press E to explore.';
-          selectTarget(-1);
+          if(inspectOnArrival>=0)selectTarget(-1);
         }
       }
       const moved=Math.hypot(player.x-before[0],player.z-before[1]);
@@ -9492,6 +9684,7 @@ function perspectiveQuest(id) {
         player.phase+=moved*.116;
       }
       if(moved&&(dx||dz||(!route.length&&inspectOnArrival<0))&&crossExit())return;
+      if((moved||destination>=0)&&approachView(destination))return;
       const running=route.length>0||((dx||dz)&&moved>0);
       player.moving=!!running&&!quiet;
       if(!running&&(dx||dz)&&!moved)notice.textContent='Path blocked. Try another direction.';
@@ -9516,12 +9709,16 @@ function perspectiveQuest(id) {
       if(!walking)return;
       stopMotion();stopWalk(false);clearLook();stage.focus({preventScroll:true});
       const path=point&&paths.route([player.x,player.z],point);
-      if(!path){paint();notice.textContent='Choose open ground inside the walking area.';return;}
+      if(!path){
+        paint();
+        notice.textContent='Try another spot on the floor.';
+        return;
+      }
       route=path;selectTarget(i);
       const rect=stage.getBoundingClientRect();
       if(rect.bottom<110||rect.top>innerHeight-80)loom.scrollIntoView({block:'center',behavior:'instant'});
       if(inspect)inspectOnArrival=i;
-      notice.textContent=i<0?'Walking…':personAt(i)?'Walking over to talk with '+personAt(i).name+'…':'Walking to '+stopName(i)+'…';
+      notice.textContent=i<0||!inspect?'Walking…':personAt(i)?'Walking over to talk with '+personAt(i).name+'…':'Walking to '+stopName(i)+'…';
       nextStep();
     }
     // Cross on foot or by tapping the ground. On return, step clear of the
@@ -9547,7 +9744,8 @@ function perspectiveQuest(id) {
       held.set(key,dir);pads[dir].dataset.held='true';notice.textContent='';
       // Even a short tap between frames moves the character.
       if(held.size===1){
-        const [x,z]=moves[dir];slide(x,z,3);if(crossExit())return;
+        const [x,z]=moves[dir];slide(x,z,3);
+        if(crossExit()||approachView())return;
         player.yaw=Math.atan2(x,z)+player.orbit*.145;paint();
       }
       nextStep();
@@ -9575,17 +9773,24 @@ function perspectiveQuest(id) {
     stage.addEventListener('keydown',e=>{
       if(!walking||e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;
       const key=e.key.toLowerCase();
-      if(/^[123]$/.test(key)&&!e.repeat){e.preventDefault();e.stopPropagation();goToObject(Number(key)-1);}
-      else if(/^[56]$/.test(key)&&!e.repeat&&locals()[Number(key)-5]){e.preventDefault();goToObject(firstPerson()+Number(key)-5);}
+      if(player.inspect&&e.target===stage&&key==='enter'&&!e.repeat){
+        e.preventDefault();e.stopPropagation();toolbar.touchDetail();
+      }else if(/^[123]$/.test(key)&&!e.repeat){e.preventDefault();e.stopPropagation();(toolbar?.pick||goToObject)(Number(key)-1);}
+      else if(/^[56]$/.test(key)&&!e.repeat&&locals()[Number(key)-5]){
+        e.preventDefault();
+        const i=firstPerson()+Number(key)-5;
+        if(toolbar.verb==='walk')goToObject(i);
+        else (toolbar?.pick||goToObject)(i);
+      }
       else if(key==='7'&&!e.repeat&&extra&&!visiting){e.preventDefault();goToObject(exitIndex);}
       else if(key==='4'&&!e.repeat){e.preventDefault();goToObject(visiting?2:3);}
       else if(key==='q'||key==='r'){e.preventDefault();if(!e.repeat)orbit(key==='q'?-1:1);}
       else if(key==='h'&&!e.repeat){e.preventDefault();giveHint();}
-      else if(key==='b'&&!e.repeat){e.preventDefault();openBook();}
       else if(keys[key]){e.preventDefault();e.stopPropagation();if(!e.repeat)press(key,keys[key]);}
       else if(key==='escape'){
         e.preventDefault();
-        if(visiting){if(player.inspect){clearLook();paint();}else changePlace(false);}
+        if(player.inspect){clearLook();paint();}
+        else if(visiting){if(player.inspect){clearLook();paint();}else changePlace(false);}
         else{setWalking(false);walk.focus();}
       }
       else if(key==='e'&&!e.repeat&&!near.disabled){e.preventDefault();near.click();}
@@ -9597,7 +9802,7 @@ function perspectiveQuest(id) {
     walk.onclick=()=>setWalking(!walking);
     home.onclick=()=>{
       if(visiting&&!changePlace(false))return;
-      clearLook();stopWalk(false);Object.assign(player,{x:startX,z:110,yaw:.26,phase:0,orbit:0,follow:false});cameraLabel();
+      dismissed.clear();clearLook();stopWalk(false);Object.assign(player,{x:startX,z:110,yaw:.26,phase:0,orbit:0,follow:false});cameraLabel();
       stage.focus({preventScroll:true});paint();notice.textContent='Back at the starting point.';
     };
     near.onclick=()=>{
@@ -9612,13 +9817,13 @@ function perspectiveQuest(id) {
       if(visiting){seeNearby(i);return;}
       if(i===3||i===exitIndex){changePlace(true,i===3?primary:extra);return;}
       choose(i);labelStops();
+      if(toolbar?.verb==='use')toolbar.act(i);
       notice.textContent=found.size===q.clues.length?'All three found. You can return to your story.':'Clue '+(i+1)+' added to your notes.';
-
     };
     const panel=el('section',{class:'pq-interview','aria-label':'Story conversation'});
     panel.id='interview-'+id;panel.hidden=true;
     talk.setAttribute('aria-controls',panel.id);
-    const lead=el('p',{class:'readable pq-lead',text:'Ask '+speaker+' a question. These imagined replies are based on the story.'});
+    const lead=el('p',{class:'readable pq-lead',text:'Ask '+speaker+' a question.'});
     const topics=el('div',{class:'pq-topics'});
     const dialogue=el('div',{class:'pq-dialogue',tabindex:'-1'});dialogue.hidden=true;
     const ask=el('p',{class:'readable pq-asked'});
@@ -9665,7 +9870,7 @@ function perspectiveQuest(id) {
     }
     talk.onclick=()=>switchMode(true);
     explore.onclick=()=>switchMode(false);
-    back.onclick=()=>{switchMode(false);explore.focus();};
+    back.onclick=()=>{switchMode(false);if(!textMode)setWalking(true);else talk.focus();};
     function stopMotion(){
       if(frameId!==null)cancelAnimationFrame(frameId);
       frameId=null;
@@ -9778,18 +9983,17 @@ function perspectiveQuest(id) {
     function setCameraButtons(){
       left.disabled=viewAngle<=-2;right.disabled=viewAngle>=2;reset.disabled=viewAngle===0;
     }
-    function paint(gesture=0){
+    function paint(gesture=0,ambientOnly=false){
       if(!world||textMode)return;
       try{
         crossing();player.route=route;player.stepping=held.size>0;
+        player.turning=!!pointerStart?.dragging;
         const positions=world.paint(closeUp,gesture,walking?player:null,task.targets.map(t=>t.at),movingWidth());
+        // No camera or route change on an idle tick. Leave map dots, live
+        // captions and action buttons alone until the next user action.
+        if(ambientOnly)return;
         if(walking){showPosition(positions);return;}
-        if(talking||closeUp>0){markers.hidden=true;return;}
-        positions.forEach(([x,y],i)=>{
-          markerButtons[i].style.left='clamp(25px, '+(x/640*100)+'%, 100% - 25px)';
-          markerButtons[i].style.top='clamp(25px, '+(y/360*100)+'%, 100% - 25px)';
-        });
-        markers.hidden=false;
+        markers.hidden=true;
       }
       catch(e){release();fallback.hidden=false;setText(true);}
     }
@@ -9804,7 +10008,7 @@ function perspectiveQuest(id) {
       stopMotion();closeUp=Number(talking);textMode=on||!world;stage.hidden=textMode;left.hidden=reset.hidden=right.hidden=textMode;flat.hidden=!world;
       graphics.hidden=textMode;
       flat.textContent=textMode?'3D view':'Text view';
-      modeStatus.textContent=!world?'Using text view. All questions, clues and story choices are available.':textMode?'Text view: all clue and evidence actions work here.':'Turn with the buttons or swipe. Choose a number or a clue below.';
+      modeStatus.textContent=!world?'Using text view. All questions, clues and story choices are available.':textMode?'Text view: all clue and evidence actions work here.':classic?'Swipe to turn. Tap something in the picture or choose a clue below.':'Turn with the buttons or swipe. Choose a number or a clue below.';
       controls.hidden=talking||textMode;modeStatus.hidden=talking&&!!world;
       reading.hidden=!textMode;
       deckMode();if(!textMode){setCameraButtons();paint();}
@@ -9815,13 +10019,13 @@ function perspectiveQuest(id) {
       if(next!==viewAngle){world.turn(next-viewAngle);viewAngle=next;}
       setCameraButtons();paint();
     }
-    left.onclick=()=>turn(-1);right.onclick=()=>turn(1);reset.onclick=()=>turn(-viewAngle);flat.onclick=()=>setText(!textMode);
+    left.onclick=()=>turn(-1);right.onclick=()=>turn(1);reset.onclick=()=>turn(-viewAngle);flat.onclick=()=>{setText(!textMode);if(!textMode)setWalking(true);};
     let pointerStart=null;
     let resizeObserver=null;
     if(typeof ResizeObserver==='function'){resizeObserver=new ResizeObserver(()=>paint());resizeObserver.observe(stage);}
     const close=el('button',{type:'button',class:'secondary',text:'Return to the story'});
     close.onclick=()=>{launch.click();launch.focus();};
-    // A separate, optional field book. Never write into a story inventory or choice.
+    // Quest actions stay separate from story inventory and choices.
     const task=FIELD_TASKS[q.setting];
     const [source,recipient]=task.pair;
     const recordKey=discoveryKey+':field-v1';
@@ -9843,34 +10047,47 @@ function perspectiveQuest(id) {
       player.follow=!player.follow;player.orbit=0;player.inspect=null;
       cameraLabel();remember();paint();stage.focus({preventScroll:true});
     });
+    function canTurnDetail(){
+      return player.inspect?.watch||player.inspect?.study;
+    }
     function cameraLabel(){
       followCam.textContent=player.follow?'Wide view':'Follow';
       followCam.setAttribute('aria-pressed',String(player.follow));
-      aimLeft.disabled=player.orbit<=-2;aimRight.disabled=player.orbit>=2;
+      const a=canTurnDetail()?player.inspect.angle:player.orbit;
+      aimLeft.disabled=a<=-2;aimRight.disabled=a>=2;
     }
     function orbit(step){
       if(!world||!walking)return;
+      if(canTurnDetail()){
+        player.inspect.angle=Math.max(-2,Math.min(2,player.inspect.angle+step));
+        cameraLabel();paint();stage.focus({preventScroll:true});
+        return;
+      }
       player.orbit=Math.max(-2,Math.min(2,player.orbit+step));
       player.inspect=null;cameraLabel();remember();paint();stage.focus({preventScroll:true});
     }
     lens.append(aimLeft,followCam,aimRight);
-    const showPins=button('fq-pins','Markers',()=>{
-      player.pins=!player.pins;
-      showPins.setAttribute('aria-pressed',String(player.pins));
-      paint();
+    // Inspect the actual walking model from where the student is standing.
+    // Keep location, direction, markers and the prior lens on return.
+    const selfView=button('fq-self','See '+speaker,()=>{
+      if(!walking||!world)return;
+      if(player.inspect?.self)clearLook();
+      else{
+        stopWalk(false);clearLook();
+        player.inspect={self:true,label:speaker,note:'Walk or tap the scene to return.'};
+      }
+      remember();paint();stage.focus({preventScroll:true});
     });
-    showPins.setAttribute('aria-pressed','true');
     const help=button('fq-hint','Hint',giveHint);
-    const journal=button('fq-book','Field book',openBook);
     const tool=button('fq-item','Use item',armItem);
-    const tools=el('div',{class:'fq-tools'},[help,journal]);
+    const tools=el('div',{class:'fq-tools'},[help]);
     const objective=el('div',{class:'fq-goal'});
     const objectiveLabel=el('span',{class:'fq-label'});
     const goalLine=el('span',{class:'readable fq-line'});
-    const hintBox=el('div',{class:'fq-advice'});
-    const guidance=el('p',{class:'readable',role:'status'});
-    const dismiss=button('fq-dismiss','Close hint',()=>{hintBox.hidden=true;help.focus({preventScroll:true});});
-    hintBox.append(guidance,dismiss);hintBox.hidden=true;
+    const hintBox=el('div',{class:'fq-heading fq-task-hint'});
+    const guidance=el('span',{class:'readable',role:'status'});
+    hintBox.append(el('span',{class:'fq-label',text:'Hint'}),guidance);
+    hintBox.hidden=true;
     const outcome=el('div',{class:'fq-outcome'});
     const action=button('fq-act','',()=>respond(selectedStop));
     const zoom=button('fq-zoom','Look closer',()=>{
@@ -9886,15 +10103,16 @@ function perspectiveQuest(id) {
     const study=el('dialog',{class:'sg-study','aria-label':'Examine the evidence'});
     const handle=button('fq-handle','Study object',openStudy);
     const actionRow=el('div',{class:'fq-row'},[action,zoom,handle]);
-    section.append(study);
+    body.append(study);
     study.addEventListener('close',()=>{
       if(study.open)return;
       study.replaceChildren();
-      if(handle.isConnected)handle.focus({preventScroll:true});
+      if(walking)stage.focus({preventScroll:true});
+      else if(handle.isConnected)handle.focus({preventScroll:true});
       refreshCrossing();
     });
     function openStudy(){
-      const i=selectedStop;
+      const i=walking&&player.inspect?task.targets.indexOf(player.inspect):selectedStop;
       if(i<0||visiting||study.open)return;
       if(walking)stopWalk(false);
       pauseCrossing();
@@ -9963,17 +10181,9 @@ function perspectiveQuest(id) {
       study.append(compare,choices);
       study.showModal();study.scrollTop=0;
     }
-
     const sceneLabel=el('div',{class:'fq-scene-label','aria-hidden':'true'});sceneLabel.hidden=true;
-    const pathOverlay=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    pathOverlay.setAttribute('class','fq-route');pathOverlay.setAttribute('aria-hidden','true');
-    const track=document.createElementNS(pathOverlay.namespaceURI,'polyline');pathOverlay.append(track);
-    const pennant=el('div',{class:'fq-pennant','aria-hidden':'true'});pennant.hidden=true;
-    stage.append(pathOverlay,pennant,sceneLabel);
-    const info=el('dialog',{class:'fq-journal','aria-label':'My field book'});
-    // Native dialog focus restoration also lets a revisit move focus into the scene.
+    stage.append(sceneLabel);
     const progress=el('span',{class:'fq-total'});
-    journal.append(progress);
     const dock=el('div',{class:'fq-dock'});
     const head=el('div',{class:'fq-heading'},[objectiveLabel,goalLine]);
     objective.append(head,tool);
@@ -10002,6 +10212,10 @@ function perspectiveQuest(id) {
         bindCanvas();
         openWorld();
         if(!world){fallback.hidden=false;setText(true);people.querySelector('button')?.focus();return;}
+        if(player.inspect?.person&&!player.inspect.tabby){
+          const subject=world.portraitView(player.inspect.person.at);
+          Object.assign(player.inspect,{subject,view:subject?.view});
+        }
         world.turn(viewAngle);
       }
       paint();
@@ -10022,7 +10236,6 @@ function perspectiveQuest(id) {
       notice.textContent=lightStudy.value==='story'?'Back to the light in the story.':
         lightStudy.selectedOptions[0].textContent+'. The story time stays the same.';
     };
-    modes.insertBefore(showPins,flat);
     modes.insertBefore(lightStudy,flat);
     dock.append(objective,modes);
     outcome.append(detail,actionRow,response,itemMessage);
@@ -10057,7 +10270,8 @@ function perspectiveQuest(id) {
       const ctx=portrait.getContext('2d');
       if(!subject||!ctx)return false;
       try{
-        world.paint(0,0,{...player,inspect:{view:subject.view,subject},moving:false,ambientMoving:false});
+      const inspect={view:subject.view,subject};
+        world.paint(0,0,{...player,inspect,moving:false,ambientMoving:false});
         const h=canvas.height,w=h*.8;
         portrait.width=384;portrait.height=480;
         ctx.imageSmoothingQuality='high';
@@ -10071,22 +10285,34 @@ function perspectiveQuest(id) {
       if(window.__ra?.RA.state==='reading')stopSpeaking();
       const roaming=walking&&!textMode;
       if(roaming)pauseCrossing();
-      const whatIf=q.imagined||q.setting==='minasDyke'||(inSide&&q.setting==='landryHearth')||(!inSide&&q.setting==='office');
-      const label=whatIf?'Imagined conversation · What if you could talk?':'Imagined conversation';
-      chat.setAttribute('aria-label',label+' · '+person.name);
+      const label='Talk with';
+      chat.setAttribute('aria-label',label+' '+person.name);
       const portrait=el('canvas',{class:'fq-portrait',width:320,height:400,'aria-hidden':'true'});
       portrait.hidden=!roaming||!drawPortrait(person,portrait);
       const name=el('h3',{class:'readable',text:person.name,tabindex:'-1',autofocus:''});
-      const heading=el('div',{class:'fq-chat-head'},[el('p',{class:'readable fq-chat-label',text:label}),name]);
+      const heading=el('div',{class:'fq-chat-head'},[name]);
       const asked=el('p',{class:'readable fq-asked'});
-      const said=el('p',{class:'readable fq-said',tabindex:'-1'});
+      const said=el('span',{class:'readable fq-said',tabindex:'-1'});
       const prompt=el('p',{class:'readable fq-ask'});
       const questions=el('div',{class:'fq-questions'});
       const again=el('button',{type:'button',class:'fq-again',text:'Ask again',onclick:restart});
-      const bye=el('button',{type:'button',class:'fq-bye',text:'End conversation',onclick:()=>chat.close()});
+      const bye=el('button',{type:'button',class:'fq-bye',text:'Goodbye',onclick:()=>chat.close()});
       const read=el('button',{type:'button',class:'ra-box',text:'Read aloud',onclick:()=>window.__ra.readChat(chat)});
       read.hidden=typeof window.__ra?.readChat!=='function';
-      const actions=el('div',{class:'fq-chat-actions'},[read,again,bye]);
+      read.title=read.textContent;
+      const actions=el('div',{class:'fq-chat-actions'},[again,bye]);
+      // Like the adventure, show either a short list of things to say or
+      // one reply. The entire reply is a keyboard and touch target.
+      const next=el('button',{class:'fq-continue',type:'button',onclick:()=>{
+        hush();
+        next.hidden=said.hidden=true;
+        const remaining=choices.find(b=>!b.hidden);
+        questions.hidden=!remaining;
+        actions.hidden=false;
+        again.hidden=!!remaining;
+        chat.scrollTop=0;
+        (remaining||bye).focus({preventScroll:true});
+      }},[said,el('span',{text:'Next',class:'fq-next-line'})]);
       function hush(){
         if(window.__ra?.RA?.scope===chat)stopSpeaking();
       }
@@ -10094,7 +10320,6 @@ function perspectiveQuest(id) {
       const topics=hasMemory?[...person.turns,memory.turn]:person.turns;
       const prior=historyFor(person);
       const choices=topics.map(([,answer,follow,reply],topic)=>{
-
         const choice=el('button',{type:'button',class:'readable'});
         if(hasMemory&&topic===topics.length-1)choice.classList.add('fq-recall');
         choice.onclick=()=>{
@@ -10109,12 +10334,10 @@ function perspectiveQuest(id) {
             choice.textContent=follow;
             choice.setAttribute('data-follow','');
           }
-          prompt.textContent='Ask another question';
-          prompt.hidden=questions.hidden=choices.every(b=>b.hidden);
-          // Announce the answer and put the remaining questions next in tab order.
-          said.focus({preventScroll:true});
+          questions.hidden=prompt.hidden=actions.hidden=true;
+          next.hidden=false;
           chat.scrollTop=0;
-          if(said.getBoundingClientRect().bottom>chat.getBoundingClientRect().bottom)chat.scrollTop=asked.offsetTop-10;
+          next.focus({preventScroll:true});
         };
         return choice;
       });
@@ -10123,14 +10346,15 @@ function perspectiveQuest(id) {
         asked.hidden=said.hidden=again.hidden=true;
         asked.textContent=said.textContent='';
         prompt.hidden=questions.hidden=false;
-        prompt.textContent='What would you like to ask?';
+        prompt.textContent=greetingFor();
         choices.forEach((b,i)=>{
           b.textContent=topics[i][0];b.hidden=false;b.removeAttribute('data-follow');
         });
         if(chat.open)choices[0].focus();
       }
       questions.append(...choices);
-      chat.replaceChildren(portrait,heading,el('div',{class:'fq-exchange'},[asked,said,prompt,questions]),actions);
+      next.hidden=true;
+      chat.replaceChildren(portrait,heading,read,el('div',{class:'fq-exchange'},[prompt,questions,next]),actions);
       restart();
       if(prior.length){
         // Let a student resume an unfinished exchange, with the previous
@@ -10148,19 +10372,12 @@ function perspectiveQuest(id) {
             }
           });
         }else prompt.textContent='Welcome back. Which question would you like to revisit?';
-        const [topic,lastStep]=prior[prior.length-1].split('.').map(Number);
-        const previous=topics[unfinished<0?topic:unfinished];
-        if(previous){
-          const first=unfinished>=0||lastStep===1;
-          asked.textContent='Last time you asked “'+previous[first?0:2]+'”';
-          said.textContent=previous[first?1:3];
-          asked.hidden=said.hidden=false;
-        }
-      }else prompt.textContent=greetingFor(person,false);
+        again.hidden=unfinished!==-1||fresh;
+        prompt.textContent=greetingFor();
+      }else prompt.textContent=greetingFor();
       chat.onclose=()=>{
         hush();
         if(roaming&&walking&&stage.isConnected){
-          greet(personAt(nearby));
           stage.focus({preventScroll:true});
           refreshCrossing();
         }
@@ -10168,11 +10385,10 @@ function perspectiveQuest(id) {
       chat.showModal();
       chat.scrollTop=0;
     }
-
     function changePlace(enter,target=primary){
       // Own only one set of meshes at a time, on the original canvas.
       release();
-      lastExit=enter?null:place;
+      lastExit=enter?null:place;dismissed.clear();
       place=enter?target:primary;
       if(otherWay)otherWay.hidden=true;
       visiting=enter;nearby=-1;near.textContent='';pointerStart=null;selectedStop=-1;
@@ -10200,7 +10416,8 @@ function perspectiveQuest(id) {
     function seeNearby(i){
       const sight=place.sights[i];
       if(!sight){changePlace(false);return;}
-      sceneLabel.hidden=true;player.inspect=sight;
+      sceneLabel.hidden=true;
+      player.inspect=sight;
       remember();paint();stage.focus({preventScroll:true});
     }
     // One timer for animal crossings, shifting light and precipitation.
@@ -10211,7 +10428,7 @@ function perspectiveQuest(id) {
       player.ambientMoving=false;player.ambient=null;
     }
     function crossing(){
-      if(!world||!walking||!inView||player.inspect||info.open||chat.open||study.open||document.hidden){
+      if(!world||!walking||!inView||player.inspect||chat.open||study.open||document.hidden){
         pauseCrossing();return;
       }
       if(motionOff()){pauseCrossing();player.ambient=6.7;return;}
@@ -10250,20 +10467,30 @@ function perspectiveQuest(id) {
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     preference.addEventListener?.('change',refreshCrossing);
     document.addEventListener('visibilitychange',refreshCrossing);
-    info.addEventListener('close',refreshCrossing);
     const nextStop=()=>!done.has(source)?source:!done.has(recipient)||!used?recipient:
       task.targets.findIndex((_,i)=>!done.has(i));
+    const steps=task.targets.map(t=>t.name+' · '+t.action+'.');
     function remember(){
       updateCount();
       passage.hidden=!walking;
       if(otherPassage)otherPassage.hidden=!walking||visiting;
-      widen.hidden=!visiting||!player.inspect;
+      const watching=!!player.inspect?.watch;
+      widen.hidden=!player.inspect||!!player.inspect.self;
+      selfView.hidden=!walking;
+      selfView.setAttribute('aria-pressed',String(!!player.inspect?.self));
+      selfView.textContent=player.inspect?.self?'Back to view':'See '+speaker;
       help.hidden=visiting&&walking;
       const count=done.size;
       progress.textContent=allDone()?' ✓':' '+count+'/3';
       objectiveLabel.textContent=allDone()?'Quest complete':using?'Choose a target':'Your task';
-      goalLine.textContent=allDone()?'Your field book is complete for this scene.':using?
+      goalLine.textContent=allDone()?'You’ve explored all three clues.':using?
         task.use:task.goal;
+      if(!allDone()){
+        const i=nextStop();
+        objectiveLabel.textContent='Your task';
+        goalLine.textContent=textMode?'Choose “'+task.targets[i].name+'”, then “'+
+          (i===recipient?task.use:task.targets[i].action)+'”.':steps[i];
+      }
       tool.hidden=!done.has(source);
       tool.disabled=used;
       tool.setAttribute('aria-pressed',String(using));
@@ -10276,18 +10503,29 @@ function perspectiveQuest(id) {
       finish.hidden=visiting||!allDone();
       if(visiting&&walking){
         objectiveLabel.textContent=player.inspect?.label||'Explore nearby';
-        goalLine.textContent=player.inspect?.note||'Look at the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'. Choose 3 to return.';
+        goalLine.textContent=player.inspect?.note||'Use the eye to inspect the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'.';
         tool.hidden=true;
+      }
+      // The result is already visible under the icons. Text view keeps all the cards.
+      notebook.hidden=short&&walking;
+      const viewed=!visiting?task.targets.indexOf(player.inspect):-1;
+      const shown=viewed>=0?viewed:selectedStop;
+      if(walking&&player.inspect?.person){
+        objectiveLabel.textContent=player.inspect.label;
+        goalLine.textContent=player.inspect.note;
+      }else if(walking&&!visiting&&shown>=0){
+        const t=task.targets[shown];
+        objectiveLabel.textContent=allDone()?'Quest complete':t.name;
+        const cue='. Choose the hand, then tap '+(t.name)+'.';
+        goalLine.textContent=done.has(shown)?t.result:t.action+cue;
       }
       if(!finish.hidden)finish.replaceChildren(el('strong',{text:'Quest complete'}),el('span',{class:'readable',text:task.finish}));
       action.hidden=selectedStop<0;
       zoom.hidden=!walking||selectedStop<0;
-      const code=WALK_LANDSCAPES[q.setting]?.props?.[selectedStop];
-      handle.hidden=selectedStop<0;
-      handle.textContent=code?({letter:'Open letter',map:'Unfold map',book:'Open book',ledger:'Read ledger',
-        photo:'Examine photograph',paper:'Unfold paper'}[code]||'Study object'):'Compare clues';
+      handle.hidden=shown<0||walking;
+      handle.textContent='Compare clues';
       zoom.textContent=player.inspect?'Back to view':'Look closer';
-      outcome.hidden=selectedStop<0;
+      outcome.hidden=selectedStop<0||walking;
       if(selectedStop>=0){
         const target=task.targets[selectedStop];
         const available=selectedStop===recipient&&done.has(source)&&!used;
@@ -10295,10 +10533,11 @@ function perspectiveQuest(id) {
         action.disabled=!available&&done.has(selectedStop);
         response.hidden=!done.has(selectedStop);
         response.textContent=target.result;
-        if(selectedStop===source&&done.has(source)&&!used)message('Saved to your field book · '+task.tool);
+        if(selectedStop===source&&done.has(source)&&!used)message('You have the '+task.tool);
         else if(selectedStop===recipient&&used&&!allDone())message(task.finish);
         else message('');
       }
+      toolbar?.sync();
     }
     function message(text){
       itemMessage.textContent=text;itemMessage.hidden=!text;
@@ -10319,7 +10558,11 @@ function perspectiveQuest(id) {
       focusTask(i);remember();
       if(using&&i===recipient)respond(i);
       else if(using)message('Try the '+task.tool.toLowerCase()+' with another detail. The hint can help.');
-      compact.scrollIntoView({block:'nearest',behavior:'instant'});
+      if(!walking)compact.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+    function showTarget(i){
+      markVisit();player.inspect=task.targets[i];
+      remember();paint();
     }
     function respond(i){
       if(i<0||!found.has(i))return;
@@ -10329,71 +10572,60 @@ function perspectiveQuest(id) {
       if(apply){used=true;using=false;}
       writePage();hintBox.hidden=true;
       remember();
-      if(i===source&&!used)message('Added to your field book · '+task.tool+'. Select Use to try it with another detail.');
+      if(i===source&&!used)message('You have the '+task.tool+'. Select Use to try it with another detail.');
       if(apply&&!allDone())message(task.finish);
       if(walking){
         // Let the player turn towards the discovery. Leave the view steady for reduced motion.
-        if(!motionOff()&&!player.moving&&!route.length)frameView(true);
+        if(!visiting){
+          showTarget(i);
+          if(using&&i!==recipient)toolbar.tip('Try the '+task.tool.toLowerCase()+' with another detail.');
+        }
+        else if(!motionOff()&&!player.moving&&!route.length)frameView(true);
         stage.focus({preventScroll:true});
       }else if(clueButtons[i].isConnected)clueButtons[i].focus({preventScroll:true});
-      compact.scrollIntoView({block:'nearest',behavior:'instant'});
+      if(!walking)compact.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     function armItem(){
       if(used||!done.has(source))return;
       if(selectedStop===recipient){respond(recipient);return;}
-      using=!using;remember();
-      if(using){
-        guidance.textContent=task.use+'. Select a person or object in the scene, or choose a destination.';
-        hintBox.hidden=false;
-      }else hintBox.hidden=true;
+      using=!using;
+      if(using&&walking){clearLook();toolbar.select('use');}
+      else remember();
+      if(using&&walking)goalLine.textContent=task.use+'. Choose the hand and tap '+task.targets[recipient].name+'.';
+    }
+    function showHint(text){
+      hintBox.hidden=false;
+      guidance.textContent=text;
     }
     function giveHint(){
-      if(visiting&&walking){notice.textContent='Choose 1 or 2 to look closer, or 3 to return to the quest.';return;}
+      if(!hintBox.hidden&&(visiting||allDone()||hintStep===0)){
+        hintBox.hidden=true;return;
+      }
+      if(visiting&&walking){
+        showHint('Use the eye on '+place.sights[0].label+' or '+place.sights[1].label+'. Choose '+passage.textContent+' to return.');return;
+      }
+      if(allDone()){showHint('You found all three clues. Choose Story when you are ready.');return;}
       const i=nextStop();
-      if(i<0){guidance.textContent='You have completed this quest. Choose Return to the story when you are ready.';}
+      if(i<0){showHint('You have completed this quest. Choose Return to the story when you are ready.');}
       else{
         if(hintFor!==i){hintFor=i;hintStep=0;}
         const t=task.targets[i],useHere=i===recipient&&done.has(source)&&!used;
-        const hints=[t.hint,'Find '+t.name+' at marker '+(i+1)+'.',
-          'Choose '+(i+1)+' · '+t.name+', then select “'+(useHere?task.use:t.action)+'”.'];
-        guidance.textContent=hints[hintStep];
+        const hints=[t.hint,'Use the eye to look at '+t.name+'.','Choose the hand, then tap '+t.name+'.'];
+        if(textMode)hints[1]=hints[2]='Choose '+q.clues[i][0]+', then “'+(useHere?task.use:t.action)+'”.';
+        showHint(hints[hintStep]);
         hintStep=(hintStep+1)%hints.length;
         for(let j=0;j<3;j++)pins[j].classList.toggle('fq-next',i===j);
       }
-      hintBox.hidden=false;hintBox.scrollIntoView({block:'nearest',behavior:'instant'});
     }
-    function openBook(){
-      if(walking)pauseWalk();
-      const heading=el('h3',{text:'Field book'});
-      const closeBook=button('fq-close','Back to scene',()=>info.close());
-      const top=el('div',{class:'fq-bookbar'},[heading,closeBook]);
-      const cover=el('div',{class:'fq-leaf'},[el('img',{alt:'',src:stillviews[q.setting]}),
-        el('div',{},[el('strong',{text:q.location}),el('p',{text:task.goal})])]);
-      info.replaceChildren(top,cover);
-      if(done.has(source))info.append(el('p',{class:'fq-tool-name',text:'In your bag · '+task.tool+(used?'  ✓':'')}));
-      for(const [i,t] of task.targets.entries()){
-        const entry=el('section',{class:'fq-entry'});
-        entry.append(el('strong',{text:(done.has(i)?'✓ ':'')+(i+1)+' · '+(found.has(i)?t.name:'Still to find')}));
-        if(found.has(i))entry.append(el('p',{text:q.clues[i][1]}));
-        if(done.has(i))entry.append(el('p',{text:t.result}));
-        const revisit=button('fq-revisit',found.has(i)?'Revisit':'Find this stop',()=>{
-          info.close();
-          if(talking)switchMode(false);
-          if(visiting&&walking&&!changePlace(false))return;
-          if(walking)goToObject(i);else choose(i);
-        });
-        entry.append(revisit);info.append(entry);
-      }
-      if(allDone())info.append(el('p',{class:'fq-tool-name',text:task.finish}));
-      if(typeof info.showModal==='function')info.showModal();
-      else info.setAttribute('open','');
-      info.scrollTop=0;
-    }
-    function goToObject(i){
+    function goToObject(i,preview=false){
       if(!walking)return;
       if(!stops[i])return;
-      if(nearby===i){stage.focus({preventScroll:true});near.click();return;}
-      headTo(stops[i],i,true);
+      if(nearby===i){
+        if(preview)toolbar.inspect(i);
+        else{stage.focus({preventScroll:true});near.click();}
+        return;
+      }
+      headTo(stops[i],i,!preview);
     }
     function clearLook(){
       sceneLabel.hidden=true;
@@ -10404,7 +10636,12 @@ function perspectiveQuest(id) {
     function identify(i){
       sceneLabel.hidden=i===-1||!walking;
       if(!sceneLabel.hidden){
-        if(i===-2){sceneLabel.textContent=world.animal;return;}
+        if(i===-3){sceneLabel.textContent=speaker;return;}
+        if(i===-2){
+          const verb=toolbar?.verb;
+          sceneLabel.textContent=world.animal;
+          return;
+        }
         if(visiting||i>=3){sceneLabel.textContent=stopName(i);return;}
         const t=task.targets[i];
         sceneLabel.textContent=(using?task.use:t.verb+' · '+t.name);
@@ -10413,6 +10650,15 @@ function perspectiveQuest(id) {
     // project() returns canvas coordinates. Use those same coordinates for touch and mouse hits.
     function pointAt(e){
       const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+      const u=x*640/box.width,v=y*360/box.height;
+      const hit=world.sceneHit(u,v);
+      if(hit>=0)return hit;
+      // Include both speakers' bodies, even when their heads are small.
+      for(const [j] of locals().entries()){
+        const pt=player.projected[firstPerson()+j];
+        if(pt&&Math.abs(u-pt[0])<15&&v>pt[1]-12&&v<pt[1]+(player.follow?108:55))return firstPerson()+j;
+      }
+      if(toolbar.verb==='look'&&player.here&&Math.hypot(u-player.here[0],v-player.here[1])<22)return -3;
       let best=-1,distance=Infinity;
       for(const [i,pt] of player.projected.entries()){
         if(!pt)continue;
@@ -10431,18 +10677,17 @@ function perspectiveQuest(id) {
       pin.addEventListener('pointerleave',()=>identify(-1));
       pin.onclick=()=>goToObject(i);
       const t=task.targets[i];
-      destinations[i].onclick=()=>goToObject(i);
+      destinations[i].onclick=()=>goToObject(i,canPreview(i));
       markerButtons[i].setAttribute('aria-label',t.verb+' · '+t.name+' · '+q.clues[i][0]);
     });
     function deckMode(){
       showPeople();
-      lightStudy.hidden=lens.hidden=showPins.hidden=!walking;
-      if(!walking){player.inspect=null;sceneLabel.hidden=true;pathOverlay.style.display='none';pennant.hidden=true;}
+      lightStudy.hidden=lens.hidden=!walking;
+      if(!walking){player.inspect=null;sceneLabel.hidden=true;}
       dock.classList.toggle('fq-talking',talking);
       cameraLabel();
       remember();
     }
-
     loom.append(bar,stage,greeting,people,dock,hintBox);
     // A separate study view, kept apart from the three task objects.
     // The object is a reminder. It is never added to the character’s bag.
@@ -10472,11 +10717,9 @@ function perspectiveQuest(id) {
       loom.append(memoryPanel);
     }
     goalLine.setAttribute('aria-live','polite');
-    body.append(instruction,loom,compact,travel,reading,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close,info,chat);
+    body.append(loom,compact,travel,reading,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close,chat);
     travel.prepend(targets);
-    instruction.textContent=short?'This scene is imagined from the story. You can return at any time.':
-      'The scene and conversation are imagined from the story. You can return at any time.';
-    guide.textContent='Walk with the arrows or WASD. Tap a clue (1–3) or a person (5 or 6). Walk to a gold arrow or use 4'+(extra?' or 7':'')+' to visit a nearby place. Press 3 there to return. E explores what’s close. Drag or use Q and R to turn. H gives a hint. B opens the field book. Esc leaves the area.';
+    guide.textContent='Choose an icon, then tap the picture. Walk with the arrows or WASD. Walk up for a close-up or use the eye from a distance. Use 1–3 for clues, 5'+(main.length>1?' or 6':'')+' for people and 4'+(extra?' or 7':'')+' for nearby places. Use 3 to return. Enter uses your tool in a close-up. H gives a hint. Drag or use Q and R to turn.';
     status.setAttribute('aria-live','polite');
     // A still scene remains available if WebGL cannot start or its context is lost.
     const fallback=el('figure',{class:'pq-vista'},[
@@ -10492,35 +10735,377 @@ function perspectiveQuest(id) {
       if(moveFocus)(talking?talk:people.querySelector('button')).focus();
     };
     function bindCanvas(){
-      canvas.addEventListener('pointerdown',e=>{if(talking)return;pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture?.(e.pointerId);});
+      // The close-up follows a drag continuously. Coalesce pointer events
+      // into a single moving frame, then redraw at full resolution on release.
+      const surface=canvas;
+      let turnFrame=0;
+      function finishTurn(){
+        const moved=pointerStart?.dragging;
+        pointerStart=null;
+        cancelAnimationFrame(turnFrame);turnFrame=0;
+        if(moved&&surface===canvas&&canTurnDetail())paint();
+      }
+      canvas.addEventListener('pointerdown',e=>{
+        if(talking||!e.isPrimary)return;
+        pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId,angle:player.inspect?.angle};
+        canvas.setPointerCapture?.(e.pointerId);
+      });
       canvas.addEventListener('pointerup',e=>{if(pointerStart&&e.pointerId===pointerStart.id){const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(walking){
+          if(pointerStart.dragging){finishTurn();return;}
           if(Math.hypot(dx,dy)<12){
             const rect=canvas.getBoundingClientRect();
             const picked=player.inspect?-1:pointAt(e);
-            if(picked===-2){
+            if(player.inspect)toolbar.touchDetail((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
+            else if(picked===-3)selfView.click();
+            else if(picked===-2){
               notice.textContent=world.animal;identify(-2);
               clearTimeout(animalLabel);
               animalLabel=setTimeout(()=>{if(sceneLabel.textContent===world?.animal)identify(-1);},2300);
             }
-            else if(picked>=0)goToObject(picked);
-            else if(player.inspect){clearLook();paint();}
-            else headTo(world.groundPoint((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height));
+            else if(picked>=0)(toolbar?.pick||goToObject)(picked);
+            else (toolbar?.ground||headTo)(world.groundPoint((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height));
           }else if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy))orbit(dx>0?-1:1);
-        }else if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))turn(dx>0?-1:1);}pointerStart=null;});
-      canvas.addEventListener('pointercancel',()=>{pointerStart=null;});
+        }else if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))turn(dx>0?-1:1);
+        else if(!talking&&world&&Math.hypot(dx,dy)<12){
+          const rect=canvas.getBoundingClientRect();
+          const i=world.sceneHit((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
+          if(i>=0&&i<3)choose(i);
+        }
+      }pointerStart=null;});
+      // A tap already acts on pointerup. Suppress its compatibility click
+      // so it cannot also choose an answer in a newly opened conversation.
+      canvas.addEventListener('touchend',e=>{
+        if(e.cancelable)e.preventDefault();
+      },{passive:false});
+      canvas.addEventListener('pointercancel',finishTurn);
       canvas.addEventListener('pointermove',e=>{
+        if(walking&&canTurnDetail()&&pointerStart?.id===e.pointerId&&pointerStart.angle!=null){
+          const dx=e.clientX-pointerStart.x;
+          if(!pointerStart.dragging&&Math.abs(dx)<10)return;
+          pointerStart.dragging=true;
+          player.inspect.angle=Math.max(-2,Math.min(2,pointerStart.angle-4*dx/Math.max(1,canvas.clientWidth)));
+          cameraLabel();
+          if(!turnFrame)turnFrame=requestAnimationFrame(()=>{
+            turnFrame=0;
+            if(surface===canvas&&pointerStart?.dragging&&canTurnDetail()&&world)paint();
+          });
+          return;
+        }
         if(!walking||player.inspect||e.pointerType==='touch'||e.buttons)return;
         const i=pointAt(e);identify(i);
-        canvas.style.cursor=i===-1?'crosshair':'pointer';
       });
       canvas.addEventListener('pointerleave',()=>identify(-1));
       canvas.addEventListener('webglcontextlost',lost);
     }
     bindCanvas();
-    // Stop gestures and paths on close. The story save and field book stay independent.
+    // Reuse the walk, cameras, conversations and saved clues of this scene.
+    const toolbar=classicToolbar();
+    function classicToolbar(){
+      const mainBar=el('div',{class:'fq-main-actions',role:'group','aria-label':'Pick an action, then tap the scene'});
+      const entries=[];
+      let verb='walk';
+      // Draw the tool with the same artwork and click point as the native
+      // cursor. This also works where custom SVG cursors are unsupported.
+      const pointer=el('img',{class:'fq-pointer',alt:'','aria-hidden':'true',draggable:'false'});
+      let hotX=0,hotY=0;
+      if(pointer){
+        pointer.hidden=true;
+        stage.append(pointer);
+        const hide=()=>{pointer.hidden=true;};
+        stage.addEventListener('pointermove',e=>{
+          if(e.pointerType!=='mouse'||e.target!==canvas||!walking||chat.open||!pointer.naturalWidth){hide();return;}
+          const x=e.offsetX-hotX,y=e.offsetY-hotY;
+          if(x<0||y<0||x+36>canvas.clientWidth||y+36>canvas.clientHeight){hide();return;}
+          pointer.style.transform='translate('+ (canvas.offsetLeft+x)+'px,'+(canvas.offsetTop+y)+'px)';
+          pointer.hidden=false;
+        });
+        stage.addEventListener('pointerleave',hide);
+        stage.addEventListener('pointercancel',hide);
+        stage.addEventListener('keydown',hide);
+        stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')hide();});
+      }
+      function setIcon(control,icon,name){
+        control.replaceChildren(questIcon(icon));
+        control.setAttribute('aria-label',name);
+        control.title=name;
+      }
+      const make=(key,name,icon,action)=>{
+        const b=button('fq-verb-'+key,'',action);
+        b.dataset.v=key;
+        setIcon(b,icon,name);
+        mainBar.append(b);return b;
+      };
+      const walkMode=make('walk','Walk','walk',()=>select('walk'));
+      const lookMode=make('look','Look','look',()=>select('look'));
+      const actionIcon='hand';
+      const useMode=make('use','Hand (action)',actionIcon,()=>select('use'));
+      const talkMode=make('talk','Talk','talk',()=>select('talk'));
+      talkMode.classList.add('fq-talk-menu');
+      const more=make('more','More','inv',()=>toggle(places));
+      more.classList.add('fq-explore-menu');
+      const settings=button('fq-settings','Settings',()=>toggle(options));
+      settings.title='Settings';
+      settings.setAttribute('aria-label','Settings');
+      function panel(key,label,trigger,...contents){
+        const box=el('div',{class:'fq-'+key+'-panel fq-drawer',role:'group','aria-label':label},contents);
+        box.id=body.id+'-'+key;
+        trigger.setAttribute('aria-controls',box.id);
+        entries.push({trigger,box});
+        trigger.addEventListener('keydown',e=>{
+          if(e.key!=='Tab'||e.shiftKey||box.hidden)return;
+          const first=[...box.querySelectorAll('button,select,summary')].find(b=>!b.disabled&&b.getClientRects().length);
+          if(first){e.preventDefault();first.focus();}
+        });
+        return box;
+      }
+      function show(open){
+        for(const {trigger,box} of entries){
+          box.hidden=open!==box;
+          trigger.setAttribute('aria-expanded',String(!box.hidden));
+        }
+        if(open)open.scrollIntoView({block:'nearest',behavior:'instant'});
+      }
+      function toggle(box){show(box.hidden?box:null);}
+      function centre(){
+        stage.focus({preventScroll:true});
+      }
+      function touchDetail(x,y){
+        if(verb==='walk'){clearLook();paint();return;}
+        const detail=player.inspect;
+        if(detail.self){
+          if(verb==='talk'&&!short&&!visiting)talk.click();
+          return;
+        }
+        const person=detail.person;
+        const i=visiting?place.sights.findIndex(s=>s.label===detail.label):
+          person?speakerClues[main.indexOf(person)]:task.targets.indexOf(detail);
+        // In an object close-up, someone in the background can also speak.
+        if(verb==='talk'&&!person&&x!==undefined){
+          const j=locals().findIndex((_,k)=>{
+            const pt=player.projected[firstPerson()+k];
+            return pt&&Math.abs(x-pt[0])<=32&&y>=pt[1]-18&&y<=pt[1]+114;
+          });
+          if(j>=0){startConversation(locals()[j]);return;}
+        }
+        // Enter selects the focused subject. A pointer must land on it.
+        if(x!==undefined){
+          const target=person?firstPerson()+locals().indexOf(person):i;
+          if(target<0||!world.onDetail(x,y,detail,target))return;
+        }
+        if(verb==='talk'){
+          if(person)startConversation(person);
+          else if(!visiting&&speakerClues.includes(i))startConversation(main[speakerClues.indexOf(i)]);
+        }else if(verb==='use'&&i>=0)pick(i);
+        else if(verb==='look'&&!person&&!visiting&&i>=0)openStudy();
+      }
+      function select(key){
+        show(null);
+        stopWalk(false);
+        hintBox.hidden=true;
+        verb=key;
+        // A tool changes only the cursor. Keep the same camera and wait for a target.
+        remember();centre();
+      }
+      // Looking previews a clue. The action tool completes it.
+      function act(i){
+        if(!done.has(i)||i===recipient&&done.has(source)&&!used)respond(i);
+        else showTarget(i);
+        centre();
+      }
+      function inspect(i){
+        if(canPreview(i))markVisit();
+        show(null);stopWalk(false);clearLook();
+        hintBox.hidden=true;
+        const person=personAt(i);
+        if(person){
+          const subject=world.portraitView(person.at);
+          player.inspect={person,at:person.at,view:subject?.view,subject,label:person.name,note:'Choose the speech bubble, then tap the person.'};
+          remember();paint();
+        }else if(visiting)seeNearby(i);
+        else if(i<3)showTarget(i);
+        else goToObject(i);
+        centre();
+      }
+      function pick(i){
+        if(!walking||!stops[i])return;
+        show(null);
+        if(verb==='use'&&personAt(i)){
+          const target=visiting?-1:speakerClues[i-firstPerson()];
+          if(target<0){inspect(i);return;}
+          i=target;
+        }
+        if(verb==='look'){inspect(i);return;}
+        if(verb==='walk'&&canPreview(i)){goToObject(i,true);return;}
+        if(verb==='use'&&i<(visiting?2:3)){
+          stopWalk(false);clearLook();
+          if(visiting)seeNearby(i);
+          else{choose(i);labelStops();act(i);}
+          return;
+        }
+        if(verb==='talk'&&!visiting&&i<3&&speakerClues.includes(i))i=firstPerson()+speakerClues.indexOf(i);
+        if(verb==='talk'&&!personAt(i)&&i<(visiting?2:3)){
+          tip('Tap someone you want to talk to.');return;
+        }
+        goToObject(i);
+      }
+      function tip(text){
+        notice.textContent=text;
+      }
+      function ground(point){
+        if(verb==='walk')headTo(point);
+        else tip(verb==='talk'?'Tap someone you want to talk to.':verb==='look'?
+          'Tap a person or an object for a close-up.':'Tap an object to use or examine it.');
+      }
+      const movesBox=el('details',{class:'fq-navigation'},[el('summary',{text:'Movement controls and map'}),drive,guide]);
+      const pathsRow=el('div',{class:'fq-options'},!extra?[passage]:extra.approach[0]<0?[otherPassage,passage]:[passage,otherPassage]);
+      const progress=el('span',{class:'fq-progress',title:'Actions completed'});
+      const heading=el('strong',{class:'fq-subhead'});
+      const goLine=el('div',{class:'fq-go-line'},[heading,progress]);
+      const turnNote=el('span',{class:'readable',text:'Drag to turn or press Q or R.'});
+      const contextRow=el('div',{class:'fq-options fq-detail-controls'},[turnNote,widen]);
+      const flatBox=el('div',{class:'fq-options fq-access'});
+      const talkPanel=el('div',{class:'fq-talk-panel'},[people]);
+      const places=panel('explore','Places and views',more,travel);
+      const viewOptions=el('div',{class:'fq-options'},[lens,selfView]);
+      const options=panel('settings','Settings',settings,
+        el('div',{class:'fq-options'},[graphics,lightStudy]),viewOptions,modes);
+      // The extra destinations and accessible equivalents are always available under More.
+      travel.replaceChildren(goLine,targets,pathsRow,talkPanel,movesBox);
+      // Keep the original first-person interview and evidence choices available.
+      if(!short)talkPanel.prepend(talk);
+      movesBox.append(home);
+      modes.replaceChildren(flat);
+      flat.classList.add('pq-text-toggle');
+      walk.classList.add('fq-btn');
+      setIcon(walk,'walk','Walk');
+      mainBar.prepend(walk);
+      close.classList.add('fq-return','fq-btn');
+      close.title='Return to the story';
+      close.setAttribute('aria-label',close.title);
+      close.textContent='Story';
+      close.onclick=()=>{
+        launch.click();launch.focus({preventScroll:true});
+        section.scrollIntoView({block:'center',behavior:'instant'});
+      };
+      tools.replaceChildren(help,settings);
+      titlebar.replaceChildren(location);
+      bar.replaceChildren(close,titlebar,tools);
+      bar.after(options);
+      dock.replaceChildren(mainBar,hintBox,objective,contextRow,greeting,places,flatBox);
+      {
+        objective.prepend(hintBox);
+        // Clear on the next action, without changing what the tap lands on.
+        loom.addEventListener('click',e=>{if(!help.contains(e.target))hintBox.hidden=true;},true);
+        stage.addEventListener('pointerdown',()=>{hintBox.hidden=true;});
+        stage.addEventListener('keydown',e=>{
+          if(e.key.toLowerCase()!=='h')hintBox.hidden=true;
+        },true);
+      }
+      notice.classList.add('fq-live');
+      loom.append(notice);
+      // Named alternatives and keyboard shortcuts use the same action as a tap.
+      destinations.forEach((button,i)=>button.onclick=()=>pick(i));
+      function sync(){
+        if(pointer&&!walking)pointer.hidden=true;
+        turnNote.hidden=!player.inspect?.study;
+        if(!walking||visiting&&place.secondary&&verb==='talk')verb='walk';
+        if(stage.dataset.verb!==verb){
+          stage.dataset.verb=verb;
+          const icon=verb==='use'?actionIcon:verb;
+          const [x,y]={walk:[16,16],look:[16,16],hand:[6,5],use:[7,8],talk:[6,29]}[icon];
+          stage.style.setProperty('--yard-pointer','url("'+questTools[icon]+'") '+x+' '+y+', pointer');
+          if(pointer){
+            pointer.hidden=true;pointer.src=questTools[icon];
+            hotX=x*36/32;hotY=y*36/32;
+          }
+        }
+        for(const b of [walkMode,lookMode,useMode,talkMode]){
+          b.hidden=!walking;
+          b.setAttribute('aria-pressed',String(b.dataset.v===verb));
+        }
+        talkMode.hidden=!walking||people.hidden;
+        more.hidden=!walking;walk.hidden=walking||!world||textMode;
+        help.hidden=false;
+        settings.hidden=textMode;
+        progress.textContent=done.size+'/3';progress.hidden=visiting;
+        heading.textContent=visiting?'Nearby places':'Actions completed';
+        flatBox.hidden=!textMode;
+        if(textMode){
+        if(!short)talk.hidden=false;
+          if(flat.parentNode!==flatBox)flatBox.append(flat,...(short?[]:[talk]),people);
+        }else{
+          if(flat.parentNode!==modes)modes.append(flat);
+          if(!short){talk.hidden=visiting;if(talk.parentNode!==talkPanel)talkPanel.prepend(talk);}
+          if(people.parentNode!==talkPanel)talkPanel.append(people);
+        }
+        // Keep a way back on touch screens, even with the map closed.
+        const returnRow=visiting&&!player.inspect?contextRow:pathsRow;
+        if(passage.parentNode!==returnRow){
+          if(returnRow===pathsRow&&extra?.approach[0]>0)returnRow.prepend(passage);
+          else returnRow.append(passage);
+        }
+        const viewRow=player.inspect?.self?contextRow:viewOptions;
+        if(selfView.parentNode!==viewRow)viewRow.append(selfView);
+        if(!walking||entries.some(e=>e.trigger.hidden&&!e.box.hidden))show(null);
+      }
+      loom.addEventListener('keydown',e=>{
+        if(e.key!=='Escape')return;
+        const entry=entries.find(e=>!e.box.hidden);
+        if(!entry)return;
+        e.preventDefault();e.stopPropagation();
+        show(null);entry.trigger.focus({preventScroll:true});
+      },true);
+      loom.addEventListener('click',e=>{
+        const b=e.target.closest('button');
+        if(!b||entries.some(e=>b===e.trigger)||b.closest('.pq-pad,.fq-lens')||
+            b===home)return;
+        const fromPanel=b.closest('.fq-drawer');
+        show(null);
+        if(fromPanel&&stage.getBoundingClientRect().top<55)loom.scrollIntoView({block:'center',behavior:'instant'});
+      },true);
+      // A quick tap sets a destination. Hold on the ground to walk only
+      // until release. Leave swipes and close-up camera drags alone.
+      let hold=0,following=null;
+      stage.addEventListener('pointerdown',e=>{
+        show(null);
+        if(e.target!==canvas||!walking||verb!=='walk'||player.inspect||
+            !e.isPrimary||e.button!==0||pointAt(e)!==-1)return;
+        const {pointerId,clientX,clientY}=e;
+        hold=setTimeout(()=>{
+          hold=0;
+          if(!stage.isConnected||!world||!walking||player.inspect||pointerStart?.id!==pointerId)return;
+          const box=canvas.getBoundingClientRect();
+          const point=world.groundPoint((clientX-box.left)*640/box.width,(clientY-box.top)*360/box.height);
+          if(!point)return;
+          following=pointerId;pointerStart=null;headTo(point);
+        },300);
+      });
+      stage.addEventListener('pointermove',e=>{
+        if(hold&&pointerStart&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>10){
+          clearTimeout(hold);hold=0;
+        }
+      });
+      function releaseHold(e){
+        clearTimeout(hold);hold=0;
+        if(following===e.pointerId){
+          following=null;stopWalk();
+          if(e.type==='pointerup')approachView();
+        }
+      }
+      stage.addEventListener('pointerup',releaseHold);
+      stage.addEventListener('pointercancel',releaseHold);
+      stage.addEventListener('lostpointercapture',releaseHold);
+      flat.addEventListener('click',()=>{
+        if(!textMode&&world)setWalking(true);
+        else clueButtons[0]?.focus();
+      });
+      explore.addEventListener('click',()=>walk.focus());
+      show(null);
+      return {sync,select,pick,inspect,act,ground,tip,touchDetail,get verb(){return verb;}};
+    }
+    // Release gestures and renderer resources on close.
     cleanup=()=>{
       window.removeEventListener('blur',pauseWalk);document.removeEventListener('visibilitychange',pauseWalk);
-      if(info.open)info.close();
       if(chat.open)chat.close();
       clearTimeout(animalLabel);visibility?.disconnect();motionWatch.disconnect();
       preference.removeEventListener?.('change',refreshCrossing);
@@ -10530,14 +11115,16 @@ function perspectiveQuest(id) {
     observer.observe(document.body,{childList:true,subtree:true});
     const dispose=cleanup;cleanup=()=>{observer.disconnect();dispose();};
     remembered.forEach(i=>choose(i,true));
-    if(world)setWalking(true);
+    for(const i of caught)if(!found.has(i))choose(i,true);
+    if(caught.length)save(discoveryKey,[...found]);
+    if(world&&!readOnly)setWalking(true);
     else{setText(true);people.querySelector('button').focus();}
-  };
+  }
   return section;
 }
-
 // Walking coordinates describe the character's centre, with room for shoulders.
 // Use the same walls for arrow-key movement, taps and optional guided walks.
+
 function pqRoutes({bounds:[l,r,t,b],blocks}){
   const open=(x,z)=>x>=l&&x<=r&&z>=t&&z<=b&&!blocks.some(([a,c,d,e])=>x>=a&&x<=c&&z>=d&&z<=e);
   function clear([x,z],[u,v]){
@@ -13959,7 +14546,7 @@ function pqWorld(canvas, scene, profile, side=null) {
           lo[j]=min(lo[j],vertices[k+j]);hi[j]=max(hi[j],vertices[k+j]);
         }
         if(count>begin)studyRanges[i]={start:begin/10,size:(count-begin)/10,
-          centre:hi.map((n,j)=>(n+lo[j])/2),radius:max(3,hypot(...sub(hi,lo))/2)};
+          lo,hi,centre:hi.map((n,j)=>(n+lo[j])/2),radius:max(3,hypot(...sub(hi,lo))/2)};
       });
     }
 
@@ -16473,7 +17060,32 @@ function pqWorld(canvas, scene, profile, side=null) {
       }
       return view;
     }
-    return {objectView,ready,portraitView,weatherDelay:shower?(school?154:104):inside?(rain||flurry?350:820):school?720:514,wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
+    // Match the actual projected extent of small objects as the camera moves.
+    // The optional study mesh uses the same vertices and camera as the walk.
+    function propHit(x,y){
+      if(side)return -1;
+      const ray=right.map((k,i)=>k*(x-320)/focal+up[i]*(180-y)/focal-back[i]);
+      let best=-1,nearest=Infinity;
+      studyRanges.forEach(({lo,hi},index)=>{
+        if(!lo)return;
+        let near=0,far=nearest;
+        for(let j=0;j<3;j++){
+          const a=lo[j]-2-eye[j],b=hi[j]+2-eye[j];
+          if(abs(ray[j])<1e-7){if(a>0||b<0)return;continue;}
+          near=max(near,min(a/ray[j],b/ray[j]));
+          far=min(far,max(a/ray[j],b/ray[j]));
+        }
+        if(near<far){best=index;nearest=near;}
+      });
+      return best;
+    }
+    function onDetail(x,y,detail,target){
+      if(detail.person)return x>=186&&x<=454&&y>26&&y<356;
+      if(propHit(x,y)===target)return true;
+      const [u,v]=project(detail.at);
+      return Math.abs(x-u)<110&&Math.abs(y-v)<108||Math.abs(x-320)<118&&Math.abs(y-180)<122;
+    }
+    return {objectView,ready,portraitView,onDetail,sceneHit:propHit,weatherDelay:shower?(school?154:104):inside?(rain||flurry?350:820):school?720:514,wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
       const u=(x-320)/focal,v=(180-y)/focal;
       const ray=right.map((k,i)=>k*u+up[i]*v-back[i]);
       if(ray[1]>=-.02)return null;
@@ -16496,7 +17108,8 @@ function pqWorld(canvas, scene, profile, side=null) {
         // from the open side of the room, so the camera never goes inside a prop.
         // Inspect small objects from above and beds from the aisle, clear of beams and screens.
         // Each optional view specifies centre, distance, yaw, pitch and focal length.
-        if(player.inspect?.view)camera(...player.inspect.view);
+        if(player.inspect?.self)camera(player.x,baseY+32.3*scale,player.z,68,player.yaw-.24,.06,1004/scale);
+        else if(player.inspect?.view)camera(...player.inspect.view);
         else if(player.inspect){
           const [x,y,z]=player.inspect.at;
           const at=Math.max(22,y);
@@ -16519,7 +17132,7 @@ function pqWorld(canvas, scene, profile, side=null) {
           mix(angle,.105,d),mix(.16,.04,d),mix(395,lens,d));
       }
       faceVisitor(player);
-      gl.uniform3fv(U.actor,player?.inspect?[1500,1500,0]:player?[player.x,player.z,player.yaw]:[-56,110,.26]);
+      gl.uniform3fv(U.actor,player?.inspect&&!player.inspect.self?[1500,1500,0]:player?[player.x,player.z,player.yaw]:[-56,110,.26]);
       const active=player&&player.moving;
       gl.uniform3fv(U.gait,[active?sin(player.phase)*stride:0,active?cos(player.phase)*stride:0,scale]);
       gl.uniform1f(U.gesture,gesture);
@@ -16551,7 +17164,7 @@ function pqWorld(canvas, scene, profile, side=null) {
       // Conversation only. Keep the original place in soft focus, then
       // draw the speaker once at full resolution with a clear depth buffer.
       // This prevents nearby props and other people hiding a small face.
-      const subject=player?.inspect?.subject;
+      const subject=player?.inspect?.self?{begin:10*speakerStart,end:10*fixed.points}:player?.inspect?.subject;
       if(subject){
         const start=subject.begin/10, end=subject.end/10;
         const plate=gl.createTexture();
