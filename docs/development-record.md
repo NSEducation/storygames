@@ -25,6 +25,10 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+[Review #143](https://github.com/NSEducation/storygames/pull/143) · [Close-up pictures](graphics-review.md#west-pubnico)
+
+Passage 704 now has a single Back to view button below the tin, poster and bench close-ups. The eye still opens the detailed inspection. Text view offers Compare clues. Checked all three views, walking, keyboard focus, touch, both rooms, text mode, the opening, map and Anne’s adventure at phone and Chromebook sizes. Testing on physical school devices remains open.
+
 ### Walk up for a closer look
 
 [Review #142](https://github.com/NSEducation/storygames/pull/142) · [Pictures](graphics-review.md#west-pubnico) · [Play the parish hall](../day-the-soldiers-came/?graphics=high#quest=704)

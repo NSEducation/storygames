@@ -166,7 +166,7 @@ def check(browser, width, pictures):
             else:
                 stage.press(str(index + 1))
             find('.fq-widen').wait_for()
-            assert label in find('.fq-heading').inner_text().lower() and find('.fq-handle').is_visible()
+            assert label in find('.fq-heading').inner_text().lower() and not find('.fq-handle').is_visible()
             assert find('.fq-progress').text_content() == '0/3'
             capture(f'clue-{index}')
             press('.fq-widen')

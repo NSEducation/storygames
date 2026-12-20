@@ -172,6 +172,7 @@ EXERCISE = """async ({id,text})=>{
         hit('.fq-verb-walk');
         press('1');
         await until(()=>visible(get('.fq-widen')),'walk to tin');
+        check(!visible(get('.fq-handle')),'extra object button after walking');
         check(stage.dataset.x!==origin&&get('.fq-line').textContent.includes('tin')&&count()===empty,
           'walking should preview the tin without taking a clue');
         hit('.fq-widen');
@@ -249,6 +250,11 @@ EXERCISE = """async ({id,text})=>{
       press(String(i+1));
       await until(()=>visible(get('.fq-widen')) && get('.fq-line').textContent.includes(task.targets[i].action),'look '+i);
       check(count()===previous && clearView(),'look changed progress or exposed a marker');
+      check(!visible(get('.fq-handle')),'extra object button after looking');
+      press('Enter');
+      check(!!get('.sg-study[open]'),'eye lost access to detail');
+      hit('.sg-finish');
+      await until(()=>document.activeElement===stage,'return focus to picture');
       hit('.fq-verb-use');
       check(count()===previous&&visible(get('.fq-widen')),'selecting the hand changed the clue');
       press('Enter');

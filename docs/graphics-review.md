@@ -24,6 +24,10 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Simpler close-ups, #143](https://github.com/NSEducation/storygames/pull/143) · [Before](review-pictures/pubnico/approach/eye.webp) · [Tin](review-pictures/pubnico/closeup/tin.webp) · [Poster](review-pictures/pubnico/closeup/poster.webp) · [Bench](review-pictures/pubnico/closeup/bench.webp) · [Phone](review-pictures/pubnico/closeup/phone.webp)
+
+Checked the single full-width Back to view button on all three objects at both sizes. With the eye selected, pressing Enter in the picture opens the detailed inspection and closing it returns focus to the picture.
+
 **December 20, 2026** · [Walking into close-ups, #142](https://github.com/NSEducation/storygames/pull/142) · [Play the hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704)
 
 | Parish hall | What to try |
