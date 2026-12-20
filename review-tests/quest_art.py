@@ -101,8 +101,7 @@ def quest(slug, hero, page, q, data, preview=False):
     if hero == 'emile' and slug == 'day-the-soldiers-came':
         yield row('player', 'self', 'See Émile · ' + scene)
     if scene in ('pubnicoYard', 'fishingWalk704'):
-        action = 'Bolt' if scene == 'fishingWalk704' and not preview else 'Hand'
-        yield row('controls', 'controls', f'Walk, Look, {action} and Talk · ' + task['goal'])
+        yield row('controls', 'controls', 'Walk, Look, Hand and Talk · ' + task['goal'])
     else:
         yield row('book', 'book', 'Field book · ' + task['goal'])
     yield row('hint', 'hint', 'Hint · ' + task['goal'])

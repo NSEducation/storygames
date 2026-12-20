@@ -25,11 +25,19 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Choose a tool, then click a target
+
+[Review #141](https://github.com/NSEducation/storygames/pull/141) · [See the cursors](graphics-review.md#west-pubnico) · [Play the parish hall](../day-the-soldiers-came/?graphics=high#quest=704)
+
+In 704 only, the compass, eye, purple hand and speech bubble follow the mouse over the picture. Choosing the hand or speech bubble keeps the subject in view. Click the subject to act or speak. On a touchscreen, tap the tool and then its target. Enter uses the selected tool on a close-up. The bag opens More.
+
+Checked the cursor position and artwork, misses beside the subject, Alice, the seated fisherman, all three clues, both side rooms, text mode, keyboard play and the yard’s separate controls. Compared phone and Chromebook layouts in Chromium, including the opening, map and adventure. Check classroom trackpads and physical touchscreen devices before expanding this trial.
+
 ### Talking at the crowded bench
 
 [Review #140](https://github.com/NSEducation/storygames/pull/140) · [Compare the hall](graphics-review.md#west-pubnico) · [Play passage 704](../day-the-soldiers-came/?graphics=school#quest=704)
 
-The lightning bolt replaces the trial gear for Action in 704 only. Select the eye and the bench, then the speech bubble to talk with the fisherman. Talk also works directly on the bench and from Alice’s tin close-up. The fisherman is available under More, on key 6 and in text mode. All three speakers greet Émile by name inside the conversation. Goodbye leaves the view in place without a greeting underneath. Talking keeps clue progress separate from using Action.
+The earlier trial used a lightning bolt. Review #141 replaced it with a purple hand. Select the eye and the bench, then the speech bubble to talk with the fisherman. Talk also works directly on the bench and from Alice’s tin close-up. The fisherman is available under More, on key 6 and in text mode. All three speakers greet Émile by name inside the conversation. Goodbye leaves the view in place without a greeting underneath. Talking keeps clue progress separate from using Action.
 
 The seated fisherman has a new portrait taken from his model and more detailed clothing and beard in High. Review his fictional replies about forced separation and his joke about talking over the wind with community readers. Checked phone and Chromebook layouts in Chromium, first and return greetings, both graphics settings, text mode, doorway visits, task progress, opening, map and adventure. Physical classroom testing is still open.
 
