@@ -25,6 +25,14 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Émile at the parish meeting in passage 704
+
+[Review #136](https://github.com/NSEducation/storygames/pull/136) · [Compare the pictures](graphics-review.md#west-pubnico) · [High](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704)
+
+In *The Day the Soldiers Came*, the May 1916 walk now shows the crowded hall described in the story. The two men on the near bench use seated versions of the harbour figures. Alice and Basile have separate portraits drawn from the 704 illustration. The entrance and kitchen have two inspectable views each. The tin, poster and bench have close and rotating views. The memory panel can show a coil of line, a net or the collection tin. The offer, graphics fallback and gallery share the new walk picture. The shared link opens the optional walk without starting a new story.
+
+Compared the previous release with the live story and Odile’s kitchen. Checked the new walk with keyboard and touch at 1366 × 768 and 390 × 844 in Chromium, including both rooms, replies, clues, the item, completion, motion controls, reduced motion and the text route without WebGL. The opening, map and Anne’s adventure drew at both sizes. The source and save audit used 92c0018. The review used software graphics. Test sustained walking on a physical school Chromebook. Community review remains open for all new people and the room, flag, clothing and recruiting material. The farther figures and Basile’s face need more detail.
+
 ### The kitchen and waterside shed in passages 703 and 701
 
 [Review #133](https://github.com/NSEducation/storygames/pull/133) · [Compare the pictures](graphics-review.md#west-pubnico) · [Kitchen](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=table#quest=703) · [Shed](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=shed-net#day-the-soldiers-came/701)
