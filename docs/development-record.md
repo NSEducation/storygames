@@ -25,6 +25,18 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Close-ups in the scene and guidance under Hint
+
+**20 December 2026** · [Compare the controls](graphics-review.md#close-ups-in-the-scene-and-guidance-under-hint)
+
+A story still introduces the optional quest before students enter. The scene opens without repeating that introduction. **Hint** gives the main question, then directions and an action. A walk or the eye brings a subject closer. Looking again keeps the close-up in place. The hand acts on a clue and the speech bubble starts a conversation. The separate inspection window is gone from the walk and text view.
+
+Checked the controls and text alternative with a substitute camera in each listed quest. Checked a sample from each page in 3D at 390 × 844 and 1366 × 768 in Chromium. Classroom feedback on the hints and physical Chromebook testing remain open.
+
+| Page | Quests | Review |
+| --- | ---: | --- |
+| [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) | 44 | [#158](https://github.com/NSEducation/storygames/pull/158) |
+
 ### Parish hall controls across the games
 
 - [Quest preview · 20 scenes · #149](https://github.com/NSEducation/storygames/pull/149)
@@ -45,7 +57,7 @@ The [controls checks](../review-tests/quest_controls.py) use a camera substitute
 
 [Review #143](https://github.com/NSEducation/storygames/pull/143) · [Close-up pictures](graphics-review.md#west-pubnico)
 
-Passage 704 now has a single Back to view button below the tin, poster and bench close-ups. The eye still opens the detailed inspection. Text view offers Compare clues. Checked all three views, walking, keyboard focus, touch, both rooms, text mode, the opening, map and Anne’s adventure at phone and Chromebook sizes. Testing on physical school devices remains open.
+In the earlier 704 trial, the tin, poster and bench close-ups had a single Back to view button. The eye opened the detailed inspection, and text view offered Compare clues. Checked all three views, walking, keyboard focus, touch, both rooms, text mode, the opening, map and Anne’s adventure at phone and Chromebook sizes. Testing on physical school devices remains open.
 
 ### Walk up for a closer look
 
