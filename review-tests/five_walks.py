@@ -253,9 +253,8 @@ EXERCISE = """async ({id,text})=>{
       check(!visible(get('.fq-handle')),'extra object button after looking');
       if(!yard){
         press('Enter');
-        check(!!get('.sg-study[open]'),'eye lost access to detail');
-        hit('.sg-finish');
-        await until(()=>document.activeElement===stage,'return focus to picture');
+        check(!get('dialog[open]') && visible(get('.fq-widen')) && count()===previous,
+          'looking again should leave the close-up in place without opening a dialog');
       }
       hit('.fq-verb-use');
       check(count()===previous&&visible(get('.fq-widen')),'selecting the hand changed the clue');
