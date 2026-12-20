@@ -24,6 +24,8 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## Quest controls
 
+- [What the Box Remembers · 33 scenes · #147](https://github.com/NSEducation/storygames/pull/147) · [Before](review-pictures/quest-controls/what-the-box-remembers/before.webp) · [Phone](review-pictures/quest-controls/what-the-box-remembers/phone.webp) · [Wide](review-pictures/quest-controls/what-the-box-remembers/wide.webp) · [Close-up](review-pictures/quest-controls/what-the-box-remembers/close.webp)
+
 - [The Milling Table · 33 scenes · #146](https://github.com/NSEducation/storygames/pull/146) · [Before](review-pictures/quest-controls/milling-table/before.webp) · [Phone](review-pictures/quest-controls/milling-table/phone.webp) · [Wide](review-pictures/quest-controls/milling-table/wide.webp) · [Close-up](review-pictures/quest-controls/milling-table/close.webp)
 
 - [The Words We Carry · 55 scenes · #145](https://github.com/NSEducation/storygames/pull/145) · [Before](review-pictures/quest-controls/words-we-carry/before.webp) · [Phone](review-pictures/quest-controls/words-we-carry/phone.webp) · [Wide](review-pictures/quest-controls/words-we-carry/wide.webp) · [Close-up](review-pictures/quest-controls/words-we-carry/close.webp)
