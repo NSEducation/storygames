@@ -103,6 +103,8 @@ The 703 trial now leaves the yard, kitchen and shed free of floating hands, numb
 
 Checked the 3D rooms, direct taps, both conversation branches, both graphics settings, the text fallback, saved progress, the story opening, map and Anne’s adventure. A touch that opens a conversation can no longer choose an answer in the same gesture. The story tables and save keys match #133. The other quests still await feedback on this trial.
 
+The live check of #134 showed that Émile could stand directly in front of Odile. [Review #135](https://github.com/NSEducation/storygames/pull/135) moves his stopping point to the side in the kitchen. Checked both graphics settings, direct taps, keyboard movement, questions, the stove, table and exit. The new 704 story illustration is a reference for the next 3D rebuild. The hall, its side rooms, cast, gallery and invitation still use the earlier scene.
+
 ### Mémère’s fishing net, passage 703
 
 [Review #129](https://github.com/NSEducation/storygames/pull/129) · [By the water](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=703) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=703) · [Compare views](graphics-review.md#west-pubnico)
@@ -164,6 +166,18 @@ This standalone scene opens from What’s new on the home page. It takes place i
 - **Checks** — [Desktop and touch tests](../review-tests/lantern_reach.py) cover the crossing, free steering, camera, spyglass, signal response, settings, feedback without submission and the fallback at 1366 × 768 and 390 × 844. A separate real-time run confirmed the reply with no WebGL errors. Checked the ChromeOS default with a simulated browser identity, settings changes during a crossing, blocked local storage and the direct classroom link. [Matched software rendering checks](../review-tests/lantern_performance.py) showed a lower median draw time than Faster. Physical Chromebook, phone and embedded-page performance still need checking. The light station, rigging, dory equipment and invented signal remain open for local maritime review.
 
 ## Character illustrations
+
+### Émile’s story pictures and portraits
+
+[Review #135](https://github.com/NSEducation/storygames/pull/135) · [Compare the pictures](graphics-review.md#west-pubnico) · [Start with Émile](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#character=emile)
+
+*The Day the Soldiers Came* now shows the parish meeting by lamplight in 704 and a student reading in daylight at Collège Sainte-Anne in 773 and 892. The copied document has a separate question in 892. Passage 771 uses a closer view of the fishing work in 701. The ending in 800 looks down the dory as Émile hauls the first trap after the war. The three new wide illustrations and four new painted portraits are generated interpretations. Review Alice Comeau, Major Émile Stehelin, the parishioners, students, priests, Papa and Émile with community readers. Check the officer’s likeness and kit, hall layouts, flag, clothing, fishing gear and shoreline. These pictures cannot establish what the people or places looked like.
+
+Checked the selector and all 108 uses of Émile’s portrait at 390 × 844 and 1366 × 768, including enlargement and My Journey. The original three paintings remain. A ward portrait appears in 753, fever in 737 and 880, a beard after hiding in 815 and an older Émile at Vimy in 821. Eighteen service and arrival scenes now use his existing khaki portrait. Check the arrival clothes together with the 3D figure in 739. The illustration of the civilian branch in 776 also needs separate work.
+
+The [reading checks](../review-tests/pubnico_reading.py) cover the five pictures, all 48 enlarged details and the branch portraits. The label list scrolls independently of the selected detail. Checked all four openings, map, adventure, keyboard, touch, motion preferences and story return. The source audit against fe2244d confirms the story, audio assignments and save keys stayed in place. Local review and a physical Chromebook trial remain open.
+
+### Earlier illustration work
 
 [Compare character pictures](character-art.html#market) · [Every 3D scene](quest-art.html) · [Illustration checks](#illustration-checks)
 
