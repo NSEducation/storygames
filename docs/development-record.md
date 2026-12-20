@@ -25,11 +25,19 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Walk up for a closer look
+
+[Review #142](https://github.com/NSEducation/storygames/pull/142) · [Pictures](graphics-review.md#west-pubnico) · [Play the parish hall](../day-the-soldiers-came/?graphics=high#quest=704)
+
+In 704, walking up to a person or object in the hall, entryway or kitchen shows the same close-up as the eye. The eye still works across the room. Back to view lets Émile step away. The hand is now a brown pointing hand on the toolbar and under the mouse. Students still choose when to use it or speak.
+
+Checked keyboard movement from the tin to Alice and back, touch, mouse, motion and reduced motion, all three clues, optional conversations, both side rooms, text view and the separate yard controls. Reviewed the opening, map and Anne’s adventure at phone and Chromebook sizes. Physical device testing and classroom feedback on the approach distance remain open.
+
 ### Choose a tool, then click a target
 
 [Review #141](https://github.com/NSEducation/storygames/pull/141) · [See the cursors](graphics-review.md#west-pubnico) · [Play the parish hall](../day-the-soldiers-came/?graphics=high#quest=704)
 
-In 704 only, the compass, eye, purple hand and speech bubble follow the mouse over the picture. Choosing the hand or speech bubble keeps the subject in view. Click the subject to act or speak. On a touchscreen, tap the tool and then its target. Enter uses the selected tool on a close-up. The bag opens More.
+In the earlier 704 trial, the compass, eye, purple hand and speech bubble follow the mouse over the picture. Choosing the hand or speech bubble keeps the subject in view. Click the subject to act or speak. On a touchscreen, tap the tool and then its target. Enter uses the selected tool on a close-up. The bag opens More.
 
 Checked the cursor position and artwork, misses beside the subject, Alice, the seated fisherman, all three clues, both side rooms, text mode, keyboard play and the yard’s separate controls. Compared phone and Chromebook layouts in Chromium, including the opening, map and adventure. Check classroom trackpads and physical touchscreen devices before expanding this trial.
 

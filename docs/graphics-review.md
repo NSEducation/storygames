@@ -24,6 +24,14 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Walking into close-ups, #142](https://github.com/NSEducation/storygames/pull/142) · [Play the hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704)
+
+| Parish hall | What to try |
+|---|---|
+| [Before](review-pictures/pubnico/approach/before.webp) and [after](review-pictures/pubnico/approach/hall.webp) | The same brown hand appears in the toolbar and as the [mouse pointer](review-pictures/pubnico/approach/hand.webp). |
+| [Eye from a distance](review-pictures/pubnico/approach/eye.webp) and [walking to the tin](review-pictures/pubnico/approach/arrival.webp) | Either gives the same view. Use the hand to check the tin for a clue. |
+| [On a phone](review-pictures/pubnico/approach/phone.webp) and [beside Alice](review-pictures/pubnico/approach/alice.webp) | Leave the tin and walk right to Alice. Her portrait appears. Choose the speech bubble and tap her to talk. |
+
 **December 20, 2026** · [Moving tools, #141](https://github.com/NSEducation/storygames/pull/141) · [Play the hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [Watch the eye and hand](review-pictures/pubnico/pointer/tools.mp4)
 
 | In the hall | What to check |
