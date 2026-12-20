@@ -1,5 +1,13 @@
 # Story Games artwork review
 
+## Expressions in What the Box Remembers · 20 December 2026
+
+[What the Box Remembers · #154](https://github.com/NSEducation/storygames/pull/154) · [Compare twelve faces](review-pictures/cast/what-the-box-remembers-expressions.jpg)
+
+The faces and poses distinguish Sam resting, Hannah listening and Isaac speaking. Ruth’s and Isaac’s expressions change in response to each other. The drawing uses the same individual features when the story returns to a character later. Compare Sam in 38 and 39, Isaac in 201, and Ruth and Isaac in 501 and 519. Ask African Nova Scotian reviewers about the people and clothing in each period. In 616 the existing demolition illustration is also used for a passage about a well. That setting still needs separate artwork.
+
+Compared the cover and all 145 passages with the previous version. 475 face drawings occur across the cover and 132 passages, including repeated and partially hidden figures. All 592 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.
+
 ## Expressions in The Milling Table · 20 December 2026
 
 [The Milling Table · #153](https://github.com/NSEducation/storygames/pull/153) · [Compare twelve faces](review-pictures/cast/milling-table-expressions.jpg)
