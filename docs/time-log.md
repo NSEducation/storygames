@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 71 | 571–771 |
-| Hands-on time | 30–50 hours | 268 minutes | 34 h 28 min to 54 h 28 min |
+| Prompts or tasks | 500–700 | 72 | 572–772 |
+| Hands-on time | 30–50 hours | 272 minutes | 34 h 32 min to 54 h 32 min |
 | Active days | 29 | 1 new date | 30 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 21 min to 55 h 35 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 24 min to 55 h 40 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -61,6 +61,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 2 | 8 estimated | Designed and tried a first-visit history note in Émile’s parish hall, with read-aloud and a link under Hint. | [#167](https://github.com/NSEducation/storygames/pull/167) |
 | 2026-12-20 | Codex (scheduled) | 1 | 0 | Rebuilt Émile’s wharf, parish hall listeners and four Halifax scenes. Fixed clipped labels and a touch issue with Papa’s choices. | [#168](https://github.com/NSEducation/storygames/pull/168) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Compared the original inventory row with the 3D walks and checked Émile’s story with and without the rope. | [#169](https://github.com/NSEducation/storygames/pull/169) |
+| 2026-12-20 | Codex | 1 | 4 estimated | Restored the illustrated inventory row, saved items, item cursors and puzzles using finds from earlier quests. | [#170](https://github.com/NSEducation/storygames/pull/170) |
 
 ## Starting point
 
