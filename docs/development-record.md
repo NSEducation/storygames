@@ -37,6 +37,7 @@ Checked the controls and text alternative with a substitute camera in each liste
 | --- | ---: | --- |
 | [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) | 44 | [#158](https://github.com/NSEducation/storygames/pull/158) |
 | [The Words We Carry](https://nseducation.github.io/storygames/words-we-carry/) | 55 | [#159](https://github.com/NSEducation/storygames/pull/159) |
+| [Quest preview](https://nseducation.github.io/storygames/quest-preview/?graphics=school#world-war-one/3) | 20 | [#160](https://github.com/NSEducation/storygames/pull/160) |
 
 ### Parish hall controls across the games
 
@@ -260,7 +261,7 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 **20 December 2026** · [The Day the Soldiers Came · #157](https://github.com/NSEducation/storygames/pull/157) · [Compare twelve faces](review-pictures/cast/day-the-soldiers-came-expressions.jpg)
 
-Anne, Pierre, Qalipu and Émile now look towards the people they are listening to in selected scenes. Changes in the eyes, mouth and posture distinguish attention, alarm and reassurance. Service caps and helmet straps now frame the face. Compared the cover and all 454 passages with the previous version. 1,056 face drawings occur across the cover and 357 passages, including repeated and partially hidden figures. All 1,736 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.
+Anne, Pierre, Muin and Émile now look towards the people they are listening to in selected scenes. Changes in the eyes, mouth and posture distinguish attention, alarm and reassurance. Service caps and helmet straps now frame the face. Compared the cover and all 454 passages with the previous version. 1,056 face drawings occur across the cover and 357 passages, including repeated and partially hidden figures. All 1,736 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.
 
 **20 December 2026** · [The Words We Carry · #156](https://github.com/NSEducation/storygames/pull/156) · [Compare twelve faces](review-pictures/cast/words-we-carry-expressions.jpg)
 
