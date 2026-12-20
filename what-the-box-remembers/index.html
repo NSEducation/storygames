@@ -1431,7 +1431,7 @@ dialog.fq-chat{
 /* Open the quest out to the width of a landscape illustration. */
 #sheet.sheet:has(.fq-game){overflow:visible}
 #sheet .fq-game{--gold:#ffd690;--cream:#fffaeb;--shade:#123435;position:relative;isolation:isolate;color:var(--cream);background:var(--shade);box-sizing:border-box;border:1px solid #112f30;box-shadow:0 7px 18px #101d1c47, inset 0 0 0 1px #caac71;border-radius:10px;padding:3px;scroll-margin-top:68px;margin-block:.5rem .8rem}
-#sheet.sheet .fq-game{--game:min(calc(100vw - 34px),max(784px,calc(177.77svh - 565px)),1120px);width:var(--game);margin-inline:calc((100% - var(--game)) / 2)}
+#sheet.sheet .fq-game{--game:min(calc(100vw - 34px),max(640px,calc(177.77svh - 696px)),1120px);width:var(--game);margin-inline:calc((100% - var(--game)) / 2)}
 #sheet .fq-game [hidden],#sheet .fq-inline [hidden]{display:none!important}
 #sheet .fq-game .pq-stage{width:100%;max-width:none;margin:0;outline:none;box-shadow:0 1px #c6a367,0 -1px #c6a367;border-radius:1px;scroll-margin-block:80px 56px}
 #sheet .fq-game .pq-stage:focus-visible{outline:3px solid #ffde94;outline-offset:-3px}
@@ -1752,6 +1752,50 @@ body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest .sg-brief,
 #sheet .fq-classic .fq-bar button.fq-return{white-space:nowrap;flex:none;overflow-wrap:normal;width:auto}
 #sheet .fq-classic .fq-talk-panel:empty{display:none}
 #sheet .fq-classic .fq-talk-panel .pq-talk{margin:0}
+</style>
+<style>
+/* Leave room for the extra row and the return button on short laptop screens. */
+@media(min-width:760px) and (max-height:810px){
+  #sheet .fq-classic .fq-goal .fq-heading{font-size:16px}
+  #sheet .fq-classic .fq-detail-controls:has(>button:not([hidden])){padding-block:3px}
+  #sheet .fq-classic .fq-bar{padding-block:3px}
+}
+/* Nine pockets above the original adventure tools. */
+#sheet .carry-bar{box-sizing:border-box;width:100%;min-width:0;padding:5px 6px;background:linear-gradient(#172f48,#12263d);color:#fff7dd;border-top:1px solid #be9862;container-type:inline-size}
+#sheet .carry-bar[hidden],#sheet .carry-bar [hidden],#sheet .carry-description:empty,
+#sheet:has(.pq-card .pq-launch[aria-expanded=true]) .carry-story{display:none!important}
+#sheet .carry-story{border-radius:9px;margin:.55rem 0 .25rem}
+#sheet .carry-tray{display:flex;align-items:stretch;justify-content:center;gap:3px;max-width:530px;margin:auto}
+#sheet .carry-slots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;flex:1;min-width:0;max-width:460px}
+#sheet .carry-bar .carry-slot,#sheet .carry-bar .carry-page{
+  box-sizing:border-box;display:grid;position:relative;place-items:center;min-width:0;width:100%;min-height:40px;height:clamp(40px,10cqw,46px);border-radius:6px;
+  padding:0;margin:0;border:1px solid #516679;color:#ffdc91;box-shadow:inset 0 2px 5px #03162799;background:#102238}
+#sheet .carry-bar .carry-page{flex:0 0 29px;font:24px/1 Georgia,serif}
+#sheet .carry-slot::before{content:attr(data-slot);position:absolute;top:2px;left:3px;color:#91a6b6;font:11px/1 Arial,sans-serif}
+#sheet .carry-bar button.carry-slot{border-color:#b7a681;background:radial-gradient(ellipse at top,#486584,#233d57 75%);box-shadow:inset 0 1px #ffedc649,0 2px 2px #081522;cursor:pointer}
+#sheet .carry-bar button.carry-slot::before{color:#fff3c4;font-size:10px}
+#sheet .carry-slot img{display:block;width:86%;max-width:39px;height:auto;min-width:0;pointer-events:none;filter:drop-shadow(0 2px 1px #071629)}
+#sheet .carry-bar button.carry-slot[aria-pressed=true]{background:linear-gradient(#fff5c8,#ebb35a);border-color:#ffe6a2;box-shadow:inset 0 0 0 2px #916438,0 0 0 1px #ffdf86}
+#sheet .carry-bar button.carry-slot[aria-pressed=true]::before{color:#442e1e}
+#sheet .carry-bar button:is(:hover,:focus-visible){outline:2px solid #ffe398;outline-offset:0;z-index:1}
+#sheet .carry-bar .carry-used::after{content:'✓';background:#1b6053;color:white;position:absolute;bottom:-2px;right:-1px;font:bold 13px/15px Arial;border-radius:50%;width:15px;border:1px solid #c8eee5}
+#sheet .carry-description{padding:7px 5px 1px;font:1rem/1.35 "Atkinson Hyperlegible",sans-serif;color:#fff7dd;text-align:center;overflow-wrap:anywhere}
+#sheet .carry-story .carry-description{font-size:1em}
+#sheet .carry-quest + .fq-main-actions{padding-top:1px}
+#sheet .carry-bar .carry-slot img{margin:0}
+#sheet .carry-bar button.carry-page:disabled{opacity:.42}
+#sheet .carry-bar .carry-page:not(:disabled){cursor:pointer}
+@container (max-width:410px){
+  #sheet .carry-bar button.carry-slot::before{display:none}
+  #sheet .carry-slots{gap:2px}
+  #sheet .carry-slot img{width:97%}
+}
+@container (max-width:309px){
+  #sheet .carry-bar:has(.carry-page:not([hidden])) .carry-slots{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(forced-colors:active){
+  #sheet .carry-bar button[aria-pressed=true]{outline:3px solid Highlight}
+}
 </style>
 </head>
 <body>
@@ -6208,8 +6252,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'what-the-box-remembers-2026-12-20-quest-hints-1';
-const VERSION_LABEL = 'December 20, 2026 · Close-ups in the scene and guidance under Hint';
+const GAME_VERSION = 'what-the-box-remembers-2026-12-20-inventory-1';
+const VERSION_LABEL = 'December 20, 2026 · Carry items between quests';
 const KEY_COUNTED = 'box-remembers-counted-box-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -6326,12 +6370,443 @@ let RUN = {};
 const RUN_KEYS = ['items', 'docs', 'riddles', 'secrets', 'doors', 'forest', 'words', 'chicks', 'games', 'cross'];
 function runAdd(list, v) { if (!RUN_KEYS.includes(list)) return; (RUN[list] = RUN[list] || []); if (!RUN[list].includes(v)) RUN[list].push(v); }
 const addTo = (list, v) => { runAdd(list, v); if (!PROG[list].includes(v)) { PROG[list].push(v); saveProg(); return true; } return false; };
+// Each use stores the item, target, problem, result and earlier source passage.
+const CARRY = {
+  extra: {
+    "measuringcord": {"name":"Sam’s measuring cord","text":"A length of cord folded into Sam’s pocket. A knot can mark a distance.","art":"cord"},
+    "dockpencil": {"name":"Isaac’s pencil","text":"A short pencil Isaac can use to keep a tally or write down what someone said.","art":"pencil"},
+    "packtwine": {"name":"Packing twine","text":"A spare length of twine from the cargo on the Halifax wharf.","art":"twine"},
+    "fishingcloth": {"name":"Ruth’s fishing cloth","text":"A clean square of cotton Ruth can use to get a grip when her hands are wet.","art":"cloth"},
+    "hymnsheet": {"name":"Ruth’s hymn sheet","text":"A folded sheet from the service at Seaview. The back is blank.","art":"paper"}
+  },
+  finds: {
+    "1": ["measuringcord",2],
+    "4": ["codhook",0],
+    "8": ["codhook",2],
+    "18": ["seed",0],
+    "34": ["handbill",1],
+    "201": ["dockpencil",0],
+    "215": ["packtwine",0],
+    "501": ["fishingcloth",2],
+    "504": ["stone",1],
+    "505": ["hymnsheet",0]
+  },
+  uses: {
+    "4": [["measuringcord",0,"How can you tell if a shelter will fit between the rocks?","You knot the cord at the width you need. The first gap is too narrow. Farther up, the cord fits on dry ground.","1"],["certificate",0,"The surveyor has left. Does your paper tell you where you can build?","You check the wording against the lines on the ground. It names Nova Scotia, but gives no lot number or boundaries.","1"],["adze",1,"Which tool could flatten one side of a round log?","You set the adze at a shallow angle and shave the high spots. The log now has a flat face for the next one to rest on.","2"]],
+    "6": [["measuringcord",0,"How can you pick a second roof pole as long as the first?","You mark the first pole’s length with a knot, then stretch the cord along a straight spruce to find a match.","1"],["adze",1,"Two poles rock where they cross. Can you make them sit flat?","You shave a little wood from the two rounded faces. The flat spots meet without rocking.","2"],["blanket",1,"How can you find a draught between the roof poles in the dark?","You hold a loose strand of wool near the joints. It stirs at one gap. A handful of moss plugs the gap.","5"]],
+    "8": [["codhook",2,"One branch of the fishing line has a bare end. What can you fasten there?","You tie the spare hook to the short line and tug on the knot. It holds. That line can take bait again.","4"],["certificate",0,"Pierre wants to know what you were promised. Which words can you show him?","You unfold the paper to the words “or wherever else he may think proper.” They let you choose where to go. They say nothing about a farm.","1"]],
+    "11": [["certificate",0,"Can the paper fit inside without the lid pinching it?","You fold along the old creases and try the fit against the blue lining. There’s room. You lift it back out to decide where to keep it.","1"],["sewingkit",2,"A raw edge of the lining is starting to fray. How can you save it?","You tuck the edge under and work a row of tiny stitches. The threads stay clear of the lid.","6"],["button",2,"Could you trace a neat circle on a scrap for a little round patch?","You press the pewter button into a spare scrap and follow the rim with your thumbnail. The crease gives you a circle to cut around.","4"]],
+    "16": [["adze",1,"One end of the wall log sits high in its notch. How could you lower it just a little?","You pare a thin shaving from the high spot. The crossing log now rests evenly at both ends.","2"],["measuringcord",1,"How can the next two corners be the same distance apart?","You pull the cord between the first two notches and tie a knot. You use that span to mark the second log.","1"],["sewingkit",0,"Moss slips through a split in the basket. Can you keep it inside?","You loop thread around the loose strips and pull them together. A few stitches hold the gap closed while you carry the moss.","6"]],
+    "18": [["measuringcord",1,"Where could you fit the longest row without hitting a boulder?","You stretch the cord across the bare soil, then turn it on a slant. The new line runs between the biggest rocks.","1"],["blanket",2,"A cold night is coming. How could you help keep the basket of food warm?","You fold the wool over the rim of the basket, leaving air above the food. It will slow the loss of warmth overnight.","5"],["codhook",2,"What could help put food in the basket while the garden grows?","You check the point and tie the hook to a line. Now you can try for a fish while the potatoes are still underground.","8"]],
+    "27": [["certificate",1,"Which paper lets its holder leave, and which would make Moses stay?","You set the two papers side by side. Yours says you can choose where to go. The farmer’s terms would keep Moses there until he is seventeen.","1"],["seed",0,"Could the family eat every potato in the basket this winter?","You show Hannah how to spot the buds called eyes. Each potato she saves to plant in spring means one less for supper now.","18"],["sewingkit",2,"Mercy needs to see what work this cloth will take. How can you test the edge?","With Mercy you try a few stitches near the edge. They hold when she pulls. This piece is strong enough to patch a shirt.","6"]],
+    "29": [["sewingkit",1,"A shirt has torn along a seam. What can close it without cutting a patch?","You match the old edges for Mercy. With a needle and thread she stitches through the sound cloth just beyond the tear.","6"],["adze",0,"A customer needs a board that sits flat. Which of your tools can take off a high spot?","You work across the bump with the curved blade, taking a fine shaving at a time. The board stops rocking.","2"],["button",1,"The two sides of a shirt won’t stay together. What could replace the missing fastener?","You slip the pewter button through the empty buttonhole to check its size. It fits. Mercy can sew it on the opposite side.","4"],["blanket",2,"Hannah has cabbage to trade. What could keep the frost off on the walk?","You fold the wool around the cabbages and tuck the corners in. The basket handle is still free for Hannah to carry.","5"]],
+    "33": [["certificate",0,"The petition needs the name you used in New York. Can you check the spelling?","You compare the name on the paper from New York with your signature. Both read Samuel Ward. The local petition adds what you’re asking for now.","1"],["measuringcord",1,"Could you show why forty acres won’t give you forty acres to farm?","You mark out a square with the cord. Part is rock, part is waterlogged. You point to the small patch where a spade can go in.","1"]],
+    "34": [["certificate",0,"Which promise in the new offer was missing from your paper in New York?","You check the old wording as Clarkson reads. Your paper named a destination. This time the company is promising specific amounts of land.","1"],["hymnbook",1,"How could you find names of people who have already made a long journey together?","You turn to the names inside the cover. People who sang together in New York and on the ship signed here. Another voyage could divide them.","10"],["box",2,"You came here in 1783. What could help you date your family’s first winter here?","You run your thumb over S.W. and 1784 on the lid. You carved it that winter. Hannah’s piece of blue cloth is still inside.","11"]],
+    "205": [["dockpencil",0,"Can you keep the foreman’s exact words separate from your own thoughts?","You jot down “the war will need everybody.” On the next line you put a question mark. You still wonder what he meant.","201"]],
+    "207": [["dockpencil",2,"What could you add to the letter as someone the army turned away?","You write down the place, the month and what the sergeant said. The writers can quote a man who was there, with your permission.","201"]],
+    "211": [["paybook",1,"Where should someone send a letter back to you? Check your unit’s full name.","You copy “Private Isaac Ward, No. 2 Construction Battalion” at the top of your letter. The number is part of the unit’s name.","209"],["basket",1,"You want to tell Lena about Pictou. What could remind you of the seller by the hall?","You turn the woven ash in your hands. You add a line about the man who sold it to you and his son serving in France.","250"]],
+    "213": [["dockpencil",1,"The soldier wants his brothers to know he’s thinking of them. Can you add his words?","You write “Tell the boys I said hello.” You read the whole letter back quietly so he can change anything he wants.","201"],["paybook",0,"The boards of the bench have gaps. How can you keep the pencil from tearing the page?","You slip your closed pay book under the writing paper. The firm cover bridges the gaps as you move down the page.","209"]],
+    "215": [["drumstick",2,"The band is about to move off. What could give the first beat?","You tap out a steady left, right, left, right on the drum. The men can hear the pace before they take a step.","212"],["paybook",1,"Several packs look alike. Check the name and unit on yours before boarding.","You compare the label with your own record. Ward and No. 2 match. You put the book back in your pocket and shoulder the pack.","209"]],
+    "217": [["packtwine",1,"How can you check that the rails stay the same distance apart around a bend?","You mark the gap on a straight section with two knots. On the bend the second knot falls short. The rails spread apart here.","215"],["dockpencil",0,"A second crew is starting a load. How can they tell which logs you have counted?","You put a short stroke on the pale cut end of each log as you tally it. The next crew starts at the first unmarked end.","201"]],
+    "218": [["packtwine",2,"Sketch two curves round the boulder without bringing any rails up here.","You lay the twine in a tight turn, then a wider arc round the rock. The wider curve reaches firm ground without the steep climb.","215"],["dockpencil",1,"Two paths look firm. How could you record the depth of the mud on each one?","You mark the mud line on a scrap of paper against your boot. On the higher path the mark is much lower.","201"]],
+    "221": [["paybook",0,"Can you compare an army record with a diary without opening someone else’s book?","You check your own pay book. It names your unit and records pay. There’s no space on that form for how you felt at the service.","209"],["spruce",1,"How could you show what someone made from wood that never went to the mill?","You hold the carved bird beside the trunk. The tiny piece in your palm would disappear in a tally of logs.","219"],["coin",1,"How can you show the size of a knot in a sketch if you have no ruler?","You trace the coin on the page. Then you hold it against the log. The knot is twice as wide. Now you can draw it to scale.","218"]],
+    "228": [["socks",0,"The road home will be long. What could you keep dry for the next change of boots?","You roll a pair of Lena’s wool socks together and tuck them inside the driest part of your pack. They’ll be ready after a wet march.","222"],["spruce",0,"Which small keepsake from the forest needs a soft place so its beak won’t break?","You nest the little spruce bird in folded clothing. Its beak no longer knocks against the side of the pack.","224"],["coin",1,"The map keeps curling at one corner. How could you hold it flat to see Wales?","You set the coin on the curled edge and trace the route through England into Wales. You still have to wait there for a ship.","218"],["packtwine",1,"The road winds. How could you compare its length with a straight line on the map?","You bend the twine along the winding road and straighten it out. It reaches well past the straight line between the towns.","215"]],
+    "230": [["paybook",1,"What in your kit can show which battalion came home with you?","You take out your pay book and find No. 2 Construction Battalion beside your name. You have a record of your service to take home.","209"],["dockpencil",2,"How could you record what the welcome looked like without guessing why people stayed away?","You sketch the families waiting on the wharf and the empty space around them. You leave the reasons out.","201"]],
+    "519": [["fishingcloth",0,"The mackerel is slippery. What could help you keep a grip?","You wet the cloth and fold it round the slippery fish. Now you can hold it steady while Grandpa frees the hook.","501"],["line",1,"Which part of the rocks gives the line a clear drop without snagging?","You lower Grandpa’s hand line alongside the rocks. It catches on a ledge near your knee. A little farther along it runs free.","501"]],
+    "504": [["fishingcloth",2,"You and Bev are dripping wet. How could you dry a spot to sit on?","You mop up the little pool in the warm rock, wring out the cotton and spread it in the sun. Now you have room to sit together.","501"],["line",1,"Bev’s footprints and yours cross. How can you compare your strides?","You stretch the line between two prints from the same foot, then try that length on Bev’s tracks. Her prints are closer together here.","501"]],
+    "505": [["stone",0,"The book keeps closing before the choir starts. How could you keep your page?","You rest the clean, smooth stone on the corner of the page. The book stays open until it’s time to sing.","504"],["cup",1,"There’s a pitcher of boiled water at supper. What can you fill for yourself?","You fill Miss Pearl’s tin cup. Someone carried that water, boiled it and let it cool before the supper began.","503"],["fishingcloth",1,"Someone has spilled water at the long table. How could you keep it off the Sunday clothes?","You lay the freshly washed cotton across the spill. It soaks up the water before it runs over the edge.","501"]],
+    "507": [["cup",0,"What could show why the elders wanted water pipes installed?","You dip the tin cup into the bucket. Every cupful used for cooking is water someone carried here. A pipe would bring it to the house.","503"],["hymnsheet",1,"How could you keep the elders’ vote separate from the professor’s advice?","You fold the sheet in half and write on the back. Under “vote” you put “stay and improve.” Under “report” you put “move.”","505"],["stone",1,"The breeze keeps lifting the report. How could you keep the last page in sight?","You put the smooth stone on the corner. Now you can see both parts together. The professor described close ties and still recommended moving people.","504"]],
+    "508": [["hymnsheet",2,"Can you put the two days in order without guessing what the Johnsons were told?","You use a free margin for two lines. Tuesday, the family moved. Wednesday, the house came down. You leave room for questions.","505"],["stone",0,"Which small reminder of your day with Bev could help you think of a question for her?","You roll the stone in your hand and remember Bev watching the ripples. You could ask if she wants to talk about the offer her father received.","504"]],
+    "509": [["hymnsheet",2,"How can you find the song you sang with your neighbours on Sunday?","You match the first line on your sheet to the one in the open book. You can almost hear the voices all the way down to the Basin.","505"],["cup",0,"What could you show the man from the city to ask about services here?","You hold the cup and think of a question. Why couldn’t the city put in pipes so families could stay? You can still decide whether to speak.","503"],["line",1,"What could remind you of something a new house alone can’t replace?","You feel the turns of line around the wood. The offer says nothing about where you and Grandpa could sit together to fish before breakfast.","501"]],
+    "513": [["photo",1,"Where does Seaview fit on the map? Find the water below its hill.","You hold the snapshot beside the map. The slope in the picture takes your eye down to the shore of Bedford Basin. That’s where you point.","511"],["notebook",0,"You want to remember the greeting Theresa taught you. How can you check it?","You write “Kwe’” in your own notes and turn the page toward Theresa so she can check it. You keep the conversation between you.","511"],["hymnsheet",2,"How can you mark a page without folding a corner of the schoolbook?","You slip the folded sheet between the pages. Just the name of the church peeks over the top.","505"]],
+    "517": [["notebook",0,"The offer gives an amount. Which of Mama’s questions still need answers?","You check the papers against your notes. You leave two lines open for the name of the school and the bus route.","511"],["cup",1,"How could you measure the trips behind a day’s water in this kitchen?","You count how many tin cups one full bucket holds. You can use that count to work out how many trips it takes to fill the cooking pots.","503"],["hymnsheet",0,"How could you keep track of Papa’s question after the man leaves?","You jot “Why no water pipes?” in the margin and tuck the sheet with the city papers. The offer doesn’t answer him.","505"]],
+    "520": [["notebook",0,"How can you copy the marks on the lid without guessing what the letters stand for?","You draw the initials S.W. exactly as you see them and add 1784 underneath. You leave space for Grandpa to tell you more.","511"],["photo",1,"Which picture shows the place you know, and which shows Grandpa’s unit?","You set your print beside the older picture. Seaview’s steeple is in yours. In the other, rows of soldiers stand in the snow at Truro.","511"],["hymnsheet",2,"Which paper could you set beside the city’s offer to show what happens at Seaview?","You lay your sheet from Seaview beside the offer. One helped the congregation sing together. The other sets a price on a family’s house.","505"]],
+    "525": [["box",1,"What part of your family’s story could you unpack first for Mama’s cousins?","You turn the pine lid so your cousins can see the date and initials. You can start there without taking out Grandpa’s papers.","520"],["hymnsheet",2,"How could you find a familiar tune on your first visit?","You look up the first line from your Seaview sheet in the index. It points you to the page where you can join in.","505"]]
+  }
+};
+// Miniatures for the inventory and selected-item pointer, on a 64-unit grid.
+// The same object may have different materials in another character’s story.
+function carryIcon(id, key=id) {
+  // For different objects of the same material, show what the student actually found.
+  if(key==='mapcopy')id='map';
+  if(key==='hymnsheet')id='song';
+  const title = typeof GAME === 'object' ? GAME.items[id]?.name || '' : '';
+  const ink='#271d21', dark='#503034', cream='#fff7d5', honey='#ffdc82';
+  const pigments={
+    gold:'ffffd6 ffe07a d48c34 855124', tin:'ffffff dce9e6 98acb4 4a5965',
+    wood:'ffe4a4 e9a456 b76c37 693721', bone:'fffef4 fff1c4 d8b77b 86623e',
+    hide:'ffd081 bf7342 874935 472527', red:'ffb091 ea5141 b9232b 681727',
+    leaf:'d3e991 80a952 427654 1f493e', blue:'96dbe4 527fa7 274975 13274c',
+    coal:'a6abb2 616375 313544 171b27', grey:'eef0de b3b5b0 83888a 494b57',
+    sea:'baffeb 51ab99 316774 183443', page:'fffeef fff4cf ead9aa c09d6b',
+    violet:'e5c2e8 a778a9 70446c 492b50'
+  };
+  const used=new Set();
+  function paint(c) {
+    if(!Object.hasOwn(pigments,c))return c;
+    used.add(c);return 'url(#'+c+')';
+  }
+  const pen=(fill,w,c)=>' fill="'+paint(fill)+'" stroke="'+paint(c)+'" stroke-width="'+w+'"';
+  const p=(d,f,w=2.7,c=ink)=>'<path d="'+d+'"'+pen(f,w,c)+'/>';
+  const l=(d,c=ink,w=1.6)=>p(d,'none',w,c);
+  const e=(x,y,a,b,f,w=2.6,c=ink)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'"'+pen(f,w,c)+'/>';
+  const o=(x,y,a,f,w=2.6,c=ink)=>e(x,y,a,a,f,w,c);
+  const r=(x,y,a,b,v,f,w=2.6,c=ink)=>'<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" rx="'+v+'"'+pen(f,w,c)+'/>';
+  const g=(t,s)=>'<g transform="'+t+'">'+s+'</g>';
+  const turn=(a,s)=>g('rotate('+a+' 32 32)',s);
+  const at=(x,y,s,k=1)=>g('translate('+x+' '+y+') scale('+k+')',s);
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const star=(x,y,size)=>at(x,y,p('M0-10L2.6-3.3 10-3 4 1.5 6 9 0 4.8-6 9-4 1.5-10-3-2.6-3.3Z','gold',1.4,'#713820')+l('M0-9V0L-6 8M0 0L9-3',cream,.95),size/10);
+  const stitches=(d,c=cream,w=1.4)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="2 3"/>';
+  const grain=(d)=>l(d,'#87522d',1.35);
+  function draw(){
+    switch(id) {
+      case 'redYarn': case 'rope': case 'cord': case 'twine': case 'string': {
+        const fine=id==='string', thick=id==='rope', strand=id==='redYarn'?'red':key==='woolend'?'blue':key==='sprucecord'?'wood':fine?'tin':thick?'wood':'bone';
+        const coil=(d,a)=>l(d,ink,a+2.5)+l(d,strand,a)+l(d,cream,1.1);
+        return turn(-24,coil('M17 44C10 39 12 25 22 20Q38 14 45 26Q54 41 39 45C24 49 17 40 22 31C26 24 41 24 39 34Q37 40 31 37',5)+
+          coil('M17 49C-2 35 11 10 28 10C55 8 63 38 44 50C31 58 14 49 15 39Q17 33 25 37C33 46 37 54 51 55',fine?3:7)+
+          (!fine?stitches('M7 33Q8 15 26 10M26 10Q52 7 54 33M54 33Q54 49 36 52M25 37Q33 53 49 55','#88512e',1.8):'')+
+          r(40,17,15,7,2,thick?'hide':id==='cord'?'sea':key==='parcelString'?'blue':'red',1.7)+l('M42 20H52',honey,1));
+      }
+      case 'compass':
+        return o(32,10,7,'none',5)+o(32,10,7,'none',2.3,honey)+o(32,35,25,'gold')+
+          o(32,35,20,'page',2.1,dark)+repeat(12,i=>g('rotate('+i*30+' 32 35)',l('M32 16V'+(i%3===0?22:19),dark,1.8)))+
+          p('M15 35L29 32 32 20 35 32 49 35 35 38 32 50 29 38Z','#907552',0)+
+          g('rotate(33 32 35)',p('M32 17L38 35 32 53 26 35Z','blue',2)+p('M32 17L38 35H26Z','red',1.7)+l('M32 21L29 32',cream,1.5))+
+          o(32,35,3.4,'gold',1.8)+l('M12 27Q16 17 27 14',cream,2.5);
+      case 'acflag':
+        return turn(-9,p('M7 11C22 1 37 24 57 13V50C37 60 21 38 7 48Z','page')+p('M7 11Q14 7 24 11V48Q14 44 7 48Z','blue',1.5)+
+          p('M40 16Q50 17 57 13V50Q50 53 40 53Z','red',1.5)+star(15.7,20,8)+stitches('M9 45C20 35 37 58 54 48',cream,1.25));
+      case 'medal':
+        return turn(9,o(32,9,6,'none',5)+o(32,9,6,'none',2.4,'#bfc5ca')+e(32,36,21,24,'tin')+e(32,36,17.5,20.5,'none',1.8,'#525360')+
+          o(32,27,7,'none',2,cream)+p('M22 49L29 29Q32 26 35 29L42 49Q32 54 22 49Z','tin',1.6,dark)+o(32,26,4,'tin',1.4,dark)+
+          l('M22 41L30 32L32 38L34 32L42 41M32 38V49','#474a55',2)+l('M15 32Q16 24 24 19',cream,2));
+      case 'cross':
+        return turn(16,o(32,8,5,'none',5)+o(32,8,5,'none',2.6,cream)+p('M26 12H38V24H51V35H38V59H26V35H13V24H26Z','tin')+
+          l('M29 54V32H16V27H29V15H35',cream,2.2)+l('M35 56V32H48M35 26V16','#61626d',1.8)+o(32,29,3.4,'tin',1.3));
+      case 'button': case 'coin': case 'badge': case 'pittag': {
+        const metal=id==='coin'||/pewter/i.test(title)?'tin':'gold';
+        return turn(-18,o(32,34,24,metal)+o(32,31,24,metal,2)+o(32,31,19,'none',1.6,dark)+l('M12 28Q15 14 29 10',cream,2.5)+
+          (id==='button'?repeat(4,i=>o(26+i%2*12,i<2?25:37,3.7,ink,1.1,cream)):
+          id==='pittag'?o(32,17,3.8,ink,1.1,cream)+l('M20 31H44M25 38H39',dark,2):
+          id==='badge'?p('M17 26L28 28L32 23L36 28L47 26Q46 37 32 41Q18 37 17 26Z','gold',1.7)+l('M20 30L27 33M44 30L37 33',dark,1.4)+o(32,34,4,'gold',1.4):
+          l('M30 46C12 39 18 23 26 20M34 46C52 39 46 23 38 20M22 37L18 36M42 37L46 36M20 29L25 31M44 29L39 31','#495059',2.5)+o(32,31,5,'tin',1.5)));
+      }
+      case 'stars': return star(21,23,18)+star(43,42,18);
+      case 'apple':
+        return l('M31 20Q31 11 36 5',ink,5)+l('M31 17Q31 10 36 5','#bb763e',2)+p('M32 15Q17 21 12 5Q31 2 32 15','leaf',2)+
+          p('M32 19C4 5 0 41 19 56Q24 60 32 56Q41 60 46 54C64 36 57 4 32 19Z','red')+l('M26 20Q32 25 39 20','#7f251b',2)+l('M15 32Q16 24 21 24','#ffd9a9',4)+e(15,38,1.6,2,cream,0);
+      case 'dried':
+        return repeat(3,i=>at(19+i*12,21+i*11,e(0,0,16,12,'hide',2.5)+e(0,-2,16,12,'gold',2.1)+e(0,-2,12,9,'bone',1,'#b86d41')+e(0,-1,5,4,'hide',1.6)+l('M-12-5Q-9-11 0-11',cream,2)));
+      case 'biscuit':
+        return p('M9 42Q4 20 25 11Q48 4 56 27Q62 49 38 56Q18 61 9 42Z','hide')+e(32,31,25,22,'wood',2)+e(32,30,22,19,'bone',1,'#a26732')+
+          repeat(9,i=>o(21+(i%3)*11,20+Math.floor(i/3)*10,2.2,'#844728',1,honey))+l('M15 40L19 38L21 43M51 24L45 26L49 30','#a16a3b',1.5);
+      case 'puck': case 'moneytin': case 'whaleoil': {
+        const flat=id==='puck', y=flat?24:17, bottom=flat?41:48;
+        return turn(-12,p('M9 '+y+'H55V'+bottom+'q-21 17-46 0Z',flat?'coal':id==='whaleoil'?'leaf':'tin')+
+          (!flat?e(32,23,24,10,'tin',2):'')+e(32,y,24,11,flat?'coal':'tin')+e(32,y,19,7,'none',1.5,flat?'#96958d':cream)+
+          (flat?l('M18 39L21 38M22 43L28 41M43 41L48 39M31 46H34','#b9ae96',1.5):
+          id==='moneytin'?l('M21 16L41 18',ink,4)+o(32,42,7,'gold',1.8)+o(32,42,4,'none',1,dark):
+          p('M32 33Q20 49 32 49Q44 49 32 33','gold',1.6))+l('M14 34V'+(bottom-2),flat?'#8e9291':cream,2.3));
+      }
+      case 'paper': case 'foodlist': case 'register': case 'certificate': case 'petition': case 'handbill': case 'attest': case 'song': {
+        if(key==='parcelpaper')
+          return turn(-12,p('M7 11L36 13L54 7L58 50L18 55L7 46Z','wood')+p('M7 11L15 35L18 55L33 39Z','bone',1.8,dark)+grain('M36 14L33 39L57 49M33 39L52 11'));
+        if(key==='cards')
+          return turn(-17,r(8,12,43,31,2,'bone'))+turn(-1,r(12,17,43,31,2,'page'))+turn(13,r(13,21,43,31,2,'page')+l('M16 29H53','#a54c4a',1.6)+repeat(3,i=>l('M17 '+(35+i*5)+'H52','#718789',1)));
+        if(key==='tally')
+          return turn(-12,r(10,10,44,44,2,'page')+repeat(2,i=>at(22,15+i*20,repeat(4,j=>l('M'+(j*7)+' 1v12',dark,2.4))+l('M-3 14L24 0',dark,2.4))));
+        const seal=id==='certificate'||id==='register', list=id==='foodlist', print=id==='handbill';
+        return turn(10,p('M12 6Q21 8 41 6L52 17Q49 37 52 58Q35 56 12 58Q14 31 12 6Z','page')+
+          p('M41 6L52 17L41 18Z','bone',1.8)+l('M19 18H35',dark,print?5:2.6)+
+          l('M19 25H44M19 31H38M19 37H42M19 43H32','#876039',1.9)+
+          (list?l('M35 21V51M41 23V27M44 30V34M41 42V47','#8d4426',1.7):
+          seal?p('M35 47L31 60L38 57L43 60L44 47','red',1.5)+o(40,44,8,'red',1.8)+o(40,44,4,'none',1.5,honey):
+          id==='song'?l('M30 46V29L45 25V42',ink,3.6)+e(25,46,5,4,ink)+e(40,42,5,4,ink):
+          l('M20 51Q26 42 25 50L33 48Q32 54 44 49',dark,1.5)));
+      }
+      case 'letter': case 'trueletter': case 'frankletter': case 'sisletter': case 'nurseletter': case 'payenv': {
+        const pay=id==='payenv', inkLetter=/Beausoleil/.test(title);
+        return turn(pay?-19:11,r(6,14,52,37,2,pay?'wood':'page')+p('M7 49L32 28L57 49Z',pay?'bone':'page',1.4,'#8d5a39')+
+          p('M7 15H57L35 36Q32 39 29 36Z',pay?'wood':'page',1.9,dark)+
+          l('M11 18H51',cream,1.75)+
+          (inkLetter?o(32,36,7,'red',1.7)+o(32,36,4,'none',1.2,'#ffc581'):
+          pay?o(46,45,10,'tin',2.1)+o(46,45,6,'none',1.3,dark):
+          id==='trueletter'?l('M21 16L19 49M42 16L40 49','#c7ae7d',1.6):
+          r(42,18,10,11,1,id==='frankletter'?'red':id==='nurseletter'?'blue':'leaf',1.2)+o(42,26,6.5,'none',1.4,dark)+l('M25 24H36M28 27H35',dark,1)));
+      }
+      case 'dictionary': case 'notebook': case 'hymnbook': case 'account': case 'paybook': case 'songbook': case 'autograph': {
+        const cover={dictionary:'red',hymnbook:'coal',notebook:'blue',paybook:'leaf',songbook:'hide',account:'sea',autograph:'violet'}[id];
+        return turn(-13,r(11,9,42,49,4,cover)+r(13,44,39,11,3,'page',1.6)+
+          p('M16 6H51V47H16Q13 47 11 51V12Q11 6 16 6Z',cover)+l('M19 8V45M15 11V43',honey,1.35)+
+          l('M23 13H46V41H23Z',honey,1.1)+
+          (id==='hymnbook'?l('M34 18V36M28 24H40',honey,4):
+          id==='songbook'?l('M32 32V22L41 19V30',cream,2.5)+e(29,33,3.5,2.6,cream,0)+e(38,31,3.5,2.6,cream,0):
+          id==='autograph'?l('M27 25Q36 14 33 24T42 27M28 33H40',cream,1.7):
+          r(25,19,19,10,1,'page',1.4)+l('M29 23H40M29 26H36',dark,1))+p('M37 51H43V60L40 57 37 60Z','red',1.2));
+      }
+      case 'vmap': case 'map':
+        return turn(-9,p('M6 14L23 7L41 14L58 7V48L41 56L23 49L6 56Z','page')+
+          p('M23 8L41 15V55L23 48Z','bone',1,'#ad8556')+
+          (id==='vmap'?repeat(4,i=>at(0,17+i*8,l('M10 6L17 5L23 0L33 4L42 7L48 3L54 1',[ink,'#ae2223','#396389','#855337'][i],2.6))):
+          l('M10 39C32 43 14 10 33 17S37 34 53 37','#4a99ad',3.3)+stitches('M13 22Q21 49 30 40T50 25','#a73722',2.2)+l('M46 20L53 27M46 27L53 20','#a73722',2.4)+p('M13 33L16 24L20 33Z','leaf',1.4)));
+      case 'photo': case 'postcard': case 'olympic':
+        return turn(-15,r(5,12,54,41,1,'page')+r(10,17,44,30,0,id==='photo'?'grey':'blue',1.4)+
+          (id==='photo'?p('M14 44V29L24 22L34 29H49V44Z','tin',1.6)+p('M14 29L24 21H39L50 30H34L24 23Z','coal',1.3)+p('M21 24V20L24 16L27 20V24L24 21Z','page',1.2)+l('M24 43V35M37 34V39M44 34V39',ink,3.2):
+          id==='olympic'?repeat(4,i=>at(i*7+20,23,p('M0 9L-2 0H3L5 9Z','gold',1.4)+l('M-1 1H2',ink,2.5)))+
+          r(16,31,32,7,1,'page',1)+p('M11 34L52 35L46 43H19Z','coal',1.5)+l('M19 43H45','#ae3822',2.1)+l('M12 45H51',cream,1):
+          p('M16 46V34L20 30L25 18L31 30L35 34V46Z','wood',1.5)+l('M24 19L44 23M38 20L37 25',honey,3.5)+l('M21 36V40M28 36V40',ink,2.4)));
+      case 'label': case 'traptag':
+        return turn(32,l('M30 18C10 1 51 -5 34 17',ink,5)+l('M30 18C10 1 51 -5 34 17',cream,2.2)+
+          p('M16 24L25 14H39L48 24V57H16Z',id==='label'?'page':'sea')+
+          o(32,20,3,ink,1.5,honey)+l('M22 31H42M22 38H37M22 45H41',id==='label'?dark:cream,2.3)+stitches('M21 52H43','#ae3223',1.75));
+      case 'words': case 'recording':
+        return p('M8 34Q4 10 32 10Q60 10 57 32Q56 49 32 49L16 57L19 47Q10 43 8 34Z',id==='words'?'page':'sea')+
+          repeat(7,i=>at(15+i*5.6,30,l('M0-'+[4,8,14,6,11,7,3][i]+'V'+[4,8,14,6,11,7,3][i],id==='words'?'#24535b':cream,3)));
+      case 'chalk': case 'stone': case 'musketball': case 'flint': case 'rosin': case 'gum': {
+        const fossil=id==='rosin'||id==='gum', round=id==='stone'||id==='musketball';
+        return turn(-18,p(round?'M6 34C7 19 22 10 40 13Q60 18 57 37C54 55 8 59 6 34Z':'M7 40L14 20L28 12L46 16L57 34L52 48L30 54L12 51Z',round?(id==='stone'?'grey':'tin'):fossil?'gold':id==='chalk'?'page':'coal')+
+          (round?l('M14 28Q20 18 33 18','#eeefea',3.4)+l('M31 46Q42 46 50 40','#59606a',1.7):
+          p('M15 21L28 13L45 17L39 27L23 30Z',fossil?honey:id==='chalk'?'#fffeff':'#96a1af',0)+
+          p('M39 27L45 17L55 34L50 45L38 38Z',fossil?'#b95623':id==='chalk'?'#b3b3b3':'#293949',0)+l('M14 41L23 30L38 27',cream,2.3))+
+          (id==='flint'?p('M21 32Q15 46 26 47L50 42Q56 38 51 27L47 28Q51 37 46 37L27 41Q23 40 26 32Z','tin',2):'')+
+          (/carved chalk/.test(title)?p('M31 42L21 34L25 32L23 28L28 30L31 22L34 30L39 28L37 32L42 34L32 42L31 47Z','bone',1.2,'#967652'):''));
+      }
+      case 'peg': case 'wood': case 'stick': case 'drumstick': case 'pencil': case 'whistle': {
+        const knob=id==='drumstick', whistle=id==='whistle';
+        if(/hockey/.test(title))return p('M46 7L53 10L33 55L10 57L8 48H27Z','wood')+l('M44 20L48 22M46 15L50 17M17 49L18 55M22 49L23 55',dark,2.6);
+        if(key==='splint')return turn(41,p('M26 3H38L37 59L27 62Z','bone')+grain('M30 8V40M34 18V56')+l('M29 6H36',cream,1.7));
+        return turn(40,knob?r(29,11,6,51,2,'wood')+e(32,8,5,6,'bone',2):
+          id==='pencil'?p('M26 54V12L32 1L38 12V54Z','gold')+l('M31 15V51',cream,1.8)+p('M26 13L32 1L38 13Z','bone',1.4)+p('M29 7L32 1L35 7Z',ink,0)+r(26,52,12,8,2,'hide',2):
+          whistle?r(24,5,16,54,5,'bone')+e(32,55,7,4,dark,1.7)+l('M26 14H38M26 19H38',dark,2)+o(32,29,3,ink,0)+o(32,39,3,ink,0):
+          p('M24 5L40 5L37 58L28 59Z','wood')+e(32,6,8,4,'bone',1.8)+grain('M29 19L31 42M36 12L34 51')+l('M27 11L29 39',honey,1.6));
+      }
+      case 'bottle':return turn(22,p('M25 5H39V21C39 26 49 24 49 36V55Q48 60 32 60Q16 60 15 55V36C15 24 25 26 25 21Z','sea')+
+        r(25,4,14,9,1,'wood',2)+r(23,10,18,6,2,'leaf',1.8)+p('M25 30H36L40 54H29Z','page',1.6)+l('M27 40L37 39M27 43L38 42','#a42d24',2)+l('M21 48V34Q21 31 25 30',cream,2.7));
+      case 'cloth':
+        return turn(-12,p('M10 13Q21 8 32 14L55 17L51 53Q39 58 30 51Q20 46 8 49Z','page')+
+          p('M10 13Q26 9 32 14Q23 26 33 47L51 53Q44 40 55 17L32 14Z','bone',1.8,dark)+
+          p('M10 13Q26 17 32 14Q24 33 41 48Q22 41 8 49Q15 31 10 13Z','page',1.6,dark)+
+          l('M12 42Q23 37 34 41M15 38Q22 34 31 37',key==='teatowel'?'#a24536':'#407076',2.2)+
+          stitches('M14 16Q18 26 15 35M36 18L50 21L42 41','#946844',1.2));
+      case 'quilt': case 'blanket':
+        return turn(-12,p('M8 19L19 9H54L57 44L49 54H8Z',id==='quilt'?'red':'grey')+
+          p('M8 19H48L54 9M48 19V41L57 33', 'none',1.7,dark)+
+          (id==='quilt'?repeat(3,i=>repeat(2,j=>at(16+i*12,25+j*10,p('M0-5L6 0L0 5L-6 0Z',(j+i)%2?'blue':'bone',.9,dark)))):
+          l('M12 24H45M12 30H45','#494853',2.6))+
+          p('M8 42H49V54H8Q1 49 8 42','bone',2)+l('M49 48H12Q9 48 11 50','#a7774d',2)+stitches('M9 38H46',cream,1.7));
+      case 'socks':
+        return repeat(2,i=>at(12-i*13,2+i*4,turn(i?9:-5,p('M25 6H45L44 44L22 55Q9 60 8 49Q8 43 22 37Z',i?'grey':'coal')+
+          r(23,6,24,11,2,'grey',2)+l('M25 12H45M25 21H43',cream,2)+l('M18 40Q24 43 24 53M34 47Q33 39 43 36',ink,1.7)+stitches('M29 26L27 39',cream,1.3))));
+      case 'ribbon':
+        return p('M12 45C-1 30 19 8 38 11Q58 12 56 30Q55 42 45 42L49 53L39 48L32 56L29 36Q52 31 42 24C30 15 14 33 19 37Q22 40 27 36L30 47Q19 53 12 45Z','red')+
+          l('M11 34C12 20 33 11 44 17',cream,2.5)+grain('M31 36L44 42');
+      case 'needle':
+        return p('M6 56L44 10C51 1 63 8 54 17Z','tin',2.5)+l('M46 16L52 10',ink,3)+l('M50 13C11 0 0 26 28 33C83 48 24 64 18 47',ink,5.5)+l('M50 13C11 0 0 26 28 33C83 48 24 64 18 47','#f16147',3);
+      case 'sewingkit': case 'dressing': case 'collars':
+        return turn(-12,r(8,14,48,37,5,id==='sewingkit'?'hide':id==='dressing'?'bone':'page')+
+          (id==='sewingkit'?r(14,9,12,33,4,'red',2)+repeat(4,i=>l('M16 '+(15+i*6)+'h8','#ffc487',1.7))+
+          l('M32 38L40 10M38 40L48 13',ink,4)+l('M32 38L40 10M38 40L48 13',cream,2)+
+          p('M9 33Q35 42 55 30V50H9Z','wood',2)+stitches('M12 38Q34 46 53 34'):
+          l('M32 14V51M8 32H56',dark,4)+l('M31 14V51M8 31H56',honey,1.8)+
+          (id==='collars'?p('M10 14L25 10L32 26L15 31ZM54 14L39 10L32 26L49 31Z','tin',2):r(16,19,16,8,1,'page',1.3)+stitches('M11 46H53',dark))));
+      case 'feather': case 'pigeonfeather': case 'penguin': case 'willow': {
+        const frond=id==='willow';
+        return turn(40,p(frond?'M32 53Q14 32 32 2Q50 30 32 53Z':'M32 53Q20 47 18 34L24 37L18 30Q17 19 32 2Q43 10 45 21L39 27L46 24V32L40 36L46 35Q43 48 32 53Z',
+          frond?'leaf':id==='feather'?'page':id==='penguin'?'coal':'grey')+
+          repeat(4,i=>at(0,19+i*8,l('M25 0L32 5L39 -2',frond?'#254d38':'#797668',1.6)))+
+          l('M32 11V62',ink,4.5)+l('M32 11V62',cream,2.3));
+      }
+      case 'poppy':
+        return l('M26 26Q23 48 44 58',ink,6)+l('M26 26Q23 48 44 58','#94b77c',3.5)+
+          p('M31 48Q37 35 56 39Q45 51 31 48Z','leaf',2)+repeat(4,i=>g('rotate('+i*90+' 30 27)',p('M30 27Q17 22 15 14Q16 1 30 4Q45 1 45 14Q39 24 30 27Z','red',2.1)+l('M32 7Q41 6 41 13','#ffb587',2)))+
+          o(30,27,8,'coal',1.4)+o(30,27,4,'leaf',1.4)+repeat(8,i=>g('rotate('+i*45+' 30 27)',o(30,20,1,honey,0)));
+      case 'sprucecone':
+        return turn(27,p('M29 12L27 4L33 3L35 11Q56 16 39 52Q32 63 25 52Q9 16 29 12Z','hide')+
+          repeat(5,i=>repeat(i===4?2:3,j=>at(22+j*10+(i===4?5:0),17+8*i,p('M-6-4Q-7 4 0 8Q7 4 6-4Z','wood',1.55,dark),1-i*.045))));
+      case 'wheat':
+        return repeat(/head/.test(title)?1:3,i=>turn([12,-19,40][i],l('M32 10V62',ink,5)+l('M32 10V62',honey,2.5)+
+          e(32,10,3.5,7,'gold',1.5)+repeat(4,j=>at(32,17+j*7,p('M0 5Q-10 3-10-7Q-2-7 0 5Q10 3 10-7Q2-7 0 5Z','gold',1.5)))))+l('M21 46L38 49',dark,2.7);
+      case 'paddle': case 'eelspear': case 'bonepoint': case 'adze': case 'knife': case 'ashknife': {
+        const knife=id==='knife'||id==='ashknife', point=id==='bonepoint', ax=id==='adze';
+        return turn(42,
+          (point?'':r(28,knife?33:ax?12:4,8,knife?28:ax?49:56,3,knife?'hide':'wood',2.3)+l('M30 38V55',honey,1.8))+
+          (id==='paddle'?p('M28 36L20 27L21 6Q32 1 43 6L44 27L36 36Z','wood')+l('M32 8V31M26 11V24M38 10V20','#984e28',1.6)+r(24,55,16,6,3,'wood',2):
+          ax?p('M16 8L42 11Q54 13 52 28L36 26L36 19L16 18Z','coal')+l('M39 23L49 25','white',2.4)+r(27,8,10,13,2,'wood',2):
+          knife?p(id==='ashknife'?'M26 35V16Q24 13 15 14Q28 -2 38 10V35Z':'M26 35Q20 19 35 2L38 35Z','tin')+r(24,32,16,5,2,'gold',2)+o(32,42,1.6,honey,0)+o(32,54,1.6,honey,0):
+          point?p('M32 4L44 37L37 32L37 44L33 43L32 60L27 42L23 45L25 30L19 34Z','bone')+grain('M31 14V49'):
+          p('M28 33L18 26L16 7L24 23L28 24L32 2L36 24L40 23L48 7L46 26L36 33Z','wood')+r(26,31,12,7,2,'hide',2)+l('M20 20L23 26M32 14V25M44 19L41 26',honey,1.7)));
+      }
+      case 'antler': case 'caribou':
+        return turn(14,p(id==='caribou'?'M31 58Q15 30 27 6Q27 30 36 31L47 15Q37 34 36 40L40 56Z':
+          'M31 58L24 47Q13 46 5 37L4 23L14 33L8 11L23 24L22 5L32 21L43 3L42 22L54 11L48 31L57 25L51 39Q44 45 34 45L40 54Z','bone')+
+          grain(id==='caribou'?'M26 23Q26 38 35 53':'M15 29Q28 45 43 35M32 40L36 53M30 34L28 24'));
+      case 'spyglass':
+        return turn(48,r(27,6,10,54,2,'gold')+r(23,9,18,40,2,'gold')+r(19,6,26,30,2,'hide')+
+          r(17,5,30,9,2,'gold',2)+e(32,6,14,4,'sea',1.6)+r(18,32,28,6,1,'gold',2)+r(24,56,16,6,2,'coal',2)+l('M24 16V30',honey,2.4));
+      case 'bell':
+        return turn(-13,r(23,6,18,19,4,'none',7)+r(23,6,18,19,4,'none',3.5,'#c89a61')+
+          p('M18 16H46L55 50H9Z','grey')+p('M41 18L48 49H54L45 18Z','#5c5044',1.4)+
+          e(32,49,23,6,'coal',2.6)+o(32,52,6,'tin',2)+l('M22 21L17 40',cream,2.5));
+      case 'hooks': case 'codhook': {
+        const hook=p('M17 11H24V39Q24 52 34 52Q44 52 44 37L39 40L50 21Q56 57 35 59Q17 60 17 41Z',id==='hooks'?'bone':'tin',2.5)+o(20,11,7,'none',6)+o(20,11,7,'none',2.5,cream)+l('M20 20V40Q22 54 34 54M49 34Q50 43 45 49',cream,1.9);
+        return id==='hooks'?at(-7,4,hook,.82)+at(16,6,hook,.83):turn(14,hook);
+      }
+      case 'candle':
+        return e(32,51,24,8,'tin')+r(19,26,26,27,3,'bone')+e(32,27,13,5,'page',2)+l('M32 26L30 18',ink,3)+p('M32 24Q14 23 34 3Q33 10 39 14Q43 23 32 24Z','gold',2.2)+
+          p('M32 23Q27 20 32 14Q38 22 32 23Z',cream,0)+l('M24 32V42M29 32V36',cream,3.5);
+      case 'basket': case 'mkbasket': case 'dish': case 'cup': case 'tincup': {
+        if(id==='tincup'||id==='cup'&&!/birchbark/i.test(title))
+          return turn(10,e(48,32,11,13,'none',8)+e(48,32,11,13,'none',3.5,'#c4d1cf')+
+            p('M7 17H46V48Q33 59 7 49Z','tin')+e(26.5,17,20,7,'coal')+e(26.5,17,17,5,'none',1.6,cream)+l('M13 25V46',cream,3));
+        const wide=id==='dish', ash=id==='mkbasket'||id==='basket'&&!/birchbark/i.test(title);
+        if(!ash)return g(wide?'translate(0 14) scale(1 .64)':id==='cup'?'translate(6 0) scale(.8 1.1)':'translate(0 0)',p('M5 17H59L51 46Q32 58 13 46Z','bone')+e(32,17,27,9,'hide')+
+          e(32,17,25,7,'none',1.6,honey)+grain('M8 23L22 50L19 26M56 23L42 50L46 26M27 36H34M29 40H38')+
+          stitches('M17 28L20 45M47 28L44 45M8 21Q31 36 56 21',dark,1.9)+(id==='basket'?l('M17 18C23 -2 41 -2 47 18',ink,5)+l('M17 18C23 -2 41 -2 47 18',honey,2.8):''));
+        return p('M7 23H57L53 49Q32 61 11 49Z','wood')+e(32,23,25,9,id==='mkbasket'?'bone':'hide')+
+          repeat(6,i=>at(15+i*7,31,l('M0 0V18','#905330',2.5)))+
+          repeat(3,i=>at(0,31+i*7,l('M12 0Q32 9 52 0',honey,2.2)+stitches('M12 0Q32 9 52 0','#874226',1.3)))+
+          (id==='mkbasket'?r(6,20,52,9,3,'wood',2)+e(32,20,26,8,'bone',2)+e(32,12,5,4,'wood',2):
+          l('M15 25C18 0 46 0 49 25',ink,7)+l('M15 25C18 0 46 0 49 25',honey,3.1));
+      }
+      case 'snowshoes':{
+        const shoe=p('M29 60V52C17 46 14 4 32 4C50 4 47 46 35 52V60Z','wood')+
+          p('M32 48C21 44 20 9 32 9C44 9 43 44 32 48Z','bone',1.4)+
+          repeat(4,i=>at(0,13+i*6,l('M25 1L39 10M39 1L25 10','#906442',1.2)))+
+          r(22,25,20,11,3,'hide',2)+l('M24 33L39 27',honey,2.1);
+        return at(-10,0,turn(-10,shoe))+at(11,0,turn(19,shoe));
+      }
+      case 'bark': case 'sand': case 'quillwork': case 'berries': case 'potatoes': case 'seed': {
+        const potato=id==='potatoes'||id==='seed', fruit=id==='berries';
+        const piece=(i)=>potato?e(0,0,10,8,'wood',1.9)+l('M-5-1H-4M0 3H1M4-3H5',dark,1.9):
+          fruit?o(0,0,7,'blue',1.9)+o(-2,-2,2.3,'#aec8e5',0)+l('M0 1L3 3M3 1L0 3',ink,1.2):
+          id==='bark'?turn(0,r(-5,-9,10,20,1,'hide',1.8)+l('M-1-6V3M3-5V0',honey,1.4)):e(0,0,9,7,'hide',0);
+        if(id==='seed')return repeat(3,i=>at(i===0?33:i===1?18:41,i===0?22:i===1?38:43,piece(i),1.6));
+        return p('M11 18Q32 4 53 18L47 29Q65 59 32 59Q0 59 17 29Z',id==='sand'?'hide':'wood')+e(32,18,21,7,'hide',2.3)+
+          (id==='quillwork'?repeat(4,i=>at(17+i*10,43,p('M0-6L5 0L0 7L-5 0Z',i%2?'red':'page',1.2)+l('M0-3V4',honey,1.2))):
+          id==='sand'?p('M13 18Q30 -2 51 18Q27 23 13 18Z','#c86542',1.4)+stitches('M24 15L32 11L45 18',honey,1.5):repeat(5,i=>at(i<3?19+i*13:25+(i-3)*14,i<3?17:11,piece(i),i<3?1:.85)))+
+          p('M10 18Q32 27 54 18L47 30H17Z','bone',2)+r(14,27,36,6,2,'hide',1.8)+
+          (id==='quillwork'?'':l('M32 31Q48 25 45 38M32 31Q23 32 18 43',dark,2.3)+
+          (id==='sand'?repeat(9,i=>o(24+i%4*5,43+Math.floor(i/4)*4,1.7,'#f48c5b',.7)):l('M17 48Q14 45 17 40',honey,2)));
+      }
+      case 'shell':
+        return turn(-14,p('M30 51Q12 51 6 31Q3 22 14 15Q28 7 46 11Q63 16 55 35Q46 50 35 51L42 56H24Z','page')+
+          repeat(6,i=>g('rotate('+(i*20-50)+' 31 49)',l('M31 46Q27 26 31 '+(i===0||i===5?21:15),'#a8785b',1.6)))+
+          l('M12 25Q26 7 47 17M17 37Q24 26 47 32',cream,2));
+      case 'copperbead':
+        return turn(30,p('M13 19H51V44Q48 58 32 56Q15 56 13 44Z','hide')+e(32,19,19,11,'wood')+e(32,19,13,6,dark,2)+
+          l('M18 30V45M22 33V40','#ffc086',3)+l('M42 30V53M44 31V51',dark,1.4));
+      case 'rake':
+        return turn(14,p('M9 22H55V39L48 44H16L9 39Z','tin')+
+          p('M16 22Q16 4 32 4Q48 4 48 22H41Q41 11 32 11Q23 11 23 22Z','wood')+r(9,22,46,8,1,'tin',2)+
+          repeat(9,i=>at(12+i*5,36,p('M-2 0H2L1 20L-1 21Z','tin',1.55)))+l('M11 34H53',ink,1.6));
+      case 'spindle':
+        return turn(23,r(29,2,6,60,3,'wood',2.3)+p('M32 10Q44 20 42 43H22Q21 16 32 10Z','bone')+
+          repeat(4,i=>at(0,14+i*6,grain('M26 8L39 5M25 11L39 8')))+e(32,45,17,7,'wood')+e(32,43,17,5,'bone',1.7)+e(32,43,9,2,'wood',1.5)+
+          l('M38 27Q58 36 51 56',ink,4)+l('M38 27Q58 36 51 56',cream,2));
+      case 'board':
+        return turn(-27,p('M8 35Q8 11 30 11H45Q58 11 58 27Q58 42 43 42H27Q13 42 17 27H31Q30 33 36 33Q45 31 41 25Q27 17 22 29Q17 43 35 50H17Q8 46 8 35Z','bone')+grain('M19 47Q5 35 20 20Q35 7 47 20Q60 33 39 40M29 28Q26 37 39 38'));
+      case 'box':case 'line':
+        if(id==='line')return turn(24,r(22,7,20,50,3,'wood')+r(15,6,34,9,1,'hide',2)+r(15,49,34,9,1,'hide',2)+
+          repeat(7,i=>at(0,16+i*4.5,p('M18 0L46 3V7L18 5Z','bone',1.1)))+
+          l('M39 40Q60 36 54 58',dark,4)+l('M39 40Q60 36 54 58',cream,1.8));
+        return p('M6 21L20 11H58V43L46 54H6Z','wood')+p('M46 21L58 11V43L46 54Z','hide',1.9)+p('M6 21L20 11H58L46 21Z','bone',2.5)+
+          grain('M10 25H26M35 25H42M10 38H21M10 42H34M22 48H42M13 16H31')+l('M6 31H46L58 21',ink,2)+r(21,27,10,10,1,'gold',1.8)+o(26,32,1.5,dark,0);
+      case 'spruce':
+        return p('M5 19L14 18Q23 2 34 20L46 37L59 45L52 51L39 46Q22 56 10 35Q8 29 12 23Z','wood')+
+          p('M17 27Q30 21 46 42Q20 42 17 27Z','bone',1.8)+grain('M22 28L35 36M16 39L25 44')+o(20,17,2,ink,0)+p('M25 49H33V53H39L44 57H16L21 53H25Z','wood',1.8);
+      case 'smokedeel':
+        return turn(-15,p('M14 34C4 5 52 1 54 25Q61 49 31 44Q8 41 27 53L45 56Q3 62 7 43C12 27 44 44 44 27Q44 16 32 20Q25 21 24 31Z','hide')+
+          l('M23 17Q41 8 48 20M47 34Q43 41 25 38M13 48L19 54',honey,2)+o(18,27,1.8,cream,1.5)+grain('M24 29L16 32'));
+      default: return r(13,12,38,39,5,'hide')+r(12,12,40,21,5,'wood')+stitches('M16 18V29H48V18')+r(27,28,10,11,2,'gold',2)+o(32,33,1.3,ink,0);
+    }
+  }
+  const body=draw();
+  const defs=Array.from(used,k=>'<linearGradient id="'+k+'" x2="33%" y2="100%">'+pigments[k].split(' ').map((h,i)=>'<stop offset="'+[0,35,72,100][i]+'%" stop-color="#'+h+'"/>').join('')+'</linearGradient>').join('');
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs+'</defs>'+body+'</svg>';
+}
+// Only belongings on this path can solve a puzzle. A collection across
+// playthroughs would reveal objects the character has never picked up.
+let carrySolved = new Set();
+const carryItem = key => Object.hasOwn(GAME.items,key) ? GAME.items[key] :
+  Object.hasOwn(CARRY.extra,key) ? CARRY.extra[key] : null;
+const carryArt = new Map();
+function carryPicture(key){
+  if(!carryArt.has(key)){
+    const svg=carryIcon(carryItem(key).art || key,key).replace('width="64" height="64"','width="32" height="32"');
+    carryArt.set(key,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+  }
+  return carryArt.get(key);
+}
+function carrySave(){
+  if(current && STORY[current]) placeKeep(current);
+  for(const row of sheet.querySelectorAll('.carry-bar')) row.refreshItems();
+}
+function carryStrip(items,context,onPick){
+  const row=el('div',{class:'carry-bar noprint carry-'+context,role:'group','aria-label':'Inventory'});
+  const slots=el('div',{class:'carry-slots'});
+  const previous=el('button',{type:'button','aria-label':'Previous items',class:'carry-page',text:'‹'});
+  const more=el('button',{type:'button','aria-label':'More items',class:'carry-page',text:'›'});
+  const caption=el('div',{class:'carry-description readable',role:'status'});
+  const strip=el('div',{class:'carry-tray'},[previous,slots,more]);
+  row.append(strip,caption);
+  let selected='', start=0, keys=[], completed=new Set();
+  row.mark=(key,solved=completed)=>{
+    selected=key;completed=solved;
+    for(const b of slots.querySelectorAll('button')){
+      const k=b.dataset.item,used=completed.has(k);
+      b.setAttribute('aria-pressed',String(k===selected));
+      b.classList.toggle('carry-used',used);
+      b.setAttribute('aria-label',carryItem(k).name+(used?' · Used here':''));
+    }
+  };
+  function draw(){
+    slots.replaceChildren();
+    row.hidden=context==='story'&&!keys.length;
+    const last=keys.length<=9;
+    previous.hidden=more.hidden=last;
+    previous.disabled=!start;more.disabled=start+9>=keys.length;
+    for(let i=start;i<start+9;i++){
+      const key=keys[i],item=key&&carryItem(key);
+      const slot=el(item?'button':'span',{class:'carry-slot','data-slot':i+1});
+      if(item){
+        slot.type='button';slot.dataset.item=key;
+        slot.title=item.name+' · '+item.text;
+        slot.append(el('img',{src:carryPicture(key),draggable:'false',alt:''}));
+        slot.onclick=()=>{
+          const pick=key===selected?'':key;
+          if(onPick){onPick(pick);return;}
+          row.mark(pick);
+          caption.textContent=pick?item.name+' · '+item.text:'';
+        };
+      }else slot.setAttribute('aria-hidden','true');
+      slots.append(slot);
+    }
+    row.mark(selected);
+  }
+  function page(d){
+    start+=9*d;draw();slots.querySelector('button')?.focus({preventScroll:true});
+  }
+  previous.onclick=()=>page(-1);more.onclick=()=>page(1);
+  row.refreshItems=()=>{
+    const next=[...items].filter(carryItem);
+    if(next.join('|')===keys.join('|')&&slots.children.length)return;
+    if(next.length>keys.length)start=Math.floor(Math.max(0,next.length-1)/9)*9;
+    keys=next;
+    if(start>=keys.length)start=0;
+    if(!items.has(selected)){selected='';caption.textContent='';}
+    draw();
+  };
+  row.refreshItems();
+  return row;
+}
 let PACK = new Set();      // items carried on this path
 let SEARCHED = new Set();  // scenes searched on this path
 let GLINTED = new Set();   // glints clicked on this path
 let SECRET_TAKEN = new Set();
 
-function newRun() { journeyPages = []; RUN = {}; FIRST_AT = {}; PACK = new Set(); SEARCHED = new Set(); GLINTED = new Set(); SECRET_TAKEN = new Set(); FOREST_DONE = new Set(); TRAITS = {}; RUNPATH = []; }
+function newRun() { journeyPages = []; RUN = {}; FIRST_AT = {}; PACK = new Set(); carrySolved = new Set(); SEARCHED = new Set(); GLINTED = new Set(); SECRET_TAKEN = new Set(); FOREST_DONE = new Set(); TRAITS = {}; RUNPATH = []; }
 
 // ---- toasts ----
 const toastEl = document.getElementById('toast');
@@ -6348,7 +6823,7 @@ function nextToast() {
 // ---- items, badges ----
 function grant(item, text) {
   const it = GAME.items[item]; if (!it) return;
-  PACK.add(item); addTo('items', item);
+  PACK.add(item); addTo('items', item); carrySave();
   toast(`${it.icon} You found: ${it.name}.${text ? ' ' + text : ''}`);
   checkBadges();
 }
@@ -8533,7 +9008,7 @@ function questIcon(verb){
   return el('img',{class:'fq-icon','data-verb':verb,src:questTools[verb],alt:'','aria-hidden':'true',draggable:'false',width:32,height:32});
 }
 
-function perspectiveQuest(id) {
+function perspectiveQuest(id, standalone=false) {
   const activity=storyActivity(String(id));
   const memory=activity&&walkMemory(id);
   const q=memory?{...activity,profile:{...activity.profile,memory}}:activity;
@@ -8573,6 +9048,27 @@ function perspectiveQuest(id) {
     body.hidden=false; launch.textContent='Close quest and return to the story'; launch.setAttribute('aria-expanded','true');
     openQuestWalk();
   };
+  // Shared quest links let a class try a walk without writing to a student's run.
+  const bag=standalone?new Set():PACK;
+  const solved=standalone?new Set():carrySolved;
+  const sourceFind=CARRY.finds[id]||[];
+  const finds=Array.isArray(sourceFind[0])?sourceFind:sourceFind.length?[sourceFind]:[];
+  function takeFind(index){
+    const match=finds.find(([key,where])=>where===index&&!bag.has(key));
+    if(!match)return '';
+    const key=match[0];
+    if(standalone){bag.add(key);section.querySelectorAll('.carry-bar').forEach(r=>r.refreshItems());}
+    else{
+      if(!GAME.search[id]||GAME.search[id][0]===key){
+        SEARCHED.add(String(id));
+        const search=sheet.querySelector('.gamebar .carry-search');
+        if(search){search.disabled=true;search.textContent='🔍 Searched';}
+      }
+      if(GAME.items[key])grant(key,GAME.search[id]?.[1]||'');
+      else{bag.add(key);carrySave();}
+    }
+    return key;
+  }
   function openQuestWalk(caught=[],readOnly=false){
     const location=el('h3',{class:'readable pq-location',text:q.location});
     const stage=el('div',{class:'pq-stage','data-place':'quest'});
@@ -8800,6 +9296,7 @@ function perspectiveQuest(id) {
       if(on&&(!world||textMode))return;
       if(!on&&visiting&&world&&!changePlace(false))return;
       stopMotion();stopWalk(false);
+      inHand='';bagMessage='';
       walking=on;talking=false;closeUp=0;pointerStart=null;clearLook();deckMode();
       panel.hidden=true;markers.hidden=true;travel.hidden=!on;
       detail.hidden=on||!detail.textContent;
@@ -8968,6 +9465,9 @@ function perspectiveQuest(id) {
     stage.addEventListener('keydown',e=>{
       if(!walking||e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;
       const key=e.key.toLowerCase();
+      if(inHand&&key==='escape'){
+        e.preventDefault();e.stopPropagation();toolbar.select('walk');return;
+      }
       if(player.inspect&&e.target===stage&&key==='enter'&&!e.repeat){
         e.preventDefault();e.stopPropagation();toolbar.touchDetail();
       }else if(/^[123]$/.test(key)&&!e.repeat){e.preventDefault();e.stopPropagation();(toolbar?.pick||goToObject)(Number(key)-1);}
@@ -9003,6 +9503,7 @@ function perspectiveQuest(id) {
     near.onclick=()=>{
       if(!walking||nearby<0)return;
       const i=nearby;stopWalk(false);
+      if(inHand){toolbar.pick(i);return;}
       if(personAt(i)){
         clearLook();
         const [x,,z]=personAt(i).at;
@@ -9157,14 +9658,18 @@ function perspectiveQuest(id) {
     caption.hidden=true;
     markers.append(caption);
     q.clues.forEach((cl,i)=>{
-      const marker=el('button',{type:'button',class:'pq-marker',text:String(i+1),'aria-label':'Explore '+cl[0],'aria-pressed':'false'});marker.onclick=()=>choose(i);markers.append(marker);markerButtons.push(marker);
+      const marker=el('button',{type:'button',class:'pq-marker',text:String(i+1),'aria-label':'Explore '+cl[0],'aria-pressed':'false'});marker.onclick=()=>{if(!tryItem(i))choose(i);};markers.append(marker);markerButtons.push(marker);
       function label(){caption.textContent=cl[0];caption.hidden=false;}
       marker.addEventListener('focus',label);
       marker.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')label();});
       marker.addEventListener('pointerleave',()=>{caption.hidden=true;});
       marker.addEventListener('blur',()=>{caption.hidden=true;});
       marker.addEventListener('click',()=>{caption.hidden=true;});
-      const b=el('button',{type:'button',class:'gamebtn',text:cl[0],'aria-pressed':'false'});b.onclick=()=>choose(i);clueList.append(b);clueButtons.push(b);
+      const b=el('button',{type:'button',class:'gamebtn',text:cl[0],'aria-pressed':'false'});b.onclick=()=>{
+        if(tryItem(i))return;
+        bagMessage='';choose(i);
+        if(done.has(i))collectAt(i);
+      };clueList.append(b);clueButtons.push(b);
       const card=el('article',{class:'pq-note'});card.hidden=true;
       const evidence=el('button',{type:'button',class:'gamebtn pq-evidence',text:'Select as evidence','aria-pressed':'false','aria-label':'Use '+cl[0]+' as evidence'});
       evidence.onclick=()=>{if(selected.has(i))selected.delete(i);else selected.add(i);syncEvidence();};
@@ -9220,7 +9725,7 @@ function perspectiveQuest(id) {
     if(typeof ResizeObserver==='function'){resizeObserver=new ResizeObserver(()=>paint());resizeObserver.observe(stage);}
     const close=el('button',{type:'button',class:'secondary',text:'Return to the story'});
     close.onclick=()=>{launch.click();launch.focus();};
-    // Quest actions stay separate from story inventory and choices.
+    // Core clues stay playable without any earlier finds.
     const task=FIELD_TASKS[q.setting];
     const [source,recipient]=task.pair;
     const recordKey=discoveryKey+':field-v1';
@@ -9506,6 +10011,7 @@ function perspectiveQuest(id) {
       lastExit=enter?null:place;dismissed.clear();
       place=enter?target:primary;
       if(otherWay)otherWay.hidden=true;
+      inHand='';bagMessage='';
       visiting=enter;nearby=-1;near.textContent='';pointerStart=null;selectedStop=-1;
       player.inspect=null;player.projected=[];player.animalAt=null;
       way.hidden=detail.hidden=hintBox.hidden=sceneLabel.hidden=true;
@@ -9651,6 +10157,7 @@ function perspectiveQuest(id) {
         else message('');
       }
       toolbar?.sync();
+      bagStatus();
     }
     function message(text){
       itemMessage.textContent=text;itemMessage.hidden=!text;
@@ -9678,7 +10185,8 @@ function perspectiveQuest(id) {
       remember();paint();
     }
     function respond(i){
-      if(i<0||!found.has(i))return;
+      if(tryItem(i)||i<0||!found.has(i))return;
+      bagMessage='';
       const apply=i===recipient&&done.has(source)&&!used;
       done.add(i);
       rememberJourney('recorded',i);
@@ -9696,9 +10204,11 @@ function perspectiveQuest(id) {
         else if(!motionOff()&&!player.moving&&!route.length)frameView(true);
         stage.focus({preventScroll:true});
       }else if(clueButtons[i].isConnected)clueButtons[i].focus({preventScroll:true});
+      if(!walking)collectAt(i);
       if(!walking)compact.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     function armItem(){
+      inHand='';bagMessage='';
       if(used||!done.has(source))return;
       if(selectedStop===recipient){respond(recipient);return;}
       using=!using;
@@ -9708,9 +10218,11 @@ function perspectiveQuest(id) {
     }
     function showHint(text){
       hintBox.hidden=false;
-      guidance.textContent=text;
+      const extraHint=bagHint();
+      guidance.textContent=text+(extraHint?' '+extraHint:'');
     }
     function giveHint(){
+      if(inHand&&!visiting){hintBox.hidden=!hintBox.hidden;guidance.textContent=bagHint();return;}
       // Keep the question available in the next room, too.
       if(visiting&&walking){
         if(hintBox.hidden){
@@ -9769,7 +10281,7 @@ function perspectiveQuest(id) {
         }
         if(visiting||i>=3){sceneLabel.textContent=stopName(i);return;}
         const t=task.targets[i];
-        sceneLabel.textContent=(using?task.use:t.verb+' · '+t.name);
+        sceneLabel.textContent=inHand?carryItem(inHand).name+' → '+t.name:(using?task.use:t.verb+' · '+t.name);
       }
     }
     // project() returns canvas coordinates. Use those same coordinates for touch and mouse hits.
@@ -9881,6 +10393,7 @@ function perspectiveQuest(id) {
             const rect=canvas.getBoundingClientRect();
             const picked=player.inspect?-1:pointAt(e);
             if(player.inspect)toolbar.touchDetail((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
+            else if(inHand&&picked<0)tryItem(-1);
             else if(picked===-3)selfView.click();
             else if(picked===-2){
               notice.textContent=world.animal;identify(-2);
@@ -9894,7 +10407,7 @@ function perspectiveQuest(id) {
         else if(!talking&&world&&Math.hypot(dx,dy)<12){
           const rect=canvas.getBoundingClientRect();
           const i=world.sceneHit((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
-          if(i>=0&&i<3)choose(i);
+          if(i>=0&&i<3&&!tryItem(i))choose(i);
         }
       }pointerStart=null;});
       // A tap already acts on pointerup. Suppress its compatibility click
@@ -9924,6 +10437,85 @@ function perspectiveQuest(id) {
     }
     bindCanvas();
     // Reuse the walk, cameras, conversations and saved clues of this scene.
+    // Finds and optional uses carry between walks. They never consume an
+    // object needed by the story, or replace a clue, choice or interview.
+    const recipes=(CARRY.uses[id]||[]);
+    let inHand='', bagMessage='';
+    const solvedHere=key=>solved.has(id+'.'+key);
+    const availableUses=()=>recipes.filter(([key])=>bag.has(key)&&!solvedHere(key));
+    const forHand=()=>recipes.find(([key])=>key===inHand);
+    const pockets=carryStrip(bag,'quest',key=>{
+      using=false;
+      toolbar.select(key?'use':'walk');
+      if(!key)return;
+      inHand=key;
+      if(!forHand()&&!visiting&&!availableUses().length)bagMessage=carryItem(key).text;
+      remember();
+      if(!walking)clueButtons[0].focus();
+    });
+    head.setAttribute('role','status');
+    function bagStatus(){
+      pockets.mark(inHand,new Set(recipes.filter(([k])=>solvedHere(k)).map(([k])=>k)));
+      const recipe=forHand();
+      if(inHand){
+        objectiveLabel.textContent=carryItem(inHand).name;
+        goalLine.textContent=bagMessage||(visiting?'Go back to the main scene to try this item.':
+          (recipe||availableUses()[0])?.[2]||carryItem(inHand).text);
+      }else if(bagMessage){
+        objectiveLabel.textContent='Inventory';
+        goalLine.textContent=bagMessage;
+      }else if(allDone()&&!visiting&&!player.inspect&&availableUses().length){
+        objectiveLabel.textContent='In your bag';
+        goalLine.textContent=availableUses()[0][2];
+      }
+    }
+    function bagHint(){
+      if(visiting)return '';
+      const find=finds.find(([key])=>!bag.has(key));
+      if(find&&!inHand){
+        const name=task.targets[find[1]].name;
+        return walking?'Try the hand on '+name+' to pick something up.':'Choose '+name+' and do its action to pick something up.';
+      }
+      const puzzle=forHand()||availableUses()[0];
+      if(puzzle){
+        const [key,target,problem]=puzzle;
+        if(!inHand)return problem+' Select an item in your inventory.';
+        return inHand===key?'Try '+carryItem(key).name+' on '+task.targets[target].name+'.':
+          'Try another item. '+problem;
+      }
+      return inHand?'Keep this for another scene. Select it again to put it away.':'';
+    }
+    function tryItem(i){
+      if(!inHand)return false;
+      hintBox.hidden=true;
+      const recipe=forHand();
+      if(visiting||!recipe||recipe[1]!==i){
+        bagMessage=visiting?'Try it back in the main scene.':recipe?'Try another spot. '+recipe[2]:
+          availableUses().length?'Try another item. '+availableUses()[0][2]:'Keep this for another scene. Select it again to put it away.';
+        remember();
+        return true;
+      }
+      solved.add(id+'.'+inHand);
+      inHand='';
+      if(!standalone)carrySave();
+      if(walking){
+        stopWalk(false);
+        clearLook();
+        showTarget(i);
+        stage.focus({preventScroll:true});
+      }
+      bagMessage=recipe[3];
+      remember();
+      return true;
+    }
+    function collectAt(i){
+      if(visiting)return;
+      const key=takeFind(i);
+      if(key){
+        bagMessage=carryItem(key).name+' added to your bag.';
+        remember();
+      }
+    }
     const toolbar=classicToolbar();
     function classicToolbar(){
       const mainBar=el('div',{class:'fq-main-actions',role:'group','aria-label':'Pick an action, then tap the scene'});
@@ -9997,6 +10589,12 @@ function perspectiveQuest(id) {
       function touchDetail(x,y){
         if(verb==='walk'){clearLook();paint();return;}
         const detail=player.inspect;
+        if(inHand){
+          const i=detail.person?speakerClues[main.indexOf(detail.person)]:task.targets.indexOf(detail);
+          const target=detail.person?firstPerson()+locals().indexOf(detail.person):i;
+          tryItem(i>=0&&x!==undefined&&!world.onDetail(x,y,detail,target)?-1:i);
+          return;
+        }
         if(detail.self){
           if(verb==='talk'&&!short&&!visiting)talk.click();
           return;
@@ -10023,6 +10621,7 @@ function perspectiveQuest(id) {
         }else if(verb==='use'&&i>=0)pick(i);
       }
       function select(key){
+        inHand='';bagMessage='';
         show(null);
         stopWalk(false);
         hintBox.hidden=true;
@@ -10032,8 +10631,10 @@ function perspectiveQuest(id) {
       }
       // Looking previews a clue. The action tool completes it.
       function act(i){
+        if(tryItem(i))return;
         if(!done.has(i)||i===recipient&&done.has(source)&&!used)respond(i);
         else showTarget(i);
+        collectAt(i);
         centre();
       }
       function inspect(i){
@@ -10053,6 +10654,11 @@ function perspectiveQuest(id) {
       function pick(i){
         if(!walking||!stops[i])return;
         show(null);
+        if(inHand){
+          if(personAt(i))i=visiting?-1:speakerClues[i-firstPerson()];
+          tryItem(i);return;
+        }
+        bagMessage='';
         if(verb==='use'&&personAt(i)){
           const target=visiting?-1:speakerClues[i-firstPerson()];
           if(target<0){inspect(i);return;}
@@ -10076,6 +10682,7 @@ function perspectiveQuest(id) {
         notice.textContent=text;
       }
       function ground(point){
+        if(tryItem(-1))return;
         if(verb==='walk')headTo(point);
         else tip(verb==='talk'?'Tap someone you want to talk to.':verb==='look'?
           'Tap a person or an object for a close-up.':'Tap an object to use or examine it.');
@@ -10115,7 +10722,7 @@ function perspectiveQuest(id) {
       titlebar.replaceChildren(location);
       bar.replaceChildren(close,titlebar,tools);
       bar.after(options);
-      dock.replaceChildren(mainBar,hintBox,objective,contextRow,greeting,places,flatBox);
+      dock.replaceChildren(pockets,mainBar,hintBox,objective,contextRow,greeting,places,flatBox);
       {
         objective.prepend(hintBox);
         // Clear on the next action, without changing what the tap lands on.
@@ -10133,19 +10740,21 @@ function perspectiveQuest(id) {
         if(pointer&&!walking)pointer.hidden=true;
         turnNote.hidden=!player.inspect?.study;
         if(!walking||visiting&&place.secondary&&verb==='talk')verb='walk';
-        if(stage.dataset.verb!==verb){
+        if(stage.dataset.verb!==verb||stage.dataset.held!==inHand){
+          stage.dataset.held=inHand;
           stage.dataset.verb=verb;
-          const icon=verb==='use'?actionIcon:verb;
-          const [x,y]={walk:[16,16],look:[16,16],hand:[6,5],use:[7,8],talk:[6,29]}[icon];
-          stage.style.setProperty('--yard-pointer','url("'+questTools[icon]+'") '+x+' '+y+', pointer');
+          const icon=inHand?'item':verb==='use'?actionIcon:verb;
+          const pointerArt=inHand?carryPicture(inHand):questTools[icon];
+          const [x,y]={item:[16,16],walk:[16,16],look:[16,16],hand:[6,5],use:[7,8],talk:[6,29]}[icon];
+          stage.style.setProperty('--yard-pointer','url("'+pointerArt+'") '+x+' '+y+', pointer');
           if(pointer){
-            pointer.hidden=true;pointer.src=questTools[icon];
+            pointer.hidden=true;pointer.src=pointerArt;
             hotX=x*36/32;hotY=y*36/32;
           }
         }
         for(const b of [walkMode,lookMode,useMode,talkMode]){
           b.hidden=!walking;
-          b.setAttribute('aria-pressed',String(b.dataset.v===verb));
+          b.setAttribute('aria-pressed',String(!inHand&&b.dataset.v===verb));
         }
         talkMode.hidden=!walking||people.hidden;
         more.hidden=!walking;walk.hidden=walking||!world||textMode;
@@ -15994,11 +16603,16 @@ function render(id) {
   const s = STORY[id];
   const nodes = [gamePicture(SCENE_IMG[id] ? sceneImgSVG(id) : ART.forPassage(Number(id)), id)];
   const tools = el('div', { class: 'gamebar' });
-  const searchBtn = el('button', { class: 'gamebtn', type: 'button', text: SEARCHED.has(id) ? '🔍 Searched' : '🔍 Search this place' });
+  const searchBtn = el('button', { class: 'gamebtn carry-search', type: 'button', text: SEARCHED.has(id) ? '🔍 Searched' : '🔍 Search this place' });
   if (SEARCHED.has(id)) searchBtn.disabled = true;
   searchBtn.onclick = () => {
     SEARCHED.add(id); searchBtn.disabled = true; searchBtn.textContent = '🔍 Searched';
     const f = GAME.search[id];
+    const first=CARRY.finds[id]?.[0];
+    const key=Array.isArray(first)?first[0]:first;
+    if(!f&&key&&CARRY.extra[key]&&!PACK.has(key)){
+      PACK.add(key);carrySave();toast('You found '+CARRY.extra[key].name+'.');return;
+    }
     if (f && !PACK.has(f[0])) grant(f[0], f[1]);
     else if (isForestScene(id)) {
       const k = pickForestKnow(id);
@@ -16013,7 +16627,7 @@ function render(id) {
   tools.appendChild(el('button', { type:'button', class:'gamebtn jr-open', id:'myJourney',
     'aria-haspopup':'dialog', text:'My Journey', onclick:e => openJourney(e.currentTarget) }));
   tools.appendChild(historyButton(true));
-  nodes.push(tools);
+  nodes.push(carryStrip(PACK,'story'),tools);
   if (s.rescue) nodes.push(el('p', { class: 'place readable', text: 'Close call!' }));
   if (s.place) nodes.push(el('p', { class: 'place readable', text: s.place }));
   const story = el('div', { class: 'story' });
@@ -17224,7 +17838,7 @@ function startForest(id) {
       pickups.splice(i, 1);
       for (let j = 0; j < 8; j++) spawn({ x: p.x, y: p.y - 16, vx: (Math.random() - 0.5) * 130, vy: (Math.random() - 0.7) * 130, life: 0.5, kind: 'spark', col: p.heal ? '#BFE6A8' : '#FFE9A8' });
       if (p.heal) { hero.hp = Math.min(100, hero.hp + p.heal); say('+15', p.x, p.y - 34, '#D8F5C4'); sfx('boost'); tell(`${SOLD ? 'Health' : 'Energy'} ${Math.round(hero.hp)}.`); }
-      else { st.got.push(p.item); PACK.add(p.item); addTo('items', p.item); say(`+ ${GAME.items[p.item].name}`, p.x, p.y - 36, '#FFF3B8'); sfx('get'); tell(`You picked up: ${GAME.items[p.item].name}.`); }
+      else { st.got.push(p.item); PACK.add(p.item); addTo('items', p.item); carrySave(); say(`+ ${GAME.items[p.item].name}`, p.x, p.y - 36, '#FFF3B8'); sfx('get'); tell(`You picked up: ${GAME.items[p.item].name}.`); }
     }
     if (GOAL === 'river' ? hero.x > bankX(hero.y) + 2 : hero.x > GOALX + 8) end('escaped');
     else if (hero.hp <= 0) end('caught');
@@ -23632,8 +24246,8 @@ function placeKeep(id) {
   const k = placeHeroKey(id);
   if (!k) return;
   const P = placeAll();
-  if (!STORY[id].end && !trail.length && HEROES[k].start === id) {
-    // Still on the first page: nothing to come back to yet (a finished story stays finished).
+  if (!STORY[id].end && !trail.length && !PACK.size && HEROES[k].start === id) {
+    // Keep a first-page find even before the student makes a choice.
     if (P.h[k] && !P.h[k].done) { delete P.h[k]; if (P.last === k) P.last = ''; save(PLACE.key, P); }
     return;
   }
@@ -23641,7 +24255,7 @@ function placeKeep(id) {
   if (STORY[id].end) next = { done: 1 };
   else next = {
     at: id, tr: trail.map(String).filter((x) => STORY[x]), ru: RUN, fa: FIRST_AT, jr: journeyPages,
-    pk: [...PACK], se: [...SEARCHED], gl: [...GLINTED], st: [...SECRET_TAKEN], fd: [...FOREST_DONE],
+    pk: [...PACK], pu: [...carrySolved], se: [...SEARCHED], gl: [...GLINTED], st: [...SECRET_TAKEN], fd: [...FOREST_DONE],
     tt: TRAITS, rp: RUNPATH, qs: typeof quizSeen === 'function' ? [...quizSeen()] : [],
   };
   const old = P.h[k];
@@ -23668,7 +24282,14 @@ function placeResume(k) {
   journeyPages = Array.isArray(s.jr) ? s.jr.slice() : [];
   Object.assign(FIRST_AT, s.fa || {});
   Object.assign(TRAITS, s.tt || {});
-  (s.pk || []).forEach((v) => { if (GAME.items && GAME.items[v]) PACK.add(v); });
+  if(Array.isArray(s.pk)) for(const key of s.pk){
+    if(typeof key==='string'&&carryItem(key))PACK.add(key);
+  }
+  if(Array.isArray(s.pu))for(const code of s.pu){
+    if(typeof code!=='string')continue;
+    const [where,item]=code.split('.');
+    if(CARRY.uses[where]?.some?.(([key])=>key===item))carrySolved.add(code);
+  }
   (s.se || []).forEach((v) => SEARCHED.add(v));
   (s.gl || []).forEach((v) => GLINTED.add(v));
   (s.st || []).forEach((v) => SECRET_TAKEN.add(v));
@@ -23716,7 +24337,7 @@ function placeCloud() {
     if (s.done) { h[k] = { t: s.t || 0, d: 1 }; return; }
     if (k !== P.last || !s.at) return;
     h[k] = {
-      t: s.t || 0, at: s.at, tr: s.tr || [], pk: s.pk || [], ru: s.ru || {}, tt: s.tt || {},
+      t: s.t || 0, at: s.at, tr: s.tr || [], pk: s.pk || [], pu: s.pu || [], ru: s.ru || {}, tt: s.tt || {},
       se: s.se || [], gl: s.gl || [], st: s.st || [], fd: s.fd || [],
       rp: (s.rp || []).map((e) => [e.from, e.to, e.door ? (e.label || 1) : 0, e.idx]),
     };
@@ -23739,7 +24360,7 @@ function placeMerge(bm) {
     if (!c.at || !STORY[c.at] || STORY[c.at].end) return;
     P.h[k] = {
       at: String(c.at), tr: (c.tr || []).map(String).filter((x) => STORY[x]), ru: c.ru || {}, fa: {},
-      pk: c.pk || [], se: c.se || [], gl: c.gl || [], st: c.st || [], fd: c.fd || [], tt: c.tt || {}, qs: [],
+      pk: c.pk || [], pu: c.pu || [], se: c.se || [], gl: c.gl || [], st: c.st || [], fd: c.fd || [], tt: c.tt || {}, qs: [],
       rp: (c.rp || []).map((e) => (Array.isArray(e)
         ? { from: String(e[0]), to: String(e[1]), label: typeof e[2] === 'string' ? e[2] : placeLabel(e[0], e[1]), door: !!e[2], idx: e[3] }
         : e)),
