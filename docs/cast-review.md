@@ -26,6 +26,10 @@ Pierre stands taller than his companions. Compare his later appearance in 327 wi
 
 ## The Milling Table
 
+[20 December · Story characters #151](https://github.com/NSEducation/storygames/pull/151) · [Scenes for community review](graphics-review.md#the-milling-table--20-december-2026)
+
+[Faces](review-pictures/cast/milling-faces.jpg) · [Kirsty](review-pictures/cast/milling-kirsty.jpg) · [Angus](review-pictures/cast/milling-angus.jpg) · [Mary](review-pictures/cast/milling-mary.jpg)
+
 [Review #126](https://github.com/NSEducation/storygames/pull/126) · [Play](https://nseducation.github.io/storygames/milling-table/)
 
 Look at the different generations in Kirsty’s and Mary’s families. Check Angus and his neighbours in 221, where the story describes the effect of the blight. Compare a standing and a seated figure to see how the cloth hangs.

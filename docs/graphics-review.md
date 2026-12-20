@@ -1,5 +1,23 @@
 # Story Games artwork review
 
+## The Milling Table · 20 December 2026
+
+[Character drawings and actions · #151](https://github.com/NSEducation/storygames/pull/151) · [Play](https://nseducation.github.io/storygames/milling-table/)
+
+Compare the pictures at the same scale. Open **Look closer** to check the expressions, clothing and objects in the game.
+
+[Faces](review-pictures/cast/milling-faces.jpg) · [Kirsty](review-pictures/cast/milling-kirsty.jpg) · [Angus](review-pictures/cast/milling-angus.jpg) · [Mary](review-pictures/cast/milling-mary.jpg)
+
+Reviewed all 117 passage drawings in the browser. The 109 passages with faces have revised character art. In 222 the family faces away from the reader. That drawing has new hair, collars and different head angles. The seven illustrations in 15, 17, 506, 515, 516, 518 and 521 have no foreground character to redraw. Their earlier artwork remains. Also checked the title and epilogue, the three chapter links, all six hidden places and 27 cross-story views on phone and Chromebook layouts. The basket maker and Witley Camp have new actions or people.
+
+| Story | Pictures of people changed | What to look for |
+| --- | --- | --- |
+| Kirsty | 1–14, 16, 18–35, 40, 50–56, 58 | Compare the spindle passing between generations in 2 and 55, the shared laughter in 25 and the thread on the girl's wrist in 54. |
+| Angus | 201–227, 240–242, 245–248 | Follow the hands at the net in 202, the plane in 213, the cloth in 215 and 248 and the pen in 241. Check the ash splints in the hidden scene from 214. |
+| Mary | 501–505, 507–514, 517, 519–520, 522–535, 540–543 | Compare John at the hospital and Witley Camp, Frank in 522–524 and 542, and Mary's mother in 527 and 532. |
+
+These entries are marked **updated**. Check clothing, gestures and historical technique with community reviewers, especially the exchanges at Piktuk and We’koqma’q, milling, Frank's scenes and nursing uniforms. The hand in 214 illustrates a gesture. The story gives no exact price. Review the backgrounds, other artwork and remaining small figures separately. The framed portraits, adventure graphics and quests keep their existing art.
+
 [Lantern Reach](https://nseducation.github.io/storygames/lantern-reach/) sets the visual standard. Look at the way the lantern lights the wood, the changing reflections, the view across the water and the scale of nearby objects. Judge characters just as closely, including their proportions, expressions, hands, clothing, movement and shadows.
 
 ## Approved visual references
