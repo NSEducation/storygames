@@ -1477,19 +1477,6 @@ dialog.fq-chat{
 #sheet .fq-game .pq-stage button.pq-beacon:is(:hover,:focus-visible,.fq-next,[data-near=true]){color:#0e3030}
 #sheet .pq-travel .pq-targets{margin:.65rem auto}
 #sheet .pq-targets button[data-done=true]{background:#e3ecd9;border-color:#708350;color:#25341c}
-#sheet dialog.sg-study{box-sizing:border-box;padding:clamp(.75rem,2vw,1.3rem);margin:auto;background:#fef8e9;color:#153b3d;border-radius:10px;border:0;border-top:5px solid #ae7134;max-width:min(95vw,38rem);width:100%;max-height:92dvh;overflow:auto}
-#sheet .sg-study::backdrop{background:#061a20bd}
-#sheet .sg-study canvas{width:100%;display:block;aspect-ratio:16/9;touch-action:pan-y;cursor:grab;border-radius:6px}
-#sheet .sg-study p{color:#183c40;text-align:left;font-size:1rem;line-height:1.48;margin:.65rem 0}
-#sheet .sg-study h3{font:normal 1.55rem/1.2 "IM Fell English",Georgia,serif;letter-spacing:normal;text-align:left;margin:.38rem 0 .65rem}
-#sheet .sg-study .sg-source{padding:.75em 1em .75em 1.3em;background:#f6e9c9;border-left:4px solid #aa6e37}
-#sheet .sg-study .sg-fold{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
-#sheet .sg-study button,#sheet .fq-outcome button.fq-handle{font-size:1rem;line-height:1.3;white-space:normal;padding:.48rem .65rem;min-height:44px;border-radius:5px;background:#154849;color:white;border:1px solid #154849;max-width:100%}
-#sheet .sg-study button:hover,#sheet .fq-outcome button.fq-handle:hover{background:#236465}
-#sheet .sg-study button:focus-visible{outline:3px solid #8c452a;outline-offset:3px}
-#sheet .sg-study .sg-fold button{margin:.22rem 0}
-#sheet .sg-study button[aria-pressed=true]{background:#fbdf9c;color:#15393d}
-#sheet .sg-study .sg-caption{font-size:.9rem}
 #sheet .fq-outcome{padding:.7rem .8rem;background:#f5ecd9;color:#1d3631;border:1px solid #c5aa78;border-radius:5px;margin-bottom:.55rem}
 #sheet .fq-outcome p,#sheet .fq-journal p{color:inherit;font-size:.95em;line-height:1.4;margin:.35em 0;text-align:left}
 #sheet .fq-outcome .pq-detail{padding:0;margin:0;border:none;background:none}
@@ -1588,8 +1575,9 @@ body:has(.journey[open]){overflow:hidden}
 </style>
 <style>
 /* Match the action strip in the character adventures. */
-#sheet .fq-classic:not(.pq-folded)>.pq-launch,
-#sheet .fq-classic:not(.pq-folded)>.pq-invitation .pq-count{display:none}
+#sheet .fq-classic:not(.pq-folded)>.pq-launch{display:none}
+#sheet .fq-classic:not(.pq-folded){border:0;padding:0;background:none;box-shadow:none}
+#sheet .fq-classic>.pq-body{margin-top:0}
 #sheet .fq-classic .fq-bar{flex-wrap:nowrap;gap:9px;padding:6px 9px}
 #sheet .fq-classic .fq-titlebar{flex:1 1 auto}
 #sheet .fq-classic .fq-titlebar .pq-location{text-align:center;margin:0;text-wrap:balance}
@@ -6220,8 +6208,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'what-the-box-remembers-2026-12-20-story-expressions-1';
-const VERSION_LABEL = 'December 20, 2026 · Faces and expressions in the stories';
+const GAME_VERSION = 'what-the-box-remembers-2026-12-20-quest-hints-1';
+const VERSION_LABEL = 'December 20, 2026 · Close-ups in the scene and guidance under Hint';
 const KEY_COUNTED = 'box-remembers-counted-box-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -8568,11 +8556,13 @@ function perspectiveQuest(id) {
     el('span',{class:'pq-count'})
   ]);
   if(memory)intro.append(el('span',{class:'fq-echo-hook',text:'Your earlier choice opens a question for '+WALK_PEOPLE[q.setting].main[0].name+'.'}));
+  section.setAttribute('aria-label','Story quest · '+q.title);
   section.append(vista,invitation,h,intro,launch,body);
   let cleanup = null;
     const discoveryKey='storygames-perspective-discovery-v1:what-the-box-remembers:'+id;
   launch.onclick = () => {
-    vista.hidden=body.hidden;
+    // The invitation belongs to the story. Once inside, Hint carries the question.
+    vista.hidden=invitation.hidden=h.hidden=intro.hidden=body.hidden;
     section.classList.toggle('pq-folded',!body.hidden);
     if (!body.hidden) {
       stopSpeaking();
@@ -9305,87 +9295,7 @@ function perspectiveQuest(id) {
     const response=el('p',{class:'readable fq-response',role:'status'});
     const itemMessage=el('p',{class:'readable fq-item-message',role:'status'});
     const finish=el('div',{class:'fq-finish',role:'status'});
-    const study=el('dialog',{class:'sg-study','aria-label':'Examine the evidence'});
-    const handle=button('fq-handle','Study object',openStudy);
-    const actionRow=el('div',{class:'fq-row'},[action,zoom,handle]);
-    body.append(study);
-    study.addEventListener('close',()=>{
-      if(study.open)return;
-      study.replaceChildren();
-      if(walking)stage.focus({preventScroll:true});
-      else if(handle.isConnected)handle.focus({preventScroll:true});
-      refreshCrossing();
-    });
-    function openStudy(){
-      const i=walking&&player.inspect?task.targets.indexOf(player.inspect):selectedStop;
-      if(i<0||visiting||study.open)return;
-      if(walking)stopWalk(false);
-      pauseCrossing();
-      const t=task.targets[i],code=WALK_LANDSCAPES[q.setting]?.props?.[i];
-      const close=button('sg-finish','Back to scene',()=>study.close());
-      const title=el('h3',{text:t.name});
-      study.replaceChildren(el('div',{class:'sg-fold'},[title,close]));
-      const paper=['map','ledger','letter','photo','book','slate','paper','poster','pen'].includes(code);
-      const model=walking&&world?.objectView?.(i,0,0);
-      if(model){
-        const view=el('canvas',{width:'800',height:'450',role:'img','aria-label':'3D study of '+t.name});
-        const ctx=view.getContext('2d');
-        let turn=0,over=false,start=null;
-        const rotate=amount=>{turn+=amount;drawItem();};
-        const flip=button('sg-over','Look from above',()=>{
-          over=!over;flip.textContent=over?'Front view':'Look from above';drawItem();
-        });
-        const bar=el('div',{class:'sg-fold'},[
-          button('sg-left','Turn left',()=>rotate(-Math.PI/6)),flip,
-          button('sg-right','Turn right',()=>rotate(Math.PI/6))]);
-        function drawItem(){
-          if(!ctx||!world)return;
-          try{
-            const inspect=world.objectView(i,turn,over?1.38:paper?.8:.29);
-            world.paint(0,0,{...player,inspect,moving:false,ambientMoving:false});
-            ctx.drawImage(canvas,0,0,800,450);
-          }finally{paint();}
-        }
-        view.onpointerdown=e=>{start=e.clientX;view.setPointerCapture(e.pointerId);};
-        view.onpointermove=e=>{
-          if(start===null||Math.abs(e.clientX-start)<10)return;
-          const d=e.clientX-start;start=e.clientX;rotate(d*.016);
-        };
-        view.onpointerup=view.onpointercancel=view.onlostpointercapture=()=>{start=null;};
-        study.append(view,bar);
-        drawItem();
-      }
-      const line=(text,cl='')=>el('p',{class:'readable '+cl,text});
-      const prompt=paper?'Reading notes · '+t.action:code?'Look closely · '+t.action:'Compare what you found';
-      study.append(line(prompt,'sg-caption'));
-      if(paper)study.append(line('These notes describe the story. The object is an illustration.','sg-caption'));
-      const notes=line(t.result,'sg-source');
-      if(code){
-        const reveal=button('sg-reveal',paper?'Read the notes':'Check your observation',()=>{
-          reveal.hidden=true;notes.hidden=false;notes.focus();
-        });
-        notes.hidden=true;notes.tabIndex=-1;
-        study.append(reveal,notes);
-      }else study.append(notes);
-      const compare=line('Choose another stop to see how the evidence fits together.');
-      compare.setAttribute('aria-live','polite');
-      const choices=el('div',{class:'sg-fold'});
-      task.targets.forEach((other,j)=>{
-        if(i===j)return;
-        const pick=button('sg-pair',found.has(j)?other.name:'Find stop '+(j+1),()=>{
-          if(!found.has(j)){
-            study.close();
-            if(walking)goToObject(j);else clueButtons[j].click();
-            return;
-          }
-          for(const b of choices.children)b.setAttribute('aria-pressed',String(b===pick));
-          compare.textContent=other.result+' '+task.goal;
-        });
-        choices.append(pick);
-      });
-      study.append(compare,choices);
-      study.showModal();study.scrollTop=0;
-    }
+    const actionRow=el('div',{class:'fq-row'},[action,zoom]);
     const sceneLabel=el('div',{class:'fq-scene-label','aria-hidden':'true'});sceneLabel.hidden=true;
     stage.append(sceneLabel);
     const progress=el('span',{class:'fq-total'});
@@ -9633,7 +9543,7 @@ function perspectiveQuest(id) {
       player.ambientMoving=false;player.ambient=null;
     }
     function crossing(){
-      if(!world||!walking||!inView||player.inspect||chat.open||study.open||document.hidden){
+      if(!world||!walking||!inView||player.inspect||chat.open||document.hidden){
         pauseCrossing();return;
       }
       if(motionOff()){pauseCrossing();player.ambient=6.7;return;}
@@ -9727,8 +9637,6 @@ function perspectiveQuest(id) {
       if(!finish.hidden)finish.replaceChildren(el('strong',{text:'Quest complete'}),el('span',{class:'readable',text:task.finish}));
       action.hidden=selectedStop<0;
       zoom.hidden=!walking||selectedStop<0;
-      handle.hidden=shown<0||walking;
-      handle.textContent='Compare clues';
       zoom.textContent=player.inspect?'Back to view':'Look closer';
       outcome.hidden=selectedStop<0||walking;
       if(selectedStop>=0){
@@ -9803,20 +9711,32 @@ function perspectiveQuest(id) {
       guidance.textContent=text;
     }
     function giveHint(){
-      if(!hintBox.hidden&&(visiting||allDone()||hintStep===0)){
+      // Keep the question available in the next room, too.
+      if(visiting&&walking){
+        if(hintBox.hidden){
+          hintFor=-1;hintStep=0;
+          showHint(q.title+' · '+q.intro);
+        }else if(hintStep===0){
+          hintStep=1;
+          showHint('Use the eye on '+place.sights[0].label+' or '+place.sights[1].label+'. Choose '+passage.textContent+' to return.');
+        }else hintBox.hidden=true;
+        return;
+      }
+      if(!hintBox.hidden&&(allDone()||hintStep===0)){
         hintBox.hidden=true;return;
       }
-      if(visiting&&walking){
-        showHint('Use the eye on '+place.sights[0].label+' or '+place.sights[1].label+'. Choose '+passage.textContent+' to return.');return;
-      }
-      if(allDone()){showHint('You found all three clues. Choose Story when you are ready.');return;}
+      if(allDone()){showHint(task.goal+' Choose Story when you are ready.');return;}
       const i=nextStop();
       if(i<0){showHint('You have completed this quest. Choose Return to the story when you are ready.');}
       else{
         if(hintFor!==i){hintFor=i;hintStep=0;}
         const t=task.targets[i],useHere=i===recipient&&done.has(source)&&!used;
-        const hints=[t.hint,'Use the eye to look at '+t.name+'.','Choose the hand, then tap '+t.name+'.'];
-        if(textMode)hints[1]=hints[2]='Choose '+q.clues[i][0]+', then “'+(useHere?task.use:t.action)+'”.';
+        const hints=[q.title+' · '+q.intro,t.hint+' Use the eye to look at '+t.name+'.',
+          (useHere?task.use+'. ':'')+'Choose the hand, then tap '+t.name+'.'];
+        if(textMode){
+          hints[1]='Choose '+q.clues[i][0]+'.';
+          hints[2]='Choose '+q.clues[i][0]+', then “'+(useHere?task.use:t.action)+'”.';
+        }
         showHint(hints[hintStep]);
         hintStep=(hintStep+1)%hints.length;
         for(let j=0;j<3;j++)pins[j].classList.toggle('fq-next',i===j);
@@ -10101,7 +10021,6 @@ function perspectiveQuest(id) {
           if(person)startConversation(person);
           else if(!visiting&&speakerClues.includes(i))startConversation(main[speakerClues.indexOf(i)]);
         }else if(verb==='use'&&i>=0)pick(i);
-        else if(verb==='look'&&!person&&!visiting&&i>=0)openStudy();
       }
       function select(key){
         show(null);
@@ -12605,7 +12524,7 @@ function pqWorld(canvas, scene, profile, side=null) {
     // Give small clues a working surface at hand height, or a flat stone outdoors.
     // Record each object's vertices once. Study views share the walk's
     // context and buffer. Only the camera moves when the object turns.
-    const studyRanges=[];
+    const propBounds=[];
     let loosePart=-1;
     function drawWalkProp(code,x,z,ground,natural=false,label='') {
       const pine='#be8951',oak='#935831',walnut='#593826',reed='#e2bc77',
@@ -13767,8 +13686,7 @@ function pqWorld(canvas, scene, profile, side=null) {
         for(let k=begin;k<count;k+=10)for(let j=0;j<3;j++){
           lo[j]=min(lo[j],vertices[k+j]);hi[j]=max(hi[j],vertices[k+j]);
         }
-        if(count>begin)studyRanges[i]={start:begin/10,size:(count-begin)/10,
-          lo,hi,centre:hi.map((n,j)=>(n+lo[j])/2),radius:max(3,hypot(...sub(hi,lo))/2)};
+        if(count>begin)propBounds[i]={lo,hi};
       });
     }
 
@@ -15898,12 +15816,6 @@ function pqWorld(canvas, scene, profile, side=null) {
         }
       }
     }
-    function objectView(index,turn,pitch){
-      const item=studyRanges[index];
-      if(!item)return null;
-      const d=max(85,item.radius*3.7);
-      return {range:item,view:[...item.centre,d,turn,pitch,150*d/item.radius]};
-    }
     function portraitView([x,y,z]){
       let view=null,best=36;
       for(const p of portraits){
@@ -15913,12 +15825,11 @@ function pqWorld(canvas, scene, profile, side=null) {
       return view;
     }
     // Match the actual projected extent of small objects as the camera moves.
-    // The optional study mesh uses the same vertices and camera as the walk.
     function propHit(x,y){
       if(side)return -1;
       const ray=right.map((k,i)=>k*(x-320)/focal+up[i]*(180-y)/focal-back[i]);
       let best=-1,nearest=Infinity;
-      studyRanges.forEach(({lo,hi},index)=>{
+      propBounds.forEach(({lo,hi},index)=>{
         if(!lo)return;
         let near=0,far=nearest;
         for(let j=0;j<3;j++){
@@ -15937,7 +15848,7 @@ function pqWorld(canvas, scene, profile, side=null) {
       const [u,v]=project(detail.at);
       return Math.abs(x-u)<110&&Math.abs(y-v)<108||Math.abs(x-320)<118&&Math.abs(y-180)<122;
     }
-    return {objectView,ready,portraitView,onDetail,sceneHit:propHit,weatherDelay:shower?(school?154:104):inside?(rain||flurry?350:820):school?720:514,wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
+    return {ready,portraitView,onDetail,sceneHit:propHit,weatherDelay:shower?(school?154:104):inside?(rain||flurry?350:820):school?720:514,wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
       const u=(x-320)/focal,v=(180-y)/focal;
       const ray=right.map((k,i)=>k*u+up[i]*v-back[i]);
       if(ray[1]>=-.02)return null;
@@ -16046,12 +15957,6 @@ function pqWorld(canvas, scene, profile, side=null) {
       // A detail view looks through the character's eyes. Keep the subject unobstructed.
       const passing=visitor&&player&&!player.inspect&&player.ambient!=null;
       if(player)player.animalAt=null;
-      if(player?.inspect?.range){
-        gl.clearColor(.085,.17,.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-        gl.uniform1f(U.skyPass,0);
-        const {start,size}=player.inspect.range;
-        draw(fixed,start,size);return [];
-      }
       if(passing)passBy(player);
       else if(visitor)gl.uniform3f(U.paws,0,0,0);
       gl.uniform1f(U.skyPass,0);
@@ -24787,7 +24692,6 @@ dialog.sg-feedback{color:#133639;background:#fffdf5;width:min(29rem,calc(100vw -
     if(dialog)d.screen=[d.screen,dialog.textContent.trim()].filter(Boolean).join(' · ');
     if(visible('.fq-chat[open]'))d.page='Conversation';
     if(visible('.fq-journal[open]'))d.page='Field book';
-    if(visible('.sg-study[open]'))d.page='Object study';
     if(visible('.history-atlas[open]'))d.page='Map & photo';
     d.screen=(d.screen||'').slice(0,140);
     return d;
