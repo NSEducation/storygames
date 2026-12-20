@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 67 | 567–767 |
-| Hands-on time | 30–50 hours | 256 minutes | 34 h 16 min to 54 h 16 min |
+| Prompts or tasks | 500–700 | 69 | 569–769 |
+| Hands-on time | 30–50 hours | 264 minutes | 34 h 24 min to 54 h 24 min |
 | Active days | 29 | 1 new date | 30 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 12 min to 55 h 20 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 18 min to 55 h 30 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -58,6 +58,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 1 | 4 estimated | Tried one portrait beside a speech bubble for conversations in Émile’s parish hall and checked reading and controls at phone and laptop sizes. | [#164](https://github.com/NSEducation/storygames/pull/164) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Replaced the task with a brief introduction to Alice, added direct taps to talk and removed the separate collection note in the parish hall. | [#165](https://github.com/NSEducation/storygames/pull/165) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Added tap outside to close parish hall chats and revised all three speakers’ conversations to fit Émile’s path. | [#166](https://github.com/NSEducation/storygames/pull/166) |
+| 2026-12-20 | Codex | 2 | 8 estimated | Designed and tried a first-visit history note in Émile’s parish hall, with read-aloud and a link under Hint. | [#167](https://github.com/NSEducation/storygames/pull/167) |
 
 ## Starting point
 
