@@ -25,6 +25,14 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Speech bubbles in the parish hall
+
+**20 December 2026** · [#164](https://github.com/NSEducation/storygames/pull/164) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/voices.jpg)
+
+The parish hall trial pairs one portrait with a speech bubble. Students can ask Alice Comeau, the fisherman and Basile Surette their original questions. The previous reply stays visible when follow-ups appear. The scene returns to its previous camera position on exit. Other quests keep their current conversations.
+
+Checked the phone and laptop layouts, short landscape screens, large text, keyboard focus, earlier choices, restarting, text view, read-aloud controls and the suggestion form without sending a response. The browser checks included simulated speech. The largest text can require vertical scrolling on short screens. Check with students before extending this trial.
+
 ### Close-ups in the scene and guidance under Hint
 
 **20 December 2026** · [Compare the controls](graphics-review.md#close-ups-in-the-scene-and-guidance-under-hint)

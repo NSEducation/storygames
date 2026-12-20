@@ -88,6 +88,14 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## Quest controls
 
+### Speech bubbles in the parish hall
+
+**20 December 2026** · [#164](https://github.com/NSEducation/storygames/pull/164) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/voices.jpg)
+
+[Greeting](review-pictures/quest-hints/day-the-soldiers-came/alice.jpg) · [Fisherman](review-pictures/quest-hints/day-the-soldiers-came/fisherman.jpg) · [Basile](review-pictures/quest-hints/day-the-soldiers-came/basile.jpg) · [Laptop](review-pictures/quest-hints/day-the-soldiers-came/conversation.jpg)
+
+Check where the bubble points, how the longest lines wrap and whether it feels easy to choose the next question. The trial uses the existing pictures and models. Tests covered the three speakers and all three questions that depend on earlier choices. The portrait artwork still needs community review.
+
 ### Close-ups in the scene and guidance under Hint
 
 **20 December 2026** · Compare the old inspection window with the same subject in the scene. Choose **Hint** to see the question. Check that the person stays close while you ask a question and that the scene still fits on a phone. The artwork and its review status are unchanged.
