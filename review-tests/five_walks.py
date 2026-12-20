@@ -138,7 +138,8 @@ EXERCISE = """async ({id,text})=>{
   }
   if(classic){
     check(!get('.pq-instruction'),'unexpected scene notice');
-    check(get('.fq-line').textContent.trim().length,'missing opening task');
+    check(get('.fq-line').textContent.trim().length,'missing opening caption');
+    if(hall)check(get('.fq-line').textContent.includes('Clare') && !get('.fq-item'),'expected Alice’s introduction');
   }
   if(text){
     check(!visible(stage)&&visible(get('.pq-body .pq-vista'))&&visible(get('.fq-reading')),'text fallback');
@@ -182,6 +183,9 @@ EXERCISE = """async ({id,text})=>{
         stage.dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowRight',bubbles:true}));
         check(get('.fq-line').textContent.includes('Alice')&&!get('.fq-chat[open]')&&count()===empty,
           'approach should show Alice without starting a chat');
+        press('Enter');
+        check(get('.fq-chat[open] h3')?.textContent==='Alice Comeau'&&count()===empty,'talk from portrait');
+        hit('.fq-bye');
         hit('.fq-widen');
         press('ArrowLeft');
         await until(()=>visible(get('.fq-widen')),'walk back to tin');
@@ -241,14 +245,15 @@ EXERCISE = """async ({id,text})=>{
   }
 
   const [first,last]=task.pair, other=3-first-last;
-  for(const i of [first,other,last]){
+  for(const i of (hall&&text ? [last,other,first] : [first,other,last])){
     if(classic&&!text){
-      // The hall shows a single line under the scene. Look previews a clue,
-      // The hand acts on it, and the wrong target must leave the item selected.
+      // Eye previews a clue. The hand acts on it. The hall compares the clues automatically.
       const previous=count();
       hit('.fq-verb-look');
       press(String(i+1));
-      await until(()=>visible(get('.fq-widen')) && (yard || get('.fq-line').textContent.includes(task.targets[i].action)),'look '+i);
+      await until(()=>visible(get('.fq-widen')) && (yard || (hall
+        ? get('.fq-heading:not(.fq-task-hint) .fq-label').textContent===task.targets[i].name
+        : get('.fq-line').textContent.includes(task.targets[i].action))),'look '+i);
       check(count()===previous && clearView(),'look changed progress or exposed a marker');
       check(!visible(get('.fq-handle')),'extra object button after looking');
       if(!yard){
@@ -261,7 +266,7 @@ EXERCISE = """async ({id,text})=>{
       press('Enter');
       check(get('.pq-detail').textContent.startsWith(q.clues[i][0]),'clue '+i);
       check(visible(get('.fq-line')) && (yard||get('.fq-line').textContent===task.targets[i].result),'task response '+i);
-      if(i===other)check(visible(get('.fq-item'))&&!get('.fq-item').disabled &&
+      if(!hall&&i===other)check(visible(get('.fq-item'))&&!get('.fq-item').disabled &&
           get('.fq-item').getAttribute('aria-pressed')==='true','incorrect target consumed item');
       hit('.fq-widen');
     }else{
@@ -269,18 +274,19 @@ EXERCISE = """async ({id,text})=>{
       else hit(text?'.pq-clues button':'.pq-beacon',i);
       await until(()=>visible(get('.pq-detail')) &&
         get('.pq-detail').textContent.startsWith(q.clues[i][0]),'clue '+i);
-      if(i===other)check(visible(get('.fq-item-message'))&&!get('.fq-item').disabled,'incorrect target');
-      if(i!==last)hit('.fq-act');
+      if(!hall&&i===other)check(visible(get('.fq-item-message'))&&!get('.fq-item').disabled,'incorrect target');
+      if(hall||i!==last)hit('.fq-act');
       check(visible(get('.fq-response')) && get('.fq-response').textContent===task.targets[i].result,
         'task response '+i);
     }
 
-    if(i===first){
+    if(hall)check(!get('.fq-item')&&!root.innerText.includes(task.tool),'unexpected collection note');
+    else if(i===first){
       hit('.fq-item');
       check(get('.fq-item').getAttribute('aria-pressed')==='true','item was not selected');
     }
   }
-  check(count()==='3 of 3 found' && get('.fq-item').disabled && visible(get('.fq-finish')) &&
+  check(count()==='3 of 3 found' && (hall||get('.fq-item').disabled) && visible(get('.fq-finish')) &&
     get('.fq-finish').textContent.includes(task.finish),'task incomplete');
   if(!text)healthy();
   fits('task');
@@ -292,7 +298,7 @@ EXERCISE = """async ({id,text})=>{
       check(list('.pq-targets button[data-done=true]').length===3,'completed destinations');
     }
     check(get('.fq-progress').textContent==='3/3','completed tasks');
-    check(get('.fq-item').textContent.includes(task.tool),'used item');
+    if(!hall)check(get('.fq-item').textContent.includes(task.tool),'used item');
     hit('.fq-return');
   }else{
     hit('.fq-book');
