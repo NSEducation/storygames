@@ -2771,7 +2771,7 @@ const ART = (() => {
       215: { 0: 'afather', 1: 'amother', 2: 'angusBoy', 3: { old: 1 } },
       cover: { era: 'y1826' }, epilogue: { era: 'modern', 0: 'elderToday' },
       sK1: { era: 'y1773' }, sK2: { era: 'y1773' }, sA1: { era: 'y1826' }, sA2: { era: 'y1826' },
-      sM1: ['mary'], sM2: { era: 'y1916' },
+      sM1: ['mary','john'], sM2: { era: 'y1916' },
     };
 
     // ---------- the picture being drawn ----------
@@ -3053,6 +3053,8 @@ const ART = (() => {
       540: {"mary":["listen","listen",3],"oldMan":["steady","speak",-2]},
       541: {"mary":["steady","watch",-5]},
       542: {"frank":["steady","listen",5],"mary":["steady","speak",-5]},
+      sM1: {mary:['listen','listen',-3],john:['warm','speak',3]},
+      sA2: {'#0':['intent','work',7],'#1':['curious','watch',2]},
       543: {"mary":["listen","listen",3],"mabouWoman":["resolve","speak",1]}
     };
     function stage8(L){
@@ -4335,6 +4337,16 @@ const ART = (() => {
             + LN([[2,-58],[21,-58]],'#c8a57e',.5)+LN([[3,-43],[12,-75]],'#47291b',1.3)
             + LN([[4,-44],[13,-74]],'#dec7a3',.7);
           return chair(L,{bowArm:true,armN:neck+bow,after:fiddle+storyPalm(19,-58,2,skin,1,-2)+storyPalm(3,-44,2,skin,1,-.5)});
+        }
+        case 'splints': {
+          const sl=L.sleeveC||L.top;
+          return standing(L,{
+            armN:elbow8([[9,-76],[13,-58],[24,-65]],sl,4.5),
+            armF:elbow8([[-9,-76],[-14,-58],[-5,-52]],sh(sl,.85),4.5),
+            after:P('M-26 -45Q4 -55 22 -66Q34 -78 48 -66Q34 -75 24 -64Q5 -54 -26 -43Z','#ebc48a')+
+              P('M-26 -45L-5 -53Q21 -70 45 -51Q17 -68 -5 -51Z','#b98655')+
+              LN([[-17,-49],[-7,-53],[21,-62],[39,-63]],'#efd0a1',.96)+
+              storyPalm(-5,-52,2.4,skin,1,0)+storyPalm(23.8,-65,2.25,skin,1,-.75)});
         }
         case 'axeAtRest':return standing(L,{
           prop:LN([[13,-43],[26,-5]],'#845632',2.5)+LN([[14,-43],[26.8,-7]],'#d3a165',.7)+
@@ -5623,8 +5635,10 @@ const ART = (() => {
     sK1: () => frame(SKY.morning, highlands(108, '#8E9AA4', '#717F88') + water(140, SEA.loch) + `<path d="M0,250 L0,170 Q120,160 260,166 Q420,170 520,182 Q570,190 600,200 L600,250 Z" fill="#9A9A84"/><path d="M0,172 Q130,162 260,168 Q420,172 520,184 Q570,192 600,202" stroke="#C9C3AE" stroke-width="3" fill="none"/>` + land(206, '#6F7458', 8) + church(230, 192, 1, { c: '#B9B3A3' }) + T(9, (i) => `<rect x="${330 + i * 20}" y="${186 + (i % 3) * 5}" width="8" height="16" rx="4" fill="#5E5D56"/>`) + tufts(200, 245, 34, '#4F5440'), 'The small old church at Clachan on the shore of Loch Broom, with gravestones beside it'),
     sK2: () => frame(SKY.morning, woods(110, 70, '#2E3E2A', 40) + water(120, SEA.day) + T(14, (i) => `<circle cx="${250 + (i * 37) % 120}" cy="${150 + (i * 23) % 60}" r="${2 + (i % 3)}" fill="none" stroke="#E8F0F2" stroke-width="1.4"/>`) + land(218, '#A89C82', 6) + pebbles(222, 246, 30, '#7A7062'), 'A place near the shore of Pictou Harbour where bubbles rise through the water'),
     sA1: () => frame(SKY.grey, highlands(150, '#7E8A94', '#5E6A74') + water(176, SEA.grey) + land(196, MOSS, 10) + ruin(160, 214, 1) + ruin(290, 210, 0.8) + ruin(400, 216, 0.9) + sheep(240, 236, 0.9) + sheep(350, 240, 0.8) + sheep(480, 238, 0.9), 'An empty township on Rum, with roofless stone houses and sheep grazing between them'),
-    sA2: () => frame(SKY.morning, woods(130, 80, '#2E3E2A', 41) + water(150, SEA.loch) + land(192, '#7A7458', 6) + wik(470, 198, 0.9) + `<rect x="220" y="226" width="90" height="6" fill="#D8C8A0"/><rect x="240" y="216" width="70" height="5" fill="#D8C8A0"/>` + F('LM', 180, 238, 98) + F('LG', 350, 238, 78, { flip: true }), 'A Mi’kmaw basket maker splitting black ash beside a lake'),
-    sM1: () => frame(SKY.grey, nissen(200, [80, 220, 360, 500], '#5A5E58') + land(200, '#4A4A44', 2) + F('NS', 300, 238, 80), 'Rows of army huts at Witley Camp in England, under a grey sky'),
+    sA2: () => frame(SKY.morning, woods(130, 80, '#2E3E2A', 41) + water(150, SEA.loch) + land(192, '#7A7458', 6) + wik(470, 198, 0.9) + `<rect x="220" y="226" width="90" height="6" fill="#D8C8A0"/><rect x="240" y="216" width="70" height="5" fill="#D8C8A0"/>` + F('LM', 234, 237, 166, {action:'splints'}) +
+      F('LG', 376, 238, 165, {flip:true}), 'By the lake, a Mi’kmaw basket maker separates long, thin ribbons of black ash while a girl watches.'),
+    sM1: () => frame(SKY.grey, nissen(200, [80, 220, 360, 500], '#5A5E58') + land(200, '#4A4A44', 2) + F('NS', 237, 238, 178) +
+      F('SOLDIER', 346, 238, 177, {flip:true}), 'Mary and John pause in front of the rows of huts at Witley Camp in England.'),
     sM2: () => frame(SKY.room, deskTop() + mtOpen('songbook') + `<rect x="170" y="130" width="130" height="100" fill="#E8DCC0" transform="rotate(-4 235 180)"/><rect x="300" y="130" width="130" height="100" fill="#EFE5CC" transform="rotate(3 365 180)"/>` + T(7, (r) => `<rect x="${186}" y="${150 + r * 10}" width="96" height="3" fill="#6A5A4A" transform="rotate(-4 235 180)"/><rect x="${316}" y="${150 + r * 10}" width="96" height="3" fill="#6A5A4A" transform="rotate(3 365 180)"/>`) + mtClose('songbook') + cap(500, 222), 'A small booklet of songs printed in English and Gaelic, open on a table beside a nurse’s cap'),
   });
   const SPEC = {
