@@ -933,7 +933,7 @@ body:has(.journey[open]){overflow:hidden}
 @media(max-height:500px){.jr-head{padding:.26rem .7rem}.jr-head h2{font-size:1.25rem}.jr-key{display:none}}
 </style>
 <style>
-/* Passages 703 and 704. Match the action strip in the character adventures. */
+/* Match the action strip in the character adventures. */
 #sheet .fq-classic:not(.pq-folded)>.pq-launch,
 #sheet .fq-classic:not(.pq-folded)>.pq-invitation .pq-count{display:none}
 #sheet .fq-classic .fq-bar{flex-wrap:nowrap;gap:9px;padding:6px 9px}
@@ -1032,7 +1032,7 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-drawer,#sheet .fq-classic .fq-access{background:#203851}
 #sheet .fq-classic .fq-cat{display:inline-flex;gap:6px;align-items:center;justify-content:center}
 #sheet .fq-classic .fq-talk-panel .fq-cat{flex:auto}
-/* Keep the picture visible behind the small speaker box from Émile’s adventure. */
+/* Keep the picture visible behind the small speaker box from the adventures. */
 #sheet .fq-classic dialog.fq-chat[open]{
   width:min(25em,calc(100vw - 24px));padding:.85em;gap:.45em;
   grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;
@@ -1062,7 +1062,7 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-chat .ra-box{grid-area:1/3;margin:0;width:44px;padding:0;font-size:0}
 #sheet .fq-classic .fq-chat .ra-box::before{display:block;content:"";margin:auto;width:22px;height:22px;background:currentColor;mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M2 8h4l6-5v18l-6-5H2Z'/%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M15 8q4 4 0 8M18 4q8 8 0 16'/%3E%3C/svg%3E")}
 #sheet .fq-classic .fq-chat .ra-box[data-speaking]::before{mask:none;width:14px;height:14px}
-body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden])) #toast{pointer-events:none}
+body:has(.fq-classic .pq-body:not([hidden])) #toast{pointer-events:none}
 @media(max-width:650px){
  #sheet .fq-classic .fq-main-actions{padding-block:5px}
  #sheet .fq-classic .fq-icon{width:34px;height:34px}
@@ -1071,8 +1071,8 @@ body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden]))
 
 /* Use the existing short feedback label while the yard is open.
    A transparent border leaves a 44px target around the smaller control. */
-body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden])) #sgSuggest,
-:is(#perspective-activity-703,#perspective-activity-704) dialog > .sg-suggest {
+body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest,
+.fq-classic .pq-body dialog > .sg-suggest {
   box-sizing:border-box;
   min-width:44px;
   min-height:44px;
@@ -1085,23 +1085,31 @@ body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden]))
   border-radius:22px;
   box-shadow:none;
 }
-:is(#perspective-activity-703,#perspective-activity-704) dialog > .sg-suggest {
+.fq-classic .pq-body dialog > .sg-suggest {
   margin:0 auto;
   justify-self:center;
 }
-body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden])) #sgSuggest svg,
-:is(#perspective-activity-703,#perspective-activity-704) dialog > .sg-suggest svg {width:17px;height:17px}
-body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden])) #sgSuggest .sg-full,
-:is(#perspective-activity-703,#perspective-activity-704) dialog > .sg-suggest .sg-full {display:none!important}
-body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden])) #sgSuggest .sg-brief,
-:is(#perspective-activity-703,#perspective-activity-704) dialog:not(.fq-chat) > .sg-suggest .sg-brief {display:inline!important}
-#sheet :is(#perspective-activity-703,#perspective-activity-704) .fq-chat > .sg-suggest{grid-area:1/4;padding:0;width:44px;height:44px;color:#14313a;background:#f1e5c8;border:1px solid #ad9369;border-radius:5px}
-#sheet :is(#perspective-activity-703,#perspective-activity-704) .fq-chat > .sg-suggest:hover{background:#f1ce8a}
-#sheet :is(#perspective-activity-703,#perspective-activity-704) .fq-chat > .sg-suggest svg{color:inherit;width:20px;height:20px}
+body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest svg,
+.fq-classic .pq-body dialog > .sg-suggest svg {width:17px;height:17px}
+body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest .sg-full,
+.fq-classic .pq-body dialog > .sg-suggest .sg-full {display:none!important}
+body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest .sg-brief,
+.fq-classic .pq-body dialog:not(.fq-chat) > .sg-suggest .sg-brief {display:inline!important}
+#sheet .fq-classic .pq-body .fq-chat > .sg-suggest{grid-area:1/4;padding:0;width:44px;height:44px;color:#14313a;background:#f1e5c8;border:1px solid #ad9369;border-radius:5px}
+#sheet .fq-classic .pq-body .fq-chat > .sg-suggest:hover{background:#f1ce8a}
+#sheet .fq-classic .pq-body .fq-chat > .sg-suggest svg{color:inherit;width:20px;height:20px}
 @media(max-width:640px){
-  body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden])) #sgSuggest {padding:0}
-  body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden])) #sgSuggest .sg-brief {display:none!important}
+  body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest {padding:0}
+  body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest .sg-brief {display:none!important}
 }
+
+#sheet .fq-classic .fq-goal .fq-heading{color:var(--ink,#202630)}
+#sheet .fq-classic .fq-goal .fq-label{color:var(--sea,#203851)}
+#sheet .fq-classic .fq-goal .fq-item{background:var(--sea,#203851)}
+#sheet .fq-classic .fq-goal .fq-line{overflow-wrap:anywhere}
+#sheet .fq-classic .fq-bar button.fq-return{white-space:nowrap;flex:none;overflow-wrap:normal;width:auto}
+#sheet .fq-classic .fq-talk-panel:empty{display:none}
+#sheet .fq-classic .fq-talk-panel .pq-talk{margin:0}
 </style>
 </head><body>
 <!DOCTYPE html>
@@ -7039,8 +7047,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-closeup-1';
-const VERSION_LABEL = 'December 20, 2026 · Simpler parish hall close-ups';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-quest-controls-1';
+const VERSION_LABEL = 'December 20, 2026 · Walk up for a closer look';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -13375,7 +13383,7 @@ function pubnicoPictures(){
 
 // Each yard tool uses the same drawing on its button, marker and pointer.
 // Standalone SVGs keep the small gradients and bevels crisp on high-DPI screens.
-const yardTools=(()=>{
+const questTools=(()=>{
   const art={
     walk:`<circle cx="32" cy="32" r="21" fill="#133539" stroke="url(#rim)" stroke-width="3"/>
       <circle cx="32" cy="32" r="16" fill="none" stroke="#a67c41" stroke-width="1.3" stroke-dasharray="1 4"/>
@@ -13391,17 +13399,6 @@ const yardTools=(()=>{
       <path d="M5 32Q17 11 32 13T59 32Q47 20 32 20T5 32" fill="#2a2526" stroke="none"/>
       <circle cx="26.6" cy="26" r="4.3" fill="white" stroke="none"/>
       <circle cx="38" cy="36" r="1.7" fill="#fffde7" stroke="none"/>`,
-    use:`<g fill="none" stroke="#452d16" stroke-width="5">
-        <path id="tap" d="M5 6 9 10M18 3 17 8M3 19 8 18"/>
-        <use href="#tap" stroke="#ffe18a" stroke-width="3"/>
-      </g>
-      <path d="M31 54Q26 50 20 49L8 46C3 45 3 37 10 36L22 36 13 22C8 15 15 10 20 15L29 25C28 19 35 17 39 22 39 17 46 16 49 22 52 19 56 21 58 26Q62 34 55 46L53 50Z" fill="url(#glove)" stroke-width="3.1"/>
-      <path fill="#bea47a" stroke="none" d="M8 43Q20 45 24 44L31 49 50 43Q56 38 58 30 59 38 52 48L30 53Q26 49 20 48L9 45Z"/>
-      <path fill="none" stroke="#554332" stroke-width="2.3" d="M28 24 33 31M38 21 42 28M49 22 51 27M21 36Q26 36 29 39"/>
-      <path fill="none" stroke="#fff" stroke-width="3" d="M15 19Q14 16 17 17L24 25M9 40 17 39"/>
-      <path d="M27 51 55 43 59 54 31 62Z" fill="url(#cuff)" stroke-width="3"/>
-      <path d="M29 53 55 45" stroke="#ffd68a" stroke-width="2.6"/>
-      <circle cx="51" cy="51" r="2.3" fill="#ffe4a5" stroke-width="1.4"/>`,
     hand:`<g transform="rotate(-24 32 36)">
       <path id="finger" d="M24 59C23 54 19 52 16 47L7 32C4 26 10 23 14 27L20 34 20 8C20 1 29 1 29 8L30 24Q35 20 39 25Q45 22 48 29Q55 27 55 35L54 44C53 51 49 54 49 59Q36 63 24 59Z"/>
       <use href="#finger" stroke="#ffdfa1" stroke-width="5"/>
@@ -13425,9 +13422,8 @@ const yardTools=(()=>{
   };
   const palette={
     gold:['#ffffdf','#f5d58b','#b96b2c'],rim:['#fff5c4','#daa557','#895020','#ffe5a2'],
-    ivory:['#c2bda6','#fffef5','#f5e3bb'],glove:['#ffffff','#fffdf3','#e8d4a9'],
+    ivory:['#c2bda6','#fffef5','#f5e3bb'],
     brown:['#cf8754','#b86d3e','#98522d'],
-    cuff:['#54849c','#1c3f60','#102337'],
     sea:['#0e292b','#236466','#58b5a8'],leather:['#f6c47a','#af5d2c','#61351e']
   };
   const tools={};
@@ -13441,7 +13437,7 @@ const yardTools=(()=>{
   return tools;
 })();
 function questIcon(verb){
-  return el('img',{class:'fq-icon','data-verb':verb,src:yardTools[verb],alt:'','aria-hidden':'true',draggable:'false',width:32,height:32});
+  return el('img',{class:'fq-icon','data-verb':verb,src:questTools[verb],alt:'','aria-hidden':'true',draggable:'false',width:32,height:32});
 }
 
 function perspectiveQuest(id, standalone=false) {
@@ -13451,10 +13447,9 @@ function perspectiveQuest(id, standalone=false) {
   const short=!!STORY_WALKS[id];
   const yard=q?.setting==='pubnicoYard';
   const meeting=q?.setting==='fishingWalk704';
-  const classic=yard||meeting;
   if (!q) return null;
   const section = el('section', { class: 'pq-card noprint', 'aria-label': 'Story quest' });
-  if(classic)section.classList.add('fq-classic');
+  section.classList.add('fq-classic');
   const h = el('h2', {class:'readable',text:q.title});
   const intro = el('p',{class:'readable pq-intro',text:q.intro});
   const launch = el('button',{class:'gamebtn pq-launch',type:'button',text:'Walk through the scene', 'aria-expanded':'false'});
@@ -13519,7 +13514,7 @@ function perspectiveQuest(id, standalone=false) {
       stage.classList.add('pq-illustrated');
       stage.append(still);
     }
-    const markers=el('div',{class:'pq-markers'});if(!classic)stage.append(markers);
+    const markers=el('div',{class:'pq-markers'});
     const controls=el('div',{class:'row tight pq-camera'});
     const left=el('button',{type:'button',class:'gamebtn',text:'← Turn view', 'aria-label':'Look left'});
     const reset=el('button',{type:'button',class:'gamebtn',text:'Centre view'});
@@ -13527,7 +13522,6 @@ function perspectiveQuest(id, standalone=false) {
     const flat=el('button',{type:'button',class:'gamebtn',text:'Text view'});controls.append(left,reset,right);
     const modeStatus=el('p',{class:'hint pq-mode',role:'status'});
     const clueList=el('div',{class:'pq-clues', 'aria-label':'Clues'});
-
     let remembered=[];
     try{const saved=load(discoveryKey,[]);if(Array.isArray(saved))remembered=saved.filter(i=>Number.isInteger(i)&&i>=0&&i<q.clues.length);}catch(e){/* storage unavailable */}
     const found=new Set(), selected=new Set(), clueCards=[], markerButtons=[], clueButtons=[];
@@ -13590,7 +13584,7 @@ function perspectiveQuest(id, standalone=false) {
     const otherWay=extra?el('button',{class:'fq-exit',type:'button',tabindex:'-1',title:extra.name,'aria-label':extra.name}):null;
     function faceExit(pin,target){
       pin.dataset.dir=target.approach[0]<-35?'left':target.approach[0]>35?'right':'down';
-      pin.hidden=true;if(!classic)stage.append(pin);
+      pin.hidden=true;
     }
     faceExit(way,primary);
     if(extra){
@@ -13604,22 +13598,30 @@ function perspectiveQuest(id, standalone=false) {
     const locals=()=>visiting?(place.secondary?[]:guests):main;
     const firstPerson=()=>visiting?3:4;
     const personAt=i=>locals()[i-firstPerson()];
-    let lastPreview=-1;
+    // A character can also be a clue. Use the story's positions to associate
+    // their conversation with the close-up without changing either activity.
+    const speakerClues=main.map(person=>taskIndex(person));
+    function taskIndex(person){
+      return FIELD_TASKS[q.setting].targets.findIndex(({at})=>
+        Math.hypot(at[0]-person.at[0],at[2]-person.at[2])<=10);
+    }
     const canPreview=i=>i>=0&&(i<(visiting?2:3)||!!personAt(i));
+    const dismissed=new Set();
     function inReach(i,margin=0){
       const [x,z]=stops[i],person=personAt(i);
-      // Include the seated fisherman at the left end of the bench, and
-      // allow a visitor to approach a standing speaker from either side.
-      const radius=!visiting&&i===2?25:17;
+      const radius=meeting&&!visiting&&i===2?25:17;
       if(person&&Math.hypot(person.at[0]-player.x,person.at[2]-player.z)<=27+margin)return true;
       return Math.hypot(x-player.x,z-player.z)<=radius+margin&&paths.clear([player.x,player.z],stops[i]);
     }
-    // Only movement can trigger a close-up. A wider release radius keeps a
-    // dismissed view closed while Émile is turning or stepping away.
-    function approachView(){
-      if(!meeting||!walking||player.inspect||route.length||inspectOnArrival>=0)return false;
-      if(lastPreview>=0&&!inReach(lastPreview,9))lastPreview=-1;
-      const i=stops.findIndex((_,j)=>canPreview(j)&&j!==lastPreview&&inReach(j));
+    // A single visit can reach both a person and an object. Don't reopen
+    // either when stepping away. Direct requests still work immediately.
+    function markVisit(){
+      stops.forEach((_,i)=>{if(canPreview(i)&&inReach(i))dismissed.add(i);});
+    }
+    function approachView(arrival=-1){
+      if(!walking||player.inspect||route.length||inspectOnArrival>=0)return false;
+      for(const i of dismissed)if(!inReach(i,9))dismissed.delete(i);
+      const i=canPreview(arrival)?arrival:stops.findIndex((_,j)=>canPreview(j)&&!dismissed.has(j)&&inReach(j));
       if(i<0)return false;
       toolbar.inspect(i);
       return true;
@@ -13637,33 +13639,13 @@ function perspectiveQuest(id, standalone=false) {
     let memoryPanel=null;
     const greeting=el('p',{class:'readable fq-greeting',role:'status'});
     greeting.hidden=true;
-    function greetingFor(person,again){
-      if(meeting)return 'Hello, '+speaker+'!';
-      if(again)return 'You’re back. Shall we pick up where we left off?';
-      const greetings=['I’m listening. What would you like to ask?','What’s on your mind?','Did you want to ask me something?','I have a moment. Go ahead.'];
-      return greetings[(Number(id)+person.name.length+(person===side?1:0))%greetings.length];
-    }
-    function greet(person){
-      if(meeting||!person||!walking||player.inspect){greeting.hidden=true;return;}
-      const prev=historyFor(person);
-      const words=greetingFor(person,prev.length);
-      const text=person.name+' — “'+words+'”';
-      if(greeting.textContent!==text)greeting.textContent=text;
-      greeting.hidden=false;
+    function greetingFor(){
+      return /^the /i.test(speaker)?'Hello!':'Hello, '+speaker+'!';
     }
     const people=el('div',{class:'fq-people',role:'group','aria-label':'People you can talk with'});
-    const bubbles=main.map((_,j)=>{
-      const pin=el('button',{class:'fq-bubble',type:'button',tabindex:'-1'});
-      pin.hidden=true;if(!classic)stage.append(pin);
-      pin.onclick=()=>goToObject(firstPerson()+j);
-      pin.onpointerenter=e=>{if(e.pointerType!=='touch')identify(firstPerson()+j);};
-      pin.onpointerleave=()=>identify(-1);
-      return pin;
-    });
     function showPeople(){
       greeting.hidden=true;
       if(memoryPanel)memoryPanel.hidden=visiting||talking;
-      for(const pin of bubbles)pin.hidden=true;
       people.replaceChildren();
       people.hidden=(!walking&&!textMode)||(visiting&&place.secondary);
       if(people.hidden)return;
@@ -13677,9 +13659,6 @@ function perspectiveQuest(id, standalone=false) {
           const key=String(j+5);
           b.setAttribute('aria-keyshortcuts',key);
           b.append(el('kbd',{'aria-hidden':'true',text:key}));
-          const pin=bubbles[j];
-          pin.title='Talk with '+name;
-          pin.setAttribute('aria-label',pin.title);
         }
         people.append(b);
       };
@@ -13725,7 +13704,7 @@ function perspectiveQuest(id, standalone=false) {
     drawMap();
     q.clues.forEach((_,i)=>{
       const pin=el('button',{class:'pq-beacon',type:'button',text:String(i+1),tabindex:'-1'});
-      pin.hidden=true;if(!classic)stage.append(pin);pins.push(pin);
+      pin.hidden=true;pins.push(pin);
       const button=el('button',{type:'button',class:'gamebtn','data-stop':i});
       destinations.push(button);targets.append(button);
     });
@@ -13757,60 +13736,8 @@ function perspectiveQuest(id, standalone=false) {
         near.textContent=nearby<0?'Move closer':nearby>=3||visiting?stopName(nearby):'Explore '+(nearby+1)+' · '+stopName(nearby);
         if(!route.length)notice.textContent=nearby<0?'':'Nearby — '+stopName(nearby);
       }
-      if(!player.inspect&&walking&&!route.length){
-        // An on-foot greeting is tied to the conversation stop, never a
-        // passing character on the other side of a wall.
-        greet(personAt(nearby));
-      }else{
-        greeting.hidden=true;
-      }
-      // Project the things being investigated, independently of where the player can stand.
-      // Keep projections for tapping, even when there are no markers.
+    // Projected centres remain available to mouse and touch without markers.
       player.projected=points;
-      if(classic)return;
-      const W=stage.clientWidth||640,H=stage.clientHeight||360;
-      const placed=[];
-      points.forEach((pt,i)=>{
-        const pin=personAt(i)?bubbles[i-firstPerson()]:i===3?way:i===exitIndex?otherWay:pins[i];
-        pin.hidden=!pt||!player.pins||!!player.inspect;
-        if(pin.hidden)return;
-        const tx=pt[0]*W/640,ty=pt[1]*H/360;
-        const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-        let x=clamp(tx,24,W-24),y=clamp(ty-(personAt(i)?29:i===3||i===exitIndex||visiting&&i===2?0:Math.min(H*.12+7,player.follow?78:58)),23,H-23);
-        // Park a marker against the edge if its subject is just outside a follow shot.
-        if(tx<0||tx>W||ty<0||ty>H)pin.dataset.edge=tx<0?'←':tx>W?'→':ty<0?'↑':'↓';
-        else delete pin.dataset.edge;
-        const free=(u,v)=>placed.every(([a,b])=>Math.abs(a-u)>=44||Math.abs(b-v)>=44);
-        // Keep an entrance directly below a nearby clue on narrow screens.
-        if(!visiting&&i===3&&!free(x,y)){
-          const below=Math.max(...placed.filter(([u])=>Math.abs(x-u)<44).map(([,v])=>v+45));
-          if(below<=H-23)y=below;
-        }
-        if(!free(x,y)){
-          // Keep speech bubbles beside the person's head when a clue is overhead.
-          const offsets=personAt(i)?[[45,0],[-45,0],[45,24],[-45,24],[0,-46],[0,46]]:
-            [[0,-46],[46,0],[-46,0],[0,46]];
-          for(const [a,b] of [...offsets,[46,-46],[-46,-46],[46,46],[-46,46],[0,-92],[92,0],[-92,0],[0,92]]){
-            const nx=clamp(x+a,24,W-24),ny=clamp(y+b,23,H-23);
-            if(free(nx,ny)){x=nx;y=ny;break;}
-          }
-        }
-        placed.push([x,y]);
-        pin.dataset.near=String(nearby===i);
-        pin.style.left=x+'px';pin.style.top=y+'px';
-      });
-      const path=player.guidePath||[];
-      pathOverlay.style.display=path.length?'':'none';
-      if(path.length){
-        pathOverlay.setAttribute('viewBox','0 0 640 360');
-        track.setAttribute('points',path.map(p=>p.join(',')).join(' '));
-      }
-      const focus=player.here;
-      pennant.hidden=!focus||!!player.inspect;
-      if(focus){
-        pennant.style.left=focus[0]/6.4+'%';
-        pennant.style.top=focus[1]/3.6+'%';
-      }
     }
     function selectTarget(i){
       destination=i;
@@ -13897,7 +13824,7 @@ function perspectiveQuest(id, standalone=false) {
         }
         if(!route.length){
           notice.textContent=destination<0?'':'At '+stopName(destination)+'. Press E to explore.';
-          selectTarget(-1);
+          if(inspectOnArrival>=0)selectTarget(-1);
         }
       }
       const moved=Math.hypot(player.x-before[0],player.z-before[1]);
@@ -13906,7 +13833,7 @@ function perspectiveQuest(id, standalone=false) {
         player.phase+=moved*.116;
       }
       if(moved&&(dx||dz||(!route.length&&inspectOnArrival<0))&&crossExit())return;
-      if(moved&&approachView())return;
+      if((moved||destination>=0)&&approachView(destination))return;
       const running=route.length>0||((dx||dz)&&moved>0);
       player.moving=!!running&&!quiet;
       if(!running&&(dx||dz)&&!moved)notice.textContent='Path blocked. Try another direction.';
@@ -13933,9 +13860,7 @@ function perspectiveQuest(id, standalone=false) {
       const path=point&&paths.route([player.x,player.z],point);
       if(!path){
         paint();
-        if(meeting)notice.textContent='Try another spot on the floor.';
-        else if(classic)toolbar.tip('Choose open ground inside the walking area.');
-        else notice.textContent='Choose open ground inside the walking area.';
+        notice.textContent='Try another spot on the floor.';
         return;
       }
       route=path;selectTarget(i);
@@ -13997,25 +13922,24 @@ function perspectiveQuest(id, standalone=false) {
     stage.addEventListener('keydown',e=>{
       if(!walking||e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;
       const key=e.key.toLowerCase();
-      if(meeting&&player.inspect&&e.target===stage&&key==='enter'&&!e.repeat){
+      if(player.inspect&&e.target===stage&&key==='enter'&&!e.repeat){
         e.preventDefault();e.stopPropagation();toolbar.touchDetail();
       }else if(/^[123]$/.test(key)&&!e.repeat){e.preventDefault();e.stopPropagation();(toolbar?.pick||goToObject)(Number(key)-1);}
       else if(key==='6'&&bench&&!visiting&&!e.repeat){e.preventDefault();talkAtBench();}
       else if(/^[56]$/.test(key)&&!e.repeat&&locals()[Number(key)-5]){
         e.preventDefault();
         const i=firstPerson()+Number(key)-5;
-        if(meeting&&toolbar.verb==='walk')goToObject(i);
+        if(toolbar.verb==='walk')goToObject(i);
         else (toolbar?.pick||goToObject)(i);
       }
       else if(key==='7'&&!e.repeat&&extra&&!visiting){e.preventDefault();goToObject(exitIndex);}
       else if(key==='4'&&!e.repeat){e.preventDefault();goToObject(visiting?2:3);}
       else if(key==='q'||key==='r'){e.preventDefault();if(!e.repeat)orbit(key==='q'?-1:1);}
       else if(key==='h'&&!e.repeat){e.preventDefault();giveHint();}
-      else if(!classic&&key==='b'&&!e.repeat){e.preventDefault();openBook();}
       else if(keys[key]){e.preventDefault();e.stopPropagation();if(!e.repeat)press(key,keys[key]);}
       else if(key==='escape'){
         e.preventDefault();
-        if(classic&&player.inspect){clearLook();paint();}
+        if(player.inspect){clearLook();paint();}
         else if(visiting){if(player.inspect){clearLook();paint();}else changePlace(false);}
         else{setWalking(false);walk.focus();}
       }
@@ -14028,7 +13952,7 @@ function perspectiveQuest(id, standalone=false) {
     walk.onclick=()=>setWalking(!walking);
     home.onclick=()=>{
       if(visiting&&!changePlace(false))return;
-      lastPreview=-1;clearLook();stopWalk(false);Object.assign(player,{x:startX,z:110,yaw:.26,phase:0,orbit:0,follow:false});cameraLabel();
+      dismissed.clear();clearLook();stopWalk(false);Object.assign(player,{x:startX,z:110,yaw:.26,phase:0,orbit:0,follow:false});cameraLabel();
       stage.focus({preventScroll:true});paint();notice.textContent='Back at the starting point.';
     };
     near.onclick=()=>{
@@ -14045,12 +13969,11 @@ function perspectiveQuest(id, standalone=false) {
       choose(i);labelStops();
       if(toolbar?.verb==='use')toolbar.act(i);
       notice.textContent=found.size===q.clues.length?'All three found. You can return to your story.':'Clue '+(i+1)+' added to your notes.';
-
     };
     const panel=el('section',{class:'pq-interview','aria-label':'Story conversation'});
     panel.id='interview-'+id;panel.hidden=true;
     talk.setAttribute('aria-controls',panel.id);
-    const lead=el('p',{class:'readable pq-lead',text:'Ask '+speaker+' a question. These imagined replies are based on the story.'});
+    const lead=el('p',{class:'readable pq-lead',text:'Ask '+speaker+' a question.'});
     const topics=el('div',{class:'pq-topics'});
     const dialogue=el('div',{class:'pq-dialogue',tabindex:'-1'});dialogue.hidden=true;
     const ask=el('p',{class:'readable pq-asked'});
@@ -14099,7 +14022,7 @@ function perspectiveQuest(id, standalone=false) {
     }
     talk.onclick=()=>switchMode(true);
     explore.onclick=()=>switchMode(false);
-    back.onclick=()=>{switchMode(false);explore.focus();};
+    back.onclick=()=>{switchMode(false);if(!textMode)setWalking(true);else talk.focus();};
     function stopMotion(){
       if(frameId!==null)cancelAnimationFrame(frameId);
       frameId=null;
@@ -14232,12 +14155,7 @@ function perspectiveQuest(id, standalone=false) {
         // captions and action buttons alone until the next user action.
         if(ambientOnly)return;
         if(walking){showPosition(positions);return;}
-        if(classic||talking||closeUp>0){markers.hidden=true;return;}
-        positions.forEach(([x,y],i)=>{
-          markerButtons[i].style.left='clamp(25px, '+(x/640*100)+'%, 100% - 25px)';
-          markerButtons[i].style.top='clamp(25px, '+(y/360*100)+'%, 100% - 25px)';
-        });
-        markers.hidden=false;
+        markers.hidden=true;
       }
       catch(e){release();fallback.hidden=false;setText(true);}
     }
@@ -14263,7 +14181,7 @@ function perspectiveQuest(id, standalone=false) {
       if(next!==viewAngle){world.turn(next-viewAngle);viewAngle=next;}
       setCameraButtons();paint();
     }
-    left.onclick=()=>turn(-1);right.onclick=()=>turn(1);reset.onclick=()=>turn(-viewAngle);flat.onclick=()=>setText(!textMode);
+    left.onclick=()=>turn(-1);right.onclick=()=>turn(1);reset.onclick=()=>turn(-viewAngle);flat.onclick=()=>{setText(!textMode);if(!textMode)setWalking(true);};
     let pointerStart=null;
     let resizeObserver=null;
     if(typeof ResizeObserver==='function'){resizeObserver=new ResizeObserver(()=>paint());resizeObserver.observe(stage);}
@@ -14313,12 +14231,12 @@ function perspectiveQuest(id, standalone=false) {
     lens.append(aimLeft,followCam,aimRight);
     // Inspect the actual walking model from where the student is standing.
     // Keep location, direction, markers and the prior lens on return.
-    const selfView=button('fq-self','See Émile',()=>{
+    const selfView=button('fq-self','See '+speaker,()=>{
       if(!walking||!world)return;
       if(player.inspect?.self)clearLook();
       else{
         stopWalk(false);clearLook();
-        player.inspect={self:true,label:'Émile',note:'Walk or tap the scene to return.'};
+        player.inspect={self:true,label:speaker,note:'Walk or tap the scene to return.'};
       }
       remember();paint();stage.focus({preventScroll:true});
     });
@@ -14354,7 +14272,7 @@ function perspectiveQuest(id, standalone=false) {
     // His position, heading and route markers are restored on leaving the view.
     function yardView(view,trace=false){
       if(!yard||!walking||!world||visiting)return;
-      stopWalk(false);
+      stopWalk(false);markVisit();
       sceneLabel.hidden=true;
       player.work=player.lift=0;
       player.inspect=view?{watch:true,angle:0,gear:view==='hands',lifted:trace,
@@ -14374,27 +14292,15 @@ function perspectiveQuest(id, standalone=false) {
       }
       wharf.prepend(yardLens);
     }
-    const showPins=button('fq-pins','Markers',()=>{
-      player.pins=!player.pins;
-      showPins.setAttribute('aria-pressed',String(player.pins));
-      paint();
-    });
-    showPins.setAttribute('aria-pressed','true');
     const help=button('fq-hint','Hint',giveHint);
-    const journal=classic?null:button('fq-book','Field book',openBook);
     const tool=button('fq-item','Use item',armItem);
-    const tools=el('div',{class:'fq-tools'},classic?[help]:[help,journal]);
+    const tools=el('div',{class:'fq-tools'},[help]);
     const objective=el('div',{class:'fq-goal'});
     const objectiveLabel=el('span',{class:'fq-label'});
     const goalLine=el('span',{class:'readable fq-line'});
-    const hintBox=el('div',{class:meeting?'fq-heading fq-task-hint':'fq-advice'});
-    const guidance=el(meeting?'span':'p',{class:'readable',role:'status'});
-    if(meeting){
-      hintBox.append(el('span',{class:'fq-label',text:'Hint'}),guidance);
-    }else{
-      const dismiss=button('fq-dismiss','Close hint',()=>{hintBox.hidden=true;help.focus({preventScroll:true});});
-      hintBox.append(guidance,dismiss);
-    }
+    const hintBox=el('div',{class:'fq-heading fq-task-hint'});
+    const guidance=el('span',{class:'readable',role:'status'});
+    hintBox.append(el('span',{class:'fq-label',text:'Hint'}),guidance);
     hintBox.hidden=true;
     const outcome=el('div',{class:'fq-outcome'});
     const action=button('fq-act','',()=>respond(selectedStop));
@@ -14416,16 +14322,16 @@ function perspectiveQuest(id, standalone=false) {
     const study=el('dialog',{class:'sg-study','aria-label':'Examine the evidence'});
     const handle=button('fq-handle','Study object',openStudy);
     const actionRow=el('div',{class:'fq-row'},[action,zoom,handle]);
-    (classic?body:section).append(study);
+    body.append(study);
     study.addEventListener('close',()=>{
       if(study.open)return;
       study.replaceChildren();
-      if(meeting&&walking)stage.focus({preventScroll:true});
+      if(walking)stage.focus({preventScroll:true});
       else if(handle.isConnected)handle.focus({preventScroll:true});
       refreshCrossing();
     });
     function openStudy(){
-      const i=meeting&&walking&&player.inspect?task.targets.indexOf(player.inspect):selectedStop;
+      const i=walking&&player.inspect?task.targets.indexOf(player.inspect):selectedStop;
       if(i<0||visiting||study.open)return;
       if(walking)stopWalk(false);
       pauseCrossing();
@@ -14494,18 +14400,9 @@ function perspectiveQuest(id, standalone=false) {
       study.append(compare,choices);
       study.showModal();study.scrollTop=0;
     }
-
     const sceneLabel=el('div',{class:'fq-scene-label','aria-hidden':'true'});sceneLabel.hidden=true;
-    const pathOverlay=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    pathOverlay.setAttribute('class','fq-route');pathOverlay.setAttribute('aria-hidden','true');
-    const track=document.createElementNS(pathOverlay.namespaceURI,'polyline');pathOverlay.append(track);
-    const pennant=el('div',{class:'fq-pennant','aria-hidden':'true'});pennant.hidden=true;
-    if(!classic)stage.append(pathOverlay,pennant);
     stage.append(sceneLabel);
-    const info=classic?null:el('dialog',{class:'fq-journal','aria-label':'My field book'});
-    // Native dialog focus restoration also lets a revisit move focus into the scene.
     const progress=el('span',{class:'fq-total'});
-    journal?.append(progress);
     const dock=el('div',{class:'fq-dock'});
     const head=el('div',{class:'fq-heading'},[objectiveLabel,goalLine]);
     objective.append(head,tool);
@@ -14534,7 +14431,7 @@ function perspectiveQuest(id, standalone=false) {
         bindCanvas();
         openWorld();
         if(!world){fallback.hidden=false;setText(true);people.querySelector('button')?.focus();return;}
-        if(classic&&player.inspect?.person&&!player.inspect.tabby){
+        if(player.inspect?.person&&!player.inspect.tabby){
           const subject=world.portraitView(player.inspect.person.at);
           Object.assign(player.inspect,{subject,view:subject?.view});
         }
@@ -14564,9 +14461,8 @@ function perspectiveQuest(id, standalone=false) {
       if(player.holdTime)pauseCrossing();
       paint();
     });
-    if(classic)loom.classList.add('fq-landry');
+    loom.classList.add('fq-landry');
     if(wharf||meeting)modes.insertBefore(stillHarbour,flat);
-    if(!classic)modes.insertBefore(showPins,flat);
     if(q.setting==='fishing'||q.profile.likeness==='fishing'){
       modes.insertBefore(selfView,flat);
     }
@@ -14709,29 +14605,28 @@ function perspectiveQuest(id, standalone=false) {
       if(window.__ra?.RA.state==='reading')stopSpeaking();
       const roaming=walking&&!textMode;
       if(roaming)pauseCrossing();
-      const whatIf=q.imagined||q.setting==='minasDyke'||(inSide&&q.setting==='landryHearth')||(!inSide&&q.setting==='office');
-      const label=classic?'Talk with':whatIf?'Imagined conversation · What if you could talk?':'Imagined conversation';
+      const label='Talk with';
       const isCat=person===toolbar?.cat;
-      chat.setAttribute('aria-label',label+(classic?' ':' · ')+person.name);
+      chat.setAttribute('aria-label',label+' '+person.name);
       const portrait=el('canvas',{class:'fq-portrait',width:320,height:400,'aria-hidden':'true'});
       const picture=roaming&&illustrate;
       portrait.hidden=!roaming||(!picture&&!drawPortrait(person,portrait));
       if(picture){portrait.width=552;portrait.height=690;}
       const name=el('h3',{class:'readable',text:person.name,tabindex:'-1',autofocus:''});
-      const heading=el('div',{class:'fq-chat-head'},classic?[name]:[el('p',{class:'readable fq-chat-label',text:label}),name]);
+      const heading=el('div',{class:'fq-chat-head'},[name]);
       const asked=el('p',{class:'readable fq-asked'});
-      const said=el(classic?'span':'p',{class:'readable fq-said',tabindex:'-1'});
+      const said=el('span',{class:'readable fq-said',tabindex:'-1'});
       const prompt=el('p',{class:'readable fq-ask'});
       const questions=el('div',{class:'fq-questions'});
       const again=el('button',{type:'button',class:'fq-again',text:'Ask again',onclick:restart});
-      const bye=el('button',{type:'button',class:'fq-bye',text:classic?'Goodbye':'End conversation',onclick:()=>chat.close()});
+      const bye=el('button',{type:'button',class:'fq-bye',text:'Goodbye',onclick:()=>chat.close()});
       const read=el('button',{type:'button',class:'ra-box',text:'Read aloud',onclick:()=>window.__ra.readChat(chat)});
       read.hidden=typeof window.__ra?.readChat!=='function';
-      if(classic)read.title=read.textContent;
-      const actions=el('div',{class:'fq-chat-actions'},classic?[again,bye]:[read,again,bye]);
+      read.title=read.textContent;
+      const actions=el('div',{class:'fq-chat-actions'},[again,bye]);
       // Like the adventure, show either a short list of things to say or
       // one reply. The entire reply is a keyboard and touch target.
-      const next=classic?el('button',{class:'fq-continue',type:'button',onclick:()=>{
+      const next=el('button',{class:'fq-continue',type:'button',onclick:()=>{
         hush();
         next.hidden=said.hidden=true;
         const remaining=choices.find(b=>!b.hidden);
@@ -14740,7 +14635,7 @@ function perspectiveQuest(id, standalone=false) {
         again.hidden=!!remaining;
         chat.scrollTop=0;
         (remaining||bye).focus({preventScroll:true});
-      }},[said,el('span',{text:'Next',class:'fq-next-line'})]):null;
+      }},[said,el('span',{text:'Next',class:'fq-next-line'})]);
       function hush(){
         if(window.__ra?.RA?.scope===chat)stopSpeaking();
       }
@@ -14748,7 +14643,6 @@ function perspectiveQuest(id, standalone=false) {
       const topics=hasMemory?[...person.turns,memory.turn]:person.turns;
       const prior=isCat?[]:historyFor(person);
       const choices=topics.map(([,answer,follow,reply],topic)=>{
-
         const choice=el('button',{type:'button',class:'readable'});
         if(hasMemory&&topic===topics.length-1)choice.classList.add('fq-recall');
         choice.onclick=()=>{
@@ -14764,19 +14658,10 @@ function perspectiveQuest(id, standalone=false) {
             choice.textContent=follow;
             choice.setAttribute('data-follow','');
           }
-          if(classic){
-            questions.hidden=prompt.hidden=actions.hidden=true;
-            next.hidden=false;
-            chat.scrollTop=0;
-            next.focus({preventScroll:true});
-            return;
-          }
-          prompt.textContent='Ask another question';
-          prompt.hidden=questions.hidden=choices.every(b=>b.hidden);
-          // Announce the answer and put the remaining questions next in tab order.
-          said.focus({preventScroll:true});
+          questions.hidden=prompt.hidden=actions.hidden=true;
+          next.hidden=false;
           chat.scrollTop=0;
-          if(said.getBoundingClientRect().bottom>chat.getBoundingClientRect().bottom)chat.scrollTop=asked.offsetTop-10;
+          next.focus({preventScroll:true});
         };
         return choice;
       });
@@ -14786,17 +14671,15 @@ function perspectiveQuest(id, standalone=false) {
         asked.hidden=said.hidden=again.hidden=true;
         asked.textContent=said.textContent='';
         prompt.hidden=questions.hidden=false;
-        prompt.textContent=meeting?greetingFor(person,false):'What would you like to ask?';
+        prompt.textContent=greetingFor();
         choices.forEach((b,i)=>{
           b.textContent=topics[i][0];b.hidden=false;b.removeAttribute('data-follow');
         });
         if(chat.open)choices[0].focus();
       }
       questions.append(...choices);
-      if(classic){
-        next.hidden=true;
-        chat.replaceChildren(portrait,heading,read,el('div',{class:'fq-exchange'},[prompt,questions,next]),actions);
-      }else chat.replaceChildren(portrait,heading,el('div',{class:'fq-exchange'},[asked,said,prompt,questions]),actions);
+      next.hidden=true;
+      chat.replaceChildren(portrait,heading,read,el('div',{class:'fq-exchange'},[prompt,questions,next]),actions);
       restart();
       if(prior.length){
         // Let a student resume an unfinished exchange, with the previous
@@ -14814,23 +14697,12 @@ function perspectiveQuest(id, standalone=false) {
             }
           });
         }else prompt.textContent='Welcome back. Which question would you like to revisit?';
-        const [topic,lastStep]=prior[prior.length-1].split('.').map(Number);
-        const previous=topics[unfinished<0?topic:unfinished];
-        if(classic){
-          // Resume on the remaining choices without repeating the last exchange.
-          again.hidden=true;prompt.hidden=!meeting;
-          if(meeting)prompt.textContent=greetingFor(person,true);
-        }else if(previous){
-          const first=unfinished>=0||lastStep===1;
-          asked.textContent='Last time you asked “'+previous[first?0:2]+'”';
-          said.textContent=previous[first?1:3];
-          asked.hidden=said.hidden=false;
-        }
-      }else prompt.textContent=isCat?'“Ah, Émile! Back from fishing? I’ll take my usual.”':greetingFor(person,false);
+        again.hidden=unfinished!==-1||fresh;
+        prompt.textContent=greetingFor();
+      }else prompt.textContent=isCat?'“Ah, Émile! Back from fishing? I’ll take my usual.”':greetingFor();
       chat.onclose=()=>{
         hush();
         if(roaming&&walking&&stage.isConnected){
-          greet(personAt(nearby));
           stage.focus({preventScroll:true});
           refreshCrossing();
         }
@@ -14838,11 +14710,10 @@ function perspectiveQuest(id, standalone=false) {
       chat.showModal();
       chat.scrollTop=0;
     }
-
     function changePlace(enter,target=primary){
       // Own only one set of meshes at a time, on the original canvas.
       release();
-      lastExit=enter?null:place;lastPreview=-1;
+      lastExit=enter?null:place;dismissed.clear();
       place=enter?target:primary;
       if(otherWay)otherWay.hidden=true;
       visiting=enter;nearby=-1;near.textContent='';pointerStart=null;selectedStop=-1;
@@ -14915,7 +14786,7 @@ function perspectiveQuest(id, standalone=false) {
       if(quiet&&!stillHarbour.hidden)stillHarbour.hidden=true;
       const target=look?.lifted?1:0;
       if(quiet||player.holdTime)player.lift=player.work=target;
-      if(!world||!inView||document.hidden||textMode||talking||info?.open||chat.open||gauge?.open||study.open||
+      if(!world||!inView||document.hidden||textMode||talking||chat.open||gauge?.open||study.open||
          (look&&!look.watch&&!look.self&&!look.tabby&&!(look.study&&(place.kind==='store'||look.view===place.sights[0].view)))||quiet||player.holdTime){
         pauseCrossing();
         if(quiet)player.ambient=world?.wildlife?6.7:null;
@@ -14938,7 +14809,7 @@ function perspectiveQuest(id, standalone=false) {
     }
     function crossing(){
       if(wharf||meeting){animateHarbour();return;}
-      if(!world||!walking||!inView||player.inspect||info?.open||chat.open||gauge?.open||study.open||document.hidden){
+      if(!world||!walking||!inView||player.inspect||chat.open||gauge?.open||study.open||document.hidden){
         pauseCrossing();return;
       }
       if(motionOff()){pauseCrossing();player.ambient=6.7;return;}
@@ -14977,7 +14848,6 @@ function perspectiveQuest(id, standalone=false) {
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     preference.addEventListener?.('change',refreshCrossing);
     document.addEventListener('visibilitychange',refreshCrossing);
-    info?.addEventListener('close',refreshCrossing);
     const nextStop=()=>!done.has(source)?source:!done.has(recipient)||!used?recipient:
       task.targets.findIndex((_,i)=>!done.has(i));
     const steps=yard?[
@@ -14988,13 +14858,13 @@ function perspectiveQuest(id, standalone=false) {
       'Check Alice’s tin box. What are people putting in it?',
       'Read the recruiting poster. What does it ask people to do?',
       'Listen at the crowded bench. What does the fisherman remember?'
-    ]:null;
+    ]:task.targets.map(t=>t.name+' · '+t.action+'.');
     function remember(){
       updateCount();
       passage.hidden=!walking;
       if(otherPassage)otherPassage.hidden=!walking||visiting;
       const watching=!!player.inspect?.watch;
-      widen.hidden=(!visiting&&!meeting)||!player.inspect||!!player.inspect.self||watching;
+      widen.hidden=!player.inspect||!!player.inspect.self;
       if(q.setting==='fishingWalk704'&&visiting)cameraLabel();
       if(wharf){
         stage.classList.toggle('fq-watching',watching);
@@ -15029,14 +14899,14 @@ function perspectiveQuest(id, standalone=false) {
       measureCatch.hidden=!walking&&!textMode;
       selfView.hidden=!walking;
       selfView.setAttribute('aria-pressed',String(!!player.inspect?.self));
-      selfView.textContent=player.inspect?.self?'Back to view':'See Émile';
+      selfView.textContent=player.inspect?.self?'Back to view':'See '+speaker;
       help.hidden=visiting&&walking;
       const count=done.size;
       progress.textContent=allDone()?' ✓':' '+count+'/3';
       objectiveLabel.textContent=allDone()?'Quest complete':using?'Choose a target':'Your task';
-      goalLine.textContent=allDone()?(classic?'You’ve explored all three clues.':'Your field book is complete for this scene.'):using?
+      goalLine.textContent=allDone()?'You’ve explored all three clues.':using?
         task.use:task.goal;
-      if(classic&&!allDone()){
+      if(!allDone()){
         const i=nextStop();
         objectiveLabel.textContent='Your task';
         goalLine.textContent=textMode?'Choose “'+task.targets[i].name+'”, then “'+
@@ -15054,12 +14924,10 @@ function perspectiveQuest(id, standalone=false) {
       finish.hidden=visiting||!allDone();
       if(visiting&&walking){
         objectiveLabel.textContent=player.inspect?.label||'Explore nearby';
-        goalLine.textContent=player.inspect?.note||(classic?
-          'Use the eye to inspect the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'.':
-          'Look at the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'. Choose 3 to return.');
+        goalLine.textContent=player.inspect?.note||'Use the eye to inspect the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'.';
         tool.hidden=true;
       }
-      if(watching){
+      if(watching&&!yard){
         objectiveLabel.textContent=visiting?'In the shed':'With Papa';
         goalLine.textContent=player.inspect.gear?(visiting?'Lift the line to see how the coils hang.':'Lift the measuring stick and look for the two cuts.'):'Drag or use the curved arrows to turn the camera.';
       }
@@ -15070,29 +14938,29 @@ function perspectiveQuest(id, standalone=false) {
           shot==='shoes'?'Drag to see the lacing and the bindings. What can the snowshoes tell you on their own?':
           player.inspect.gear?'Look where the twine passes through the mesh.':
           shot==='shore'?'Choose the compass to walk over to Mémère.':'Choose the hand to find out who told Mémère about Pierre.';
+        const index=shot==='net'?0:shot==='shoes'?2:shot==='face'?1:-1;
+        if(done.has(index))goalLine.textContent=task.targets[index].result;
       }
       // The result is already visible under the icons. Text view keeps all the cards.
-      if(meeting)notebook.hidden=walking;
-      const viewed=meeting&&!visiting?task.targets.indexOf(player.inspect):-1;
+      notebook.hidden=short&&walking;
+      const viewed=!visiting?task.targets.indexOf(player.inspect):-1;
       const shown=viewed>=0?viewed:selectedStop;
-      if(meeting&&walking&&!visiting&&player.inspect?.person){
+      if(walking&&player.inspect?.person){
         objectiveLabel.textContent=player.inspect.label;
         goalLine.textContent=player.inspect.note;
-      }else if(classic&&walking&&!visiting&&shown>=0){
+      }else if(walking&&!visiting&&shown>=0){
         const t=task.targets[shown];
         objectiveLabel.textContent=allDone()?'Quest complete':t.name;
-        const cue=meeting?'. Choose the hand, then tap '+['the tin','the poster','the bench'][shown]+'.':'. Select the Hand icon.';
+        const cue='. Choose the hand, then tap '+(meeting?['the tin','the poster','the bench'][shown]:t.name)+'.';
         goalLine.textContent=done.has(shown)?t.result:t.action+cue;
       }
       if(!finish.hidden)finish.replaceChildren(el('strong',{text:'Quest complete'}),el('span',{class:'readable',text:task.finish}));
       action.hidden=selectedStop<0;
       zoom.hidden=!walking||selectedStop<0;
-      const code=WALK_LANDSCAPES[q.setting]?.props?.[shown];
-      handle.hidden=shown<0||meeting&&walking;
-      handle.textContent=code&&!meeting?({letter:'Open letter',map:'Unfold map',book:'Open book',ledger:'Read ledger',
-        photo:'Examine photograph',paper:'Unfold paper'}[code]||'Study object'):'Compare clues';
+      handle.hidden=shown<0||walking;
+      handle.textContent='Compare clues';
       zoom.textContent=player.inspect?'Back to view':'Look closer';
-      outcome.hidden=selectedStop<0||meeting&&walking;
+      outcome.hidden=selectedStop<0||walking;
       if(selectedStop>=0){
         const target=task.targets[selectedStop];
         const available=selectedStop===recipient&&done.has(source)&&!used;
@@ -15100,7 +14968,7 @@ function perspectiveQuest(id, standalone=false) {
         action.disabled=!available&&done.has(selectedStop);
         response.hidden=!done.has(selectedStop);
         response.textContent=target.result;
-        if(selectedStop===source&&done.has(source)&&!used)message((classic?'You have the ':'Saved to your field book · ')+task.tool);
+        if(selectedStop===source&&done.has(source)&&!used)message('You have the '+task.tool);
         else if(selectedStop===recipient&&used&&!allDone())message(task.finish);
         else message('');
       }
@@ -15125,10 +14993,10 @@ function perspectiveQuest(id, standalone=false) {
       focusTask(i);remember();
       if(using&&i===recipient)respond(i);
       else if(using)message('Try the '+task.tool.toLowerCase()+' with another detail. The hint can help.');
-      if(!classic||!walking)compact.scrollIntoView({block:'nearest',behavior:'instant'});
+      if(!walking)compact.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     function showTarget(i){
-      player.inspect=task.targets[i];
+      markVisit();player.inspect=task.targets[i];
       remember();paint();
     }
     function respond(i){
@@ -15139,97 +15007,55 @@ function perspectiveQuest(id, standalone=false) {
       if(apply){used=true;using=false;}
       writePage();hintBox.hidden=true;
       remember();
-      if(i===source&&!used)message((classic?'You have the ':'Added to your field book · ')+task.tool+'. Select Use to try it with another detail.');
+      if(i===source&&!used)message('You have the '+task.tool+'. Select Use to try it with another detail.');
       if(apply&&!allDone())message(task.finish);
       if(walking){
         // Let the player turn towards the discovery. Leave the view steady for reduced motion.
         if(yard&&!visiting)yardView(['net','face','shoes'][i],i===0);
-        else if(meeting&&!visiting){
+        else if(!visiting){
           showTarget(i);
           if(using&&i!==recipient)toolbar.tip('Try the '+task.tool.toLowerCase()+' with another detail.');
         }
         else if(!motionOff()&&!player.moving&&!route.length)frameView(true);
         stage.focus({preventScroll:true});
       }else if(clueButtons[i].isConnected)clueButtons[i].focus({preventScroll:true});
-      if(!classic||!walking)compact.scrollIntoView({block:'nearest',behavior:'instant'});
+      if(!walking)compact.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     function armItem(){
       if(used||!done.has(source))return;
       if(selectedStop===recipient){respond(recipient);return;}
       using=!using;
-      if(using&&meeting&&walking){clearLook();toolbar.select('use');}
+      if(using&&walking){clearLook();toolbar.select('use');}
       else remember();
-      if(meeting){
-        if(using&&walking)goalLine.textContent='Tap the poster to compare it with Alice’s collection.';
-        return;
-      }
-      if(using){
-        guidance.textContent=yard&&walking?'Use the hand on the snowshoes to compare them with Mémère’s story.':
-          task.use+'. Select a person or object in the scene, or choose a destination.';
-        hintBox.hidden=false;
-      }else hintBox.hidden=true;
+      if(using&&walking)goalLine.textContent=task.use+'. Choose the hand and tap '+task.targets[recipient].name+'.';
     }
     function showHint(text){
       hintBox.hidden=false;
       guidance.textContent=text;
     }
     function giveHint(){
-      // In the hall, cycle through the clues and back to the task in the same space.
-      if(meeting&&!hintBox.hidden&&(visiting||allDone()||hintStep===0)){
+      if(!hintBox.hidden&&(visiting||allDone()||hintStep===0)){
         hintBox.hidden=true;return;
       }
-      if(classic&&visiting&&walking){
-        showHint('Use the eye to look at the '+place.sights[0].label.toLowerCase()+' or the '+place.sights[1].label.toLowerCase()+(meeting?'. Choose Back to hall to return.':'. Choose Back to yard to go outside.'));return;
+      if(visiting&&walking){
+        showHint('Use the eye on '+place.sights[0].label+' or '+place.sights[1].label+'. Choose '+passage.textContent+' to return.');return;
       }
-      if(classic&&allDone()){showHint('You found all three clues. Choose Story when you are ready.');return;}
-      if(visiting&&walking){notice.textContent='Choose 1 or 2 to look closer, or 3 to return to the quest.';return;}
+      if(allDone()){showHint('You found all three clues. Choose Story when you are ready.');return;}
       const i=nextStop();
       if(i<0){showHint('You have completed this quest. Choose Return to the story when you are ready.');}
       else{
         if(hintFor!==i){hintFor=i;hintStep=0;}
         const t=task.targets[i],useHere=i===recipient&&done.has(source)&&!used;
-        const hints=[t.hint,'Find '+t.name+' at marker '+(i+1)+'.',
-          'Choose '+(i+1)+' · '+t.name+', then select “'+(useHere?task.use:t.action)+'”.'];
-        if(classic){
-          hints[1]=meeting?['Look on the table to the left of Alice.','Look for the poster below the flag.',
-            'Look along the bench on the right.'][i]:['Look for the net beside the water.','Look beside the house for Mémère working on the net.',
-            'Look just above the front door for the pair of snowshoes.'][i];
-          hints[2]='Choose the hand, then tap '+(meeting?['Alice’s tin box','the recruiting poster','the crowded bench']:
-            ['the fishing net','Mémère','the snowshoes'])[i]+'.';
-          if(textMode)hints[1]=hints[2]='Choose '+q.clues[i][0]+', then “'+(useHere?task.use:t.action)+'”.';
-        }
+        const hints=[t.hint,'Use the eye to look at '+t.name+'.','Choose the hand, then tap '+t.name+'.'];
+        if(meeting)hints[1]=['Look on the table to the left of Alice.','Look for the poster below the flag.',
+          'Look along the bench on the right.'][i];
+        if(yard)hints[1]=['Look for the net beside the water.','Look beside the house for Mémère working on the net.',
+          'Look just above the front door for the pair of snowshoes.'][i];
+        if(textMode)hints[1]=hints[2]='Choose '+q.clues[i][0]+', then “'+(useHere?task.use:t.action)+'”.';
         showHint(hints[hintStep]);
         hintStep=(hintStep+1)%hints.length;
         for(let j=0;j<3;j++)pins[j].classList.toggle('fq-next',i===j);
       }
-      hintBox.scrollIntoView({block:'nearest',behavior:'instant'});
-    }
-    function openBook(){
-      if(walking)pauseWalk();
-      const heading=el('h3',{text:'Field book'});
-      const closeBook=button('fq-close','Back to scene',()=>info.close());
-      const top=el('div',{class:'fq-bookbar'},[heading,closeBook]);
-      const cover=el('div',{class:'fq-leaf'},[el('img',{alt:'',src:stillviews[q.setting]}),
-        el('div',{},[el('strong',{text:q.location}),el('p',{text:task.goal})])]);
-      info.replaceChildren(top,cover);
-      if(done.has(source))info.append(el('p',{class:'fq-tool-name',text:'In your bag · '+task.tool+(used?'  ✓':'')}));
-      for(const [i,t] of task.targets.entries()){
-        const entry=el('section',{class:'fq-entry'});
-        entry.append(el('strong',{text:(done.has(i)?'✓ ':'')+(i+1)+' · '+(found.has(i)?t.name:'Still to find')}));
-        if(found.has(i))entry.append(el('p',{text:q.clues[i][1]}));
-        if(done.has(i))entry.append(el('p',{text:t.result}));
-        const revisit=button('fq-revisit',found.has(i)?'Revisit':'Find this stop',()=>{
-          info.close();
-          if(talking)switchMode(false);
-          if(visiting&&walking&&!changePlace(false))return;
-          if(walking)goToObject(i);else choose(i);
-        });
-        entry.append(revisit);info.append(entry);
-      }
-      if(allDone())info.append(el('p',{class:'fq-tool-name',text:task.finish}));
-      if(typeof info.showModal==='function')info.showModal();
-      else info.setAttribute('open','');
-      info.scrollTop=0;
     }
     function goToObject(i,preview=false){
       if(!walking)return;
@@ -15239,7 +15065,6 @@ function perspectiveQuest(id, standalone=false) {
         else{stage.focus({preventScroll:true});near.click();}
         return;
       }
-      if(preview)lastPreview=-1;
       headTo(stops[i],i,!preview);
     }
     function clearLook(){
@@ -15251,14 +15076,14 @@ function perspectiveQuest(id, standalone=false) {
     function identify(i){
       sceneLabel.hidden=i===-1||!walking;
       if(!sceneLabel.hidden){
-        if(i===-3){sceneLabel.textContent='Émile';return;}
+        if(i===-3){sceneLabel.textContent=speaker;return;}
         if(i===-2){
           const verb=toolbar?.verb;
           sceneLabel.textContent=!yard?world.animal:verb==='talk'?'Talk to the cat':verb==='use'?'Pet the cat':'Wharf cat';
           return;
         }
         if(visiting||i>=3){sceneLabel.textContent=stopName(i);return;}
-        if(meeting&&toolbar.verb==='talk'&&i===2){sceneLabel.textContent='Talk with the fisherman';return;}
+        if(bench&&!visiting&&toolbar.verb==='talk'&&i===2){sceneLabel.textContent='Talk with the fisherman';return;}
         const t=task.targets[i];
         sceneLabel.textContent=(using?task.use:t.verb+' · '+t.name);
       }
@@ -15270,17 +15095,15 @@ function perspectiveQuest(id, standalone=false) {
         const [u,v]=player.animalAt;
         if(Math.hypot(x-u*box.width/640,y-v*box.height/360)<Math.max(21,box.width*.04))return -2;
       }
-      if(classic&&toolbar.verb!=='walk'){
-        // Include the body below each projected head in the touch target.
-        const onFigure=pt=>pt&&Math.abs(x-pt[0]*box.width/640)<Math.max(14,box.width*.031)&&
-          y>pt[1]*box.height/360-12&&y<pt[1]*box.height/360+box.height*(player.follow?.47:.22);
-        if(onFigure(player.projected[firstPerson()]))return meeting||visiting||toolbar.verb==='talk'?firstPerson():1;
-        if(toolbar.verb==='look'&&onFigure(player.here))return -3;
+      const u=x*640/box.width,v=y*360/box.height;
+      const hit=world.sceneHit(u,v);
+      if(hit>=0)return hit;
+      // Include both speakers' bodies, even when their heads are small.
+      for(const [j] of locals().entries()){
+        const pt=player.projected[firstPerson()+j];
+        if(pt&&Math.abs(u-pt[0])<15&&v>pt[1]-12&&v<pt[1]+(player.follow?108:55))return firstPerson()+j;
       }
-      if(classic){
-        const target=world.sceneHit(x*640/box.width,y*360/box.height);
-        if(target>=0)return target;
-      }
+      if(toolbar.verb==='look'&&player.here&&Math.hypot(u-player.here[0],v-player.here[1])<22)return -3;
       let best=-1,distance=Infinity;
       for(const [i,pt] of player.projected.entries()){
         if(!pt)continue;
@@ -15299,18 +15122,17 @@ function perspectiveQuest(id, standalone=false) {
       pin.addEventListener('pointerleave',()=>identify(-1));
       pin.onclick=()=>goToObject(i);
       const t=task.targets[i];
-      destinations[i].onclick=()=>goToObject(i,meeting&&canPreview(i));
+      destinations[i].onclick=()=>goToObject(i,canPreview(i));
       markerButtons[i].setAttribute('aria-label',t.verb+' · '+t.name+' · '+q.clues[i][0]);
     });
     function deckMode(){
       showPeople();
-      lightStudy.hidden=lens.hidden=showPins.hidden=!walking;
-      if(!walking){player.inspect=null;sceneLabel.hidden=true;pathOverlay.style.display='none';pennant.hidden=true;}
+      lightStudy.hidden=lens.hidden=!walking;
+      if(!walking){player.inspect=null;sceneLabel.hidden=true;}
       dock.classList.toggle('fq-talking',talking);
       cameraLabel();
       remember();
     }
-
     loom.append(bar,stage,greeting,wharf||people,dock,hintBox);
     // A separate study view, kept apart from the three task objects.
     // The object is a reminder. It is never added to the character’s bag.
@@ -15345,13 +15167,9 @@ function perspectiveQuest(id, standalone=false) {
       loom.append(memoryPanel);
     }
     goalLine.setAttribute('aria-live','polite');
-    if(!classic)body.append(el('p',{class:'readable pq-instruction',text:short?
-      'This scene is imagined from the story. You can return at any time.':
-      'The scene and conversation are imagined from the story. You can return at any time.'}));
-    body.append(loom,compact,travel,reading,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close,...(info?[info]:[]),chat);
+    body.append(loom,compact,travel,reading,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close,chat);
     travel.prepend(targets);
-    guide.textContent='Walk with the arrows or WASD. Tap a clue (1–3) or a person (5 or 6). Walk to a gold arrow or use 4'+(extra?' or 7':'')+' to visit a nearby place. Press 3 there to return. E explores what’s close. Drag or use Q and R to turn. H gives a hint. B opens the field book. Esc leaves the area.';
-    if(classic)guide.textContent='Pick Walk, Look, '+(meeting?'Hand (action)':'Hand')+' or Talk and tap the picture. Walk with the arrows or WASD. Choose 1–3 for clues, 5 to speak'+(meeting?' with the person nearby or 6 for the fisherman in the hall':'')+', 4 or 7 to visit another room. Use 3 to return.'+(meeting?' Walk up for a close-up or use the eye from a distance. Press Enter to use the selected tool in a close-up.':'')+' H gives a hint. Drag or use Q and R to turn.';
+    guide.textContent='Choose an icon, then tap the picture. Walk with the arrows or WASD. Walk up for a close-up or use the eye from a distance. Use 1–3 for clues, 5'+(main.length>1||bench?' or 6':'')+' for people and 4'+(extra?' or 7':'')+' for nearby places. Use 3 to return. Enter uses your tool in a close-up. H gives a hint. Drag or use Q and R to turn.';
     status.setAttribute('aria-live','polite');
     // A still scene remains available if WebGL cannot start or its context is lost.
     const fallback=el('figure',{class:'pq-vista'},[
@@ -15388,7 +15206,7 @@ function perspectiveQuest(id, standalone=false) {
           if(Math.hypot(dx,dy)<12){
             const rect=canvas.getBoundingClientRect();
             const picked=pointerStart.cat?-2:player.inspect?-1:pointAt(e);
-            if(meeting&&player.inspect)toolbar.touchDetail((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
+            if(player.inspect)toolbar.touchDetail((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
             else if(picked===-3)selfView.click();
             else if(picked===-2&&yard)toolbar.meetCat();
             else if(picked===-2){
@@ -15397,12 +15215,10 @@ function perspectiveQuest(id, standalone=false) {
               animalLabel=setTimeout(()=>{if(sceneLabel.textContent===world?.animal)identify(-1);},2300);
             }
             else if(picked>=0)(toolbar?.pick||goToObject)(picked);
-            else if(player.inspect&&classic&&toolbar.verb==='use')toolbar.touchDetail();
-            else if(player.inspect){clearLook();paint();}
             else (toolbar?.ground||headTo)(world.groundPoint((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height));
           }else if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy))orbit(dx>0?-1:1);
         }else if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))turn(dx>0?-1:1);
-        else if(classic&&!talking&&world&&Math.hypot(dx,dy)<12){
+        else if(!talking&&world&&Math.hypot(dx,dy)<12){
           const rect=canvas.getBoundingClientRect();
           const i=world.sceneHit((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
           if(i>=0&&i<3)choose(i);
@@ -15410,7 +15226,7 @@ function perspectiveQuest(id, standalone=false) {
       }pointerStart=null;});
       // A tap already acts on pointerup. Suppress its compatibility click
       // so it cannot also choose an answer in a newly opened conversation.
-      if(classic)canvas.addEventListener('touchend',e=>{
+      canvas.addEventListener('touchend',e=>{
         if(e.cancelable)e.preventDefault();
       },{passive:false});
       canvas.addEventListener('pointercancel',finishTurn);
@@ -15429,22 +15245,20 @@ function perspectiveQuest(id, standalone=false) {
         }
         if(!walking||player.inspect||e.pointerType==='touch'||e.buttons)return;
         const i=pointAt(e);identify(i);
-        if(!classic)canvas.style.cursor=i===-1?'crosshair':'pointer';
       });
       canvas.addEventListener('pointerleave',()=>identify(-1));
       canvas.addEventListener('webglcontextlost',lost);
     }
     bindCanvas();
-    // Émile’s yard and parish hall share the adventure controls, including in side rooms.
     // Reuse the walk, cameras, conversations and saved clues of this scene.
-    const toolbar=classic?classicToolbar():null;
+    const toolbar=classicToolbar();
     function classicToolbar(){
       const mainBar=el('div',{class:'fq-main-actions',role:'group','aria-label':'Pick an action, then tap the scene'});
       const entries=[];
       let verb='walk';
       // Draw the tool with the same artwork and click point as the native
       // cursor. This also works where custom SVG cursors are unsupported.
-      const pointer=meeting?el('img',{class:'fq-pointer',alt:'','aria-hidden':'true',draggable:'false'}):null;
+      const pointer=el('img',{class:'fq-pointer',alt:'','aria-hidden':'true',draggable:'false'});
       let hotX=0,hotY=0;
       if(pointer){
         pointer.hidden=true;
@@ -15475,14 +15289,9 @@ function perspectiveQuest(id, standalone=false) {
       };
       const walkMode=make('walk','Walk','walk',()=>select('walk'));
       const lookMode=make('look','Look','look',()=>select('look'));
-      const actionIcon=meeting?'hand':'use';
-      const useMode=make('use',meeting?'Hand (action)':'Hand',actionIcon,()=>select('use'));
-      const talkMode=make('talk','Talk','talk',()=>{
-        if(!meeting&&player.inspect?.person){
-          verb='talk';sync();startConversation(player.inspect.person);return;
-        }
-        select('talk');
-      });
+      const actionIcon='hand';
+      const useMode=make('use','Hand (action)',actionIcon,()=>select('use'));
+      const talkMode=make('talk','Talk','talk',()=>select('talk'));
       talkMode.classList.add('fq-talk-menu');
       const more=make('more','More','inv',()=>toggle(places));
       more.classList.add('fq-explore-menu');
@@ -15511,38 +15320,47 @@ function perspectiveQuest(id, standalone=false) {
       function toggle(box){show(box.hidden?box:null);}
       function centre(){
         stage.focus({preventScroll:true});
-
       }
       function touchDetail(x,y){
-        if(meeting){
-          if(verb==='walk'){clearLook();paint();return;}
-          const person=player.inspect.person;
-          const i=visiting?place.sights.findIndex(s=>s.label===player.inspect.label):task.targets.indexOf(player.inspect);
-          // Enter addresses the focused subject. Pointer clicks must hit the
-          // visible subject, not scenery or props behind the close-up.
-          if(x!==undefined){
-            const target=person?firstPerson():i;
-            if(target<0||world.sceneHit(x,y,player.inspect)!==target)return;
+        if(verb==='walk'){clearLook();paint();return;}
+        const detail=player.inspect;
+        if(detail.self){
+          if(verb==='talk'&&!short&&!visiting)talk.click();
+          return;
+        }
+        if(detail.tabby){meetCat();return;}
+        if(detail.watch){
+          if(verb==='talk'){startConversation(visiting?side:main[0]);return;}
+          if(verb==='use'){
+            if(detail.gear||detail.yardShot==='net'&&done.has(0)){liftWork.click();return;}
+            if(yard&&detail.yardShot!=='shore')pick(detail.yardShot==='net'?0:detail.yardShot==='shoes'?2:1);
+            else if(!visiting&&!yard)pick(0);
           }
-          if(verb==='talk'){
-            if(person)startConversation(person);
-            else if(!visiting&&i===2)talkAtBench();
-            else if(!visiting&&i===0)startConversation(main[0]);
-          }else if(verb==='use'&&i>=0)pick(i);
-          else if(verb==='look'&&!visiting&&i>=0)openStudy();
           return;
         }
-        if(player.inspect?.tabby){meetCat('use');return;}
-        if(player.inspect?.gear||player.inspect?.yardShot==='net'){
-          liftWork.click();
-          return;
+        const person=detail.person;
+        const i=visiting?place.sights.findIndex(s=>s.label===detail.label):
+          person?speakerClues[main.indexOf(person)]:task.targets.indexOf(detail);
+        // In an object close-up, someone in the background can also speak.
+        if(verb==='talk'&&!person&&x!==undefined){
+          const j=locals().findIndex((_,k)=>{
+            const pt=player.projected[firstPerson()+k];
+            return pt&&Math.abs(x-pt[0])<=32&&y>=pt[1]-18&&y<=pt[1]+114;
+          });
+          if(j>=0){startConversation(locals()[j]);return;}
         }
-        if(player.inspect?.watch&&player.inspect.yardShot!=='shore'){
-          const i=player.inspect.yardShot==='shoes'?2:1;
-          clearLook();choose(i);labelStops();act(i);return;
+        // Enter selects the focused subject. A pointer must land on it.
+        if(x!==undefined){
+          const target=person?firstPerson()+locals().indexOf(person):i;
+          if(target<0||!world.onDetail(x,y,detail,target))return;
         }
-        if(player.inspect?.person){startConversation(player.inspect.person);return;}
-        clearLook();remember();paint();
+        if(verb==='talk'){
+          if(person)startConversation(person);
+          else if(bench&&!visiting&&i===2)talkAtBench();
+          else if(meeting&&!visiting&&i===0)startConversation(main[0]);
+          else if(!visiting&&speakerClues.includes(i))startConversation(main[speakerClues.indexOf(i)]);
+        }else if(verb==='use'&&i>=0)pick(i);
+        else if(verb==='look'&&!person&&!visiting&&i>=0)openStudy();
       }
       function select(key){
         show(null);
@@ -15550,29 +15368,17 @@ function perspectiveQuest(id, standalone=false) {
         hintBox.hidden=true;
         verb=key;
         // A tool changes only the cursor. Keep the same camera and wait for a target.
-        if(meeting){remember();centre();return;}
-        if(player.inspect?.tabby&&key!=='walk'){meetCat(key);return;}
-        if(key==='use'&&player.inspect?.watch&&player.inspect.yardShot!=='shore'){
-          if(player.inspect.gear||player.inspect.yardShot==='net'&&done.has(0)){liftWork.click();return;}
-          const i=player.inspect.yardShot==='net'?0:player.inspect.yardShot==='shoes'?2:1;
-          clearLook();choose(i);labelStops();act(i);return;
-        }
-        if(key==='use'&&selectedStop>=0){act(selectedStop);return;}
-        if(key==='look'&&selectedStop>=0&&!player.inspect){
-          inspect(selectedStop);return;
-        }
-        clearLook();
-        remember();paint();centre();
+        remember();centre();
       }
       // Looking previews a clue. The action tool completes it.
       function act(i){
         if(!done.has(i)||i===recipient&&done.has(source)&&!used)respond(i);
-        else if(meeting)showTarget(i);
-        else yardView(['net','face','shoes'][i]);
+        else if(yard&&!visiting)yardView(['net','face','shoes'][i]);
+        else showTarget(i);
         centre();
       }
       function inspect(i){
-        if(meeting&&canPreview(i)&&inReach(i))lastPreview=i;
+        if(canPreview(i))markVisit();
         show(null);stopWalk(false);clearLook();
         hintBox.hidden=true;
         const person=personAt(i);
@@ -15581,7 +15387,7 @@ function perspectiveQuest(id, standalone=false) {
           else goToObject(i);
         }else if(person){
           const subject=world.portraitView(person.at);
-          player.inspect={person,at:person.at,view:subject?.view,subject,label:person.name,note:meeting?'Choose the speech bubble, then tap '+person.name.split(' ')[0]+'.':'Choose the speech bubble to ask a question.'};
+          player.inspect={person,at:person.at,view:subject?.view,subject,label:person.name,note:'Choose the speech bubble, then tap the person.'};
           remember();paint();
         }else if(visiting)seeNearby(i);
         else if(i<3)showTarget(i);
@@ -15591,24 +15397,30 @@ function perspectiveQuest(id, standalone=false) {
       function pick(i){
         if(!walking||!stops[i])return;
         show(null);
+        if(yard&&!visiting&&verb==='use'&&personAt(i))i=1;
+        if(verb==='use'&&personAt(i)){
+          const target=visiting?-1:speakerClues[i-firstPerson()];
+          if(target<0){inspect(i);return;}
+          i=target;
+        }
         if(verb==='look'){inspect(i);return;}
-        if(meeting&&verb==='walk'&&canPreview(i)){goToObject(i,true);return;}
+        if(verb==='walk'&&canPreview(i)){goToObject(i,true);return;}
         if(verb==='use'&&i<(visiting?2:3)){
           stopWalk(false);clearLook();
           if(visiting)seeNearby(i);
           else{choose(i);labelStops();act(i);}
           return;
         }
-        if(meeting&&verb==='talk'&&!visiting&&i===2){talkAtBench();return;}
+        if(bench&&verb==='talk'&&!visiting&&i===2){talkAtBench();return;}
         if(yard&&verb==='talk'&&!visiting&&i===1)i=firstPerson();
+        if(verb==='talk'&&!visiting&&i<3&&speakerClues.includes(i))i=firstPerson()+speakerClues.indexOf(i);
         if(verb==='talk'&&!personAt(i)&&i<(visiting?2:3)){
           tip('Tap someone you want to talk to.');return;
         }
         goToObject(i);
       }
       function tip(text){
-        if(meeting)notice.textContent=text;
-        else showHint(text);
+        notice.textContent=text;
       }
       function ground(point){
         if(verb==='walk')headTo(point);
@@ -15638,31 +15450,28 @@ function perspectiveQuest(id, standalone=false) {
       const catTalk=button('fq-cat','Wharf cat',()=>meetCat('talk'));
       const catLook=button('fq-cat-look','Find the cat',()=>{verb='look';meetCat();});
       const movesBox=el('details',{class:'fq-navigation'},[el('summary',{text:'Movement controls and map'}),drive,guide]);
-      const pathsRow=el('div',{class:'fq-options'},extra?.approach[0]<0?[otherPassage,passage]:[passage,otherPassage]);
+      const pathsRow=el('div',{class:'fq-options'},!extra?[passage]:extra.approach[0]<0?[otherPassage,passage]:[passage,otherPassage]);
       const progress=el('span',{class:'fq-progress',title:'Actions completed'});
       const heading=el('strong',{class:'fq-subhead'});
       const goLine=el('div',{class:'fq-go-line'},[heading,progress]);
       const turnNote=el('span',{class:'readable',text:'Drag to turn or press Q or R.'});
-      const contextRow=el('div',{class:'fq-options fq-detail-controls'},yard?[liftWork,turnNote,widen]:[turnNote,widen]);
+      const contextRow=el('div',{class:'fq-options fq-detail-controls'},wharf?[watchWork,liftWork,turnNote,widen]:[turnNote,widen]);
       const flatBox=el('div',{class:'fq-options fq-access'});
       const talkPanel=el('div',{class:'fq-talk-panel'},yard?[people,catTalk]:[people]);
       const places=panel('explore','Places and views',more,travel);
-      const viewOptions=el('div',{class:'fq-options'},[lens,selfView,stillHarbour]);
+      const viewOptions=el('div',{class:'fq-options'},[lens,selfView,...(wharf||meeting?[stillHarbour]:[]),...(q.setting==='fishing'?[measureCatch]:[])]);
       const options=panel('settings','Settings',settings,
         el('div',{class:'fq-options'},[graphics,lightStudy]),viewOptions,modes);
       // The extra destinations and accessible equivalents are always available under More.
-      travel.replaceChildren(goLine,targets,pathsRow,talkPanel,...(yard?[yardLens,catLook]:[]),movesBox,explore);
+      travel.replaceChildren(goLine,targets,pathsRow,talkPanel,...(yard?[yardLens,catLook]:[]),...(q.setting==='fishing'?[watch]:[]),movesBox);
+      // Keep the original first-person interview and evidence choices available.
+      if(!short)talkPanel.prepend(talk);
       movesBox.append(home);
       modes.replaceChildren(flat);
       flat.classList.add('pq-text-toggle');
       walk.classList.add('fq-btn');
       setIcon(walk,'walk','Walk');
-      askLocal.classList.add('fq-verb-talk');
-      askLocal.dataset.v='talk';
-      if(yard)mainBar.insertBefore(askLocal,more);
-      watch.dataset.v='walk';
-      watch.onclick=()=>select('walk');
-      mainBar.prepend(walk,...(yard?[watch]:[]));
+      mainBar.prepend(walk);
       close.classList.add('fq-return','fq-btn');
       close.title=standalone?'Play Émile’s story':'Return to the story';
       close.setAttribute('aria-label',close.title);
@@ -15677,7 +15486,7 @@ function perspectiveQuest(id, standalone=false) {
       bar.replaceChildren(close,titlebar,tools);
       bar.after(options);
       dock.replaceChildren(mainBar,hintBox,objective,contextRow,greeting,places,flatBox);
-      if(meeting){
+      {
         objective.prepend(hintBox);
         // Clear on the next action, without changing what the tap lands on.
         loom.addEventListener('click',e=>{if(!help.contains(e.target))hintBox.hidden=true;},true);
@@ -15693,7 +15502,7 @@ function perspectiveQuest(id, standalone=false) {
       destinations.forEach((button,i)=>button.onclick=()=>pick(i));
       function sync(){
         if(pointer&&!walking)pointer.hidden=true;
-        const watching=!!player.inspect?.watch;
+        if(wharf)watch.hidden=!walking||yard||visiting&&place.secondary;
         turnNote.hidden=!player.inspect?.study;
         catTalk.hidden=catLook.hidden=!yard||visiting;
         if(player.inspect?.tabby){
@@ -15706,9 +15515,9 @@ function perspectiveQuest(id, standalone=false) {
           stage.dataset.verb=verb;
           const icon=verb==='use'?actionIcon:verb;
           const [x,y]={walk:[16,16],look:[16,16],hand:[6,5],use:[7,8],talk:[6,29]}[icon];
-          stage.style.setProperty('--yard-pointer','url("'+yardTools[icon]+'") '+x+' '+y+', pointer');
+          stage.style.setProperty('--yard-pointer','url("'+questTools[icon]+'") '+x+' '+y+', pointer');
           if(pointer){
-            pointer.hidden=true;pointer.src=yardTools[icon];
+            pointer.hidden=true;pointer.src=questTools[icon];
             hotX=x*36/32;hotY=y*36/32;
           }
         }
@@ -15716,13 +15525,7 @@ function perspectiveQuest(id, standalone=false) {
           b.hidden=!walking;
           b.setAttribute('aria-pressed',String(b.dataset.v===verb));
         }
-        talkMode.hidden=!walking||watching||people.hidden;
-        if(watching){
-          walkMode.hidden=true;
-          setIcon(watch,'walk','Walk the yard');
-          watch.removeAttribute('aria-pressed');
-        }
-        if(watching)setIcon(askLocal,'talk','Talk to Mémère');
+        talkMode.hidden=!walking||people.hidden;
         more.hidden=!walking;walk.hidden=walking||!world||textMode;
         help.hidden=false;
         settings.hidden=textMode;
@@ -15730,9 +15533,11 @@ function perspectiveQuest(id, standalone=false) {
         heading.textContent=visiting?'Nearby places':'Actions completed';
         flatBox.hidden=!textMode;
         if(textMode){
-          if(flat.parentNode!==flatBox)flatBox.append(flat,people,...(yard?[catTalk]:[]));
+        if(!short)talk.hidden=false;
+          if(flat.parentNode!==flatBox)flatBox.append(flat,...(short?[]:[talk]),people,...(yard?[catTalk]:[]));
         }else{
           if(flat.parentNode!==modes)modes.append(flat);
+          if(!short){talk.hidden=visiting;if(talk.parentNode!==talkPanel)talkPanel.prepend(talk);}
           if(people.parentNode!==talkPanel)talkPanel.append(people,...(yard?[catTalk]:[]));
         }
         // Keep a way back on touch screens, even with the map closed.
@@ -15800,11 +15605,9 @@ function perspectiveQuest(id, standalone=false) {
       show(null);
       return {sync,select,pick,inspect,act,ground,tip,cat,meetCat,touchDetail,get verb(){return verb;}};
     }
-
     // Stop gestures and paths on close. The story save and field book stay independent.
     cleanup=()=>{
       window.removeEventListener('blur',pauseWalk);document.removeEventListener('visibilitychange',pauseWalk);
-      if(info?.open)info.close();
       if(chat.open)chat.close();
       if(gauge?.open)gauge.close();
       clearTimeout(animalLabel);visibility?.disconnect();motionWatch.disconnect();
@@ -15831,16 +15634,16 @@ function perspectiveQuest(id, standalone=false) {
     if(q.setting==='fishing'){
       const again=el('button',{class:'gamebtn dory-replay',type:'button',text:'Back to the dory'});
       again.onclick=()=>{launch.click();launch.click();body.querySelector('.dory-canvas')?.focus();};
-      body.insertBefore(again,close);
+      body.append(again);
       if(readOnly)people.querySelector('button')?.focus();
       else if(!walking)loom.scrollIntoView({block:'center',behavior:'instant'});
     }
   }
   return section;
 }
-
 // Walking coordinates describe the character's centre, with room for shoulders.
 // Use the same walls for arrow-key movement, taps and optional guided walks.
+
 function pqRoutes({bounds:[l,r,t,b],blocks}){
   const open=(x,z)=>x>=l&&x<=r&&z>=t&&z<=b&&!blocks.some(([a,c,d,e])=>x>=a&&x<=c&&z>=d&&z<=e);
   function clear([x,z],[u,v]){
@@ -25041,7 +24844,7 @@ function pqWorld(canvas, scene, profile, side=null) {
           lo[j]=min(lo[j],vertices[k+j]);hi[j]=max(hi[j],vertices[k+j]);
         }
         if(count>begin)studyRanges[i]={start:begin/10,size:(count-begin)/10,
-          centre:hi.map((n,j)=>(n+lo[j])/2),radius:max(3,hypot(...sub(hi,lo))/2)};
+          lo,hi,centre:hi.map((n,j)=>(n+lo[j])/2),radius:max(3,hypot(...sub(hi,lo))/2)};
       });
     }
 
@@ -29174,7 +28977,33 @@ function pqWorld(canvas, scene, profile, side=null) {
       }
       return hit;
     }
-    return {objectView,ready,portraitView,sceneHit,weatherDelay:shower?(school?154:104):inside?(rain||flurry?350:820):school?720:514,wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
+    // Match the actual projected extent of small objects as the camera moves.
+    // The optional study mesh uses the same vertices and camera as the walk.
+    function propHit(x,y){
+      if(side)return -1;
+      const ray=right.map((k,i)=>k*(x-320)/focal+up[i]*(180-y)/focal-back[i]);
+      let best=-1,nearest=Infinity;
+      studyRanges.forEach(({lo,hi},index)=>{
+        if(!lo)return;
+        let near=0,far=nearest;
+        for(let j=0;j<3;j++){
+          const a=lo[j]-2-eye[j],b=hi[j]+2-eye[j];
+          if(abs(ray[j])<1e-7){if(a>0||b<0)return;continue;}
+          near=max(near,min(a/ray[j],b/ray[j]));
+          far=min(far,max(a/ray[j],b/ray[j]));
+        }
+        if(near<far){best=index;nearest=near;}
+      });
+      return best;
+    }
+    function onDetail(x,y,detail,target){
+      if(parish||parishRooms)return sceneHit(x,y,detail)===target;
+      if(detail.person)return x>=186&&x<=454&&y>26&&y<356;
+      if(propHit(x,y)===target)return true;
+      const [u,v]=project(detail.at);
+      return Math.abs(x-u)<110&&Math.abs(y-v)<108||Math.abs(x-320)<118&&Math.abs(y-180)<122;
+    }
+    return {objectView,ready,portraitView,onDetail,sceneHit:sceneObjects.length?sceneHit:propHit,weatherDelay:shower?(school?154:104):inside?(rain||flurry?350:820):school?720:514,wildlife:!!visitor,animal:visitor?.[0],turn(dir){angle=max(-.32,min(.32,angle+dir*.16));},groundPoint(x,y){
       const ray=viewRay(x,y);
       if(ray[1]>=-.02)return null;
       const step=(max(0,baseY)-eye[1])/ray[1];
