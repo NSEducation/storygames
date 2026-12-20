@@ -82,10 +82,11 @@ def visit(page, scene, touch, pictures):
     if scene == 'fishingWalk704':
         # The hall presents the clue and the Hand prompt in the toolbar.
         find('.fq-heading .fq-label').filter(has_text=clue).wait_for()
-        assert 'Hand' in find('.fq-line').inner_text()
+        assert 'hand' in find('.fq-line').inner_text().lower()
+        assert find('.pq-count').text_content() == start
     else:
         find('.pq-detail').wait_for()
-    assert find('.pq-detail').text_content().startswith(clue)
+        assert find('.pq-detail').text_content().startswith(clue)
     print('OK', scene, flush=True)
 
 

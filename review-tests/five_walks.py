@@ -168,11 +168,32 @@ EXERCISE = """async ({id,text})=>{
         check(visible(hint)&&!visible(get('.fq-line'))&&hint.textContent.includes('hand'),'inline hand hint');
         hit('.fq-hint');
         check(!visible(hint)&&visible(get('.fq-line')),'task did not return');
+        const origin=stage.dataset.x, empty=count();
+        hit('.fq-verb-walk');
+        press('1');
+        await until(()=>visible(get('.fq-widen')),'walk to tin');
+        check(stage.dataset.x!==origin&&get('.fq-line').textContent.includes('tin')&&count()===empty,
+          'walking should preview the tin without taking a clue');
+        hit('.fq-widen');
+        press('ArrowRight');
+        check(!visible(get('.fq-widen')),'tin reopened while leaving');
+        await until(()=>visible(get('.fq-widen')),'walk beside Alice without clicking her');
+        stage.dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowRight',bubbles:true}));
+        check(get('.fq-line').textContent.includes('Alice')&&!get('.fq-chat[open]')&&count()===empty,
+          'approach should show Alice without starting a chat');
+        hit('.fq-widen');
+        press('ArrowLeft');
+        await until(()=>visible(get('.fq-widen')),'walk back to tin');
+        stage.dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowLeft',bubbles:true}));
+        check(get('.fq-line').textContent.includes('tin')&&count()===empty,'tin did not reopen');
+        hit('.fq-widen');
+        const atTin=stage.dataset.x;
         hit('.fq-verb-use');
         check(stage.style.getPropertyValue('--yard-pointer').includes(use.src),'action cursor');
         hit('.fq-verb-look');
         press('3');
         const bench=get('.fq-line').textContent;
+        check(stage.dataset.x===atTin&&bench.includes('back row'),'eye moved Émile to the bench');
         hit('.fq-verb-talk');
         check(!get('.fq-chat[open]')&&visible(get('.fq-widen'))&&get('.fq-line').textContent===bench,
           'talk opened before selecting the fisherman');
