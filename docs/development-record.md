@@ -27,6 +27,8 @@ Each character has eleven optional quests across their story branches. Most have
 
 ### Parish hall controls across the games
 
+- [World War One · 44 scenes · #148](https://github.com/NSEducation/storygames/pull/148)
+
 - [What the Box Remembers · 33 scenes · #147](https://github.com/NSEducation/storygames/pull/147)
 
 - [The Milling Table · 33 scenes · #146](https://github.com/NSEducation/storygames/pull/146)
