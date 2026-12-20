@@ -25,6 +25,14 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Parish hall controls across the games
+
+- [The Day the Soldiers Came · 44 scenes · #144](https://github.com/NSEducation/storygames/pull/144)
+
+The compass walks, the eye looks from a distance, the hand acts and the speech bubble starts a conversation after a target is selected. The bag holds destinations, people and movement options. Settings keeps the graphics, camera and text controls. Close-ups appear on arrival without counting a clue. Back to view dismisses them. Original interview questions, evidence and text mode are still available.
+
+The [controls checks](../review-tests/quest_controls.py) use a camera substitute to exercise each story quest and its text fallback. Opening, map, adventure and sample quest images were reviewed in Chromium at 390 and 1366 pixels. Classroom device and full artwork review remain open.
+
 [Review #143](https://github.com/NSEducation/storygames/pull/143) · [Close-up pictures](graphics-review.md#west-pubnico)
 
 Passage 704 now has a single Back to view button below the tin, poster and bench close-ups. The eye still opens the detailed inspection. Text view offers Compare clues. Checked all three views, walking, keyboard focus, touch, both rooms, text mode, the opening, map and Anne’s adventure at phone and Chromebook sizes. Testing on physical school devices remains open.

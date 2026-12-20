@@ -22,6 +22,12 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 | Walking | [Earlier shed view](review-pictures/pubnico/shed-118.png) | [Follow camera](review-pictures/pubnico/emile-follow-1366.png) |
 | Papa’s gift | [Earlier dory](review-pictures/pubnico/compass-1366-before.png) | [Compass](review-pictures/pubnico/compass-1366-after.png) · [Phone](review-pictures/pubnico/compass-390-after.png) |
 
+## Quest controls
+
+- [The Day the Soldiers Came · 44 scenes · #144](https://github.com/NSEducation/storygames/pull/144) · [Before](review-pictures/quest-controls/day-the-soldiers-came/before.webp) · [Phone](review-pictures/quest-controls/day-the-soldiers-came/phone.webp) · [Wide](review-pictures/quest-controls/day-the-soldiers-came/wide.webp) · [Close-up](review-pictures/quest-controls/day-the-soldiers-came/close.webp)
+
+The links compare the earlier phone layout with the new phone view, wide layout and an object close-up. These checks cover controls. Scene art has its own review.
+
 ## West Pubnico
 
 **December 20, 2026** · [Simpler close-ups, #143](https://github.com/NSEducation/storygames/pull/143) · [Before](review-pictures/pubnico/approach/eye.webp) · [Tin](review-pictures/pubnico/closeup/tin.webp) · [Poster](review-pictures/pubnico/closeup/poster.webp) · [Bench](review-pictures/pubnico/closeup/bench.webp) · [Phone](review-pictures/pubnico/closeup/phone.webp)
