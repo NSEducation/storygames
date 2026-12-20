@@ -27,6 +27,8 @@ Each character has eleven optional quests across their story branches. Most have
 
 ### Parish hall controls across the games
 
+- [The Milling Table · 33 scenes · #146](https://github.com/NSEducation/storygames/pull/146)
+
 - [The Words We Carry · 55 scenes · #145](https://github.com/NSEducation/storygames/pull/145)
 
 - [The Day the Soldiers Came · 44 scenes · #144](https://github.com/NSEducation/storygames/pull/144)
