@@ -7036,8 +7036,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-bench-1';
-const VERSION_LABEL = 'December 20, 2026 · Conversations at the parish hall';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-bench-2';
+const VERSION_LABEL = 'December 20, 2026 · Hello, Émile!';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -13612,6 +13612,7 @@ function perspectiveQuest(id, standalone=false) {
     const greeting=el('p',{class:'readable fq-greeting',role:'status'});
     greeting.hidden=true;
     function greetingFor(person,again){
+      if(meeting)return 'Hello, '+speaker+'!';
       if(again)return 'You’re back. Shall we pick up where we left off?';
       const greetings=['I’m listening. What would you like to ask?','What’s on your mind?','Did you want to ask me something?','I have a moment. Go ahead.'];
       return greetings[(Number(id)+person.name.length+(person===side?1:0))%greetings.length];
@@ -14749,7 +14750,7 @@ function perspectiveQuest(id, standalone=false) {
         asked.hidden=said.hidden=again.hidden=true;
         asked.textContent=said.textContent='';
         prompt.hidden=questions.hidden=false;
-        prompt.textContent='What would you like to ask?';
+        prompt.textContent=meeting?greetingFor(person,false):'What would you like to ask?';
         choices.forEach((b,i)=>{
           b.textContent=topics[i][0];b.hidden=false;b.removeAttribute('data-follow');
         });
@@ -14781,7 +14782,8 @@ function perspectiveQuest(id, standalone=false) {
         const previous=topics[unfinished<0?topic:unfinished];
         if(classic){
           // Resume on the remaining choices without repeating the last exchange.
-          again.hidden=prompt.hidden=true;
+          again.hidden=true;prompt.hidden=!meeting;
+          if(meeting)prompt.textContent=greetingFor(person,true);
         }else if(previous){
           const first=unfinished>=0||lastStep===1;
           asked.textContent='Last time you asked “'+previous[first?0:2]+'”';

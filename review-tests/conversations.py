@@ -61,6 +61,8 @@ def conversations(page, args, scene, area, people, classic):
         activate(buttons.nth(i), args.touch)
         chat.wait_for()
         assert chat.locator('h3').text_content() == name, tag
+        if scene.endswith('-fishingWalk704'):
+            assert chat.locator('.fq-ask:visible').inner_text() == 'Hello, Émile!', tag
         assert chat.evaluate('d => d.scrollWidth <= d.clientWidth + 1'), tag
         if not args.text and 'stop' in person:
             position = page.locator('.pq-stage').evaluate('s => [+s.dataset.x, +s.dataset.z]')
@@ -101,6 +103,11 @@ def conversations(page, args, scene, area, people, classic):
         chat.wait_for(state='hidden')
         if scene.endswith('-fishingWalk704'):
             assert not page.locator('.fq-greeting').is_visible(), tag
+            if args.text:
+                activate(buttons.nth(i), args.touch)
+                assert chat.locator('.fq-ask:visible').inner_text() == 'Hello, Émile!', tag
+                activate(chat.locator('.fq-bye'), args.touch)
+                chat.wait_for(state='hidden')
 
 
 def visit(page, args, slug, setting):
