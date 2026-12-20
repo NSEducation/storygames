@@ -61,7 +61,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 2 | 8 estimated | Designed and tried a first-visit history note in Émile’s parish hall, with read-aloud and a link under Hint. | [#167](https://github.com/NSEducation/storygames/pull/167) |
 | 2026-12-20 | Codex (scheduled) | 1 | 0 | Rebuilt Émile’s wharf, parish hall listeners and four Halifax scenes. Fixed clipped labels and a touch issue with Papa’s choices. | [#168](https://github.com/NSEducation/storygames/pull/168) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Compared the original inventory row with the 3D walks and checked Émile’s story with and without the rope. | [#169](https://github.com/NSEducation/storygames/pull/169) |
-| 2026-12-20 | Codex | 1 | 4 estimated | Restored the illustrated inventory row, saved items, item cursors and puzzles using finds from earlier quests. | [#170](https://github.com/NSEducation/storygames/pull/170) |
+| 2026-12-20 | Codex | 1 | 4 estimated | Restored the illustrated inventory row, saved items, item cursors and puzzles using finds from earlier quests. | [#170](https://github.com/NSEducation/storygames/pull/170) [#171](https://github.com/NSEducation/storygames/pull/171) |
 
 ## Starting point
 
