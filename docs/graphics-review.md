@@ -24,6 +24,14 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Moving tools, #141](https://github.com/NSEducation/storygames/pull/141) · [Play the hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [Watch the eye and hand](review-pictures/pubnico/pointer/tools.mp4)
+
+| In the hall | What to check |
+|---|---|
+| [Earlier toolbar](review-pictures/pubnico/pointer/before.webp) and [purple hand](review-pictures/pubnico/pointer/bench.webp) | The selected tool waits for a click. The picture stays on the bench. |
+| [Eye](review-pictures/pubnico/pointer/eye.webp), [speech bubble](review-pictures/pubnico/pointer/talk.webp) and [tin](review-pictures/pubnico/pointer/tin.webp) | Move the mouse over the scene. The tool stays visible over a person or object. Clicking the background in the close-up leaves the conversation closed. |
+| [Phone](review-pictures/pubnico/pointer/phone.webp) | Tap the hand, then the tin. The highlight identifies the active tool without leaving a mouse pointer on a touchscreen. |
+
 **December 20, 2026** · [Talk from the bench, #140](https://github.com/NSEducation/storygames/pull/140) · [Play the hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704)
 
 | Try in passage 704 | What to check |

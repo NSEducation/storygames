@@ -160,12 +160,12 @@ EXERCISE = """async ({id,text})=>{
           button.getAttribute('aria-label')===button.title,verb+' icon label');
       }
       const use=get('.fq-verb-use img');
-      check(use.dataset.verb===(hall?'bolt':'use'),'wrong action icon');
+      check(use.dataset.verb===(hall?'hand':'use'),'wrong action icon');
       if(hall){
         check(!get('.fq-advice,.fq-dismiss'),'extra hint bar');
         for(let i=0;i<3;i++)press('h');
         const hint=get('.fq-goal .fq-task-hint');
-        check(visible(hint)&&!visible(get('.fq-line'))&&hint.textContent.includes('bolt'),'inline bolt hint');
+        check(visible(hint)&&!visible(get('.fq-line'))&&hint.textContent.includes('hand'),'inline hand hint');
         hit('.fq-hint');
         check(!visible(hint)&&visible(get('.fq-line')),'task did not return');
         hit('.fq-verb-use');
@@ -174,6 +174,9 @@ EXERCISE = """async ({id,text})=>{
         press('3');
         const bench=get('.fq-line').textContent;
         hit('.fq-verb-talk');
+        check(!get('.fq-chat[open]')&&visible(get('.fq-widen'))&&get('.fq-line').textContent===bench,
+          'talk opened before selecting the fisherman');
+        press('Enter');
         check(get('.fq-chat[open] h3')?.textContent==='The fisherman','bench conversation');
         hit('.fq-bye');
         check(visible(get('.fq-widen')) && get('.fq-line').textContent===bench &&
@@ -219,13 +222,15 @@ EXERCISE = """async ({id,text})=>{
   for(const i of [first,other,last]){
     if(hall&&!text){
       // The hall shows a single line under the scene. Look previews a clue,
-      // The bolt acts on it, and the wrong target must leave the item selected.
+      // The hand acts on it, and the wrong target must leave the item selected.
       const previous=count();
       hit('.fq-verb-look');
       press(String(i+1));
       await until(()=>visible(get('.fq-widen')) && get('.fq-line').textContent.includes(task.targets[i].action),'look '+i);
       check(count()===previous && clearView(),'look changed progress or exposed a marker');
       hit('.fq-verb-use');
+      check(count()===previous&&visible(get('.fq-widen')),'selecting the hand changed the clue');
+      press('Enter');
       check(get('.pq-detail').textContent.startsWith(q.clues[i][0]),'clue '+i);
       check(visible(get('.fq-line')) && get('.fq-line').textContent===task.targets[i].result,'task response '+i);
       if(i===other)check(visible(get('.fq-item'))&&!get('.fq-item').disabled &&

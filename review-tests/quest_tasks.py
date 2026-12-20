@@ -45,7 +45,7 @@ def exercise(p, passage, task, touch, pictures):
             locate('.pq-stage').press(str(i+1))
         if hall:
             p.wait_for_function("""i=>{
-              const el=document.querySelector('.fq-heading');
+              const el=document.querySelector('.fq-heading:not(.fq-task-hint)');
               return el.offsetWidth && (el.textContent.includes(storyActivity(String(current)).clues[i][0])
                 || document.querySelector('.fq-finish').offsetWidth);
             }""", arg=i)
@@ -98,6 +98,20 @@ def exercise(p, passage, task, touch, pictures):
         visit(first)
         assert locate('.fq-progress').text_content() == '0/3'
         hit('.fq-verb-use')
+        assert locate('.fq-progress').text_content() == '0/3'
+        picture = locate('.pq-world')
+        if touch:
+            picture.tap()
+            assert not locate('.fq-pointer').is_visible()
+        else:
+            pointer = locate('.fq-pointer')
+            for x in (90, 260):
+                picture.hover(position={'x': x, 'y': 130})
+                assert pointer.is_visible()
+                assert pointer.get_attribute('src') == locate('.fq-verb-use img').get_attribute('src')
+                assert abs(pointer.bounding_box()['x'] + 7 * 36 / 32 - picture.bounding_box()['x'] - x) < 2
+            assert locate('.fq-progress').text_content() == '0/3'
+            locate('.pq-stage').press('Enter')
         assert locate('.fq-progress').text_content() == '1/3'
         assert 'last coins' in locate('.fq-line').inner_text()
         hit('.fq-item')
