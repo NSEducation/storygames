@@ -24,6 +24,23 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Émile at the meeting and back in the dory, #135](https://github.com/NSEducation/storygames/pull/135) · [Start his story](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#character=emile) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#character=emile)
+
+| Story picture | Earlier | Updated | Phone |
+|---|---|---|---|
+| West Pubnico parish hall, 704 | [Hall](review-pictures/pubnico/halls/704-before.webp) | [Alice by the door](review-pictures/pubnico/halls/704-after.webp) | [Story](review-pictures/pubnico/halls/704-phone.webp) · [Tin box](review-pictures/pubnico/halls/box.jpg) |
+| College debate, 773 and 892 | [Hall](review-pictures/pubnico/halls/773-before.webp) | [Émile speaking](review-pictures/pubnico/halls/773-after.webp) | [Story](review-pictures/pubnico/halls/773-phone.webp) · [Document branch](review-pictures/pubnico/halls/copied-page.jpg) |
+| Fishing through the war, 771 | [Dory](review-pictures/pubnico/halls/771-before.webp) | [Hauling the trap](review-pictures/pubnico/halls/771-after.webp) | [Story](review-pictures/pubnico/halls/771-phone.webp) · [Catch](review-pictures/pubnico/halls/lobster.jpg) |
+| Ice Cream in March, 800 | [Dory](review-pictures/pubnico/halls/800-before.webp) | [First morning home](review-pictures/pubnico/halls/800-after.webp) | [Story](review-pictures/pubnico/halls/800-phone.webp) · [Oar](review-pictures/pubnico/halls/oar.jpg) |
+| Émile’s portrait | [Earlier enlargement](review-pictures/pubnico/halls/portrait-before.webp) | [Original painting at its own size](review-pictures/pubnico/halls/portrait-after.webp) | [Four new portraits](review-pictures/pubnico/halls/portraits.webp) · [My Journey](review-pictures/pubnico/halls/journey.webp) |
+| Talking to Odile in 703 | [Hidden behind Émile](review-pictures/pubnico/halls/kitchen-before.jpg) | [Both in view](review-pictures/pubnico/halls/kitchen-after.jpg) | [Enter the yard](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school&view=yard#quest=703) |
+
+Choose **Go to the meeting at the parish hall tonight**. In **Look closer**, select Alice’s tin box. After **Don’t sign**, try fishing with Papa or join the college debate. Passage 892 opens from 772 if the 1755 document has been read. For the return in 800 choose the lobster boat in 739.
+
+Checked [#134](https://github.com/NSEducation/storygames/pull/134) on the live site, including the yard, kitchen, shed, all three speakers, questions, follow-ups, task completion, motion, return and text fallback. Both player and speaker now stay visible in the kitchen. Compared the new stills and portraits with Lantern Reach, the 701 walk and the illustrated and playable close-ups of Émile. The existing painting is his reference at the start. Check the change of clothes on each branch and the later ages with community readers.
+
+The first phone test showed the correct explanation while the selected box scrolled away. The list now scrolls separately. Reviewed all 48 enlarged details in the five passages at 390 × 844 and 1366 × 768, including the 29 previous labels. Checked lamp light and reflections with motion on, off and reduced. Rechecked the opening pictures, map, Anne’s adventure, High and School controls, keyboard, touch, saves and story return. The [reading checks](../review-tests/pubnico_reading.py) exercise the enlarged pictures and portrait choices. A physical school Chromebook and local historical review are still needed.
+
 **December 20, 2026** · [Explore without markers in 703, #134](https://github.com/NSEducation/storygames/pull/134) · [Play the yard](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=yard#quest=703)
 
 | View | Earlier | Updated |
@@ -125,7 +142,8 @@ The first comparison sheets show [all 19 story openings](review-pictures/story-f
 
 ## Next views
 
-1. Recheck the published kitchen, shed and wharf cat from #133. Compare Émile’s separate story portrait with his playable face, then review the hall in 704 and the dory in 771 and 800. Continue checking each individual clue and sight against the inventory.
+1. Recheck the published pictures from #135 and Odile’s kitchen conversation. Rebuild the playable 704 parish hall. Its [current invitation and gallery view](plates/fishingWalk704.webp) shows a nearly empty room. Match the new meeting, people, stage, flag and lighting. Check Alice’s tin, poster and bench, the entryway, kitchen, Basile, interviews and all side routes. Refresh both copies of the still. Keep the marker-free control trial confined to 703.
+   Continue with the West Pubnico adventure wharf, Émile’s remaining pictures and the civilian Halifax scene in 776, which still shares the uniformed figure in 754. Check the service and homecoming clothes against the playable figures, especially in 739. Review the ward, woods and Vimy scenes against their new portraits. Apply the phone enlargement checks in the other games as their turns come.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 

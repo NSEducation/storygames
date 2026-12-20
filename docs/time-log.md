@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 39 | 539–739 |
+| Prompts or tasks | 500–700 | 40 | 540–740 |
 | Hands-on time | 30–50 hours | 152 minutes | 32 h 32 min to 52 h 32 min |
 | Active days | 29 | 1 new date | 30 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 54 min to 53 h 10 min**. December 19 already counts as an active day. The December 20 scheduled task adds one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 54 min to 53 h 10 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -39,6 +39,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 1 | 4 estimated | Shared the main Story Games address. | — |
 | 2026-12-20 | Codex | 1 | 4 estimated | Checked which quests use the original adventure controls. | — |
 | 2026-12-20 | Codex | 2 | 8 estimated | Removed floating markers and simplified conversations in Émile’s yard and both rooms in 703. | [#134](https://github.com/NSEducation/storygames/pull/134) |
+| 2026-12-20 | Codex (scheduled) | 1 | 0 | Rebuilt Émile’s hall and fishing pictures, checked 108 portrait uses and kept Odile visible in the kitchen. | [#135](https://github.com/NSEducation/storygames/pull/135) |
 
 ## Starting point
 
