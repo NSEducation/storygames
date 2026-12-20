@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 61 | 561–761 |
-| Hands-on time | 30–50 hours | 232 minutes | 33 h 52 min to 53 h 52 min |
+| Prompts or tasks | 500–700 | 62 | 562–762 |
+| Hands-on time | 30–50 hours | 236 minutes | 33 h 56 min to 53 h 56 min |
 | Active days | 29 | 1 new date | 30 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **32 h 54 min to 54 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **32 h 57 min to 54 h 55 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -53,6 +53,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 5 | 20 estimated | Compared character expressions and poses, prepared a reusable prompt and made two private painting studies. Story pages unchanged. | [#150](https://github.com/NSEducation/storygames/pull/150) |
 | 2026-12-20 | Codex | 5 | 20 estimated | Reviewed The Milling Table’s 117 passage illustrations and improved the characters while keeping the interactive scenes. | [#151](https://github.com/NSEducation/storygames/pull/151) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Refined necks, shoulders, faces and clothing across the three stories in The Milling Table and checked the moving figures. | [#152](https://github.com/NSEducation/storygames/pull/152) |
+| 2026-12-20 | Codex | 1 | 4 estimated | Refined story faces, expressions and gaze, added blinking and checked the existing animations. | [#153](https://github.com/NSEducation/storygames/pull/153) |
 
 ## Starting point
 
