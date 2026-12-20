@@ -61,6 +61,15 @@ def conversations(page, args, scene, area, people, classic):
         activate(buttons.nth(i), args.touch)
         chat.wait_for()
         assert chat.locator('h3').text_content() == name, tag
+        hall = scene.endswith('-fishingWalk704') and not args.preview
+        assert chat.evaluate("d => d.classList.contains('hall-talk')") == hall, tag
+        if hall and not args.text:
+            assert chat.evaluate('''d => {
+                const pic = d.querySelector('.fq-portrait').getBoundingClientRect();
+                const bubble = d.querySelector('.fq-exchange').getBoundingClientRect();
+                return pic.width > 0 && pic.right < bubble.left && pic.bottom > bubble.top &&
+                       pic.top < bubble.bottom && d.getBoundingClientRect().top >= 0;
+            }'''), tag
         if scene.endswith('-fishingWalk704'):
             assert chat.locator('.fq-ask:visible').inner_text() == 'Hello, Émile!', tag
         assert chat.evaluate('d => d.scrollWidth <= d.clientWidth + 1'), tag
@@ -88,6 +97,8 @@ def conversations(page, args, scene, area, people, classic):
                     advance = chat.locator('.fq-continue')
                     assert advance.evaluate('el => document.activeElement === el'), tag
                     activate(advance, args.touch)
+                    if hall:
+                        assert chat.locator('.fq-ask:visible').text_content() == expected, tag
                 else:
                     assert answer.evaluate('el => document.activeElement === el'), tag
             assert not choices.filter(has_text=follow).count(), tag

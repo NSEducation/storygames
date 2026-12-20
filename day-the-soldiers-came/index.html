@@ -1030,7 +1030,7 @@ body:has(.journey[open]){overflow:hidden}
 }
 #sheet .fq-classic .fq-chat::backdrop{background:#0c202943}
 /* Keep the speaker's face in sight when talking from a close-up. */
-#sheet .fq-classic dialog.fq-chat[open]:has(.fq-portrait:not([hidden])){inset:auto 0 12px}
+#sheet .fq-classic dialog.fq-chat[open]:not(.hall-talk):has(.fq-portrait:not([hidden])){inset:auto 0 12px}
 #sheet .fq-classic:has(.fq-chat[open]) .fq-greeting{visibility:hidden}
 #sheet .fq-classic .fq-chat .fq-portrait{grid-area:1/1;width:clamp(50px,14vw,64px);aspect-ratio:1;object-fit:cover;border:1px solid #846d4a;border-radius:6px}
 #sheet .fq-classic .fq-chat .fq-chat-head{grid-area:1/2}
@@ -1096,6 +1096,78 @@ body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest .sg-brief,
 #sheet .fq-classic .fq-goal .fq-item{background:var(--sea,#203851)}
 #sheet .fq-classic .fq-goal .fq-line{overflow-wrap:anywhere}
 #sheet .fq-classic .fq-bar button.fq-return{white-space:nowrap;flex:none;overflow-wrap:normal;width:auto}
+/* Passage 704. A single portrait and speech balloon share the scene. */
+#sheet .fq-classic dialog.hall-talk[open]{
+  position:fixed;inset:0;margin:0;width:100%;height:100%;max-height:none;
+  grid-template-columns:44px 44px minmax(0,calc(34em - 108px));
+  align-content:safe center;justify-content:center;align-items:center;
+  gap:16px 10px;padding:20px clamp(16px,4vw,48px);
+  padding-block:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom));
+  border:0;border-radius:0;box-shadow:none;isolation:isolate;
+  background:transparent;color:#fff7e2;line-height:1.35
+}
+#sheet .fq-classic .hall-talk::backdrop{background:#142127}
+.hall-backdrop,.hall-backdrop::after{position:fixed;inset:0;pointer-events:none}
+.hall-backdrop{z-index:-1;overflow:hidden;background:#13252a}
+.hall-backdrop img,.hall-backdrop canvas{display:block;width:100%;height:100%;object-fit:cover;filter:blur(2px);transform:scale(1.02)}
+.hall-backdrop::after{content:"";background:linear-gradient(180deg,#0a131c33,#09131c29 30%,#041c26b8 70%,#061621e8)}
+#sheet .fq-classic .hall-talk .hall-speaker{
+  grid-area:1/1/2/-1;display:grid;grid-template-columns:32% minmax(0,1fr);gap:25px;align-items:center
+}
+#sheet .fq-classic .hall-talk .hall-speaker:has(.fq-portrait[hidden]){grid-template-columns:minmax(0,1fr)}
+#sheet .fq-classic .hall-talk .fq-portrait{
+  display:block;grid-area:auto;align-self:center;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 32%;
+  border-radius:12px;border:2px solid #ffe4a5;box-shadow:0 0 0 3px #17252a,0 8px 22px #0c0c0c75
+}
+#sheet .fq-classic .hall-talk .fq-exchange{
+  position:relative;grid-area:auto;margin:0;min-width:0;
+  border:0;background:#fff6df;color:#132f36;padding:.9em 1.1em;border-radius:19px;
+  filter:drop-shadow(0 3px 0 #c6a474) drop-shadow(0 5px 9px #0a151d50)
+}
+#sheet .fq-classic .hall-talk .fq-portrait:not([hidden])+.fq-exchange::before{
+  content:"";position:absolute;right:calc(100% - 2px);top:calc(50% - 15px);
+  width:18px;height:22px;background:#fff6df;clip-path:polygon(100% 0,0 65%,100% 100%)
+}
+#sheet .fq-classic .hall-talk .fq-chat-head h3{font-size:1.3em;color:#844520;margin:0 0 .35em;outline:0}
+#sheet .fq-classic .hall-talk .fq-ask{margin:0}
+#sheet .fq-classic .hall-talk .fq-continue{min-height:44px}
+#sheet .fq-classic .hall-talk .fq-next-line{font-weight:bold;font-size:.92em;color:#10545b}
+#sheet .fq-classic .hall-talk .fq-questions{
+  grid-area:2/1/3/-1;gap:0;border-radius:12px;background:#09252ee6;
+  box-shadow:0 5px 20px #07161e33
+}
+#sheet .fq-classic .hall-talk .fq-questions button{
+  display:flex;align-items:center;gap:.8em;text-align:left;min-height:52px;
+  padding:.78em .95em;color:#fffae9;background:transparent;border:none;border-radius:0
+}
+#sheet .fq-classic .hall-talk .fq-questions button:not([hidden])~button{border-top:1px solid #e4d6b142}
+#sheet .fq-classic .hall-talk .fq-questions button:not(.fq-recall)::before{
+  content:"";width:8px;height:8px;flex:none;border:solid #ffd58a;border-width:2px 2px 0 0;transform:rotate(45deg)
+}
+#sheet .fq-classic .hall-talk .fq-questions button.fq-recall{display:block}
+#sheet .fq-classic .hall-talk .fq-questions button:hover{background:#175259;color:white;border-radius:10px}
+#sheet .fq-classic .hall-talk .fq-chat-actions{grid-area:3/3;display:flex;justify-content:flex-end;gap:8px}
+#sheet .fq-classic .hall-talk .fq-chat-actions button,
+#sheet .fq-classic .hall-talk .ra-box,#sheet .fq-classic .pq-body .hall-talk > .sg-suggest{
+  color:#fff8e5;background:#0d262edb;border-radius:24px;border:1px solid #efdeb880;
+  min-height:44px;flex:0 1 auto;line-height:1.2;margin:0
+}
+#sheet .fq-classic .hall-talk .ra-box{grid-area:3/1}
+#sheet .fq-classic .pq-body .hall-talk > .sg-suggest{grid-area:3/2}
+#sheet .fq-classic .hall-talk button:focus-visible{outline-color:#ffe293;outline-offset:2px}
+#sheet .fq-classic .hall-talk .fq-continue:focus-visible{outline:2px solid #805636;outline-offset:4px;border-radius:4px}
+#sheet .fq-classic .hall-talk .fq-chat-actions button:hover,
+#sheet .fq-classic .hall-talk .ra-box:hover,#sheet .fq-classic .pq-body .hall-talk > .sg-suggest:hover{background:#225863}
+@media(max-width:560px){
+  #sheet .fq-classic .hall-talk .fq-exchange{padding:.8em}
+  #sheet .fq-classic .hall-talk .hall-speaker{gap:21px}
+}
+@media(max-height:490px){
+  #sheet .fq-classic dialog.hall-talk[open]{row-gap:10px;padding-block:12px}
+  #sheet .fq-classic .hall-talk .hall-speaker{grid-template-columns:min(22%,108px) minmax(0,1fr)}
+  #sheet .fq-classic .hall-talk .fq-questions button{min-height:44px;padding:.5em .85em}
+}
+
 #sheet .fq-classic .fq-talk-panel:empty{display:none}
 #sheet .fq-classic .fq-talk-panel .pq-talk{margin:0}
 </style>
@@ -7784,8 +7856,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-quest-hints-1';
-const VERSION_LABEL = 'December 20, 2026 · Close-ups in the scene and guidance under Hint';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-speech-1';
+const VERSION_LABEL = 'December 20, 2026 · Conversations in the parish hall';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -15259,7 +15331,24 @@ function perspectiveQuest(id, standalone=false) {
         return true;
       }finally{paint();}
     }
-    const chat=el('dialog',{class:'fq-chat'});
+    const chat=el('dialog',{class:meeting?'fq-chat hall-talk':'fq-chat'});
+    // The hall already has a wide illustration. Keep the live view and
+    // walking position intact under the dialogue, including on return.
+    function hallBackground(){
+      const backdrop=el('div',{class:'hall-backdrop','aria-hidden':'true'});
+      if(!visiting)backdrop.append(el('img',{src:stillviews[q.setting],alt:''}));
+      else if(world&&walking&&!textMode){
+        // A side room needs its own view. Sample it once while the walk is paused.
+        const room=el('canvas',{width:800,height:450});
+        const ctx=room.getContext('2d');
+        if(ctx)try{
+          world.paint(0,0,{...player,inspect:null,moving:false,ambientMoving:false});
+          ctx.drawImage(canvas,0,0,room.width,room.height);
+          backdrop.append(room);
+        }finally{paint();}
+      }
+      return backdrop;
+    }
     function startConversation(person,inSide=visiting){
       if(chat.open)return;
       if(window.__ra?.RA.state==='reading')stopSpeaking();
@@ -15289,6 +15378,11 @@ function perspectiveQuest(id, standalone=false) {
       const next=el('button',{class:'fq-continue',type:'button',onclick:()=>{
         hush();
         next.hidden=said.hidden=true;
+        if(meeting){
+          // Leave the last reply in the balloon while offering follow-ups.
+          prompt.textContent=said.textContent;
+          prompt.hidden=false;
+        }
         const remaining=choices.find(b=>!b.hidden);
         questions.hidden=!remaining;
         actions.hidden=false;
@@ -15318,7 +15412,9 @@ function perspectiveQuest(id, standalone=false) {
             choice.textContent=follow;
             choice.setAttribute('data-follow','');
           }
-          questions.hidden=prompt.hidden=actions.hidden=true;
+          questions.hidden=prompt.hidden=true;
+          actions.hidden=!meeting;
+          if(meeting)again.hidden=true;
           next.hidden=false;
           chat.scrollTop=0;
           next.focus({preventScroll:true});
@@ -15339,7 +15435,11 @@ function perspectiveQuest(id, standalone=false) {
       }
       questions.append(...choices);
       next.hidden=true;
-      chat.replaceChildren(portrait,heading,read,el('div',{class:'fq-exchange'},[prompt,questions,next]),actions);
+      if(meeting){
+        const speech=el('div',{class:'fq-exchange'},[heading,prompt,next]);
+        chat.replaceChildren(hallBackground(),el('div',{class:'hall-speaker'},[portrait,speech]),
+          questions,read,actions);
+      }else chat.replaceChildren(portrait,heading,read,el('div',{class:'fq-exchange'},[prompt,questions,next]),actions);
       restart();
       if(prior.length){
         // Let a student resume an unfinished exchange, with the previous
@@ -15362,6 +15462,7 @@ function perspectiveQuest(id, standalone=false) {
       }else prompt.textContent=isCat?'“Ah, Émile! Back from fishing? I’ll take my usual.”':greetingFor();
       chat.onclose=()=>{
         hush();
+        if(meeting&&!chat.open)chat.querySelector('.hall-backdrop')?.remove();
         if(roaming&&walking&&stage.isConnected){
           stage.focus({preventScroll:true});
           refreshCrossing();
