@@ -27,6 +27,8 @@ Each character has eleven optional quests across their story branches. Most have
 
 ### Parish hall controls across the games
 
+- [The Words We Carry · 55 scenes · #145](https://github.com/NSEducation/storygames/pull/145)
+
 - [The Day the Soldiers Came · 44 scenes · #144](https://github.com/NSEducation/storygames/pull/144)
 
 The compass walks, the eye looks from a distance, the hand acts and the speech bubble starts a conversation after a target is selected. The bag holds destinations, people and movement options. Settings keeps the graphics, camera and text controls. Close-ups appear on arrival without counting a clue. Back to view dismisses them. Original interview questions, evidence and text mode are still available.

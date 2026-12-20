@@ -24,6 +24,8 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## Quest controls
 
+- [The Words We Carry · 55 scenes · #145](https://github.com/NSEducation/storygames/pull/145) · [Before](review-pictures/quest-controls/words-we-carry/before.webp) · [Phone](review-pictures/quest-controls/words-we-carry/phone.webp) · [Wide](review-pictures/quest-controls/words-we-carry/wide.webp) · [Close-up](review-pictures/quest-controls/words-we-carry/close.webp)
+
 - [The Day the Soldiers Came · 44 scenes · #144](https://github.com/NSEducation/storygames/pull/144) · [Before](review-pictures/quest-controls/day-the-soldiers-came/before.webp) · [Phone](review-pictures/quest-controls/day-the-soldiers-came/phone.webp) · [Wide](review-pictures/quest-controls/day-the-soldiers-came/wide.webp) · [Close-up](review-pictures/quest-controls/day-the-soldiers-came/close.webp)
 
 The links compare the earlier phone layout with the new phone view, wide layout and an object close-up. These checks cover controls. Scene art has its own review.
