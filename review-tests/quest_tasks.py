@@ -109,7 +109,7 @@ def exercise(p, passage, task, touch, pictures):
                 picture.hover(position={'x': x, 'y': 130})
                 assert pointer.is_visible()
                 assert pointer.get_attribute('src') == locate('.fq-verb-use img').get_attribute('src')
-                assert abs(pointer.bounding_box()['x'] + 7 * 36 / 32 - picture.bounding_box()['x'] - x) < 2
+                assert abs(pointer.bounding_box()['x'] + 6 * 36 / 32 - picture.bounding_box()['x'] - x) < 2
             assert locate('.fq-progress').text_content() == '0/3'
             locate('.pq-stage').press('Enter')
         assert locate('.fq-progress').text_content() == '1/3'
