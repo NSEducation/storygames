@@ -7039,8 +7039,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-approach-1';
-const VERSION_LABEL = 'December 20, 2026 · Walk up for a closer look';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-closeup-1';
+const VERSION_LABEL = 'December 20, 2026 · Simpler parish hall close-ups';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -14420,7 +14420,8 @@ function perspectiveQuest(id, standalone=false) {
     study.addEventListener('close',()=>{
       if(study.open)return;
       study.replaceChildren();
-      if(handle.isConnected)handle.focus({preventScroll:true});
+      if(meeting&&walking)stage.focus({preventScroll:true});
+      else if(handle.isConnected)handle.focus({preventScroll:true});
       refreshCrossing();
     });
     function openStudy(){
@@ -15087,8 +15088,8 @@ function perspectiveQuest(id, standalone=false) {
       action.hidden=selectedStop<0;
       zoom.hidden=!walking||selectedStop<0;
       const code=WALK_LANDSCAPES[q.setting]?.props?.[shown];
-      handle.hidden=shown<0;
-      handle.textContent=code?({letter:'Open letter',map:'Unfold map',book:'Open book',ledger:'Read ledger',
+      handle.hidden=shown<0||meeting&&walking;
+      handle.textContent=code&&!meeting?({letter:'Open letter',map:'Unfold map',book:'Open book',ledger:'Read ledger',
         photo:'Examine photograph',paper:'Unfold paper'}[code]||'Study object'):'Compare clues';
       zoom.textContent=player.inspect?'Back to view':'Look closer';
       outcome.hidden=selectedStop<0||meeting&&walking;
@@ -15695,12 +15696,6 @@ function perspectiveQuest(id, standalone=false) {
         const watching=!!player.inspect?.watch;
         turnNote.hidden=!player.inspect?.study;
         catTalk.hidden=catLook.hidden=!yard||visiting;
-        if(meeting){
-          if(walking){
-            if(handle.parentNode!==contextRow)contextRow.insertBefore(handle,widen);
-            handle.hidden=!task.targets.includes(player.inspect);
-          }else if(handle.parentNode!==actionRow)actionRow.append(handle);
-        }
         if(player.inspect?.tabby){
           objectiveLabel.textContent=cat.name;
           goalLine.textContent=player.inspect.pet?'Prrrrr. “A little to the left, Émile. You’ve nearly got it.”':

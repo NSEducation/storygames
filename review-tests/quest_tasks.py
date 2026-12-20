@@ -284,7 +284,7 @@ def detail_views(browser, origin, books):
                 pin.click();
               }
               await frames();
-              if(hall ? !get('.fq-handle').offsetWidth || !get('.fq-heading').textContent.includes(t.name)
+              if(hall ? get('.fq-handle').offsetWidth || !get('.fq-heading').textContent.includes(t.name)
                       : !get('.fq-zoom').offsetWidth || !get('.pq-detail').textContent.startsWith(q.clues[i][0]))
                 throw Error('Arrival '+tag);
               if(t.view){
