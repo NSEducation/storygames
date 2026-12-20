@@ -1061,6 +1061,19 @@ dialog.history-atlas {
 </style>
 <style id="artfx">
   /* extra picture movement (clouds, water shimmer, flags, lantern swing, sparks, oars, chimney smoke) */
+  /* Move the rim and the opening together. The iris stays round and
+     stationary behind the lid. With motion off the eyes keep their gaze. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (d: path("M0 0L1 1")) {
+      html:not(.still) .art .story-lid {
+        animation: story-blink var(--interval) ease-in-out var(--offset) infinite;
+      }
+      @keyframes story-blink {
+        0%, 45%, 48.7%, 100% { d: var(--raised); }
+        46.45%, 46.8% { d: var(--lowered); }
+      }
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .art .anim-cloud { animation: a-cloud 70s linear infinite alternate; }
     @keyframes a-cloud { from { transform: translateX(-34px); } to { transform: translateX(48px); } }
@@ -2907,6 +2920,32 @@ const ART = (() => {
     const aliases8={kirstyOld:'kirsty',kirstyGrown:'kirsty',youngMary:'mary',kateOld:'kate',angusBoy:'angus',angusOld:'angus',maryCivil:'mary',
       chick8:'chickadee',chick14:'chickadee',chickAdult:'chickadee',chickOld:'chickadee',frankCoat:'frank',frankBlues:'frank',frankCiv:'frank',pictou:'frank',theresa60:'theresa',grandpa:'isaac'};
     // Seat the crown behind the temples and keep the brim above the brows.
+    // Both brims cast a crescent over the temple. The helmet strap goes
+    // beside the ear and follows the jaw, keeping the eyes unobstructed.
+    function serviceHat(cx,cy,r,c,peak,brass){
+      const under=sh(c,.52), light=mix(c,'#fff1cc',.29), rim=mix(c,'#dfd9b2',.53);
+      const [def,dye]=fabric([[0,under],[.28,sh(c,.81)],[.58,c],[.85,light],[1,sh(c,.86)]]);
+      const line=(d,v,w)=>'<path d="'+d+'" fill="none" stroke="'+v+'" stroke-width="'+w+'"/>';
+      const cap=peak ?
+        P('M-108 -85Q-140 -128 -83 -133Q17 -164 104 -126Q122 -117 103 -89L94 -55L-93 -38Z',dye)+
+        P('M-105 -84Q-39 -115 104 -92L97 -51Q16 -66 -95 -40Z',sh(c,.79))+
+        P('M-92 -53Q-27 -74 97 -71L99 -51Q-29 -62 -93 -40Z',under)+
+        P('M7 -53Q64 -59 96 -54Q120 -50 149 -32Q104 -24 37 -39Z',peak)+
+        line('M-96 -52Q-16 -80 96 -70M17 -49Q72 -56 105 -49',light,2.3)+
+        line('M-107 -88Q-28 -117 97 -99 M-92 -125Q-42 -142 4 -140',light,2.1)+
+        line('M-90 -45Q-13 -61 13 -57M44 -38Q116 -25 141 -33',sh(peak,.65),3)+
+        C(48,-86,10,under)+C(48,-87,8,brass)+C(51,-90,3,rim)+C(-52,-58,4,brass) :
+        P('M-54 -66Q-27 27 -4 60L38 85Q50 90 65 84Q47 99 32 92L-11 67Q-33 36 -65 -63Z',under)+
+        line('M-55 -53Q-35 16 -21 34L-6 63L24 81',light,2.4)+
+        P('M-27 16L-15 13L-10 25L-23 29Z',rim)+P('M-24 17L-17 15L-13 24L-21 26Z',under)+
+        P('M-153 -48Q-159 -68 -115 -77Q11 -102 145 -69Q178 -60 144 -48Q48 -63 -58 -41Q-113 -25 -153 -48Z',under)+
+        P('M-103 -67C-97 -165 85 -172 103 -72Q45 -93 -103 -67Z',dye)+
+        P('M-152 -49Q-135 -63 -101 -76Q2 -100 105 -76L156 -55Q18 -77 -119 -42Z',dye)+
+        line('M-145 -46Q12 -77 151 -54',rim,2.4)+
+        line('M-94 -79Q-5 -95 95 -78',under,2.2)+
+        P('M-66 -112Q-22 -145 26 -132Q-22 -137 -66 -112Z M59 -116L79 -94L75 -104Z',light);
+      return piece8(cy-r*1.36,cy-r*.37,def+'<g transform="translate('+cx+' '+cy+') scale('+r*.01+')">'+cap+'</g>');
+    }
     function clothCap8(cx,cy,r,c){
       const a=sh(c,.7),b=sh(c,1.32);
       return piece8(cy-r*1.15,cy-r*.29,
@@ -2921,6 +2960,14 @@ const ART = (() => {
     // clothes keeps the same underlying chin, eye spacing and nose.
     // Jaw, length, brow thickness, eye width, bridge, nostrils, mouth.
     const features8={
+      sam:[10,2,6,1,1,14,27], hannah:[3,1,4,.96,2,13,25], ruth:[4,-2,4,1,0,13,26],
+      isaac:[7,3,5,.95,3,15,28], mercy:[3,-2,4,1.03,0,13,25], pearl:[4,2,4,.93,2,14,23],
+      lizzie:[3,1,4,1,0,13,26], theresa:[4,-2,5,.98,1,12,25], marylou:[5,1,4,.95,3,14,24],
+      muin:[6,4,6,.96,0,15,25], chickadee:[2,0,4,1.02,1,13,23], frank:[9,3,6,.96,2,14,28],
+      anne:[3,-1,5,1,1,12,26], pierre:[8,4,6,.94,2,15,27], qalipu:[5,1,4,1,2,14,24],
+      emile:[8,2,6,.97,1,13,27], epapa:[11,3,6,.95,3,15,26], grandmere:[3,0,4,.97,3,15,25],
+      vimy:[7,1,5,.97,1,14,25], somme:[10,2,6,.96,2,15,27], nurse:[4,3,4,1,3,13,25],
+      home:[2,-2,5,.96,0,13,25], ellie:[2,-3,4,1,0,12,23], ned:[4,3,5,1.04,2,15,27],
       kirsty:[5,-2,4,1,0,13,25], angus:[7,4,6,.93,2,14,26], mary:[3,2,5,.95,3,13,25],
       seanmhair:[2,1,3,.93,4,15,25], kmother:[3,3,4,.97,1,14,23], kfather:[12,2,6,1,4,14,29],
       brother:[1,-3,4,1,-1,12,24], effie:[2,-2,4,1,0,14,24], kate:[4,0,5,.97,1,12,26],
@@ -3067,7 +3114,7 @@ const ART = (() => {
       if(role==='mary' && castBook8==='day-the-soldiers-came')role='lizzieMother';
       if(/^(german|soldier|redcoat|recruit|crowd|guard|officer|man|woman|child|worker|sailor|neighbour|extra|paddler|patient)$/i.test(role))role='';
       const name=aliases8[role]||role;
-      const age=L.old||L.age==='old'||style==='grey'||/Old$|^grandpa$|^grandmere$/.test(role);
+      const age=L.old||L.age==='old'||L.age==='elder'||style==='grey'||/Old$|^grandpa$|^grandmere$/.test(role);
       const kid=!age&&(L.kid||L.age==='kid'||L.age==='girl'||/^(kirsty|angusBoy|chick8|chick14|lizzie|theresa|ruth)$/.test(role));
       const index=String(name||L.kind+':'+(L.seed||L.n||0)+':'+ctx.i);
       let seed=5381;
@@ -3183,22 +3230,39 @@ const ART = (() => {
       const red=mix(shadow,'#a6403a',.31);
       const wash=(key,x,y,w,h,c,a)=>oval(x,y,w,h,glaze(key,.5,.5,.5,[[0,c,a],[.68,c,a*.38],[1,c,0]]));
       const child=kid&&!age;
-      const [angle,length,weight,span,rise,naris,width]=features8[name]||
+      const [angle,length,weight,span,rise,naris,width]=features8[f.identity||name]||
         [jaw*3,age?3:jaw,3+brow,1-eyes*.025,child?0:nose+1,12+nose,23+jaw];
-      const turn=delivery==='speak'||delivery==='listen'?9:delivery==='work'?5:0;
-      const bridge=[53,55,52,57][nose]+turn, end=bridge+(child?11:[16,15,19,16][nose])+rise;
+      const bias=(f.seed%7)-3;
+      const smile=Math.max(0,-corner)/10;
+      const browLift=mood==='curious'?4:mood==='listen'?2.5:1;
+      const engaged=delivery==='speak'||delivery==='sing';
+      const rest=delivery==='rest'||o.sleep;
+      const night=Math.min(.55,ctx.tint||0);
+      const rimLight=mix(gleam,colour,night), reflected=mix(colour,'#8486a3',.36);
+      const core=mix(shadow,'#381b23',.27);
+      const linear=(key,stops)=>{
+        defs+='<linearGradient id="'+id+key+'">'+stops.map(([pos,c,a=1])=>'<stop offset="'+pos+'" stop-color="'+c+'" stop-opacity="'+a+'"/>').join('')+'</linearGradient>';
+        return 'url(#'+id+key+')';
+      };
+      const turn=(delivery==='speak'||delivery==='listen'?7:delivery==='work'?4:0)+bias;
+      const bridge=[51,53,50,55][nose]+turn, end=bridge+(child?11:[16,15,19,16][nose])+rise;
       const ridge=angle>=8&&!child;
       const short=style==='crop'||style==='grey'||style==='tufts';
       const noseY=(child?19:22)+rise+[0,1,-2,2][nose];
-      const eyeY=(child?3:-1)+[0,-2,1,0][eyes], mouthY=(child?43:47)+rise+[0,2,0,-1][nose];
-      const chin=(child?81:85)+length+[0,4,2,-1,3][jaw];
-      const nearX=[13,17,14,12][eyes]+turn*1.17, farX=73+turn*.61;
+      const eyeY=(child?3:-1)+[0,-2,1,0][eyes], mouthY=(child?44:48)+rise+[0,2,0,-1][nose];
+      const chin=(child?80:85)+length+[0,4,2,-1,3][jaw]+(delivery==='sing'?4:0);
+      const nearX=[10,14,11,9][eyes]+turn*1.12, farX=72+turn*.63;
       if(!part){
-        const plane=glaze('ground',.72,.37,.69,[[0,light],[.44,colour],[.72,shade],[.92,shadow],[1,mix(colour,'#ac8276',.48)]]);
-        const contour='M-47 49 C-97 35 -115 -59 -45 -91 C7 -116 76 -89 88 -51 Q96 -28 91 -11 C91 1 99 14 90 33 Q86 44 83 55 '+
-          ['Q79 78 57 ','Q77 89 54 ','Q81 82 56 ','Q75 79 53 ','Q82 82 58 '][jaw]+chin+
-          (ridge?' Q40 '+(chin+5)+' 22 '+(chin-2)+' Q-9 '+(73+angle*.24)+' -31 '+(54+angle)+' Q-44 61 -47 49Z':
-           ' C31 '+(chin+9)+' '+[-13,-5,-10,-20,-22][jaw]+' '+(child?72:74)+' -33 '+(jaw===4?64:58)+' Q-40 55 -47 49Z');
+        // The near cheek is broader than the far one. The outline narrows
+        // at the eye socket and under the lower lip as the head turns.
+        const plane=glaze('ground',.68,.35,.69,[[0,light],[.39,colour],[.63,shade],[.88,shadow],[1,reflected]]);
+        const cheek=(child?94:91)+bias*.48, edge=cheek-(child?4:7);
+        const contour=`M-47 47C-96 22 -109 -58 -45 -91 C7 -117 78 -87 88 -51
+          Q94 -34 91 -20 Q88 -9 90 1 Q${cheek+6} 17 ${cheek-1} 33
+          Q${edge-1} 43 ${edge} 50 Q${edge} 55 ${edge-2} 58 Q${edge-3} 62 ${edge-4} 65
+          C${edge-6} 72 ${edge-5} ${chin-4} ${56+turn*.42} ${chin}
+          C32 ${chin+8} ${ridge?2:-12} ${(child?70:73)+angle*.5} -32 ${54+angle*.76} Q-44 60 -47 47Z`;
+        defs+='<clipPath id="'+id+'skin"><path d="'+contour+'"/></clipPath>';
         // Hair behind the ear follows the turning head down to the nape.
         // It is separate from the fringe, which falls over the forehead.
         let s='';
@@ -3207,31 +3271,47 @@ const ART = (() => {
           s+=path('M-45 64C-64 59 -79 50 -80 40C-79 44 -77 49 -73 52Q-107 32 -102 -8C-104 -117 25 -134 78 -71Q94 -53 89 -31L42 -60L-42 14Q-55 44 -45 64Z',base);
           s+=stroke('M-93 10Q-85 41 -62 48M-78 35Q-67 56 -46 58M-90 32Q-86 42 -73 47',mix(hair,warm,.36),1.5,.42);
         }
-        s+=path(contour,plane)+stroke(contour,shadow,1.65,.74);
-        s+=path('M-44 39 C-30 55 8 79 55 '+(chin-4)+' Q39 '+(chin+6)+' 3 74 Q-25 65 -44 39Z',cool,.18);
-        s+=stroke('M84 -50 Q95 -19 89 -11 Q96 12 90 26',gleam,2.3,.62);
-        s+=wash('forehead',40,-44,49,38,gleam,.55)+wash('cheek',5,24,46,28,rose,.77)
-          +wash('bone',10,16,36,15,gleam,.38)+wash('jaw',43,chin-18,37,18,light,.32)
-          +wash('temple',-26,-7,24,48,shadow,.47)+wash('mouth',39,mouthY+10,41,25,rose,.29)
-          +wash('hollow',-3,42,29,20,shadow,child ? .12 : .26)
-          +wash('lower',25,63,22,22,gleam,.22)+wash('farCheek',78,22,15,19,rose,.55)
-          +wash('orbit',41,-11,17,25,shadow,.36)+wash('brow',12,-25,32,13,gleam,.41)
-          +wash('chin',51,chin-14,21,12,gleam,.23);
-        s+=path('M-21 25 Q-3 59 28 75 Q3 71 -21 47Z',shadow,.08);
-        if(ridge||age){
-          s+=path('M-25 25 Q-4 48 29 40 Q15 43 14 65 Q-13 58 -25 25Z',shadow,.2);
-          s+=path('M-28 50 Q-2 75 26 74 Q45 72 72 63 L71 75 Q58 90 32 87 L-19 66Z',cool,.10);
-          s+=stroke('M-15 29 Q2 39 12 38 M-17 36 Q1 46 6 44',shade,1.2,.58);
+        s+=path(contour,plane)+stroke(contour,shadow,1.72,.72)+'<g clip-path="url(#'+id+'skin)">';
+        // A cool bounce from below, a warm key from the side and softer
+        // light under a brim. Glazes stop at the jaw, even on a deep nod.
+        const h=chin-14, cheekY=25-5*smile;
+        s+=wash('edge',-26,44,42,44,reflected,.64)
+          +wash('throat',7,85,50,21,shadow,.66)
+          +wash('jaw',42,h,34,17,colour,.62)
+          +wash('chin',50+turn,h-1,24,13,rimLight,.24)
+          +wash('temple',-19,-6,28,57,shadow,.63)
+          +wash('forehead',43,-43,49,38,rimLight,.67)
+          +wash('part',-3,-51,72,24,shadow,.41)
+          +wash('farSide',95,8,15,50,shadow,.68)
+          +wash('farBone',84,19,14,18,light,.62)
+          +wash('farCheek',79,31,18,15,rose,.55)
+          +wash('cheek',6,cheekY,44,26,rose,.78)
+          +wash('bone',10,cheekY-7,36,16,rimLight,.36)
+          +wash('orbit',41,-11,15,24,shadow,.49)
+          +wash('brow',12,-22,34,10,rimLight,.49)
+          +wash('hollow',-5,46,30,23,shadow,child ? .19 : ridge||age ? .38 : .23)
+          +wash('muzzle',47+turn,mouthY-6,32,23,colour,.76);
+        s+=path(`M-32 44Q-3 73 59 ${chin-4} Q35 ${chin+4} 4 74Q-19 62 -32 44Z`,cool,.21)
+          +stroke('M84 -48Q94 -31 89 -11 Q90 2 94 11M90 26Q87 35 84 38',rimLight,1.6,.4)
+          +stroke('M-34 50Q-14 68 12 74',reflected,1.8,.28);
+        if(age||smile>.24||ridge){
+          const ax=bridge-naris-3, ay=noseY+1;
+          const depth=age ? .47 : .08+smile*.12;
+          s+=stroke(`M${ax} ${ay}q-12 5 -19 23q-2 8 0 12`,shadow,1.7,depth)
+            +stroke(`M${ax} ${ay+2}q-11 6 -15 20`,light,2.5,depth)
+            +wash('smile',ax-20,ay+16,10,15,red,depth*.56);
         }
         if(age){
-          s+=stroke('M17 -48 Q46 -54 77 -48 M21 -42 Q47 -46 67 -43 M-24 34 Q-18 54 5 64 M37 26 Q17 37 16 57',shadow,1.5,.34);
-          s+=stroke('M35 29 Q14 43 13 55 M23 -40 Q47 -44 68 -41',gleam,1.2,.44);
+          s+=stroke('M18 -51Q44 -55 73 -51M21 -45Q43 -49 69 -46M26 -39Q45 -43 65 -40M-25 30Q-18 52 7 62M-11 41Q-5 55 6 57M22 57Q16 66 21 72',shadow,1.33,.54)
+            +stroke('M19 -49Q45 -53 72 -49 M22 -43Q47 -46 67 -44 M-17 38Q-10 51 5 60 M23 58Q18 65 22 69',light,1.27,.43)
+            +path('M-22 24Q-3 46 25 38Q13 47 12 62Q5 42 -22 24Z',shadow,.17);
+          for(const [a,b] of [[3,31],[-14,15],[16,26],[-21,-27],[-10,34],[61,-34],[10,-36],[-1,19]])s+=oval(a,b,1.4,1.1,shadow,.28);
         }
         if(['kirsty','nurse','vimy'].includes(name)){
           for(const [a,b,c] of [[2,19,1.4],[9,24,1.8],[14,17,1.2],[21,23,1.1],[27,19,1.6],[40,17,1.15],[67,14,1.2],[74,16,1.4],[83,20,1.1]])s+=oval(a,b,c,c,shadow,.52);
         }
         if(L.hat&&L.hat!=='veil')s+=wash('brim',36,-39,60,36,ink,.25);
-        return region(-1,1,'<defs>'+defs+'</defs>'+s).replace('<g ','<g data-art-cast="'+(name||'support')+'" data-expression="'+mood+'" data-delivery="'+delivery+'" ');
+        return region(-1,1,'<defs>'+defs+'</defs>'+s+'</g>').replace('<g ','<g data-art-cast="'+(name||'support')+'" data-expression="'+mood+'" data-delivery="'+delivery+'" ');
       }
       let fringe='';
       const covered=L.hat==='cap'||L.hat==='kerchief';
@@ -3256,6 +3336,21 @@ const ART = (() => {
         const shine=mix(hair,'#f4cf99',.38), deep=sh(hair,.52);
         const crown=glaze('hair',.48,.15,.8,[[0,mix(hair,shine,.66)],[.33,hair],[.76,sh(hair,.75)],[1,deep]]);
         fringe+=path('M-99 -39 '+edge+' Q-37 4 -43 -14 '+parting+' Q82 -63 87 -47 C80 -117 -66 -137 -99 -39Z',crown);
+        // Give the hairline a few irregular wisps where light catches
+        // the roots. Follow the parting rather than outlining the skull.
+        if(!curl){
+          fringe+=path('M-34 -18C-22 -51 4 -64 32 -65C11 -62 -24 -48 -34 -18Z M-38 -21Q-44 -3 -30 6Q-39 -7 -38 -21Z',deep,.74)
+            +stroke('M-44 -22Q-35 -42 -17 -48M-42 -18Q-21 -47 2 -52M-37 -13Q-26 -38 -6 -45M-45 -43Q1 -92 56 -69',mix(deep,hair,.48),1.03,.67)
+            +stroke('M-95 -46Q-64 -105 9 -103M-102 -11Q-102 20 -91 33M-44 -21Q-50 -16 -50 -7M-72 22Q-60 46 -52 47',shine,1.07,.55);
+        }
+        if(style==='bun'||style==='puffs'){
+          const tied=glaze('coil',.28,.35,.72,[[0,mix(hair,shine,.47)],[.5,hair],[1,deep]]);
+          const bundle=path('M-37 -18Q-18 -56 21 -34C51 -17 42 34 5 40Q-41 43 -37 -18Z',tied)
+            +stroke('M-34 -4Q-20 -39 15 -36M-30 9Q-20 -32 11 -33M-25 19Q-19 -10 4 -24M-18 22Q-15 -3 2 -18',shine,1.8,.61)
+            +stroke('M-13 33Q-14 -8 20 -30M-2 35Q-10 7 25 -24M-24 27Q-17 0 -9 -9',deep,2.2,.54);
+          if(style==='bun')fringe='<g transform="translate(-102 -21) scale(1.13)">'+bundle+'</g>'+fringe;
+          else fringe='<g transform="translate(-87 -56) scale(1.3)">'+bundle+'</g><g transform="translate(-10 -102) scale(1.24)">'+bundle+'</g>'+fringe;
+        }
         if(short&&!curl){
           fringe+=path('M-72 -25Q-19 -89 51 -72Q-9 -65 -28 -29Q-26 -9 -32 6L-39 -2Z',sh(hair,.93));
           if(locks===3||locks===4||style==='tufts')fringe+=path('M-65 -80 Q17 -110 68 -65 Q42 -71 23 -47 Q29 -55 23 -64 Q16 -43 2 -42 Q12 -54 5 -62 Q-18 -62 -43 -24Z',hair);
@@ -3290,63 +3385,85 @@ const ART = (() => {
       if(covered||['bob','long','topknot','none'].includes(style)||L.hat==='veil')ear='';
       // Lid geometry clips the coloured iris as the gaze shifts, including when
       // looking down at a hand. Mirror the far eyelid, not the direction of sight.
+      // Move only the upper lid during a blink. Its contour and the mask on
+      // the iris use the same timing on both sides of the face. A staggered
+      // delay keeps the people in a group from all closing their eyes at once.
+      const beat=(f.seed^(ctx.i*193))>>>0;
+      const blink=!rest && (name || engaged || ctx.i<3);
+      function lidShape(up,down,paint){
+        const timing='--interval:'+(5100+beat%2460)+'ms;--offset:-'+(beat%4980)+'ms;';
+        const attrs=blink?' class="story-lid" style="'+timing+'--raised:path(\''+up+'\');--lowered:path(\''+down+'\')"':'';
+        return '<path d="'+up+'" fill="'+paint+'"'+attrs+'/>';
+      }
       function eye(far){
-        const k=far?'far':'near', h=open*.92+(child ? .35 : ridge ? -.56 : 0);
-        const a=outer+(age?1:0)+(ridge?2:0), b=inner+(ridge?2:0)-.6;
-        const x=far?farX:nearX, scale=(far?-.66+turn*.016:1)*span;
-        const browTone=mix(hair,ink,age ? .26 : .48);
-        const arch=`M-25 ${a+4} Q-17 ${a-5} -7 ${a-4} C4 ${a-4} 12 ${b-weight} 19 ${b-weight*.54}
-          Q22 ${b-1} 19 ${b+weight*.45} C12 ${b+weight*.69} -10 ${a-5+weight} -25 ${a+4}Z`;
-        let v=wash(k,x,eyeY-6,far?18:30,20,shadow,.63);
-        let z=path(arch,browTone,.8)+stroke(`M-20 ${a}Q-8 ${a-6} 11 ${b-3}M-16 ${a+1} Q-7 ${a-4} 8 ${b-1}M18 ${b+1}l-2 -4 M15 ${b+1}l-3 -3`,browTone,1.1,.67);
-        z+=wash(k+'LidLight',0,-8,16,7,gleam,.52)+wash(k+'Trough',1,6,22,9,shadow,.4);
-        if(o.sleep){
-          z+=stroke('M-17 -1 Q-3 7 17 0',ink,2.2,.74)+stroke('M-12 3Q-1 8 10 4',light,1.6,.6);
+        const k=far?'far':'near', x=far?farX:nearX;
+        const scale=(far?-.69+turn*.014:1)*span;
+        const a=outer+(age?1:0)+(ridge?2:0)+(far?browLift*.45:-browLift);
+        const b=inner+(ridge?2:0)+(far?0:-browLift*.6);
+        const h=open*(far ? .95 : 1)+(child ? .62 : ridge ? -.42 : 0);
+        const eyebrow=mix(hair,ink,age ? .26 : .52);
+        let z=wash(k+'Orbit',1,-5,31,19,core,.58)+wash(k+'Brow',-1,a-5,28,8,rimLight,.46)
+          +wash(k+'Trough',0,7,22,9,shadow,.43)+wash(k+'LidLight',-2,-10,16,6,light,.74);
+        const arch=`M-26 ${a+5}Q-18 ${a-4} -9 ${a-4}C1 ${a-4} 10 ${b-weight} 19 ${b-weight*.56}
+          Q24 ${b+1} 17 ${b+weight*.51} C8 ${b+weight*.75} -9 ${a-5+weight} -26 ${a+5}Z`;
+        z+=path(arch,eyebrow,.8)+stroke(`M-23 ${a+2}Q-12 ${a-7} 7 ${b-3}M-17 ${a+1} Q-7 ${a-4} 8 ${b-1}
+          M19 ${b+1}l-2 -5 M16 ${b+1}l-3 -4M13 ${b+2}l-4 -5M10 ${b+1}l-5 -4M7 ${b+2}l-7 -4`,eyebrow,1.17,.8)
+          +stroke(`M-17 ${a-1} Q-7 ${a-4} 1 ${b-2} M8 ${b}l-5 -3 M14 ${b}l-3 -4`,light,.79,.38);
+        if(rest){
+          z+=stroke('M-18 -1 Q-3 8 18 0',ink,2.6,.83)+stroke('M-13 3Q-1 9 12 4',light,1.8,.73)
+            +stroke('M-14 1l-5 2M-12 1l-4 3M-10 2l-3 3',ink,1.1,.75);
         }else{
-          const rim=`M-17 0 C-10 ${-h*1.32} 3 ${-h*1.53} 17 1 Q1 ${h*1.5} -17 0Z`;
-          const ix=(far?-1:1)*(f.look*.8+(far?1:0)), iy=gaze*.79-.61;
-          const iris=mix(ink,hair,.22),rs=child?8.3:7.7,reflect=far?2.4:-2.4;
-          const white=glaze(k+'White',.49,.69,.64,[[0,'#f9f0dd'],[.55,'#e0d5c5'],[1,mix(shadow,colour,.24)]]);
-          const irisColour=glaze(k+'Iris',.52,.7,.52,[[0,mix(iris,'#b58045',.67)],[.58,mix(iris,'#945b3b',.38)],[1,iris]]);
-          defs+='<clipPath id="'+id+k+'Lid"><path d="'+rim+'"/></clipPath>';
-          z+=path(rim,white,.97)+'<g clip-path="url(#'+id+k+'Lid)">';
-          z+=oval(ix,iy,rs,rs,irisColour)+oval(ix,iy-.3,rs*.57,rs*.68,'#15121b');
-          z+=path(`M-17 1Q-7 ${-h*1.52} 17 2L17 -10L-17 -10Z`,ink,.33)
-            +oval(ix+reflect,iy-1.7,1.44,1.39,'#fff8e8')+oval(ix-reflect,iy+2.5,.72,.7,'#e2bb86',.88)+'</g>';
-          z+=path(`M-20 -2 Q-16 -2 -12 -5 C-5 ${-h*1.98} 8 ${-h*1.55} 17 1 C3 ${-h*1.28} -9 ${-h*1.27} -17 1Z`,ink,.94);
-          z+=stroke(`M-16 -5 Q-2 ${-h*2.61} 14 -5`,shadow,1.55,.56)
-            +stroke(`M-15 2 Q-1 ${h*1.36} 13 3`,red,1.27,.71)
-            +stroke(`M-11 5 Q0 ${h*1.55} 9 5`,gleam,1.64,.72);
+          const bottom=6+open*.43-smile*2.1;
+          const rim=t=>`M-18 0 C-10 ${t} 6 ${t-.8} 18 1 Q1 ${bottom} -18 0Z`;
+          const line=t=>`M-21 -1 C-11 ${t-2.2} 6 ${t-2.9} 18 1 C6 ${t} -10 ${t-.2} -18 1Z`;
+          const top=-h*1.31,closed=bottom*.69;
+          const ix=(far?-1:1)*Math.min(8.3,Math.max(-7.6,f.look+(far ? .55 : 0))), iy=gaze*.81-.6;
+          const iris=mix(ink,hair,.24),rs=child?8.9:8.1,reflect=far?2.4:-2.4;
+          const white=glaze(k+'White',.51,.74,.69,[[0,mix('#fbf5ed',colour,.13)],[.52,mix('#e1d8cd',shade,.27)],[.81,mix(shade,'#c9b8af',.45)],[1,shadow]]);
+          const irisColour=glaze(k+'Iris',.52,.66,.5,[[0,mix(iris,'#a2865a',.72)],[.63,mix(iris,'#916242',.49)],[.92,iris],[1,ink]]);
+          defs+='<clipPath id="'+id+k+'Lid">'+lidShape(rim(top),rim(closed),'#fff')+'</clipPath>';
+          z+='<g clip-path="url(#'+id+k+'Lid)">'+oval(0,0,18,h+1,white)+oval(ix,iy,rs,rs,irisColour)
+            +oval(ix,iy-.4,rs*.56,rs*.63,'#14141b')+path(`M-17 1Q-6 ${-h*1.42} 17 2L17 -12L-17 -12Z`,ink,.4)
+            +oval(ix+reflect,iy-2,1.57,1.48,'#fff9e8')+oval(ix-reflect,iy+2.3,.82,.77,'#dfbf88',.89)+'</g>';
+          z+=lidShape(line(top),line(closed),ink);
+          z+=stroke(`M-16 -4 Q-4 ${-h*2.7} 14 -5`,shadow,1.55,.74)
+            +stroke('M-15 2 Q-1 '+(bottom-1)+' 14 3',red,1.35,.74)
+            +stroke('M-11 5 Q0 '+(bottom+2)+' 10 5',rimLight,1.38,.57)+oval(16,1,1.5,1.1,rose,.88);
         }
-        if(ridge||age)z+=path('M-20 4Q-7 14 16 8Q-3 18 -20 4Z',shadow,.28)+stroke('M-18 -9 Q-1 -17 17 -8',shadow,1.5,.32);
-        if(age)z+=stroke('M-21 5l-7 3 M-22 1l-6 -1 M-17 7 Q-3 18 8 12',shadow,1.3,.54);
-        return v+'<g transform="translate('+x+' '+eyeY+') scale('+scale+' 1)">'+z+'</g>';
+        if(ridge||age||smile>.3)z+=path('M-20 4Q-5 14 15 8Q-1 18 -20 4Z',shadow,.35)+stroke('M-20 5l-8 4M-21 2l-8 -1',shadow,1.3,.48);
+        if(age)z+=stroke('M-19 6Q-2 21 13 10M-14 10Q-5 17 6 14M-25 -6Q-12 -17 7 -13',shadow,1.26,.61)+stroke('M-18 9Q-2 19 11 13',light,1.35,.57);
+        return '<g transform="translate('+x+' '+(eyeY+(far?-1:0))+') scale('+scale+' 1)">'+z+'</g>';
       }
       let features=eye(true)+eye(false);
-      // The ridge turns gradually into the lit cheek. The shadow and
-      // nostrils give the underside its shape even at story scale.
-      const b=bridge, t=noseY, e=end-3;
-      features+=wash('bridge',b-7,6,11,21,shadow,.52)
-        +wash('noseShade',b,t+2,naris+9,9,shadow,.72)
-        +wash('noseLight',b+2,4,8,20,gleam,.77)
-        +wash('tip',e-7,t-6,13,10,light,.97)
-        +wash('wing',b-naris+2,t-3,9,6,rose,.76);
-      features+=path(`M${b-naris-2} ${t-4} q3 2 8 1 Q${b+3} ${t-5} ${e} ${t-4} q-2 6 -11 7 q-6 1 -12 -1 q-9 0 -6 -6Z`,shadow,.27)
-        +path(`M${b-naris} ${t+1}q4 -5 10 1q-5 1 -10 -1 M${e-6} ${t+1}q2 -2 5 -3q-1 4 -5 3`,mix(shadow,ink,.36),.88)
-        +stroke(`M${b-naris} ${t-6}q-6 4 -1 8 M${b+4} -4Q${b+5} 3 ${e-2} ${t-9}q4 6 0 7`,shadow,1.4,.53)
-        +stroke(`M${b+1} -4Q${b+2} 6 ${e-6} ${t-9}`,gleam,2,.53)
-        +oval(e-7,t-6,3.9,2,gleam,.63)+oval(b-naris+2,t-4,4,1.66,light,.48)
-        +stroke('M'+(b-3)+' '+(t+6)+'l-2 6',light,2,.59);
-      const talk=delivery==='speak', g=o.sleep?0:talk?Math.max(4,gap):gap;
-      const c=corner, w=width+(mood==='joy'?4:1);
-      const lip=glaze('lip',.54,.66,.62,[[0,mix(rose,light,.38)],[.44,mix(rose,shadow,.26)],[.9,red,.67],[1,rose,.22]]);
-      let lips=wash('underLip',1,8+g,16,6,shadow,.49)
-        +path(`M${-w} ${c} C-15 ${c+1} -8 -7 -4 -5 Q-1 -3 2 -5 Q6 -6 17 ${c*.7}Q14 ${6+g} 6 ${8+g} Q-8 ${11+g} -14 ${5+g}Z`,lip,.84);
-      lips+=path(`M${-w} ${c} Q-10 1 -4 -.8 Q0 .3 4 -.6 Q10 0 17 ${c*.7} Q1 ${3+g*1.8} ${-w} ${c}Z`,mix(red,ink,.71),.98);
-      if(g>=4)lips+=path(`M-17 ${c*.55}Q0 2 13 ${c*.38} Q1 5 -17 ${c*.55}Z`,'#fce7ce',.83);
-      lips+=stroke('M-8 '+(4+g)+'q6 2 13 0',light,1.5,.62)+oval(-w,c,2.3,2.1,red,.5);
-      if(c< -2)lips+=stroke('M'+(-w-3)+' '+(c-2)+'q-2 5 3 8',red,1.3,.52);
-      lips='<g transform="translate('+(49+turn*.87)+' '+mouthY+') scale(1.06 '+(ridge ? .89 : 1)+')">'+lips+'</g>';
+      // The side plane of the nose turns into the cheek. Narrow reflected
+      // light at the tip sits above the cast shadow on the upper lip.
+      const b=bridge, t=noseY, e=end-1;
+      const noseLight=linear('nose',[[0,shade,0],[.26,shade,.82],[.51,colour],[.69,light],[.86,light],[1,shade]]);
+      features+=wash('bridge',b-8,7,12,22,shadow,.63)
+        +wash('noseShade',b-1,t+3,naris+9,9,core,.8)
+        +path(`M${b-7} -9 Q${b-7} 9 ${b-naris-3} ${t-3} Q${b} ${t+6} ${e} ${t-3} C${e+1} ${t-9} ${b+5} 6 ${b+1} -8Z`,noseLight,.84)
+        +wash('tip',e-8,t-6,12,9,light,.97)+wash('wing',b-naris+3,t-3,10,6,rose,.82)
+        +path(`M${b-naris-3} ${t-4}Q${b-7} ${t-3} ${b+1} ${t-1}Q${b+6} ${t+1} ${e} ${t-4}Q${e-5} ${t+4} ${b+2} ${t+4}Q${b-5} ${t} ${b-naris} ${t+1}Z`,shadow,.51)
+        +path(`M${b-naris} ${t+1}q4 -5 11 1q-4 1 -11 -1 M${e-7} ${t+1}q3 -2 6 -3q-2 4 -6 3`,mix(shadow,ink,.48),.9)
+        +stroke(`M${b-naris} ${t-6}q-6 4 -1 8 M${b+4} -4Q${b+6} 6 ${e-2} ${t-9}q4 5 0 7`,shadow,1.4,.49)
+        +stroke(`M${b+2} -4 Q${b+3} 6 ${e-7} ${t-9}`,rimLight,2.3,.52)
+        +oval(e-7,t-6,3.8,2,rimLight,.72)+oval(b-naris+2,t-4,4,1.72,light,.51)
+        +stroke('M'+(b-4)+' '+(t+6)+'l-3 6',light,1.5,.32)+stroke('M'+(b-1)+' '+(t+6)+'l-2 7',shadow,1.6,.34);
+      const g=rest?0:engaged?Math.max(5,gap):gap;
+      const c=rest?0:corner, w=width+(mood==='joy'?4:0);
+      const lower=glaze('lower',.55,.54,.57,[[0,mix(rose,light,.35)],[.68,mix(rose,core,.37)],[1,red,.71]]);
+      const upper=linear('upper',[[0,core,.72],[.46,mix(core,rose,.55)],[.7,red],[1,shadow,.79]]);
+      const lipLine=`M${-w} ${c} Q-12 ${c*.2} -5 -1 Q0 .8 5 -1 Q13 -.4 19 ${c*.69}`;
+      let lips=wash('underLip',1,10+g,19,6,shadow,.59)
+        +path(`M${-w} ${c} C-14 ${c+2} -9 -8 -5 -5 Q-1 -3 2 -5 Q8 -7 19 ${c*.69} Q5 5 -11 1Z`,upper,.93)
+        +path(`M${-w} ${c} Q-4 ${2+g*.5} 19 ${c*.69}Q11 ${8+g} 6 ${8+g} Q-9 ${11+g} -16 ${4+g*.85}Z`,lower,.87)
+        +path(lipLine+`Q1 ${3+g*1.84} ${-w} ${c}Z`,mix(red,ink,.8),.95);
+      if(g>=4)lips+=path(`M-18 ${c*.56}Q-4 1.8 16 ${c*.44} Q0 6 -18 ${c*.56}Z`,'#f6dfc1',.85);
+      if(g>=10)lips+=path(`M-12 ${g-4}q11 -5 19 -1q-5 3 -19 1Z`,rose,.47);
+      lips+=stroke('M-9 '+(4+g)+'q7 2 14 0',light,1.55,.71)+oval(-w,c,2.3,2.1,red,.67)
+        +stroke('M-7 -6q3 1 7 1',light,1.35,.75);
+      if(c< -2)lips+=stroke('M'+(-w-3)+' '+(c-2)+'q-3 6 4 9',red,1.43,.56);
+      lips='<g transform="translate('+(48+turn*.92)+' '+mouthY+') scale(1.06 '+(ridge ? .91 : 1)+')">'+lips+'</g>';
       fringe='<defs>'+defs+'</defs>'+fringe;
       if(L.hat==='peaked'&&castBook8==='words-we-carry')return region(-1,1,fringe+ear+features+lips);
       return region(-.94,-.19,fringe)+(ear?region(-.11,.39,ear):'')+region(-.23,.03,features)+region(.52,.57,lips);
@@ -3431,7 +3548,7 @@ const ART = (() => {
       const sitter=study8(L,L.style,o), tilt=sitter.act[6];
       // Hair, bonnet and features turn as one, pivoting just above the neck.
       sitter.act[6]=0;
-      const portrait=dressHead8(cx,cy,r,L,{...o,sitter});
+      const portrait=dressHead8(cx,cy,r,L,{...o,sleep:sitter.delivery==='rest',sitter});
       return piece8(cy-r,cy+r,'<g transform="rotate('+tilt+' '+cx+' '+fx(cy+.62*r)+')">'+portrait+'</g>');
     }
     function dressHead8(cx, cy, r, L, o) {
@@ -3482,7 +3599,7 @@ const ART = (() => {
           P('M-76 4Q-14 7 72 -5L78 15Q14 26 -78 23Z',band)+
           P('M-72 6Q-4 9 56 -1L-17 10Z M-71 18L-61 9L-59 21Z',mix(band,'#ffdba8',.29))+'</g>',{});
         if (L.hat === 'church') s += C(cx - r * 0.4, t - 2.6, 1.7, L.flower || '#E4572E') + C(cx + r * 0.15, t - 3.6, 1.5, '#F2C230') + C(cx - r * 0.85, t - 0.6, 1.4, '#FFFFFF');
-      } else if (L.hat === 'peaked') s += P(`M${fx(cx - r - 0.3)},${fx(cy - r * 0.5)} L${fx(cx - r * 0.95)},${fx(t - 2.2)} L${fx(cx + r * 0.95)},${fx(t - 2.6)} L${fx(cx + r + 0.4)},${fx(cy - r * 0.5)} Z`, c) + `<rect x="${fx(cx - r - 0.3)}" y="${fx(cy - r * 0.72)}" width="${fx(r * 2 + 0.7)}" height="1.9" fill="${sh(c, 0.72)}"/>` + P(`M${fx(cx + r * 0.25)},${fx(cy - r * 0.5)} Q${fx(cx + r + 3)},${fx(cy - r * 0.6)} ${fx(cx + r + 4.2)},${fx(cy - r * 0.15)} L${fx(cx + r * 0.35)},${fx(cy - r * 0.28)} Z`, T(KH.peak)) + C(cx + r * 0.6, t + 0.6, 0.9, T(KH.brass));
+      } else if (L.hat === 'peaked') s += serviceHat(cx,cy,r,c,T(KH.peak),T(KH.brass));
       else if (L.hat === 'porter') s += P(`M${fx(cx - r * 0.95)},${fx(cy - r * 0.45)} L${fx(cx - r * 0.85)},${fx(t - 3)} L${fx(cx + r * 0.9)},${fx(t - 3)} L${fx(cx + r)},${fx(cy - r * 0.45)} Z`, c) + P(`M${fx(cx + r * 0.3)},${fx(cy - r * 0.45)} L${fx(cx + r + 3.4)},${fx(cy - r * 0.25)} L${fx(cx + r * 0.4)},${fx(cy - r * 0.25)} Z`, '#111114') + `<rect x="${fx(cx - r * 0.9)}" y="${fx(t - 0.4)}" width="${fx(r * 1.8)}" height="1.3" fill="${KH.brass}"/>`;
       return s;
     }
@@ -6959,8 +7076,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'milling-table-2026-12-20-story-cast-2';
-const VERSION_LABEL = 'December 20, 2026 · Faces, posture and clothing';
+const GAME_VERSION = 'milling-table-2026-12-20-story-expressions-1';
+const VERSION_LABEL = 'December 20, 2026 · Faces and expressions in the stories';
 const KEY_COUNTED = 'milling-table-counted-wfw-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
