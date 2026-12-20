@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 48 | 548–748 |
-| Hands-on time | 30–50 hours | 180 minutes | 33 h to 53 h |
+| Prompts or tasks | 500–700 | 49 | 549–749 |
+| Hands-on time | 30–50 hours | 184 minutes | 33 h 4 min to 53 h 4 min |
 | Active days | 29 | 1 new date | 30 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **32 h 15 min to 53 h 45 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **32 h 18 min to 53 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -48,6 +48,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 1 | 4 estimated | Changed parish hall greetings to “Hello, Émile!” and checked return visits. | [#140](https://github.com/NSEducation/storygames/pull/140) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Restored moving tool cursors and a purple hand in the parish hall. Actions wait for a target click. | [#141](https://github.com/NSEducation/storygames/pull/141) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Added close-ups as Émile walks up to subjects in the parish hall and drew a brown pointing hand. | [#142](https://github.com/NSEducation/storygames/pull/142) |
+| 2026-12-20 | Codex | 1 | 4 estimated | Removed the Study object button from the parish hall close-ups. | [#143](https://github.com/NSEducation/storygames/pull/143) |
 
 ## Starting point
 
