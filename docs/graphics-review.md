@@ -24,6 +24,8 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## Quest controls
 
+- [Quest preview · 20 scenes · #149](https://github.com/NSEducation/storygames/pull/149) · [Before](review-pictures/quest-controls/quest-preview/before.webp) · [Phone](review-pictures/quest-controls/quest-preview/phone.webp) · [Wide](review-pictures/quest-controls/quest-preview/wide.webp) · [Close-up](review-pictures/quest-controls/quest-preview/close.webp)
+
 - [World War One · 44 scenes · #148](https://github.com/NSEducation/storygames/pull/148) · [Before](review-pictures/quest-controls/world-war-one/before.webp) · [Phone](review-pictures/quest-controls/world-war-one/phone.webp) · [Wide](review-pictures/quest-controls/world-war-one/wide.webp) · [Close-up](review-pictures/quest-controls/world-war-one/close.webp)
 
 - [What the Box Remembers · 33 scenes · #147](https://github.com/NSEducation/storygames/pull/147) · [Before](review-pictures/quest-controls/what-the-box-remembers/before.webp) · [Phone](review-pictures/quest-controls/what-the-box-remembers/phone.webp) · [Wide](review-pictures/quest-controls/what-the-box-remembers/wide.webp) · [Close-up](review-pictures/quest-controls/what-the-box-remembers/close.webp)
