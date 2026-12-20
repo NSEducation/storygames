@@ -40,6 +40,7 @@ Checked the controls and text alternative with a substitute camera in each liste
 | [Quest preview](https://nseducation.github.io/storygames/quest-preview/?graphics=school#world-war-one/3) | 20 | [#160](https://github.com/NSEducation/storygames/pull/160) |
 | [The Milling Table](https://nseducation.github.io/storygames/milling-table/) | 33 | [#161](https://github.com/NSEducation/storygames/pull/161) |
 | [What the Box Remembers](https://nseducation.github.io/storygames/what-the-box-remembers/) | 33 | [#162](https://github.com/NSEducation/storygames/pull/162) |
+| [World War One](https://nseducation.github.io/storygames/world-war-one/) | 44 | [#163](https://github.com/NSEducation/storygames/pull/163) |
 
 ### Parish hall controls across the games
 
