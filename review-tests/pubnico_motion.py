@@ -131,6 +131,17 @@ def check(browser, root, slug, width):
         frozen()
         press('.fq-passage')
         locate('.pq-stage[data-place=store]').wait_for()
+        for key, label in [('1', 'Fishing net'), ('2', 'Barrel and rope')]:
+            stage.press(key)
+            locate('.fq-widen').wait_for()
+            assert label in locate('.fq-heading').text_content()
+            stage.press('q')
+            stage.press('q')
+            assert locate('.fq-left').is_disabled()
+            stage.press('r')
+            assert locate('.fq-left').is_enabled()
+            press('.fq-widen')
+            assert not locate('.fq-widen').is_visible()
         press('.fq-watch')
         press('.fq-gear')
         assert page.evaluate('pubnicoFrame()[0]') == [0, 0, 1, 0]

@@ -1,6 +1,6 @@
 # Storygames development record
 
-**19 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
+**20 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
 
 [Site inventory](#site-inventory) · [Quest graphics](#graphics-in-the-209-quests) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
@@ -24,6 +24,16 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 Each character has eleven optional quests across their story branches. Most have ten object walks and one perspective quest. Angus has nine object walks and two perspective quests. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
 
 ## Graphics in the 209 quests
+
+### The kitchen and waterside shed in passages 703 and 701
+
+[Review #133](https://github.com/NSEducation/storygames/pull/133) · [Compare the pictures](graphics-review.md#west-pubnico) · [Kitchen](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=table#quest=703) · [Shed](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=shed-net#day-the-soldiers-came/701)
+
+In *The Day the Soldiers Came*, students can turn the view around the iron range and copper kettle, the bread and pottery, the hanging net and the rope beside the barrel. The two shed views also appear when Émile goes ashore in 701 and in its preview. The wharf cat has a smoother stride, finer whiskers, eyelids and rounded paws. The simple point-and-click toolbar remains a trial in 703 only.
+
+Compared the earlier and revised views in Chromium at 1366 × 768 and 390 × 844. Checked the live result of #132, the opening, map and Anne’s adventure, the two routes into the shed, keyboard and pointer controls, both cat conversations, pause and reduced motion, story return and the fallback without 3D. Fixed low contrast on that fallback and a delay hiding Pause when reduced motion takes effect. The story tables and save keys still match #132.
+
+For community review, check Émile, Odile and the fisher in the changed rooms, along with the domestic and fishing equipment. The human models are unchanged. Test both modes on a classroom Chromebook. The other quest settings still need their individual reviews. Continue with Émile’s story portrait and the hall in 704.
 
 ### West Pubnico in the dory
 

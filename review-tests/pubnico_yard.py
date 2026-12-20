@@ -208,6 +208,10 @@ def check(browser, root, width, mode):
         press('.fq-talk-menu')
         press('.fq-cat')
         assert find('.fq-chat[open] h3').inner_text() == 'The wharf cat'
+        press('.fq-questions button:last-child')
+        assert 'tying knots' in find('.fq-said').inner_text()
+        press('.fq-questions button[data-follow]')
+        assert 'two of you' in find('.fq-said').inner_text()
         press('.fq-bye')
         press('.fq-verb-walk')
         assert find('.fq-progress').text_content() == '0/3'

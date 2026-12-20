@@ -34,6 +34,9 @@ def site_data(text, preview=False):
     data['kinds'] = {k: ast.literal_eval(v) for k, v in
                      re.findall(r'(\w+)\s*:\s*(\[[^\]]+\])', kinds)}
     data['visitors'] = dict(re.findall(r"""(\w+)\s*:\s*\[\s*["'](\w+)""", defaults))
+    if 'function yardToolbar()' in text:
+        cat = text.split('const cat={', 1)[1].split('};', 1)[0]
+        data['cat_turns'] = ast.literal_eval(cat.split('turns:', 1)[1].strip())
     data['shots'] = {}
     if 'function pubnicoPictures(' in text:
         shots = text.split('function pubnicoPictures(', 1)[1].split('const shots={', 1)[1].split('};', 1)[0]
@@ -65,6 +68,12 @@ def quest(slug, hero, page, q, data, preview=False):
                 url = base + '?graphics=high&view=shed' + anchor
             elif key.startswith(('interview', 'picture/')):
                 url = base + '?graphics=high&view=talk' + anchor
+        if scene == 'pubnicoYard' and key.startswith('cat/'):
+            url = base + '?graphics=high&view=yard#quest=' + page
+        if key.endswith('/turn') and (scene == 'pubnicoYard' or preview and scene == 'fishing'):
+            room, _, item, _ = key.split('/')
+            views = ('stove', 'table') if scene == 'pubnicoYard' and room == 'side' else ('shed-net', 'rope')
+            url = base + '?graphics=high&view=' + views[int(item)-1] + (anchor if preview else '#quest=' + page)
         return (slug, hero, prefix + '-' + area, f'{prefix}/{page}/{key}',
                 shorten(label, width=100, placeholder='…'), url)
 
@@ -107,6 +116,10 @@ def quest(slug, hero, page, q, data, preview=False):
     animal = region['visitor'][0] if region.get('visitor') else data['visitors'].get(scene)
     if animal:
         yield row('wildlife', 'wildlife', scene + ' · ' + animal)
+    if scene == 'pubnicoYard':
+        yield row('closeup', 'cat/look', 'Wharf cat · Look')
+        yield row('closeup', 'cat/pet', 'Wharf cat · Hand')
+        yield from dialogue('cat', 'Wharf cat', data['cat_turns'])
 
     for area, kind in [('side', data['places'][scene]), ('extra', region.get('extra'))]:
         if not kind:
@@ -115,6 +128,8 @@ def quest(slug, hero, page, q, data, preview=False):
         yield row('room', area, scene + ' · ' + name)
         for i, label in enumerate(sights, 1):
             yield row('sight', f'{area}/sight/{i}', name + ' · ' + label)
+            if scene in ('pubnicoYard', 'fishing'):
+                yield row('closeup', f'{area}/sight/{i}/turn', name + ' · Turn around the ' + label.lower())
 
     # Only the primary side room has a speaker. Extra rooms contain sights.
     for place, locals_ in [('main', people['main']), ('side', [people['side']])]:
