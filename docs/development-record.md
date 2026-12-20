@@ -245,6 +245,10 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**20 December 2026** · [World War One · #155](https://github.com/NSEducation/storygames/pull/155) · [Compare twelve faces](review-pictures/cast/world-war-one-expressions.jpg)
+
+The nurses and patients now respond individually. Helmet straps follow the side of the face. The patient drawings distinguish Ned and the other soldiers in 245 and 308, and Ellie uses her child features in 434. Compared the cover and all 200 passages with the previous version. 811 face drawings occur across the cover and 195 passages, including repeated and partially hidden figures. All 1,369 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.
+
 **20 December 2026** · [What the Box Remembers · #154](https://github.com/NSEducation/storygames/pull/154) · [Compare twelve faces](review-pictures/cast/what-the-box-remembers-expressions.jpg)
 
 The faces and poses distinguish Sam resting, Hannah listening and Isaac speaking. Ruth’s and Isaac’s expressions change in response to each other. The drawing uses the same individual features when the story returns to a character later. Compared the cover and all 145 passages with the previous version. 475 face drawings occur across the cover and 132 passages, including repeated and partially hidden figures. All 592 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.
