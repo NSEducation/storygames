@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 65 | 565–765 |
-| Hands-on time | 30–50 hours | 248 minutes | 34 h 08 min to 54 h 08 min |
+| Prompts or tasks | 500–700 | 66 | 566–766 |
+| Hands-on time | 30–50 hours | 252 minutes | 34 h 12 min to 54 h 12 min |
 | Active days | 29 | 1 new date | 30 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 06 min to 55 h 10 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 09 min to 55 h 15 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -56,6 +56,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 1 | 4 estimated | Refined story faces, expressions and gaze, added blinking and checked the existing animations. | [#153](https://github.com/NSEducation/storygames/pull/153) [#154](https://github.com/NSEducation/storygames/pull/154) [#155](https://github.com/NSEducation/storygames/pull/155) [#156](https://github.com/NSEducation/storygames/pull/156) [#157](https://github.com/NSEducation/storygames/pull/157) |
 | 2026-12-20 | Codex | 2 | 8 estimated | Kept quest close-ups and conversations in the scene, removed the inspection window and moved repeated instructions to Hint. | [#158](https://github.com/NSEducation/storygames/pull/158) [#159](https://github.com/NSEducation/storygames/pull/159) [#160](https://github.com/NSEducation/storygames/pull/160) [#161](https://github.com/NSEducation/storygames/pull/161) [#162](https://github.com/NSEducation/storygames/pull/162) [#163](https://github.com/NSEducation/storygames/pull/163) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Tried one portrait beside a speech bubble for conversations in Émile’s parish hall and checked reading and controls at phone and laptop sizes. | [#164](https://github.com/NSEducation/storygames/pull/164) |
+| 2026-12-20 | Codex | 1 | 4 estimated | Replaced the task with a brief introduction to Alice, added direct taps to talk and removed the separate collection note in the parish hall. | [#165](https://github.com/NSEducation/storygames/pull/165) |
 
 ## Starting point
 

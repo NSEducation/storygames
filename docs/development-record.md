@@ -25,6 +25,14 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Meet Alice in the parish hall
+
+**20 December 2026** · [#165](https://github.com/NSEducation/storygames/pull/165) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/meet-alice.jpg)
+
+Alice’s introduction replaces “Your task” in the hall. Hint gives the steps. Tap Alice or Basile to talk, use the speech bubble, or use the eye for a portrait and tap it to start the conversation. Walking up opens a quiet preview. The fisherman still shares the bench with a clue. Use the speech bubble to talk to him.
+
+The collection note button is gone. Checking the tin and poster in either order connects the observations automatically, including when resuming a saved walk. Talking alone earns no clue. Tested the 44 quests’ controls in this game and checked the opening, map and adventure at 390 × 844 and 1366 × 768. The controls in other quests are unchanged.
+
 ### Speech bubbles in the parish hall
 
 **20 December 2026** · [#164](https://github.com/NSEducation/storygames/pull/164) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/voices.jpg)

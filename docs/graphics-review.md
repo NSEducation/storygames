@@ -88,6 +88,12 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## Quest controls
 
+### Meet Alice in the parish hall
+
+**20 December 2026** · [#165](https://github.com/NSEducation/storygames/pull/165) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/meet-alice.jpg)
+
+Compared the hall after inspecting the tin, the introduction under the toolbar and the conversation after a direct tap. Checked mouse, touch, keyboard, nearby portraits, the text fallback, all six clue orders in text mode and resuming earlier progress. After shortening the portrait caption, the return button fits at 1366 × 768. Confirm the fit and ease of tapping Alice beside the tin on classroom devices. This trial keeps the existing art and speech bubbles. Community review of the portraits remains open.
+
 ### Speech bubbles in the parish hall
 
 **20 December 2026** · [#164](https://github.com/NSEducation/storygames/pull/164) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/voices.jpg)
