@@ -1,5 +1,19 @@
 # Story Games artwork review
 
+## Émile in West Pubnico and Halifax · 20 December 2026
+
+[#168](https://github.com/NSEducation/storygames/pull/168) · [Enter the parish hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [Dawn at the wharf](https://nseducation.github.io/storygames/day-the-soldiers-came/emile-adventure/) · [The lights in the village](https://nseducation.github.io/storygames/day-the-soldiers-came/emile-adventure/?scene=p783)
+
+| View | Evidence and review notes |
+|---|---|
+| 704 · The meeting | [Laptop](review-pictures/pubnico/voices/laptop.webp) · [Phone](review-pictures/pubnico/voices/phone.webp) · [The bench](review-pictures/pubnico/voices/bench.webp). The fisherman raises his hand. His neighbour rests one hand on the seat and leans in. Check the fingers and seams from the aisle. |
+| The speaker and the entryway | [Enlarged speaker and Basile](review-pictures/pubnico/voices/stage.webp) · [Motion](review-pictures/pubnico/voices/gestures.webp). The inspection camera enlarges the officer for review. His appearance and uniform are interpretations. Check coat fit and faces in the back rows. |
+| Émile’s adventure prototype | [Before and after at both sizes](review-pictures/pubnico/voices/wharf.webp). Check the rope, the poster, Papa in the dory in 701, 702 and 771, and Basile by lamplight in 783. Check the wharf layout, fishing gear and period clothing with local readers. |
+| The December explosion and its aftermath | [Earlier and revised pictures](review-pictures/pubnico/voices/halifax.webp) · [Phone](review-pictures/pubnico/voices/halifax-phone.webp). In 754 and 755 Émile is in uniform at Camp Hill. He wears civilian clothes in the factory in Dartmouth in 776 and in Richmond in 811. Check sightlines, buildings, work, clothing and the imagined helpers. The original military labels point to a background soldier in the civilian views. |
+| Enlarged illustrations | [Last labels at 390 pixels](review-pictures/pubnico/voices/labels.webp). Rechecked all 32 selections across 704, 773 and 892. On small and landscape screens long descriptions can scroll without covering the next choice. |
+
+Checked the public release of #167, including the route through 890, with and without WebGL. Compared the new views with the earlier game, the full Lantern Reach harbour, Émile’s portraits, and the 701 dory in motion. Compared High and School Chromebook in Chromium at 1366 × 768 and 390 × 844, including the two doorways, replies, both returns, the history note, movement, reduced motion and the gallery still. Tested all 33 picture labels in the four Halifax scenes. Classroom hardware, historical review and the remaining camera angles are still open. The gallery text still uses the older “Field book” wording.
+
 ## Expressions in The Day the Soldiers Came · 20 December 2026
 
 [The Day the Soldiers Came · #157](https://github.com/NSEducation/storygames/pull/157) · [Compare twelve faces](review-pictures/cast/day-the-soldiers-came-expressions.jpg)
@@ -333,8 +347,8 @@ The first comparison sheets show [all 19 story openings](review-pictures/story-f
 
 ## Next views
 
-1. Recheck the published 704 walk, all three paths into the meeting, both entrances, the gallery and the still fallback. Check the speaker, seated hands, distant clothing, Basile’s face and the last selected phone labels in 704 and 773. Keep the action icons below the picture and the short dialogue from 703 and 704 when rebuilding another walk. Check the side rooms and return trip too.
-   Continue with the West Pubnico adventure wharf, Émile’s remaining pictures and the civilian Halifax scene in 776, which still shares the uniformed figure in 754. Check the service and homecoming clothes against the playable figures, especially in 739. Review the ward, woods and Vimy scenes against their new portraits. Apply the phone enlargement checks in the other games as their turns come.
+1. Recheck the published West Pubnico wharf, the bench and Basile in 704, and the four new Halifax views with their enlarged labels. Watch for the transition from the high-resolution wharf into the older rooms. Check the shoulder seam, hands and nearby coats from Follow view in 704. The listeners in the distance still need more detail. Keep the icons below the scene and the short dialogue.
+   Next, check **739** against the story and the connected homecomings in 807, 812 and 820. The illustration and portrait show service dress but the walk uses a civilian blue coat and an indoor setting for the step with Papa. Verify the right costume, use of the cane and location separately for each branch before sharing a model. Follow up with the ward, woods and Vimy. Check the enlarged labels on phones in the other games as their turns come.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 
