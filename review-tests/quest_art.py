@@ -101,7 +101,7 @@ def quest(slug, hero, page, q, data, preview=False):
     if hero == 'emile' and slug == 'day-the-soldiers-came':
         yield row('player', 'self', 'See Émile · ' + scene)
     if scene in ('pubnicoYard', 'fishingWalk704'):
-        action = 'Gear' if scene == 'fishingWalk704' and not preview else 'Hand'
+        action = 'Bolt' if scene == 'fishingWalk704' and not preview else 'Hand'
         yield row('controls', 'controls', f'Walk, Look, {action} and Talk · ' + task['goal'])
     else:
         yield row('book', 'book', 'Field book · ' + task['goal'])
@@ -139,6 +139,11 @@ def quest(slug, hero, page, q, data, preview=False):
             name = person['name']
             yield row('person', key, place + ' · ' + name)
             yield from dialogue(key, name, person['turns'])
+
+    if 'bench' in people:
+        person = people['bench']
+        yield row('person', 'bench', 'Crowded bench · ' + person['name'])
+        yield from dialogue('bench', person['name'], person['turns'])
 
     for memory in data['WALK_MEMORIES'].get(page, []):
         key = f"memory/{memory['start']}/{memory['to']}"

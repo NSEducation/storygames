@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 44 | 544–744 |
-| Hands-on time | 30–50 hours | 164 minutes | 32 h 44 min to 52 h 44 min |
+| Prompts or tasks | 500–700 | 46 | 546–746 |
+| Hands-on time | 30–50 hours | 172 minutes | 32 h 52 min to 52 h 52 min |
 | Active days | 29 | 1 new date | 30 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **32 h 3 min to 53 h 25 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **32 h 9 min to 53 h 35 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -44,6 +44,8 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 1 | 4 estimated | Restored the adventure icons and short replies in the parish hall, entrance and kitchen in 704. | [#137](https://github.com/NSEducation/storygames/pull/137) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Simplified Émile’s quest toolbar, drew a new hand pointer and added one task at a time in 703 and 704. | [#138](https://github.com/NSEducation/storygames/pull/138) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Replaced the hand with a gear in the parish hall and moved requested hints into the task line. | [#139](https://github.com/NSEducation/storygames/pull/139) |
+| 2026-12-20 | Codex | 1 | 4 estimated | Added the fisherman’s conversation, a lightning bolt for Action and a clean return to the parish hall bench. | [#140](https://github.com/NSEducation/storygames/pull/140) |
+| 2026-12-20 | Codex | 1 | 4 estimated | Changed parish hall greetings to “Hello, Émile!” and checked return visits. | [#140](https://github.com/NSEducation/storygames/pull/140) |
 
 ## Starting point
 

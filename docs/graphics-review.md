@@ -24,6 +24,16 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Talk from the bench, #140](https://github.com/NSEducation/storygames/pull/140) · [Play the hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704)
+
+| Try in passage 704 | What to check |
+|---|---|
+| [Before](review-pictures/pubnico/bench/before.webp) and [after Goodbye](review-pictures/pubnico/bench/after.webp) | Alice’s greeting stays inside the [conversation](review-pictures/pubnico/bench/alice.webp). The lightning bolt replaces the gear. |
+| [Phone](review-pictures/pubnico/bench/phone.webp) and [wide screen](review-pictures/pubnico/bench/wide.webp) | Choose the eye and the right bench, then the speech bubble. Compare the fisherman’s portrait with the man on the left. |
+| [Follow-up](review-pictures/pubnico/bench/whisper.webp) and [return](review-pictures/pubnico/bench/return.webp) | The camera stays on the bench. Talking alone leaves the clue unfinished. The bolt completes the action. |
+
+The new dialogue is fictional. Review how the fisherman speaks about the Deportation and whether students recognize the new action icon before extending the controls elsewhere.
+
 **December 20, 2026** · [Parish hall controls trial, #139](https://github.com/NSEducation/storygames/pull/139) · [Try the gear](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704)
 
 Tap the ceiling with the compass selected. Compare [before](review-pictures/pubnico/gear/before.webp) and [after](review-pictures/pubnico/gear/after.webp) on a phone. The extra walking message and Close hint bar are gone. Press Hint three times for [directions](review-pictures/pubnico/gear/hint.webp), then select the gear and tap Alice’s tin. Compare the selected gear on [phone](review-pictures/pubnico/gear/action.webp) and [wide screen](review-pictures/pubnico/gear/wide.webp). Check whether students recognize it as the action tool. Keep this trial in quest 704 until the controls are settled.
@@ -166,17 +176,17 @@ The nine interview pictures and Papa’s gift are illustrated stills. [Émile in
 
 ## Coverage
 
-The [CSV](graphics-inventory.csv) now covers 22,695 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
+The [CSV](graphics-inventory.csv) now covers 22,700 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
 
 | Game | Story passages | Adventure rooms | Quests | Checks across all views |
 |---|---:|---:|---:|---:|
 | The Words We Carry | 292 | 117 | 55 | 5,808 |
-| The Day the Soldiers Came | 454 | 173 | 44 | 6,232 |
+| The Day the Soldiers Came | 454 | 173 | 44 | 6,237 |
 | The Milling Table | 117 | 58 | 33 | 3,143 |
 | What the Box Remembers | 145 | 45 | 33 | 3,031 |
 | World War One | 200 | 91 | 44 | 4,457 |
 | Home and Lantern Reach | — | — | — | 24 |
-| **Total** | **1,208** | **484** | **209** | **22,695** |
+| **Total** | **1,208** | **484** | **209** | **22,700** |
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 

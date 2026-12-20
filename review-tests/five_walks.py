@@ -160,16 +160,25 @@ EXERCISE = """async ({id,text})=>{
           button.getAttribute('aria-label')===button.title,verb+' icon label');
       }
       const use=get('.fq-verb-use img');
-      check(use.dataset.verb===(hall?'gear':'use'),'wrong action icon');
+      check(use.dataset.verb===(hall?'bolt':'use'),'wrong action icon');
       if(hall){
         check(!get('.fq-advice,.fq-dismiss'),'extra hint bar');
         for(let i=0;i<3;i++)press('h');
         const hint=get('.fq-goal .fq-task-hint');
-        check(visible(hint)&&!visible(get('.fq-line'))&&hint.textContent.includes('gear'),'inline gear hint');
+        check(visible(hint)&&!visible(get('.fq-line'))&&hint.textContent.includes('bolt'),'inline bolt hint');
         hit('.fq-hint');
         check(!visible(hint)&&visible(get('.fq-line')),'task did not return');
         hit('.fq-verb-use');
         check(stage.style.getPropertyValue('--yard-pointer').includes(use.src),'action cursor');
+        hit('.fq-verb-look');
+        press('3');
+        const bench=get('.fq-line').textContent;
+        hit('.fq-verb-talk');
+        check(get('.fq-chat[open] h3')?.textContent==='The fisherman','bench conversation');
+        hit('.fq-bye');
+        check(visible(get('.fq-widen')) && get('.fq-line').textContent===bench &&
+              !visible(get('.fq-greeting')),'leaving the bench conversation changed the view');
+        hit('.fq-widen');
       }
       for(const verb of ['look','use','talk','walk']){
         hit('.fq-verb-'+verb);
@@ -210,7 +219,7 @@ EXERCISE = """async ({id,text})=>{
   for(const i of [first,other,last]){
     if(hall&&!text){
       // The hall shows a single line under the scene. Look previews a clue,
-      // The gear acts on it, and the wrong target must leave the item selected.
+      // The bolt acts on it, and the wrong target must leave the item selected.
       const previous=count();
       hit('.fq-verb-look');
       press(String(i+1));
@@ -295,9 +304,14 @@ def held_key(page, passage):
     if stage.get_attribute('data-place') != 'quest':
         raise RuntimeError(f'{passage} exit re-triggered before stepping clear')
     hold('ArrowRight', "s.place==='quest' && Number(s.x)>-144")
-    # There is one nearby speaker. Pressing 6 must not select the second exit.
+    # A speaker shortcut must never select the second exit.
     page.keyboard.press('6')
     page.evaluate("()=>new Promise(requestAnimationFrame)")
+    if page.locator('.fq-fisher').count():
+        assert page.locator('.fq-chat[open] h3').inner_text() == 'The fisherman'
+        page.keyboard.press('Escape')
+        page.locator('.fq-widen').click()
+        stage.focus()
     if stage.get_attribute('data-place') != 'quest' or page.locator('.fq-chat[open]').count():
         raise RuntimeError(f'{passage} missing person shortcut changed place')
     hold('ArrowLeft', "s.place && s.place!=='quest'")

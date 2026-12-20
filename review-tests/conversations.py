@@ -48,19 +48,21 @@ def save_portrait(canvas, path):
 
 
 def conversations(page, args, scene, area, people, classic):
-    if classic and not args.text:
-        activate(page.locator('.fq-explore-menu'), args.touch)
     buttons = page.locator('.fq-people button:visible')
-    buttons.first.wait_for()
-    assert buttons.count() == len(people), (scene, area, buttons.all_text_contents())
     chat = page.locator('dialog.fq-chat[open]')
     for i, person in enumerate(people):
+        if classic and not args.text:
+            activate(page.locator('.fq-explore-menu'), args.touch)
+        buttons.first.wait_for()
+        assert buttons.count() == len(people), (scene, area, buttons.all_text_contents())
         name = person['name']
         tag = (scene, area, name)
         assert name in buttons.nth(i).text_content(), tag
         activate(buttons.nth(i), args.touch)
         chat.wait_for()
         assert chat.locator('h3').text_content() == name, tag
+        if scene.endswith('-fishingWalk704'):
+            assert chat.locator('.fq-ask:visible').inner_text() == 'Hello, Émile!', tag
         assert chat.evaluate('d => d.scrollWidth <= d.clientWidth + 1'), tag
         if not args.text and 'stop' in person:
             position = page.locator('.pq-stage').evaluate('s => [+s.dataset.x, +s.dataset.z]')
@@ -99,6 +101,13 @@ def conversations(page, args, scene, area, people, classic):
         else:
             activate(chat.locator('.fq-bye'), args.touch)
         chat.wait_for(state='hidden')
+        if scene.endswith('-fishingWalk704'):
+            assert not page.locator('.fq-greeting').is_visible(), tag
+            if args.text:
+                activate(buttons.nth(i), args.touch)
+                assert chat.locator('.fq-ask:visible').inner_text() == 'Hello, Émile!', tag
+                activate(chat.locator('.fq-bye'), args.touch)
+                chat.wait_for(state='hidden')
 
 
 def visit(page, args, slug, setting):
@@ -106,18 +115,21 @@ def visit(page, args, slug, setting):
     classic = setting in CLASSIC
     people = page.evaluate('key => WALK_PEOPLE[key]', setting)
     assert people['main'] and people['side'], scene
+    main = list(people['main'])
+    if 'bench' in people:
+        main.append(people['bench'])
     stage = page.locator('.pq-stage')
     before = progress(page)
     if args.text:
         assert not stage.is_visible(), scene
         if not args.preview:
             assert page.evaluate("document.activeElement.matches('.fq-people button')"), scene
-        conversations(page, args, scene, 'text', [*people['main'], people['side']], classic)
+        conversations(page, args, scene, 'text', [*main, people['side']], classic)
     else:
         page.locator('.pq-stage.pq-roaming').wait_for()
         location = page.locator('.pq-location')
         start = location.inner_text()
-        conversations(page, args, scene, 'main', people['main'], classic)
+        conversations(page, args, scene, 'main', main, classic)
         assert progress(page) == before, scene
         if args.touch and classic:
             page.locator('.fq-explore-menu').tap()
@@ -141,7 +153,7 @@ def visit(page, args, slug, setting):
         }"""), scene
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), scene
     assert progress(page) == before, scene
-    return len(people['main']) + 1
+    return len(main) + 1
 
 
 def run(page, args, origin):
