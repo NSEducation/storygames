@@ -62,6 +62,7 @@ def main():
                         await img.decode();
                         if(img.naturalWidth!==640)throw Error('Failed to load image for '+id);
                         launch.click();
+                        q.querySelector('.hall-history[open] .hall-continue')?.click();
                         const fallback=q.querySelector('.pq-body .pq-vista img');
                         await fallback.decode();
                         if(!fallback.offsetWidth||!q.querySelector('.pq-stage').hidden||!q.querySelector('.pq-walk').hidden)throw Error('Fallback '+id);

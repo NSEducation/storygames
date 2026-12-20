@@ -23,9 +23,24 @@ JS="""async ({id,flat})=>{
  check(invitation.every(vis),'invitation missing');
  click('.pq-launch');
  check(!invitation.some(vis),'repeated introduction');
+ const hall=q.setting==='fishingWalk704';
+ check(vis('.hall-history[open]')===hall,'first history note');
+ if(hall){
+  check(get('#hall-about').textContent.includes('parish'),'parish description');
+  click('.hall-continue');
+  check(!get('dialog[open]')&&get('.fq-progress').textContent==='0/3','closing history');
+  click('.fq-return');click('.pq-launch');
+  check(!get('.hall-history[open]'),'repeated history');
+ }
  click('.fq-hint');
  const hint=get('.fq-task-hint');
  check(vis('.fq-task-hint')&&hint.textContent.includes(q.title)&&hint.textContent.includes(q.intro),'scene hint');
+ if(hall){
+  click('.hall-revisit');
+  check(vis('.hall-history[open]'),'reopen history');
+  click('#hall-about');
+  check(!get('dialog[open]')&&vis('.fq-task-hint'),'return to hint');
+ }
  check(!get('.fq-book,.pq-marker,.pq-beacon,.fq-bubble,.fq-way'),'extra icons');
  check(!vis('.fq-handle'),'extra study');
  check(document.documentElement.scrollWidth<=innerWidth+1,'width');

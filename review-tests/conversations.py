@@ -257,6 +257,14 @@ def run(page, args, origin):
                 page.evaluate('id => go(id, false)', passage)
                 route = page.evaluate('JSON.stringify([current, trail])')
                 activate(page.locator('.pq-launch'), args.touch)
+                if setting == 'fishingWalk704':
+                    note = page.locator('.hall-history[open]')
+                    assert note.is_visible()
+                    if args.touch:
+                        page.touchscreen.tap(18, 18)
+                    else:
+                        page.keyboard.press('Escape')
+                    note.wait_for(state='hidden')
                 if page.locator('.dory-walk').count():
                     activate(page.locator('.dory-walk'), args.touch)
             count = visit(page, args, slug, setting)
