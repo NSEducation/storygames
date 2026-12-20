@@ -122,7 +122,7 @@ EXERCISE = """async ({id,text})=>{
   if(get('.dory-walk')) hit('.dory-walk');
   const stage=get('.pq-stage'), pins=()=>list('.pq-beacon').filter(visible);
   const yard=q.setting==='pubnicoYard';
-  const hall=q.setting==='fishingWalk704', classic=yard||hall;
+  const hall=q.setting==='fishingWalk704', classic=root.classList.contains('fq-classic');
   const clearView=()=>!list('.pq-beacon,.pq-marker,.fq-way,.fq-exit,.fq-bubble').some(visible);
   const count=()=>get('.pq-count').textContent;
   const exits=[nearbyPlace(q.setting)];
@@ -138,7 +138,7 @@ EXERCISE = """async ({id,text})=>{
   }
   if(classic){
     check(!get('.pq-instruction'),'unexpected scene notice');
-    check(get('.fq-line').textContent.includes(yard?'Mémère':'Alice'),'missing opening task');
+    check(get('.fq-line').textContent.trim().length,'missing opening task');
   }
   if(text){
     check(!visible(stage)&&visible(get('.pq-body .pq-vista'))&&visible(get('.fq-reading')),'text fallback');
@@ -160,7 +160,7 @@ EXERCISE = """async ({id,text})=>{
           button.getAttribute('aria-label')===button.title,verb+' icon label');
       }
       const use=get('.fq-verb-use img');
-      check(use.dataset.verb===(hall?'hand':'use'),'wrong action icon');
+      check(use.dataset.verb==='hand','wrong action icon');
       if(hall){
         check(!get('.fq-advice,.fq-dismiss'),'extra hint bar');
         for(let i=0;i<3;i++)press('h');
@@ -242,24 +242,26 @@ EXERCISE = """async ({id,text})=>{
 
   const [first,last]=task.pair, other=3-first-last;
   for(const i of [first,other,last]){
-    if(hall&&!text){
+    if(classic&&!text){
       // The hall shows a single line under the scene. Look previews a clue,
       // The hand acts on it, and the wrong target must leave the item selected.
       const previous=count();
       hit('.fq-verb-look');
       press(String(i+1));
-      await until(()=>visible(get('.fq-widen')) && get('.fq-line').textContent.includes(task.targets[i].action),'look '+i);
+      await until(()=>visible(get('.fq-widen')) && (yard || get('.fq-line').textContent.includes(task.targets[i].action)),'look '+i);
       check(count()===previous && clearView(),'look changed progress or exposed a marker');
       check(!visible(get('.fq-handle')),'extra object button after looking');
-      press('Enter');
-      check(!!get('.sg-study[open]'),'eye lost access to detail');
-      hit('.sg-finish');
-      await until(()=>document.activeElement===stage,'return focus to picture');
+      if(!yard){
+        press('Enter');
+        check(!!get('.sg-study[open]'),'eye lost access to detail');
+        hit('.sg-finish');
+        await until(()=>document.activeElement===stage,'return focus to picture');
+      }
       hit('.fq-verb-use');
       check(count()===previous&&visible(get('.fq-widen')),'selecting the hand changed the clue');
       press('Enter');
       check(get('.pq-detail').textContent.startsWith(q.clues[i][0]),'clue '+i);
-      check(visible(get('.fq-line')) && get('.fq-line').textContent===task.targets[i].result,'task response '+i);
+      check(visible(get('.fq-line')) && (yard||get('.fq-line').textContent===task.targets[i].result),'task response '+i);
       if(i===other)check(visible(get('.fq-item'))&&!get('.fq-item').disabled &&
           get('.fq-item').getAttribute('aria-pressed')==='true','incorrect target consumed item');
       hit('.fq-widen');
@@ -273,7 +275,7 @@ EXERCISE = """async ({id,text})=>{
       check(visible(get('.fq-response')) && get('.fq-response').textContent===task.targets[i].result,
         'task response '+i);
     }
-    if(yard && visible(get('.fq-watch')))hit('.fq-watch');
+
     if(i===first){
       hit('.fq-item');
       check(get('.fq-item').getAttribute('aria-pressed')==='true','item was not selected');

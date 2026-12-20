@@ -34,7 +34,8 @@ def site_data(text, preview=False):
     data['kinds'] = {k: ast.literal_eval(v) for k, v in
                      re.findall(r'(\w+)\s*:\s*(\[[^\]]+\])', kinds)}
     data['visitors'] = dict(re.findall(r"""(\w+)\s*:\s*\[\s*["'](\w+)""", defaults))
-    if 'function classicToolbar()' in text:
+    data['classic'] = 'function classicToolbar()' in text
+    if 'const cat={' in text and 'function classicToolbar()' in text:
         cat = text.split('const cat={', 1)[1].split('};', 1)[0]
         data['cat_turns'] = ast.literal_eval(cat.split('turns:', 1)[1].strip())
     data['shots'] = {}
@@ -100,7 +101,7 @@ def quest(slug, hero, page, q, data, preview=False):
     yield row('camera', 'camera', 'Follow and look around · ' + scene)
     if hero == 'emile' and slug == 'day-the-soldiers-came':
         yield row('player', 'self', 'See Émile · ' + scene)
-    if scene in ('pubnicoYard', 'fishingWalk704'):
+    if data['classic']:
         yield row('controls', 'controls', 'Walk, Look, Hand and Talk · ' + task['goal'])
     else:
         yield row('book', 'book', 'Field book · ' + task['goal'])
