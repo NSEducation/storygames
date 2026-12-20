@@ -16,7 +16,7 @@ from time import monotonic
 
 from playwright.sync_api import sync_playwright
 from five_walks import GAMES, previous_walks
-from quest_tasks import ROOT, Quiet
+from quest_tasks import CLASSIC, ROOT, Quiet
 from walk_routes import QUESTS_PER_GAME, TOTAL_QUESTS
 
 
@@ -47,9 +47,8 @@ def save_portrait(canvas, path):
     path.write_bytes(base64.b64decode(data.split(',', 1)[1]))
 
 
-def conversations(page, args, scene, area, people):
-    yard = scene.endswith('-pubnicoYard')
-    if yard and not args.text:
+def conversations(page, args, scene, area, people, classic):
+    if classic and not args.text:
         activate(page.locator('.fq-explore-menu'), args.touch)
     buttons = page.locator('.fq-people button:visible')
     buttons.first.wait_for()
@@ -82,7 +81,7 @@ def conversations(page, args, scene, area, people):
                 activate(option, args.touch)
                 answer = chat.locator('.fq-said')
                 assert answer.is_visible() and answer.text_content() == expected, (tag, prompt)
-                if yard:
+                if classic:
                     assert not choices.count() and not chat.locator('.fq-asked').count(), tag
                     advance = chat.locator('.fq-continue')
                     assert advance.evaluate('el => document.activeElement === el'), tag
@@ -104,6 +103,7 @@ def conversations(page, args, scene, area, people):
 
 def visit(page, args, slug, setting):
     scene = f'{slug}-{setting}'
+    classic = setting in CLASSIC
     people = page.evaluate('key => WALK_PEOPLE[key]', setting)
     assert people['main'] and people['side'], scene
     stage = page.locator('.pq-stage')
@@ -112,14 +112,14 @@ def visit(page, args, slug, setting):
         assert not stage.is_visible(), scene
         if not args.preview:
             assert page.evaluate("document.activeElement.matches('.fq-people button')"), scene
-        conversations(page, args, scene, 'text', [*people['main'], people['side']])
+        conversations(page, args, scene, 'text', [*people['main'], people['side']], classic)
     else:
         page.locator('.pq-stage.pq-roaming').wait_for()
         location = page.locator('.pq-location')
         start = location.inner_text()
-        conversations(page, args, scene, 'main', people['main'])
+        conversations(page, args, scene, 'main', people['main'], classic)
         assert progress(page) == before, scene
-        if args.touch and setting == 'pubnicoYard':
+        if args.touch and classic:
             page.locator('.fq-explore-menu').tap()
             page.locator('.fq-passage').tap()
         elif args.touch:
@@ -128,12 +128,12 @@ def visit(page, args, slug, setting):
             stage.press('4')
         page.locator('.pq-stage[data-place]:not([data-place=quest])').wait_for()
         assert location.inner_text() != start, scene
-        conversations(page, args, scene, 'side', [people['side']])
+        conversations(page, args, scene, 'side', [people['side']], classic)
         if args.touch:
             page.locator('.fq-passage').tap()
         else:
             stage.press('3')
-        page.locator('.pq-stage[data-place=quest]' if setting == 'pubnicoYard' else '.fq-way').wait_for()
+        page.locator('.pq-stage[data-place=quest]' if classic else '.fq-way').wait_for()
         assert location.inner_text() == start and stage.get_attribute('data-place') == 'quest', scene
         assert page.locator('.pq-world').evaluate("""c => {
             const gl = c.getContext('webgl');
@@ -195,7 +195,7 @@ def run(page, args, origin):
                     activate(page.locator('.dory-walk'), args.touch)
             count = visit(page, args, slug, setting)
             if not args.preview:
-                activate(page.locator('.fq-return' if setting == 'pubnicoYard' else '.pq-body > .secondary'), args.touch)
+                activate(page.locator('.fq-return' if setting in CLASSIC else '.pq-body > .secondary'), args.touch)
                 assert route == page.evaluate('JSON.stringify([current, trail])'), setting
             assert not errors, errors
             total += 1

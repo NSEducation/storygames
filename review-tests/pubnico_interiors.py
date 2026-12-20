@@ -108,49 +108,111 @@ def check(browser, width, pictures):
         page.goto(f'{ORIGIN}{GAME}/?graphics={mode}#quest=704')
         stage.wait_for()
 
-        def press(selector, index=0):
-            control = find(selector).nth(index)
+        def press(selector):
+            control = find(selector)
             if phone:
                 control.tap()
             else:
                 control.press('Enter')
 
+        def point(x, y):
+            stage.evaluate("s=>s.scrollIntoView({block:'center',behavior:'instant'})")
+            box = find('.pq-world').bounding_box()
+            before = page.evaluate('scrollY')
+            (page.touchscreen.tap if phone else page.mouse.click)(
+                box['x'] + x * box['width'], box['y'] + y * box['height'])
+            assert abs(page.evaluate('scrollY') - before) <= 1
+
         def capture(view):
             assert stage.is_visible() and not errors, errors
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            assert not stage.locator('.pq-beacon,.pq-marker,.fq-way,.fq-exit,.fq-bubble,.fq-pennant,.fq-route').count()
+            assert not find('.fq-pins,.fq-book,.fq-journal').count()
+            assert 'field book' not in find('.pq-card').inner_text().lower()
             if pictures:
                 stage.screenshot(path=pictures / f'parish-{view}-{width}.png')
 
-        capture('meeting')
-        for index in range(3):
-            press('.pq-beacon', index)
-            find('.pq-detail').wait_for()
-            press('.fq-zoom')
-            # A focused draw can return no points. Never leave markers
-            # from the wide shot over the evidence.
-            assert not stage.locator('.pq-beacon:visible,.fq-way:visible,.fq-exit:visible,.fq-bubble:visible').count()
-            capture(f'clue-{index}')
-            press('.fq-zoom')
-            assert find('.pq-beacon:visible').count() == 3
+        def icons():
+            for action in ('walk', 'look', 'use', 'talk'):
+                icon = find(f'.fq-main-actions [data-v={action}] .fq-icon:visible')
+                if action == 'talk' and stage.get_attribute('data-place') == 'kitchen':
+                    assert not icon.count()
+                else:
+                    assert icon.count() == 1 and icon.evaluate('i=>i.naturalWidth>0'), action
 
-        for link, room in [('.fq-way', 'lobby'), ('.fq-exit', 'kitchen')]:
+        def talk(x, y, name, first, follow):
+            press('.fq-talk-menu')
+            point(x, y)
+            find('.fq-chat[open]').wait_for()
+            assert find('.fq-chat[open] h3').inner_text() == name
+            assert not find('.fq-chat-label,.fq-asked').count()
+            assert find('.fq-questions button:visible').count() == 2
+            for button, answer in [('button:first-child', first), ('button[data-follow]', follow)]:
+                press('.fq-questions ' + button)
+                assert answer in find('.fq-said').inner_text()
+                assert not find('.fq-questions').is_visible() and not find('.fq-bye').is_visible()
+                press('.fq-continue')
+                assert not find('.fq-said').is_visible() and find('.fq-bye').is_visible()
+            press('.fq-bye')
+            press('.fq-verb-walk')
+
+        capture('meeting')
+        icons()
+        # The eye can study any clue without completing its action.
+        for index, (label, x) in enumerate([('tin box', .295), ('poster', .5), ('bench', .71)]):
+            press('.fq-verb-look')
+            if phone or index == 0:
+                point(x, .53)
+            else:
+                stage.press(str(index + 1))
+            find('.fq-widen').wait_for()
+            assert label in find('.fq-heading').inner_text().lower() and find('.fq-handle').is_visible()
+            assert find('.fq-progress').text_content() == '0/3'
+            capture(f'clue-{index}')
+            press('.fq-widen')
+
+        press('.fq-verb-use')
+        point(.295, .53)
+        find('.fq-widen').wait_for()
+        assert find('.fq-line').is_visible() and 'last coins' in find('.fq-line').inner_text()
+        assert find('.fq-verb-use').get_attribute('aria-pressed') == 'true'
+        assert find('.fq-progress').text_content() == '1/3'
+        press('.fq-widen')
+        talk(.405, .52, 'Alice Comeau', 'door to door', 'last coins')
+
+        for link, room in [('.fq-passage', 'lobby'), ('.fq-road', 'kitchen')]:
+            press('.fq-explore-menu')
             press(link)
             find(f'.pq-stage[data-place="{room}"]').wait_for()
             capture(room)
+            icons()
             for index in range(2):
-                press('.pq-beacon', index)
+                press('.fq-verb-look')
+                if phone:
+                    press('.fq-explore-menu')
+                    press(f'.pq-targets button:nth-child({index + 1})')
+                else:
+                    stage.press(str(index + 1))
                 find('.fq-widen').wait_for()
                 original = camera()
                 assert original
-                press('.fq-left')
+                stage.press('q')
                 assert camera() != original
                 capture(f'{room}-{index}')
+                stage.press('r')
+                assert camera() == original
                 press('.fq-widen')
+            if room == 'lobby':
+                talk(.58, .5, 'Basile Surette', 'Nova Scotia Highlanders', 'months ahead')
+            assert find('.fq-passage').inner_text() == 'Back to hall'
             press('.fq-passage')
             find('.pq-stage[data-place="quest"]').wait_for()
+            assert find('.fq-progress').text_content() == '1/3'
+        press('.fq-return')
+        find('.class-start').wait_for()
         assert page.evaluate('current===null && trail.length===0')
         assert not errors, errors
-        print(width, GAME, 'parish hall, inspections and both doors OK', flush=True)
+        print(width, GAME, 'parish hall icons, actions, chats and both doors OK', flush=True)
     finally:
         context.close()
 

@@ -7,7 +7,7 @@ import shutil
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
-from quest_tasks import ROOT, Quiet
+from quest_tasks import CLASSIC, ROOT, Quiet
 from walk_routes import QUESTS_PER_GAME, TOTAL_QUESTS
 
 
@@ -15,14 +15,14 @@ def visit(page, scene, touch, pictures):
     find = page.locator
     stage = find('.pq-stage')
     stage.wait_for()
-    yard = scene == 'pubnicoYard'
+    classic = scene in CLASSIC
 
     def more(selector):
         find('.fq-explore-menu').tap()
         find(selector).tap()
 
     def check_markers():
-        if yard:
+        if classic:
             assert not stage.locator(':is(.pq-beacon,.pq-marker,.fq-way,.fq-exit,.fq-bubble):visible').count()
         else:
             assert find('.fq-way').is_visible(), scene
@@ -33,7 +33,7 @@ def visit(page, scene, touch, pictures):
     label = find('.pq-location').inner_text()
     if pictures:
         find('.fq-game').screenshot(path=pictures / (scene + '.png'))
-    if touch and yard:
+    if touch and classic:
         more('.fq-passage')
     elif touch:
         find('.fq-way').tap()
@@ -46,9 +46,9 @@ def visit(page, scene, touch, pictures):
     if pictures:
         find('.fq-game').screenshot(path=pictures / (scene + '-nearby.png'))
     for i in range(2):
-        if yard:
+        if classic:
             check_markers()
-        if touch and yard:
+        if touch and classic:
             more(f'.pq-targets button[data-stop="{i}"]')
         elif touch:
             find('.pq-beacon').nth(i).tap()
@@ -65,8 +65,9 @@ def visit(page, scene, touch, pictures):
             find('.fq-widen').tap()
         else:
             stage.press('Escape')
-    if yard:
-        assert find('.fq-passage').inner_text() == 'Back to yard'
+    if classic:
+        back = 'Back to yard' if scene == 'pubnicoYard' else 'Back to hall'
+        assert find('.fq-passage').inner_text() == back
     if touch:
         find('.fq-passage').tap()
     else:
@@ -77,9 +78,14 @@ def visit(page, scene, touch, pictures):
     assert find('.pq-location').inner_text() == label
     assert find('.pq-near').get_attribute('data-stop') == '3'
     stage.press('1')
-    find('.pq-detail').wait_for()
-    clue = page.evaluate('STORY_WALKS[703].clues[0][0]') if yard else find('.pq-beacon').first.get_attribute('title')
-    assert find('.pq-detail').inner_text().startswith(clue)
+    clue = page.evaluate('STORY_WALKS[current].clues[0][0]') if classic else find('.pq-beacon').first.get_attribute('title')
+    if scene == 'fishingWalk704':
+        # The hall presents the clue and the Hand prompt in the toolbar.
+        find('.fq-heading .fq-label').filter(has_text=clue).wait_for()
+        assert 'Hand' in find('.fq-line').inner_text()
+    else:
+        find('.pq-detail').wait_for()
+    assert find('.pq-detail').text_content().startswith(clue)
     print('OK', scene, flush=True)
 
 
@@ -218,7 +224,7 @@ def main():
                     if page.locator('.dory-walk').count():
                         page.locator('.dory-walk').press('Enter')
                     visit(page, scene, args.touch, args.pictures)
-                    page.locator('.fq-return' if scene == 'pubnicoYard' else '.pq-body > .secondary').press('Enter')
+                    page.locator('.fq-return' if scene in CLASSIC else '.pq-body > .secondary').press('Enter')
                     assert before == page.evaluate('JSON.stringify([current,trail])')
                     assert not errors, errors
                     total += 1

@@ -25,6 +25,14 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Adventure controls in Émile’s parish hall
+
+[Review #137](https://github.com/NSEducation/storygames/pull/137) · [Compare the layouts](graphics-review.md#west-pubnico) · [Try the hall](../day-the-soldiers-came/?graphics=high#quest=704)
+
+In 704, choose **Walk**, **Look**, **Hand** or **Talk** under the picture, then click or tap the scene. Both doors stay in view as Émile crosses the aisle. The left door leads to Basile and the right door leads to the kitchen. **More** lists alternatives to tapping the picture. **Hint** offers a clue on request. Settings includes High, School Chromebook and Text view. **Story** leaves the quest.
+
+Use **Look** on Alice’s box to see the coins, then **Hand** to learn what the collection means to the families. The response appears below the icons. Text view keeps all the clue cards. **Talk** with Alice or Basile shows one reply at a time. Select the reply or **Next** for the next choices. Earlier choices still give Alice a third question. Both 703 and 704 use this format throughout their rooms. Keep the action icons and leave the picture free of markers when upgrading the next walk.
+
 ### Émile at the parish meeting in passage 704
 
 [Review #136](https://github.com/NSEducation/storygames/pull/136) · [Compare the pictures](graphics-review.md#west-pubnico) · [High](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704)
@@ -37,7 +45,7 @@ Compared the previous release with the live story and Odile’s kitchen. Checked
 
 [Review #133](https://github.com/NSEducation/storygames/pull/133) · [Compare the pictures](graphics-review.md#west-pubnico) · [Kitchen](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=table#quest=703) · [Shed](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=shed-net#day-the-soldiers-came/701)
 
-In *The Day the Soldiers Came*, students can turn the view around the iron range and copper kettle, the bread and pottery, the hanging net and the rope beside the barrel. The two shed views also appear when Émile goes ashore in 701 and in its preview. The wharf cat has a smoother stride, finer whiskers, eyelids and rounded paws. The simple point-and-click toolbar remains a trial in 703 only.
+In *The Day the Soldiers Came*, students can turn the view around the iron range and copper kettle, the bread and pottery, the hanging net and the rope beside the barrel. The two shed views also appear when Émile goes ashore in 701 and in its preview. The wharf cat has a smoother stride, finer whiskers, eyelids and rounded paws. The parish hall now shares the yard’s point-and-click controls.
 
 Compared the earlier and revised views in Chromium at 1366 × 768 and 390 × 844. Checked the live result of #132, the opening, map and Anne’s adventure, the two routes into the shed, keyboard and pointer controls, both cat conversations, pause and reduced motion, story return and the fallback without 3D. Fixed low contrast on that fallback and a delay hiding Pause when reduced motion takes effect. The story tables and save keys still match #132.
 
@@ -61,7 +69,7 @@ Passage 701 now has a new opening illustration with its seven original labels. T
 
 [Review #119](https://github.com/NSEducation/storygames/pull/119) · [See Émile in High](../quest-preview/?graphics=high&view=emile#day-the-soldiers-came/701) · [School Chromebook](../quest-preview/?graphics=school&view=emile#day-the-soldiers-came/701) · [Papa’s compass](review-pictures/pubnico/compass-1366-after.png)
 
-In 703, open the upper right menu to find **See Émile** and **Follow**. In the other walks, choose **See Émile** to bring the actual walking figure into focus, or **Follow** to move closer while walking. One model serves all eleven quests and their adjoining locations. He wears his working clothes in 701, 703, 704, 739 and 770. He wears service dress in 710, 713, 717, 722, 723 and 785. The civilian outfit, service tailoring and facial likeness are interpretations for review. The service cap omits a unit badge pending confirmation. His face uses a generated colour map on curved geometry. Older WebGL devices without a spare texture slot keep the shaded geometry. School mode reduces the mesh and uses a smaller map. The ten walking illustrations and matching gallery pictures now show the same figure.
+In 703 and 704, open the upper right menu to find **See Émile** and **Follow**. In the other walks, choose **See Émile** to bring the actual walking figure into focus, or **Follow** to move closer while walking. One model serves all eleven quests and their adjoining locations. He wears his working clothes in 701, 703, 704, 739 and 770. He wears service dress in 710, 713, 717, 722, 723 and 785. The civilian outfit, service tailoring and facial likeness are interpretations for review. The service cap omits a unit badge pending confirmation. His face uses a generated colour map on curved geometry. Older WebGL devices without a spare texture slot keep the shaded geometry. School mode reduces the mesh and uses a smaller map. The ten walking illustrations and matching gallery pictures now show the same figure.
 
 The graphics checks caught two problems in the earlier room code. Daylight now has the window width it needs, and the shed’s workbench no longer hides the bench used in other interiors. [The player test](../review-tests/emile_walks.py) checks both settings, movement and camera controls. Use `--rooms --portraits DIR` for room transitions and rendered face captures. Most movement checks skip drawing the pixels. Separate rendered checks covered the dory, shed, actual walking, conversations, text access, school setting, openings, map and adventure at phone or laptop sizes. These checks do not establish frame rates on physical school hardware.
 
@@ -91,7 +99,7 @@ Use **Pause motion** to hold the view. Reduced motion lets students switch direc
 
 [Try the controls](../day-the-soldiers-came/?graphics=high&view=yard#quest=703) · [School Chromebook](../day-the-soldiers-came/?graphics=school&view=yard#quest=703) · [Review #131](https://github.com/NSEducation/storygames/pull/131)
 
-Only passage **703** in *The Day the Soldiers Came* uses the adventure toolbar. In the story, choose **Sit with Mémère** and open the optional quest. Choose **Walk** to move, **Look** to see a person or object up close, **Hand** to do an action and **Talk** to ask questions. **Hint** gives a written clue on request. **More** has alternative destinations, camera views and the map. The upper right menu has the graphics, motion and text settings.
+Passages **703** and **704** in *The Day the Soldiers Came* use the adventure toolbar. In the story, choose **Sit with Mémère** and open the optional quest. Choose **Walk** to move, **Look** to see a person or object up close, **Hand** to do an action and **Talk** to ask questions. **Hint** gives a written clue on request. **More** has alternative destinations, camera views and the map. The upper right menu has the graphics, motion and text settings.
 
 The yard, kitchen and waterside shed share this one toolbar. The quest field book is gone here. Tasks, the family story note, conversations and the saved journey still work. The direct link leaves a saved story alone. **Story** on that link opens Émile’s story selection. From the story it closes the walk and returns focus to the launch button.
 
