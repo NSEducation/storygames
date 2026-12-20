@@ -50,7 +50,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 1 | 4 estimated | Added close-ups as Émile walks up to subjects in the parish hall and drew a brown pointing hand. | [#142](https://github.com/NSEducation/storygames/pull/142) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Removed the Study object button from the parish hall close-ups. | [#143](https://github.com/NSEducation/storygames/pull/143) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Roll out the parish hall tools and walk-up close-ups across the games and preview. | [#144](https://github.com/NSEducation/storygames/pull/144) [#145](https://github.com/NSEducation/storygames/pull/145) [#146](https://github.com/NSEducation/storygames/pull/146) [#147](https://github.com/NSEducation/storygames/pull/147) [#148](https://github.com/NSEducation/storygames/pull/148) [#149](https://github.com/NSEducation/storygames/pull/149) |
-| 2026-12-20 | Codex | 5 | 20 estimated | Compared character expressions and poses, prepared a reusable prompt and made two private painting studies. Story pages unchanged. | — |
+| 2026-12-20 | Codex | 5 | 20 estimated | Compared character expressions and poses, prepared a reusable prompt and made two private painting studies. Story pages unchanged. | [#150](https://github.com/NSEducation/storygames/pull/150) |
 
 ## Starting point
 
