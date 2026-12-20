@@ -53,7 +53,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 5 | 20 estimated | Compared character expressions and poses, prepared a reusable prompt and made two private painting studies. Story pages unchanged. | [#150](https://github.com/NSEducation/storygames/pull/150) |
 | 2026-12-20 | Codex | 5 | 20 estimated | Reviewed The Milling Table’s 117 passage illustrations and improved the characters while keeping the interactive scenes. | [#151](https://github.com/NSEducation/storygames/pull/151) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Refined necks, shoulders, faces and clothing across the three stories in The Milling Table and checked the moving figures. | [#152](https://github.com/NSEducation/storygames/pull/152) |
-| 2026-12-20 | Codex | 1 | 4 estimated | Refined story faces, expressions and gaze, added blinking and checked the existing animations. | [#153](https://github.com/NSEducation/storygames/pull/153) [#154](https://github.com/NSEducation/storygames/pull/154) [#155](https://github.com/NSEducation/storygames/pull/155) [#156](https://github.com/NSEducation/storygames/pull/156) |
+| 2026-12-20 | Codex | 1 | 4 estimated | Refined story faces, expressions and gaze, added blinking and checked the existing animations. | [#153](https://github.com/NSEducation/storygames/pull/153) [#154](https://github.com/NSEducation/storygames/pull/154) [#155](https://github.com/NSEducation/storygames/pull/155) [#156](https://github.com/NSEducation/storygames/pull/156) [#157](https://github.com/NSEducation/storygames/pull/157) |
 
 ## Starting point
 

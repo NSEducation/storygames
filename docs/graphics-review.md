@@ -1,5 +1,13 @@
 # Story Games artwork review
 
+## Expressions in The Day the Soldiers Came · 20 December 2026
+
+[The Day the Soldiers Came · #157](https://github.com/NSEducation/storygames/pull/157) · [Compare twelve faces](review-pictures/cast/day-the-soldiers-came-expressions.jpg)
+
+Anne, Pierre, Qalipu and Émile now look towards the people they are listening to in selected scenes. Changes in the eyes, mouth and posture distinguish attention, alarm and reassurance. Service caps and helmet straps now frame the face. Compare Anne in 44 and 104, Pierre in 202 and 254, Qalipu in 506 and 619, and Émile in 725 and 757. Ask Acadian and Mi’kmaw reviewers about clothing, family resemblance and reactions to displacement. The civilian route in 776 still shares a uniformed figure with another branch. Existing painted scenes are outside this change.
+
+Compared the cover and all 454 passages with the previous version. 1,056 face drawings occur across the cover and 357 passages, including repeated and partially hidden figures. All 1,736 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.
+
 ## Expressions in The Words We Carry · 20 December 2026
 
 [The Words We Carry · #156](https://github.com/NSEducation/storygames/pull/156) · [Compare twelve faces](review-pictures/cast/words-we-carry-expressions.jpg)
