@@ -26,6 +26,8 @@ Pierre stands taller than his companions. Compare his later appearance in 327 wi
 
 ## The Milling Table
 
+[20 December · Faces and posture #152](https://github.com/NSEducation/storygames/pull/152) · [Compare heads, necks and shoulders](review-pictures/cast/milling-necklines.jpg)
+
 [20 December · Story characters #151](https://github.com/NSEducation/storygames/pull/151) · [Scenes for community review](graphics-review.md#the-milling-table--20-december-2026)
 
 [Faces](review-pictures/cast/milling-faces.jpg) · [Kirsty](review-pictures/cast/milling-kirsty.jpg) · [Angus](review-pictures/cast/milling-angus.jpg) · [Mary](review-pictures/cast/milling-mary.jpg)
