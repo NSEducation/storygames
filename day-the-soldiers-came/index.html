@@ -953,7 +953,7 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-options,#sheet .fq-classic .fq-main-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px}
 #sheet .fq-classic .fq-main-actions{padding:2px 9px 9px;flex-wrap:nowrap}
 #sheet .fq-classic .fq-main-actions>button{
- display:flex;align-items:center;justify-content:center;flex:1 1 0;gap:9px;
+ display:flex;align-items:center;justify-content:center;flex:1 1 0;
  min-width:0;min-height:50px;padding:6px;line-height:1.1;text-align:center;
  border-radius:6px;border:1px solid #72928e;background:#214748;color:#fff9ec;
  font:bold 1rem/1.12 "Atkinson Hyperlegible",Arial,sans-serif
@@ -995,7 +995,6 @@ body:has(.journey[open]){overflow:hidden}
  #sheet .fq-classic .fq-bar button:not(.fq-settings){font-size:15px;padding:4px 7px}
  #sheet .fq-classic .fq-goal{padding:6px 8px;gap:4px}
  #sheet .fq-classic .fq-main-actions{gap:4px;padding:2px 5px 6px}
- #sheet .fq-classic .fq-main-actions>button{gap:3px;flex-direction:column;font-size:15px;padding:6px 1px}
  #sheet .fq-classic .fq-options .fq-graphics{min-width:0}
  #sheet .fq-classic .fq-settings-panel{gap:6px;padding:7px 5px}
  #sheet .fq-classic .fq-drawer .fq-options{gap:5px}
@@ -1014,7 +1013,7 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-main-actions>button:active{box-shadow:inset 0 0 0 2px #b98b42}
 #sheet .fq-classic .fq-main-actions>button:is([aria-pressed=true],[aria-expanded=true],:hover),
 #sheet .fq-classic .fq-bar button.fq-hint{background:linear-gradient(#fff0c7,#f7ce7b);border-color:#d0a060;color:#192f46;box-shadow:inset 0 -2px #bc8945}
-#sheet .fq-classic .fq-icon{width:32px;height:32px;object-fit:contain;margin:0;filter:drop-shadow(0 1px 1px #05172a88)}
+#sheet .fq-classic .fq-icon{width:36px;height:36px;object-fit:contain;margin:0;filter:drop-shadow(0 1px 1px #05172a88)}
 #sheet .fq-classic .fq-game .pq-stage.pq-roaming,
 #sheet .fq-classic .fq-game .pq-stage.pq-roaming :is(canvas.pq-world,button,button::before,button::after){cursor:var(--yard-pointer,auto)!important}
 #sheet .fq-classic .fq-game .pq-stage .fq-scene-label{top:3%;bottom:auto}
@@ -1059,8 +1058,8 @@ body:has(.journey[open]){overflow:hidden}
 body:has(:is(#perspective-activity-703,#perspective-activity-704):not([hidden])) #toast{pointer-events:none}
 @media(max-width:650px){
  #sheet .fq-classic .fq-main-actions{padding-block:5px}
- #sheet .fq-classic .fq-icon{width:29px;height:29px}
- #sheet .fq-classic .fq-main-actions>button{gap:2px;padding:4px 0}
+ #sheet .fq-classic .fq-icon{width:34px;height:34px}
+ #sheet .fq-classic .fq-main-actions>button{padding:4px 0}
 }
 
 /* Use the existing short feedback label while the yard is open.
@@ -7033,8 +7032,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-parish-2';
-const VERSION_LABEL = 'December 20, 2026 · Point and click in the parish hall';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-picture-tools-1';
+const VERSION_LABEL = 'December 20, 2026 · Picture controls in West Pubnico';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -13385,11 +13384,17 @@ const yardTools=(()=>{
       <path d="M5 32Q17 11 32 13T59 32Q47 20 32 20T5 32" fill="#2a2526" stroke="none"/>
       <circle cx="26.6" cy="26" r="4.3" fill="white" stroke="none"/>
       <circle cx="38" cy="36" r="1.7" fill="#fffde7" stroke="none"/>`,
-    use:`<path d="M24 51C20 47 17 41 12 36L5 28C2 23 7 20 12 23L21 31V9C21 0 30 0 30 8V23C30 16 39 16 39 23V26C39 19 48 20 48 27V29C49 23 56 25 56 31C56 43 52 46 50 52Z" fill="url(#glove)"/>
-      <path d="M30 21V30M39 23V31M48 26V33M21 31Q31 35 30 43M51 39Q50 45 46 47" stroke="#a86b3d" fill="none" stroke-width="2"/>
-      <path d="M24 28V9Q24 6 26 6M8 25 16 32M33 22 33 26M42 25 42 28" stroke="#fffce2" fill="none" stroke-width="2.5"/>
-      <path d="M20 49 53 49 52 61H21Z" fill="url(#sea)"/>
-      <path d="M22 52H51" stroke="#f7d38c"/><circle cx="45" cy="56.4" r="2" stroke="none" fill="#ffe38b"/>`,
+    use:`<g fill="none" stroke="#452d16" stroke-width="5">
+        <path id="tap" d="M5 6 9 10M18 3 17 8M3 19 8 18"/>
+        <use href="#tap" stroke="#ffe18a" stroke-width="3"/>
+      </g>
+      <path d="M31 54Q26 50 20 49L8 46C3 45 3 37 10 36L22 36 13 22C8 15 15 10 20 15L29 25C28 19 35 17 39 22 39 17 46 16 49 22 52 19 56 21 58 26Q62 34 55 46L53 50Z" fill="url(#glove)" stroke-width="3.1"/>
+      <path fill="#bea47a" stroke="none" d="M8 43Q20 45 24 44L31 49 50 43Q56 38 58 30 59 38 52 48L30 53Q26 49 20 48L9 45Z"/>
+      <path fill="none" stroke="#554332" stroke-width="2.3" d="M28 24 33 31M38 21 42 28M49 22 51 27M21 36Q26 36 29 39"/>
+      <path fill="none" stroke="#fff" stroke-width="3" d="M15 19Q14 16 17 17L24 25M9 40 17 39"/>
+      <path d="M27 51 55 43 59 54 31 62Z" fill="url(#cuff)" stroke-width="3"/>
+      <path d="M29 53 55 45" stroke="#ffd68a" stroke-width="2.6"/>
+      <circle cx="51" cy="51" r="2.3" fill="#ffe4a5" stroke-width="1.4"/>`,
     talk:`<path fill="url(#rim)" d="M11 44Q3 39 3 28C3-2 61-2 61 28Q61 50 30 50L12 60 15 46Z"/>
       <path fill="url(#ivory)" d="M17 41Q7 37 7 27C7 3 57 3 57 27Q57 45 29 45L17 53 20 42Z" stroke="#bd8b4c" stroke-width="1.5"/>
       <path d="M13 22Q20 10 39 13" stroke="#fff" fill="none" stroke-width="3"/>
@@ -13404,7 +13409,8 @@ const yardTools=(()=>{
   };
   const palette={
     gold:['#ffffdf','#f5d58b','#b96b2c'],rim:['#fff5c4','#daa557','#895020','#ffe5a2'],
-    ivory:['#c2bda6','#fffef5','#f5e3bb'],glove:['#fffdee','#ffe4b4','#d08a51'],
+    ivory:['#c2bda6','#fffef5','#f5e3bb'],glove:['#ffffff','#fffdf3','#e8d4a9'],
+    cuff:['#54849c','#1c3f60','#102337'],
     sea:['#0e292b','#236466','#58b5a8'],leather:['#f6c47a','#af5d2c','#61351e']
   };
   const tools={};
@@ -13485,9 +13491,6 @@ function perspectiveQuest(id, standalone=false) {
     openQuestWalk();
   };
   function openQuestWalk(caught=[],readOnly=false){
-    const instruction=el('p',{class:'readable pq-instruction',text:short?
-      'Explore three details in this imagined scene. Return to your story at any time.':
-      'Find three clues or talk with a character. The scene and conversations are imagined from the story.'});
     const location=el('h3',{class:'readable pq-location',text:q.location});
     const stage=el('div',{class:'pq-stage','data-place':'quest'});
     const makeCanvas=()=>el('canvas',{class:'pq-world','aria-hidden':'true',width:640,height:360});
@@ -14904,6 +14907,15 @@ function perspectiveQuest(id, standalone=false) {
     info?.addEventListener('close',refreshCrossing);
     const nextStop=()=>!done.has(source)?source:!done.has(recipient)||!used?recipient:
       task.targets.findIndex((_,i)=>!done.has(i));
+    const steps=yard?[
+      'Follow a strand of the fishing net to a knot.',
+      'Ask Mémère who told her about Pierre.',
+      'Find the snowshoes. Where did the family hang them?'
+    ]:meeting?[
+      'Check Alice’s tin box. What are people putting in it?',
+      'Read the recruiting poster. What does it ask people to do?',
+      'Listen at the crowded bench. What does the fisherman remember?'
+    ]:null;
     function remember(){
       updateCount();
       passage.hidden=!walking;
@@ -14951,6 +14963,12 @@ function perspectiveQuest(id, standalone=false) {
       objectiveLabel.textContent=allDone()?'Quest complete':using?'Choose a target':'Your task';
       goalLine.textContent=allDone()?(classic?'You’ve explored all three clues.':'Your field book is complete for this scene.'):using?
         task.use:task.goal;
+      if(classic&&!allDone()){
+        const i=nextStop();
+        objectiveLabel.textContent='Your task';
+        goalLine.textContent=textMode?'Choose “'+task.targets[i].name+'”, then “'+
+          (i===recipient?task.use:task.targets[i].action)+'”.':steps[i];
+      }
       tool.hidden=!done.has(source);
       tool.disabled=used;
       tool.setAttribute('aria-pressed',String(using));
@@ -14963,7 +14981,8 @@ function perspectiveQuest(id, standalone=false) {
       finish.hidden=visiting||!allDone();
       if(visiting&&walking){
         objectiveLabel.textContent=player.inspect?.label||'Explore nearby';
-        goalLine.textContent=player.inspect?.note||(classic?'Choose an action and tap the picture.':
+        goalLine.textContent=player.inspect?.note||(classic?
+          'Use the eye to inspect the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'.':
           'Look at the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'. Choose 3 to return.');
         tool.hidden=true;
       }
@@ -14976,7 +14995,8 @@ function perspectiveQuest(id, standalone=false) {
         objectiveLabel.textContent=shot==='shoes'?'Over the door':shot==='net'?'On the line':'With Mémère';
         goalLine.textContent=shot==='net'?'Trace the lighter strand to the knot.':
           shot==='shoes'?'Drag to see the lacing and the bindings. What can the snowshoes tell you on their own?':
-          player.inspect.gear?'Look where the twine passes through the mesh.':'Drag to look around, or walk the yard to collect the clues.';
+          player.inspect.gear?'Look where the twine passes through the mesh.':
+          shot==='shore'?'Choose the compass to walk over to Mémère.':'Choose the hand to find out who told Mémère about Pierre.';
       }
       // The result is already visible under the icons. Text view keeps all the cards.
       if(meeting)notebook.hidden=walking;
@@ -14988,7 +15008,7 @@ function perspectiveQuest(id, standalone=false) {
       }else if(classic&&walking&&!visiting&&shown>=0){
         const t=task.targets[shown];
         objectiveLabel.textContent=allDone()?'Quest complete':t.name;
-        goalLine.textContent=done.has(shown)?t.result:t.action+'. Choose Hand to try it.';
+        goalLine.textContent=done.has(shown)?t.result:t.action+'. Select the Hand icon.';
       }
       if(!finish.hidden)finish.replaceChildren(el('strong',{text:'Quest complete'}),el('span',{class:'readable',text:task.finish}));
       action.hidden=selectedStop<0;
@@ -15066,7 +15086,9 @@ function perspectiveQuest(id, standalone=false) {
       if(using&&meeting&&walking){clearLook();toolbar.select('use');}
       else remember();
       if(using){
-        guidance.textContent=task.use+'. Select a person or object in the scene, or choose a destination.';
+        guidance.textContent=classic&&walking?(meeting?'Tap the poster to compare it with Alice’s collection.':
+          'Use the hand on the snowshoes to compare them with Mémère’s story.'):
+          task.use+'. Select a person or object in the scene, or choose a destination.';
         hintBox.hidden=false;
       }else hintBox.hidden=true;
     }
@@ -15087,7 +15109,8 @@ function perspectiveQuest(id, standalone=false) {
           hints[1]=meeting?['Look on the table to the left of Alice.','Look for the poster below the flag.',
             'Look along the bench on the right.'][i]:['Look for the net beside the water.','Look beside the house for Mémère working on the net.',
             'Look just above the front door for the pair of snowshoes.'][i];
-          hints[2]='Choose Hand, then tap '+t.name+' to try “'+(useHere?task.use:t.action)+'”.';
+          hints[2]='Choose the hand, then tap '+(meeting?['Alice’s tin box','the recruiting poster','the crowded bench']:
+            ['the fishing net','Mémère','the snowshoes'])[i]+'.';
           if(textMode)hints[1]=hints[2]='Choose '+q.clues[i][0]+', then “'+(useHere?task.use:t.action)+'”.';
         }
         guidance.textContent=hints[hintStep];
@@ -15231,10 +15254,11 @@ function perspectiveQuest(id, standalone=false) {
       loom.append(memoryPanel);
     }
     goalLine.setAttribute('aria-live','polite');
-    body.append(instruction,loom,compact,travel,reading,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close,...(info?[info]:[]),chat);
+    if(!classic)body.append(el('p',{class:'readable pq-instruction',text:short?
+      'This scene is imagined from the story. You can return at any time.':
+      'The scene and conversation are imagined from the story. You can return at any time.'}));
+    body.append(loom,compact,travel,reading,panel,controls,modeStatus,clueList,status,notebookInstruction,notebook,answer,close,...(info?[info]:[]),chat);
     travel.prepend(targets);
-    instruction.textContent=short?'This scene is imagined from the story. You can return at any time.':
-      'The scene and conversation are imagined from the story. You can return at any time.';
     guide.textContent='Walk with the arrows or WASD. Tap a clue (1–3) or a person (5 or 6). Walk to a gold arrow or use 4'+(extra?' or 7':'')+' to visit a nearby place. Press 3 there to return. E explores what’s close. Drag or use Q and R to turn. H gives a hint. B opens the field book. Esc leaves the area.';
     if(classic)guide.textContent='Pick Walk, Look, Hand or Talk and tap the picture. Walk with the arrows or WASD. Choose 1–3 for clues, 5 to speak, 4 or 7 to visit another room. Use 3 to return. H gives a hint. Drag or use Q and R to turn.';
     status.setAttribute('aria-live','polite');
@@ -15326,10 +15350,15 @@ function perspectiveQuest(id, standalone=false) {
       const mainBar=el('div',{class:'fq-main-actions',role:'group','aria-label':'Pick an action, then tap the scene'});
       const entries=[];
       let verb='walk';
+      function setIcon(control,icon,name){
+        control.replaceChildren(questIcon(icon));
+        control.setAttribute('aria-label',name);
+        control.title=name;
+      }
       const make=(key,name,icon,action)=>{
-        const b=button('fq-verb-'+key,name,action);
+        const b=button('fq-verb-'+key,'',action);
         b.dataset.v=key;
-        b.prepend(questIcon(icon));
+        setIcon(b,icon,name);
         mainBar.append(b);return b;
       };
       const walkMode=make('walk','Walk','walk',()=>select('walk'));
@@ -15421,7 +15450,7 @@ function perspectiveQuest(id, standalone=false) {
           else goToObject(i);
         }else if(person){
           const subject=world.portraitView(person.at);
-          player.inspect={person,at:person.at,view:subject?.view,subject,label:person.name,note:'Choose Talk to ask a question.'};
+          player.inspect={person,at:person.at,view:subject?.view,subject,label:person.name,note:'Choose the speech bubble to ask a question.'};
           remember();paint();
         }else if(visiting)seeNearby(i);
         else if(i<3)showTarget(i);
@@ -15494,8 +15523,7 @@ function perspectiveQuest(id, standalone=false) {
       modes.replaceChildren(flat);
       flat.classList.add('pq-text-toggle');
       walk.classList.add('fq-btn');
-      walk.textContent='Walk';
-      walk.prepend(questIcon('walk'));
+      setIcon(walk,'walk','Walk');
       askLocal.classList.add('fq-verb-talk');
       askLocal.dataset.v='talk';
       if(yard)mainBar.insertBefore(askLocal,more);
@@ -15521,7 +15549,6 @@ function perspectiveQuest(id, standalone=false) {
       loom.append(notice);
       // Named alternatives and keyboard shortcuts use the same action as a tap.
       destinations.forEach((button,i)=>button.onclick=()=>pick(i));
-      for(const b of [walkMode,lookMode,useMode,talkMode])b.title=b.textContent+' · choose this, then tap the picture';
       function sync(){
         const watching=!!player.inspect?.watch;
         turnNote.hidden=!player.inspect?.study;
@@ -15535,17 +15562,12 @@ function perspectiveQuest(id, standalone=false) {
         if(player.inspect?.tabby){
           objectiveLabel.textContent=cat.name;
           goalLine.textContent=player.inspect.pet?'Prrrrr. “A little to the left, Émile. You’ve nearly got it.”':
-            'The cat looks straight at you. Try Hand to scratch its ears, or Talk to ask a question.';
+            'The cat looks straight at you. Use the hand to scratch its ears or the speech bubble to ask a question.';
         }
         if(!walking||visiting&&place.secondary&&verb==='talk')verb='walk';
-        if(!watching&&!visiting&&walking&&verb!=='walk'&&!allDone()&&!using&&!player.inspect&&selectedStop<0){
-          objectiveLabel.textContent=verb==='look'?'Look':verb==='use'?'Hand':'Talk';
-          goalLine.textContent=verb==='look'?'Tap a person or an object to look closer.':
-            verb==='use'?'Tap something to try an action.':'Tap someone to start a conversation.';
-        }
         if(stage.dataset.verb!==verb){
           stage.dataset.verb=verb;
-          const hotspot={walk:'16 16',look:'16 16',use:'13 2',talk:'6 29'}[verb];
+          const hotspot={walk:'16 16',look:'16 16',use:'7 8',talk:'6 29'}[verb];
           stage.style.setProperty('--yard-pointer','url("'+yardTools[verb]+'") '+hotspot+', pointer');
         }
         for(const b of [walkMode,lookMode,useMode,talkMode]){
@@ -15555,11 +15577,10 @@ function perspectiveQuest(id, standalone=false) {
         talkMode.hidden=!walking||watching||people.hidden;
         if(watching){
           walkMode.hidden=true;
-          watch.replaceChildren(questIcon('walk'),'Walk');
-          watch.title='Walk the yard';
+          setIcon(watch,'walk','Walk the yard');
           watch.removeAttribute('aria-pressed');
         }
-        if(watching)askLocal.replaceChildren(questIcon('talk'),'Talk');
+        if(watching)setIcon(askLocal,'talk','Talk to Mémère');
         more.hidden=!walking;walk.hidden=walking||!world||textMode;
         help.hidden=false;
         settings.hidden=textMode;

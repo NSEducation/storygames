@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 42 | 542–742 |
-| Hands-on time | 30–50 hours | 156 minutes | 32 h 36 min to 52 h 36 min |
+| Prompts or tasks | 500–700 | 43 | 543–743 |
+| Hands-on time | 30–50 hours | 160 minutes | 32 h 40 min to 52 h 40 min |
 | Active days | 29 | 1 new date | 30 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 57 min to 53 h 15 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **32 h to 53 h 20 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -42,6 +42,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex (scheduled) | 1 | 0 | Rebuilt Émile’s hall and fishing pictures, checked 108 portrait uses and kept Odile visible in the kitchen. | [#135](https://github.com/NSEducation/storygames/pull/135) |
 | 2026-12-20 | Codex (scheduled) | 1 | 0 | Rebuilt Émile’s playable parish meeting, entrance, kitchen, people and three memories in 704. | [#136](https://github.com/NSEducation/storygames/pull/136) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Restored the adventure icons and short replies in the parish hall, entrance and kitchen in 704. | [#137](https://github.com/NSEducation/storygames/pull/137) |
+| 2026-12-20 | Codex | 1 | 4 estimated | Simplified Émile’s quest toolbar, drew a new hand pointer and added one task at a time in 703 and 704. | [#138](https://github.com/NSEducation/storygames/pull/138) |
 
 ## Starting point
 
