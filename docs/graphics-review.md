@@ -14,6 +14,8 @@
 
 Checked the public release of #167, including the route through 890, with and without WebGL. Compared the new views with the earlier game, the full Lantern Reach harbour, Émile’s portraits, and the 701 dory in motion. Compared High and School Chromebook in Chromium at 1366 × 768 and 390 × 844, including the two doorways, replies, both returns, the history note, movement, reduced motion and the gallery still. Tested all 33 picture labels in the four Halifax scenes. Classroom hardware, historical review and the remaining camera angles are still open. The gallery text still uses the older “Field book” wording.
 
+After [#168](https://github.com/NSEducation/storygames/pull/168) went live, we checked the published game in Chromium at both sizes. We replayed the four routes into the parish hall, the fisherman’s greeting and reply, and the wharf conversations. We checked the gallery and still against the new picture, then checked the four Halifax illustrations, 33 labels, motion and navigation. [The wharf screenshots](development-record.md#what-émile-carries) show what remains in the inventory after talking to Papa. Hardware and community review remain open.
+
 ## Expressions in The Day the Soldiers Came · 20 December 2026
 
 [The Day the Soldiers Came · #157](https://github.com/NSEducation/storygames/pull/157) · [Compare twelve faces](review-pictures/cast/day-the-soldiers-came-expressions.jpg)
