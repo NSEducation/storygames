@@ -31,7 +31,7 @@ def progress(page):
     """Both the visible counts and the saved clues and actions must be unchanged."""
     return page.evaluate("""() => [
         document.querySelector('.pq-count').textContent,
-        document.querySelector('.fq-total').textContent,
+        document.querySelector('.fq-total, .fq-progress').textContent,
         Object.keys(localStorage).filter(k => k.startsWith('storygames-perspective-discovery-')
             || k.startsWith('storygames-web-preview-')).sort().map(k => [k, localStorage[k]])
     ]""")
@@ -48,6 +48,9 @@ def save_portrait(canvas, path):
 
 
 def conversations(page, args, scene, area, people):
+    yard = scene.endswith('-pubnicoYard')
+    if yard and not args.text:
+        activate(page.locator('.fq-explore-menu'), args.touch)
     buttons = page.locator('.fq-people button:visible')
     buttons.first.wait_for()
     assert buttons.count() == len(people), (scene, area, buttons.all_text_contents())
@@ -79,7 +82,13 @@ def conversations(page, args, scene, area, people):
                 activate(option, args.touch)
                 answer = chat.locator('.fq-said')
                 assert answer.is_visible() and answer.text_content() == expected, (tag, prompt)
-                assert answer.evaluate('el => document.activeElement === el'), tag
+                if yard:
+                    assert not choices.count() and not chat.locator('.fq-asked').count(), tag
+                    advance = chat.locator('.fq-continue')
+                    assert advance.evaluate('el => document.activeElement === el'), tag
+                    activate(advance, args.touch)
+                else:
+                    assert answer.evaluate('el => document.activeElement === el'), tag
             assert not choices.filter(has_text=follow).count(), tag
         if i == 0:
             activate(chat.locator('.fq-again'), args.touch)
@@ -110,7 +119,10 @@ def visit(page, args, slug, setting):
         start = location.inner_text()
         conversations(page, args, scene, 'main', people['main'])
         assert progress(page) == before, scene
-        if args.touch:
+        if args.touch and setting == 'pubnicoYard':
+            page.locator('.fq-explore-menu').tap()
+            page.locator('.fq-passage').tap()
+        elif args.touch:
             page.locator('.fq-way').tap()
         else:
             stage.press('4')
@@ -121,7 +133,7 @@ def visit(page, args, slug, setting):
             page.locator('.fq-passage').tap()
         else:
             stage.press('3')
-        page.locator('.fq-way').wait_for()
+        page.locator('.pq-stage[data-place=quest]' if setting == 'pubnicoYard' else '.fq-way').wait_for()
         assert location.inner_text() == start and stage.get_attribute('data-place') == 'quest', scene
         assert page.locator('.pq-world').evaluate("""c => {
             const gl = c.getContext('webgl');
@@ -183,7 +195,7 @@ def run(page, args, origin):
                     activate(page.locator('.dory-walk'), args.touch)
             count = visit(page, args, slug, setting)
             if not args.preview:
-                activate(page.locator('.pq-body > .secondary'), args.touch)
+                activate(page.locator('.fq-return' if setting == 'pubnicoYard' else '.pq-body > .secondary'), args.touch)
                 assert route == page.evaluate('JSON.stringify([current, trail])'), setting
             assert not errors, errors
             total += 1

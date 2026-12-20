@@ -24,6 +24,18 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Explore without markers in 703, #134](https://github.com/NSEducation/storygames/pull/134) · [Play the yard](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=yard#quest=703)
+
+| View | Earlier | Updated |
+|---|---|---|
+| Yard at 1366 × 768 | [With markers](review-pictures/pubnico/explore/before-1366.webp) | [High](review-pictures/pubnico/explore/yard-1366.webp) |
+| Yard at 390 × 844 | [With markers](review-pictures/pubnico/explore/before-390.webp) | [School](review-pictures/pubnico/explore/yard-390.webp) |
+| Inside | [Earlier kitchen](review-pictures/pubnico/yard-kitchen.webp) | [Kitchen](review-pictures/pubnico/explore/kitchen.webp) · [Shed](review-pictures/pubnico/explore/store.webp) |
+| Conversation on a phone | [Earlier reply](review-pictures/pubnico/explore/before-chat.webp) | [Questions](review-pictures/pubnico/explore/questions.webp) · [One reply](review-pictures/pubnico/explore/answer.webp) · [Follow-up](review-pictures/pubnico/explore/follow.webp) |
+| People in the story | [Earlier yard controls](review-pictures/pubnico/yard-tools-390.jpg) | [Mémère](review-pictures/pubnico/explore/memere.webp) · [Odile](review-pictures/pubnico/explore/odile.webp) |
+
+Choose **Talk**, then tap someone. Pick a question, tap the reply and try the follow-up. **More** lists people and destinations for students who prefer a list. Try the door, the kettle and the rope with **Look**. Check how easily students discover each place and whether the written hints help. Keep the pilot in passage 703 while gathering feedback.
+
 **December 20, 2026** · [Émile’s kitchen and the waterside shed, #133](https://github.com/NSEducation/storygames/pull/133) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school&view=table#quest=703) · [Shed in the 701 preview](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=rope#day-the-soldiers-came/701)
 
 In 703, enter the kitchen or the shed. Choose **Look** or **Hand** on an object. Drag across it or use **Q** and **R**. Choose **Back to view** to keep walking. In 701, go ashore from the dory and try the same gear. Compare the light on the kettle and the barrel with the lantern in Lantern Reach. Watch the steam and the reflection through the shed window, then turn on reduced motion.

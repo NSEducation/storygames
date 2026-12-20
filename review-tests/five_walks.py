@@ -121,10 +121,12 @@ EXERCISE = """async ({id,text})=>{
   hit('.pq-launch');
   if(get('.dory-walk')) hit('.dory-walk');
   const stage=get('.pq-stage'), pins=()=>list('.pq-beacon').filter(visible);
+  const yard=q.setting==='pubnicoYard';
+  const clearView=()=>!list('.pq-beacon,.pq-marker,.fq-way,.fq-exit,.fq-bubble').some(visible);
   const count=()=>get('.pq-count').textContent;
   const exits=[nearbyPlace(q.setting)];
   if(WALK_LANDSCAPES[q.setting]?.extra)exits.push(nearbyPlace(q.setting,true));
-  const main=()=>visible(get('.pq-stage.pq-roaming')) && pins().length===3 &&
+  const main=()=>visible(get('.pq-stage.pq-roaming')) && (yard?clearView():pins().length===3) &&
     get('.pq-location').textContent===q.location;
   function press(key){
     stage.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
@@ -143,18 +145,25 @@ EXERCISE = """async ({id,text})=>{
     fits('text');
   }else{
     await until(main,'launch');
-    check(!!get('.fq-exit')===(exits.length===2),'extra exit count');
+    if(!yard)check(!!get('.fq-exit')===(exits.length===2),'extra exit count');
     const start=count();
     fits('start');
     for(const [j,place] of exits.entries()){
-      hit(j?'.fq-exit':'.fq-way');
+      if(yard)press(j?'7':'4');
+      else hit(j?'.fq-exit':'.fq-way');
       await until(()=>stage.dataset.place===place.kind && visible(stage),'enter '+place.name);
       check(get('.pq-location').textContent===place.name && place.sights.length===2,'place or sights');
       check(!visible(get('.fq-way'))&&!visible(get('.fq-exit')),'exit still shown');
       fits(place.name);
       for(const [i,sight] of place.sights.entries()){
-        check(pins()[i]?.title===sight.label,'missing '+sight.label);
-        hit('.pq-beacon',i);
+        if(yard){
+          check(clearView(),'unexpected markers in '+place.name);
+          check(list('.pq-targets button')[i]?.textContent.includes(sight.label),'missing '+sight.label);
+          press(String(i+1));
+        }else{
+          check(pins()[i]?.title===sight.label,'missing '+sight.label);
+          hit('.pq-beacon',i);
+        }
         await until(()=>visible(get('.fq-widen')),sight.label);
         check(!pins().length && get('.fq-line').textContent===sight.note,'wrong sight '+sight.label);
         fits(sight.label);
@@ -167,10 +176,10 @@ EXERCISE = """async ({id,text})=>{
     }
   }
 
-  const yard=q.setting==='pubnicoYard';
   const [first,last]=task.pair, other=3-first-last;
   for(const i of [first,other,last]){
-    hit(text?'.pq-clues button':'.pq-beacon',i);
+    if(yard&&!text)press(String(i+1));
+    else hit(text?'.pq-clues button':'.pq-beacon',i);
     await until(()=>visible(get('.pq-detail')) &&
       get('.pq-detail').textContent.startsWith(q.clues[i][0]),'clue '+i);
     if(i===other)check(visible(get('.fq-item-message'))&&!get('.fq-item').disabled,'incorrect target');
