@@ -35,6 +35,16 @@ In 704 the old fisherman opens his hand and his neighbour leans in. The officer 
 
 Four story passages no longer share a single picture. The Camp Hill corridor and steps, the Starr factory and rebuilding in Richmond show different points in Émile’s story. Blinks, smoke, snow and light follow the motion setting. In the enlarged viewer the selected label stays in view even when a longer description appears.
 
+### What Émile carries
+
+**20 December 2026** · [#169](https://github.com/NSEducation/storygames/pull/169) · [The wharf prototype](https://nseducation.github.io/storygames/day-the-soldiers-came/emile-adventure/) · [The 3D quest](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=701)
+
+In the prototype, use the hand on the coil at the left of the wharf. The [rope appears in the first of nine slots](review-pictures/pubnico/voices/inventory-rope-taken.webp). Ask Papa about the war and [his compass appears beside the rope](review-pictures/pubnico/voices/inventory-herring.webp). Select an item to hold it and tap where you want to try it. The bag opens the full list.
+
+[The move to optional 3D walks](https://github.com/NSEducation/storygames/pull/33) removed the links to the separate adventures from this story. Students can skip a walk without losing a story choice. The walks record their own observations. The nine slots stayed in the prototypes, which have their own saves.
+
+In the main story, **Search this place** at 701 adds the rope to Émile’s belongings. We checked the published game at phone and laptop sizes. We jumped ahead to test the same danger with and without the rope. The story automatically used it to reach 882 in one run and stayed at 810 in the other. No controls or saved progress changed in this review.
+
 ### A Little History at the parish hall
 
 **20 December 2026** · [#167](https://github.com/NSEducation/storygames/pull/167) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/hall-history.jpg)
