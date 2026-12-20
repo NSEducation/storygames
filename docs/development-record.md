@@ -73,11 +73,17 @@ Use **Pause motion** to hold the view. Reduced motion lets students switch direc
 
 [Try the controls](../day-the-soldiers-came/?graphics=high&view=yard#quest=703) · [School Chromebook](../day-the-soldiers-came/?graphics=school&view=yard#quest=703) · [Review #131](https://github.com/NSEducation/storygames/pull/131)
 
-Only passage **703** in *The Day the Soldiers Came* uses the original adventure icons. In the story, choose **Sit with Mémère** and open the optional quest. Choose **Walk** to move, **Look** to see a person or object up close, **Hand** to do an action and **Talk** to ask questions. **Hint** highlights what to try next. **More** has alternative destinations, camera views and the map. The upper right menu has the graphics, motion and text settings.
+Only passage **703** in *The Day the Soldiers Came* uses the adventure toolbar. In the story, choose **Sit with Mémère** and open the optional quest. Choose **Walk** to move, **Look** to see a person or object up close, **Hand** to do an action and **Talk** to ask questions. **Hint** highlights what to try next. **More** has alternative destinations, camera views and the map. The upper right menu has the graphics, motion and text settings.
 
 The yard, kitchen and waterside shed share this one toolbar. The quest field book is gone here. Tasks, the family story note, conversations and the saved journey still work. The direct link leaves a saved story alone. **Story** on that link opens Émile’s story selection. From the story it closes the walk and returns focus to the launch button.
 
 Chromium checks covered phone touch at 390 × 844 and keyboard at 1366 × 768. They included High and School, clues, hints, close-ups, conversation follow-ups, both destinations, motion and saved progress. Separate checks covered text fallback and return to the story. The audit against 5b30837 found no changes to story tables or save keys. The original adventure pages, other 208 quests and separate preview keep their interfaces. Wait for Mark’s feedback on this example before applying the layout elsewhere. Actual school hardware and student usability still need review.
+
+[Review #132](https://github.com/NSEducation/storygames/pull/132) keeps the same pilot and matches the story page’s colours. The selected tool stays on the pointer over objects, people and the passing cat. **Hand** acts immediately and shows the result just below the controls. Conversations use the speaker’s name. The smaller **Suggest** control keeps a 44-pixel touch target.
+
+Choose **Talk** and **Wharf cat**, or use **More** and **Find the cat** for a close-up. Try **Hand** to scratch its ears. The cat’s jokes are a fictional aside. They add no clues or saved answers. The story, historical dialogue and pictures of people are unchanged.
+
+A tap on the net originally scrolled a short phone page by 413 pixels. Retesting at 390 × 660 and 1366 × 768 confirmed that the stage stayed put when using Hand from both the direct link and the story. The room checks included the kitchen stove and table and the shed’s net and barrel. [Compare the pictures](graphics-review.md#west-pubnico). Student feedback and a check on a school device are still outstanding.
 
 ### Mémère’s fishing net, passage 703
 

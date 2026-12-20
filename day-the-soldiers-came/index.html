@@ -950,7 +950,7 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-icon{flex:none;pointer-events:none;vertical-align:middle}
 #sheet .fq-classic .fq-main-actions>button::before{display:none}
 #sheet .fq-classic .fq-main-actions>button:is([aria-pressed=true],[aria-expanded=true],:hover){background:#ffe19b;color:#153335;border-color:#ffeab7;text-decoration:none;box-shadow:inset 0 -3px #bf8736}
-#sheet .fq-classic .fq-main-actions>button:not(:hover):not([aria-pressed=true]) .fq-icon[data-verb=walk]{filter:brightness(2.7)}
+
 #sheet .fq-classic .fq-main-actions>button:hover{background:#fff0c3}
 #sheet .fq-classic .fq-game .pq-stage .pq-beacon .fq-icon{width:21px;height:21px;filter:drop-shadow(0 1px 1px #24190688)}
 #sheet .fq-classic .fq-game .pq-stage button.pq-beacon::after{inset:7px;background:#193938}
@@ -958,8 +958,7 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-game .pq-stage button.pq-beacon:is(:hover,:focus-visible,.fq-next,[data-near=true])::after{border-color:white;background:#ffcd5b}
 #sheet .fq-classic .fq-number{position:absolute;right:0;top:0;font:bold 12px/16px "Atkinson Hyperlegible",sans-serif;width:16px;border-radius:50%;background:#fff4d0;color:#173334;box-shadow:0 1px 3px #1824127a;pointer-events:none}
 #sheet .fq-classic .fq-back{font-size:21px}
-#sheet .fq-classic .fq-game [data-verb=use] canvas.pq-world{cursor:pointer!important}
-#sheet .fq-classic .fq-game [data-verb=look]:not(.fq-watching) canvas.pq-world{cursor:zoom-in!important}
+
 #sheet .fq-classic .fq-drawer,#sheet .fq-classic .fq-access{padding:9px 12px;background:#1c4241;border-block:1px solid #617f77;color:#fff9ec}
 #sheet .fq-classic .fq-settings-panel,#sheet .fq-classic .fq-talk-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 #sheet .fq-classic .fq-settings-panel .pq-modes{justify-content:center;padding:0;align-items:center;flex-wrap:wrap}
@@ -1000,6 +999,82 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .pq-stage.fq-inspecting :is(.fq-bubble,.pq-beacon,.fq-pennant,.fq-way,.fq-exit,.fq-route){display:none!important}
 #sheet .fq-classic .fq-game.fq-landry button.fq-watch:not(:hover){background:#214748;color:#fff9ec}
 
+/* Use the story's paper, navy and gold for the yard and its dialogue. */
+#sheet .fq-classic .fq-game{--shade:#182f49;--cream:#fffaf0;--gold:#ffda89;background:var(--shade);border-color:#14273a}
+#sheet .fq-classic .fq-bar{background:var(--paper);border-bottom:2px solid #bc985e}
+#sheet .fq-classic .fq-titlebar .pq-location,#sheet .fq-classic button.fq-settings{color:var(--sea)}
+#sheet .fq-classic .fq-bar button.fq-return,#sheet .fq-classic .fq-main-actions>button,#sheet .fq-classic .fq-game.fq-landry button.fq-watch:not(:hover){color:#fff9ed;background:linear-gradient(#304f70,#203c5b);border:1px solid #637d97}
+#sheet .fq-classic .fq-main-actions{padding-block:7px}
+#sheet .fq-classic .fq-game .pq-stage,#sheet .fq-classic .fq-main-actions{-webkit-tap-highlight-color:transparent}
+#sheet .fq-classic .fq-main-actions>button:active{box-shadow:inset 0 0 0 2px #b98b42}
+#sheet .fq-classic .fq-main-actions>button:is([aria-pressed=true],[aria-expanded=true],:hover),
+#sheet .fq-classic .fq-bar button.fq-hint{background:linear-gradient(#fff0c7,#f7ce7b);border-color:#d0a060;color:#192f46;box-shadow:inset 0 -2px #bc8945}
+#sheet .fq-classic .fq-icon{width:32px;height:32px;object-fit:contain;margin:0;filter:drop-shadow(0 1px 1px #05172a88)}
+#sheet .fq-classic .pq-stage .fq-bubble::before{display:none}
+#sheet .fq-classic .fq-game .pq-stage button.pq-beacon::after{inset:5px;background:#152e47;border-color:#f2d8a0}
+#sheet .fq-classic .fq-game .pq-stage button.pq-beacon .fq-icon{width:25px;height:25px}
+#sheet .fq-classic .fq-game .pq-stage button.fq-bubble .fq-icon{width:36px;height:36px}
+#sheet .fq-classic .fq-game .pq-stage.pq-roaming,
+#sheet .fq-classic .fq-game .pq-stage.pq-roaming :is(canvas.pq-world,button,button::before,button::after){cursor:var(--yard-pointer,auto)!important}
+#sheet .fq-classic .fq-game .pq-stage .fq-scene-label{top:3%;bottom:auto}
+#sheet .fq-classic .fq-goal{background:var(--paper);border-top:1px solid #bd995e}
+#sheet .fq-classic .fq-goal .fq-heading{color:var(--ink);line-height:1.3}
+#sheet .fq-classic .fq-goal .fq-label{color:var(--sea)}
+#sheet .fq-classic .fq-goal .fq-item{background:var(--sea);color:white}
+#sheet .fq-classic .fq-detail-controls:has(>button:not([hidden])){padding-block:6px}
+#sheet .fq-classic .fq-drawer,#sheet .fq-classic .fq-access{background:#203851}
+#sheet .fq-classic .fq-cat{display:inline-flex;gap:6px;align-items:center;justify-content:center}
+#sheet .fq-classic .fq-talk-panel .fq-cat{flex:auto}
+#sheet .fq-classic .fq-chat{background:var(--paper);color:var(--ink);border:1px solid #b59454}
+#sheet .fq-classic .fq-chat :is(h3,.fq-ask,.fq-asked){color:var(--sea)}
+#sheet .fq-classic .fq-chat .fq-said{border-color:#c4a063}
+#sheet .fq-classic .fq-chat .fq-questions button{background:var(--sea);color:white}
+#sheet .fq-classic .fq-chat .fq-questions button:hover{background:var(--sea-hover)}
+#sheet .fq-classic .fq-chat button:focus-visible{outline-color:var(--sea)}
+#sheet .fq-classic .fq-chat .fq-chat-actions{border-color:var(--rule)}
+#sheet .fq-classic .fq-chat .fq-chat-actions button{color:var(--sea);background:#fffcf3;border-color:#94a5b1}
+#sheet .fq-classic .fq-chat .fq-chat-actions button:hover{background:#e4ebf0}
+#sheet .fq-classic .fq-chat .sg-suggest{background-color:#143f40;color:white;background-clip:padding-box}
+#sheet .fq-classic .fq-chat .sg-suggest:hover{background-color:#215b58}
+#sheet .fq-classic .fq-chat .fq-chat-actions .fq-bye{background:#ffdf9c;color:#142e43}
+#sheet .fq-classic .fq-chat .fq-chat-actions .fq-bye:hover{background:#ffcc64}
+body:has(#perspective-activity-703:not([hidden])) #toast{pointer-events:none}
+@media(max-width:650px){
+ #sheet .fq-classic .fq-main-actions{padding-block:5px}
+ #sheet .fq-classic .fq-icon{width:29px;height:29px}
+ #sheet .fq-classic .fq-main-actions>button{gap:2px;padding:4px 0}
+}
+
+/* Use the existing short feedback label while the yard is open.
+   A transparent border leaves a 44px target around the smaller control. */
+body:has(#perspective-activity-703:not([hidden])) #sgSuggest,
+#perspective-activity-703 dialog > .sg-suggest {
+  box-sizing:border-box;
+  min-width:44px;
+  min-height:44px;
+  padding:2px 9px;
+  gap:5px;
+  font-size:14px;
+  line-height:1.2;
+  border:6px solid transparent;
+  background-clip:padding-box;
+  border-radius:22px;
+  box-shadow:none;
+}
+#perspective-activity-703 dialog > .sg-suggest {
+  margin:0 auto;
+  justify-self:center;
+}
+body:has(#perspective-activity-703:not([hidden])) #sgSuggest svg,
+#perspective-activity-703 dialog > .sg-suggest svg {width:17px;height:17px}
+body:has(#perspective-activity-703:not([hidden])) #sgSuggest .sg-full,
+#perspective-activity-703 dialog > .sg-suggest .sg-full {display:none!important}
+body:has(#perspective-activity-703:not([hidden])) #sgSuggest .sg-brief,
+#perspective-activity-703 dialog > .sg-suggest .sg-brief {display:inline!important}
+@media(max-width:640px){
+  body:has(#perspective-activity-703:not([hidden])) #sgSuggest {padding:0}
+  body:has(#perspective-activity-703:not([hidden])) #sgSuggest .sg-brief {display:none!important}
+}
 </style>
 </head><body>
 <!DOCTYPE html>
@@ -6843,8 +6918,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-19-yard-actions-1';
-const VERSION_LABEL = 'December 19, 2026 · Point and click in Émile’s yard';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-19-yard-actions-2';
+const VERSION_LABEL = 'December 19, 2026 · Émile and the wharf cat';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -13163,34 +13238,58 @@ function pubnicoPictures(){
   return draw;
 }
 
-// Use the original adventure toolbar artwork at any display size.
-const QUEST_ICONS={
-  walk:[".....DD.....","....DDDD....","...DDDDDD...","..D..DD..D..",".DD..DD..DD.","DDDDDDDDDDDD","DDDDDDDDDDDD",".DD..DD..DD.","..D..DD..D..","...DDDDDD...","....DDDD....",".....DD....."],
-  look:["............","............","...KKKKKK...","..KWWWWWWK..",".KWWWKKWWWK.","KWWWKBBKWWWK","KWWWKBBKWWWK",".KWWWKKWWWK.","..KWWWWWWK..","...KKKKKK...","............","............"],
-  use:["....KK......","...KSSK.....","...KSSK.....","...KSSKKK...","...KSSKSSKK.",".KKKSSKSSKSK","KSSKSSSSSKSK","KSSSSSSSSSSK",".KSSSSSSSSSK","..KSSSSSSSK.","...KSSSSSK..","....KKKKK..."],
-  talk:["............",".KKKKKKKKKK.","KWWWWWWWWWWK","KWWWWWWWWWWK","KWKKWKKWKKWK","KWWWWWWWWWWK","KWWWWWWWWWWK",".KKKWWKKKKK.","...KWK......","...KK.......","............","............"],
-  inv:["....KKKK....","...K....K...","...K....K...",".KKKKKKKKKK.","KNNNNNNNNNNK","KNNNNKKNNNNK","KNNNNKYNNNNK","KNNNNNNNNNNK","KNNNNNNNNNNK","KnnnnnnnnnnK",".KKKKKKKKKK.","............"],
-  help:["...KKKKKK...","..KYYYYYYK..",".KYYKKKKYYK.",".KYYK..KYYK.","..KK..KYYK..",".....KYYK...","....KYYK....","....KYYK....","....KKKK....","....KYYK....","....KYYK....","....KKKK...."],
-};
-function questIcon(verb){
-  const palette={K:'#1a1420',N:'#8a5a2a',n:'#6a4220',W:'#f4f4f4',B:'#3a6ad8',S:'#f2bf94',Y:'#e8c040',D:'#34405e'};
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('viewBox','0 0 12 12');
-  svg.setAttribute('width','24');svg.setAttribute('height','24');
-  svg.setAttribute('class','fq-icon');svg.setAttribute('aria-hidden','true');
-  svg.setAttribute('shape-rendering','crispEdges');svg.dataset.verb=verb;
-  const colours={};
-  QUEST_ICONS[verb].forEach((row,y)=>{
-    for(let x=0;x<row.length;x++){
-      const c=row[x];
-      if(palette[c])colours[c]=(colours[c]||'')+'M'+x+' '+y+'h1v1h-1Z';
-    }
-  });
-  for(const [c,d] of Object.entries(colours)){
-    const path=document.createElementNS(svg.namespaceURI,'path');
-    path.setAttribute('d',d);path.setAttribute('fill',palette[c]);svg.append(path);
+// Each yard tool uses the same drawing on its button, marker and pointer.
+// Standalone SVGs keep the small gradients and bevels crisp on high-DPI screens.
+const yardTools=(()=>{
+  const art={
+    walk:`<circle cx="32" cy="32" r="21" fill="#133539" stroke="url(#rim)" stroke-width="3"/>
+      <circle cx="32" cy="32" r="16" fill="none" stroke="#a67c41" stroke-width="1.3" stroke-dasharray="1 4"/>
+      <path fill="url(#gold)" d="M32 2 41 15 36 15 36 28 49 28 49 23 62 32 49 41 49 36 36 36 36 49 41 49 32 62 23 49 28 49 28 36 15 36 15 41 2 32 15 23 15 28 28 28 28 15 23 15Z"/>
+      <path fill="#fff4cc" stroke="none" d="M32 5 32 31 5 32 15 26 15 30 30 30 30 13 26 13Z"/>
+      <path fill="#9d5f28" stroke="none" d="M32 59 32 32 59 32 51 38 51 34 34 34 34 51 38 51Z"/>
+      <circle cx="32" cy="32" r="8" fill="url(#sea)" stroke="#ffefb2" stroke-width="2"/><circle cx="30" cy="29" r="2.4" fill="white" stroke="none"/>`,
+    look:`<path d="M2 32Q14 11 32 11T62 32Q49 52 32 52T2 32Z" fill="url(#gold)"/>
+      <path d="M5 32Q18 16 32 16T59 32Q46 48 32 48T5 32Z" fill="url(#ivory)"/>
+      <circle cx="32" cy="32" r="14.7" fill="url(#sea)"/>
+      <circle cx="32" cy="32" r="10.8" fill="none" stroke="#83dad0" stroke-width="4" stroke-dasharray="1 2"/>
+      <circle cx="32" cy="32" r="7.5" fill="#072326"/>
+      <path d="M5 32Q17 11 32 13T59 32Q47 20 32 20T5 32" fill="#2a2526" stroke="none"/>
+      <circle cx="26.6" cy="26" r="4.3" fill="white" stroke="none"/>
+      <circle cx="38" cy="36" r="1.7" fill="#fffde7" stroke="none"/>`,
+    use:`<path d="M24 51C20 47 17 41 12 36L5 28C2 23 7 20 12 23L21 31V9C21 0 30 0 30 8V23C30 16 39 16 39 23V26C39 19 48 20 48 27V29C49 23 56 25 56 31C56 43 52 46 50 52Z" fill="url(#glove)"/>
+      <path d="M30 21V30M39 23V31M48 26V33M21 31Q31 35 30 43M51 39Q50 45 46 47" stroke="#a86b3d" fill="none" stroke-width="2"/>
+      <path d="M24 28V9Q24 6 26 6M8 25 16 32M33 22 33 26M42 25 42 28" stroke="#fffce2" fill="none" stroke-width="2.5"/>
+      <path d="M20 49 53 49 52 61H21Z" fill="url(#sea)"/>
+      <path d="M22 52H51" stroke="#f7d38c"/><circle cx="45" cy="56.4" r="2" stroke="none" fill="#ffe38b"/>`,
+    talk:`<path fill="url(#rim)" d="M11 44Q3 39 3 28C3-2 61-2 61 28Q61 50 30 50L12 60 15 46Z"/>
+      <path fill="url(#ivory)" d="M17 41Q7 37 7 27C7 3 57 3 57 27Q57 45 29 45L17 53 20 42Z" stroke="#bd8b4c" stroke-width="1.5"/>
+      <path d="M13 22Q20 10 39 13" stroke="#fff" fill="none" stroke-width="3"/>
+      <g fill="#17393a" stroke="none"><circle cx="19" cy="28" r="4"/><circle cx="32" cy="28" r="4"/><circle cx="45" cy="28" r="4"/></g>`,
+    inv:`<path fill="none" stroke-width="9" d="M21 20V12Q21 6 27 6H37Q43 6 43 12V20"/>
+      <path fill="none" stroke="#d9a15d" stroke-width="4" d="M21 20V12Q21 6 27 6H37Q43 6 43 12V20"/>
+      <rect x="5" y="16" width="54" height="41" rx="7" fill="url(#leather)"/>
+      <path d="M5 30V20Q5 14 12 14H52Q59 14 59 20V30Q38 42 5 30Z" fill="url(#leather)"/>
+      <path d="M9 28Q32 39 55 28M9 19H55M11 52H53" stroke="#ffd99b" stroke-dasharray="2.5 3.2" fill="none" stroke-width="1.6"/>
+      <path d="M26 29H38V46L32 50 26 46Z" fill="#7b4020"/><rect x="25" y="33" width="14" height="10" rx="2" fill="url(#rim)"/>
+      <path d="M32 36V40" stroke-width="3"/>`
+  };
+  const palette={
+    gold:['#ffffdf','#f5d58b','#b96b2c'],rim:['#fff5c4','#daa557','#895020','#ffe5a2'],
+    ivory:['#c2bda6','#fffef5','#f5e3bb'],glove:['#fffdee','#ffe4b4','#d08a51'],
+    sea:['#0e292b','#236466','#58b5a8'],leather:['#f6c47a','#af5d2c','#61351e']
+  };
+  const tools={};
+  for(const [key,shape] of Object.entries(art)){
+    const defs=Object.entries(palette).filter(([id])=>shape.includes('#'+id+')')).map(([id,stops])=>
+      '<linearGradient id="'+id+'" x2="0" y2="1">'+stops.map((c,i)=>
+        '<stop offset="'+i/(stops.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>').join('');
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" stroke="#231c14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><defs>'+defs+'</defs>'+shape+'</svg>';
+    tools[key]='data:image/svg+xml,'+encodeURIComponent(svg);
   }
-  return svg;
+  return tools;
+})();
+function questIcon(verb){
+  return el('img',{class:'fq-icon','data-verb':verb,src:yardTools[verb],alt:'','aria-hidden':'true',draggable:'false',width:32,height:32});
 }
 
 function perspectiveQuest(id, standalone=false) {
@@ -14228,7 +14327,7 @@ function perspectiveQuest(id, standalone=false) {
         bindCanvas();
         openWorld();
         if(!world){fallback.hidden=false;setText(true);people.querySelector('button')?.focus();return;}
-        if(yard&&player.inspect?.person){
+        if(yard&&player.inspect?.person&&!player.inspect.tabby){
           const subject=world.portraitView(player.inspect.person.at);
           Object.assign(player.inspect,{subject,view:subject?.view});
         }
@@ -14383,11 +14482,12 @@ function perspectiveQuest(id, standalone=false) {
     // Take a still from this scene's own camera and restore the walking view.
     function drawPortrait(person,portrait){
       if(!world||!walking)return false;
-      const subject=world.portraitView(person.at);
+      const isCat=person===toolbar?.cat;
+      const subject=!isCat&&world.portraitView(person.at);
       const ctx=portrait.getContext('2d');
-      if(!subject||!ctx)return false;
+      if((!subject&&!isCat)||!ctx)return false;
       try{
-        const inspect=yard&&!visiting?{watch:true,angle:.28}:{view:subject.view,subject};
+        const inspect=isCat?{tabby:true}:yard&&!visiting?{watch:true,angle:.28}:{view:subject.view,subject};
         world.paint(0,0,{...player,inspect,moving:false,ambientMoving:false});
         const h=canvas.height,w=h*.8;
         portrait.width=384;portrait.height=480;
@@ -14403,14 +14503,15 @@ function perspectiveQuest(id, standalone=false) {
       const roaming=walking&&!textMode;
       if(roaming)pauseCrossing();
       const whatIf=q.imagined||q.setting==='minasDyke'||(inSide&&q.setting==='landryHearth')||(!inSide&&q.setting==='office');
-      const label=whatIf?'Imagined conversation · What if you could talk?':'Imagined conversation';
-      chat.setAttribute('aria-label',label+' · '+person.name);
+      const label=yard?'Talk with':whatIf?'Imagined conversation · What if you could talk?':'Imagined conversation';
+      const isCat=person===toolbar?.cat;
+      chat.setAttribute('aria-label',label+(yard?' ':' · ')+person.name);
       const portrait=el('canvas',{class:'fq-portrait',width:320,height:400,'aria-hidden':'true'});
       const picture=roaming&&illustrate;
       portrait.hidden=!roaming||(!picture&&!drawPortrait(person,portrait));
       if(picture){portrait.width=552;portrait.height=690;}
       const name=el('h3',{class:'readable',text:person.name,tabindex:'-1',autofocus:''});
-      const heading=el('div',{class:'fq-chat-head'},[el('p',{class:'readable fq-chat-label',text:label}),name]);
+      const heading=el('div',{class:'fq-chat-head'},yard?[name]:[el('p',{class:'readable fq-chat-label',text:label}),name]);
       const asked=el('p',{class:'readable fq-asked'});
       const said=el('p',{class:'readable fq-said',tabindex:'-1'});
       const prompt=el('p',{class:'readable fq-ask'});
@@ -14425,7 +14526,7 @@ function perspectiveQuest(id, standalone=false) {
       }
       const hasMemory=memory&&person===main[0];
       const topics=hasMemory?[...person.turns,memory.turn]:person.turns;
-      const prior=historyFor(person);
+      const prior=isCat?[]:historyFor(person);
       const choices=topics.map(([,answer,follow,reply],topic)=>{
 
         const choice=el('button',{type:'button',class:'readable'});
@@ -14433,7 +14534,7 @@ function perspectiveQuest(id, standalone=false) {
         choice.onclick=()=>{
           hush();
           const second=choice.hasAttribute('data-follow');
-          if(!standalone)rememberJourney('talk',voiceKey(person)+'.'+topic+(second?'.2':'.1'));
+          if(!standalone&&!isCat)rememberJourney('talk',voiceKey(person)+'.'+topic+(second?'.2':'.1'));
           asked.textContent='You asked “'+choice.textContent+'”';
           said.textContent=second?reply:answer;
           if(picture)picture(portrait,inSide?'speaking':'measuring');
@@ -14491,7 +14592,7 @@ function perspectiveQuest(id, standalone=false) {
           said.textContent=previous[first?1:3];
           asked.hidden=said.hidden=false;
         }
-      }else prompt.textContent=greetingFor(person,false);
+      }else prompt.textContent=isCat?'“Ah, Émile! Back from fishing? I’ll take my usual.”':greetingFor(person,false);
       chat.onclose=()=>{
         hush();
         if(roaming&&walking&&stage.isConnected){
@@ -14575,7 +14676,7 @@ function perspectiveQuest(id, standalone=false) {
       const target=look?.lifted?1:0;
       if(quiet||player.holdTime)player.lift=player.work=target;
       if(!world||!inView||document.hidden||textMode||talking||info?.open||chat.open||gauge?.open||study.open||
-         (look&&!look.watch&&!look.self&&!(yard&&visiting&&place.kind==='kitchen'&&look===place.sights[0]))||quiet||player.holdTime){
+         (look&&!look.watch&&!look.self&&!look.tabby&&!(yard&&visiting&&place.kind==='kitchen'&&look===place.sights[0]))||quiet||player.holdTime){
         pauseCrossing();
         if(quiet)player.ambient=world?.wildlife?6.7:null;
         return;
@@ -14711,6 +14812,11 @@ function perspectiveQuest(id, standalone=false) {
           shot==='shoes'?'Drag to see the lacing and the bindings. What can the snowshoes tell you on their own?':
           player.inspect.gear?'Look where the twine passes through the mesh.':'Drag to look around, or walk the yard to collect the clues.';
       }
+      if(yard&&walking&&!visiting&&selectedStop>=0){
+        const t=task.targets[selectedStop];
+        objectiveLabel.textContent=allDone()?'Quest complete':t.name;
+        goalLine.textContent=done.has(selectedStop)?t.result:t.action+'. Choose Hand to try it.';
+      }
       if(!finish.hidden)finish.replaceChildren(el('strong',{text:'Quest complete'}),el('span',{class:'readable',text:task.finish}));
       action.hidden=selectedStop<0;
       zoom.hidden=!walking||selectedStop<0;
@@ -14752,7 +14858,7 @@ function perspectiveQuest(id, standalone=false) {
       focusTask(i);remember();
       if(using&&i===recipient)respond(i);
       else if(using)message('Try the '+task.tool.toLowerCase()+' with another detail. The hint can help.');
-      compact.scrollIntoView({block:'nearest',behavior:'instant'});
+      if(!yard||!walking)compact.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     function respond(i){
       if(i<0||!found.has(i))return;
@@ -14770,7 +14876,7 @@ function perspectiveQuest(id, standalone=false) {
         else if(!motionOff()&&!player.moving&&!route.length)frameView(true);
         stage.focus({preventScroll:true});
       }else if(clueButtons[i].isConnected)clueButtons[i].focus({preventScroll:true});
-      compact.scrollIntoView({block:'nearest',behavior:'instant'});
+      if(!yard||!walking)compact.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     function armItem(){
       if(used||!done.has(source))return;
@@ -14848,7 +14954,11 @@ function perspectiveQuest(id, standalone=false) {
       sceneLabel.hidden=i===-1||!walking;
       if(!sceneLabel.hidden){
         if(i===-3){sceneLabel.textContent='Émile';return;}
-        if(i===-2){sceneLabel.textContent=world.animal;return;}
+        if(i===-2){
+          const verb=toolbar?.verb;
+          sceneLabel.textContent=!yard?world.animal:verb==='talk'?'Talk to the cat':verb==='use'?'Pet the cat':'Wharf cat';
+          return;
+        }
         if(visiting||i>=3){sceneLabel.textContent=stopName(i);return;}
         const t=task.targets[i];
         sceneLabel.textContent=(using?task.use:t.verb+' · '+t.name);
@@ -14857,12 +14967,25 @@ function perspectiveQuest(id, standalone=false) {
     // project() returns canvas coordinates. Use those same coordinates for touch and mouse hits.
     function pointAt(e){
       const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+      if(yard&&player.animalAt){
+        const [u,v]=player.animalAt;
+        if(Math.hypot(x-u*box.width/640,y-v*box.height/360)<Math.max(21,box.width*.04))return -2;
+      }
       if(yard&&toolbar.verb!=='walk'){
         // Include the body below each projected head in the touch target.
         const onFigure=pt=>pt&&Math.abs(x-pt[0]*box.width/640)<Math.max(14,box.width*.031)&&
           y>pt[1]*box.height/360-12&&y<pt[1]*box.height/360+box.height*(player.follow?.47:.22);
         if(onFigure(player.projected[firstPerson()]))return visiting||toolbar.verb==='talk'?firstPerson():1;
         if(toolbar.verb==='look'&&onFigure(player.here))return -3;
+        // A tap near either end of the mesh is as useful as one on the marker.
+        if(!visiting&&player.netCorners?.every(Boolean)){
+          const px=x*640/box.width,py=y*360/box.height;
+          const sides=player.netCorners.map(([a,b],i,points)=>{
+            const [c,d]=points[(i+1)%4];
+            return (c-a)*(py-b)-(d-b)*(px-a);
+          });
+          if(sides.every(n=>n>=0)||sides.every(n=>n<=0))return 0;
+        }
       }
       let best=-1,distance=Infinity;
       for(const [i,pt] of player.projected.entries()){
@@ -14957,20 +15080,23 @@ function perspectiveQuest(id, standalone=false) {
       canvas.addEventListener('pointerdown',e=>{
         if(talking||!e.isPrimary)return;
         pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId,angle:player.inspect?.angle};
+        if(yard&&walking&&!player.inspect)pointerStart.cat=pointAt(e)===-2;
         canvas.setPointerCapture?.(e.pointerId);
       });
       canvas.addEventListener('pointerup',e=>{if(pointerStart&&e.pointerId===pointerStart.id){const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(walking){
           if(pointerStart.dragging){finishTurn();return;}
           if(Math.hypot(dx,dy)<12){
             const rect=canvas.getBoundingClientRect();
-            const picked=player.inspect?-1:pointAt(e);
+            const picked=pointerStart.cat?-2:player.inspect?-1:pointAt(e);
             if(picked===-3)selfView.click();
+            else if(picked===-2&&yard)toolbar.meetCat();
             else if(picked===-2){
               notice.textContent=world.animal;identify(-2);
               clearTimeout(animalLabel);
               animalLabel=setTimeout(()=>{if(sceneLabel.textContent===world?.animal)identify(-1);},2300);
             }
             else if(picked>=0)(toolbar?.pick||goToObject)(picked);
+            else if(player.inspect&&yard&&toolbar.verb==='use')toolbar.touchDetail();
             else if(player.inspect){clearLook();paint();}
             else (toolbar?.ground||headTo)(world.groundPoint((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height));
           }else if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy))orbit(dx>0?-1:1);
@@ -14991,13 +15117,13 @@ function perspectiveQuest(id, standalone=false) {
         }
         if(!walking||player.inspect||e.pointerType==='touch'||e.buttons)return;
         const i=pointAt(e);identify(i);
-        canvas.style.cursor=i===-1?'crosshair':'pointer';
+        if(!yard)canvas.style.cursor=i===-1?'crosshair':'pointer';
       });
       canvas.addEventListener('pointerleave',()=>identify(-1));
       canvas.addEventListener('webglcontextlost',lost);
     }
     bindCanvas();
-    // Try the original adventure toolbar only in Émile's yard (passage 703).
+    // Only Émile’s yard and its two rooms use this action strip.
     // Reuse the walk, cameras, conversations and saved clues of this scene.
     const toolbar=yard?yardToolbar():null;
     function yardToolbar(){
@@ -15014,7 +15140,9 @@ function perspectiveQuest(id, standalone=false) {
       const lookMode=make('look','Look','look',()=>select('look'));
       const useMode=make('use','Hand','use',()=>select('use'));
       const talkMode=make('talk','Talk','talk',()=>{
-        if(player.inspect?.person){startConversation(player.inspect.person);return;}
+        if(player.inspect?.person){
+          verb='talk';sync();startConversation(player.inspect.person);return;
+        }
         if(!talkPanel.hidden){select('walk');return;}
         select('talk');
         show(talkPanel);
@@ -15042,20 +15170,34 @@ function perspectiveQuest(id, standalone=false) {
           box.hidden=open!==box;
           trigger.setAttribute('aria-expanded',String(!box.hidden));
         }
-        if(open)open.scrollIntoView({block:'nearest',behavior:'instant'});
+        if(open&&open!==talkPanel)open.scrollIntoView({block:'nearest',behavior:'instant'});
       }
       function toggle(box){show(box.hidden?box:null);}
       function centre(){
         stage.focus({preventScroll:true});
-        loom.scrollIntoView({block:'center',behavior:'instant'});
+
+      }
+      function touchDetail(){
+        if(player.inspect?.tabby){meetCat('use');return;}
+        if(player.inspect?.gear||player.inspect?.yardShot==='net'){
+          liftWork.click();
+          return;
+        }
+        if(player.inspect?.watch&&player.inspect.yardShot!=='shore'){
+          const i=player.inspect.yardShot==='shoes'?2:1;
+          clearLook();choose(i);labelStops();act(i);return;
+        }
+        if(player.inspect?.person){startConversation(player.inspect.person);return;}
+        clearLook();remember();paint();
       }
       function select(key){
         show(null);
         stopWalk(false);
         hintBox.hidden=true;
         verb=key;
+        if(player.inspect?.tabby&&key!=='walk'){meetCat(key);return;}
         if(key==='use'&&player.inspect?.watch&&player.inspect.yardShot!=='shore'){
-          if(player.inspect.gear){liftWork.click();return;}
+          if(player.inspect.gear||player.inspect.yardShot==='net'&&done.has(0)){liftWork.click();return;}
           const i=player.inspect.yardShot==='net'?0:player.inspect.yardShot==='shoes'?2:1;
           clearLook();choose(i);labelStops();act(i);return;
         }
@@ -15070,7 +15212,7 @@ function perspectiveQuest(id, standalone=false) {
       function act(i){
         if(!done.has(i)||i===recipient&&done.has(source)&&!used)respond(i);
         else yardView(['net','face','shoes'][i]);
-        compact.scrollIntoView({block:'nearest',behavior:'instant'});
+        centre();
       }
       function inspect(i){
         show(null);stopWalk(false);clearLook();
@@ -15090,6 +15232,12 @@ function perspectiveQuest(id, standalone=false) {
         if(!walking||!stops[i])return;
         show(null);
         if(verb==='look'){inspect(i);return;}
+        if(verb==='use'&&i<(visiting?2:3)){
+          stopWalk(false);clearLook();
+          if(visiting)seeNearby(i);
+          else{choose(i);labelStops();act(i);}
+          return;
+        }
         if(verb==='talk'&&!visiting&&i===1)i=firstPerson();
         if(verb==='talk'&&!personAt(i)&&i<(visiting?2:3)){
           tip('Choose a person or a speech bubble to talk.');return;
@@ -15098,13 +15246,35 @@ function perspectiveQuest(id, standalone=false) {
       }
       function tip(text){
         guidance.textContent=text;
-        hintBox.hidden=false;hintBox.scrollIntoView({block:'nearest',behavior:'instant'});
+        hintBox.hidden=false;
       }
       function ground(point){
         if(verb==='walk')headTo(point);
         else tip(verb==='talk'?'Tap the person or the speech bubble.':verb==='look'?
           'Tap a person or an object for a close-up.':'Tap a hand in the scene to use or examine that object.');
       }
+      // The cat is a playful aside, separate from the story and its saved evidence.
+      const cat={
+        name:'The wharf cat',
+        turns:[
+          ['Have you seen my fish?', 'I have, Émile. It was delicious.', 'Weren’t you supposed to guard it?',
+            'I did. Not a single gull got a bite.'],
+          ['Can you help Mémère with the net?', 'Of course. I’m an expert at tying knots.', 'Can you untie them too?',
+            'Émile, I’m a cat. That’s what the two of you are for.']
+        ]
+      };
+      function meetCat(action=verb){
+        if(visiting)return;
+        show(null);hintBox.hidden=true;
+        if(textMode){startConversation(cat,false);return;}
+        if(!walking)setWalking(true);
+        stopWalk(false);clearLook();sceneLabel.hidden=true;
+        player.inspect={tabby:true,person:cat,pet:action==='use'};
+        remember();paint();centre();
+        if(action==='talk')startConversation(cat,false);
+      }
+      const catTalk=button('fq-cat','Wharf cat',()=>meetCat('talk'));
+      const catLook=button('fq-cat-look','Find the cat',()=>{verb='look';meetCat();});
       const movesBox=el('details',{class:'fq-navigation'},[el('summary',{text:'Movement controls and map'}),drive,guide]);
       const pathsRow=el('div',{class:'fq-options'},[otherPassage,passage]);
       const progress=el('span',{class:'fq-progress',title:'Actions completed'});
@@ -15112,13 +15282,13 @@ function perspectiveQuest(id, standalone=false) {
       const goLine=el('div',{class:'fq-go-line'},[heading,progress]);
       const contextRow=el('div',{class:'fq-options fq-detail-controls'},[liftWork,widen]);
       const flatBox=el('div',{class:'fq-options fq-access'});
-      const talkPanel=panel('talk','People',talkMode,people);
+      const talkPanel=panel('talk','People',talkMode,people,catTalk);
       const places=panel('explore','Places and views',more,travel);
       const viewOptions=el('div',{class:'fq-options'},[lens,showPins,selfView,stillHarbour]);
       const options=panel('settings','Settings',settings,
         el('div',{class:'fq-options'},[graphics,lightStudy]),viewOptions,modes);
       // The extra destinations and accessible equivalents are always available under More.
-      travel.replaceChildren(goLine,targets,pathsRow,yardLens,movesBox,explore);
+      travel.replaceChildren(goLine,targets,pathsRow,yardLens,catLook,movesBox,explore);
       movesBox.append(home);
       modes.replaceChildren(flat);
       flat.classList.add('pq-text-toggle');
@@ -15144,8 +15314,7 @@ function perspectiveQuest(id, standalone=false) {
       titlebar.replaceChildren(location);
       bar.replaceChildren(close,titlebar,tools);
       bar.after(options);
-      dock.replaceChildren(objective,contextRow,mainBar,places,talkPanel,flatBox);
-      stage.after(hintBox);
+      dock.replaceChildren(mainBar,hintBox,objective,contextRow,greeting,places,talkPanel,flatBox);
       wharf.remove();
       notice.classList.add('fq-live');
       loom.append(notice);
@@ -15155,24 +15324,37 @@ function perspectiveQuest(id, standalone=false) {
         pin.replaceChildren(questIcon('use'),el('span',{class:'fq-number',text:String(i+1)}));
         destinations[i].onclick=()=>pick(i);
       }
-      for(const [i,bubble] of bubbles.entries())bubble.onclick=()=>pick(firstPerson()+i);
+      for(const [i,bubble] of bubbles.entries()){
+        bubble.append(questIcon('talk'));
+        bubble.onclick=()=>pick(firstPerson()+i);
+      }
       for(const b of [walkMode,lookMode,useMode,talkMode])b.title=b.textContent+' · choose this, then tap the picture';
       function sync(){
         const watching=!!player.inspect?.watch;
+        catTalk.hidden=catLook.hidden=visiting;
+        if(player.inspect?.tabby){
+          objectiveLabel.textContent=cat.name;
+          goalLine.textContent=player.inspect.pet?'Prrrrr. “A little to the left, Émile. You’ve nearly got it.”':
+            'The cat looks straight at you. Try Hand to scratch its ears, or Talk to ask a question.';
+        }
         if(!walking||visiting&&place.secondary&&verb==='talk')verb='walk';
-        if(!watching&&!visiting&&walking&&verb!=='walk'&&!allDone()&&!using&&!player.inspect){
+        if(!watching&&!visiting&&walking&&verb!=='walk'&&!allDone()&&!using&&!player.inspect&&selectedStop<0){
           objectiveLabel.textContent=verb==='look'?'Look':verb==='use'?'Hand':'Talk';
           goalLine.textContent=verb==='look'?'Tap a person or an object to look closer.':
-            verb==='use'?'Tap a hand in the scene to try an action.':'Choose Mémère or tap her speech bubble.';
+            verb==='use'?'Tap a hand to try an action, or pet the cat.':'Tap Mémère or the cat to start a conversation.';
         }
-        stage.dataset.verb=verb;
+        if(stage.dataset.verb!==verb){
+          stage.dataset.verb=verb;
+          const hotspot={walk:'16 16',look:'16 16',use:'13 2',talk:'6 29'}[verb];
+          stage.style.setProperty('--yard-pointer','url("'+yardTools[verb]+'") '+hotspot+', pointer');
+        }
         stage.classList.toggle('fq-inspecting',!!player.inspect);
         for(const b of [walkMode,lookMode,useMode,talkMode]){
           b.hidden=!walking;
           b.setAttribute('aria-pressed',String(b.dataset.v===verb));
         }
         for(const [i,pin] of pins.entries()){
-          const icon=visiting&&i===2?'back':verb==='look'?'look':'use';
+          const icon=visiting&&i===2?'back':verb==='look'?'look':verb==='talk'&&!visiting&&i===1?'talk':'use';
           if(pin.dataset.icon===icon)continue;
           pin.dataset.icon=icon;
           pin.firstElementChild.replaceWith(icon==='back'?el('span',{class:'fq-back',text:'↩'}):questIcon(icon));
@@ -15192,10 +15374,10 @@ function perspectiveQuest(id, standalone=false) {
         heading.textContent=visiting?'Nearby places':'Actions completed';
         flatBox.hidden=!textMode;
         if(textMode){
-          if(flat.parentNode!==flatBox)flatBox.append(flat,people);
+          if(flat.parentNode!==flatBox)flatBox.append(flat,people,catTalk);
         }else{
           if(flat.parentNode!==modes)modes.append(flat);
-          if(people.parentNode!==talkPanel)talkPanel.append(people);
+          if(people.parentNode!==talkPanel)talkPanel.append(people,catTalk);
         }
         const viewRow=player.inspect?.self?contextRow:viewOptions;
         if(selfView.parentNode!==viewRow)viewRow.append(selfView);
@@ -15214,7 +15396,7 @@ function perspectiveQuest(id, standalone=false) {
             b===showPins||b===stillHarbour||b===home)return;
         const fromPanel=b.closest('.fq-drawer');
         show(null);
-        if(fromPanel)loom.scrollIntoView({block:'center',behavior:'instant'});
+        if(fromPanel&&stage.getBoundingClientRect().top<55)loom.scrollIntoView({block:'center',behavior:'instant'});
       },true);
       // A quick tap sets a destination. Hold on the ground to walk only
       // until release. Leave swipes and close-up camera drags alone.
@@ -15251,7 +15433,7 @@ function perspectiveQuest(id, standalone=false) {
       });
       explore.addEventListener('click',()=>walk.focus());
       show(null);
-      return {sync,pick,act,ground,tip,get verb(){return verb;}};
+      return {sync,pick,act,ground,tip,cat,meetCat,touchDetail,get verb(){return verb;}};
     }
 
     // Stop gestures and paths on close. The story save and field book stay independent.
@@ -26725,7 +26907,8 @@ function pqWorld(canvas, scene, profile, side=null) {
     if(visitor)buffers.push(animalMesh);
 
     function passBy(player){
-      const [kind,dir,start,end,beach]=visitor,t=player.ambient;
+      const close=player.inspect?.tabby;
+      const [kind,dir,start,end,beach]=visitor,t=close?5:player.ambient;
       const bird=kind==='Gull'||kind==='Crow',flying=bird&&!beach;
       const size=kind==='Cat'?.65:kind==='Crow'?.8:1;
       const lift=beach?max(0,t-5):0;
@@ -26743,6 +26926,7 @@ function pqWorld(canvas, scene, profile, side=null) {
       joint=-1;
       local(x,.32+height,z,yaw,size,()=>{
         if(bird)seaOrLandBird(kind==='Gull',t,pace,beach);
+        else if(close)yardTabby(4.46+.16*sin(player.harbourTime||0),0,player.inspect.pet);
         else fourPaws(kind==='Cat',t,pace);
       });
       joint=0;
@@ -26759,7 +26943,7 @@ function pqWorld(canvas, scene, profile, side=null) {
     // A ginger tabby threads across the path behind the Landry house.
     // Keep the four footfalls locked to distance travelled. The ribcage
     // rolls over the planted side while the head stays relatively level.
-    function yardTabby(t,pace){
+    function yardTabby(t,pace,pet=false){
       const stride=26,phase=pace/stride,a=TAU*phase,roll=.28*sin(a),
         hip=.32*sin(2*a),chest=-.26*sin(2*a),amber='#c2743d',rust='#894224',
         stripe='#72371f',buff='#d69756',cream='#f8e2b7',white='#fff3d8';
@@ -26802,7 +26986,7 @@ function pqWorld(canvas, scene, profile, side=null) {
           }
         }
         for(const front of [false,true]){
-          const [dx,h]=footfall(phase+(side>0?.5:0)+(front?.27:0),stride/4,2.87);
+          const [dx,h]=pace===0?[side*.54,0]:footfall(phase+(side>0?.5:0)+(front?.27:0),stride/4,2.87);
           const X=front?5.67:-5.86,Z=side*1.87+(front?-roll:roll);
           const toe=X+dx;
           // Elbow points back. Hind knee comes forward, hock bends back.
@@ -26856,14 +27040,31 @@ function pqWorld(canvas, scene, profile, side=null) {
             D=[-1.54,2.09,s*1.43],E=[-.56+tilt,5.39+tilt,s*2.96];
           quad(rust,A,B,C,D);tri(stripe,A,D,E);tri(rust,D,B,E);tri(amber,A,C,E);tri(amber,C,B,E);
           if(!school)tri('#d78471',[.83,2.6,s*1.49],[.67,1.67,s*2.94],[-.2+tilt,4.84+tilt,s*2.83]);
-          const opened=abs(t-4.68)>.072;
-          oval('#322418',2.39,.39,s*2.18,.35,opened?.62:.11,.51,school?4:7);
-          if(opened&&!school){
+          const opened=!pet&&abs(t-4.68)>.072;
+          // In the close-up, turn the eyes forward and catch the light from the shore.
+          if(pace===0){
+            oval('#3c271b',2.62,.43,s*1.82,.42,opened?.67:.10,.68,8);
+            if(opened){
+              oval('#889743',2.84,.42,s*1.95,.29,.54,.56,8);
+              oval('#b5c778',2.97,.32,s*2.02,.21,.34,.4,7);
+              oval('#201918',3.15,.42,s*2.01,.14,.49,.18,6);
+              oval(white,3.25,.66,s*2.13,.112,.124,.115,5);
+            }
+            tri(rust,[1.19,3.07,s*.15],[1.49,2.99,s*.81],[2.63,1.38,s*.47]);
+            tri(stripe,[.35,1.06,s*3.43],[.39,.65,s*3.53],[2.4,.35,s*2.68]);
+            tri(rust,[.39,.18,s*3.51],[.52,-.19,s*3.51],[2.51,-.33,s*2.58]);
+          }else oval('#322418',2.39,.39,s*2.18,.35,opened?.62:.11,.51,school?4:7);
+          if(opened&&!school&&pace!==0){
             oval('#aeb963',2.62,.41,s*2.37,.19,.44,.32,5);
             oval('#241a13',2.77,.41,s*2.47,.12,.42,.14,5);
             oval(white,2.85,.61,s*2.54,.094,.097,.096,4);
           }
-          oval(white,3.17,-1.15,s*.81,1.03,.96,1.08,school?5:8);
+          oval(white,3.17,-1.15,s*.81,1.03,.96,1.08,pace===0?12:school?5:8);
+          if(pace===0){
+            oval(rust,4.2,-1.14,s*.79,.05,.075,.073,4);
+            oval(rust,4.14,-1.29,s*1.21,.05,.068,.068,4);
+            tri('#603427',[4.32,-1.04,0],[4.21,-1.65,s*.06],[4.14,-1.61,s*.76]);
+          }
           tri(rust,[1.35,1.2,s*2.85],[1.88,.73,s*2.77],[-.71,.38,s*3.51]);
           tri(stripe,[-.75,3.61,s*.41],[.55,3.49,s*1.2],[2.11,1.72,s*1.49]);
           if(!school)for(let j=-1;j<=1;j++)
@@ -26975,6 +27176,8 @@ function pqWorld(canvas, scene, profile, side=null) {
           if(shot==='shore')camera(-26,46,0,91,.40+a*.26,.13,514);
           if(shot==='shoes')camera(126,89,-54,76,-.148+a*.27,-.148,683);
           if(shot==='net')camera(-117.5,27,-55,76,.29+a*.28,.094,573);
+        }else if(yard&&player.inspect?.tabby){
+          camera(-4.7,9.25,79.4,64,-.98,.112,1020);
         }else if(worker&&player.inspect?.watch){
           const [x,y,z]=worker.face;
           const turn=worker.yaw-.23+player.inspect.angle*.34;
@@ -27182,7 +27385,7 @@ function pqWorld(canvas, scene, profile, side=null) {
       }
       // Draw the sky last, so opaque scenery masks the cloud shading.
       // A detail view looks through the character's eyes. Keep the subject unobstructed.
-      const passing=visitor&&player&&!player.inspect&&player.ambient!=null;
+      const passing=visitor&&player&&(player.inspect?.tabby||!player.inspect&&player.ambient!=null);
       if(player)player.animalAt=null;
       if(player?.inspect?.range){
         gl.clearColor(.085,.17,.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -27214,6 +27417,8 @@ function pqWorld(canvas, scene, profile, side=null) {
         player.here=visible([player.x,baseY+43*scale,player.z]);
         player.guidePath=player.route?.length?
           [[player.x,player.z],...player.route].map(([x,z])=>visible([x,ground,z])).filter(Boolean):[];
+        // Use the repair net’s two posts and lowest sag for the clickable area.
+        if(yard&&!player.inspect)player.netCorners=[[-176,54,-56],[-59,54,-56],[-59,11,-56],[-176,11,-56]].map(visible);
         return player.objects.map(visible);
       }
       if(subjects)return subjects.map((p,i)=>{
