@@ -159,6 +159,18 @@ EXERCISE = """async ({id,text})=>{
         check(!button.textContent.trim() && button.title &&
           button.getAttribute('aria-label')===button.title,verb+' icon label');
       }
+      const use=get('.fq-verb-use img');
+      check(use.dataset.verb===(hall?'gear':'use'),'wrong action icon');
+      if(hall){
+        check(!get('.fq-advice,.fq-dismiss'),'extra hint bar');
+        for(let i=0;i<3;i++)press('h');
+        const hint=get('.fq-goal .fq-task-hint');
+        check(visible(hint)&&!visible(get('.fq-line'))&&hint.textContent.includes('gear'),'inline gear hint');
+        hit('.fq-hint');
+        check(!visible(hint)&&visible(get('.fq-line')),'task did not return');
+        hit('.fq-verb-use');
+        check(stage.style.getPropertyValue('--yard-pointer').includes(use.src),'action cursor');
+      }
       for(const verb of ['look','use','talk','walk']){
         hit('.fq-verb-'+verb);
         check(get('.fq-line').textContent===prompt,verb+' replaced the task');
@@ -198,7 +210,7 @@ EXERCISE = """async ({id,text})=>{
   for(const i of [first,other,last]){
     if(hall&&!text){
       // The hall shows a single line under the scene. Look previews a clue,
-      // Hand acts on it, and the wrong target must leave the item selected.
+      // The gear acts on it, and the wrong target must leave the item selected.
       const previous=count();
       hit('.fq-verb-look');
       press(String(i+1));
