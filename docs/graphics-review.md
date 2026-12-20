@@ -88,6 +88,12 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## Quest controls
 
+### Leaving a conversation in the parish hall
+
+**20 December 2026** · [#166](https://github.com/NSEducation/storygames/pull/166) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/hall-talk.jpg)
+
+Checked the revised questions and replies with the existing portraits in passage 704. Reviewed phone and laptop captures of the hall and entryway. Tested leaving from the question list and during an answer, keyboard focus, the text fallback, reopening follow-ups, simulated read-aloud and the opening, map and adventure at 390 × 844 and 1366 × 768. At the largest text setting the smallest screens can require scrolling. Check the phrasing with students and community reviewers. The character art is unchanged.
+
 ### Meet Alice in the parish hall
 
 **20 December 2026** · [#165](https://github.com/NSEducation/storygames/pull/165) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/meet-alice.jpg)

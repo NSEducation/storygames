@@ -25,6 +25,14 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Leaving a conversation in the parish hall
+
+**20 December 2026** · [#166](https://github.com/NSEducation/storygames/pull/166) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/hall-talk.jpg)
+
+Students can tap or click the blurred background to leave a conversation with Alice, Basile or the fisherman. Goodbye and Escape remain available. A tap on the portrait stays in the conversation. The return keeps the player’s position and current view.
+
+The fisherman repeats what he called out. Basile introduces the Highlanders and the kilt himself. Alice learns about Papa or Mémère from Émile’s question only on the relevant path. The straight route lets him offer a hand at the door. Checked all four paths, including the extra stop at 890, and the direct quest link. The story passages, recorded sounds, choices and save keys are unchanged.
+
 ### Meet Alice in the parish hall
 
 **20 December 2026** · [#165](https://github.com/NSEducation/storygames/pull/165) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/meet-alice.jpg)
