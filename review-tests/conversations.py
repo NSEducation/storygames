@@ -143,7 +143,19 @@ def meet_alice(page, touch):
         chat = page.locator('.fq-chat[open]')
         assert chat.locator('h3').text_content() == 'Alice Comeau'
         assert chat.locator('.fq-questions button:visible').count() == 2
-        activate(chat.locator('.fq-bye'), touch)
+        # A tap on the portrait is inside the conversation. A tap in
+        # the blurred space above it should return to exactly this view.
+        portrait = chat.locator('.fq-portrait')
+        if touch:
+            portrait.tap()
+        else:
+            portrait.click()
+        assert chat.is_visible()
+        background = chat.tap if touch else chat.click
+        background(position={'x': 24, 'y': 24})
+        chat.wait_for(state='hidden')
+        page.wait_for_function("document.activeElement.matches('.pq-stage')")
+        assert page.locator('.fq-widen').is_visible() == close
         assert position() == start
     activate(page.locator('.fq-widen'), touch)
     activate(page.locator('.fq-verb-walk'), touch)
