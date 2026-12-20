@@ -58,6 +58,8 @@ def exercise(p, passage, task, touch, pictures):
     p.evaluate('id=>go(id,false)', passage)
     before = p.evaluate('()=>JSON.stringify([current,trail])')
     hit('.pq-launch')
+    if hall and locate('.hall-history[open]').count():
+        hit('.hall-continue')
     if locate('.dory-walk').count():
         hit('.dory-walk')
     locate('.pq-stage.pq-roaming').wait_for()
@@ -204,6 +206,7 @@ def text_tasks(browser, origin, books):
             const get=s=>document.querySelector('.pq-card '+s);
             const hit=s=>get(s).click();
             hit('.pq-launch');
+            get('.hall-history[open] .hall-continue')?.click();
             if(get('.pq-stage').offsetWidth)throw Error(id+' expected text view');
             for(const i of [b,3-a-b,a]){
               hit('.pq-clues button:nth-child('+(i+1)+')');
@@ -277,6 +280,7 @@ def detail_views(browser, origin, books):
             const root=document.querySelector('.pq-card');
             const get=s=>root.querySelector(s);
             get('.pq-launch').click();
+            get('.hall-history[open] .hall-continue')?.click();
             get('.dory-walk')?.click();
             const classic=!!document.querySelector('.pq-card.fq-classic');
             const hall=q.setting==='fishingWalk704';

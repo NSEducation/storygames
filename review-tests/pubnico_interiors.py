@@ -156,6 +156,7 @@ def check(browser, width, pictures):
             press('.fq-bye')
             press('.fq-verb-walk')
 
+        press('.hall-continue')
         capture('meeting')
         icons()
         # The eye can study any clue without completing its action.

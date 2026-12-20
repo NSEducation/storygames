@@ -25,6 +25,14 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### A Little History at the parish hall
+
+**20 December 2026** · [#167](https://github.com/NSEducation/storygames/pull/167) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/hall-history.jpg)
+
+On Émile’s first visit, two sentences explain what a parish is and how neighbours used the hall. Tap the note or the scene, press Enter or use Escape to continue. Choose Hint, then A Little History to read it again. The shared link, story walk and text view use the same dismissal flag in the browser. On a shared browser a second student may need Hint. If storage is blocked, the game remembers dismissal only while the page stays open.
+
+This trial changes passage 704 only. It keeps the original story, questions, clues, saves and audio. No personal information goes into the flag.
+
 ### Leaving a conversation in the parish hall
 
 **20 December 2026** · [#166](https://github.com/NSEducation/storygames/pull/166) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/hall-talk.jpg)

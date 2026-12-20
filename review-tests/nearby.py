@@ -223,6 +223,8 @@ def main():
                     page.evaluate('id=>go(id,false)', passage)
                     before = page.evaluate('JSON.stringify([current,trail])')
                     page.locator('.pq-launch').press('Enter')
+                    if scene == 'fishingWalk704':
+                        page.locator('.hall-continue').press('Enter')
                     if page.locator('.dory-walk').count():
                         page.locator('.dory-walk').press('Enter')
                     visit(page, scene, args.touch, args.pictures)

@@ -1048,8 +1048,8 @@ body:has(.journey[open]){overflow:hidden}
 #sheet .fq-classic .fq-chat .fq-next-line{display:block;text-align:right;color:#804122;margin-top:.35em}
 #sheet .fq-classic .fq-chat .fq-next-line::after{content:" ▾"}
 #sheet .fq-classic .fq-chat .ra-box{grid-area:1/3;margin:0;width:44px;padding:0;font-size:0}
-#sheet .fq-classic .fq-chat .ra-box::before{display:block;content:"";margin:auto;width:22px;height:22px;background:currentColor;mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M2 8h4l6-5v18l-6-5H2Z'/%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M15 8q4 4 0 8M18 4q8 8 0 16'/%3E%3C/svg%3E")}
-#sheet .fq-classic .fq-chat .ra-box[data-speaking]::before{mask:none;width:14px;height:14px}
+#sheet .fq-classic :is(.fq-chat,.hall-history) .ra-box::before{display:block;content:"";margin:auto;width:22px;height:22px;background:currentColor;mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M2 8h4l6-5v18l-6-5H2Z'/%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M15 8q4 4 0 8M18 4q8 8 0 16'/%3E%3C/svg%3E")}
+#sheet .fq-classic :is(.fq-chat,.hall-history) .ra-box[data-speaking]::before{mask:none;width:14px;height:14px}
 body:has(.fq-classic .pq-body:not([hidden])) #toast{pointer-events:none}
 @media(max-width:650px){
  #sheet .fq-classic .fq-main-actions{padding-block:5px}
@@ -1096,6 +1096,69 @@ body:has(.fq-classic .pq-body:not([hidden])) #sgSuggest .sg-brief,
 #sheet .fq-classic .fq-goal .fq-item{background:var(--sea,#203851)}
 #sheet .fq-classic .fq-goal .fq-line{overflow-wrap:anywhere}
 #sheet .fq-classic .fq-bar button.fq-return{white-space:nowrap;flex:none;overflow-wrap:normal;width:auto}
+/* A Little History, Émile's parish hall only. Leave the stage in view. */
+html:has(.hall-history[open]){overflow:hidden}
+#sheet .fq-classic dialog.hall-history[open]{
+  box-sizing:border-box;position:fixed;inset:12px 0 auto;margin:0 auto;
+  width:min(var(--hall-width,512px),calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 24px);
+  overflow:auto;overscroll-behavior:contain;cursor:pointer;touch-action:manipulation;
+  display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center;
+  color:#243238;background:linear-gradient(110deg,#ffefc880,transparent 38%,#fae4ae44),#fff8e6;
+  border:1px solid #916536;border-radius:15px;outline:1px solid #d4ad6b;outline-offset:-5px;
+  box-shadow:0 5px 18px #180c0454,0 1px 3px #3014064d;
+  padding:17px 23px 9px;font:normal calc(var(--base)*.92)/1.36 "Atkinson Hyperlegible",sans-serif;text-align:left
+}
+#sheet .hall-history::backdrop{background:linear-gradient(#20190d26 20%,#17243333 54%,#0a1a2b88);cursor:pointer}
+#sheet .hall-history .hall-note-title{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+#sheet .hall-history .hall-seal{flex:none;width:62px;line-height:0}
+#sheet .hall-history .hall-seal svg{width:100%;height:auto}
+#sheet .hall-history .hall-kicker{color:#784422;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.72em}
+#sheet .hall-history h3{margin:.08em 0 0;font:normal 1.65em/1.06 "IM Fell English",Georgia,serif;color:#143d42}
+#sheet .hall-history p{grid-column:1/-1;margin:10px 0 4px;padding-bottom:12px;border-bottom:1px solid #d8b87e;font:inherit;color:inherit;text-wrap:pretty}
+#sheet .hall-history button.hall-continue{
+  justify-self:start;padding:0 8px;margin-left:-8px;min-height:44px;border-radius:7px;font:700 .87em/1.2 "Atkinson Hyperlegible",sans-serif;
+  color:#154c50;box-shadow:none;border:0;background:transparent;text-align:left
+}
+#sheet .hall-history .hall-continue::after{content:" ▸";color:#975327}
+#sheet .hall-history button.hall-continue:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px;outline:none}
+@media(min-width:760px){
+  #sheet .fq-classic dialog.hall-history[open]{padding:16px 27px 8px}
+  #sheet .hall-history .hall-seal{width:58px}
+  #sheet .hall-history p{margin-top:8px}
+}
+#sheet .fq-classic .pq-body .hall-history :is(.ra-box,.sg-suggest){
+  grid-column:auto;grid-row:auto;display:grid;place-items:center;margin:0;
+  width:44px;height:44px;padding:0;font-size:0;gap:0;min-width:0;
+  background:#194448;background-clip:padding-box;border:4px solid transparent;
+  border-radius:50%;color:#fff8e1;box-shadow:none
+}
+#sheet .fq-classic .hall-history button:is(.ra-box,.sg-suggest):hover{background-color:#2f6267}
+#sheet .fq-classic .hall-history .sg-suggest .sg-brief{display:none!important}
+#sheet .hall-history button:focus-visible,#sheet .fq-classic button.hall-revisit:focus-visible{outline:2px solid #934418;outline-offset:0}
+#sheet .fq-classic .fq-goal button.hall-revisit{
+  display:block;font:700 .95em/1.2 "Atkinson Hyperlegible",sans-serif;
+  color:#154c50;background:none;box-shadow:none;border:0;min-height:44px;
+  text-decoration:underline;text-underline-offset:3px;text-align:left;padding:0 4px
+}
+@media(max-width:520px),(max-height:490px){
+  #sheet .fq-classic dialog.hall-history[open]{font-size:calc(var(--base)*.85);padding:14px 17px 7px}
+  #sheet .hall-history .hall-seal{width:51px}
+  #sheet .hall-history .hall-note-title{gap:10px}
+  #sheet .hall-history h3{font-size:1.5em}
+  #sheet .hall-history p{margin-top:8px;padding-bottom:9px}
+}
+@media(max-height:490px){
+  /* The sticky page header otherwise covers most of the stage above the card. */
+  body:has(.hall-history[open]) > header.bar{visibility:hidden}
+}
+@media(min-width:630px) and (max-height:490px){
+  #sheet .fq-classic dialog.hall-history[open]{grid-template-columns:max(32%,218px) minmax(0,1fr) 44px 44px;row-gap:5px}
+  #sheet .hall-history .hall-note-title{grid-column:1;gap:8px;padding-right:8px}
+  #sheet .hall-history .hall-seal{width:42px}
+  #sheet .hall-history h3{font-size:1.35em}
+  #sheet .hall-history p{grid-column:2/-1;margin:0;padding:0 0 0 14px;border-left:1px solid #d8b87e;border-bottom:0}
+  #sheet .hall-history .hall-continue{grid-column:1/3}
+}
 /* Passage 704. A single portrait and speech balloon share the scene. */
 #sheet .fq-classic dialog.hall-talk[open]{
   position:fixed;inset:0;margin:0;width:100%;height:100%;max-height:none;
@@ -7856,8 +7919,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-talk-2';
-const VERSION_LABEL = 'December 20, 2026 · Talking with Émile’s neighbours';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-history-1';
+const VERSION_LABEL = 'December 20, 2026 · A little history in the parish hall';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -15122,6 +15185,70 @@ function perspectiveQuest(id, standalone=false) {
     const guidance=el('span',{class:'readable',role:'status'});
     hintBox.append(el('span',{class:'fq-label',text:'Hint'}),guidance);
     hintBox.hidden=true;
+    // Only the fact that this building note was dismissed stays in this browser.
+    // Use the game's in-memory fallback in an embed that blocks storage.
+    let historyNote;
+    if(meeting){
+      const seenKey='storygames-history-v1:day-the-soldiers-came:emile:parish-hall';
+      const note=el('dialog',{class:'hall-history','aria-labelledby':'hall-title','aria-describedby':'hall-about'});
+      const seal=el('span',{class:'hall-seal','aria-hidden':'true'});
+      // A small illustration of a meeting hall, like a printed bookplate.
+      seal.innerHTML=`<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="36" cy="36" r="35" fill="#173d43" stroke="#9b662f"/>
+        <circle cx="36" cy="36" r="32.5" fill="none" stroke="#e7bc70"/>
+        <path fill="#f4c76d" d="M36 7l1.5 4.2 4.5.1-3.5 2.7 1.2 4.2-3.7-2.4-3.7 2.4 1.2-4.2-3.5-2.7 4.5-.1z"/>
+        <g fill="none" stroke="#eac887" stroke-linecap="round">
+          <path d="M14 51h44m-39 3h34m-29 3h24m-17 3h10M10 48h52"/>
+          <path d="M21 47V33l15-11 15 11v14M17 34l19-14 19 14M32 48V37a4 4 0 018 0v11M36 34v14M29 48h14m-16 2h18" stroke-width="1.6"/>
+          <path d="M24 36h5v8h-5zm19 0h5v8h-5zM24 40h5m14 0h5M26.5 36v8m19-8v8"/>
+          <circle cx="36" cy="28" r="2"/>
+          <path d="M15 48V34l-4 8 4-2 4 2-4-8m-6 12 6-4 4 3m38 3V34l-4 8 4-2 4 2-4-8m-4 11 4-3 6 4M22 17l3 3m-8 3 4 2m29-8-3 3m8 3-4 2"/>
+        </g></svg>`;
+      const heading=el('div',{class:'hall-note-title'},[seal,el('div',{},[
+        el('div',{class:'hall-kicker',text:'A Little History'}),
+        el('h3',{class:'readable',id:'hall-title',text:'The parish hall'})
+      ])]);
+      const about=el('p',{class:'readable',id:'hall-about',text:'A parish is a community served by a local church. In Acadian villages, neighbours gathered in parish halls for suppers and meetings like this one.'});
+      const resume=el('button',{class:'hall-continue',type:'button',autofocus:'',text:matchMedia('(pointer:fine)').matches?'Click anywhere to continue':'Tap anywhere to continue'});
+      const read=el('button',{class:'ra-box',type:'button',title:'Read aloud',text:'Read aloud',onclick:()=>window.__ra.readChat(note)});
+      read.hidden=!window.__ra?.readChat;
+      note.append(heading,about,resume,read);
+      body.append(note);
+      function position(){
+        if(!note.open)return;
+        note.style.setProperty('--hall-width',loom.offsetWidth+4+'px');
+        const end=walking?stage.getBoundingClientRect().bottom-14:(innerHeight-note.offsetHeight)/2;
+        note.style.top=Math.max(12,Math.min(end,innerHeight-note.offsetHeight-14))+'px';
+      }
+      const watch=typeof ResizeObserver==='function'?new ResizeObserver(position):null;
+      function open(){
+        if(note.open)return;
+        if(window.__ra?.RA.state==='reading')stopSpeaking();
+        note.showModal();
+        note.scrollTop=0;
+        position();
+        watch?.observe(note);watch?.observe(stage);
+        window.addEventListener('resize',position);
+      }
+      function dismiss(){
+        save(seenKey,true);
+        note.close();
+      }
+      // A click runs after pointer release so a tap cannot also move Émile.
+      note.onclick=e=>{
+        if(!e.target.closest('.ra-box,.sg-suggest'))dismiss();
+      };
+      note.oncancel=e=>{e.preventDefault();dismiss();};
+      note.onclose=()=>{
+        if(note.open)return;
+        watch?.disconnect();
+        window.removeEventListener('resize',position);
+        if(window.__ra?.RA.scope===note)stopSpeaking();
+      };
+      const revisit=el('button',{type:'button',class:'hall-revisit',text:'A Little History','aria-haspopup':'dialog',onclick:open});
+      hintBox.append(revisit);
+      historyNote={note,firstVisit(){if(!load(seenKey,false))open();}};
+    }
     const outcome=el('div',{class:'fq-outcome'});
     const action=button('fq-act','',()=>respond(selectedStop));
     const zoom=button('fq-zoom','Look closer',()=>{
@@ -16312,7 +16439,7 @@ function perspectiveQuest(id, standalone=false) {
       {
         objective.prepend(hintBox);
         // Clear on the next action, without changing what the tap lands on.
-        loom.addEventListener('click',e=>{if(!help.contains(e.target))hintBox.hidden=true;},true);
+        loom.addEventListener('click',e=>{if(!help.contains(e.target)&&!(meeting&&hintBox.contains(e.target)))hintBox.hidden=true;},true);
         stage.addEventListener('pointerdown',()=>{hintBox.hidden=true;});
         stage.addEventListener('keydown',e=>{
           if(e.key.toLowerCase()!=='h')hintBox.hidden=true;
@@ -16432,6 +16559,7 @@ function perspectiveQuest(id, standalone=false) {
     cleanup=()=>{
       window.removeEventListener('blur',pauseWalk);document.removeEventListener('visibilitychange',pauseWalk);
       if(chat.open)chat.close();
+      if(historyNote?.note.open)historyNote.note.close();
       if(gauge?.open)gauge.close();
       clearTimeout(animalLabel);visibility?.disconnect();motionWatch.disconnect();
       preference.removeEventListener?.('change',refreshCrossing);
@@ -16445,6 +16573,7 @@ function perspectiveQuest(id, standalone=false) {
     if(caught.length)save(discoveryKey,[...found]);
     if(world&&!readOnly)setWalking(true);
     else{setText(true);people.querySelector('button').focus();}
+    historyNote?.firstVisit();
     if(yard&&walking&&standalone){
       const view=new URLSearchParams(window.location.search).get('view');
       // Review links use the same doors and inspection controls as a walk.
@@ -39881,8 +40010,8 @@ const CHAPTERS29 = {};
     try { if (typeof SND !== 'undefined') SND.duck(s === 'reading'); } catch (e) { /* no sound engine */ }
     document.querySelectorAll('.ra-box').forEach((b) => {
       const speaking = !!RA.scope?.contains(b) && s !== 'idle';
-      b.textContent = speaking ? '⏹ Stop reading' : b.closest('.fq-chat') ? 'Read aloud' : '🔊 Read this box';
-      if (b.closest('.fq-classic .fq-chat')) {
+      b.textContent = speaking ? '⏹ Stop reading' : b.closest('.fq-chat,.hall-history') ? 'Read aloud' : '🔊 Read this box';
+      if (b.closest('.fq-classic :is(.fq-chat,.hall-history)')) {
         b.toggleAttribute('data-speaking', speaking);
         b.title = speaking ? 'Stop reading' : 'Read aloud';
       }
@@ -40966,6 +41095,7 @@ dialog.sg-feedback{color:#133639;background:#fffdf5;width:min(29rem,calc(100vw -
       const b=main.cloneNode(true);b.removeAttribute('id');b.className='sg-suggest';b.onclick=open;d.append(b);
     });
   }
+  if(document.querySelector('.hall-history[open]'))install();
   new MutationObserver(install).observe(document.body,{subtree:true,attributeFilter:['open']});
   main.onclick=open;
   for(const t of ['keydown','keyup','keypress'])window.addEventListener(t,e=>{

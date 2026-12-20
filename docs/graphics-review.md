@@ -88,6 +88,12 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## Quest controls
 
+### A Little History at the parish hall
+
+**20 December 2026** · [#167](https://github.com/NSEducation/storygames/pull/167) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/hall-history.jpg)
+
+The paper card has an original meeting hall emblem. It represents a type of building and makes no claim about the actual exterior in West Pubnico. Compared the entrance before and after the change at phone and laptop sizes. Kept the stage visible by moving the title alongside the text on short landscape screens. Checked Hint, touch, keyboard, text fallback, large text, simulated speech, dismissing above Alice without opening her conversation, and repeat visits. The largest text can cover more of the room. Check the explanation and placement with students before extending it to another building.
+
 ### Leaving a conversation in the parish hall
 
 **20 December 2026** · [#166](https://github.com/NSEducation/storygames/pull/166) · [Try passage 704](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Phone comparison](review-pictures/quest-hints/day-the-soldiers-came/hall-talk.jpg)

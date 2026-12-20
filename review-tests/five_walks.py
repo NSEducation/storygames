@@ -119,6 +119,7 @@ EXERCISE = """async ({id,text})=>{
   }
   check(String(current)===id && !STORY[id].end,'incorrect passage '+JSON.stringify([id,current,STORY[id].end]));
   hit('.pq-launch');
+  if(get('.hall-history[open]'))hit('.hall-continue');
   if(get('.dory-walk')) hit('.dory-walk');
   const stage=get('.pq-stage'), pins=()=>list('.pq-beacon').filter(visible);
   const yard=q.setting==='pubnicoYard';

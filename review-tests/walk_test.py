@@ -92,6 +92,8 @@ def run_walk(page, rec, options):
     rec['choicesBefore'] = len(before['choices'])
     launch = page.locator('.pq-launch')
     use(launch)
+    if page.locator('.hall-history[open]').count():
+        use(page.locator('.hall-continue'))
     stage = page.locator('.pq-stage')
     stage.wait_for(state='visible')
     require(stage.evaluate("s=>s.classList.contains('pq-roaming')"), 'Walk should open in roaming mode')

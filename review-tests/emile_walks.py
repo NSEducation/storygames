@@ -125,6 +125,8 @@ def run(browser, args, slug):
             page.evaluate('id => go(id,false)', passage)
             before = page.evaluate('JSON.stringify([current,trail])')
             find('.pq-launch').press('Enter')
+            if passage == '704':
+                find('.hall-continue').press('Enter')
         if find('.dory-walk').count():
             find('.dory-walk').press('Enter')
         stage = find('.pq-stage.pq-roaming')
