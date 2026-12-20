@@ -24,6 +24,10 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Parish hall controls trial, #139](https://github.com/NSEducation/storygames/pull/139) · [Try the gear](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704)
+
+Tap the ceiling with the compass selected. Compare [before](review-pictures/pubnico/gear/before.webp) and [after](review-pictures/pubnico/gear/after.webp) on a phone. The extra walking message and Close hint bar are gone. Press Hint three times for [directions](review-pictures/pubnico/gear/hint.webp), then select the gear and tap Alice’s tin. Compare the selected gear on [phone](review-pictures/pubnico/gear/action.webp) and [wide screen](review-pictures/pubnico/gear/wide.webp). Check whether students recognize it as the action tool. Keep this trial in quest 704 until the controls are settled.
+
 **December 20, 2026** · [Picture controls and clearer tasks, #138](https://github.com/NSEducation/storygames/pull/138) · [Play the yard](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=yard#quest=703) · [Try the hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704)
 
 | View | What to check |

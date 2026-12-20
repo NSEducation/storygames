@@ -25,11 +25,19 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Parish hall control trial
+
+[Review #139](https://github.com/NSEducation/storygames/pull/139) · [Compare the hall](graphics-review.md#west-pubnico) · [Play passage 704](../day-the-soldiers-came/?graphics=school#quest=704)
+
+In this quest only, a brass gear replaces the hand on the button and cursor. Tapping outside the walking area leaves the scene and task in place. Hint or H shows a clue in the task line. Choose a tool or tap the scene to resume. The yard keeps its earlier controls. Wait for classroom feedback before extending this trial.
+
+Checked both adjoining rooms, the three clues, touch and keyboard controls and the text fallback in Chromium. Compared the opening, map and Anne’s adventure at 390 × 844 and 1366 × 768. The story tables and save keys match the previous release. Physical device testing remains open.
+
 ### Picture controls and task instructions in 703 and 704
 
 [Review #138](https://github.com/NSEducation/storygames/pull/138) · [Compare the controls](graphics-review.md#west-pubnico)
 
-Émile’s yard, parish hall and their adjoining rooms now use icons without captions. The compass moves Émile, the eye takes a closer look, the gloved hand acts on a clue, the speech bubble starts a conversation and the bag lists more options. Each button retains its name for screen readers and on hover. The hand on the pointer matches the button.
+Émile’s yard, parish hall and their adjoining rooms now use icons without captions. The compass moves Émile, the eye takes a closer look, the action tool acts on a clue, the speech bubble starts a conversation and the bag lists more options. Each button retains its name for screen readers and on hover. The cursor matches the button.
 
 The introductory notice above the walk is gone. The task names one thing to investigate at a time and stays in place when students switch tools. Text view uses the names of its own controls. Story choices, saved clues and the final discussion questions remain unchanged.
 
@@ -37,9 +45,9 @@ The introductory notice above the walk is gone. The task names one thing to inve
 
 [Review #137](https://github.com/NSEducation/storygames/pull/137) · [Compare the layouts](graphics-review.md#west-pubnico) · [Try the hall](../day-the-soldiers-came/?graphics=high#quest=704)
 
-In 704, choose **Walk**, **Look**, **Hand** or **Talk** under the picture, then click or tap the scene. Both doors stay in view as Émile crosses the aisle. The left door leads to Basile and the right door leads to the kitchen. **More** lists alternatives to tapping the picture. **Hint** offers a clue on request. Settings includes High, School Chromebook and Text view. **Story** leaves the quest.
+In 704, choose **Walk**, **Look**, **Action** or **Talk** under the picture, then click or tap the scene. Both doors stay in view as Émile crosses the aisle. The left door leads to Basile and the right door leads to the kitchen. **More** lists alternatives to tapping the picture. **Hint** offers a clue on request. Settings includes High, School Chromebook and Text view. **Story** leaves the quest.
 
-Use **Look** on Alice’s box to see the coins, then **Hand** to learn what the collection means to the families. The response appears below the icons. Text view keeps all the clue cards. **Talk** with Alice or Basile shows one reply at a time. Select the reply or **Next** for the next choices. Earlier choices still give Alice a third question. Both 703 and 704 use this format throughout their rooms. Keep the action icons and leave the picture free of markers when upgrading the next walk.
+Use **Look** on Alice’s box to see the coins, then **Action** to learn what the collection means to the families. The response appears below the icons. Text view keeps all the clue cards. **Talk** with Alice or Basile shows one reply at a time. Select the reply or **Next** for the next choices. Earlier choices still give Alice a third question. Both 703 and 704 use this format throughout their rooms. Keep the action icons and leave the picture free of markers when upgrading the next walk.
 
 ### Émile at the parish meeting in passage 704
 
