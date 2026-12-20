@@ -1,5 +1,13 @@
 # Story Games artwork review
 
+## Expressions in The Words We Carry · 20 December 2026
+
+[The Words We Carry · #156](https://github.com/NSEducation/storygames/pull/156) · [Compare twelve faces](review-pictures/cast/words-we-carry-expressions.jpg)
+
+Listeners turn towards the speaker, with different expressions for a question, a reply or a pause. The child in 801 is back in view. The drawings of Frank preserve the sling and paper, including the ballot preview. Compare Theresa in 201, the two children in 701 and 713, and Frank in 900 and 948. Ask Mi’kmaw reviewers to check age, family resemblance, dress and gestures in each period. The ballot box in sF2 still needs a separate placement check.
+
+Compared the cover and all 292 passages with the previous version. 997 face drawings occur across the cover and 282 passages, including repeated and partially hidden figures. All 795 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.
+
 ## Expressions in World War One · 20 December 2026
 
 [World War One · #155](https://github.com/NSEducation/storygames/pull/155) · [Compare twelve faces](review-pictures/cast/world-war-one-expressions.jpg)
