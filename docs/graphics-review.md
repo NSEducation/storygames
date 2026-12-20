@@ -88,6 +88,16 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## Quest controls
 
+### Close-ups in the scene and guidance under Hint
+
+**20 December 2026** · Compare the old inspection window with the same subject in the scene. Choose **Hint** to see the question. Check that the person stays close while you ask a question and that the scene still fits on a phone. The artwork and its review status are unchanged.
+
+| Page | Sample | Review pictures |
+| --- | --- | --- |
+| [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [#158](https://github.com/NSEducation/storygames/pull/158) | At the parish hall door · 704 | [Before](review-pictures/quest-hints/day-the-soldiers-came/before.jpg) · [Close-up](review-pictures/quest-hints/day-the-soldiers-came/close.jpg) · [Hint](review-pictures/quest-hints/day-the-soldiers-came/hint.jpg) · [Talk](review-pictures/quest-hints/day-the-soldiers-came/talk.jpg) · [Laptop](review-pictures/quest-hints/day-the-soldiers-came/wide.jpg) · [Earlier kitchen](review-pictures/quest-hints/day-the-soldiers-came/kitchen-before.jpg) · [Kitchen](review-pictures/quest-hints/day-the-soldiers-came/kitchen.jpg) |
+
+### Earlier parish hall controls
+
 - [Quest preview · 20 scenes · #149](https://github.com/NSEducation/storygames/pull/149) · [Before](review-pictures/quest-controls/quest-preview/before.webp) · [Phone](review-pictures/quest-controls/quest-preview/phone.webp) · [Wide](review-pictures/quest-controls/quest-preview/wide.webp) · [Close-up](review-pictures/quest-controls/quest-preview/close.webp)
 
 - [World War One · 44 scenes · #148](https://github.com/NSEducation/storygames/pull/148) · [Before](review-pictures/quest-controls/world-war-one/before.webp) · [Phone](review-pictures/quest-controls/world-war-one/phone.webp) · [Wide](review-pictures/quest-controls/world-war-one/wide.webp) · [Close-up](review-pictures/quest-controls/world-war-one/close.webp)
@@ -106,7 +116,7 @@ The links compare the earlier phone layout with the new phone view, wide layout 
 
 **December 20, 2026** · [Simpler close-ups, #143](https://github.com/NSEducation/storygames/pull/143) · [Before](review-pictures/pubnico/approach/eye.webp) · [Tin](review-pictures/pubnico/closeup/tin.webp) · [Poster](review-pictures/pubnico/closeup/poster.webp) · [Bench](review-pictures/pubnico/closeup/bench.webp) · [Phone](review-pictures/pubnico/closeup/phone.webp)
 
-Checked the single full-width Back to view button on all three objects at both sizes. With the eye selected, pressing Enter in the picture opens the detailed inspection and closing it returns focus to the picture.
+Checked the single full-width Back to view button on all three objects at both sizes. In that earlier version, pressing Enter with the eye selected opened the detailed inspection. Closing it returned focus to the picture.
 
 **December 20, 2026** · [Walking into close-ups, #142](https://github.com/NSEducation/storygames/pull/142) · [Play the hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704)
 
