@@ -4,7 +4,7 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 40 | 540–740 |
+| Prompts or tasks | 500–700 | 41 | 541–741 |
 | Hands-on time | 30–50 hours | 152 minutes | 32 h 32 min to 52 h 32 min |
 | Active days | 29 | 1 new date | 30 |
 
@@ -40,6 +40,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 1 | 4 estimated | Checked which quests use the original adventure controls. | — |
 | 2026-12-20 | Codex | 2 | 8 estimated | Removed floating markers and simplified conversations in Émile’s yard and both rooms in 703. | [#134](https://github.com/NSEducation/storygames/pull/134) |
 | 2026-12-20 | Codex (scheduled) | 1 | 0 | Rebuilt Émile’s hall and fishing pictures, checked 108 portrait uses and kept Odile visible in the kitchen. | [#135](https://github.com/NSEducation/storygames/pull/135) |
+| 2026-12-20 | Codex (scheduled) | 1 | 0 | Rebuilt Émile’s playable parish meeting, entrance, kitchen, people and three memories in 704. | [#136](https://github.com/NSEducation/storygames/pull/136) |
 
 ## Starting point
 

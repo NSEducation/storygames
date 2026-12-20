@@ -102,6 +102,55 @@ def check(browser, width, pictures):
                     assert page.evaluate('current===null && trail.length===0')
                 assert not errors, errors
                 print(width, slug, view, 'camera and return OK', flush=True)
+
+        # The hall has a separate shared link. Both rooms must leave the
+        # student in the walk, even when no story has been started.
+        page.goto(f'{ORIGIN}{GAME}/?graphics={mode}#quest=704')
+        stage.wait_for()
+
+        def press(selector, index=0):
+            control = find(selector).nth(index)
+            if phone:
+                control.tap()
+            else:
+                control.press('Enter')
+
+        def capture(view):
+            assert stage.is_visible() and not errors, errors
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+            if pictures:
+                stage.screenshot(path=pictures / f'parish-{view}-{width}.png')
+
+        capture('meeting')
+        for index in range(3):
+            press('.pq-beacon', index)
+            find('.pq-detail').wait_for()
+            press('.fq-zoom')
+            # A focused draw can return no points. Never leave markers
+            # from the wide shot over the evidence.
+            assert not stage.locator('.pq-beacon:visible,.fq-way:visible,.fq-exit:visible,.fq-bubble:visible').count()
+            capture(f'clue-{index}')
+            press('.fq-zoom')
+            assert find('.pq-beacon:visible').count() == 3
+
+        for link, room in [('.fq-way', 'lobby'), ('.fq-exit', 'kitchen')]:
+            press(link)
+            find(f'.pq-stage[data-place="{room}"]').wait_for()
+            capture(room)
+            for index in range(2):
+                press('.pq-beacon', index)
+                find('.fq-widen').wait_for()
+                original = camera()
+                assert original
+                press('.fq-left')
+                assert camera() != original
+                capture(f'{room}-{index}')
+                press('.fq-widen')
+            press('.fq-passage')
+            find('.pq-stage[data-place="quest"]').wait_for()
+        assert page.evaluate('current===null && trail.length===0')
+        assert not errors, errors
+        print(width, GAME, 'parish hall, inspections and both doors OK', flush=True)
     finally:
         context.close()
 

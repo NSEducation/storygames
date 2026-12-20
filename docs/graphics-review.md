@@ -24,6 +24,22 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Inside the parish hall, #136](https://github.com/NSEducation/storygames/pull/136) · [Walk into the meeting](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Gallery](quest-art.html#fishingWalk704)
+
+In the story, start as Émile and choose **Go to the meeting at the parish hall tonight**. Compare the [painting](review-pictures/pubnico/halls/704-after.webp) with the room in which you walk. Choose **Markers** to see the whole scene unobstructed. Follow the left door to Basile and the right door to the kitchen. Coming through Papa or Mémère changes the object and the third question for Alice. The shared walk opens separately from the saved story and has no earlier choice to remember.
+
+| West Pubnico, May 1916 | Earlier | Updated |
+|---|---|---|
+| Walk | [Empty hall](review-pictures/pubnico/parish/hall-before.webp) | [High](review-pictures/pubnico/parish/hall.webp) · [School, phone](review-pictures/pubnico/parish/phone.webp) · [Still](plates/fishingWalk704.webp) |
+| People | [Alice](review-pictures/pubnico/parish/alice-before.webp) · [Basile](review-pictures/pubnico/parish/basile-before.webp) | [Alice](review-pictures/pubnico/parish/alice.webp) · [Basile](review-pictures/pubnico/parish/basile.webp) |
+| Evidence | [Tin](review-pictures/pubnico/parish/tin-before.webp) · [Poster](review-pictures/pubnico/parish/poster-before.webp) · [Bench](review-pictures/pubnico/parish/bench-before.webp) | [Tin](review-pictures/pubnico/parish/tin.webp) · [Poster](review-pictures/pubnico/parish/poster.webp) · [Bench](review-pictures/pubnico/parish/bench.webp) |
+| Doors | [Entrance](review-pictures/pubnico/parish/entrance-before.webp) · [Kitchen](review-pictures/pubnico/parish/kitchen-before.webp) | [Entrance](review-pictures/pubnico/parish/entrance.webp) · [Kitchen](review-pictures/pubnico/parish/kitchen.webp) |
+| Earlier choices | [Line](review-pictures/pubnico/parish/rope-before.webp) · [Net](review-pictures/pubnico/parish/net-before.webp) | [Line](review-pictures/pubnico/parish/rope.webp) · [Net](review-pictures/pubnico/parish/net.webp) · [Box](review-pictures/pubnico/parish/tinbox.webp) |
+
+The live check of #135 covered all five updated story uses, 48 enlarged labels, Émile’s two portrait sheets and Odile’s kitchen conversation. On a phone the last selected label in 704 and 773 can still slip below the list after the text grows. Its highlight and explanation remain visible.
+
+For 704, compare the stage, flag, speaker, Alice, Basile, the two men on the near bench and the standing and seated listeners with community reviewers. The hall plan, lamps, poster lettering, costumes and faces are interpretations. The speaker is a generic uniformed figure. The meeting picture supplies the visitors’ face textures. Basile’s source is small. The distant audience, uniform and seated hands still need close review against the harbour. The classroom device check is open. Keep these views at **updated** until the review is complete.
+
 **December 20, 2026** · [Émile at the meeting and back in the dory, #135](https://github.com/NSEducation/storygames/pull/135) · [Start his story](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#character=emile) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#character=emile)
 
 | Story picture | Earlier | Updated | Phone |
@@ -142,7 +158,7 @@ The first comparison sheets show [all 19 story openings](review-pictures/story-f
 
 ## Next views
 
-1. Recheck the published pictures from #135 and Odile’s kitchen conversation. Rebuild the playable 704 parish hall. Its [current invitation and gallery view](plates/fishingWalk704.webp) shows a nearly empty room. Match the new meeting, people, stage, flag and lighting. Check Alice’s tin, poster and bench, the entryway, kitchen, Basile, interviews and all side routes. Refresh both copies of the still. Keep the marker-free control trial confined to 703.
+1. Recheck the published 704 walk, all three paths into the meeting, both entrances, the gallery and the still fallback. Check the speaker, seated hands, distant clothing, Basile’s face and the last selected phone labels in 704 and 773. Keep the marker-free control trial confined to 703.
    Continue with the West Pubnico adventure wharf, Émile’s remaining pictures and the civilian Halifax scene in 776, which still shares the uniformed figure in 754. Check the service and homecoming clothes against the playable figures, especially in 739. Review the ward, woods and Vimy scenes against their new portraits. Apply the phone enlargement checks in the other games as their turns come.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
