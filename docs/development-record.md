@@ -25,11 +25,19 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Talking at the crowded bench
+
+[Review #140](https://github.com/NSEducation/storygames/pull/140) · [Compare the hall](graphics-review.md#west-pubnico) · [Play passage 704](../day-the-soldiers-came/?graphics=school#quest=704)
+
+The lightning bolt replaces the trial gear for Action in 704 only. Select the eye and the bench, then the speech bubble to talk with the fisherman. Talk also works directly on the bench and from Alice’s tin close-up. The fisherman is available under More, on key 6 and in text mode. All three speakers greet Émile by name inside the conversation. Goodbye leaves the view in place without a greeting underneath. Talking keeps clue progress separate from using Action.
+
+The seated fisherman has a new portrait taken from his model and more detailed clothing and beard in High. Review his fictional replies about forced separation and his joke about talking over the wind with community readers. Checked phone and Chromebook layouts in Chromium, first and return greetings, both graphics settings, text mode, doorway visits, task progress, opening, map and adventure. Physical classroom testing is still open.
+
 ### Parish hall control trial
 
 [Review #139](https://github.com/NSEducation/storygames/pull/139) · [Compare the hall](graphics-review.md#west-pubnico) · [Play passage 704](../day-the-soldiers-came/?graphics=school#quest=704)
 
-In this quest only, a brass gear replaces the hand on the button and cursor. Tapping outside the walking area leaves the scene and task in place. Hint or H shows a clue in the task line. Choose a tool or tap the scene to resume. The yard keeps its earlier controls. Wait for classroom feedback before extending this trial.
+This earlier trial used a brass gear on the button and cursor. Review #140 replaced it with a lightning bolt. Tapping outside the walking area leaves the scene and task in place. Hint or H shows a clue in the task line. Choose a tool or tap the scene to resume. The yard keeps its earlier controls. Wait for classroom feedback before extending this trial.
 
 Checked both adjoining rooms, the three clues, touch and keyboard controls and the text fallback in Chromium. Compared the opening, map and Anne’s adventure at 390 × 844 and 1366 × 768. The story tables and save keys match the previous release. Physical device testing remains open.
 
