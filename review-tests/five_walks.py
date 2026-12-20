@@ -122,11 +122,12 @@ EXERCISE = """async ({id,text})=>{
   if(get('.dory-walk')) hit('.dory-walk');
   const stage=get('.pq-stage'), pins=()=>list('.pq-beacon').filter(visible);
   const yard=q.setting==='pubnicoYard';
+  const hall=q.setting==='fishingWalk704', classic=yard||hall;
   const clearView=()=>!list('.pq-beacon,.pq-marker,.fq-way,.fq-exit,.fq-bubble').some(visible);
   const count=()=>get('.pq-count').textContent;
   const exits=[nearbyPlace(q.setting)];
   if(WALK_LANDSCAPES[q.setting]?.extra)exits.push(nearbyPlace(q.setting,true));
-  const main=()=>visible(get('.pq-stage.pq-roaming')) && (yard?clearView():pins().length===3) &&
+  const main=()=>visible(get('.pq-stage.pq-roaming')) && (classic?clearView():pins().length===3) &&
     get('.pq-location').textContent===q.location;
   function press(key){
     stage.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
@@ -145,18 +146,23 @@ EXERCISE = """async ({id,text})=>{
     fits('text');
   }else{
     await until(main,'launch');
-    if(!yard)check(!!get('.fq-exit')===(exits.length===2),'extra exit count');
+    if(classic){
+      for(const verb of ['walk','look','use','talk','more']){
+        const icon=get('.fq-main-actions .fq-verb-'+verb+' .fq-icon');
+        await until(()=>visible(icon)&&icon.naturalWidth>0,verb+' toolbar icon');
+      }
+    }else check(!!get('.fq-exit')===(exits.length===2),'extra exit count');
     const start=count();
     fits('start');
     for(const [j,place] of exits.entries()){
-      if(yard)press(j?'7':'4');
+      if(classic)press(j?'7':'4');
       else hit(j?'.fq-exit':'.fq-way');
       await until(()=>stage.dataset.place===place.kind && visible(stage),'enter '+place.name);
       check(get('.pq-location').textContent===place.name && place.sights.length===2,'place or sights');
       check(!visible(get('.fq-way'))&&!visible(get('.fq-exit')),'exit still shown');
       fits(place.name);
       for(const [i,sight] of place.sights.entries()){
-        if(yard){
+        if(classic){
           check(clearView(),'unexpected markers in '+place.name);
           check(list('.pq-targets button')[i]?.textContent.includes(sight.label),'missing '+sight.label);
           press(String(i+1));
@@ -178,14 +184,30 @@ EXERCISE = """async ({id,text})=>{
 
   const [first,last]=task.pair, other=3-first-last;
   for(const i of [first,other,last]){
-    if(yard&&!text)press(String(i+1));
-    else hit(text?'.pq-clues button':'.pq-beacon',i);
-    await until(()=>visible(get('.pq-detail')) &&
-      get('.pq-detail').textContent.startsWith(q.clues[i][0]),'clue '+i);
-    if(i===other)check(visible(get('.fq-item-message'))&&!get('.fq-item').disabled,'incorrect target');
-    if(i!==last)hit('.fq-act');
-    check(visible(get('.fq-response')) && get('.fq-response').textContent===task.targets[i].result,
-      'task response '+i);
+    if(hall&&!text){
+      // The hall shows a single line under the scene. Look previews a clue,
+      // Hand acts on it, and the wrong target must leave the item selected.
+      const previous=count();
+      hit('.fq-verb-look');
+      press(String(i+1));
+      await until(()=>visible(get('.fq-widen')) && get('.fq-line').textContent.includes(task.targets[i].action),'look '+i);
+      check(count()===previous && clearView(),'look changed progress or exposed a marker');
+      hit('.fq-verb-use');
+      check(get('.pq-detail').textContent.startsWith(q.clues[i][0]),'clue '+i);
+      check(visible(get('.fq-line')) && get('.fq-line').textContent===task.targets[i].result,'task response '+i);
+      if(i===other)check(visible(get('.fq-item'))&&!get('.fq-item').disabled &&
+          get('.fq-item').getAttribute('aria-pressed')==='true','incorrect target consumed item');
+      hit('.fq-widen');
+    }else{
+      if(yard&&!text)press(String(i+1));
+      else hit(text?'.pq-clues button':'.pq-beacon',i);
+      await until(()=>visible(get('.pq-detail')) &&
+        get('.pq-detail').textContent.startsWith(q.clues[i][0]),'clue '+i);
+      if(i===other)check(visible(get('.fq-item-message'))&&!get('.fq-item').disabled,'incorrect target');
+      if(i!==last)hit('.fq-act');
+      check(visible(get('.fq-response')) && get('.fq-response').textContent===task.targets[i].result,
+        'task response '+i);
+    }
     if(yard && visible(get('.fq-watch')))hit('.fq-watch');
     if(i===first){
       hit('.fq-item');
@@ -196,7 +218,7 @@ EXERCISE = """async ({id,text})=>{
     get('.fq-finish').textContent.includes(task.finish),'task incomplete');
   if(!text)healthy();
   fits('task');
-  if(yard){
+  if(classic){
     check(!get('.fq-book')&&!get('.fq-journal'),'unexpected field book');
     if(!text){
       hit('.fq-explore-menu');

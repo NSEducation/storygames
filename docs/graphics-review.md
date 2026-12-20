@@ -24,9 +24,19 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Parish hall controls, #137](https://github.com/NSEducation/storygames/pull/137) · [High](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704)
+
+| In the meeting | Before | With the adventure controls |
+|---|---|---|
+| 1366 × 768 | [Markers and field book](review-pictures/pubnico/controls/old-wide.webp) | [Both doors in view](review-pictures/pubnico/controls/wide.webp) |
+| 390 × 844 | [Earlier phone layout](review-pictures/pubnico/controls/old-phone.webp) | [Icons below the scene](review-pictures/pubnico/controls/phone.webp) · [Hand on the tin](review-pictures/pubnico/controls/hand.webp) |
+| Conversations | [Earlier layout](review-pictures/pubnico/controls/old-talk.webp) | [Alice](review-pictures/pubnico/controls/ask.webp) · [One reply](review-pictures/pubnico/controls/reply.webp) · [Basile](review-pictures/pubnico/controls/basile.webp) |
+
+Try **Look** on the tin before using **Hand**. Only Hand completes the action. Compare the note with the poster and listen at the bench. Try **Talk** on Alice, choose a question and tap the reply. Walk through the left door to Basile and return. The right door should still be in view. In the [entrance](review-pictures/pubnico/controls/entrance.webp) and [kitchen](review-pictures/pubnico/controls/kitchen.webp), inspect an object and turn it with Q and R. The updated [still](plates/fishingWalk704.webp) also shows both doors. The people and historical interpretation from #136 are unchanged. Check ease of discovery with students and performance on a school device.
+
 **December 20, 2026** · [Inside the parish hall, #136](https://github.com/NSEducation/storygames/pull/136) · [Walk into the meeting](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [Gallery](quest-art.html#fishingWalk704)
 
-In the story, start as Émile and choose **Go to the meeting at the parish hall tonight**. Compare the [painting](review-pictures/pubnico/halls/704-after.webp) with the room in which you walk. Choose **Markers** to see the whole scene unobstructed. Follow the left door to Basile and the right door to the kitchen. Coming through Papa or Mémère changes the object and the third question for Alice. The shared walk opens separately from the saved story and has no earlier choice to remember.
+In the story, start as Émile and choose **Go to the meeting at the parish hall tonight**. Compare the [painting](review-pictures/pubnico/halls/704-after.webp) with the room in which you walk. The new layout in #137 leaves the picture clear. Follow the left door to Basile and the right door to the kitchen. Coming through Papa or Mémère changes the object and the third question for Alice. The shared walk opens separately from the saved story and has no earlier choice to remember.
 
 | West Pubnico, May 1916 | Earlier | Updated |
 |---|---|---|
@@ -67,7 +77,7 @@ The first phone test showed the correct explanation while the selected box scrol
 | Conversation on a phone | [Earlier reply](review-pictures/pubnico/explore/before-chat.webp) | [Questions](review-pictures/pubnico/explore/questions.webp) · [One reply](review-pictures/pubnico/explore/answer.webp) · [Follow-up](review-pictures/pubnico/explore/follow.webp) |
 | People in the story | [Earlier yard controls](review-pictures/pubnico/yard-tools-390.jpg) | [Mémère](review-pictures/pubnico/explore/memere.webp) · [Odile](review-pictures/pubnico/explore/odile.webp) |
 
-Choose **Talk**, then tap someone. Pick a question, tap the reply and try the follow-up. **More** lists people and destinations for students who prefer a list. Try the door, the kettle and the rope with **Look**. Check how easily students discover each place and whether the written hints help. Keep the pilot in passage 703 while gathering feedback.
+Choose **Talk**, then tap someone. Pick a question, tap the reply and try the follow-up. **More** lists people and destinations for students who prefer a list. Try the door, the kettle and the rope with **Look**. Check how easily students discover each place and whether the written hints help. The hall now uses these same controls.
 
 **December 20, 2026** · [Émile’s kitchen and the waterside shed, #133](https://github.com/NSEducation/storygames/pull/133) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school&view=table#quest=703) · [Shed in the 701 preview](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=rope#day-the-soldiers-came/701)
 
@@ -142,23 +152,23 @@ The nine interview pictures and Papa’s gift are illustrated stills. [Émile in
 
 ## Coverage
 
-The [CSV](graphics-inventory.csv) now covers 22,691 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
+The [CSV](graphics-inventory.csv) now covers 22,695 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
 
 | Game | Story passages | Adventure rooms | Quests | Checks across all views |
 |---|---:|---:|---:|---:|
 | The Words We Carry | 292 | 117 | 55 | 5,808 |
-| The Day the Soldiers Came | 454 | 173 | 44 | 6,228 |
+| The Day the Soldiers Came | 454 | 173 | 44 | 6,232 |
 | The Milling Table | 117 | 58 | 33 | 3,143 |
 | What the Box Remembers | 145 | 45 | 33 | 3,031 |
 | World War One | 200 | 91 | 44 | 4,457 |
 | Home and Lantern Reach | — | — | — | 24 |
-| **Total** | **1,208** | **484** | **209** | **22,691** |
+| **Total** | **1,208** | **484** | **209** | **22,695** |
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
 ## Next views
 
-1. Recheck the published 704 walk, all three paths into the meeting, both entrances, the gallery and the still fallback. Check the speaker, seated hands, distant clothing, Basile’s face and the last selected phone labels in 704 and 773. Keep the marker-free control trial confined to 703.
+1. Recheck the published 704 walk, all three paths into the meeting, both entrances, the gallery and the still fallback. Check the speaker, seated hands, distant clothing, Basile’s face and the last selected phone labels in 704 and 773. Keep the action icons below the picture and the short dialogue from 703 and 704 when rebuilding another walk. Check the side rooms and return trip too.
    Continue with the West Pubnico adventure wharf, Émile’s remaining pictures and the civilian Halifax scene in 776, which still shares the uniformed figure in 754. Check the service and homecoming clothes against the playable figures, especially in 739. Review the ward, woods and Vimy scenes against their new portraits. Apply the phone enlargement checks in the other games as their turns come.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.

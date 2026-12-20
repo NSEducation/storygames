@@ -11,6 +11,7 @@ from playwright.sync_api import sync_playwright
 from walk_routes import QUESTS_PER_GAME, TOTAL_QUESTS
 
 ROOT = Path(__file__).resolve().parents[1]
+CLASSIC = {'pubnicoYard', 'fishingWalk704'}
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -21,7 +22,9 @@ class Quiet(SimpleHTTPRequestHandler):
 def exercise(p, passage, task, touch, pictures):
     name, first, last = task
     yard = name == 'pubnicoYard'
-    leave = '.fq-return' if yard else '.pq-body > .secondary'
+    classic = name in CLASSIC
+    hall = name == 'fishingWalk704'
+    leave = '.fq-return' if classic else '.pq-body > .secondary'
     other = 3 - first - last
     locate = p.locator
 
@@ -33,13 +36,20 @@ def exercise(p, passage, task, touch, pictures):
             item.press('Enter')
 
     def visit(i):
-        if touch and yard:
+        if touch and classic:
             hit('.fq-explore-menu')
             hit(locate('.pq-targets button').nth(i))
         elif touch:
             hit(locate('.pq-beacon').nth(i))
         else:
             locate('.pq-stage').press(str(i+1))
+        if hall:
+            p.wait_for_function("""i=>{
+              const el=document.querySelector('.fq-heading');
+              return el.offsetWidth && (el.textContent.includes(storyActivity(String(current)).clues[i][0])
+                || document.querySelector('.fq-finish').offsetWidth);
+            }""", arg=i)
+            return
         p.wait_for_function("""i=>{
           const el=document.querySelector('.pq-detail');
           return el.offsetWidth && el.textContent.startsWith(storyActivity(String(current)).clues[i][0]);
@@ -51,7 +61,7 @@ def exercise(p, passage, task, touch, pictures):
     if locate('.dory-walk').count():
         hit('.dory-walk')
     locate('.pq-stage.pq-roaming').wait_for()
-    assert locate('.pq-beacon:visible').count() == (0 if yard else 3)
+    assert locate('.pq-beacon:visible').count() == (0 if classic else 3)
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
     if pictures:
         p.screenshot(path=pictures/f'{name}-{"phone" if touch else "keys"}.png')
@@ -61,7 +71,7 @@ def exercise(p, passage, task, touch, pictures):
         locate('.pq-stage').press('h')
     assert locate('.fq-advice p').inner_text().strip()
     hit('.fq-dismiss')
-    if yard:
+    if classic:
         hit('.fq-settings')
     if touch:
         hit('.fq-left')
@@ -70,32 +80,46 @@ def exercise(p, passage, task, touch, pictures):
     hit('.fq-follow')
     assert locate('.fq-follow').get_attribute('aria-pressed') == 'true'
     hit('.fq-follow')
-    if yard:
+    if classic:
         assert not locate('.fq-pins').count()
         hit('.fq-settings')
     else:
         hit('.fq-pins')
         assert not locate('.pq-beacon:visible').count()
         hit('.fq-pins')
-    visit(first)
-    hit('.fq-zoom')
-    assert not locate('.pq-beacon:visible').count()
-    hit('.fq-zoom')
-    hit('.fq-act')
-    assert locate('.fq-response').is_visible()
-    if yard:
-        hit('.fq-watch')
-    hit('.fq-item')
-    visit(other)
-    assert not locate('.fq-item').is_disabled()
-    assert locate('.fq-item-message').is_visible()
-    hit('.fq-act')
-    if yard:
-        hit('.fq-watch')
-    visit(last)
+    if hall:
+        hit('.fq-verb-look')
+        visit(first)
+        assert locate('.fq-progress').text_content() == '0/3'
+        hit('.fq-verb-use')
+        assert locate('.fq-progress').text_content() == '1/3'
+        assert 'last coins' in locate('.fq-line').inner_text()
+        hit('.fq-item')
+        visit(other)
+        assert not locate('.fq-item').is_disabled()
+        assert locate('.fq-progress').text_content() == '2/3'
+        hit('.fq-widen')
+        visit(last)
+    else:
+        visit(first)
+        hit('.fq-zoom')
+        assert not locate('.pq-beacon:visible').count()
+        hit('.fq-zoom')
+        hit('.fq-act')
+        assert locate('.fq-response').is_visible()
+        if yard:
+            hit('.fq-watch')
+        hit('.fq-item')
+        visit(other)
+        assert not locate('.fq-item').is_disabled()
+        assert locate('.fq-item-message').is_visible()
+        hit('.fq-act')
+        if yard:
+            hit('.fq-watch')
+        visit(last)
     assert locate('.fq-item').is_disabled()
     assert locate('.fq-finish').is_visible()
-    if yard:
+    if classic:
         assert not locate('.fq-book, .fq-journal').count()
         assert locate('.fq-progress').text_content() == '3/3'
     else:
@@ -111,11 +135,15 @@ def exercise(p, passage, task, touch, pictures):
     assert p.evaluate("document.activeElement.matches('.pq-launch')")
     hit('.pq-launch')
     assert locate('.fq-finish').is_visible()
-    assert locate('.pq-note:visible').count() == 3
-    if yard:
+    if hall:
+        assert not locate('.pq-note:visible').count()
+    else:
+        assert locate('.pq-note:visible').count() == 3
+    if classic:
         hit('.fq-settings')
     hit('.pq-modes button:last-child')
     assert not locate('.pq-stage').is_visible()
+    assert locate('.pq-note:visible').count() == 3
     hit('.pq-clues button:first-child')
     assert locate('.fq-response').is_visible()
     hit(leave)
@@ -165,9 +193,9 @@ def text_tasks(browser, origin, books):
             hit('.fq-hint');
             if(!get('.fq-advice p').textContent.includes(task.use))throw Error(id+' hint');
             hit('.fq-dismiss');
-            const yard=q.setting==='pubnicoYard';
-            const leave=yard?'.fq-return':'.pq-body > .secondary';
-            if(yard){
+            const classic=!!document.querySelector('.pq-card.fq-classic');
+            const leave=classic?'.fq-return':'.pq-body > .secondary';
+            if(classic){
               if(get('.fq-book'))throw Error(id+' unexpected field book');
               hit('.pq-clues button:nth-child('+(b+1)+')');
             }else{
@@ -218,12 +246,14 @@ def detail_views(browser, origin, books):
             const get=s=>root.querySelector(s);
             get('.pq-launch').click();
             get('.dory-walk')?.click();
-            const yard=q.setting==='pubnicoYard';
+            const classic=!!document.querySelector('.pq-card.fq-classic');
+            const hall=q.setting==='fishingWalk704';
+            if(hall)get('.fq-verb-look').click();
             const gl=get('.pq-world').getContext('webgl');
             for(const [i,t] of FIELD_TASKS[q.setting].targets.entries()){
               const tag=q.setting+' '+t.name;
               const pin=root.querySelectorAll('.pq-beacon')[i];
-              if(yard){
+              if(classic){
                 if(pin?.offsetWidth)throw Error('Unexpected marker '+tag);
                 get('.fq-explore-menu').click();
                 get('.pq-targets button[data-stop="'+i+'"]').click();
@@ -232,20 +262,22 @@ def detail_views(browser, origin, books):
                 pin.click();
               }
               await frames();
-              if(!get('.fq-zoom').offsetWidth || !get('.pq-detail').textContent.startsWith(q.clues[i][0]))
+              if(hall ? !get('.fq-handle').offsetWidth || !get('.fq-heading').textContent.includes(t.name)
+                      : !get('.fq-zoom').offsetWidth || !get('.pq-detail').textContent.startsWith(q.clues[i][0]))
                 throw Error('Arrival '+tag);
               if(t.view){
                 if(t.view.length!==7 || !t.view.every(Number.isFinite))throw Error('Camera '+tag);
                 framed++;
               }
-              get('.fq-zoom').click();
-              if((yard?!get('.fq-watch').offsetWidth:pin.offsetWidth) || !get('.pq-world').offsetWidth || gl.isContextLost() || gl.getError())
+              const back=hall?'.fq-widen':'.fq-watch';
+              if(!hall)get('.fq-zoom').click();
+              if((classic?!get(back).offsetWidth:pin.offsetWidth) || !get('.pq-world').offsetWidth || gl.isContextLost() || gl.getError())
                 throw Error('Inspect '+tag);
-              get('.fq-zoom').click();
-              if(yard?get('.fq-watch').offsetWidth:!pin.offsetWidth)throw Error('Return '+tag);
+              get(hall?back:'.fq-zoom').click();
+              if(classic?get(back).offsetWidth:!pin.offsetWidth)throw Error('Return '+tag);
               subjects++;
             }
-            get(yard?'.fq-return':'.pq-body > .secondary').click();
+            get(classic?'.fq-return':'.pq-body > .secondary').click();
             if(String(current)!==id)throw Error('Passage '+id);
           }
           return [subjects,framed];
