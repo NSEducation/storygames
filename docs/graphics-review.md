@@ -24,6 +24,8 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## Quest controls
 
+- [The Milling Table · 33 scenes · #146](https://github.com/NSEducation/storygames/pull/146) · [Before](review-pictures/quest-controls/milling-table/before.webp) · [Phone](review-pictures/quest-controls/milling-table/phone.webp) · [Wide](review-pictures/quest-controls/milling-table/wide.webp) · [Close-up](review-pictures/quest-controls/milling-table/close.webp)
+
 - [The Words We Carry · 55 scenes · #145](https://github.com/NSEducation/storygames/pull/145) · [Before](review-pictures/quest-controls/words-we-carry/before.webp) · [Phone](review-pictures/quest-controls/words-we-carry/phone.webp) · [Wide](review-pictures/quest-controls/words-we-carry/wide.webp) · [Close-up](review-pictures/quest-controls/words-we-carry/close.webp)
 
 - [The Day the Soldiers Came · 44 scenes · #144](https://github.com/NSEducation/storygames/pull/144) · [Before](review-pictures/quest-controls/day-the-soldiers-came/before.webp) · [Phone](review-pictures/quest-controls/day-the-soldiers-came/phone.webp) · [Wide](review-pictures/quest-controls/day-the-soldiers-came/wide.webp) · [Close-up](review-pictures/quest-controls/day-the-soldiers-came/close.webp)
