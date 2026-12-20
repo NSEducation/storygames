@@ -19,7 +19,13 @@ JS="""async ({id,flat})=>{
    for(let n=0;n<12;n++){if(test())return;await tick()}
    check(false,name+' '+get('.fq-line')?.textContent+' '+get('.pq-notice')?.textContent)
  }
+ const invitation=['.pq-invitation',':scope > h2','.pq-intro'];
+ check(invitation.every(vis),'invitation missing');
  click('.pq-launch');
+ check(!invitation.some(vis),'repeated introduction');
+ click('.fq-hint');
+ const hint=get('.fq-task-hint');
+ check(vis('.fq-task-hint')&&hint.textContent.includes(q.title)&&hint.textContent.includes(q.intro),'scene hint');
  check(!get('.fq-book,.pq-marker,.pq-beacon,.fq-bubble,.fq-way'),'extra icons');
  check(!vis('.fq-handle'),'extra study');
  check(document.documentElement.scrollWidth<=innerWidth+1,'width');
@@ -36,7 +42,7 @@ JS="""async ({id,flat})=>{
  }else{
   check(vis('.fq-verb-talk')&&vis('.pq-roaming'),'walk launch');
   check(get('.fq-verb-use img').dataset.verb==='hand','hand');
-  click('.fq-hint');check(vis('.fq-task-hint'),'hint');
+  click('.fq-hint');check(vis('.fq-task-hint')&&!hint.textContent.includes(q.intro),'next hint');
   click('.fq-verb-walk');
   const orig=stage().dataset.z;
   key('1');await wait(()=>vis('.fq-widen'),'walk');
@@ -62,12 +68,19 @@ JS="""async ({id,flat})=>{
  }
  const [a,b]=task.pair;
  for(const i of [a,3-a-b,b]){
-  if(flat){click('.pq-clues button:nth-child('+(i+1)+')');click('.fq-act')}
+  if(flat){
+   click('.pq-clues button:nth-child('+(i+1)+')');
+   check(!vis('.fq-handle')&&!get('dialog[open]'),'text popup '+i);
+   click('.fq-act')
+  }
   else{
    click('.fq-verb-look');
    const x=stage().dataset.x;
    key(''+(i+1));
    check(x===stage().dataset.x&&vis('.fq-widen')&&!vis('.fq-handle'),'eye '+i);
+   const before=get('.fq-progress').textContent;
+   key('Enter');
+   check(!get('dialog[open]')&&vis('.fq-widen')&&before===get('.fq-progress').textContent,'repeated eye '+i);
    click('.fq-verb-use');key('Enter');
    check(vis('.fq-widen')&&!vis('.fq-handle'),'use '+i);
    click('.fq-widen')
@@ -81,7 +94,8 @@ JS="""async ({id,flat})=>{
   check(vis('.pq-reply'),'original interview')
  }
  check(document.documentElement.scrollWidth<=innerWidth+1,'overflow');
- click('.fq-return')
+ click('.fq-return');
+ check(invitation.every(vis)&&document.activeElement===get('.pq-launch'),'return to invitation')
 }"""
 def check(br,g,src,phone,flat):
  errors=[]
