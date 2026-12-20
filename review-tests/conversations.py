@@ -121,6 +121,34 @@ def conversations(page, args, scene, area, people, classic):
                 chat.wait_for(state='hidden')
 
 
+def meet_alice(page, touch):
+    """Try Alice herself, then her portrait, before using the conversation menu."""
+    canvas = page.locator('.pq-world')
+    stage = page.locator('.pq-stage')
+    position = lambda: stage.evaluate('s => [s.dataset.x, s.dataset.z]')
+    start = position()
+    def point(x, y):
+        size = canvas.bounding_box()
+        action = canvas.tap if touch else canvas.click
+        action(position=dict(x=size['width'] * x, y=size['height'] * y))
+    for close in (False, True):
+        if close:
+            activate(page.locator('.fq-verb-look'), touch)
+            point(.406, .515)
+            page.locator('.fq-widen').wait_for()
+            assert 'Clare' in page.locator('.fq-line').inner_text()
+            point(.5, .36)
+        else:
+            point(.406, .515)
+        chat = page.locator('.fq-chat[open]')
+        assert chat.locator('h3').text_content() == 'Alice Comeau'
+        assert chat.locator('.fq-questions button:visible').count() == 2
+        activate(chat.locator('.fq-bye'), touch)
+        assert position() == start
+    activate(page.locator('.fq-widen'), touch)
+    activate(page.locator('.fq-verb-walk'), touch)
+
+
 def visit(page, args, slug, setting):
     scene = f'{slug}-{setting}'
     classic = setting in CLASSIC
@@ -140,6 +168,9 @@ def visit(page, args, slug, setting):
         page.locator('.pq-stage.pq-roaming').wait_for()
         location = page.locator('.pq-location')
         start = location.inner_text()
+        if setting == 'fishingWalk704' and not args.preview:
+            meet_alice(page, args.touch)
+            assert progress(page) == before, scene
         conversations(page, args, scene, 'main', main, classic)
         assert progress(page) == before, scene
         if args.touch and classic:

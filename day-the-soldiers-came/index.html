@@ -7856,8 +7856,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-speech-1';
-const VERSION_LABEL = 'December 20, 2026 · Conversations in the parish hall';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-hall-people-1';
+const VERSION_LABEL = 'December 20, 2026 · Meet the people in the parish hall';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -14369,6 +14369,12 @@ function perspectiveQuest(id, standalone=false) {
     let place=primary;
     // The fisherman is already seated at clue 3. He needs no extra walk stop or model.
     const {main,side,bench}=WALK_PEOPLE[q.setting];
+    // Émile knows Basile. The other two speakers are introduced in passage 704.
+    const hallPeople=meeting&&new Map([
+      [main[0],'Alice is from Clare. She collects money for the Acadian battalion.'],
+      [side,'Your friend Basile has joined the Nova Scotia Highlanders. He wants you to go with him.'],
+      [bench,'He’s the fisherman in the back row who spoke up when the young men cheered.']
+    ]);
     const mainWalk={...q.walk,blocks:q.walk.blocks.slice(),stops:[...q.walk.stops,place.approach,...main.map(p=>p.stop)]};
     place.walk.stops.push(side.stop);
     for(const p of [...main,side]){
@@ -15005,7 +15011,9 @@ function perspectiveQuest(id, standalone=false) {
     const recordKey=discoveryKey+':field-v1';
     const prior=load(recordKey,null);
     const done=new Set(Array.isArray(prior?.done)?prior.done.filter(i=>Number.isInteger(i)&&i>=0&&i<3):[]);
-    let used=!!prior?.used && done.has(source) && done.has(recipient);
+    // In the hall the two observations can be made in either order. There
+    // is no separate note to equip, including when resuming an older save.
+    let used=(meeting||!!prior?.used) && done.has(source) && done.has(recipient);
     let selectedStop=-1, using=false, hintStep=0, hintFor=-1;
     const allDone=()=>done.size===3&&used;
     const writePage=()=>save(recordKey,{done:[...done],used});
@@ -15105,7 +15113,7 @@ function perspectiveQuest(id, standalone=false) {
       wharf.prepend(yardLens);
     }
     const help=button('fq-hint','Hint',giveHint);
-    const tool=button('fq-item','Use item',armItem);
+    const tool=meeting?null:button('fq-item','Use item',armItem);
     const tools=el('div',{class:'fq-tools'},[help]);
     const objective=el('div',{class:'fq-goal'});
     const objectiveLabel=el('span',{class:'fq-label'});
@@ -15137,7 +15145,8 @@ function perspectiveQuest(id, standalone=false) {
     const progress=el('span',{class:'fq-total'});
     const dock=el('div',{class:'fq-dock'});
     const head=el('div',{class:'fq-heading'},[objectiveLabel,goalLine]);
-    objective.append(head,tool);
+    objective.append(head);
+    if(tool)objective.append(tool);
     const quality=el('select',{'aria-label':'Quest graphics'});
     for(const [value,text] of [['auto',pqClassroom?'Auto · School':'Auto'],['school','School Chromebook'],['high','High']]){
       quality.append(el('option',{value,text}));
@@ -15664,19 +15673,24 @@ function perspectiveQuest(id, standalone=false) {
       help.hidden=visiting&&walking;
       const count=done.size;
       progress.textContent=allDone()?' ✓':' '+count+'/3';
-      objectiveLabel.textContent=allDone()?'Quest complete':using?'Choose a target':'Your task';
-      goalLine.textContent=allDone()?'You’ve explored all three clues.':using?
-        task.use:task.goal;
-      if(!allDone()){
+      if(meeting&&!allDone()){
+        objectiveLabel.textContent=main[0].name;
+        goalLine.textContent='The young woman by the table is from Clare. She’s raising money for the Acadian battalion.';
+      }else if(allDone()){
+        objectiveLabel.textContent='Quest complete';
+        goalLine.textContent='You’ve explored all three clues.';
+      }else{
         const i=nextStop();
         objectiveLabel.textContent='Your task';
         goalLine.textContent=textMode?'Choose “'+task.targets[i].name+'”, then “'+
           (i===recipient?task.use:task.targets[i].action)+'”.':steps[i];
       }
-      tool.hidden=!done.has(source);
-      tool.disabled=used;
-      tool.setAttribute('aria-pressed',String(using));
-      tool.textContent=used?'✓ '+task.tool:using?'Put away · '+task.tool:'Use · '+task.tool;
+      if(tool){
+        tool.hidden=visiting&&walking||!done.has(source);
+        tool.disabled=used;
+        tool.setAttribute('aria-pressed',String(using));
+        tool.textContent=used?'✓ '+task.tool:using?'Put away · '+task.tool:'Use · '+task.tool;
+      }
       for(let i=0;i<3;i++){
         pins[i].dataset.done=String(!visiting&&done.has(i));
         destinations[i].dataset.done=String(!visiting&&done.has(i));
@@ -15686,7 +15700,10 @@ function perspectiveQuest(id, standalone=false) {
       if(visiting&&walking){
         objectiveLabel.textContent=player.inspect?.label||'Explore nearby';
         goalLine.textContent=player.inspect?.note||'Use the eye to inspect the '+place.sights[0].label.toLowerCase()+' and the '+place.sights[1].label.toLowerCase()+'.';
-        tool.hidden=true;
+        if(meeting&&!player.inspect){
+          objectiveLabel.textContent=place.secondary?place.name:side.name;
+          goalLine.textContent=place.secondary?'The parish kitchen opens off the crowded hall.':hallPeople.get(side);
+        }
       }
       if(watching&&!yard){
         objectiveLabel.textContent=visiting?'In the shed':'With Papa';
@@ -15706,14 +15723,23 @@ function perspectiveQuest(id, standalone=false) {
       notebook.hidden=short&&walking;
       const viewed=!visiting?task.targets.indexOf(player.inspect):-1;
       const shown=viewed>=0?viewed:selectedStop;
-      if(walking&&player.inspect?.person){
+      if(meeting&&walking&&player.inspect?.self){
+        objectiveLabel.textContent='Émile Landry';
+        goalLine.textContent='You’re eighteen and fish with Papa in West Pubnico. You’re deciding whether to enlist.';
+      }else if(walking&&player.inspect?.person){
         objectiveLabel.textContent=player.inspect.label;
         goalLine.textContent=player.inspect.note;
       }else if(walking&&!visiting&&shown>=0){
         const t=task.targets[shown];
         objectiveLabel.textContent=allDone()?'Quest complete':t.name;
-        const cue='. Choose the hand, then tap '+(meeting?['the tin','the poster','the bench'][shown]:t.name)+'.';
-        goalLine.textContent=done.has(shown)?t.result:t.action+cue;
+        if(done.has(shown))goalLine.textContent=t.result;
+        else if(meeting){
+          goalLine.textContent=[
+            'Alice carries this tin from door to door in support of the Acadian battalion.',
+            'Major Stehelin is asking young Acadians to join a battalion where they can speak French.',
+            hallPeople.get(bench)
+          ][shown];
+        }else goalLine.textContent=t.action+'. Choose the hand, then tap '+t.name+'.';
       }
       if(!finish.hidden)finish.replaceChildren(el('strong',{text:'Quest complete'}),el('span',{class:'readable',text:task.finish}));
       action.hidden=selectedStop<0;
@@ -15727,7 +15753,7 @@ function perspectiveQuest(id, standalone=false) {
         action.disabled=!available&&done.has(selectedStop);
         response.hidden=!done.has(selectedStop);
         response.textContent=target.result;
-        if(selectedStop===source&&done.has(source)&&!used)message('You have the '+task.tool);
+        if(tool&&selectedStop===source&&done.has(source)&&!used)message('You have the '+task.tool);
         else if(selectedStop===recipient&&used&&!allDone())message(task.finish);
         else message('');
       }
@@ -15760,13 +15786,13 @@ function perspectiveQuest(id, standalone=false) {
     }
     function respond(i){
       if(i<0||!found.has(i))return;
-      const apply=i===recipient&&done.has(source)&&!used;
       done.add(i);
+      const apply=!used&&done.has(source)&&done.has(recipient)&&(meeting||i===recipient);
       if(!standalone)rememberJourney('recorded',i);
       if(apply){used=true;using=false;}
       writePage();hintBox.hidden=true;
       remember();
-      if(i===source&&!used)message('You have the '+task.tool+'. Select Use to try it with another detail.');
+      if(tool&&i===source&&!used)message('You have the '+task.tool+'. Select Use to try it with another detail.');
       if(apply&&!allDone())message(task.finish);
       if(walking){
         // Let the player turn towards the discovery. Leave the view steady for reduced motion.
@@ -15815,12 +15841,12 @@ function perspectiveQuest(id, standalone=false) {
         const t=task.targets[i],useHere=i===recipient&&done.has(source)&&!used;
         const hints=[q.title+' · '+q.intro,t.hint+' Use the eye to look at '+t.name+'.',
           (useHere?task.use+'. ':'')+'Choose the hand, then tap '+t.name+'.'];
-        if(meeting)hints[1]=['Look on the table to the left of Alice.','Look for the poster below the flag.',
+        if(meeting)hints[1]=steps[i]+' '+['Look on the table to the left of Alice.','Look for the poster below the flag.',
           'Look along the bench on the right.'][i];
         if(yard)hints[1]=['Look for the net beside the water.','Look beside the house for Mémère working on the net.',
           'Look just above the front door for the pair of snowshoes.'][i];
         if(textMode){
-          hints[1]='Choose '+q.clues[i][0]+'.';
+          hints[1]=(meeting?steps[i]+' ':'')+'Choose '+q.clues[i][0]+'.';
           hints[2]='Choose '+q.clues[i][0]+', then “'+(useHere?task.use:t.action)+'”.';
         }
         showHint(hints[hintStep]);
@@ -15978,6 +16004,12 @@ function perspectiveQuest(id, standalone=false) {
             const rect=canvas.getBoundingClientRect();
             const picked=pointerStart.cat?-2:player.inspect?-1:pointAt(e);
             if(player.inspect)toolbar.touchDetail((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
+            // Walk and Hand can address a person directly. Eye keeps its
+            // distance preview, and walking up still only shows the portrait.
+            else if(meeting&&personAt(picked)&&toolbar.verb!=='look'){
+              stopWalk(false);hintBox.hidden=true;identify(-1);
+              startConversation(personAt(picked));
+            }
             else if(picked===-3)selfView.click();
             else if(picked===-2&&yard)toolbar.meetCat();
             else if(picked===-2){
@@ -16093,8 +16125,13 @@ function perspectiveQuest(id, standalone=false) {
         stage.focus({preventScroll:true});
       }
       function touchDetail(x,y){
-        if(verb==='walk'){clearLook();paint();return;}
         const detail=player.inspect;
+        // A direct tap or Enter on the portrait talks. A tap outside the
+        // portrait still backs out with Walk, and dragging never starts a chat.
+        if(meeting&&detail.person&&(x===undefined||world.onDetail(x,y,detail,firstPerson()))){
+          startConversation(detail.person);return;
+        }
+        if(verb==='walk'){clearLook();paint();return;}
         if(detail.self){
           if(verb==='talk'&&!short&&!visiting)talk.click();
           return;
@@ -16157,7 +16194,8 @@ function perspectiveQuest(id, standalone=false) {
           else goToObject(i);
         }else if(person){
           const subject=world.portraitView(person.at);
-          player.inspect={person,at:person.at,view:subject?.view,subject,label:person.name,note:'Choose the speech bubble, then tap the person.'};
+          player.inspect={person,at:person.at,view:subject?.view,subject,label:person.name,
+            note:meeting?hallPeople.get(person):'Choose the speech bubble, then tap the person.'};
           remember();paint();
         }else if(visiting)seeNearby(i);
         else if(i<3)showTarget(i);

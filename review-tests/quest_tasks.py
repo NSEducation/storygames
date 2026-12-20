@@ -114,9 +114,9 @@ def exercise(p, passage, task, touch, pictures):
             locate('.pq-stage').press('Enter')
         assert locate('.fq-progress').text_content() == '1/3'
         assert 'last coins' in locate('.fq-line').inner_text()
-        hit('.fq-item')
+        assert not locate('.fq-item').count()
+        hit('.fq-widen')
         visit(other)
-        assert not locate('.fq-item').is_disabled()
         assert locate('.fq-progress').text_content() == '2/3'
         hit('.fq-widen')
         visit(last)
@@ -137,7 +137,10 @@ def exercise(p, passage, task, touch, pictures):
         if yard:
             hit('.fq-watch')
         visit(last)
-    assert locate('.fq-item').is_disabled()
+    if hall:
+        assert not locate('.fq-item').count()
+    else:
+        assert locate('.fq-item').is_disabled()
     assert locate('.fq-finish').is_visible()
     if classic:
         assert not locate('.fq-book, .fq-journal').count()
@@ -207,14 +210,21 @@ def text_tasks(browser, origin, books):
               hit('.fq-act');
               if(get('.fq-response').textContent!==task.targets[i].result)throw Error(id+' task feedback');
             }
+            if(q.setting==='fishingWalk704'){
+              if(get('.fq-item')||!get('.fq-finish').offsetWidth)throw Error(id+' automatic comparison');
+              hit('.fq-return');
+              hit('.pq-launch');
+              if(!get('.fq-finish').offsetWidth)throw Error(id+' in-memory record');
+              hit('.fq-return');
+              continue;
+            }
             if(get('.fq-finish').offsetWidth)throw Error(id+' early finish');
             hit('.fq-hint');
             hit('.fq-hint');
             hit('.fq-hint');
-            const hall=q.setting==='fishingWalk704';
-            const hint=get(hall?'.fq-task-hint':'.fq-advice p');
+            const hint=get('.fq-advice p');
             if(!hint.offsetWidth||!hint.textContent.includes(task.use))throw Error(id+' hint');
-            hit(hall?'.fq-hint':'.fq-dismiss');
+            hit('.fq-dismiss');
             const classic=!!document.querySelector('.pq-card.fq-classic');
             const leave=classic?'.fq-return':'.pq-body > .secondary';
             if(classic){
@@ -284,7 +294,7 @@ def detail_views(browser, origin, books):
                 pin.click();
               }
               await frames();
-              if(hall ? get('.fq-handle').offsetWidth || !get('.fq-heading').textContent.includes(t.name)
+              if(hall ? get('.fq-handle')?.offsetWidth || !get('.fq-heading:not(.fq-task-hint)').textContent.includes(t.name)
                       : !get('.fq-zoom').offsetWidth || !get('.pq-detail').textContent.startsWith(q.clues[i][0]))
                 throw Error('Arrival '+tag);
               if(t.view){

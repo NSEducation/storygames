@@ -80,9 +80,10 @@ def visit(page, scene, touch, pictures):
     stage.press('1')
     clue = page.evaluate('STORY_WALKS[current].clues[0][0]') if classic else find('.pq-beacon').first.get_attribute('title')
     if scene == 'fishingWalk704':
-        # The hall presents the clue and the Hand prompt in the toolbar.
+        # The hall describes the tin. Instructions live in Hint.
         find('.fq-heading .fq-label').filter(has_text=clue).wait_for()
-        assert 'hand' in find('.fq-line').inner_text().lower()
+        assert 'Alice' in find('.fq-line').inner_text()
+        assert not find('.fq-item').count()
         assert find('.pq-count').text_content() == start
     else:
         find('.pq-detail').wait_for()
