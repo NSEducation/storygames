@@ -1,5 +1,13 @@
 # Story Games artwork review
 
+## Expressions in The Milling Table · 20 December 2026
+
+[The Milling Table · #153](https://github.com/NSEducation/storygames/pull/153) · [Compare twelve faces](review-pictures/cast/milling-table-expressions.jpg)
+
+Kirsty and her grandmother have different expressions as they listen to each other. The singers open their mouths differently from people who are listening. Angus lowers his gaze while writing. The moving cloth and the rhythm of the table remain in place. Compare Kirsty and her grandmother in 2, the singers in 215, Angus in 241 and Mary’s family in 527. Check the clothing, age and expressions of the Gaelic families and the visitor in 25 with community reviewers. The work around the table needs a human check in motion.
+
+Compared the cover and all 117 passages with the previous version. 365 face drawings occur across the cover and 109 passages, including repeated and partially hidden figures. All 545 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.
+
 ## The Milling Table · 20 December 2026
 
 [Head, neck and shoulders · #152](https://github.com/NSEducation/storygames/pull/152) · [Twelve comparisons](review-pictures/cast/milling-necklines.jpg) · [Current faces](review-pictures/cast/milling-faces.jpg)

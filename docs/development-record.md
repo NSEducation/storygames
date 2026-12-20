@@ -245,6 +245,10 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**20 December 2026** · [The Milling Table · #153](https://github.com/NSEducation/storygames/pull/153) · [Compare twelve faces](review-pictures/cast/milling-table-expressions.jpg)
+
+Kirsty and her grandmother have different expressions as they listen to each other. The singers open their mouths differently from people who are listening. Angus lowers his gaze while writing. The moving cloth and the rhythm of the table remain in place. Compared the cover and all 117 passages with the previous version. 365 face drawings occur across the cover and 109 passages, including repeated and partially hidden figures. All 545 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.
+
 **20 December 2026** · [The Milling Table #152](https://github.com/NSEducation/storygames/pull/152) · [Before and after](review-pictures/cast/milling-necklines.jpg) · [Affected pictures](graphics-review.md#the-milling-table--20-december-2026)
 
 Revised how chins, necks and shoulders meet in all three stories. The seated, leaning, walking, milling and reclining poses have different supports for the head. The same characters have softer brows, new hair and ear contours, and shading that follows the grain and folds of the cloth. The framed portraits, adventures and 3D quests are unchanged.
