@@ -245,6 +245,12 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**20 December 2026** · [The Milling Table #151](https://github.com/NSEducation/storygames/pull/151) · [Picture list and comparisons](graphics-review.md#the-milling-table--20-december-2026)
+
+Kirsty, Angus and Mary now look and gesture toward the people and objects involved in their choices. The game uses the passage being read to choose expressions, including when two branches share a drawing. The update keeps the interactive illustrations, revises 110 passage pictures of people and adjusts 43 descriptions. The title, epilogue, chapter views, shared pictures and two hidden locations also show the revised characters.
+
+Compared all 117 passages, including endings, and the set of labels in each illustration with the previous version. At 390 × 844 and 1366 × 768, checked the opening, choices, map, adventure, enlarged labels and focus return, all 38 animal discoveries, five glints, motion and reduced motion. Checked the six secret locations and 27 views through another character’s eyes. Source tables and save keys passed the repository audit. These are browser checks. Physical Chromebook performance, historical clothing and community review remain open.
+
 ### Émile’s story pictures and portraits
 
 [Review #135](https://github.com/NSEducation/storygames/pull/135) · [Compare the pictures](graphics-review.md#west-pubnico) · [Start with Émile](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#character=emile)
