@@ -38,6 +38,7 @@ Checked the controls and text alternative with a substitute camera in each liste
 | [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) | 44 | [#158](https://github.com/NSEducation/storygames/pull/158) |
 | [The Words We Carry](https://nseducation.github.io/storygames/words-we-carry/) | 55 | [#159](https://github.com/NSEducation/storygames/pull/159) |
 | [Quest preview](https://nseducation.github.io/storygames/quest-preview/?graphics=school#world-war-one/3) | 20 | [#160](https://github.com/NSEducation/storygames/pull/160) |
+| [The Milling Table](https://nseducation.github.io/storygames/milling-table/) | 33 | [#161](https://github.com/NSEducation/storygames/pull/161) |
 
 ### Parish hall controls across the games
 
