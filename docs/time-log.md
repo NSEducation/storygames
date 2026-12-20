@@ -1,14 +1,14 @@
 # Story games time and effort log
 
-## Running totals through December 19, 2026
+## Running totals through December 20, 2026
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 34 | 534–734 |
+| Prompts or tasks | 500–700 | 35 | 535–735 |
 | Hands-on time | 30–50 hours | 136 minutes | 32 h 16 min to 52 h 16 min |
-| Active days | 29 | 0 new dates | 29 |
+| Active days | 29 | 1 new date | 30 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 42 min to 52 h 50 min**. December 19 already counts as an active day.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **31 h 42 min to 52 h 50 min**. December 19 already counts as an active day. The December 20 scheduled task adds one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -35,6 +35,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-19 | Codex | 1 | 4 estimated | Compared the earlier and current quest controls in Émile’s yard at phone and Chromebook sizes. | [#130](https://github.com/NSEducation/storygames/pull/130) |
 | 2026-12-19 | Codex | 4 | 16 estimated | Tried the original adventure controls in Émile’s yard, added close-ups and removed the quest field book there. Held the other quests for feedback. | [#131](https://github.com/NSEducation/storygames/pull/131) |
 | 2026-12-19 | Codex | 2 | 8 estimated | Matched the yard controls to the story page, fixed Hand and tool pointers, reduced Suggest and added a chat with the wharf cat. | [#132](https://github.com/NSEducation/storygames/pull/132) |
+| 2026-12-20 | Codex (scheduled) | 1 | 0 | Checked the published yard, rebuilt four kitchen and shed close-ups and the wharf cat, and added camera turns. | [#133](https://github.com/NSEducation/storygames/pull/133) |
 
 ## Starting point
 

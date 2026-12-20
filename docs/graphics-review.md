@@ -24,6 +24,23 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Émile’s kitchen and the waterside shed, #133](https://github.com/NSEducation/storygames/pull/133) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school&view=table#quest=703) · [Shed in the 701 preview](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=rope#day-the-soldiers-came/701)
+
+In 703, enter the kitchen or the shed. Choose **Look** or **Hand** on an object. Drag across it or use **Q** and **R**. Choose **Back to view** to keep walking. In 701, go ashore from the dory and try the same gear. Compare the light on the kettle and the barrel with the lantern in Lantern Reach. Watch the steam and the reflection through the shed window, then turn on reduced motion.
+
+| Open the object in 703 | High at 1366 × 768 | School at 390 × 844 |
+|---|---|---|
+| [Stove and kettle](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=stove#quest=703) | [Before](review-pictures/pubnico/interiors/before/stove-1366-high.webp) · [After](review-pictures/pubnico/interiors/after/stove-1366-high.webp) | [Before](review-pictures/pubnico/interiors/before/stove-390-school.webp) · [After](review-pictures/pubnico/interiors/after/stove-390-school.webp) |
+| [Bread and stoneware](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=table#quest=703) | [Before](review-pictures/pubnico/interiors/before/table-1366-high.webp) · [After](review-pictures/pubnico/interiors/after/table-1366-high.webp) | [Before](review-pictures/pubnico/interiors/before/table-390-school.webp) · [After](review-pictures/pubnico/interiors/after/table-390-school.webp) |
+| [Fishing net](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=shed-net#quest=703) | [Before](review-pictures/pubnico/interiors/before/net-1366-high.webp) · [After](review-pictures/pubnico/interiors/after/net-1366-high.webp) | [Before](review-pictures/pubnico/interiors/before/net-390-school.webp) · [After](review-pictures/pubnico/interiors/after/net-390-school.webp) |
+| [Barrel and rope](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=rope#quest=703) | [Before](review-pictures/pubnico/interiors/before/line-1366-high.webp) · [After](review-pictures/pubnico/interiors/after/line-1366-high.webp) | [Before](review-pictures/pubnico/interiors/before/line-390-school.webp) · [After](review-pictures/pubnico/interiors/after/line-390-school.webp) |
+
+[Wharf cat before](review-pictures/pubnico/yard-cat.jpg) · [Look](review-pictures/pubnico/interiors/after/1366-cat.webp) · [Hand](review-pictures/pubnico/interiors/after/390-pet.webp) · [Talk](review-pictures/pubnico/interiors/after/390-answer.webp) · [Fallback without 3D](review-pictures/pubnico/interiors/after/fallback390.webp)
+
+The earlier loaf and cloth had straight edges and the bowl appeared to float. The new cut slice rests on a board. The cloth folds over the edge and the pottery casts shadows on it. The net now hangs from the float line and the rope has three visible strands in High. School uses simpler geometry. The same tabby appears on the path, in close-up and when it answers. The still picture used without 3D shows the yard without the cat. The cat remains available through Talk.
+
+Rechecked the live yard from [#132](https://github.com/NSEducation/storygames/pull/132), the dory and Émile’s face alongside Lantern Reach. Inspected the two rooms in 703 and the shared shed in the 701 preview. Checked the 701 story route, keyboard and drag turns, Hand, both cat exchanges, clue counts, reduced motion, the graphics switch and returning to the story. The inventory now separates the cat interactions and eight camera turns. These entries remain **updated**. The exact 1916 room layout, stove, crockery, net rigging, barrels and clothing need local review. Frame rates on a school Chromebook remain unmeasured.
+
 **December 19, 2026** · [Why keep the snowshoes?, #129](https://github.com/NSEducation/storygames/pull/129) · [High](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=703) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=703) · [Phone](review-pictures/pubnico/yard-phone.jpg)
 
 [Try the point-and-click controls in 703](../day-the-soldiers-came/?graphics=high&view=yard#quest=703) · [Review #131](https://github.com/NSEducation/storygames/pull/131) · [Phone](review-pictures/pubnico/toolbar-390.jpg) · [Chromebook size](review-pictures/pubnico/toolbar-1366.jpg)
@@ -40,7 +57,7 @@ Choose **Look** and tap Mémère to see her face. Choose **Talk** to ask a quest
 | Kitchen | [Earlier interior](review-pictures/pubnico/yard-kitchen-old.webp) | [Kitchen](review-pictures/pubnico/yard-kitchen.webp) · [Odile](review-pictures/pubnico/yard-odile.webp) |
 | Waterside shed | [Earlier shed](review-pictures/pubnico/yard-shed-old.webp) | [Lamps and wharf](review-pictures/pubnico/yard-shed.webp) |
 
-The interiors above show the School setting. Check the faces and working clothes with community reviewers, along with the lacing, net repair, house and fishing gear. The household and shoreline are interpretations. Keep the close-up checks on the interior objects open. Check performance on an actual classroom Chromebook.
+The interiors above show the School setting. Check the faces and working clothes with community reviewers, along with the lacing, net repair, house and fishing gear. The household and shoreline are interpretations. See the December 20 review of the four close-ups. Check performance on an actual classroom Chromebook.
 
 **December 19, 2026** · [Motion in passage 701, #123](https://github.com/NSEducation/storygames/pull/123) · [Watch the clip](review-pictures/pubnico/wharf-motion.mp4) · [High](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=wharf#day-the-soldiers-came/701) · [School Chromebook](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=wharf#day-the-soldiers-came/701)
 
@@ -80,23 +97,23 @@ The nine interview pictures and Papa’s gift are illustrated stills. [Émile in
 
 ## Coverage
 
-The [CSV](graphics-inventory.csv) now covers 22,677 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
+The [CSV](graphics-inventory.csv) now covers 22,691 checks. Shared drawings appear for each use, including previews, alternate sizes and classroom materials. Some rows are checks on actions or camera positions. A single conversation or walk may expose additional angles and poses. Add those as they are discovered.
 
 | Game | Story passages | Adventure rooms | Quests | Checks across all views |
 |---|---:|---:|---:|---:|
 | The Words We Carry | 292 | 117 | 55 | 5,808 |
-| The Day the Soldiers Came | 454 | 173 | 44 | 6,214 |
+| The Day the Soldiers Came | 454 | 173 | 44 | 6,228 |
 | The Milling Table | 117 | 58 | 33 | 3,143 |
 | What the Box Remembers | 145 | 45 | 33 | 3,031 |
 | World War One | 200 | 91 | 44 | 4,457 |
 | Home and Lantern Reach | — | — | — | 24 |
-| **Total** | **1,208** | **484** | **209** | **22,677** |
+| **Total** | **1,208** | **484** | **209** | **22,691** |
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
 ## Next views
 
-1. Revisit the live yard in 703, including the two kitchen sights and the two shed sights. Check Émile’s separate story portrait, the next scene in the hall in 704 and the dory in 771 and 800. Continue checking each individual clue and sight against the inventory.
+1. Recheck the published kitchen, shed and wharf cat from #133. Compare Émile’s separate story portrait with his playable face, then review the hall in 704 and the dory in 771 and 800. Continue checking each individual clue and sight against the inventory.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 

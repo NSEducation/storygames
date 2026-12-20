@@ -1001,6 +1001,7 @@ body:has(.journey[open]){overflow:hidden}
 
 /* Use the story's paper, navy and gold for the yard and its dialogue. */
 #sheet .fq-classic .fq-game{--shade:#182f49;--cream:#fffaf0;--gold:#ffda89;background:var(--shade);border-color:#14273a}
+#sheet .fq-classic .fq-game .pq-vista figcaption{color:var(--cream);padding:6px 10px}
 #sheet .fq-classic .fq-bar{background:var(--paper);border-bottom:2px solid #bc985e}
 #sheet .fq-classic .fq-titlebar .pq-location,#sheet .fq-classic button.fq-settings{color:var(--sea)}
 #sheet .fq-classic .fq-bar button.fq-return,#sheet .fq-classic .fq-main-actions>button,#sheet .fq-classic .fq-game.fq-landry button.fq-watch:not(:hover){color:#fff9ed;background:linear-gradient(#304f70,#203c5b);border:1px solid #637d97}
@@ -6918,8 +6919,8 @@ function contextTour() {
 // Counts how many people (browsers) have started a story in this version of the game.
 // The count is kept by the teacher's own Google Apps Script web app. Leave COUNTER_URL empty to hide the counter.
 const COUNTER_URL = '';
-const GAME_VERSION = 'day-the-soldiers-came-2026-12-19-yard-actions-2';
-const VERSION_LABEL = 'December 19, 2026 · Émile and the wharf cat';
+const GAME_VERSION = 'day-the-soldiers-came-2026-12-20-kitchen-1';
+const VERSION_LABEL = 'December 20, 2026 · In the kitchen and the waterside shed';
 const KEY_COUNTED = 'soldiers-came-counted-2026-11-15-emile'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -9671,8 +9672,13 @@ function nearbyPlace(scene,secondary=false){
     stops:[[-112,12],[112,12],[0,130]]};
   const sights=labels.map((label,i)=>{
     if(scene==='pubnicoYard'&&kind==='kitchen'){
-      const view=i?[111,35,-37,104,-.26,.45,613]:[-111,30,-36,116,.245,.25,448];
+      const view=i?[111,36.7,-35,105,-.39,.444,704]:[-110,30.25,-33,113,.358,.289,468];
       return {label,note:notes[i],at:[i?112:-112,i?44:51,-33],view};
+    }
+    if(kind==='store'&&(scene==='fishing'||scene==='pubnicoYard')){
+      // Keep the float line, the loose rope end and the lamp within the study views.
+      const view=i?[109,27,-28,110,.29,.41,439]:[-119,35,-42,130,-.125,.143,502];
+      return {label,note:notes[i],at:i?[111,36,-32]:[-111,42,-37],view};
     }
     const x=i?112:-112,y=indoor?36:28;
     const tree=i?kind==='brook':['thaw','pine','riverbank'].includes(kind);
@@ -14094,15 +14100,18 @@ function perspectiveQuest(id, standalone=false) {
       player.follow=!player.follow;player.orbit=0;player.inspect=null;
       cameraLabel();remember();paint();stage.focus({preventScroll:true});
     });
+    function canTurnDetail(){
+      return player.inspect?.watch||player.inspect?.study;
+    }
     function cameraLabel(){
       followCam.textContent=player.follow?'Wide view':'Follow';
       followCam.setAttribute('aria-pressed',String(player.follow));
-      const a=player.inspect?.watch?player.inspect.angle:player.orbit;
+      const a=canTurnDetail()?player.inspect.angle:player.orbit;
       aimLeft.disabled=a<=-2;aimRight.disabled=a>=2;
     }
     function orbit(step){
       if(!world||!walking)return;
-      if(player.inspect?.watch){
+      if(canTurnDetail()){
         player.inspect.angle=Math.max(-2,Math.min(2,player.inspect.angle+step));
         cameraLabel();paint();stage.focus({preventScroll:true});
         return;
@@ -14636,7 +14645,10 @@ function perspectiveQuest(id, standalone=false) {
     function seeNearby(i){
       const sight=place.sights[i];
       if(!sight){changePlace(false);return;}
-      sceneLabel.hidden=true;player.inspect=sight;
+      sceneLabel.hidden=true;
+      // Only the Landry kitchen and waterside shed have space for a
+      // second angle. Leave the authored view and the walk's lens intact.
+      player.inspect=wharf?{...sight,study:true,angle:0}:sight;
       remember();paint();stage.focus({preventScroll:true});
     }
     // One timer for animal crossings, shifting light and precipitation.
@@ -14673,10 +14685,13 @@ function perspectiveQuest(id, standalone=false) {
     }
     function animateHarbour(){
       const look=player.inspect,quiet=motionOff();
+      // An idle frame can see reduced motion before the media change event.
+      // Hide Pause on the same frame that stops the harbour clock.
+      if(quiet&&!stillHarbour.hidden)stillHarbour.hidden=true;
       const target=look?.lifted?1:0;
       if(quiet||player.holdTime)player.lift=player.work=target;
       if(!world||!inView||document.hidden||textMode||talking||info?.open||chat.open||gauge?.open||study.open||
-         (look&&!look.watch&&!look.self&&!look.tabby&&!(yard&&visiting&&place.kind==='kitchen'&&look===place.sights[0]))||quiet||player.holdTime){
+         (look&&!look.watch&&!look.self&&!look.tabby&&!(look.study&&(place.kind==='store'||look.view===place.sights[0].view)))||quiet||player.holdTime){
         pauseCrossing();
         if(quiet)player.ambient=world?.wildlife?6.7:null;
         return;
@@ -15075,7 +15090,7 @@ function perspectiveQuest(id, standalone=false) {
         const moved=pointerStart?.dragging;
         pointerStart=null;
         cancelAnimationFrame(turnFrame);turnFrame=0;
-        if(moved&&surface===canvas&&player.inspect?.watch)paint();
+        if(moved&&surface===canvas&&canTurnDetail())paint();
       }
       canvas.addEventListener('pointerdown',e=>{
         if(talking||!e.isPrimary)return;
@@ -15103,7 +15118,7 @@ function perspectiveQuest(id, standalone=false) {
         }else if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))turn(dx>0?-1:1);}pointerStart=null;});
       canvas.addEventListener('pointercancel',finishTurn);
       canvas.addEventListener('pointermove',e=>{
-        if(walking&&player.inspect?.watch&&pointerStart?.id===e.pointerId&&pointerStart.angle!=null){
+        if(walking&&canTurnDetail()&&pointerStart?.id===e.pointerId&&pointerStart.angle!=null){
           const dx=e.clientX-pointerStart.x;
           if(!pointerStart.dragging&&Math.abs(dx)<10)return;
           pointerStart.dragging=true;
@@ -15111,7 +15126,7 @@ function perspectiveQuest(id, standalone=false) {
           cameraLabel();
           if(!turnFrame)turnFrame=requestAnimationFrame(()=>{
             turnFrame=0;
-            if(surface===canvas&&pointerStart?.dragging&&player.inspect?.watch&&world)paint();
+            if(surface===canvas&&pointerStart?.dragging&&canTurnDetail()&&world)paint();
           });
           return;
         }
@@ -15280,7 +15295,8 @@ function perspectiveQuest(id, standalone=false) {
       const progress=el('span',{class:'fq-progress',title:'Actions completed'});
       const heading=el('strong',{class:'fq-subhead'});
       const goLine=el('div',{class:'fq-go-line'},[heading,progress]);
-      const contextRow=el('div',{class:'fq-options fq-detail-controls'},[liftWork,widen]);
+      const turnNote=el('span',{class:'readable',text:'Drag to turn or press Q or R.'});
+      const contextRow=el('div',{class:'fq-options fq-detail-controls'},[liftWork,turnNote,widen]);
       const flatBox=el('div',{class:'fq-options fq-access'});
       const talkPanel=panel('talk','People',talkMode,people,catTalk);
       const places=panel('explore','Places and views',more,travel);
@@ -15331,6 +15347,7 @@ function perspectiveQuest(id, standalone=false) {
       for(const b of [walkMode,lookMode,useMode,talkMode])b.title=b.textContent+' · choose this, then tap the picture';
       function sync(){
         const watching=!!player.inspect?.watch;
+        turnNote.hidden=!player.inspect?.study;
         catTalk.hidden=catLook.hidden=visiting;
         if(player.inspect?.tabby){
           objectiveLabel.textContent=cat.name;
@@ -15456,7 +15473,11 @@ function perspectiveQuest(id, standalone=false) {
     else{setText(true);people.querySelector('button').focus();}
     if(yard&&walking&&standalone){
       const view=new URLSearchParams(window.location.search).get('view');
-      if(view!=='yard')yardView(viewpoints.some(([v])=>v===view)?view:'shore');
+      // Review links use the same doors and inspection controls as a walk.
+      const sight=['stove','table','shed-net','rope'].indexOf(view);
+      if(sight>=0){
+        if(changePlace(true,sight<2?primary:extra))seeNearby(sight%2);
+      }else if(view!=='yard')yardView(viewpoints.some(([v])=>v===view)?view:'shore');
       loom.scrollIntoView({block:'center',behavior:'instant'});
     }
     if(q.setting==='fishing'){
@@ -15865,6 +15886,7 @@ function pqWorld(canvas, scene, profile, side=null) {
       }
 #endif
 #ifdef LANDRY_YARD
+      if(paint.w==-1.5)weave.z=-1.;
       if(paint.w==-46.||paint.w==-44.){
         // Map the moving hands in their resting pose so that the skin follows the wrist.
         tailor.w=3.01;
@@ -16363,6 +16385,18 @@ function pqWorld(canvas, scene, profile, side=null) {
         }else{
           rough=.54;
           transmit=.135;
+#ifdef LANDRY_YARD
+          if(col.a< -1.4){
+            // Anchor the short overcoat to the cat, not to the path.
+            vec3 p=vec3(world.x-paws.x,world.y,world.z-paws.y);
+            vec2 uv=vec2(p.x+.53*p.y,p.z-.79*p.y);
+            float tips=grain(uv*vec2(5.8,17.4));
+            float fleck=grain(uv*vec2(19.,9.7));
+            base*=.64+.46*tips+.24*fleck;
+            N=unit(N+vec3(.18*(tips-.5),.22*(fleck-.5),.09*(tips-fleck)));
+            rough=.88;
+          }
+#endif
         }
       }else if(leaf){
         vec2 tips=foliage.rg/max(.005,foliage.a);
@@ -16642,7 +16676,7 @@ function pqWorld(canvas, scene, profile, side=null) {
     // Use the width, height and dividers of the actual double sash. Project
     // the opening through the room, blurring it with distance from the sill.
     float kitchenLight(vec3 p){
-      vec2 uv=p.xy+(p.z+108.)*vec2(-.69,.65)-vec2(0.,80.);
+      vec2 uv=p.xy+(p.z+108.)*vec2(-1.27,.65)-vec2(0.,80.);
       vec2 door=abs(uv);
       float r=1.+max(p.z+108.,0.)*.014;
       float edge=max(door.x-46.,door.y-30.);
@@ -16910,6 +16944,10 @@ function pqWorld(canvas, scene, profile, side=null) {
         float id=floor(weave.z+.5);
         if(id==13.){vec3 old=T;T=B;B=old;id=0.;}
         vec2 uv=vec2(dot(world,T),dot(world,B));
+#ifdef LANDRY_KITCHEN
+        float kitchenMat=id;
+        if(id>=14.)id=id==15.?3.:4.;
+#endif
         bool timber=id<=1.;
         bool grass=id==5., snow=id==11., stone=id==4.||id==10.;
         vec2 freq=timber?vec2(.0085,.016):stone?vec2(.011):grass?vec2(.015):id==7.?vec2(.0065):vec2(.014);
@@ -16928,6 +16966,38 @@ function pqWorld(canvas, scene, profile, side=null) {
         vec3 base=col.rgb*max(.35,value);
         float relief=timber?.78:snow?.43:stone||grass?1.12:id==12.?.35:.64;
         vec3 N=normalize(norm+relief*(T*data.x+B*data.y));
+#ifdef LANDRY_KITCHEN
+        // Keep the cut grain, toasted crust and woven linen in object space.
+        if(kitchenMat==14.||kitchenMat==16.){
+          vec2 st=kitchenMat==16.?vec2(world.z+.41*world.x,world.y):vec2(world.x+.23*world.y,world.z+.81*world.y);
+          float flakes=grain(st*4.1),flour=grain(st*1.43);
+          float pits=smoothstep(.64,.93,flakes)*smoothstep(.23,.62,flour);
+          float crust=kitchenMat==14.?1.:0.;
+          base=col.rgb*(1.09+crust*(.43*flour-.22)+.27*(flakes-.5)-(.69-.22*crust)*pits);
+          base+=vec3(.26,.24,.21)*smoothstep(.69,.91,flour)*crust;
+#ifndef SCHOOL
+          vec3 fine=surface(4.,st*.081)-.5;
+          base*=1.+fine.b*.79;
+          N=normalize(norm+.68*(T*fine.x+B*fine.y));
+#endif
+        }else if(kitchenMat==15.){
+          vec2 st=vec2(.99328*world.x+.11574*world.z,world.z-world.y*.91);
+          float thread=grain(st*vec2(9.,.3))+grain(st*vec2(.3,9.))-1.;
+          base=col.rgb*(.98+.23*thread+.34*data.b);
+#ifndef SCHOOL
+          base*=1.+.088*cos(st.x*17.)*sin(st.y*22.)*(1.-smoothstep(.16,.38,dist));
+#endif
+        }else if(id==2.||id==12.){
+          // Minute variations in the glaze and the hammered metal.
+          float ripple=grain(uv*3.7)-.5;
+          N=normalize(norm+(id==2.?.31:.08)*(T*data.x+B*data.y)+.017*ripple*B);
+          base*=1.+ripple*(id==2.?.14:.052);
+        }else if(timber){
+          vec3 fine=surface(0.,uv*vec2(.031,.076))-.5;
+          base*=1.+.79*fine.b;
+          N=normalize(N+.29*(T*fine.x+B*fine.y));
+        }
+#endif
         vec2 block=shelter(world,norm);
         vec3 H=normalize(key+V);
         float gloss=max(0.,dot(N,H));
@@ -16944,10 +17014,10 @@ function pqWorld(canvas, scene, profile, side=null) {
           float corners=max(smoothstep(178.,241.,abs(world.x)),smoothstep(108.,151.,world.y));
           float reflected=.45+.55*max(0.,dot(N,normalize(vec3(-.38,.52,1.))));
           float kitchenSun=kitchenLight(world)*(1.-block.x*.97)*max(0.,dot(light,N));
-          vec3 diffuse=(vec3(.49,.404,.336)+vec3(.22,.244,.271)*reflected+.14*N.y)*
+          vec3 diffuse=(vec3(.387,.33,.296)+vec3(.248,.27,.331)*reflected+.131*N.y)*
             (1.-.36*corners);
           diffuse+=vec3(.36,.435,.50)*door*(.2+side*.8);
-          c=base*diffuse+vec3(1.,.784,.489)*kitchenSun*(base*.83+.12);
+          c=base*diffuse+vec3(1.,.753,.459)*kitchenSun*(base*1.03+.12);
           vec3 reflectedRay=reflect(-V,N);
           float sky=pow(max(0.,dot(reflectedRay,toPane)),17.);
           float streak=pow(max(0.,dot(reflectedRay,light)),31.);
@@ -16962,7 +17032,39 @@ function pqWorld(canvas, scene, profile, side=null) {
           c+=(sky*(.46+.27*door)+.49*flash+streak*kitchenSun)*
              (reflectance+.16*metal+.24*glaze)*vec3(.91,.935,1.);
           c+=vec3(.32,.32,.31)*grazing*grazing*(.73*metal+.34*glaze);
-          vec3 coals=(world-vec3(-134.,18.,-18.))/vec3(23.,20.,24.);
+          // Broad cool window reflection interrupted by sash bars. Trace
+          // the reflected ray to the real window so the glint follows a turn.
+          if(metal+glaze>.5){
+            vec2 pane=world.xy+reflectedRay.xy*((108.+world.z)/max(.015,-reflectedRay.z))-vec2(0.,80.);
+            vec2 edge=abs(pane)-vec2(46.,30.);
+            float beam=(1.-smoothstep(-3.,5.,max(edge.x,edge.y)))*step(.0,-reflectedRay.z);
+            vec2 grid=abs(mod(pane+vec2(11.5,7.5),vec2(23.,15.))-vec2(11.5,7.5));
+            beam*=.32+.68*smoothstep(.06,2.43,min(grid.x,grid.y));
+            c+=vec3(.67,.78,.85)*beam*(.44+.43*metal+.24*grazing);
+            c+=vec3(.94,.60,.26)*pow(max(0.,dot(reflectedRay,light)),85.)*(.24+.39*metal);
+          }
+          // Soft contact beneath the dish, jug, cup, crock and breadboard.
+          // Match the axes of the tabletop and fade away above each foot.
+          if(world.x>66.&&world.z> -67.&&world.z< -11.&&world.y>29.){
+            vec2 delta=world.xz-vec2(112.,-37.);
+            vec2 board=vec2(dot(delta,vec2(.99328,.11574)),dot(delta,vec2(-.11574,.99328)));
+            vec2 q=board+vec2(16.5,-1.);
+            q=vec2(dot(q,vec2(.9928,-.1197)),dot(q,vec2(.1197,.9928)));
+            float foot=min(length(board-vec2(16.,6.))-3.25,length(board-vec2(13.,-10.))-4.4);
+            foot=min(foot,min(length(board-vec2(31.,-.56))-3.1,length(board-vec2(-34.,-10.))-3.68));
+            vec2 trim=abs(q)-vec2(15.6,10.5);
+            foot=min(foot,max(trim.x,trim.y));
+            float lay=(.64-.64*smoothstep(-.2,2.8,foot))*(1.-smoothstep(32.24,33.4,world.y));
+            float edge=length(max(abs(q)-vec2(8.1,1.54),vec2(0.)));
+            lay+=.63*(1.-smoothstep(3.1,7.4,edge))*(1.-smoothstep(33.74,34.66,world.y))*smoothstep(33.35,33.69,world.y);
+            c*=1.-vec3(.83,.95,1.)*lay;
+          }
+          c*=1.-.235*smoothstep(64.,110.,world.x)*smoothstep(66.,97.,-world.z);
+          if(world.x< -64.&&world.y>38.5&&world.y<40.){
+            float baseRing=length(world.xz-vec2(-86.,-30.14));
+            c*=.42+.58*smoothstep(5.9,9.1,baseRing);
+          }
+          vec3 coals=(world-vec3(-135.,23.5,-18.))/vec3(23.,20.,24.);
           c+=vec3(.385,.102,.017)*(.32+base)/(1.+dot(coals,coals));
 #else
           // The original pane masks continue up to the tabletop. Cooler
@@ -17087,7 +17189,7 @@ function pqWorld(canvas, scene, profile, side=null) {
         float scatter=1.-smoothstep(.14,1.,length(vec2(world.x*.006,(world.y-79.)*.009)));
         c+=vec3(.122,.104,.069)*scatter*(1.-smoothstep(-112.,-28.,world.z));
         if(col.a>=1.9&&world.z< -95.)c=mix(c,vec3(1.,.973,.89),.39);
-        if(col.a<-.5)c+=vec3(.184,.133,.071)*kitchenLight(world)*max(0.,dot(norm,normalize(vec3(-.69,.65,-1.))));
+        if(col.a<-.5)c+=vec3(.184,.133,.071)*kitchenLight(world)*max(0.,dot(norm,normalize(vec3(-1.27,.65,-1.))));
 #ifndef SCHOOL
         if(world.z< -30.14&&eye.z> -30.14){
           float d=(eye.z+30.14)/(eye.z-world.z);
@@ -20709,66 +20811,211 @@ function pqWorld(canvas, scene, profile, side=null) {
       cap('#7d6043',matEdge,-6);
       for(let i=0;i<5;i++)flat(stain(umber,i),0,.19,126.8+i*2.95,74,2.85,-3);
 
-      // Cast iron range. Separate burner lids, nickel rails, hearth
-      // protection and an ember glow behind the air slots.
+      // A blacked cast-iron range. Nickel shows through at the lifting
+      // edges, while ash and soot gather in the recessed seams.
       local(-112,0,-40,0,1,()=>{
+        const soot='#17191a',edge='#777570',nickel='#b4ac9a',grey='#48494a';
+        const path=(steps,fn)=>Array.from({length:steps+1},(_,i)=>fn(i/steps));
+        // A succession of rounded rectangles forms the cast mouldings.
+        function panel(x,y,z,w,h,r,rows){
+          let prev;
+          const k=school?2:4;
+          for(const [inset,d,c] of rows){
+            const radius=max(.14,r-inset),rim=[];
+            for(let j=0;j<4;j++)for(let i=0;i<=k;i++){
+              const a=PI*.5*(j+i/k);
+              rim.push([x+(j===0||j===3?1:-1)*(w*.5-inset-radius)+radius*cos(a),
+                        y+(j<2?1:-1)*(h*.5-inset-radius)+radius*sin(a),z+d]);
+            }
+            if(prev)join(c,prev,rim,-5);
+            prev=rim;
+          }
+          cap(rows[rows.length-1][2],prev,-5);
+        }
         shadow(0,0,59,34);
-        box('#71645a',0,.06,1,98,.49,60,-5);
+        box('#4f4a45',0,.06,1,98,.49,60,-5);
+        box('#726558',0,.55,1,96.9,.16,58.9,-5);
+        if(!school)for(const d of pair){
+          for(let j=-2;j<=2;j++)oval(iron,d*46.81,.69,j*13.8+1,.57,.3,.57,7,-5);
+          for(let j=-2;j<=2;j++)oval(iron,j*15,.69,1+d*27.66,.57,.3,.57,7,-5);
+        }
         for(const x of pair)for(const z of pair){
-          const a=[x*34,1,z*16],b=[x*30,9,z*14];
+          const a=[x*34,.71,z*16],b=[x*30,9,z*14];
           rod(iron,a,b,1.98,3.86,8);
-          taper(black,a[0],.55,a[2],3.33,2.8,1.31,10,1,-5);
+          thrown(a[0],.7,a[2],[[0,3.13],[.49,3.36,black],[.89,3.1,grey],
+            [1.21,2.56,iron],[1.48,2.34,edge]],-5,school?7:14);
         }
         box(black,0,8,0,77,29,37,-5);
-        for(const [y,h,w,d,c] of [[7,1.58,79,39,iron],[8.58,.6,79,39,tin],[34,2,78,38,iron],
-          [36,1.46,82,42,'#4a4d4d'],[37.46,.48,82,42,tin],[37.94,.61,80,41,iron]])
+        for(const [y,h,w,d,c] of [[7,.83,78,38,black],[7.83,.76,79,39,grey],[8.59,.39,79,39,edge],
+          [33.16,1.1,78,38,iron],[34.26,.42,79,38.5,edge],[34.68,1.32,79,39,black],
+          [36,1.46,82,42,grey],[37.46,.48,82,42,tin],[37.94,.61,80,41,iron]])
           box(c,0,y,0,w,h,d,-5);
+        // Each removable hotplate has a lip, a narrow gap and a lifter slot.
         for(const x of [-26,0,26])for(const z of [-9.86,9.86]){
-          taper(black,x,38.55,z,8.83,8.83,.18,n,1,-5);
-          taper('#545552',x,38.74,z,8.34,8.24,.23,n,1,-5);
-          flat(black,x+4.1,39,z,2.14,.79,-5);
+          if(x===-26&&z<0)continue;
+          thrown(x,38.55,z,[[0,9.15],[.19,8.88,grey],[.22,8.7,tin],[.22,8.24,soot],
+            [.38,8.13,edge],[.41,7.79,grey],[.42,7.62,black],[.42,0,stain('#555350',x,z)]]);
+          flat(soot,x+4.42,39,z,2.36,.93,-5);
+          flat(edge,x+4.42,39,z+.51,2.54,.18,-5);
         }
-        for(const [x,y,w,h] of [[14,10,43,22],[-23,10,25,8],[-23,19,25,13]]){
-          box('#525252',x,y,18.8,w,h,1.51,-5);
-          box(iron,x,y+.89,19.61,w-1.78,h-1.76,1.31,-5);
-          box(black,x,y+2,20.36,w-4,h-4,.31,-5);
-          for(const v of [.14,.72])box(tin,x-w/2+.93,y+h*v,20.19,3.66,1.46,1.66,-5);
-          for(const side of pair)rod(tin,[x+side*w*.21,y+h*.78,20.16],[x+side*w*.21,y+h*.78,23.91],.61,.88,6);
-          rod('#716353',[x-w*.23,y+h*.78,24],[x+w*.23,y+h*.78,24],1.05,1.05,10);
-          if(!school)for(let i=-8;i<=8;i++)rod('#b0a290',[x+w*i*.024,y+h*.78,24],[x+w*(i*.024+.009),y+h*.78,24],1.14,1.14,8);
-        }
-        for(let i=-3;i<=3;i++){
-          box('#a3431c',-23+i*2.07,21.76,20.57,1.12,4.38,.18,2);
-          box('#fd8030',-23+i*2.07,21.91,20.73,.87,1+3*buildNoise(i),.14,2);
-        }
-        for(let i=-2;i<=2;i++)box('#6f3929',-23+i*2.4,12,20.64,1.31,2.33,.14,2);
-        for(const dx of pair){
-          rod(tin,[dx*37,34,19],[dx*37,34,26],1,1,8);
-          rod(tin,[dx*37,34,26],[0,34,26],.96,.96,10);
-          oval(iron,dx*37,34,26,1.5,1.5,1.5,8,-5);
-        }
-        // The pipe leaves through a small ceiling collar.
-        taper(iron,-28,38.5,-16,5,5,93,n,1,-5);
-        for(let y=39;y<124;y+=28)taper('#5c5e5b',-28,y,-16,5.44,5.44,1.35,n,1,-5);
-        taper(black,-28,126,-16,6,9,3,n,1,-5);
-        // Spun copper kettle. Hollow flared spout, rolled seams, lid, bail
-        // pivot, rivets and a turned wood grip.
-        local(26,39.01,9.86,0,1,()=>{
-          thrown(0,0,0,[[0,6.15],[.45,6.72,black],[1.04,6.78,'#553123'],[2.16,6.9,'#824128'],
-            [3.44,6.93,copper],[5.01,6.81,copper],[5.32,6.84,'#db9655'],[5.59,6.77,copper],
-            [6.49,6.3,copper],[7.72,4.61,'#c47544'],[8.18,4.43,'#965030'],[8.31,4.75,brass],
-            [8.62,4.71,black],[8.88,4.88,copper],[9.25,3.28,brass],[9.69,1.15,copper],
-            [9.88,.67,black],[10.47,.57,black],[10.81,1.33,umber],[11.45,1.36,umber],[11.81,.62,umber],[11.86,0,umber]]);
-          tube(copper,[[4,2.7,0],[7,3.1,0],[8.72,3.8,0],[10.7,6.45,0],[12,7.43,0]],
-            i=>[2.31,2.4,1.68,1.04,1.13][i]);
-          rod(black,[11.94,7.39,0],[12.1,7.52,0],.86,.87,n);
-          for(const d of pair){
-            box(iron,6.92*d,4.3,0,1.16,4.21,1.7,-5);
-            rod(brass,[6.8*d,6.37,0],[7.91*d,6.37,0],.78,.62,n);
+        for(const d of pair){
+          box(iron,d*37.65,9,18.67,1.37,24.1,1.16,-5);
+          if(!school){
+            box(edge,d*37.94,9,19.21,.32,24.1,.42,-5);
+            local(d*38.5,21,0,d*PI/2,1,()=>panel(0,0,0,33,21,2.3,
+              [[0,0],[.61,.54,grey],[1,.72,edge],[1.57,.27,black],[2,.39,iron]]));
           }
-          const p=t=>[7.24*cos(t),8.01+8.91*sin(t),-.94*sin(t)];
-          tube(black,Array.from({length:n+1},(_,i)=>p(i*PI/n)),.43);
-          for(let i=0;i<6;i++)rod(i===0||i===5?brass:umber,p(.95+i*.207),p(.95+(i+1)*.207),.88,.88,8);
+        }
+        // Fire door and ash drawer to the left of the oven.
+        for(const [x,y,w,h] of [[14,21.1,43.4,22.68],[-23,14.1,25.7,8.64],[-23,25.93,25.7,13.2]]){
+          panel(x,y,18.46,w,h,2.47,school?
+            [[0,0],[.41,1.6,grey],[1.1,2,edge],[1.56,2,black]]:
+            [[0,0],[.16,.82,soot],[.51,1.49,iron],[.8,1.92,edge],[1.14,2,grey],
+             [1.73,1.58,black],[2,1.59,soot],[2.21,1.93,grey],[2.48,2,'#2d3031']]);
+          for(const v of [-.265,.265]){
+            const a=x-w/2,b=y+h*v;
+            box(iron,a+.21,b-.95,20.08,3.56,1.89,.85,-5);
+            taper(grey,a,b-1.54,21,1,1,2.88,school?5:10,1,-5);
+            if(!school){
+              taper(edge,a,b+.98,21,1.03,1.03,.48,9,1,-5);
+              oval(tin,a+1.59,b,20.97,.44,.44,.29,6,-5);
+            }
+          }
+          // A spring grip stands clear of the heated front plate.
+          const grip=y+h*.234,z=24.1,len=w*.221;
+          for(const d of pair){
+            const u=x+d*len;
+            rod(iron,[u,grip,20.28],[u,grip,z],1.18,.73,school?6:10);
+            oval(nickel,u,grip,z,1.12,1.19,1.07,school?5:9,-5);
+          }
+          rod(iron,[x-len,grip,z],[x+len,grip,z],.73,.73,8);
+          const turns=x>0?20:11;
+          if(!school)tube(tin,path(turns*7,u=>{
+            const a=u*TAU*turns,r=.76+.31*sin(PI*u);
+            return [x+(2*u-1)*(len-1),grip+r*cos(a),z+r*sin(a)];
+          }),.164);
+          else for(let i=1;i<turns;i++){
+            const a=x+len*(i*2/turns-1);
+            rod(tin,[a-.14,grip,z],[a+.14,grip,z],.99,.99,5);
+          }
+        }
+        // A dark recess behind each air opening. The edges of individual
+        // embers are visible through the grate, below the lifting spring.
+        for(let i=-3;i<=3;i++){
+          const x=-23+i*2.13;
+          box(soot,x,22.05,20.51,1.64,4.4,.35,-5);
+          box('#912f11',x,22.34,20.7,1.21,3.77,.11,2);
+          const y=23.2+2.21*buildNoise(i,13);
+          const grate=count;
+          for(const [a,b] of [[22.34,y],[y,26.11]])
+            quad('#ff8438',[x-.59,a,20.83],[x+.59,a,20.83],[x+.59,b,20.83],[x-.59,b,20.83],2);
+          for(let j=grate;j<count;j+=10){
+            const ox=vertices[j]+135-i*2.13,h=vertices[j+1]-y-ox*sin(i)*.39;
+            const heat=max(.06,1-abs(h)*.32);
+            vertices[j+6]=.15+.99*heat;
+            vertices[j+7]=.037+.53*heat**3;
+            vertices[j+8]=.016+.112*heat**4;
+          }
+          if(!school)box('#9a4b24',x,22.02,20.58,1.57,.24,.34,-5);
+        }
+        for(let i=-2;i<=2;i++)
+          box('#361f18',-23+i*2.4,11.94,20.62,1.34,2.14,.18,-5);
+        // Rounded frame for the unlettered oven door.
+        panel(14,18.66,20.43,34.1,9.82,4.73,[[0,0],[.43,.46,grey],[.72,.52,edge],
+          [1,.38,iron],[1.21,.37,black]]);
+        // A plain cast rosette with shallow scrolls on either side.
+        oval(grey,14,18.68,21.03,2.93,2.94,.54,school?10:18,-5);
+        oval(iron,14,18.68,21.28,2.43,2.42,.58,school?10:18,-5);
+        oval(edge,14,18.68,21.73,.91,.91,.31,9,-5);
+        for(const d of pair){
+          if(!school){
+            for(let i=0;i<6;i++){
+              const a=PI*(i/6+(d===1?1:0));
+              const p=(r,b)=>[14+r*cos(a+b),18.68+r*sin(a+b),r<2?21.97:21.62];
+              quad(edge,p(.81,0),p(1.58,.18),p(2.22,0),p(1.58,-.18),-5);
+            }
+            tube(grey,path(21,u=>[14+d*(3+u*9.22+sin(2*PI*u)),18.67-1.39*sin(2*PI*u),20.91]),.26);
+            tube(edge,path(12,u=>[14+d*(7.18+u*6.1),18.74-.95*sin(PI*u),20.91]),.13);
+          }
+          oval(tin,14+13.42*d,18.64,20.79,.39,.39,.47,6,-5);
+        }
+        for(const d of pair){
+          const a=[37*d,34,19],b=[37*d,34,26];
+          rod(tin,a,b,.98,.98,8);
+          rod(tin,b,[0,34,26],.87,.87,school?7:16);
+          oval(edge,...b,1.38,1.43,1.43,10,-5);
+          rod(nickel,[d*35,34,26],[d*33.9,34,26],1.09,1.09,10);
+        }
+        // The flue steps down into a short cast-iron collar.
+        thrown(-28,38.55,-13.41,[[0,7.93],[.53,7.93,black],[.93,7.71,grey],
+          [1.31,5.63,iron],[2.83,5.3,black],[2.98,4.95,edge],[92,4.95,iron]]);
+        for(let y=41;y<124;y+=28)taper('#545452',-28,y,-13.41,5.27,5.27,1.1,n,1,-5);
+        taper(black,-28,126,-13.41,6,9,3,n,1,-5);
+        if(!school){
+          for(let i=0;i<3;i++)oval(tin,-25.82,42.27+i*9,-9,.31,.28,.33,6,-5);
+          rod(black,[-25.86,42,-9.04],[-25.86,69,-9.04],.16,.16,5);
+          rod(black,[-28,52,-13.41],[-19.4,52,-13.41],.49,.43,8);
+          tube(edge,path(14,u=>[-19.38+1.4*cos(u*TAU),52+1.28*cos(u*TAU),-13.41+1.88*sin(u*TAU)]),.31);
+        }
+
+        // Spun copper, with a rolled foot, heat-darkened lower body, chased
+        // shoulder and a fitted lid. Keep the steam aligned with the lip.
+        local(26,39,9.86,0,1,()=>{
+          const rose='#be7144',light='#de985e',brown='#673622',wood='#4b2b1b';
+          const lathe=school?14:44;
+          const body=count;
+          thrown(0,0,0,[
+            [0,6.02],[.19,6.36,soot],[.36,6.41,brown],[.45,6.39,rose],[.61,6.22,black],
+            [.91,6.51,brown],[1.43,6.8,'#7a4029'],[2.05,6.94,'#9e502b'],
+            [3.31,7.01,copper],[4.54,6.97,rose],[4.84,7.04,light],[5.01,6.97,copper],
+            [5.45,6.85,rose],[5.64,6.88,light],[5.77,6.79,copper],[6.35,6.42,rose],
+            [6.91,5.87,rose],[7.71,4.65,'#cd8750'],[8.06,4.46,copper],
+            [8.18,4.58,light],[8.37,4.69,brass],[8.52,4.61,black],
+            [8.63,4.72,brown],[8.73,4.93,light],[8.95,4.93,brass],[9.04,4.63,copper],
+            [9.34,3.87,rose],[9.56,2.96,rose],[9.72,1.36,light],[9.88,1.29,brass],
+            [9.96,.59,brown],[10.57,.62,wood],[10.89,1.14,wood],[11.27,1.28,umber],
+            [11.56,1.19,wood],[11.79,.81,umber],[11.87,0,wood]],-5,lathe);
+          // Darker oxide near the foot. Smooth only the curved surfaces,
+          // leaving sharp reflections on the turned beads.
+          if(!school)for(let i=body;i<count;i+=10){
+            const h=vertices[i+1]-39,x=vertices[i],z=vertices[i+2];
+            const m=1+(.026+.18*max(0,1-h*.37))*(sin(x*5+z*3)+.7*cos(z*7-h*11));
+            for(let j=i+6;j<i+9;j++)vertices[j]*=m;
+            if(h>.78&&h<4.63||h>5.7&&h<7.8){
+              const radial=unit([x+86,h<4.63?.13*(h-3.43)*7:6*(h-5.55),z+30.14]);
+              for(let j=0;j<3;j++)vertices[i+3+j]=-radial[j];
+            }
+          }
+          // Bent tapered neck, with an inward return at the hollow mouth.
+          let last;
+          for(const [x,y,r,c,slope] of [[4.8,2.78,2.37,brown,0],[6.66,2.95,2.3,rose,.18],
+            [7.87,3.31,1.97,rose,.42],[8.53,3.88,1.7,copper,.72],[9.31,5.18,1.33,copper,1.08],
+            [10.01,6.24,1.06,rose,.92],[10.78,6.97,.94,rose,.64],[11.55,7.26,1.03,copper,.43],
+            [11.79,7.38,1.21,light,.39],[12.03,7.48,1.2,brass,.39],[12.04,7.48,.91,light,.39],
+            [11.65,7.29,.88,brown,.41],[10.76,6.91,.79,soot,.65],[10.6,6.8,0,soot,.7]]){
+            const rim=circle(school?8:18).map(([u,v])=>[x-u*r*sin(slope),y+u*r*cos(slope),v*r]);
+            if(last)join(c,last,rim,-5);
+            last=rim;
+          }
+          // The folding bail pivots on riveted straps just forward of the spout.
+          for(const d of pair){
+            box(brown,6.36*d,4.08,2.28,.66,3.81,2.28,-5);
+            box(brass,6.48*d,4.49,2.28,.62,3.49,1.7,-5);
+            box(black,6.97*d,6.55,2.28,.54,2.12,1.43,-5);
+            rod(brass,[6.48*d,7.29,2.28],[7.48*d,7.29,2.28],.63,.63,9);
+            oval(light,d*7.5,7.29,2.28,.21,.46,.46,7,-5);
+            if(!school)for(const y of [4.94,6.07])oval(nickel,6.82*d,y,2.28,.29,.31,.31,7,-5);
+          }
+          tube(black,path(school?13:34,u=>[6.99*cos(PI*u),8.16+8.16*sin(PI*u)**.68,2.28-1.86*sin(PI*u)]),.39);
+          // Turned wooden grip and brass end ferrules.
+          for(const d of pair){
+            const sections=[[0,1.11],[1.51,1.04,umber],[2.54,.86,wood],[2.69,.91,brass],
+              [2.89,.91,light],[3.21,.82,brass],[3.31,.64,brown]];
+            for(let i=1;i<sections.length;i++){
+              const [x,r,c]=sections[i],[p,b]=sections[i-1];
+              rod(c,[d*p,16.27,.49],[d*x,16.27,.49],b,r,school?6:12);
+            }
+          }
         });
       });
       // The meal, with a worn pine chopping board, turned bowl and
@@ -20789,62 +21036,152 @@ function pqWorld(canvas, scene, profile, side=null) {
           box(umber,0,23,d*17.54,65,.64,.37,-3);
         }
         for(let i=-2;i<=2;i++)box(stain(pine,i),0,29.92,i*8.54,83,2.16,8.44,-3);
-        // Rounded edge in the drape, small variations in the gathered hem.
-        const linen=(u,v)=>[u+17,32.26-max(0,v-21.39)*(.94+.04*sin(u*6.11+.83*v)),
-          min(v,21.39)+max(0,v-21.39)*.068*(1+.7*sin(u*.49+v*.07))];
-        const band=[-17,-16,-15.42,-14.33,-13.76,-12.87,-12.1,-11.21,-10.6,-9.74,-8,-6,-4,-2,0,2,4,6,8,10,11.66,12.39,13.46,14.84,15.68,17];
-        for(let j=0;j<band.length-1;j++){
-          const a=band[j],b=band[j+1],c=[1,3,5,7,20,22].includes(j)?'#ac4e3e':'#e7d6b4';
-          quad(c,linen(a,-19),linen(b,-19),linen(b,21.39),linen(a,21.39),-6);
-          for(let i=0;i<4;i++){
-            const t=21.39+i*3.84;
-            quad(c,linen(a,t),linen(b,t),linen(b,t+3.84),linen(a,t+3.84),-6);
+        // Drape the striped towel around the round-over, then let each
+        // fold widen below the edge. Carry the weave into the stitched hem.
+        const linen=(u,v)=>{
+          const t=max(0,v-21.9),a=min(PI/2,max(0,v-20.7)*PI/2.4);
+          const fold=cos(.78*u+.34*sin(.39*u)+.049*t)+.27*cos(1.62*u+.09*t);
+          const eased=t/(4+t),scallop=(.41*sin(u*.39)+.22*cos(1.16*u))*t*.061;
+          return [u+17+.23*eased*sin(.51*u),32.245+.041*fold+.69*(cos(a)-1)-t+scallop,
+            min(v,20.7)+.92*sin(a)+t*.094+eased*(1.07+.04*t)*fold];
+        };
+        const bands=[-17,-16.72,-16.32,-15.93,-15.49,-15.01,-14,-13.42,-13.09,-12.05,
+          -10.95,-10.66,10.66,10.95,12.05,13.09,13.42,14,15.01,15.49,15.93,16.32,16.72,17];
+        const drop=school?[-19,20.7,21.44,22,27,33,37]:[-19,-10,1,12,19,20.7,21.03,21.4,21.75,21.94,23,25,28,31,34,36.4,36.64,37];
+        for(let j=1;j<bands.length;j++){
+          const left=bands[j-1],right=bands[j],width=right-left;
+          const strips=Math.ceil(width/(school?1.9:.61));
+          const stripe=min(j,bands.length-j),red=[2,4,6,9,11].includes(stripe);
+          for(let k=0;k<strips;k++)for(let i=1;i<drop.length;i++){
+            const a=left+width*k/strips,b=left+width*(k+1)/strips,v=drop[i-1],w=drop[i];
+            const c=tone(red?'#983b32':'#e7dabe',v===36.4?.7:v>=36.64||stripe===1?.89:1);
+            quad(c,linen(a,v),linen(b,v),linen(b,w),linen(a,w),-18);
           }
         }
-        local(-16,32.13,1,.15,1,()=>{
-          box('#734a2f',0,0,0,31,1.12,22,-3);
-          box('#ad7847',0,1.12,0,30.85,.43,21.77,-3);
-          for(let i=0;i<(school?5:31);i++){
-            const x=27*buildNoise(i)-13,z=15*buildNoise(i,1)-7;
-            tri(i%2?'#986938':'#bd8c54',[x,1.59,z-3],[x+.1,1.59,z],[x-.17,1.59,z+3],-3);
+        if(!school)for(let i=-48;i<=48;i++){
+          const u=i*.348,p=linen(u,37),len=.42+.73*buildNoise(i,11);
+          tri('#dfcba8',p,linen(u+.2,37),[p[0]+.06,p[1]-len,p[2]+.04],-18);
+        }
+        local(-16.5,32.15,1,.12,1,()=>{
+          // Worn end grain, rounded corners and a narrow bevel above the knife marks.
+          let edge;
+          for(const [h,bevel,c] of [[0,.7,umber],[.24,.19,'#835232'],[1.25,.14,'#996139'],[1.55,.54,'#b07a44']]){
+            const rim=[];
+            for(let k=0;k<4;k++)for(let j=0;j<=4;j++){
+              const a=PI*.5*(k+j/4);
+              rim.push([(k===0||k===3?14:-14)+(2-bevel)*cos(a),h,(k<2?9:-9)+(2-bevel)*sin(a)]);
+            }
+            if(edge)join(c,edge,rim,-3);
+            edge=rim;
           }
-          const V=school?14:46,U=school?12:61;
-          function crust(i,j){
-            const u=i/U*2-1,a=j/V*TAU;
-            const r=7.6*(1-u**4)**.4;
-            const top=max(0,sin(a));
-            const cut=top*max(0,cos(3*PI*u+cos(a)*2))**4;
-            return [u*11.4,1.57+max(0,1.69+r*sin(a)*.89-cut*.84),r*cos(a)];
+          cap('#ad7743',edge,-3);
+          for(let i=0;i<(school?12:94);i++){
+            const x=27*buildNoise(i)-13.5,z=13*buildNoise(i,1)-6.5;
+            const t=1+2.6*buildNoise(i,5),s=.89*sin(i);
+            tri(i%3?'#8d5e37':'#ce9c63',[x-s,1.565,z-t],[x+.09,1.565,z],[x+s,1.565,z+t],-3);
           }
-          for(let i=0;i<U;i++)for(let j=0;j<V;j++){
-            const a=(j+.5)*TAU/V;
-            const cut=max(0,sin(a))*max(0,cos(3*PI*((i+.5)/U*2-1)+cos(a)*2))**4;
-            const toasted=sin(a)<0?'#9c5928':'#bd6f2e';
-            const c=tone(cut>.53?'#e3bc81':cut>.19?'#cf8f4e':toasted,.946+.098*buildNoise(i,j));
-            quad(c,crust(i,j),crust(i+1,j),crust(i+1,j+1),crust(i,j+1),-7);
+          // A loaf cut at one end. The knife leaves the same outline on the
+          // two exposed faces. The baked skin rises into each opened score.
+          const V=school?20:58;
+          function section(x,j,slice){
+            const a=j*TAU/V,u=cos(a),v=sin(a);
+            const radius=Math.pow(max(0,1-(x/12.2)**6),.32);
+            const slash=max(0,v)*max(0,cos(PI*(x+1.3)/3.14+u*2.28+.12*sin(x*4.)))**5;
+            const swell=.071*sin(x*1.41+a*3.6)+.049*cos(x*3.21-8*u)+.067*sin(13*u);
+            const height=v>0?3.19+radius*(5.44*v**.79+v*swell-.68*slash):max(0,3.19+4.38*v);
+            // Rest the slice against the loaf, with its lower edge on the board.
+            const rise=slice?.973*height-.23*(x+7.6):height;
+            return [slice?x+.23*height:x,1.57+rise,(6.93+.14*cos(x)+swell)*radius*Math.sign(u)*abs(u)**.68];
           }
-          if(!school)for(let j=0;j<68;j++){
-            const i=(j*13)%U,pt=crust(i,Math.floor(buildNoise(j)*V*.5));
-            if(pt[1]>3)oval(stain('#f7dcaa',j),...pt,.14,.078,.16,4,-7);
+          function bake(start,end,U,slice){
+            let prev;
+            for(let i=0;i<=U;i++){
+              const x=mix(start,end,i/U);
+              const next=Array.from({length:V},(_,j)=>section(x,j,slice));
+              if(prev)for(let j=0;j<V;j++){
+                const t=(j+1)%V,a=(j+.5)*TAU/V;
+                const cut=max(0,sin(a))*max(0,cos(PI*(x-(end-start)/U*.5+1.3)/3.14+cos(a)*2.28))**4;
+                const c=cut>.55?'#edbc77':cut>.16?'#d59047':sin(a)<0?'#85401e':sin(a)>.7?'#a4521e':'#b86726';
+                quad(tone(c,.955+.09*buildNoise(i,j)),prev[j],next[j],next[t],prev[t],-17);
+              }
+              if(!i||i===U&&slice){
+                const face=next.map(([x,y,z])=>[slice?x-.021*(y-5.09):x,5.09+(y-5.09)*.91,.931*z]);
+                join('#af642b',next,face,-17);
+                cap('#f0cf93',face,-19);
+              }else if(i===U)cap('#934a1f',next,-17);
+              prev=next;
+            }
+          }
+          local(1.3,0,-.9,.19,1,()=>bake(-7.6,12.2,school?25:79,false));
+          local(-.71,0,-.72,.2,1,()=>bake(-9.07,-7.6,school?2:7,true));
+          // A few loose crumbs beside the cut, on the board rather than the linen.
+          for(let i=0;i<(school?17:58);i++){
+            const f=buildNoise(i,12),x=-13.54+12*buildNoise(i,430),z=5.6+4.35*buildNoise(i,14);
+            const r=.055+.23*f*f*f;
+            if(x< -10&&z>8)continue;
+            oval(i%4?'#dcab67':'#985326',x,1.58+r*.29,z,r*1.52,r,r*.85,4,-19);
           }
         });
-        bowl(16,32.37,6,8.16,cream);
-        mug(31,32.4,1,.92);
-        crock(-34,32.14,-10,1.06,'#7a5336');
-        // Rounded stoneware jug with a pinched pouring lip.
-        local(13,32.37,-10,-.17,1,()=>{
-          thrown(0,0,0,[[0,3.9],[.49,4.37,blue],[1.32,4.14,cream],[4.63,5.7,cream],
-            [6.71,5.98,cream],[7.33,5.93,blue],[7.68,5.87,cream],[7.98,5.79,blue],
-            [9.24,5.56,cream],[11.66,4.38,cream],[13.16,3.9,cream],[15.1,4.36,cream],
-            [15.4,4.58,blue],[15.8,4.57,blue],[15.9,4.06,blue],[14.97,3.88,tone(cream,.79)],
-            [11.9,3.63,'#8a7c63'],[11.84,0,'#564936']],-15);
-          tube(cream,[[4,13,0],[6.4,13.66,0],[8.07,13,0],[8.8,11.78,0],[8.41,9.2,0],[5.34,6.7,0]],1.04,-15);
-          const lip=[-6.66,16.4,0];
-          for(const d of pair)quad(cream,[-3.56,15.61,d*2.56],lip,[-4.4,13.9,0],[-3.72,13.32,d*1.3],-15);
+        // Bring the rim and the inside down to a shallow foot ring.
+        // The cobalt stripes follow the curvature of the stoneware.
+        const cobalt='#214466',milk='#f2e4c6';
+        const sides=school?16:46;
+        const curve=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
+        local(16,32.26,6,.11,1,()=>{
+          const shell=curve(school?5:14,t=>{
+            const a=.35+t*1.104;
+            return [6.73-6.39*cos(a),8.12*sin(a),tone(milk,.76+.24*t)];
+          });
+          const well=curve(school?5:15,t=>{
+            const a=1.44*(1-t);
+            return [6.51-5.61*cos(a),7.56*sin(a),tone(milk,1-.33*t)];
+          });
+          thrown(0,0,0,[[0,3.16],[.36,3.23,cobalt],...shell,[5.98,8.11,cobalt],
+            [6.18,8.13,milk],[6.24,8.14,cobalt],[6.47,8.16,milk],[6.61,8.07,cobalt],
+            [6.67,7.83,cobalt],[6.57,7.62,cobalt],[6.24,7.57,cobalt],[6.03,7.55,milk],
+            [5.91,7.54,cobalt],...well],-15,sides);
         });
-        local(29,32.58,10,.51,1,()=>{
-          taper('#a17442',0,0,2,1.66,1.87,.54,12,1.45,-3);
-          rod('#936337',[0,.25,2],[0,.24,-9],.67,.45,7);
+        mug(31,32.29,-.56,.92);
+        crock(-34,32.1,-10,1.06,'#7a5336');
+        // Pinch the mouth of the jug from both sides of the same rim.
+        local(13,32.26,-10,-.28,1,()=>{
+          const rows=[[0,3.9],[.25,4.1,cobalt],[.46,4.25,cobalt],[.92,4.14,milk],
+            ...curve(school?7:17,t=>1+11.76*t).filter(h=>h<5.8||h>7.95)
+              .concat([6.13,6.43,7.24,7.79]).sort((a,b)=>a-b).map(h=>{
+                const t=(h-1)/11.76;
+                return [h,4.17+1.87*sin(PI*t)**1.31,h===6.43||h===7.79?cobalt:tone(milk,.86+.14*t)];
+              }),
+            [13.3,4.14,milk],[14.1,4.21,milk],[14.85,4.39,milk],[15.18,4.57,cobalt],
+            [15.45,4.58,cobalt],[15.56,4.42,cobalt],[15.55,4.23,cobalt],[15.34,4.08,cobalt],
+            [14.92,4.05,milk],[13.74,3.88,'#b3a48a'],[12.54,3.86,'#897b64'],[10,4.64,'#645440'],[9.9,0,'#463526']];
+          const first=count;
+          thrown(0,0,0,rows,-15,sides);
+          const centre=frame([0,0,0]),ax=unit(sub(frame([1,0,0]),centre));
+          for(let k=first;k<count;k+=10){
+            const h=vertices[k+1]-centre[1];
+            const u=dot(sub([vertices[k],vertices[k+1],vertices[k+2]],centre),ax);
+            if(h<12||u> -2.2)continue;
+            const pinch=((h-12)/3.5)**1.6*min(1,(-u-2.2)/1.86)**3;
+            vertices[k]-=2.48*pinch*ax[0];vertices[k+1]+=.66*pinch;vertices[k+2]-=2.48*pinch*ax[2];
+          }
+          const steps=school?9:25;
+          tube(milk,curve(steps,t=>{
+            const a=t*PI;
+            return [3.72+5.43*sin(a)+2.33*t,10.1+4.16*cos(a)+.98*sin(2*a),0];
+          }),i=>.86+.52*abs(2*i/steps-1)**4,-15);
+        });
+        // Shallow spoon with a scooped bowl and worn handle.
+        local(27.4,32.31,10.24,.47,1,()=>{
+          const tip=[-9,-7,-2,.52,2.31,4,5.37];
+          let prev;
+          for(const [i,z] of tip.entries()){
+            const sides=school?6:10;
+            const w=[.61,.53,.71,1.05,1.94,1.56,.26][i],bend=i>3?.61:.06;
+            const loop=circle(sides).map(([u,v])=>[u*w,.29+bend*u*u+v*.24,z]);
+            if(prev)join(i>3?'#af7440':'#985b2d',prev,loop,-3);
+            if(!i||i===6)cap(oak,loop,-3);
+            prev=loop;
+          }
         });
       });
 
@@ -20884,25 +21221,50 @@ function pqWorld(canvas, scene, profile, side=null) {
         bowl(-19,36,5,11,cream);
       });
       // Fuel by the range, a hanging pan rail and utensils clear of the flue.
+      // Split fuel. Vary the end grain and length of each stick, keeping
+      // a level bed for the next row and the aisle clear.
       for(let i=0;i<3;i++)for(let j=0;j<5-i;j++){
-        const x=-212+j*9+i*4.5,y=4.78+i*7.5,z=-24+6*buildNoise(i,j);
-        rod(stain(umber,i,j),[x,y,z-43],[x,y,z],4.83,4.42,7);
-        rod(stain(pine,i,j),[x,y,z],[x,y,z+.2],3.95,3.86,7);
-        if(!school)rod(stain(oak,i,j),[x,y,z+.2],[x,y,z+.26],2.49,2.42,7);
+        const x=-212+j*9+i*4.5,y=4.78+i*7.5,z=-24+9*buildNoise(i,j);
+        const k=school?7:14,a=TAU*buildNoise(i+3,j+2);
+        const end=circle(k).map(([u,v],index)=>{
+          const cut=min(1,.64/max(.1,u*cos(a)+v*sin(a)));
+          const r=cut*(4.44+.47*buildNoise(index+j,i));
+          return [x+u*r,y+v*r,z+.077*v+.17*sin(index*1.2+j)];
+        });
+        const back=end.map(([u,v])=>[u,v,-66]);
+        for(let l=0;l<k;l++){
+          const next=(l+1)%k;
+          const [u,v]=end[l];
+          const split=(u-x)*cos(a)+(v-y)*sin(a)>2.7;
+          quad(stain(split?pine:umber,l+j,i),back[l],back[next],end[next],end[l],-16);
+        }
+        const core=[x+.47*cos(j*5),y+.36*sin(i*9),z+.21];
+        let last=end;
+        for(const r of school?[.87]:[.88,.76,.69,.51,.45,.28,.22]){
+          const ring=end.map(p=>p.map((u,m)=>mix(core[m],u,r)));
+          join(stain(r>.87?oak:r===.69||r===.45||r===.22?'#ba8451':'#d9a572',i,j),last,ring,-3);
+          last=ring;
+        }
+        cap(stain(pine,i,j),last,-3);
+        if(!school)for(const n of [i*3+j,(i+j)*2+6]){
+          const [u,v,w]=end[n%k];
+          tri(umber,[u-.13,v,w+.08],[u+.13,v,w+.08],[mix(u,x,.65),mix(v,y,.65),z+.28],-3);
+        }
       }
       shadow(-192,-44,41,36);
       box(umber,-146,89,-117,150,5,5,-3);
       for(const x of [-202,-175,-103,-81]){
         const c=x===-202||x===-81?copper:iron;
         const w=x===-81?6.44:10.4;
-        box(iron,x,63,-111,2.14,29,1,-5);
+        const y=x===-103?71:63;
+        box(iron,x,y,-111,2.14,92-y,1,-5);
         rod(brass,[x,91,-115],[x,91,-108],.84,1,7);
         const first=count;
-        rod(c,[x,63,-112],[x,63,-107],w,w-.78,n);
-        rod(c===copper?'#804723':'#474949',[x,63,-107],[x,63,-106],w-1,w-1.18,n);
+        rod(c,[x,y,-112],[x,y,-107],w,w-.78,n);
+        rod(c===copper?'#804723':'#474949',[x,y,-107],[x,y,-106],w-1,w-1.18,n);
         for(let k=first+9;k<count;k+=10)vertices[k]=-5;
         if(!school){
-          const lip=Array.from({length:n+1},(_,i)=>[x+(w-.46)*cos(TAU*i/n),63+(w-.46)*sin(TAU*i/n),-106.8]);
+          const lip=Array.from({length:n+1},(_,i)=>[x+(w-.46)*cos(TAU*i/n),y+(w-.46)*sin(TAU*i/n),-106.8]);
           tube(c===copper?brass:tin,lip,.33);
         }
       }
@@ -21141,37 +21503,44 @@ function pqWorld(canvas, scene, profile, side=null) {
             }
           });
         }
-        // A slack net falls in irregular folds. Each diamond shares its four
-        // intersections with the next, even where the skirt gathers at the foot.
+        // The front net is stretched between two uprights. Each knot is
+        // shared by four strands, from the buoyant headrope to the leadline.
         function seine(x,y,z,w,h,angle,back){
           local(x,y,z,angle,1,()=>{
-            const cols=back?24:full?22:16,rows=back?11:full?16:12;
-            const hemp=back?'#5d6854':'#b8a276';
+            const cols=back?24:26,rows=back?12:16;
+            const hemp=back?'#5d6854':'#caab76';
             const sheet=(u,v)=>{
-              const t=sin(u*PI),f=sin(u*42+v*.91)+.58*cos(u*23-v*.64);
-              const fall=back?24:14;
-              return [(u-.5)*w+t*v*(2.52*f-3.38)+2*sin(v*6+u*3)*v,
-                h*(1-v)-t*fall*(1-.71*v)+2.73*sin(8*u+v*1.75)*v+1.71*cos(7*u),
-                t*(4.37+v*5.4)+(1.68+v*1.84)*f+5.86*v**4];
+              const t=sin(u*PI),f=sin(u*26+v*.91)+.61*cos(u*17-v*.64);
+              const sag=back?24:11.6;
+              // The centre bows towards us as the skirt gathers at the bottom.
+              return [(u-.5)*w+t*v*(1.6*f-1.85)+t*.84*sin(9*v+u*2),
+                h*(1-v)-t*sag*(1-.84*v)+t*(1.52*sin(11*u+v*2.25)*v+.5*sin(u*17+v*4)),
+                t*(2.27+v*4.53+(.99+v*2.3)*f)+6*v**4];
             };
-            const drop=(a,b,c,r)=>{
-              const edge=p=>offset(p,r*.39,r,0);
-              quad(c,a,b,edge(b),edge(a),-9);
-              if(full&&!back)quad(tone(c,.79),a,b,offset(b,0,.13,r),offset(a,0,.13,r),-9);
-            };
-            const size=back?.96:.81;
+            const node=(i,j)=>sheet(i/cols,j/rows);
             for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-              const a=sheet((i+(i+j)%2)/cols,j/rows);
-              const b=sheet((i+1-(i+j)%2)/cols,(j+1)/rows);
-              drop(a,b,wear(hemp,i,j),size);
-              if(full&&!back&&(i+j)%2===0){
-                const c=wear(cord,j,i);
-                const p=offset(a,-.41,-.51,.47),q=offset(a,.46,-.17,.43);
-                quad(c,p,q,offset(q,.11,.62),offset(p,.11,.62),-9);
+              const side=(i+j)%2,p=node(i+side,j),q=node(i+1-side,j+1);
+              const c=tone(hemp,(side?.86:1)+.14*(wave(i,j)-.5));
+              if(back){
+                quad(c,p,q,offset(q,.04,.74),offset(p,.04,.74),-9);
+              }else if(full){
+                line(c,[p,q],.27,-9,4);
+                if(!side&&j>0&&i>0){
+                  // A bight crosses the diagonal, then the working end tucks under.
+                  const a=offset(p,-.45,-.34,.06),b=offset(p,.41,.43,.06);
+                  line('#826444',[a,offset(p,-.36,.32,.46),b,offset(p,.36,-.35,-.43),a],.256,-9,3);
+                  line('#ddc38f',[offset(p,.43,-.31,.1),offset(p,-.11,-.02,.63),offset(p,-.45,.34,.1)],.2,-9,3);
+                }
+              }else{
+                // Orient each ribbon across its own diagonal for a constant width.
+                const a=offset(p,side?-.58:.58,.49),b=offset(q,side?-.58:.58,.49);
+                quad(c,p,q,b,a,-9);
+                if(!side)quad(c,offset(p,-.56,-.45,.23),offset(p,.46,-.47,.13),
+                  offset(p,.51,.52,.19),offset(p,-.48,.4,.27),-9);
               }
             }
-            for(const v of [0,1])line(v?cord:twine,samples(cols,u=>sheet(u,v)),back?.93:.86);
-            for(const u of [0,1])line(cord,samples(rows,v=>sheet(u,v)),.76);
+            for(const v of [0,1])line(v?cord:twine,samples(cols,u=>sheet(u,v)),back?.93:.7);
+            for(const u of [0,1])line(cord,samples(rows,v=>sheet(u,v)),.63);
             if(back){
               for(const s of pair){
                 const p=sheet(s===1?1:0,0);
@@ -21180,29 +21549,63 @@ function pqWorld(canvas, scene, profile, side=null) {
               }
               return;
             }
+            // Rounded cork ends sit astride the headrope, with a turn of
+            // binding between the corks. The darker weights pull down the foot.
             for(let j=0;j<10;j++){
-              const t=(j+.48)/10,p=sheet(t,0),edge=d=>offset(sheet(t+d*.024,0),0,.21,.18);
-              line(wear(j===2||j===7?'#9f4124':'#bd8440',j),[edge(-1),edge(1)],2.63,-3,full?9:6);
-              for(const d of pair){
-                const a=edge(d),b=edge(d*.84);
-                rod(tone(ash,1.23),a,b,1.97,2.58,full?8:5);
+              const t=(j+.5)/10,p=sheet(t,0),edge=d=>sheet(t+d*.024,0);
+              const r=1.89+.2*wave(j),c=wear(j===2||j===7?'#a54c28':'#c89252',j);
+              const dir=unit(sub(edge(1),edge(-1))),up=unit(cross([0,0,1],dir)),front=cross(dir,up);
+              const point=(u,r,a)=>p.map((v,k)=>v+dir[k]*u+r*(cos(a)*front[k]+sin(a)*up[k]));
+              const sides=full?12:7;
+              const profile=[[-1.93,.7],[-1.95,r*.74],[-1.64,r*.96],[1.62,r],[1.94,r*.79],[1.95,.7]];
+              let prev;
+              for(let k=0;k<profile.length;k++){
+                const [u,radius]=profile[k];
+                const next=circle(sides).map(([a,b])=>point(u,radius,Math.atan2(b,a)));
+                if(prev)join(tone(c,[0,.67,1.15,1,1.22,.79][k]),prev,next,-3);
+                prev=next;
               }
-              if(full)rod(pitch,edge(-.11),edge(.11),2.68,2.68,9);
+              if(full){
+                line('#543f31',samples(24,u=>point(-.27+.54*u,r+.09,TAU*2*u)),.159,-9,3);
+                for(let i=0;i<7;i++){
+                  const a=TAU*wave(j,i),u=-1.51+wave(i,j)*2.89;
+                  tri(tone(c,.52),point(u,r,a),point(u+.28,r,a+.05),point(u+.12,r,a+.24),-3);
+                }
+              }
+              const end=sheet(t,1);
+              line('#5a4e47',[offset(end,-1.13),end,offset(end,1.13)],1.08,-5,full?8:4);
             }
             for(const s of pair){
               const t=s*w/2;
-              const peg=[t,1.86+h,0];
-              rod(ash,[t,-9,0],peg,2.29,1.74,full?10:6);
-              box(oak,t,-10,-.3,6.75,4,22,-3);
+              const peg=[t,3+h,0];
+              rod(ash,[t,-9,0],peg,2.21,1.74,full?11:6);
+              box(oak,t,-10,2,6.75,4,22,-3);
               shadow(t,0,6,17);
-              for(let j=0;j<4;j++)taper(cord,t,h-2.85+j*.85,0,2.52,2.57,.84,7,1,-9);
-              line(pitch,[[t-1.9,h,-2],offset(peg,0,1,0),[t+1.9,h,2]],.48);
-              rod(oak,[t,-2,9.47],[t,14,0],1.69,1.63,5);
+              rod(oak,[t,-6,11],[t,13,0],1.48,1.32,6);
+              for(const y of [h,-.9]){
+                line(hemp,samples(full?44:18,v=>[t+(y>0?2.14:2.49)*sin(v*TAU*4),
+                  y-2.57+4.06*v,(y>0?2.14:2.49)*cos(v*TAU*4)]),.59);
+                line(cord,[[t+1.96*s,y+1.43,0],[t+s*.65,y+1.91,2.3],[t-.69*s,y-2.86,2.83],
+                 [t+s*.46,y-3.43,2.29],[t-s*2,y-1.17,1.73]],.54);
+              }
+              if(full)for(const [a,b] of [[9.67,-4.94],[1,13.63]]){
+                rod(black,[t,b,a],[t,b,a+1.87],.74,.66,7);
+              }
             }
-            for(let i=0;i<(full?8:4);i++){
-              line(wear(hemp,i),samples(cols,u=>[(u-.5)*w-1.54,
-                -7.89+.62*i+sin(17*u+3*i),6+1.38*i+2.2*sin(u*19+i*.74)]),1.12);
+            // Bring the free length around both feet of the rack. Lay the
+            // return passes on the boards and carry one loop over the other.
+            const cordage=[sheet(0,1),[-35,-2,9],[-30,-6,11],[-25,-8.97,12]];
+            for(let i=0;i<3;i++){
+              const n=full?46:22;
+              for(let j=0;j<=n;j++){
+                const t=(i+j/n)*TAU;
+                cordage.push([-27*cos(t)-1.86+1.3*sin(t*4+i),
+                    -8.92+.51*i+.37*sin(6*t+i),
+                    10.33+(2.86+i*1.37)*sin(t)+1.23*cos(5*t+i*.99)]);
+              }
             }
+            cordage.push([-19,-7.4,9.9],[-13,-7.47,8.3],[-6,-7.8,8.84],[2,-8.83,11]);
+            line('#ab8658',cordage,.89);
           });
         }
         function trap(x,y,z,angle,size=1,tag=0){
@@ -21290,6 +21693,60 @@ function pqWorld(canvas, scene, profile, side=null) {
           }
          });
         }
+        // Three continuous strands follow the same curved centre line, including
+        // where the free end leaves the pile and turns back on the floor.
+        function workingLine(){
+          local(91,0,-29,-.1,1,()=>{
+            shadow(0,0,17.3,12.2);
+            const turns=7,density=full?75:24;
+            const path=samples(turns*density,t=>{
+              const a=t*turns*TAU;
+              const r=1+.031*sin(a*3+.32*t)+.021*cos(a*5+1.7*t)+.074*cos(10*t);
+              return [14*r*cos(a)+t*.75,
+                1.11+t*turns*2.13+min(t*7,1)*(.36*cos(a*2+t)+.41*sin(a*3+3*t)),10.72*r*sin(a)];
+            });
+            // Ease from the standing part onto the floor, lay a bight with
+            // a single crossing, then whip the end short of the last turn.
+            const tail=[path.at(-2),path.at(-1),[16,15.52,5],[16.9,12.2,8.4],[17.6,6.3,9.96],
+              [17.52,2.07,12.1],[14.5,1.1,14.8],[9,1.1,15.27],[1,1.1,13.61],
+              [-9,1.1,14.36],[-16,1.1,15.8],[-18,1.1,18.32],[-15.5,1.1,21.2],
+              [-10,1.1,20.1],[-6.9,2.07,17.41],[-5.18,3.32,13.89],[-2.11,2.28,12],
+              [1.13,1.1,11.93],[6.74,1.1,13.04],[9.26,1.1,13.54]];
+            for(let i=1;i<tail.length-2;i++){
+              const [a,b,c,d]=tail.slice(i-1,i+3);
+              const n=full?max(3,Math.ceil(hypot(...sub(c,b)))):2;
+              for(let j=1;j<=n;j++){
+                const t=j/n;
+                const p=b.map((x,k)=>mix(x,c[k],t*t*(3-2*t))+
+                  .5*t*(1-t)*((c[k]-a[k])*(1-t)-(d[k]-x)*t));
+                p[1]=max(p[1],1.09);path.push(p);
+              }
+            }
+            if(full){
+              // Carry an orthogonal frame along the coil without flipping it
+              // when the rope turns downwards, and advance the lay by length.
+              const strands=[[],[],[]];
+              let up=[0,1,0],length=0;
+              path.forEach((p,i)=>{
+                if(i)length+=hypot(...sub(p,path[i-1]));
+                const t=unit(sub(path[min(i+1,path.length-1)],path[max(i-1,0)]));
+                const side=unit(cross(t,up));up=unit(cross(side,t));
+                for(let k=0;k<3;k++){
+                  const a=k*TAU/3+length*.477;
+                  strands[k].push(p.map((v,j)=>v+.553*(side[j]*sin(a)+up[j]*cos(a))));
+                }
+              });
+              for(let i=0;i<3;i++)line(['#be9768','#d0ad79','#ac8456'][i],strands[i],.635,-9,4);
+            }else line('#c09a64',path,1.22,-9,6);
+            const tip=path.at(-1),n=full?30:16;
+            line('#6c4c33',samples(n,t=>offset(tip,-2.49+1.89*t,1.1*cos(5*TAU*t),1.1*sin(5*TAU*t)-.31)),.26,-9,3);
+            for(let j=0;j<(full?8:3);j++){
+              const a=j*TAU/(full?8:3);
+              line(wear(twine,j),[offset(tip,-1,.66*cos(a),.66*sin(a)),offset(tip,.36,.91*cos(a),.95*sin(a)),
+                offset(tip,1.15+wave(j),-.72+.33*cos(a),1.57*sin(a))],full?.31:.54,-9,4);
+            }
+          });
+        }
         function coil(x,y,z,w,d,turns,twist,scale=1,hung=false){
           local(x,y,z,twist,scale,()=>{
             if(!y)shadow(0,0,w*1.29,d*1.34);
@@ -21299,64 +21756,84 @@ function pqWorld(canvas, scene, profile, side=null) {
               return [w*r*cos(a),1.51+t*turns*2.32+.64*cos(2*a+3*t),d*r*sin(a)];
             };
             line(twine,samples((full?27:13)*turns,path),1.54,-9,full?7:4);
-            if(full&&!hung&&turns>4){
-              // The outer strand twists around the laid rope.
-              line('#765333',samples(turns*67,t=>{
-                const p=path(t),u=t*TAU*turns,k=22*u;
-                return offset(p,1.33*cos(u)*sin(k),1.36*cos(k),1.33*sin(u)*sin(k));
-              }),.224,-9,3);
-            }
             if(hung){
               rod(black,[0,.74,-26],[0,.97,10],1.16,1.39,7);
               for(let i=0;i<4;i++)line(wear(twine,i),samples(12,t=>[7.3*cos(t*TAU),-9+i*1.21,3+6.7*sin(t*TAU)]),.9);
               line(cord,[path(1),[8,-13,7],[5,-36,9],[3,-43,12],[-.28,-45,11]],1.15);
-            }else if(turns>=5){
-              line(twine,[path(1),[w+2,10.5,5],[w+3.6,6,11],[w+2.4,1.9,14],[9,1.56,17],
-                [-3,1.56,16],[-11,1.56,14],[-19,1.56,15.1],[-20.3,1.56,18],[-18.4,1.56,20.5],[-13,1.56,21],
-                [-5.5,2.12,19],[-3.98,3.87,16],[1.3,1.56,11],[8,1.56,8.39]],1.5);
-              if(full)for(let j=0;j<6;j++){
-                const a=j*PI/3;
-                line(wear(twine,j),[[8,1.49+.82*cos(a),8.39+sin(a)],[9.9,1.42+cos(a),7.36+1.1*sin(a)],
-                  [11+2*wave(j),.38,6.73+2*sin(a)]],.4);
-              }
             }
           });
         }
         function barrel(x,z,r){
           local(x,0,z,0,r,()=>{
             shadow(0,0,22.4,21.7);
-            const staves=full?24:16;
+            const staves=full?26:18;
             const width=t=>16.16+3.38*sin(PI*t);
             const at=(a,t,s=0)=>[cos(a)*(width(t)+s),42*t,sin(a)*(width(t)+s)];
-            taper('#302722',0,0,0,15.6,15.7,41,staves,1,-16);
+            const core=full?[0,.22,.51,.76,.98]:[0,.5,.98];
+            for(let i=1;i<core.length;i++){
+              const a=core[i-1],b=core[i];
+              taper('#392925',0,a*42,0,width(a)-.43,width(b)-.43,42*(b-a),staves,1,-16);
+            }
+            // Offset the stave joints and bevel each long edge. Darken wet
+            // end grain and the strips of wood immediately beneath the hoops.
+            const levels=full?[0,.051,.138,.241,.304,.372,.5,.62,.704,.771,.823,.92,1]:
+              [0,.11,.32,.54,.72,.89,1];
             for(let j=0;j<staves;j++){
-              const a=j*TAU/staves,b=a+TAU/staves-.008;
-              const c=wear('#8d5934',j);
-              const steps=full?8:4;
-              for(let i=0;i<steps;i++){
-                const t=i/steps,v=(i+1)/steps;
-                quad(c,at(a,t),at(b,t),at(b,v),at(a,v),-16);
+              const edge=i=>i*TAU/staves+.027*sin(TAU*i*7/staves);
+              const a=edge(j),b=edge(j+1)-.004;
+              const c=tone('#a3734c',.83+.34*wave(j,x));
+              const shade=t=>t<.12?.71+t:t<.32||t>.69&&t<.8?.87:1;
+              for(let i=1;i<levels.length;i++){
+                const t=levels[i-1],v=levels[i],s=full?.014:0;
+                const lo=tone(c,shade(t)),hi=tone(c,shade(v));
+                gradedFace(at(a+s,t),at(b-s,t),at(b-s,v),at(a+s,v),lo,lo,hi,hi,-16);
                 if(full){
-                  quad(tone(c,.61),at(a,t),at(a,t,-.66),at(a,v,-.66),at(a,v),-16);
-                  if(i>1&&j%3!==1)tri(tone(c,1.22),at(a+.028,t,.04),at(a+.038,t,.04),at(a+.02,v,.03),-16);
+                  quad(tone(c,.57),at(a,t,-.36),at(a+s,t),at(a+s,v),at(a,v,-.36),-16);
+                  quad(tone(c,1.14),at(b-s,t),at(b,t,-.28),at(b,v,-.28),at(b-s,v),-16);
+                  if(i===6||i===7){
+                    const k=a+.043+.042*wave(j,i);
+                    tri(tone(c,.63),at(k,t,.02),at(k+.019,t,.033),at(k+.013,v,.012),-16);
+                  }
                 }
               }
-              quad(ash,at(a,1),at(b,1),at(b,1,-1.53),at(a,1,-1.53),-3);
+              const height=1.013+.012*wave(j);
+              quad(tone(c,1.27),at(a,1),at(b,1),at(b,height,-.26),at(a,height,-.26),-16);
+              quad(tone(c,1.19),at(a,height,-.26),at(b,height,-.26),at(b,height,-1.31),at(a,height,-1.31),-3);
+              quad(tone(c,.51),at(a,height,-1.31),at(b,height,-1.31),at(b,.987,-1.63),at(a,.987,-1.63),-16);
             }
             for(const t of [.041,.239,.704,.906]){
-              const r=width(t)+.59,s=width(t+.067)+.59,y=42*t;
-              turned(0,y,0,[[0,r-.87],[.22,r,black],[2.67,s,'#534639'],[2.83,s-.11,pewter],[2.85,s-.83,rust]],staves);
-              if(full)for(let k=0;k<7;k++){
-                const a=k*TAU/7+t*1.41;
-                rod(black,at(a,t+.03,.35),at(a,t+.03,1.04),.57,.42,6);
+              const low=width(t)+.45,high=width(t+.067)+.45,y=42*t;
+              turned(0,y,0,[[0,low-.63],[.22,low,black],[2.58,high,'#625448'],
+                [2.79,high-.09,'#92816a'],[2.82,high-.63,rust]],staves);
+              if(full){
+                // Overlapping, riveted ends of the iron band.
+                const a=.99+1.6*wave(t),b=a+.32;
+                quad('#635446',at(a,t,.53),at(b,t,.53),at(b,t+.063,.53),at(a,t+.063,.53),-5);
+                for(const u of [a+.061,b-.061]){
+                  rod(black,at(u,t+.032,.35),at(u,t+.032,.81),.46,.42,7);
+                  rod(pewter,at(u,t+.032,.8),at(u,t+.032,.93),.39,.17,7);
+                }
+                for(let k=0;k<36;k++){
+                  const p=k*TAU/36,v=wave(k,t),s=t+.008+.035*v;
+                  tri(v<.72?'#723f27':'#bc946b',at(p,s,.49),at(p+.031,s-.003,.49),at(p+.009,s+.011,.49),-5);
+                }
               }
             }
-            cap(oak,ring(0,41.98,0,16.14,16.14,staves),-3);
-            for(let j=-2;j<=2;j++){
-              const z=j*5.15;
-              flat(wear(ash,j),0,42,z,sqrt(14.37**2-(abs(z)+2.56)**2)*2,4.99,-3);
+            // Each head board ends at the curved croze. Leave a thin reveal
+            // between boards and keep the lamp feet in contact with the wood.
+            cap(pitch,ring(0,41.87,0,15.44,15.44,staves),-3);
+            for(let j=-3;j<=3;j++){
+              const c=wear('#a87c50',j,x);
+              const strips=full?6:2;
+              const half=u=>sqrt(max(0,14.66**2-u*u));
+              for(let i=0;i<strips;i++){
+                const u=j*4.18-2.03+4.06*i/strips,v=u+4.06/strips;
+                quad(c,[-half(u),42,u],[half(u),42,u],[half(v),42,v],[-half(v),42,v],-3);
+              }
             }
-            taper(rust,-9,42,2,1.7,1.92,.5,9,1,-3);
+            taper(pitch,-9,42,4,2.05,1.98,.08,12,1,-3);
+            taper(rust,-9,42.09,4,1.81,1.7,.49,12,1,-3);
+            taper(ash,-9,42.58,4,1.7,1.55,.13,12,1,-3);
           });
         }
         function bench(x,z,angle,w,d,h){
@@ -21480,7 +21957,7 @@ function pqWorld(canvas, scene, profile, side=null) {
         line(black,[[-136,106,57],[-136,102.5,57],[-137,102.3,57],[-137.38,103.63,57]],.41,-5);
         lamp(-167,37,-32,.16);
         lamp(124,42,-42,-.25);
-        coil(91,0,-29,15,11,6,-.1);
+        workingLine();
         coil(184,84,-93,12,23,5,.16,1,true);
         coil(-106,89,-103,10,17,4,-.18,.85,true);
         seine(-112,10,-46,77,59,.087,false);
@@ -26543,7 +27020,7 @@ function pqWorld(canvas, scene, profile, side=null) {
     const flurry=region?.weather==='snow'||['winter','fishersGrantIce','farm','portHoodKitchen'].includes(scene);
     const overcast=snowy||rain||flurry||misty||scene==='grandPreLookout'||scene==='minasDyke';
     const direct=night?0:inside?.28:overcast?.40:dawn?.42:1;
-    const castDir=yard?[-1.24,-.61]:gearLight?[-1.03,-2.36]:landryKitchen?[-1.06154,-1.53846]:inside?[-.42,-.41]:overcast?[.52,-.36]:region?.weather==='dusk'?[.78,-.56]:dawn?[-.63,-.56]:[.88,-.52];
+    const castDir=yard?[-1.24,-.61]:gearLight?[-1.03,-2.36]:landryKitchen?[-1.95385,-1.53846]:inside?[-.42,-.41]:overcast?[.52,-.36]:region?.weather==='dusk'?[.78,-.56]:dawn?[-.63,-.56]:[.88,-.52];
     const sunX=yard?-.366:dawn?-.26:scene==='croft'?.39:.34;
     const sunY=scene==='croft'?.192:dawn?-.055:.145;
     gl.uniform2fv(U.castDir,castDir);
@@ -26944,133 +27421,208 @@ function pqWorld(canvas, scene, profile, side=null) {
     // Keep the four footfalls locked to distance travelled. The ribcage
     // rolls over the planted side while the head stays relatively level.
     function yardTabby(t,pace,pet=false){
-      const stride=26,phase=pace/stride,a=TAU*phase,roll=.28*sin(a),
-        hip=.32*sin(2*a),chest=-.26*sin(2*a),amber='#c2743d',rust='#894224',
-        stripe='#72371f',buff='#d69756',cream='#f8e2b7',white='#fff3d8';
-      const N=school?8:14;
-      // Elliptical cross sections running from rump to chest.
-      function form(sections,n=N){
+      // Only the close-up supplies a petting state, even on the very first step.
+      const close=arguments.length===3,detail=close&&!school,N=detail?20:close?12:school?6:8;
+      const phase=pace/26,a=TAU*phase,roll=.28*sin(a),hip=.32*sin(2*a),chest=-.26*sin(2*a);
+      const amber='#c37232',rust='#8b4220',stripe='#6c341d',buff='#eda554',cream='#ffdeb1',white='#fff2d8';
+      const blend=(a,b,f)=>rgb(a).map((v,j)=>mix(v,rgb(b)[j],min(1,max(0,f))));
+      // Derive normals from neighbouring rings in the posed mesh. Share
+      // them across the seam so light travels over the coat as the cat turns.
+      function coat(rows,n=N,upright=false,colour=null){
+        const skin=rows.map(([x,y,z,r,d])=>circle(n).map(([v,w])=>
+          frame([upright?x+r*v:x,upright?y:y+r*v,z+d*w])));
+        function emit(p){
+          vertices.set(p,count);count+=10;
+        }
         let last;
-        for(const [x,y,z,h,d,c] of sections){
-          const next=circle(n).map(([v,w])=>[x,y+h*v,z+d*w]);
-          if(last)join(c,last,next);
+        for(let i=0;i<rows.length;i++){
+          const [x,y,z,r,d,c]=rows[i],centre=frame([x,y,z]),row=skin[i];
+          const next=row.map((p,j)=>{
+            const around=sub(row[(j+1)%n],row[(j+n-1)%n]);
+            const along=sub(skin[min(i+1,rows.length-1)][j],skin[max(i-1,0)][j]);
+            const normal=unit(cross(around,along));
+            const sign=dot(normal,sub(p,centre))<0?-1:1;
+            const [v,w]=circle(n)[j],dye=colour?colour(c,x,v,w):rgb(c);
+            return [...p,sign*normal[0],sign*normal[1],sign*normal[2],...dye,detail?-1.5:-1];
+          });
+          if(last){
+            if(count+n*60>vertices.length){const buf=new Float32Array(vertices.length*2);buf.set(vertices);vertices=buf;}
+            for(let j=0;j<n;j++){
+              const k=(j+1)%n;
+              emit(last[j]);emit(last[k]);emit(next[k]);
+              emit(last[j]);emit(next[k]);emit(next[j]);
+            }
+          }
           last=next;
         }
       }
-      const torso=[[-9.5,12+hip,roll,.4,.5],[-8.36,11.7+hip,roll,3.09,2.8,rust],
-        [-6.1,11.57+hip,roll,4.24,3.64,amber],[-3.7,11.43+hip*.7,roll,3.77,3.13,amber],
-        [.12,11.11,0,3.44,3.2,buff],[3.77,11.27+chest,-roll,3.97,3.36,amber],
-        [6.18,11.59+chest,-roll,4.02,3.06,amber],[8.13,12.36+chest,-roll,3.4,2.36,cream],
-        [9.89,13.98+chest,-roll,.8,1.08,white]];
-      form(torso);
-      for(const side of [-1,1]){
-        for(const x of [-6,-3.79,-1.5,.43,2.86,5.46]){
-          // Carry each taper across the flank's actual cross sections.
-          // A change in the shoulder roll must never detach the markings.
-          const rows=school?2:4;
-          function mark(j,edge,flank=side){
-            const u=j/rows,X=x-.4*sin(4.3*u)+.59*edge*(1-u);
-            let i=1;
-            while(torso[i][0]<X)i++;
-            const p=torso[i-1],q=torso[i],v=(X-p[0])/(q[0]-p[0]);
-            const [h,d]=circle(N)[j];
-            return [X,mix(p[1],q[1],v)+h*(mix(p[3],q[3],v)+.12),
-              mix(p[2],q[2],v)+d*flank*(mix(p[4],q[4],v)+.13)];
-          }
-          let L=mark(0,-1),R=mark(0,1);
-          if(side===1)quad(rust,L,R,mark(0,1,-1),mark(0,-1,-1));
-          for(let j=1;j<=rows;j++){
-            const A=mark(j,-1),B=mark(j,1);
-            if(j===rows)tri(stripe,L,R,A);else quad(j===1?rust:stripe,L,R,B,A);
-            L=A;R=B;
-          }
+      function soft(c,x,y,z,w,h,d){
+        if(!close){oval(c,x,y,z,w,h,d,5);return;}
+        const rows=[],m=detail&&w>.75?7:4;
+        for(let i=0;i<=m;i++){
+          const arc=(i/m-.5)*3.116;
+          rows.push([x+w*sin(arc),y,z,h*cos(arc),d*cos(arc),c]);
         }
-        for(const front of [false,true]){
-          const [dx,h]=pace===0?[side*.54,0]:footfall(phase+(side>0?.5:0)+(front?.27:0),stride/4,2.87);
-          const X=front?5.67:-5.86,Z=side*1.87+(front?-roll:roll);
-          const toe=X+dx;
-          // Elbow points back. Hind knee comes forward, hock bends back.
-          const joints=front?[
-            [X,12.8+chest,1.87],[X-.93+.26*dx,8.4+chest+.43*h,1.65],
-            [X+.72*dx-.62,4+.74*h,.88],[toe-.22,1.31+h,.73]]:
-            [[X,13.5+hip,2.57],[X+1.12+.33*dx,8.46+.31*h,2.21],
-             [X-2.12+.63*dx,5.1+.77*h,1.06],[toe-.4,1.34+h,.72]];
-          let last;
-          for(let i=0;i<joints.length;i++){
-            const [x,y,r]=joints[i];
-            const next=ring(x,y,Z,r,r*.77,school?5:8);
-            if(last)join(i===1?amber:i===2?buff:cream,last,next);
-            last=next;
-          }
-          if(!school){
-            const [u,v,w]=joints[1];
-            for(const offset of [0,.91]){
-              const [k,m]=joints[2];
-              const r=w-.22*offset,x=u+(k-u)*offset/(v-m);
-              tri(rust,[x-r*.82,v-offset,Z+side*r*.5],[x-r*.07,v+.44-offset,Z+side*r*.83],
-                [x+r*.79,v-.42-offset,Z+side*r*.55]);
-            }
-          }
-          form([[toe-1,.83+h,Z,.16,.23],[toe-.25,.98+h,Z,.97,.88,cream],
-            [toe+.91,.79+h,Z,.76,.92,white],[toe+1.68,.57+h,Z,.34,.35,cream]],school?5:7);
-        }
+        coat(rows,detail&&w>.75?12:7);
       }
-      // The tail balances the hips, with a soft hook at the tip.
-      let last;
-      const rings=school?11:19;
+      // A portrait has a fixed resting pose below the neck. Reuse that mesh
+      // while the ears, head and tail continue to move independently.
+      if(close&&yardTabby.rest){
+        vertices.set(yardTabby.rest,count);count+=yardTabby.rest.length;
+      }else{
+        const first=count;
+        // Tail and flank stripes follow the surface, including the shoulders.
+        const body=[[-9.5,11.94+hip,roll,.15,.19,rust],[-9,11.74+hip,roll,2.4,2.21,amber],
+          [-7.21,11.66+hip,roll,4,3.55,amber],[-5.7,11.55+hip,roll,4.26,3.7,amber],
+          [-3.7,11.43+hip*.7,roll,3.77,3.13,amber],[.12,11.11,0,3.44,3.2,buff],
+          [3.77,11.27+chest,-roll,3.97,3.36,amber],[6.18,11.59+chest,-roll,4.02,3.06,amber],
+          [7.61,12.16+chest,-roll,3.94,2.71,cream],[8.42,12.69+chest,-roll,3.72,2.56,white],
+          [9.37,13.4+chest,-roll,3.19,2.12,white],[9.99,14.2+chest,-roll,1.96,1.58,cream]];
+        const ribs=[];
+        for(let i=1;i<body.length;i++){
+          const p=body[i-1],q=body[i],m=Math.ceil((q[0]-p[0])*(detail?3.45:close?2.:1.3));
+          for(let k=0;k<m;k++){
+            const v=k/m;
+            ribs.push([mix(p[0],q[0],v),mix(p[1],q[1],v),mix(p[2],q[2],v),
+              mix(p[3],q[3],v),mix(p[4],q[4],v),blend(p[5],q[5],v)]);
+          }
+        }
+        ribs.push(body[body.length-1]);
+        coat(ribs,N,false,(c,x,v,w)=>{
+          const shade=.85+.12*v,band=cos(2.64*x+1.43*sin(v*3+x*.25)+.54*w);
+          const bars=max(0,min(1,(band-.32+.34*v)*2.3))*(1.-max(0,min(1,(x-5.2)*.6)));
+          const base=blend(c,stripe,bars*min(1,max(0,(v+.44)*1.75)));
+          return tone(blend(base,cream,(-v-.43)*2.44),shade);
+        });
+        for(const side of [-1,1])for(const front of [false,true]){
+          const [dx,h]=close?[side*.51,0]:footfall(phase+(side>0?.5:0)+(front?.27:0),6.5,2.87);
+          const X=front?5.67:-5.86,Z=side*1.87+(front?-roll:roll),toe=X+dx;
+          // Elbows point back, hind knees bend forward, hocks bend back.
+          const top=front?12.8+chest:13.5+hip;
+          const knee=X+(front?-.93+.26*dx:1.12+.33*dx),level=8.4+(front?chest:hip)+.39*h;
+          const ankle=X+(front?.72*dx-.62:-2.12+.63*dx),bend=(front?4:5.1)+.76*h;
+          coat([[X,top,Z,front?1.78:2.3,front?1.41:1.92,rust],
+            [mix(X,knee,.74),level+1.32,Z,front?1.8:2.58,front?1.52:1.87,amber],
+            [knee,level,Z,front?1.58:2.21,front?1.24:1.61,amber],
+            [mix(knee,ankle,.41),mix(level,bend,.41),Z,front?1.18:1.48,1.08,rust],
+            [mix(knee,ankle,.61),mix(level,bend,.61),Z,1.11,.97,buff],
+            [ankle,bend,Z,.99,.81,cream],[mix(ankle,toe,.6)-.15,mix(bend,1.1+h,.6),Z,.83,.81,white],
+            [toe-.23,1.09+h,Z,.79,.83,cream]],detail?12:school?5:8,true);
+          coat([[toe-1.08,.79+h,Z,.29,.3,cream],[toe-.54,.94+h,Z,.88,.89,white],
+            [toe+.15,.84+h,Z,.83,1.01,white],[toe+1.07,.66+h,Z,.64,.96,cream],
+            [toe+1.61,.56+h,Z,.29,.48,cream]],detail?12:close?7:5);
+          if(detail)for(let j=-1;j<=1;j++)soft(white,toe+1.1-.15*abs(j),.58+h,Z+j*.56,.65,.51,.41);
+        }
+        if(close)yardTabby.rest=vertices.slice(first,count);
+      }
+      const tail=[],rings=detail?39:school?13:23;
       for(let i=0;i<=rings;i++){
-        const u=i/rings,r=(i===rings?.19:1.22-.51*u);
-        const x=-7.3-6.61*sin(2.36*u)-.67*sin(4*u+t*2);
+        const u=i/rings,r=i===rings?.07:1.27-.56*u;
+        const x=-7.16-6.61*sin(2.36*u)-.67*sin(4*u+t*2);
         const y=13.22+hip*(1-u)+14.64*u-.82*sin(2*PI*u);
         const z=.27+u*(1.76*sin(t*2.71-3.3*u)+.91*sin(t*5.15-2*u));
-        const next=ring(x,y,z,r*(1+.64*(1-u)**4),r,school?5:7);
-        if(last)join(u>.84?stripe:Math.floor(u*11)%2?rust:buff,last,next);
-        last=next;
+        tail.push([x,y,z,r*(1+.83*(1-u)**4),r,u>.866?stripe:blend(buff,rust,.51+.64*sin(u*TAU*5.6))]);
       }
-      // A small turn towards the lane, two independent ear movements
-      // and a brief blink as the cat crosses between Émile and Mémère.
+      coat(tail,detail?12:school?5:8,true);
       const look=.11+.36*Math.exp(-((t-4.51)**2)*4)+.081*sin(t*3.16);
-      local(9.9,15.41+.13*sin(2*a+.47)+.29*cos(2.13*t),-.23,look,1,()=>{
-        form([[-3.58,-.83,0,1.74,1.69],[-2.24,-.15,0,3.17,2.78,amber],
-          [.14,0,0,3.57,3.43,buff],[2.22,-.19,0,2.49,2.66,amber],
-          [3.18,-.62,0,1.45,1.72,buff],[3.68,-1.23,0,.71,1.07,cream]]);
+      const blink=pet?0:min(1,max(0,(abs(t-4.588)-.004)*42));
+      local(9.9,15.45+.13*sin(2*a+.47)+.29*cos(2.13*t)-(pet?.29:0),-.23,look,1,()=>{
+        const skull=[[-3.78,-.87,0,1.32,1.56,amber],[-3.1,-.43,0,2.41,2.55,amber],
+          [-1.87,-.18,0,3.22,3.21,amber],[-.94,-.11,0,3.47,3.57,buff],
+          [.04,-.12,0,3.54,3.72,buff],[1.11,-.15,0,3.26,3.54,buff],
+          [1.83,-.26,0,2.92,3.15,amber],[2.48,-.33,0,2.43,2.63,buff],
+          [2.92,-.49,0,1.9,2.03,buff],[3.38,-.78,0,1.37,1.55,cream],
+          [3.68,-1.19,0,.79,1.24,white]];
+        coat(skull,detail?36:close?22:9,false,(c,x,v,w)=>{
+          const slash=max(0,cos(w*17.5+sin(1.16*x)*1.1))*max(0,min(1,(v-.48)*2.72));
+          const cheek=max(0,cos(v*21.+2.17*x))*max(0,min(1,(abs(w)-.86)*8));
+          return blend(blend(c,rust,max(slash,cheek)),cream,(-v-.23)*1.68);
+        });
         for(const s of [-1,1]){
-          const tilt=.42*sin(4*t+s)+.17*cos(t*7+s);
-          const A=[-.93,1.61,s*2.91],B=[.93,2.76,s*.93],C=[.48,1.34,s*3.19],
-            D=[-1.54,2.09,s*1.43],E=[-.56+tilt,5.39+tilt,s*2.96];
-          quad(rust,A,B,C,D);tri(stripe,A,D,E);tri(rust,D,B,E);tri(amber,A,C,E);tri(amber,C,B,E);
-          if(!school)tri('#d78471',[.83,2.6,s*1.49],[.67,1.67,s*2.94],[-.2+tilt,4.84+tilt,s*2.83]);
-          const opened=!pet&&abs(t-4.68)>.072;
-          // In the close-up, turn the eyes forward and catch the light from the shore.
-          if(pace===0){
-            oval('#3c271b',2.62,.43,s*1.82,.42,opened?.67:.10,.68,8);
-            if(opened){
-              oval('#889743',2.84,.42,s*1.95,.29,.54,.56,8);
-              oval('#b5c778',2.97,.32,s*2.02,.21,.34,.4,7);
-              oval('#201918',3.15,.42,s*2.01,.14,.49,.18,6);
-              oval(white,3.25,.66,s*2.13,.112,.124,.115,5);
+          const tilt=.31*sin(4*t+s)+.13*cos(t*7+s);
+          // The pale inner ear folds into a darker velvet rim.
+          const ear=(u,v)=>{
+            const d=1-v,fan=sin(PI*u);
+            return [.82-d*(u*.44+fan*.65)-v*(.96-tilt),
+              mix(2.84-1.64*u,5.43+tilt,v)+fan*.33*d,
+              s*mix(1.09+2.51*u,3.21+.13*s+tilt*.25,v)];
+          };
+          const rim=detail?[0,.07,.15,.34,.55,.75,.87,.94,1]:[0,.14,.47,.87,1];
+          const tip=ear(.5,1),base=[-1.92,1.74,s*2.42];
+          for(let k=1;k<rim.length;k++){
+            const l=rim[k-1],r=rim[k],outer=l===0||r===1;
+            const col=outer?amber:l<.1||r>.9?cream:'#d98870';
+            tri(col,ear(l,0),ear(r,0),tip);
+            tri(rust,base,ear(l,0),ear(r,0));
+            if(detail&&!outer){
+              const p=ear(l,.16),q=ear(l+.054,.16),a=ear(l+.11,.37+.24*sin(k));
+              tri(cream,[p[0]+.19,p[1],p[2]],[q[0]+.19,q[1],q[2]],[a[0]+.11,a[1],a[2]]);
             }
-            tri(rust,[1.19,3.07,s*.15],[1.49,2.99,s*.81],[2.63,1.38,s*.47]);
-            tri(stripe,[.35,1.06,s*3.43],[.39,.65,s*3.53],[2.4,.35,s*2.68]);
-            tri(rust,[.39,.18,s*3.51],[.52,-.19,s*3.51],[2.51,-.33,s*2.58]);
-          }else oval('#322418',2.39,.39,s*2.18,.35,opened?.62:.11,.51,school?4:7);
-          if(opened&&!school&&pace!==0){
-            oval('#aeb963',2.62,.41,s*2.37,.19,.44,.32,5);
-            oval('#241a13',2.77,.41,s*2.47,.12,.42,.14,5);
-            oval(white,2.85,.61,s*2.54,.094,.097,.096,4);
           }
-          oval(white,3.17,-1.15,s*.81,1.03,.96,1.08,pace===0?12:school?5:8);
-          if(pace===0){
-            oval(rust,4.2,-1.14,s*.79,.05,.075,.073,4);
-            oval(rust,4.14,-1.29,s*1.21,.05,.068,.068,4);
-            tri('#603427',[4.32,-1.04,0],[4.21,-1.65,s*.06],[4.14,-1.61,s*.76]);
+          for(const u of [0,1])tri(rust,base,ear(u,0),tip);
+          if(!close){
+            oval('#302216',2.87,.29,s*1.75,.54,.08+.61*blink,.69,6);
+            if(blink>.5&&!school)oval(white,3.37,.49,s*1.77,.15,.17,.18,4);
+            soft(white,3.12,-1.03,s*.86,1.074,.84,1.14);
+            continue;
           }
-          tri(rust,[1.35,1.2,s*2.85],[1.88,.73,s*2.77],[-.71,.38,s*3.51]);
-          tri(stripe,[-.75,3.61,s*.41],[.55,3.49,s*1.2],[2.11,1.72,s*1.49]);
-          if(!school)for(let j=-1;j<=1;j++)
-            tri(cream,[3.99,-1.08+j*.21,s*1.17],[3.96,-1.15+j*.21,s*1.19],[3.83+j*.43,-1.74+j*.84,s*4.78]);
+          // A dark almond rim surrounds an iris that moves under each lid.
+          const eye=(u,v,depth=0)=>[3.37-.48*u-.27*u*u+depth,
+            .28+.07*u+v,s*(1.59+.87*u)];
+          const m=detail?14:9;
+          for(let j=0;j<m;j++){
+            function edge(k,which){
+              const u=k*2/m-1,curve=sin(PI*k/m)**.62;
+              return eye(u,which*curve+(1-blink)*.135*curve);
+            }
+            const piece=(col,lo,hi)=>quad(col,edge(j,lo),edge(j+1,lo),edge(j+1,hi),edge(j,hi));
+            piece('#ffe9b4',-.75*blink-.22,-.62*blink-.08);
+            piece('#493226',-.62*blink-.08,-.54*blink);
+            piece('#251812',.54*blink,.58*blink+.101);
+            piece('#9e5a2a',.58*blink+.101,.73*blink+.23);
+            if(blink>0){
+              piece('#c4cf85',-.54*blink,-.11*blink);
+              piece('#a7ba66',-.11*blink,.24*blink);
+              piece('#72864b',.24*blink,.54*blink);
+            }
+          }
+          if(blink>.11){
+            oval('#131316',3.47,.29,s*1.53,.127,.544*blink,.293,detail?10:6);
+            oval(white,3.64,.275+.225*blink,s*1.51+.165,.119,.148*blink,.131,6);
+          }
+          // Cheek stripes follow the curved side of the head.
+          tri(rust,[2.66,.63,s*2.59],[1.72,.9,s*3.17],[.19,1.5,s*3.47]);
+          tri(stripe,[2.17,-.17,s*3.08],[1.5,-.49,s*3.42],[.03,.44,s*3.73]);
+          soft(white,3.12,-1.03,s*.86,1.074,.84,1.14);
+          for(let j=-1;j<=1;j++){
+            const root=[4.12-.058*abs(j),-1.16+.237*j,s*1.28];
+            oval(rust,...root,.073,.076,.073,4);
+            // Bow each whisker gently down from the pad to its tip.
+            const bristle=(v,h)=>[root[0]+.38*v+j*.22*v,root[1]+j*.56*v-.87*v*v+h,s*(1.2+4.18*v)];
+            for(let k=0;k<3;k++){
+              const l=k/3,r=(k+1)/3;
+              const width=school?.153:.102;
+              quad(white,bristle(l,0),bristle(r,0),bristle(r,width-.063*r),bristle(l,width-.063*l));
+            }
+          }
         }
-        tri('#633b35',[4.17,-.54,-.62],[4.17,-.54,.62],[4.38,-1.12,0]);
+        if(!close){
+          tri('#8b4a3b',[4.23,-.47,-.66],[4.23,-.47,.66],[4.43,-1.13,0]);
+          return;
+        }
+        soft(cream,3.22,-1.73,0,.76,.54,1.09);
+        // Soft nasal leather, a short philtrum and two curved lips.
+        soft('#bc6e59',4.15,-.596,0,.236,.243,.554);
+        tri('#a24b3f',[4.39,-.583,-.46],[4.39,-.583,.46],[4.31,-1.02,0]);
+        for(const s of [-1,1]){
+          oval('#613326',4.379,-.607,.332*s,.062,.084,.123,5);
+          const lip=(u,v)=>[4.25-.18*u,-1.22-.34*sin(u*PI*.94)+v,s*.97*u];
+          for(let j=0;j<4;j++){
+            const a=j/4,b=a+.25;
+            quad('#5c352a',lip(a,0),lip(b,0),lip(b,.09),lip(a,.09));
+          }
+        }
+        quad('#724737',[4.31,-.91,-.042],[4.31,-.91,.042],[4.25,-1.24,.046],[4.25,-1.24,-.046]);
       });
     }
     function fourPaws(cat,t,pace){
@@ -27191,6 +27743,10 @@ function pqWorld(canvas, scene, profile, side=null) {
           else camera(x,y-2.26,z,62,turn,.069,1300);
         }else if(player.inspect?.self){
           camera(player.x,baseY+32.86*scale,player.z,68,player.yaw-.333,.057,1560/scale);
+        }else if(player.inspect?.study){
+          // Rotate about the object, staying clear of the player and the workbench.
+          const [x,y,z,d,a,e,f]=player.inspect.view,t=player.inspect.angle;
+          camera(x,y,z,d,a+t*(landryKitchen?.15:.094),e+.013*t*t,f);
         }else if(player.inspect?.view)camera(...player.inspect.view);
         else if(player.inspect){
           const [x,y,z]=player.inspect.at;
