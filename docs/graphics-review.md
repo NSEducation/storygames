@@ -2,6 +2,12 @@
 
 ## The Milling Table · 20 December 2026
 
+[Head, neck and shoulders · #152](https://github.com/NSEducation/storygames/pull/152) · [Twelve comparisons](review-pictures/cast/milling-necklines.jpg) · [Current faces](review-pictures/cast/milling-faces.jpg)
+
+The pictures listed below now have a second round of character work. The jaw casts a softer shadow on the neck. Collars sit against the shoulders when a person looks down, turns or leans. Compare the elder in 31, Grandfather in 205, Angus writing in 241 and a patient lying down in 510. For the milling scenes, compare the title picture, 215, 248 and the present-day epilogue with motion on and off. The original scene comparisons for #151 below document the first round.
+
+Checked 365 face appearances across the cover and 109 passages, plus the rear view in 222. Rechecked the three chapter pictures, six hidden places and 27 cross-story views at both widths. Some faces are partly hidden in crowds, and small moving figures are softer than their stills. These are still interactive drawings. Keep the remaining realism, clothing and community checks open.
+
 [Character drawings and actions · #151](https://github.com/NSEducation/storygames/pull/151) · [Play](https://nseducation.github.io/storygames/milling-table/)
 
 Compare the pictures at the same scale. Open **Look closer** to check the expressions, clothing and objects in the game.

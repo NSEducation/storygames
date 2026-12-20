@@ -245,6 +245,12 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**20 December 2026** · [The Milling Table #152](https://github.com/NSEducation/storygames/pull/152) · [Before and after](review-pictures/cast/milling-necklines.jpg) · [Affected pictures](graphics-review.md#the-milling-table--20-december-2026)
+
+Revised how chins, necks and shoulders meet in all three stories. The seated, leaning, walking, milling and reclining poses have different supports for the head. The same characters have softer brows, new hair and ear contours, and shading that follows the grain and folds of the cloth. The framed portraits, adventures and 3D quests are unchanged.
+
+Compared 117 passages and the cover with #151. All 545 picture labels counted once per picture remain, along with the same choices, story text, audio data and save keys. Checked the chapter openings, map, adventure, cross-story pictures, hidden places, zoom, keyboard focus, 38 animal discoveries, five glints, gull movement and reduced motion at 390 × 844 and 1366 × 768. Checked the lift and nod in all four milling pictures. School hardware performance and community review of the people, clothing and work remain open.
+
 **20 December 2026** · [The Milling Table #151](https://github.com/NSEducation/storygames/pull/151) · [Picture list and comparisons](graphics-review.md#the-milling-table--20-december-2026)
 
 Kirsty, Angus and Mary now look and gesture toward the people and objects involved in their choices. The game uses the passage being read to choose expressions, including when two branches share a drawing. The update keeps the interactive illustrations, revises 110 passage pictures of people and adjusts 43 descriptions. The title, epilogue, chapter views, shared pictures and two hidden locations also show the revised characters.
