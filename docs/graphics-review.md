@@ -95,6 +95,7 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 | Page | Sample | Review pictures |
 | --- | --- | --- |
 | [The Day the Soldiers Came](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704) · [#158](https://github.com/NSEducation/storygames/pull/158) | At the parish hall door · 704 | [Before](review-pictures/quest-hints/day-the-soldiers-came/before.jpg) · [Close-up](review-pictures/quest-hints/day-the-soldiers-came/close.jpg) · [Hint](review-pictures/quest-hints/day-the-soldiers-came/hint.jpg) · [Talk](review-pictures/quest-hints/day-the-soldiers-came/talk.jpg) · [Laptop](review-pictures/quest-hints/day-the-soldiers-came/wide.jpg) · [Earlier kitchen](review-pictures/quest-hints/day-the-soldiers-came/kitchen-before.jpg) · [Kitchen](review-pictures/quest-hints/day-the-soldiers-came/kitchen.jpg) |
+| [The Words We Carry](https://nseducation.github.io/storygames/words-we-carry/) · [#159](https://github.com/NSEducation/storygames/pull/159) | The pail that tipped · 13 | [Before](review-pictures/quest-hints/words-we-carry/before.jpg) · [Close-up](review-pictures/quest-hints/words-we-carry/close.jpg) · [Hint](review-pictures/quest-hints/words-we-carry/hint.jpg) · [Talk](review-pictures/quest-hints/words-we-carry/talk.jpg) · [Laptop](review-pictures/quest-hints/words-we-carry/wide.jpg) |
 
 ### Earlier parish hall controls
 
