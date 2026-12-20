@@ -136,6 +136,10 @@ EXERCISE = """async ({id,text})=>{
     const gl=get('.pq-world').getContext('webgl');
     check(visible(get('.pq-world')) && gl && !gl.isContextLost() && !gl.getError(),'WebGL');
   }
+  if(classic){
+    check(!get('.pq-instruction'),'unexpected scene notice');
+    check(get('.fq-line').textContent.includes(yard?'Mémère':'Alice'),'missing opening task');
+  }
   if(text){
     check(!visible(stage)&&visible(get('.pq-body .pq-vista'))&&visible(get('.fq-reading')),'text fallback');
     hit('.fq-reading summary');
@@ -147,9 +151,17 @@ EXERCISE = """async ({id,text})=>{
   }else{
     await until(main,'launch');
     if(classic){
+      const prompt=get('.fq-line').textContent;
       for(const verb of ['walk','look','use','talk','more']){
         const icon=get('.fq-main-actions .fq-verb-'+verb+' .fq-icon');
         await until(()=>visible(icon)&&icon.naturalWidth>0,verb+' toolbar icon');
+        const button=icon.closest('button');
+        check(!button.textContent.trim() && button.title &&
+          button.getAttribute('aria-label')===button.title,verb+' icon label');
+      }
+      for(const verb of ['look','use','talk','walk']){
+        hit('.fq-verb-'+verb);
+        check(get('.fq-line').textContent===prompt,verb+' replaced the task');
       }
     }else check(!!get('.fq-exit')===(exits.length===2),'extra exit count');
     const start=count();

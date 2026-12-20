@@ -24,6 +24,16 @@ Mark approved the West Pubnico checkpoint on December 19. The automatic review h
 
 ## West Pubnico
 
+**December 20, 2026** · [Picture controls and clearer tasks, #138](https://github.com/NSEducation/storygames/pull/138) · [Play the yard](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high&view=yard#quest=703) · [Try the hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704)
+
+| View | What to check |
+|---|---|
+| [Phone before](review-pictures/pubnico/icons/before.webp) and [after](review-pictures/pubnico/icons/hall.webp) | The story introduction leads straight into the scene. The icons have accessible names and no captions. |
+| [New hand](review-pictures/pubnico/icons/selected.webp) and [next task](review-pictures/pubnico/icons/poster.webp) | Select the hand. Tap Alice’s tin, then go back to the room. The task now asks about the poster. |
+| [Hall](review-pictures/pubnico/icons/wide.webp), [yard](review-pictures/pubnico/icons/yard.webp) and [net](review-pictures/pubnico/icons/net.webp) | Check the pointer on the dark and gold buttons and in close-ups. Hint still gives directions on request. |
+
+Keep these picture controls when upgrading the next walk. Check on school hardware and see whether students can identify the hand without opening Hint.
+
 **December 20, 2026** · [Parish hall controls, #137](https://github.com/NSEducation/storygames/pull/137) · [High](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [School Chromebook](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=school#quest=704)
 
 | In the meeting | Before | With the adventure controls |

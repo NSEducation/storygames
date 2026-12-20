@@ -25,6 +25,14 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Graphics in the 209 quests
 
+### Picture controls and task instructions in 703 and 704
+
+[Review #138](https://github.com/NSEducation/storygames/pull/138) · [Compare the controls](graphics-review.md#west-pubnico)
+
+Émile’s yard, parish hall and their adjoining rooms now use icons without captions. The compass moves Émile, the eye takes a closer look, the gloved hand acts on a clue, the speech bubble starts a conversation and the bag lists more options. Each button retains its name for screen readers and on hover. The hand on the pointer matches the button.
+
+The introductory notice above the walk is gone. The task names one thing to investigate at a time and stays in place when students switch tools. Text view uses the names of its own controls. Story choices, saved clues and the final discussion questions remain unchanged.
+
 ### Adventure controls in Émile’s parish hall
 
 [Review #137](https://github.com/NSEducation/storygames/pull/137) · [Compare the layouts](graphics-review.md#west-pubnico) · [Try the hall](../day-the-soldiers-came/?graphics=high#quest=704)
