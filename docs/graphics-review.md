@@ -2,6 +2,14 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## The Annapolis Valley orchard · 21 December 2026
+
+[#185](https://github.com/NSEducation/storygames/pull/185) · [Open the story](https://nseducation.github.io/storygames/world-war-one/#character=vimy) · [Compare the opening](opening-art.html#vimy) · [Full painting](review-pictures/opening-world-war-one-1-after.jpg)
+
+World War One, passage 1. The young orchard worker prunes a branch with his father nearby. The cut, tools and eye lines are visible against the snowy apple rows and the town beyond. The chickadee remains interactive. The story and character page share one embedded painting. Compared the expressions and hands with Sam and Hannah, and the light, materials and distance with Lantern Reach. The new expressions and small environmental movements replace the earlier drawn poses. Check the two family members, winter clothing, pruning method, tools, orchard and the interpretation of the Annapolis Valley landscape with local readers.
+
+Checked 390 × 844 and 1366 × 768 in Chromium, including all 7 original details, Look closer, keyboard and touch, motion and reduced motion, the comparison gallery, a choice and Undo, map and adventure opening. The remaining illustrations and playable locations need their own reviews. Community and physical device checks remain open.
+
 ## Angus at Kinloch · 21 December 2026
 
 [#184](https://github.com/NSEducation/storygames/pull/184) · [Open the story](https://nseducation.github.io/storygames/milling-table/#character=angus) · [Compare the opening](opening-art.html#angus) · [Full painting](review-pictures/opening-milling-table-201-after.jpg)
