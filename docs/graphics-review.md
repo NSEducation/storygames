@@ -2,6 +2,14 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## The notice at the Victoria General · 21 December 2026
+
+[#187](https://github.com/NSEducation/storygames/pull/187) · [Open the story](https://nseducation.github.io/storygames/world-war-one/#character=nurse) · [Compare the opening](opening-art.html#nurse) · [Full painting](review-pictures/opening-world-war-one-301-after.jpg)
+
+World War One, passage 301 and its character page. The nurse pauses with her finger on the notice, eyes on the words. Window light picks out two patients in separate beds, with a steamship in the harbour beyond. The nurse and patients blink separately. Pleats shift as she breathes, the view drifts, smoke lifts and the water catches light. Compared the faces, gesture and posture with Sam and Hannah, and the light and depth of the setting with Lantern Reach. Check the civilian nurse, both patients, the uniform and veil, and the ward’s sightline to the harbour. The layout, notice and passing ship are reconstructions.
+
+Checked before and after in Chromium at 390 × 844 and 1366 × 768, including all 5 original details, zoom, keyboard and touch, focus return, motion and reduced motion, the comparison gallery, a choice, Undo, map, inventory and adventure opening. Physical devices, community feedback and the remaining scenes still require separate review.
+
 ## Émile comes home · 21 December 2026
 
 [#186](https://github.com/NSEducation/storygames/pull/186) · [Compare the homecomings](quest-art.html#fishingWalk739) · [Explore the yard with Papa](https://nseducation.github.io/storygames/day-the-soldiers-came/#quest=739)
