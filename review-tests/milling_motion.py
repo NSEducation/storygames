@@ -1,7 +1,7 @@
-"""Offline Chromium regression test for Kirsty's painting and preview.
+"""Offline Chromium regression test for Kirsty's deck and hold illustrations.
 
-Run with python3 review-tests/milling_motion.py. Verify actual sea movement,
-not just the presence of a CSS animation or the gull crossing the sky.
+Run with python3 review-tests/milling_motion.py. Check the sea and lantern
+separately so that the gull or a blink alone cannot pass the motion checks.
 """
 from io import BytesIO
 from pathlib import Path
@@ -57,7 +57,71 @@ def check(browser, width, height):
         changed = sum(ImageChops.difference(a, b).histogram()[8:])
         assert (changed > 0) == expected, (width, art, expected, changed)
 
-    page.goto(SITE + 'milling-table/#character=kirsty')
+    def check_scene(number, region):
+        art = find(f'#sheet .plate svg[data-clachan="{number}"]')
+        find('#toast').wait_for(state='hidden')
+        page.emulate_media(reduced_motion='reduce')
+        page.wait_for_function('document.getElementById("motionBtn").disabled')
+        moving(art, False)
+        page.emulate_media(reduced_motion='no-preference')
+        page.wait_for_function('!document.getElementById("motionBtn").disabled')
+        moving(art, True)
+
+        x, y, right, bottom = region
+        samples = []
+        for _ in range(5):
+            if samples:
+                page.wait_for_timeout(420)
+            frame = Image.open(BytesIO(art.screenshot())).convert('L')
+            w, h = frame.size
+            samples.append(frame.crop((int(x*w), int(y*h), int(right*w), int(bottom*h))))
+        first = samples[0]
+        changes = [sum(ImageChops.difference(first, s).histogram()[12:]) for s in samples[1:]]
+        assert max(changes) > .03 * first.width * first.height, (width, number, changes)
+        if number == 8:
+            # The bright centre of the lamp must travel across the beam.
+            # A flicker in place would also change the pixels above.
+            positions = []
+            for frame in samples:
+                flame = frame.point(lambda level: 255 if level >= 200 else 0).getbbox()
+                assert flame, (width, 'missing flame')
+                positions.append((flame[0] + flame[2]) / 2)
+            assert max(positions) - min(positions) >= 2, (width, positions)
+
+        press(find('.folio-open'))
+        enlarged = find('.folio-canvas')
+        play = find('.folio-motion')
+        moving(enlarged, True)
+        press(play)
+        moving(enlarged, False)
+        press(play)
+        moving(enlarged, True)
+        press(find('.folio-close'))
+        for expected in (False, True):
+            if not find('#motionBtn').is_visible():
+                press(find('#menuBtn'))
+            press(find('#motionBtn'))
+            page.wait_for_timeout(250)
+            moving(art, expected)
+            assert page.evaluate('JSON.parse(localStorage.getItem(KEY_MOTION))') == expected
+
+    def check_gallery(slug, number):
+        page.emulate_media(reduced_motion='no-preference')
+        page.goto(SITE + 'docs/character-art.html#kirsty-' + slug)
+
+        def preview(playing):
+            name = f'{number}-motion.webp' if playing else f'{number}.webp'
+            image = find(f'#plates figure:last-child img[src$="/{name}"]')
+            image.evaluate('img => img.decode()')
+            moving(image, playing)
+
+        preview(True)
+        page.emulate_media(reduced_motion='reduce')
+        preview(False)
+        press(find('.motion-switch'))
+        preview(True)
+
+    page.goto(SITE + 'milling-table/#character=kirsty', timeout=90000)
     press(find('.class-start').first)
     page.evaluate('PLACE.skip = true')
     for number in (4, 7):
@@ -65,56 +129,16 @@ def check(browser, width, height):
         assert index >= 0
         press(find('#sheet .choice').nth(index))
         page.wait_for_function('n => Number(current) === n', arg=number)
-    art = find('#sheet .plate svg[data-clachan="7"]')
     page.evaluate('document.fonts.ready')
-    find('#toast').wait_for(state='hidden')
-    moving(art, False)
     assert page.evaluate('localStorage.getItem(KEY_MOTION)') is None
-    page.emulate_media(reduced_motion='no-preference')
-    moving(art, True)
-
-    def sea():
-        frame = Image.open(BytesIO(art.screenshot())).convert('L')
-        w, h = frame.size
-        return frame.crop((int(.64*w), int(.61*h), int(.98*w), int(.76*h)))
-
-    samples = [sea()]
-    for _ in range(3):
-        page.wait_for_timeout(420)
-        samples.append(sea())
-    changes = [sum(ImageChops.difference(samples[0], s).histogram()[12:]) for s in samples[1:]]
-    assert max(changes) > .03 * samples[0].width * samples[0].height, changes
-
-    press(find('.folio-open'))
-    enlarged = find('.folio-canvas')
-    play = find('.folio-motion')
-    moving(enlarged, True)
-    press(play)
-    moving(enlarged, False)
-    press(play)
-    moving(enlarged, True)
-    press(find('.folio-close'))
-    for expected in (False, True):
-        if not find('#motionBtn').is_visible():
-            press(find('#menuBtn'))
-        press(find('#motionBtn'))
-        page.wait_for_timeout(250)
-        moving(art, expected)
-        assert page.evaluate('JSON.parse(localStorage.getItem(KEY_MOTION))') == expected
-
-    page.goto(SITE + 'docs/character-art.html#kirsty-hector')
-    preview = find('#plates figure:last-child img')
-    preview.evaluate('img => img.decode()')
-    moving(preview, True)
-    page.emulate_media(reduced_motion='reduce')
-    find(".motion-switch:not([data-playing])").wait_for()
-    preview.evaluate('img => img.decode()')
-    moving(preview, False)
-    press(find('.motion-switch'))
-    preview.evaluate('img => img.decode()')
-    moving(preview, True)
+    check_scene(7, (.64, .61, .98, .76))  # Breaking water below the hills
+    press(find('#sheet button.primary:has-text("Keep reading")'))
+    page.wait_for_function('Number(current) === 8')
+    check_scene(8, (.59, .06, .67, .28))  # Lantern hanging from the beam
+    check_gallery('hector', 7)
+    check_gallery('hold', 8)
     assert not errors, errors
-    print(width, 'sea, zoom, controls, reduced motion and gallery passed', flush=True)
+    print(width, 'sea, lantern, zoom, controls, reduced motion and gallery passed', flush=True)
     page.close()
 
 

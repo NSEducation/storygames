@@ -372,6 +372,10 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**21 December 2026** · [The Milling Table · #204](https://github.com/NSEducation/storygames/pull/204) · [Compare the pictures](character-art.html#kirsty-hold) · [Watch the lantern](review-pictures/hector/8-motion.mp4)
+
+In 8, Donald points to the low bunk and Kirsty and Annie share a smile. Go below from Clachan or continue from the rail. Watch the lantern swing and try the 12 details in **Look closer**. The gallery has a still and a recording of the game. See the [review notes](graphics-review.md#the-family-bunk--21-december-2026) for the sources and open questions about the lamp, pipes, clothing and passengers. Checked the two entrances and the choices leading to 9, 10 and 11. Those three paintings are next. The separate walkable hold and optional quest remain in the queue.
+
 **21 December 2026** · [The Milling Table · #202](https://github.com/NSEducation/storygames/pull/202) · [Watch the deck](review-pictures/hector/7-motion.mp4) · [Compare](character-art.html#kirsty-hector)
 
 In 7, look past Kirsty to the water and the slope of the headland against the rail. The sail fills and foam blows across the wave crests. Select **Look closer** for the moving close-up. It pauses automatically at 200% for study. Play or pause there without changing the rest of the book. Use **Motion** in the toolbar or the phone menu for the whole game. Device reduced motion still takes precedence. The gallery can switch between the animated recording and the full-size still. Both recordings are separate from the game. See the [review notes](graphics-review.md#wind-on-the-deck--21-december-2026).

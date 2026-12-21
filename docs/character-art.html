@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.7.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · Wind on the deck">
+<meta name="VERSION" content="1.8.0">
+<meta name="VERSION_LABEL" content="December 21, 2026 · The family bunk">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -146,7 +146,18 @@ const hector={
      'Kirsty rests a hand on the rail and looks back at the hills. Beside her, a woman holding a pair of small shoes sings softly with her eyes closed.']
   ]
 };
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector);
+const hold={
+  id:'kirsty-hold', label:'Kirsty below deck', game:'The Milling Table',
+  slug:'milling-table', key:'kirsty', folder:'hector',
+  note:'This reconstruction shows one possible layout for the bunks.',
+  motion:{8:'The lantern sways as the ship rolls.'},
+  moments:[
+    [8,'The family bunk','Aboard the Hector, July 1773',
+     'Kirsty, Donald, their parents and the piper stand in a row between the bunks. A lantern hangs overhead.',
+     'Kirsty and Annie smile at each other across the gap between the bunks. Donald points up as Mother and Father lean in. A piper sits behind them with his pipes in his lap.']
+  ]
+};
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
