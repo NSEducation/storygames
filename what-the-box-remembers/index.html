@@ -6252,8 +6252,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'what-the-box-remembers-2026-12-20-inventory-1';
-const VERSION_LABEL = 'December 20, 2026 · Carry items between quests';
+const GAME_VERSION = 'what-the-box-remembers-2026-12-21-dialogue-1';
+const VERSION_LABEL = 'December 21, 2026 · Conversations and animal visitors';
 const KEY_COUNTED = 'box-remembers-counted-box-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -7130,6 +7130,16 @@ function prepareStoryPrint(wrap,where){
   bar.append(open);wrap.append(bar);
 }
 
+// The character’s aside belongs to this passage only. Preserve the original
+// description in both the picture and the keyboard-accessible enlarged view.
+const STORY_ASIDES = {
+  1: {"Birch certificate (BURCH sur-TIH-fih-kit)": "“I want to hear him read my name back to me.” — Sam"},
+  16: {"Timber to build with": "“Give me a hand with this end. We’ll try the fit together.” — Sam"},
+  205: {"Troopship": "“I could tell you what went aboard. I wish I knew when I could go.” — Isaac"},
+  218: {"Narrow-gauge railway (NAIR-oh gayj)": "“I remember every turn in that track. My shoulders do, too.” — Isaac"},
+  501: {"Fishing": "“I’m being patient, Grandpa. How long does it take?” — Ruth"},
+  505: {"Church hat": "“I can usually tell who’s here just by looking at the hats.” — Ruth"}
+};
 function gamePicture(svg, where) {
   const wrap = picture(withChick(withGlints(svg, where), where));
   const hit = (e) => {
@@ -7147,6 +7157,12 @@ function gamePicture(svg, where) {
   wrap.addEventListener('keydown', hit);
   // a mouse click or a tap must not move the keyboard focus onto a bird or an animal (it drew a box round it, and in one game moved the bird)
   wrap.addEventListener('mousedown', (e) => { if (e.target.closest && e.target.closest('.chick, .critter, [data-tip]')) e.preventDefault(); });
+  const thoughts=STORY_ASIDES[where];
+  if(thoughts)for(const node of wrap.querySelectorAll('[data-tip]')){
+    const label=node.getAttribute('data-tip');
+    const aside=thoughts[label.split('|')[0]];
+    if(aside)node.setAttribute('data-tip',label+(label.includes('|')?' ':'|')+aside);
+  }
   prepareStoryPrint(wrap,where);
   return wrap;
 }
@@ -7162,7 +7178,7 @@ function gamePicture(svg, where) {
     tip.hidden = false;
     const w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.max(8, Math.min(x - w / 2, window.innerWidth - w - 8)) + 'px';
-    tip.style.top = (y - h - 16 > 6 ? y - h - 16 : y + 22) + 'px';
+    tip.style.top = Math.max(6,Math.min(y-h-16>6?y-h-16:y+22,window.innerHeight-h-6))+'px';
   };
   const find = (e) => { const t = e.target; if (!t || !t.closest || t.closest('.chick, .glint')) return null; return t.closest('.art [data-tip]'); };
   let over = null;
@@ -7806,15 +7822,15 @@ const PERSPECTIVE_QUESTS = {
       "turns": [
         [
           "Which part of the offer caught your ear?",
-          "Five acres for each child. I can picture Moses and Phebe with land of their own. Then I hear someone call out about the last promise.",
+          "Five acres for each child. I picture Moses and Phebe on their own land. Then someone mentions the last promise.",
           "What would you ask Clarkson?",
           "What sort of soil is it? Five acres sounds fine on paper. I’d like to know what my children could grow there."
         ],
         [
-          "Where do you feel you belong?",
-          "My parents are buried in Virginia. My husband is buried in New York. My children have friends here in Birchtown. Which place would you pick?",
-          "What would you miss if you sailed?",
-          "My garden. My church. The people my children know. Even if the company keeps every promise, we’d be leaving all that behind."
+          "What makes it hard to leave?",
+          "My children have friends here. We’ve got a church and a garden. It took years to get this far.",
+          "Does Birchtown feel like home?",
+          "It does, some days. Then I think of my husband buried in New York and my parents in Virginia. I miss them."
         ]
       ],
       "compare": "What can Hannah learn from Clarkson’s printed offer, and what would she need to hear from someone living in Sierra Leone?"
@@ -7944,15 +7960,15 @@ const PERSPECTIVE_QUESTS = {
       "turns": [
         [
           "Why did you wear your good shirt?",
-          "My friends from the docks have signed up. I wanted to walk in there looking ready to serve. The posters say the King needs men.",
-          "What happened when you reached the desk?",
-          "The sergeant looked at me, put down his pen and turned me away because I’m Black. I load ships all day. I’m fit to serve."
+          "I wanted to look my best. The posters say the King needs men. My friends from the docks went in and signed up.",
+          "What happened when you went in?",
+          "He put down his pen. I load ships all day. I’m fit to serve. He turned me away because I’m Black."
         ],
         [
           "What did you want to tell the sergeant?",
           "My family was loyal to the King before this country had a name. I had the words ready. My face was burning.",
           "What did the people in line do?",
-          "Nobody said a word. I’d have liked even one of them to ask him why. I walked outside and my hands were shaking."
+          "I kept hoping someone would ask him why. Nobody said a word. When I got outside my hands were shaking."
         ]
       ],
       "compare": "How does the sergeant’s use of his power change what the recruiting posters mean to Isaac?"
@@ -8076,15 +8092,15 @@ const PERSPECTIVE_QUESTS = {
       "turns": [
         [
           "What do you picture when you hear “home”?",
-          "Grandpa and me on the rocks before breakfast, waiting for a fish to bite. And Miss Pearl slipping me an extra peppermint at the store.",
+          "Grandpa and me fishing before breakfast. Miss Pearl slipping me an extra peppermint at the store.",
           "What would you ask the man from the city?",
           "He says he’ll help us find a house. Will I still be able to walk down to the water with Grandpa in the morning?"
         ],
         [
           "Does everyone here want the same thing?",
-          "Some want to take the money. Some want to fight. I’m twelve, and I’ve got something to say too. There are so many grown-ups here.",
+          "No. Some people want to take the money. Some are ready to fight the plan. I keep waiting for someone to ask the kids.",
           "What do you wish they’d ask you?",
-          "Whether I want to move at all. I wish the man from the city had started with that question."
+          "‘Ruth, do you want to move?’ I’m twelve. I can answer that one myself."
         ]
       ],
       "compare": "What might Ruth ask the city to count as progress, and how does that compare with the city’s offer?"
@@ -8517,6 +8533,19 @@ const FIELD_TASKS = {
   "hallWalk525":{"goal":"Who has made room for Ruth at church and at home?","targets":[{"name":"Extra chair","verb":"Inspect","at":[-135,35,-60],"hint":"Follow the path to the left and look for extra chair.","action":"Sit beside a neighbour","result":"An older woman takes Ruth’s hand and welcomes her to North Preston. Even here, people know the name of the community she came from.","view":[-135,32,-60,150,0.12,0.34,412]},{"name":"Family belongings","verb":"Inspect","at":[0,35,-38],"hint":"Walk up the middle of the scene and look for family belongings.","action":"Think about unpacking","result":"Mama’s cousins have opened their house to the family. Ruth can unpack here while her family works out how to build a house of their own.","view":[0,32,-38,150,-0.0,0.34,412]},{"name":"Church book","verb":"Inspect","at":[135,35,0],"hint":"Follow the path to the right and look for church book.","action":"Listen for familiar voices","result":"A book can hold the words to a hymn. At Seaview, Ruth knew which voices she’d hear around her. Here she’s just getting to know them.","view":[135,32,0,150,-0.12,0.34,412]}],"pair":[0,1],"tool":"Thank-you note","use":"Thank a neighbour and a cousin","finish":"Think of a welcome you could offer someone new. What could you do today, and what could you keep doing each week?"}
 };
 // Optional, imagined dialogue. No answers are saved as evidence.
+// Optional exchanges with animals already in this scene. Never saved as evidence.
+const WALK_ASIDES = {
+  "halifaxCargoDock": {"kind": "Cat", "name": "The dock cat", "hello": "Hello, Isaac. That patch of sun was mine a moment ago.", "turns": [["Would you like me to move?", "Half a step, if you please.", "Better?", "Much. I’ve got all four paws in it now."], ["Which crate should I take next?", "Any one you like, except the one I’m sitting on.", "What’s in that one?", "I’ve been trying to find out. Something in there scratches back."]]},
+  "meetinghouseWalk16": {"kind": "Dog", "name": "The dog by the logs", "hello": "I brought you a stick, Sam.", "turns": [["What shall we build with that?", "Something with a very low doorway.", "How low?", "Just high enough for my ears."], ["Can you carry some moss?", "I tried. It tickles my nose.", "Did you sneeze?", "You’ll find the moss a bit farther along the wall."]]},
+  "meetinghouseWalk18": {"kind": "Dog", "name": "The dog in the garden", "hello": "I can help you dig, Sam.", "turns": [["Can you dig between those rocks?", "Show me where you’d like the hole.", "Just here. How deep?", "You tell me when to stop. I can’t hear much once my ears are in."], ["Will you sit with me while I rest?", "Yes. I’ll keep an eye on the ground.", "What for?", "You’ve had your head down all morning. Have a look at the sky. It’s my turn."]]},
+  "meetinghouseWalk33": {"kind": "Dog", "name": "The dog on the path", "hello": "I’ll come along, Sam.", "turns": [["Do you know everyone on this path?", "I know their steps. I know yours best.", "Even when you can’t see me?", "Especially then. You slow down when you get close so you won’t wake me."], ["Would you mind if we walked quietly?", "I’d like that.", "Will you tell me when we get there?", "You’ll feel my nose on your hand."]]},
+  "basinFishingRocks": {"kind": "Gull", "name": "The gull by the rocks", "hello": "Morning, Ruth. I’ve saved you a rock.", "turns": [["How do you know where the fish are?", "I watch the little ripples. Then I watch your grandfather.", "What does he do?", "He stops talking in the middle of a perfectly good sentence."], ["Are you here for breakfast?", "I’ve had breakfast.", "Then why are you still here?", "I have high hopes for lunch."]]},
+  "hallWalk519": {"kind": "Gull", "name": "The gull over the Basin", "hello": "I heard the cheering, Ruth.", "turns": [["Were you watching when I caught the first one?", "I nearly clapped.", "Why didn’t you?", "I remembered I was flying."], ["How many did you count?", "I lost count when you started laughing.", "You were watching me?", "I’ve seen plenty of fish. That grin was worth a second look."]]}
+};
+const WALK_THOUGHTS = {
+  "meetinghouseWalk16": [0, "The wall needs this moss more than my sleeves do."],
+  "basinFishingRocks": [2, "I feel a tug. Please, let it be a fish this time."]
+};
 const WALK_PEOPLE = {
   "frauncesRegister": {
     "main": [
@@ -8526,7 +8555,7 @@ const WALK_PEOPLE = {
         "stop": [-88, -65],
         "turns": [
           ["Hannah, can I have my hand back?", "Oh, Sam. Have I been squeezing that hard? Give me your other hand. You’ll need this one for your paper.", "Are you frightened too?", "I was all right till I saw those American officers. Now I want to hear our names read back to us."],
-          ["Would you wait till fall?", "Some days I think a few more weeks here would do us good. Then I hear what the Americans want.", "What would you miss if we left next week?", "The people we know in this line. I keep turning round to see who’s still here."]
+          ["Would you wait till fall?", "I’d like to hear Phebe go a whole night without coughing before we put her on a ship.", "And if we stay?", "I heard those officers, Sam. I’m afraid of what they’ll do to us if we wait."]
         ]
       },
       {
@@ -8534,7 +8563,7 @@ const WALK_PEOPLE = {
         "at": [-5, 55, -86],
         "stop": [-7, -9],
         "turns": [
-          ["Will you read back what you wrote?", "Samuel Ward. Have I got the spelling right?", "Is that a D at the end?", "Yes. See the tall stroke there, just before the ink blot? That’s the D."],
+          ["Could you read my name back to me?", "Samuel Ward.", "Will you show me where it is?", "Here, just above my finger. Samuel, then a little space, then Ward."],
           ["Why do you need to see my paper?", "The officers are checking who may leave. I need to see the name on your certificate.", "Can I keep it?", "Yes. Fold it up again. My book stays here on the table. That paper goes with you."]
         ]
       }
@@ -8553,7 +8582,7 @@ const WALK_PEOPLE = {
         "hatc": "#f4efe4"
       },
       "turns": [
-        ["Could I get my sister some water?", "Of course. Take the little jug. Mind that paper in your shirt when you pour.", "How do I keep it from dripping?", "Give the jug a little twist at the end. Here, try it over a bowl."],
+        ["Could I get some water for my niece?", "Of course. Take the little jug. Mind that paper in your shirt when you pour.", "How do I keep the jug from dripping?", "Give the jug a little twist at the end. Here, try it over a bowl."],
         ["How do you get through that crowd?", "I call out ‘Hot supper!’ That generally opens a path.", "Even if you’re carrying empty bowls?", "Especially then. I need them back in the kitchen before anybody gets fed."]
       ],
       "at": [-36, 53, -37],
@@ -8568,7 +8597,7 @@ const WALK_PEOPLE = {
         "stop": [62, -71],
         "turns": [
           ["Sam, why are you looking at the walls?", "I’m counting the logs, Hannah. I wonder how long it would take us to put up a meetinghouse all over again.", "What would you need first?", "Someone who knows the trees there. I’d want to know which wood holds up in the rain."],
-          ["Do you believe we’d get the land?", "I believed it the first time. Remember how many winters we spent waiting?", "What would you ask the company now?", "Show me where my land would be. And tell me who I can go to if someone else claims it."]
+          ["Do you believe we’d get the land?", "I believed it the first time. Remember how many winters we spent waiting?", "What would you ask the company this time?", "I’d ask to see exactly where our land would be. And who could we go to if someone else claimed it?"]
         ]
       },
       {
@@ -8576,7 +8605,7 @@ const WALK_PEOPLE = {
         "at": [101, 53, -101],
         "stop": [108, -70],
         "turns": [
-          ["Mercy, did you catch all those numbers?", "Ten acres for a wife, five for each child. I’m still waiting to hear what they’d give a widow.", "You’re thinking of me?", "Of course I am, Hannah. If you like, we can ask together."],
+          ["Mercy, did you catch all those numbers?", "At least twenty acres for a man they approve. Ten for a wife, five for each child. Did you hear a word about widows?", "No. Will you come and ask with me?", "Of course, Hannah. Take my hand. We’ll get closer so we can hear the answer."],
           ["What would you pack first?", "My needles, my shears and enough thread to mend every shirt on board.", "No room for your checkers?", "I could play with buttons. You’d have to promise to give them back when I win."]
         ]
       }
@@ -8594,7 +8623,7 @@ const WALK_PEOPLE = {
         "legs": "#d9d2c0"
       },
       "turns": [
-        ["What are you writing down?", "Questions. People near the door can hardly hear a word over all that shouting.", "Will you add one for me?", "Go on. I’ll read it back to you before I take it in."],
+        ["What are you writing down?", "Questions. People near the door can hardly hear a word over all that shouting.", "Could you add a question about the soil?", "Go on. Tell me just how you want to put it and I’ll read it back to you."],
         ["What did you put at the top?", "Who’s living on that land already? I’d like to hear what they have to say about the company’s offer.", "Could Clarkson tell us?", "He could tell us who he’s spoken to. I’d like to know that much."]
       ],
       "at": [36, 56, -37],
@@ -8608,7 +8637,7 @@ const WALK_PEOPLE = {
         "at": [-128, 47, -18],
         "stop": [-70, -17],
         "turns": [
-          ["Could you hear him from your seat?", "Every word. I heard him turn you away for being Black. I sat here with my mouth shut.", "Why didn’t you say something?", "I was afraid he’d turn me away too. I let you stand there alone."],
+          ["Could you hear him back there?", "Every word. I heard him turn you away for being Black.", "Why didn’t you say something?", "I was afraid he’d turn me away too. I let you stand there alone."],
           ["What could you have asked him?", "I could have pointed to that poster and asked him who he thinks it means by ‘men’.", "Would anyone have joined you?", "I don’t know. I kept looking down the line, hoping someone else would start."]
         ]
       },
@@ -8617,7 +8646,7 @@ const WALK_PEOPLE = {
         "at": [67, 50, -24],
         "stop": [65, 46],
         "turns": [
-          ["Did you even ask what work I do?", "No. I put my pen down as soon as I saw you.", "So how do you know if I’m fit?", "I don’t. I didn’t test you."],
+          ["Did you ask me a single question?", "No. I’d already made up my mind.", "So how do you know if I’m fit to serve?", "I don’t. I didn’t test you."],
           ["Did you put my name on your list?", "No. I’m writing down the men I accept.", "Where does it show you turned me away?", "It doesn’t. There’s no entry here for you."]
         ]
       }
@@ -8637,7 +8666,7 @@ const WALK_PEOPLE = {
       },
       "turns": [
         ["Will you walk out with me?", "Sure, Isaac. We can take the long way past the ball field.", "Can we just walk for a bit?", "As far as you like. I’ll let you do the talking when you’re ready."],
-        ["Could you hold the pen for me?", "I can write for you. Tell me what you want on the page.", "What if I want to keep it to myself?", "Then I’ll hand you the paper when we’re done. You decide who sees it."]
+        ["What’ll you tell the boys on the team?", "I was going to ask you that, Isaac. Do you want them to know what happened?", "Could you leave it to me?", "I will. If you want me there when you tell them, I’ll come."]
       ],
       "at": [-36, 56, -37],
       "stop": [-36, 0]
@@ -8650,7 +8679,7 @@ const WALK_PEOPLE = {
         "at": [-186, 57, -39],
         "stop": [-161, 26],
         "turns": [
-          ["You said they’ll need everybody. Even me?", "Isaac, I’d have a ship half full of cargo at sailing time if I lost you.", "Do you think the army will take me?", "I wish I knew. I can put you on a loading crew. I’ve got no say at that recruiting desk."],
+          ["Do you think I could do the work over there?", "Isaac, I know what a ship looks like when you’re missing from my crew. Half loaded, with the tide going out.", "Do you think the army will take me?", "I wish I knew. I can put you on a loading crew. I’ve got no say at that recruiting desk."],
           ["How much more can we load tonight?", "We’ve still got food to get aboard. Look how low she’s sitting in the water already.", "How do you know when to stop?", "I take my orders from the ship. When they give the word, we put down the last crate."]
         ]
       },
@@ -8660,7 +8689,7 @@ const WALK_PEOPLE = {
         "stop": [47, -35],
         "turns": [
           ["Can you see who’s waving back?", "I think that’s my big brother. See the one waving with both arms?", "How will he know which one is you?", "Watch. Two quick waves and a big slow one. That’s ours."],
-          ["Your arm must hurt. Want a rest?", "I tried switching arms. What if he looks down the minute I stop?", "Shall I wave with you?", "Yes! You can reach higher. He’ll see us for sure."]
+          ["Your arm must hurt. Want a rest?", "I tried switching arms. What if he looks down the minute I stop?", "Want me to wave while you rest?", "Yes! Both arms, like this. You’re so tall he might see you from England."]
         ]
       }
     ],
@@ -8679,7 +8708,7 @@ const WALK_PEOPLE = {
       },
       "turns": [
         ["Who left this rope in such a tangle?", "I did. The ship pulled away and I was looking up at the deck. Give me a hand?", "Which end should I take?", "The one by the barrel. Walk it back a little and I’ll work the knot loose."],
-        ["Do you know anyone on that ship?", "One of the fellows who used to work this shift. He could make a whole crew laugh at three in the morning.", "Did you spot him?", "No luck. I’ll have to send him a letter and ask who’s telling his jokes now."]
+        ["Do you know anyone on that ship?", "One of the fellows who used to work this shift. He could make a whole crew laugh at three in the morning.", "Can you tell me one of his jokes?", "I could. I’ve tried. Nobody laughs, Isaac. I think you have to be him."]
       ],
       "at": [36, 58, -37],
       "stop": [36, 0]
@@ -8693,7 +8722,7 @@ const WALK_PEOPLE = {
         "stop": [-15, -8],
         "turns": [
           ["Grandpa, was that a bite?", "Could be. Rest a finger on the line, Ruth. Feel those little taps?", "When do I pull?", "Wait for a good steady tug. Then lift your hand. Easy now, I like my hat where it is."],
-          ["How do you wave without looking up?", "I know where that engine will be by the sound. Close your eyes a minute.", "What am I listening for?", "Hear that clatter getting louder? Now wave. I’ll tell you if you waved at the caboose."]
+          ["How do you wave without looking up?", "I can hear where the engine is. Close your eyes a minute, Ruth.", "Is it time to wave yet?", "A little late for the engineer. But you’ve made a friend in the caboose."]
         ]
       }
     ],
@@ -8715,7 +8744,7 @@ const WALK_PEOPLE = {
       },
       "turns": [
         ["Bev, what does that driftwood look like?", "A pair of antlers. Hold it over your head, Ruth.", "How do I look?", "Like the only moose in Africville who knows how to fish."],
-        ["Race you to the beach?", "Over that seaweed? You’ll slide all the way there on the seat of your pants.", "Where should we start, then?", "At the dry patch past the rocks. And this time wait till I say three!"]
+        ["Race you to the beach?", "Over that seaweed? You’ll slide all the way there on the seat of your pants.", "Where should we start, then?", "Up past the rocks where it’s dry. And Ruth, when I say three, I’d like to see you standing beside me for once."]
       ],
       "at": [-36, 44, -37],
       "stop": [-36, 0]
@@ -8729,7 +8758,7 @@ const WALK_PEOPLE = {
         "stop": [-60, -44],
         "turns": [
           ["Will Bev and I still be neighbours?", "We’ll help your families look for homes. I can’t tell you which streets you’ll live on.", "Can you promise we’ll be close enough to walk?", "I’m sorry. I can’t promise that."],
-          ["What do you mean by progress?", "The city wants space for roads and factories. That’s what I’m here to explain.", "What about the road we asked for?", "A paved road here in Africville? That’s outside the plan I’ve brought tonight."]
+          ["What do you mean by progress?", "The city wants room for roads and factories. That’s what the plan is for.", "Will the city pave our road here in Africville?", "No, that isn’t in the plan I’ve brought tonight."]
         ]
       },
       {
@@ -8737,7 +8766,7 @@ const WALK_PEOPLE = {
         "at": [-104, 44, 9],
         "stop": [-61, 15],
         "turns": [
-          ["Why would anyone take the money?", "Ruth, I’d love to turn a tap in my own kitchen and have water come out. I think about it every morning.", "Do you want to move?", "I want that tap in the kitchen I’ve already got."],
+          ["What would you like the city to offer?", "Ruth, I’d love to turn a tap in my own kitchen and have water come out. I think about it every morning.", "Do you want to move?", "I want that tap in the kitchen I’ve already got."],
           ["Have you been to a meeting like this before?", "Right here, two years ago. We took a vote. Almost everybody wanted to stay.", "What did you ask for?", "Water and sewers. I’d like the man up front to tell us what happened to that vote."]
         ]
       }
@@ -8757,39 +8786,39 @@ const WALK_PEOPLE = {
       },
       "turns": [
         ["Do you ever get scared in front of people?", "Every time I stand up to lead the choir. I find one friendly face and look straight at it.", "Could I look at you if I speak?", "Of course. I’ll be the one smiling at you over everybody’s hats."],
-        ["Could I write something down instead?", "There’s paper right here. Sometimes I have to see the words before I know if they sound like me.", "Would you read it out loud?", "Just to you first. Then you can tell me if you want anybody else to hear it."]
+        ["What if I forget what I want to say?", "Here’s a pencil. Jot down the first few words while you’re thinking of them.", "What if I’d rather give someone the paper?", "You can hand it to me. I’ll read it out if you ask me to. Otherwise it stays between us."]
       ],
       "at": [36, 53, -37],
       "stop": [36, 0]
     }
   },
-  "meetinghouseWalk6":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["Why leave a hole in the roof?","Come sit by the fire for a minute, Sam. See where the smoke goes?","Does all of it get out?","My eyes still sting. I’ll be glad of that chimney you want to build."],["What do you see through the smoke?","On a clear night I can see the stars. I can hear both my children breathing beside me.","What do you think about then?","That we’re together. Nobody here can sell Moses or Phebe away from me."]],"at":[68,51,20],"stop":[68,57]}],"side":{"name":"Moses","model":{"h":26,"kind":"knee","skin":"#6B4226","hair":"#1E1612","top":"#C2A15C","shirt":"#F1E6D3","bot":"#654A3B","legs":"#D9D2C0","hat":"felt","hatc":"#4F382C"},"turns":[["Which sticks are you taking inside?","The short ones. I can tuck them under my arm and still see where I’m going.","Can I take a few?","You take that long one, Uncle Sam. It keeps knocking my hat off."],["Where will you put the wood?","On the dry side, near Mama. She can reach it without stepping over Phebe.","Is your sister asleep?","I think so. I’ll put the sticks down one at a time, just in case."]],"at":[36,37,-37],"stop":[36,0]}},
-  "meetinghouseWalk18":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["Which patch would you choose?","See where the snow melted first? Let’s try there. My shoes sink into the mud over by the door.","How long a row could we fit?","You start at that rock. I’ll walk towards you and stop when I run out of soil."],["Could we eat some of the seed potatoes?","We could. I’ve been thinking about it every time I lift the lid on the pot.","How many should we save?","Let’s see how much ground we’ve got first. I’d hate to go hungry for potatoes we can’t plant."]],"at":[68,51,20],"stop":[68,57]}],"side":{"name":"Neighbour","model":{"h":39,"kind":"knee","skin":"#8D5B3A","hair":"#231A17","top":"#445941","shirt":"#EFE1CB","bot":"#5A4534","legs":"#BFB39F","hat":"felt","hatc":"#382B23"},"turns":[["Are you crossing to Shelburne?","As soon as I can get a ride. I’d like a day’s pay in my pocket before I come back.","Can you count on a fair wage?","No. I’m going to ask what they’ll pay me before I lift a tool."],["Who looks after your garden while you’re away?","My brother and I take turns. Whichever one gets home first pulls weeds.","What if you both get home late?","Then the weeds have a fine day. You should see them after a rain."]],"at":[36,55,-37],"stop":[36,0]}},
-  "meetinghouseWalk29":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["How did you decide what to trade?","First I counted what we’d need for supper. I could spare some beans if the cabbage stretched far enough.","What did Moses do?","Helped me count. It’s good to have him at my elbow, even when he counts the same handful twice."],["What did the farmer want in return for the food?","Seven years of my son’s work. He’s ten, Sam. He’d be seventeen by the time he could leave.","What made it possible to say no?","Knowing I could come to you. Then Mercy found sewing and the church shared food. It took all of us."]],"at":[68,51,3],"stop":[68,40]}],"side":{"name":"Mercy","model":{"h":36,"kind":"long","skin":"#8D5B3A","hair":"#1E1612","top":"#3F6E5A","bot":"#3F6E5A","apron":"#F2EDE2","hat":"kerchief","hatc":"#F4EFE4","collar":"#F4EFE4"},"turns":[["Where would you start on a torn sail?","I’d spread it out and look past the rip. Feel how thin the cloth can get around the edges?","Why look so far past it?","My stitches need something strong to hold on to. Otherwise the patch will pull right off."],["What would you do with a whole evening off?","Fetch the checkers. Have you been practising, Sam?","Would you let me win for once?","I’ll give you first move. That’s as generous as I get."]],"at":[36,51,-37],"stop":[36,0]}},
-  "officeWalk211":{"main":[{"name":"Fellow recruit","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What did you do before you joined?","I was a barber. I’m used to being on my feet, but my hands know the difference between scissors and a shovel.","What do you miss about the shop?","Knowing who was coming through the door just by the sound of his boots. I’m learning that here too."],["What are you writing home about?","The digging. My little brother asked me to draw my rifle.","What will you draw for him?","The shovel they gave me. And the whole row of us with the same tools. I want him to see that part."]],"at":[-68,54,3],"stop":[-68,40]}],"side":{"name":"Cook","model":{"h":37,"kind":"pants","skin":"#8D5B3A","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":null,"hatc":"#8A7B52","btn":1,"shoe":"#3E2E22","apron":"#E4D9BE"},"turns":[["How do you know how much to make?","Count the men first. Then try to remember how hungry you were last night after drill.","And if the count changes?","Tell me early. There’s only so far I can stretch a pot of soup."],["Do you hear the band from here?","I can pick out the drum over the rattle of every pan in here.","Can you keep time with it?","Pass me that spoon and stand back. I’ve got a fine set of lids."]],"at":[36,53,-37],"stop":[36,0]}},
-  "officeWalk217":{"main":[{"name":"Railway crew member","model":{"h":40,"kind":"pants","skin":"#5C3A26","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Why take a train into the woods?","Come and look at the size of one log. Now picture how many the mill needs by supper.","Which way does the load go?","Out to the mill. Then we need the empty cars back so the next logs can go."],["How do you check the gap between the rails?","We measure the gap. Guessing by eye might get you a nice straight line that no wheels will fit.","Even around a bend?","Especially there. I’d like the wheels to stay on when the cars are loaded."]],"at":[68,57,3],"stop":[68,40]}],"side":{"name":"Timber cutter","model":{"h":37,"kind":"pants","skin":"#6B4226","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Does this place remind you of home?","When I smell the spruce, yes. Then I look up. I can barely see the tops of these trees.","Is that snow under there?","Still a little in the shade. Hard to believe it’s May."],["Can you tell where a tree will land?","We look at the lean and the heavy branches first. We need room for everyone to get clear.","Where should I stand?","Stay back here with me. We’ll wait until the crew says it’s safe to go in."]],"at":[36,53,-37],"stop":[36,0]}},
-  "officeWalk230":{"main":[{"name":"Returning soldier","model":{"h":38,"kind":"pants","skin":"#8D5B3A","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What did you look for as we came in?","A face I knew. I kept thinking there would be more people once we got close enough to see.","Did you see anybody you knew?","I saw you. That counts for something on a cold morning like this."],["What will you tell people about our company?","I’ll start with the timber. Most people can picture a bridge. I wonder if they ever picture the men who cut the wood.","How will you remember everyone?","I’d like to get the names down while I still know who slept in which bunk."]],"at":[68,54,3],"stop":[68,40]}],"side":{"name":"Dockworker","model":{"h":39,"kind":"pants","skin":"#4A2E1F","hair":"#332820","top":"#6D5947","bot":"#44434E","hat":"cap","hatc":"#354456"},"turns":[["How much can you see from the wharf?","The first few rows of faces at the rail. Farther back I can only make out the caps.","How do you find one person?","I wait till the men start walking down. Sometimes I know a man by his walk."],["How is the north end now?","You’ll see new houses going up. You’ll see streets where the damage from the explosion is still there, too.","Can I still see Africville from the hill?","Yes. Look across towards the Basin. You can pick out the church from up there."]],"at":[36,55,-37],"stop":[36,0]}},
-  "hallWalk505":{"main":[{"name":"Choir member","model":{"h":35,"kind":"skirt","skin":"#5C3A26","hair":"#271B16","top":"#78557B","bot":"#78557B","legs":"#5C3A26","collar":"#FFF2DD","bun":1},"turns":[["How do you sing all the way down the hill?","I take a breath while the person beside me holds the note. Then I come back in and she gets her breath.","Can I try it with you?","Stand beside me, Ruth. I’ll give you a little nod when it’s your turn."],["Who are all those people on the hill?","Some have come from Halifax to watch the baptism. Some come out of respect. Some just stare.","Does it put you off your singing?","I watch the deacons lead the young woman into the water. That’s who I’m singing for."]],"at":[68,50,3],"stop":[68,40]}],"side":{"name":"Supper volunteer","model":{"h":37,"kind":"skirt","skin":"#8D5B3A","hair":"#25201D","top":"#A7553D","bot":"#A7553D","apron":"#F4EAD2","legs":"#8D5B3A","bun":1},"turns":[["Where do you want these plates?","At the far end, please. Leave a little room between them for elbows.","Can I save a place for Grandpa?","Of course. Find him a seat where he can hear the other men telling stories."],["What are the grown-ups talking about?","The city’s offers. I came out to refill a bowl and three different people asked me what I’d do.","What did you tell them?","That I’d like to sit down and hear what each family wants. Will you make a little room for me?"]],"at":[36,53,-37],"stop":[36,0]}},
-  "hallWalk513":{"main":[{"name":"Theresa","model":{"h":30,"kind":"skirt","skin":"#CBA37E","hair":"#221912","braid":1,"ribbon":"#C9584A","top":"#8A3A3A","collar":"#4F86B0","bot":"#3E4E6E","legs":"#ECE8DE","shoe":"#3A2A22"},"turns":[["What did you whisper to me?","Kwe’. It means hello. I figured somebody should say hello to you on your first day.","And how do I say thank you?","Wela’lin. You can say it quietly, like I did."],["What did you call the harbour?","Kjipuktuk. The great harbour.","Do you mean just the part by the city?","The whole harbour, Ruth. Think how long people knew that water before there was a city called Halifax."]],"at":[68,43,20],"stop":[68,57]}],"side":{"name":"Classmate","model":{"h":31,"kind":"pants","skin":"#EBC6A6","hair":"#6B4A2E","top":"#405D75","bot":"#4A4038","shirt":"#EEE7D6","shoe":"#33302A"},"turns":[["What did you hear in class?","I heard that boy talking about your home. I turned around with a few other kids.","Why did you look at me?","I thought you’d say something. Then I saw how many of us were looking at you. I’m sorry."],["Have you ever been to Africville?","No. I’ve seen the Basin from a bus window. What can you see from your house?","Would you like to hear about our mornings on the rocks?","Yes. Start with how early you have to get up. I can hardly get out of bed for school."]],"at":[36,44,-37],"stop":[36,0]}},
-  "hallWalk520":{"main":[{"name":"Grandpa Isaac","model":{"h":38,"kind":"pants","skin":"#5C3A26","hair":"#A7A7A2","top":"#C4472E","bot":"#4A5A6E","shoe":"#3A2A1E","old":1},"turns":[["Can I open the lid again?","Go ahead, Ruth. Put your hand right there on the edge. Hear that little click?","How did they make it fit so well?","Somebody took a lot of care with that piece of pine. Run your finger along the edge and feel how smooth it is."],["What do you remember about Truro?","Rows of bunks in a hall. We’d be tired from digging all day and still find the breath to argue about baseball.","What about the music?","You could hear the men playing in the evenings. Sometimes I look at that picture and I can almost hear them again."]],"at":[-68,54,3],"stop":[-68,40]}],"side":{"name":"Mama","model":{"h":36,"kind":"skirt","skin":"#8D5B3A","hair":"#1E1612","top":"#7B4FB0","bot":"#7B4FB0","legs":"#8D5B3A","belt":"#F4F1E8","shoe":"#332826"},"turns":[["Why did you ask the city man about buses?","I want to know how you’d get to school, Ruth. I’d like to know how early we’d have to get you up.","What else would you ask him?","How far we’d be from the people we see every day. I’d want to walk that distance myself."],["How should I put the photograph away?","Let’s keep the edges flat. I’ll hold the other things while you settle it back on the cloth.","Should I put the city papers in too?","Let’s leave those on the table for now. Your father and I still have a lot to talk over."]],"at":[36,51,-37],"stop":[36,0]}},
-  "meetinghouseWalk4":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["Which side of the harbour is Shelburne on?","Across the water on the east side. They sent us over here to the northwest arm.","Did the surveyor tell you where to build?","I saw him mark a few lines. I’d like to know where our own piece will be."],["What do we need first?","A dry place to sleep. Ask me again at supper and I might say food.","Can you help me look for a spot?","I’ll walk with you. Let’s see where the water settles when we step on that moss."]],"at":[-68,51,3],"stop":[-68,40]}],"side":{"name":"Another carpenter","model":{"h":38,"kind":"knee","skin":"#8D5B3A","hair":"#231A17","top":"#754333","shirt":"#EFE1CB","bot":"#5A4534","legs":"#BFB39F","hat":"felt","hatc":"#382B23"},"turns":[["Will you be working on this side?","I’ve been looking at those spruce trees and thinking what I could build.","Is there room to work?","Walk a few steps in there. I can hardly turn around with a tool in my hand."],["What about paid work across the water?","I’d like to know how much I could earn in a day.","Why just a day?","I’d like to be back here before too many evenings go by. The nights are getting cooler."]],"at":[36,54,-37],"stop":[36,0]}},
-  "meetinghouseWalk8":{"main":[{"name":"Ishmael York","model":{"h":39,"kind":"knee","skin":"#6B4226","hair":"#1E1612","top":"#465E63","vest":"#756040","shirt":"#E8DECA","bot":"#7A5A3C","legs":"#D9D2C0","hat":"felt","hatc":"#4B4335","apron":null,"collar":null},"turns":[["What do you watch when we land?","I watch the crew as well as the boat. Everyone’s tired after a day on the lines.","What can I do ashore?","Help me split and salt the catch. There’s work left after the boat stops moving."],["How did you learn to fish?","I knew the work before the war. I came from New York.","What do you want me to learn first?","Watch the water even when there’s a fine fish right in front of you."]],"at":[-68,55,3],"stop":[-68,40]}],"side":{"name":"Pierre Landry","model":{"h":41,"kind":"knee","skin":"#EFCDAE","hair":"#A29D97","top":"#665744","shirt":"#E9E0CC","bot":"#6B5A42","legs":"#E0D8C4","hat":null,"hatc":"#3A2E24"},"turns":[["What made you look twice at my paper?","I was thinking of the farm we lost. The British gave my father’s land to strangers.","How old were you then?","Seventeen. I remember the harvest at Grand-Pré."],["Where is your boat from?","Pubnico. You could hear us talking in French before you saw us, I expect.","What do I owe you for the herring?","Nothing, Sam. They’re for you to take home."]],"at":[36,58,-37],"stop":[36,0]}},
-  "meetinghouseWalk27":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["Did you want Moses to go?","No. I want him here with me. I keep counting what we have left for him and Phebe.","Have the provisions come?","They’ve run out. The garden won’t carry us through to spring."],["What would the agreement bind him to?","Seven years working on that farm.","Could he leave if things got better here?","No. Even if we had enough to eat next summer, he would still be there."]],"at":[-68,51,20],"stop":[-68,57]}],"side":{"name":"Mercy","model":{"h":36,"kind":"long","skin":"#8D5B3A","hair":"#1E1612","top":"#3F6E5A","bot":"#3F6E5A","apron":"#F2EDE2","hat":"kerchief","hatc":"#F4EFE4","collar":"#F4EFE4"},"turns":[["What would you ask the farmer?","How much food, and when would he bring it? A promise can sound very different once you ask for amounts.","Why ask about the date?","Hannah needs to know what she can put on the table this week."],["What work could we look for?","I can sew. You can build and mend things. We could ask who needs those jobs done.","Would that bring in enough?","I don’t know, Sam. Let’s count what it would take before we tell Hannah we can manage."]],"at":[36,51,-37],"stop":[36,0]}},
-  "officeWalk207":{"main":[{"name":"Lena Hale","model":{"h":36,"kind":"long","hair":"#1E1612","skin":"#6B4226","top":"#F0DEC7","bot":"#2D5655","collar":"#FFFBEC","bun":true},"turns":[["How much can we fit on one leaflet?","Start with the question, Isaac. Think of someone reading it on the way to work.","Which question?","Why is the army turning away Black men who want to serve?"],["Why go from door to door?","We keep hearing from people who can get to a meeting. I want to hear from the ones who can’t.","Where do we go first?","You take the petition and I’ll bring the leaflets. We have people to see in Africville and Preston."]],"at":[-68,51,20],"stop":[-68,57]}],"side":{"name":"A grandmother","model":{"h":36,"kind":"long","hair":"#908781","skin":"#6B4226","top":"#69546D","bot":"#483954","collar":"#FFFBEC","bun":true,"old":true},"turns":[["Would you like to hear what we’re asking?","I’ll read it here in the light first. I want to know just what I’d be putting my name to.","And what do you think?","I’d like that pen, please."],["Why sign when you aren’t joining up?","I’m thinking of young men I know. Why should an officer look at them and decide before they’ve said a word?","Can I tell them you signed?","You can tell them where they can find the petition too."]],"at":[36,51,-37],"stop":[36,0]}},
-  "officeWalk215":{"main":[{"name":"A man at the rail","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Can you make out anyone on shore?","There’s a whole row of people over there. I can’t pick out a single face.","Why keep waving?","Just in case one of them can see mine."],["Which way is the Basin?","Look north, where the harbour opens up. Who are you looking for?","A friend in Africville. Can you see that far?","I can see the shore. Come and stand here where I was. You know where to look."]],"at":[-68,54,3],"stop":[-68,40]}],"side":{"name":"A band member","model":{"h":40,"kind":"pants","skin":"#8D5B3A","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Could you hear the whole band on the march?","Some of the time. The drum came through loud and clear all the way down to the harbour.","What else could you hear?","Boots. Hundreds of pairs of boots coming down together."],["What will you remember about this morning?","The moment I turned to look back and saw how many men were behind us.","Did the line reach all the way up the street?","It seemed that way to me. You’d have to ask somebody who saw us from the side."]],"at":[36,57,-37],"stop":[36,0]}},
-  "officeWalk221":{"main":[{"name":"A soldier after the service","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":null,"hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What stayed with you from the sermon?","Joseph, far from home. I’ve been thinking about him since we got up to leave.","Do you think we all heard it the same way?","Ask two more men on the way back. I’d like to know that myself."],["Did you see the padre writing?","I did. I’ve seen him with that little book more days than I can count.","Do you know what he wrote today?","No. You’d have to ask him if he wanted to tell you."]],"at":[68,54,3],"stop":[68,40]}],"side":{"name":"Timber cutter","model":{"h":37,"kind":"pants","skin":"#6B4226","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What would you write down from this week?","How the trees sounded in the wind. I know what they sound like when we’re working. Today I could hear the wind.","Would you put in the date?","Yes. I’d want to remember it was a Sunday."],["What does a count of logs tell you?","How much wood we moved. We need to know that to keep the work going.","What else would you want someone to know?","Who I worked beside. I can remember some of those days by the jokes we told."]],"at":[36,53,-37],"stop":[36,0]}},
-  "hallWalk519":{"main":[{"name":"Grandpa Isaac","model":{"h":38,"kind":"pants","skin":"#5C3A26","hair":"#A7A7A2","top":"#C4472E","bot":"#4A5A6E","shoe":"#3A2A1E","old":1},"turns":[["How did you know when to let me reel in?","I was watching your line. You took your time, just like I asked.","Did anyone ever have to tell you to wait?","My grandmother in Birchtown could have told you a thing or two about that."],["Can you say what your grandmother used to say again?","That the sea feeds anyone who is patient.","Did you think of her when I pulled up the fish?","I did. Look at that silver shining in the sun. Four of them, Ruthie."]],"at":[-68,54,20],"stop":[-68,57]}],"side":{"name":"Bev","model":{"h":30,"kind":"skirt","skin":"#7a4e32","hair":"#1e1612","top":"#4fa3e0","bot":"#4fa3e0","legs":"#7a4e32","socks":"#ffffff","shoe":"#2a2622","puffs":1,"ribbon":"#f2c230","belt":"#ffffff"},"turns":[["Can you guess how many I caught?","From the look on your face? More than one.","Four! Want to see?","Of course. You’ll have to show me where you were sitting too."],["Have you heard Grandpa tell stories about Birchtown?","I’ve heard you tell me about him telling them. That’s almost as good.","Which one should I ask for next?","Ask what he was like at twelve. I want to hear whether he was as patient as he wants you to be."]],"at":[36,43,-37],"stop":[36,0]}},
-  "hallWalk508":{"main":[{"name":"Mama","model":{"h":36,"kind":"skirt","skin":"#8D5B3A","hair":"#1E1612","top":"#7B4FB0","bot":"#7B4FB0","legs":"#8D5B3A","belt":"#F4F1E8","shoe":"#332826"},"turns":[["What do you want to ask at church?","When did the Johnsons find out they had to be ready? We all saw how quickly that house came down.","Can I ask a question too?","You can think of one now and try it out with me before we go."],["What if I want to write down what happened?","Start with where you were standing. Then tell me what you could see from there.","What about what I heard from other people?","Keep that separate. Ask them first if they want you to write it down."]],"at":[-68,51,3],"stop":[-68,40]}],"side":{"name":"A neighbour","model":{"h":37,"kind":"skirt","skin":"#5C3A26","hair":"#271B16","top":"#3E6A68","bot":"#3E6A68","legs":"#5C3A26","collar":"#FFF2DD","bun":1},"turns":[["Can I ask you about the house?","I can tell you what I saw from my end of the road. The family would have to speak for themselves.","Could I take notes?","Let’s talk first. Then I’ll tell you which parts you can write down."],["Are you going to the meeting?","Yes. I want to hear what questions other families have.","What if everyone has a different question?","Then I hope we get a good long turn to listen to each other."]],"at":[36,53,-37],"stop":[36,0]}},
-  "hallWalk517":{"main":[{"name":"Mama","model":{"h":36,"kind":"skirt","skin":"#8D5B3A","hair":"#1E1612","top":"#7B4FB0","bot":"#7B4FB0","legs":"#8D5B3A","belt":"#F4F1E8","shoe":"#332826"},"turns":[["Why ask about buses?","Somebody can give me a street name in a minute. It takes longer to find out how you’ll get to school.","What else would you ask?","Where the stop is, when the bus runs and how long you’d be away from home each day."],["Did the man explain the price?","He told us what the city would pay.","What are you still thinking about?","How much of your day is spent with people who live close by. I’d like him to think about that too."]],"at":[68,51,3],"stop":[68,40]}],"side":{"name":"Papa","model":{"h":40,"kind":"pants","hair":"#1E1612","skin":"#58321E","top":"#55818A","bot":"#42484A","shoe":"#343438"},"turns":[["Why did you bring up the water pipes?","The city can make plans for this land. I want to know why those plans never brought water to our kitchen.","What do you want the man to see?","How many times a day one family needs water. Count from the minute you wake up."],["What should I put beside the offer on the table?","I’d put our questions right there where we can see them.","Which one goes first?","You’ve heard mine and your mother’s. What would you like to ask, Ruth?"]],"at":[36,57,-37],"stop":[36,0]}},
-  "meetinghouseWalk11":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["How much of your dress did you use?","Open your hand, Sam. About that much. I’d worn the elbows right through, but the skirt was still good.","Why put the good part inside?","Because that’s where you’ll see it every time you lift the lid."],["Did you hear that click?","The first time, yes. And the second. How many times do you mean to shut that box?","Just once more?","Here, let me do it this time."]],"at":[-68,51,3],"stop":[-68,40]}],"side":{"name":"Moses","model":{"h":26,"kind":"knee","skin":"#6B4226","hair":"#1E1612","top":"#C2A15C","shirt":"#F1E6D3","bot":"#654A3B","legs":"#D9D2C0","hat":"felt","hatc":"#4F382C"},"turns":[["Which piece would you bring me?","That straight one, Uncle Sam. I’d leave the one with all the little branches sticking out.","What’s wrong with branches?","You’d have to cut them all off before you could start on my box."],["What would you put in yours?","A smooth stone. And another one just the same size.","Why two?","One for me and one for Phebe. Otherwise she’ll want mine."]],"at":[36,37,-37],"stop":[36,0]}},
-  "meetinghouseWalk16":{"main":[{"name":"A neighbour learning the cuts","model":{"h":38,"kind":"knee","skin":"#8D5B3A","hair":"#231A17","top":"#754333","shirt":"#EFE1CB","bot":"#5A4534","legs":"#BFB39F","hat":"felt","hatc":"#382B23"},"turns":[["Will you try the next one?","I’ll try. You show me where the other log will lie and I’ll make the first cut.","What if it rocks?","I’ll take off a little more. I can’t stick a chip back on once I’ve cut too deep."],["Can you see the old meetinghouse?","From here I can almost hear us singing in it. Remember how close we stood last winter?","Were you by the door?","Halfway out of it. Save me a little room in this one."]],"at":[-68,54,3],"stop":[-68,40]}],"side":{"name":"A woman gathering moss","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#3D6850","bot":"#3D6850","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["How will you find the cracks?","I’ll stand inside while it’s still light out. You’ll see my fingers poke through.","What if I can’t see them?","Pass me a handful of moss anyway. Some cracks are smaller than fingers."],["Where did the children go?","Off with their arms full of wood chips. You’ve been keeping them busy.","Are they coming back?","As soon as they smell supper. So are you, I hope."]],"at":[36,51,-37],"stop":[36,0]}},
-  "meetinghouseWalk33":{"main":[{"name":"Another petitioner","model":{"h":38,"kind":"knee","skin":"#8D5B3A","hair":"#231A17","top":"#754333","shirt":"#EFE1CB","bot":"#5A4534","legs":"#BFB39F","hat":"felt","hatc":"#382B23"},"turns":[["Have you heard where Peters is going?","Word is he means to take our complaints across the ocean to London.","Will he come here first?","I’ve only heard news from the Valley. If you mean to speak to him yourself, it’s a long walk."],["What do you want them to know?","How long we waited. I can name children who learnt to walk while we waited for land.","Shall I tell them about my four years?","Yes, and what you found when you got there. Tell both parts."]],"at":[68,54,20],"stop":[68,57]}],"side":{"name":"Mercy","model":{"h":36,"kind":"long","skin":"#8D5B3A","hair":"#1E1612","top":"#3F6E5A","bot":"#3F6E5A","apron":"#F2EDE2","hat":"kerchief","hatc":"#F4EFE4","collar":"#F4EFE4"},"turns":[["Why come down to the water?","A fisherman can bring a torn shirt to me. A sail is another matter. Sometimes it’s easier to go to the boat.","What about my tools?","Try carrying them out to our land and back. You’ll feel every mile."],["What would you say about our land?","I’d ask the man who measured it to come eat what we can grow on it.","How long should he stay?","Long enough to see what’s left in the pot by winter."]],"at":[36,51,-37],"stop":[36,0]}},
-  "officeWalk213":{"main":[{"name":"A soldier writing home","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["How shall I start?","Dear Mama. She’ll know it’s me. The others all call her Ma.","Should I change it to Mother?","No, she’d think I was in trouble. Mama is fine."],["What about the food?","Say there’s plenty. When I left, she worried they’d send me to bed hungry.","Should I put in what we ate?","Leave that out. She’ll write back with three better ways to cook it."]],"at":[68,54,20],"stop":[68,57]}],"side":{"name":"A soldier with news from home","model":{"h":37,"kind":"pants","skin":"#573625","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Whose turn is it next?","Mine, if you’ve got time. I owe my sister a letter. She wants to know if I heard about the cow.","What happened?","Got loose again. I’d like to know who had to chase her now I’m here."],["Shall we sit at the desk?","Can we wait until those fellows go through? There’s a bit about someone being sick.","Do you want me to read that part back?","Yes, quietly. I want to be sure it sounds the way I mean it."]],"at":[36,53,-37],"stop":[36,0]}},
-  "officeWalk218":{"main":[{"name":"The French forester","model":{"h":38,"kind":"pants","skin":"#E2BB98","hair":"#DDDDCA","top":"#456752","bot":"#4E4740","hat":"cap","hatc":"#584A38","old":1},"turns":[["Why have you stopped here?","From this side the line looks crooked. Then I walk a few steps and see what you saw.","The boulder?","Yes, and the hill behind it. Tell me, where would you take the line next?"],["How far shall we walk?","Let’s go as far as the next turn. You watch the slope. I’ll watch where the water runs.","What if it crosses our path?","Then we’ll have another turn to talk about."]],"at":[68,54,3],"stop":[68,40]}],"side":{"name":"A railway worker","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What comes first?","The ties. Those are the short pieces of wood that go across the path. The rails rest on them.","And after the rails?","Spikes to hold them down. Then we start all over again."],["Would you mind a longer walk?","Ask me now and I’ll say yes. Ask me after I’ve had to lift a stretch of track out of the mud and lay it twice.","Shall we check beyond the birch?","I’ll come with you. Leave the ties here for now."]],"at":[36,54,-37],"stop":[36,0]}},
-  "officeWalk228":{"main":[{"name":"A woman from the village","model":{"h":37,"kind":"long","skin":"#D7AC8B","hair":"#583A26","top":"#704760","bot":"#4C3943","apron":"#DEDCCC","collar":"#FCF9F5"},"turns":[["Does everyone know?","Look down the road. The people at the very end are coming out now.","How did you hear?","The bell brought me to the door. Three people tried to tell me at once."],["Do you remember our band?","I heard them up the road last Christmas. I remember the snow, too.","Did you see what happened to the tuba?","I saw a man trying to play it and laugh at the same time."]],"at":[-68,53,20],"stop":[-68,57]}],"side":{"name":"A man from Isaac’s company","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Have you started packing?","In my head I’m halfway across the ocean. My things are still all over the hut.","What would you pack first?","My letters. I could read them all again on the ship."],["Can you hear the bell from here?","Clear as anything. Do you know how long I’ve been listening for a sound like that?","What does it make you think of?","A door opening at home. I keep imagining who’ll get there first."]],"at":[36,54,-37],"stop":[36,0]}},
-  "hallWalk504":{"main":[{"name":"Bev","model":{"h":30,"kind":"skirt","skin":"#7a4e32","hair":"#1e1612","top":"#4fa3e0","bot":"#4fa3e0","legs":"#7a4e32","socks":"#ffffff","shoe":"#2a2622","puffs":1,"ribbon":"#f2c230","belt":"#ffffff"},"turns":[["How long have you wanted to be a nurse?","Long enough to know what to do about those blue lips of yours.","What’s the treatment?","Ten minutes on a warm rock. Then tell me about that job you’re going to invent."],["Do you want to talk about the offer?","I don’t know what Dad’s going to do yet. Everybody keeps asking.","Want me to sit here with you?","Yes. Look, you can still see the last little ring where the stone went in."]],"at":[-68,43,20],"stop":[-68,57]}],"side":{"name":"Grandpa Isaac","model":{"h":38,"kind":"pants","skin":"#5C3A26","hair":"#A7A7A2","top":"#C4472E","bot":"#4A5A6E","shoe":"#3A2A1E","old":1},"turns":[["Can you see us from the fishing rocks?","I can hear you from the fishing rocks. Especially that first step into the water.","Is that me or Bev?","Both of you, Ruthie. You take turns."],["Did you have a place like this?","Back in Birchtown I knew just where to sit by the water.","Could you find it again?","I think my feet would take me there before I’d even thought about it."]],"at":[36,54,-37],"stop":[36,0]}},
-  "hallWalk507":{"main":[{"name":"An elder in the shade","model":{"h":38,"kind":"pants","skin":"#5C3A26","hair":"#A7A7A2","top":"#575365","bot":"#4A5A6E","shoe":"#3A2A1E","old":1,"shirt":"#ECE2D4","tie":"#835637","hat":"felt","hatc":"#584736"},"turns":[["What do you remember about the meeting?","I remember looking around this church and wondering how the vote would go. Then I found how many of us wanted to stay.","Did everybody agree?","Almost everybody. That little word matters, Ruth."],["Why talk about a bucket?","Because when I say running water, I want you to picture all the trips you wouldn’t have to make.","What would you do with the time?","This very thing. Sit here in the shade and talk to my neighbours."]],"at":[-68,54,20],"stop":[-68,57]}],"side":{"name":"An elder by the door","model":{"h":38,"kind":"pants","skin":"#825236","hair":"#A7A7A2","top":"#425F70","bot":"#4A5A6E","shoe":"#3A2A1E","old":1,"shirt":"#ECE2D4","tie":"#835637","hat":"felt","hatc":"#4C3829"},"turns":[["Did the professor see how close people are?","He did. That’s the part that sticks with me. He put it right in his report.","What did you expect him to say next?","That it was worth keeping us together here."],["Can I ask about the vote again?","Ask me. Then ask the man outside. We might remember different bits of that night.","What if I get it wrong?","Come back and tell us what you heard. We’ll have another talk."]],"at":[36,54,-37],"stop":[36,0]}},
-  "hallWalk525":{"main":[{"name":"A woman at church","model":{"h":36,"kind":"skirt","skin":"#8D5B3A","hair":"#C3C1BB","top":"#524573","bot":"#524573","legs":"#8D5B3A","belt":"#F4F1E8","shoe":"#332826","old":1},"turns":[["How long have Black families lived around Preston?","A long time. Black Loyalists settled in this area back in the 1780s.","Was that when everyone came?","Other families came during and after the War of 1812. You might hear people call them Black Refugees."],["Is this seat taken?","It is now. Come and sit by me.","What if I don’t know the tune?","Listen to the first verse. By the second one you might have to help me with the words."]],"at":[68,51,20],"stop":[68,57]}],"side":{"name":"Mama’s cousin","model":{"h":37,"kind":"skirt","skin":"#5C3A26","hair":"#271B16","top":"#246860","bot":"#2B545C","legs":"#5C3A26","collar":"#FFF2DD","bun":1},"turns":[["Where do you want me to sit?","Right here where I can hear you. Your mother tells me you used to fish with your grandfather.","Do you want the whole story?","Every fish. Start with the first one."],["Is it all right if I miss home?","Of course it is. You can be glad to see your cousins and still miss the Basin.","Can I tell you about Bev?","Please do. What did the two of you like to do together?"]],"at":[36,53,-37],"stop":[36,0]}}
+  "meetinghouseWalk6":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["How’s the smoke hole working?","Come sit by the fire for a minute, Sam. See how the smoke curls back in?","Shall I build us a chimney come spring?","Yes, please. My eyes sting, and I can barely see you across the fire."],["What do you see through the smoke?","On a clear night I can see the stars. I can hear both my children breathing beside me.","What do you think about then?","That we’re together. Nobody here can sell Moses or Phebe away from me."]],"at":[68,51,20],"stop":[68,57]}],"side":{"name":"Moses","model":{"h":26,"kind":"knee","skin":"#6B4226","hair":"#1E1612","top":"#C2A15C","shirt":"#F1E6D3","bot":"#654A3B","legs":"#D9D2C0","hat":"felt","hatc":"#4F382C"},"turns":[["Which sticks are you taking inside?","The short ones. I can tuck them under my arm and still see where I’m going.","Can I take a few?","You take that long one, Uncle Sam. It keeps knocking my hat off."],["Can you find a dry spot for the wood?","There’s a spot by Mama. She’ll be able to reach it without stepping over Phebe.","Is your sister asleep?","I think so. I’ll put the sticks down one at a time, just in case."]],"at":[36,37,-37],"stop":[36,0]}},
+  "meetinghouseWalk18":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["Which patch would you choose?","See where the snow melted first? Let’s try there. My shoes sink into the mud over by the door.","How long a row could we fit?","Let’s count our steps. You start at the rock and I’ll walk beside you till my heel hits another rock."],["Could we eat some of the seed potatoes?","We could. I’ve been thinking about it every time I lift the lid on the pot.","How many should we save?","Let’s see how much ground we’ve got first. I’d hate to go hungry for potatoes we can’t plant."]],"at":[68,51,20],"stop":[68,57]}],"side":{"name":"Neighbour","model":{"h":39,"kind":"knee","skin":"#8D5B3A","hair":"#231A17","top":"#445941","shirt":"#EFE1CB","bot":"#5A4534","legs":"#BFB39F","hat":"felt","hatc":"#382B23"},"turns":[["Are you crossing to Shelburne?","As soon as I can get a ride. I’d like a day’s pay in my pocket before I come back.","Will they pay you fairly?","I doubt it. I mean to find out what they’re offering before I lift a tool."],["Who looks after your garden while you’re away?","My brother and I take turns. Whichever one gets home first pulls weeds.","What if you both get home late?","Then the weeds have a fine day. You should see them after a rain."]],"at":[36,55,-37],"stop":[36,0]}},
+  "meetinghouseWalk29":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["How did you decide what to trade?","First I counted what we’d need for supper. I could spare some beans if the cabbage stretched far enough.","What did Moses do?","Helped me count. It’s good to have him at my elbow, even when he counts the same handful twice."],["What kept you up last night, Hannah?","I was counting how old Moses would’ve been when he came home from that farm. Seventeen, Sam.","Did we bring you enough to eat?","Some nights we were still hungry. Then someone from church would come by with a little to share."]],"at":[68,51,3],"stop":[68,40]}],"side":{"name":"Mercy","model":{"h":36,"kind":"long","skin":"#8D5B3A","hair":"#1E1612","top":"#3F6E5A","bot":"#3F6E5A","apron":"#F2EDE2","hat":"kerchief","hatc":"#F4EFE4","collar":"#F4EFE4"},"turns":[["Where would you start on a torn sail?","I’d spread it out. Here, run your thumb along the edge of the rip.","Why, it’s worn thin. Will a patch hold?","It will if I make it wide enough. My stitches need some good strong cloth to hold on to."],["What would you do with a whole evening off?","Fetch the checkers. Have you been practising, Sam?","Would you let me win for once?","I’ll give you first move. That’s as generous as I get."]],"at":[36,51,-37],"stop":[36,0]}},
+  "officeWalk211":{"main":[{"name":"Fellow recruit","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What did you do before you joined?","I was a barber. I’m used to being on my feet, but my hands know the difference between scissors and a shovel.","Could you tell who was coming into the shop?","I knew my regulars by the sound of their boots. I can already pick out half the men in the next row of bunks."],["What are you writing home about?","The digging. My little brother asked me to draw my rifle.","What will you draw for him?","The shovel they gave me. And the whole row of us with the same tools. I want him to see that part."]],"at":[-68,54,3],"stop":[-68,40]}],"side":{"name":"Cook","model":{"h":37,"kind":"pants","skin":"#8D5B3A","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":null,"hatc":"#8A7B52","btn":1,"shoe":"#3E2E22","apron":"#E4D9BE"},"turns":[["How much soup should we make?","Count the men, Ward. Now count the ones who’ve been digging all day.","That’s the whole lot of us. Count them twice?","Now you’re catching on. One bowl apiece, Ward. Two helpings."],["Do you hear the band from here?","I can pick out the drum over the rattle of every pan in here.","Can you keep time with it?","Pass me that spoon and stand back. I’ve got a fine set of lids."]],"at":[36,53,-37],"stop":[36,0]}},
+  "officeWalk217":{"main":[{"name":"Railway crew member","model":{"h":40,"kind":"pants","skin":"#5C3A26","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Why take a train into the woods?","Come and look at the size of one log. Now picture how many the mill needs by supper.","Which way does the load go?","Out to the mill. Then we need the empty cars back so the next logs can go."],["How do you know the rails are far enough apart?","We measure across from one rail to the other. The wheels have to fit all the way down to the mill.","Do you measure again at the bend?","Especially there. I’d like to ride all the way to the mill on those rails."]],"at":[68,57,3],"stop":[68,40]}],"side":{"name":"Timber cutter","model":{"h":37,"kind":"pants","skin":"#6B4226","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Does this place remind you of home?","Smell that spruce, Isaac. I could be home. Then I look up and I can barely see the tops of these trees.","Is that snow under there?","Still a little in the shade. Hard to believe it’s May."],["Can you tell where a tree will land?","We look at the lean and the heavy branches first. We need room for everyone to get clear.","Where should I stand?","Stay back here with me. We’ll wait until the crew says it’s safe to go in."]],"at":[36,53,-37],"stop":[36,0]}},
+  "officeWalk230":{"main":[{"name":"Returning soldier","model":{"h":38,"kind":"pants","skin":"#8D5B3A","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What did you look for as we came in?","A face I knew. I kept thinking there would be more people once we got close enough to see.","Did you see anybody you knew?","I saw you. That counts for something on a cold morning like this."],["What will you tell people about our company?","I’ll start with the timber. Most people can picture a bridge. I wonder if they ever picture us cutting the wood.","Shall we write down the names of the men we worked with?","Yes. Start with our row of bunks while I still remember who slept where."]],"at":[68,54,3],"stop":[68,40]}],"side":{"name":"Dockworker","model":{"h":39,"kind":"pants","skin":"#4A2E1F","hair":"#332820","top":"#6D5947","bot":"#44434E","hat":"cap","hatc":"#354456"},"turns":[["How did you pick me out among all those caps?","I waited till you started down the gangway. I know that walk, Isaac.","What gave me away?","You still walk as if you’ve got a ship to load before the tide turns."],["How is the north end now?","You’ll see new houses going up. You’ll see streets where the damage from the explosion is still there, too.","Can I still see Africville from the hill?","Yes. Look across towards the Basin. You can pick out the church from up there."]],"at":[36,55,-37],"stop":[36,0]}},
+  "hallWalk505":{"main":[{"name":"Choir member","model":{"h":35,"kind":"skirt","skin":"#5C3A26","hair":"#271B16","top":"#78557B","bot":"#78557B","legs":"#5C3A26","collar":"#FFF2DD","bun":1},"turns":[["How do you sing all the way down the hill?","I take a breath while the person beside me holds the note. Then I come back in and she gets her breath.","Can I try it with you?","Stand beside me, Ruth. I’ll give you a little nod when it’s your turn."],["Who are all those people on the hill?","People from Halifax. Some come out of respect for the baptism. Some just stare.","Does it bother you when they stare?","Sometimes. Then I look at the young woman going into the water. That’s who I’m singing for."]],"at":[68,50,3],"stop":[68,40]}],"side":{"name":"Supper volunteer","model":{"h":37,"kind":"skirt","skin":"#8D5B3A","hair":"#25201D","top":"#A7553D","bot":"#A7553D","apron":"#F4EAD2","legs":"#8D5B3A","bun":1},"turns":[["Where do you want these plates?","At the far end, please. Leave a little room between them for elbows.","Can I save a place for Grandpa?","Of course. Sit him close to the men telling stories. He’ll want to be handy in case they get one wrong."],["What are the grown-ups talking about?","The city’s offers. I came out to refill a bowl and three different people asked me what I’d do.","What did you tell them?","That I’d like to sit down and hear what each family wants. Will you make a little room for me?"]],"at":[36,53,-37],"stop":[36,0]}},
+  "hallWalk513":{"main":[{"name":"Theresa","model":{"h":30,"kind":"skirt","skin":"#CBA37E","hair":"#221912","braid":1,"ribbon":"#C9584A","top":"#8A3A3A","collar":"#4F86B0","bot":"#3E4E6E","legs":"#ECE8DE","shoe":"#3A2A22"},"turns":[["Can you say hello again, Theresa?","Kwe’. I figured somebody ought to say hello instead of turning around to stare.","And did I get ‘thank you’ right?","Wela’lin. That’s it, Ruth."],["What did you call the harbour?","Kjipuktuk. The great harbour.","Do you mean just the part by the city?","The whole harbour, Ruth. Think how long people knew that water before there was a city called Halifax."]],"at":[68,43,20],"stop":[68,57]}],"side":{"name":"Classmate","model":{"h":31,"kind":"pants","skin":"#EBC6A6","hair":"#6B4A2E","top":"#405D75","bot":"#4A4038","shirt":"#EEE7D6","shoe":"#33302A"},"turns":[["What did you hear in class?","I heard that boy talking about your home. I turned around with a few other kids.","Why did you look at me?","I thought you’d say something. Then I saw how many of us were looking at you. I’m sorry."],["Have you ever been to Africville?","No. I’ve seen the Basin from the bus. Do you go down to the water much?","Want to hear about fishing before breakfast?","Yes. Start with how you get up that early. I can hardly get out of bed for school."]],"at":[36,44,-37],"stop":[36,0]}},
+  "hallWalk520":{"main":[{"name":"Grandpa Isaac","model":{"h":38,"kind":"pants","skin":"#5C3A26","hair":"#A7A7A2","top":"#C4472E","bot":"#4A5A6E","shoe":"#3A2A1E","old":1},"turns":[["Can I open the lid again?","Go ahead, Ruth. Put your hand right there on the edge. Hear that little click?","Just once more?","Go on, Ruthie. I wonder how many times the fellow who made it sat there opening and shutting it, listening for that sound."],["What do you remember about Truro?","Rows of bunks in a hall. We’d be tired from digging all day and still find the breath to argue about baseball.","What about the music?","You could hear the men playing in the evenings. Sometimes I look at that picture and I can almost hear them again."]],"at":[-68,54,3],"stop":[-68,40]}],"side":{"name":"Mama","model":{"h":36,"kind":"skirt","skin":"#8D5B3A","hair":"#1E1612","top":"#7B4FB0","bot":"#7B4FB0","legs":"#8D5B3A","belt":"#F4F1E8","shoe":"#332826"},"turns":[["Mama, did you notice the blue cloth?","I did. It’s faded now. I wonder how bright that blue was when somebody first put it there.","Do you know who it belonged to?","I wish I did. Shall we ask Grandpa together? I’d like to hear that part of the story too."],["How should I put the photograph away?","Let’s keep the edges flat. I’ll hold the other things while you settle it back on the cloth.","Should I put the city papers in too?","Let’s leave those on the table for now. Your father and I still have a lot to talk over."]],"at":[36,51,-37],"stop":[36,0]}},
+  "meetinghouseWalk4":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["Did he say which plot was ours?","I saw the surveyor draw a few lines. Then he was off across the harbour again.","Where do we build till we know?","Let’s try the highest ground we can find. We can’t sleep under a promise, Sam."],["What do we need first?","A dry place to sleep. Ask me again at supper and I might say food.","Can you help me look for a spot?","I’ll walk with you. Let’s see where the water settles when we step on that moss."]],"at":[-68,51,3],"stop":[-68,40]}],"side":{"name":"Another carpenter","model":{"h":38,"kind":"knee","skin":"#8D5B3A","hair":"#231A17","top":"#754333","shirt":"#EFE1CB","bot":"#5A4534","legs":"#BFB39F","hat":"felt","hatc":"#382B23"},"turns":[["Will you be working on this side?","I’d like to. Look at all that spruce. I’ve already picked out a fine roof beam.","Which tree?","The one just behind you. If I could turn round with an axe in here, I’d show you."],["Will you look for work across the water?","I might. I wonder how much of the day I’d spend getting there and back.","Would you stay over there?","I’d rather be back here before dark. I’ve got a roof of my own to think about."]],"at":[36,54,-37],"stop":[36,0]}},
+  "meetinghouseWalk8":{"main":[{"name":"Ishmael York","model":{"h":39,"kind":"knee","skin":"#6B4226","hair":"#1E1612","top":"#465E63","vest":"#756040","shirt":"#E8DECA","bot":"#7A5A3C","legs":"#D9D2C0","hat":"felt","hatc":"#4B4335","apron":null,"collar":null},"turns":[["What do you watch when we land?","The crew. A man can haul in fish all day and then stumble getting out of the boat.","What do you need me to do now?","Let me see those hands, Sam. We still have to split and salt the catch. I’ll take the salt."],["How long have you been fishing?","Since before the war. I was in New York then.","What did I miss out there today?","You had both eyes on that big cod. Spare one for the next wave."]],"at":[-68,55,3],"stop":[-68,40]}],"side":{"name":"Pierre Landry","model":{"h":41,"kind":"knee","skin":"#EFCDAE","hair":"#A29D97","top":"#665744","shirt":"#E9E0CC","bot":"#6B5A42","legs":"#E0D8C4","hat":null,"hatc":"#3A2E24"},"turns":[["What made you look twice at my paper?","I was thinking of the farm we lost. The British gave my father’s land to strangers.","How old were you then?","Seventeen. I remember the harvest at Grand-Pré."],["Where is your boat from?","Pubnico, down the coast.","What do I owe you for the herring?","Nothing, Sam. Take them home to your family. Here, slip the string over your wrist."]],"at":[36,58,-37],"stop":[36,0]}},
+  "meetinghouseWalk27":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["Can we count up what’s left, Hannah?","Will you sit with me while I do it? I keep going over it, hoping I’ve missed something.","How far will the garden take you?","It’ll feed us a little longer. It won’t get Moses and Phebe through to spring."],["What would the agreement bind him to?","Seven years working on that farm.","Could he leave if things got better here?","No. Even if we had enough to eat next summer, he would still be there."]],"at":[-68,51,20],"stop":[-68,57]}],"side":{"name":"Mercy","model":{"h":36,"kind":"long","skin":"#8D5B3A","hair":"#1E1612","top":"#3F6E5A","bot":"#3F6E5A","apron":"#F2EDE2","hat":"kerchief","hatc":"#F4EFE4","collar":"#F4EFE4"},"turns":[["What would you ask the farmer?","How much food, exactly? And when would he bring it?","Would you have him put that in writing?","I would. He wants seven years of the boy’s work in writing. Hannah deserves an answer she can hold him to."],["What work could we look for?","We could ask down by the boats. I could patch a sail while you replaced a plank.","Would that bring in enough?","I don’t know, Sam. Let’s count what it would take before we tell Hannah we can manage."]],"at":[36,51,-37],"stop":[36,0]}},
+  "officeWalk207":{"main":[{"name":"Lena Hale","model":{"h":36,"kind":"long","hair":"#1E1612","skin":"#6B4226","top":"#F0DEC7","bot":"#2D5655","collar":"#FFFBEC","bun":true},"turns":[["What goes at the top of the leaflet?","The question, Isaac. Suppose I’m hurrying to work. I’ve got time for one line.","Why won’t the army take Black men who want to serve?","There. I’d stop to read the rest of that."],["Why go from door to door?","We keep hearing from people who can get to a meeting. I want to hear from the ones who can’t.","Where do we go first?","You take the petition and I’ll bring the leaflets. We have people to see in Africville and Preston."]],"at":[-68,51,20],"stop":[-68,57]}],"side":{"name":"A grandmother","model":{"h":36,"kind":"long","hair":"#908781","skin":"#6B4226","top":"#69546D","bot":"#483954","collar":"#FFFBEC","bun":true,"old":true},"turns":[["Would you like to hear what we’re asking?","I’ll read it here in the light first. I want to know just what I’d be putting my name to.","And what do you think?","I’d like that pen, please."],["Who are you thinking of as you sign?","The young men who’ve already been to that desk. Some of them barely got a word out before they were turned away.","What shall I tell them?","Tell them I’ve signed. And tell them where to find me if they need another pair of hands."]],"at":[36,51,-37],"stop":[36,0]}},
+  "officeWalk215":{"main":[{"name":"A man at the rail","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Can you make out anyone on shore?","There’s a whole row of people over there. I can’t pick out a single face.","Why keep waving?","Just in case one of them can see mine."],["Which way is the Basin?","Look north, where the harbour opens up. Who are you looking for?","Lena, over in Africville. Can you see that far?","I can just make out the shore. Here, take my place at the rail. You’ll know where to wave."]],"at":[-68,54,3],"stop":[-68,40]}],"side":{"name":"A band member","model":{"h":40,"kind":"pants","skin":"#8D5B3A","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Could you hear the whole band on the march?","Some of the time. The drum came through loud and clear all the way down to the harbour.","Was it hard to keep time in the street?","With hundreds of boots hitting the ground together? I could feel the beat right through my feet."],["What will you remember about this morning?","The moment I turned to look back and saw how many men were behind us.","I used to load ships like this. Ever wonder who carried all this aboard?","I do now, Isaac. I was wondering how you’d get a full barrel down here in one piece."]],"at":[36,57,-37],"stop":[36,0]}},
+  "officeWalk221":{"main":[{"name":"A soldier after the service","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":null,"hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What stayed with you from the sermon?","Joseph being sold into slavery. I kept thinking of him so far from home.","Were you thinking about your family too?","My brother, mostly. I’d give a good deal to hear him ask for a bite of my supper."],["Did you see the padre writing?","I did. I’ve seen him with that little book more days than I can count.","Do you know what he wrote today?","No. You’d have to ask him if he wanted to tell you."]],"at":[68,54,3],"stop":[68,40]}],"side":{"name":"Timber cutter","model":{"h":37,"kind":"pants","skin":"#6B4226","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What would you write down from this week?","The sound of the wind in the treetops. All week I could barely hear it over the saws.","How would you start?","Sunday. Quiet enough to hear the trees."],["What does a count of logs tell you?","How much wood we moved. We need to know that to keep the work going.","What else would you want someone to know?","Who I worked beside. I can remember some of those days by the jokes we told."]],"at":[36,53,-37],"stop":[36,0]}},
+  "hallWalk519":{"main":[{"name":"Grandpa Isaac","model":{"h":38,"kind":"pants","skin":"#5C3A26","hair":"#A7A7A2","top":"#C4472E","bot":"#4A5A6E","shoe":"#3A2A1E","old":1},"turns":[["How could you tell it was time to reel in?","I saw your line pull tight. Then that fish gave a tug that shook the whole rock.","Grandpa, did it really?","Well, something on my end was shaking. Might’ve been me cheering."],["What did your grandmother say about the sea?","That the sea feeds anyone who’s patient.","Were you patient when you were my age?","Let’s just say she had to tell me a good many times."]],"at":[-68,54,20],"stop":[-68,57]}],"side":{"name":"Bev","model":{"h":30,"kind":"skirt","skin":"#7a4e32","hair":"#1e1612","top":"#4fa3e0","bot":"#4fa3e0","legs":"#7a4e32","socks":"#ffffff","shoe":"#2a2622","puffs":1,"ribbon":"#f2c230","belt":"#ffffff"},"turns":[["Can you guess how many I caught?","From the look on your face? More than one.","Four! Want to see?","Of course. You’ll have to show me where you were sitting too."],["Has Grandpa ever told you about Birchtown?","I usually get the stories from you on the way to the beach.","What should I ask him next?","Ask him how big his first fish was. Tomorrow we’ll ask him again and see how much it’s grown."]],"at":[36,43,-37],"stop":[36,0]}},
+  "hallWalk508":{"main":[{"name":"Mama","model":{"h":36,"kind":"skirt","skin":"#8D5B3A","hair":"#1E1612","top":"#7B4FB0","bot":"#7B4FB0","legs":"#8D5B3A","belt":"#F4F1E8","shoe":"#332826"},"turns":[["What do you want to ask at church?","Who decided when the house would come down? How much time did the Johnsons have to get ready?","Can I ask something too?","Of course. Try it out on me first if you like. If you stay home, I can ask for you."],["What if I want to write down what happened?","Start with where you were standing. Then tell me what you could see from there.","What about what I heard from other people?","Keep that separate. Ask them first if they want you to write it down."]],"at":[-68,51,3],"stop":[-68,40]}],"side":{"name":"A neighbour","model":{"h":37,"kind":"skirt","skin":"#5C3A26","hair":"#271B16","top":"#3E6A68","bot":"#3E6A68","legs":"#5C3A26","collar":"#FFF2DD","bun":1},"turns":[["Can I ask you about the house?","I can tell you what I saw from my end of the road. The family would have to speak for themselves.","Could I take notes?","Let’s talk first. Then I’ll tell you which parts you can write down."],["Are you going to the meeting?","Yes. I want to hear what questions other families have.","Will you tell me what they say if I don’t go?","Come sit on my step tomorrow. I’ll tell you what I asked and whether I got an answer."]],"at":[36,53,-37],"stop":[36,0]}},
+  "hallWalk517":{"main":[{"name":"Mama","model":{"h":36,"kind":"skirt","skin":"#8D5B3A","hair":"#1E1612","top":"#7B4FB0","bot":"#7B4FB0","legs":"#8D5B3A","belt":"#F4F1E8","shoe":"#332826"},"turns":[["Why ask about buses?","Somebody can give me a street name in a minute. It takes longer to find out how you’ll get to school.","What else would you ask?","Where the stop is, when the bus runs and how long you’d be away from home each day."],["Does this say how much we’d get?","Yes. There’s the amount, right under my finger.","What are you still trying to figure out?","Who you could run over and see after school. How long it would take you to get to Bev’s."]],"at":[68,51,3],"stop":[68,40]}],"side":{"name":"Papa","model":{"h":40,"kind":"pants","hair":"#1E1612","skin":"#58321E","top":"#55818A","bot":"#42484A","shoe":"#343438"},"turns":[["Why did you bring up the water pipes?","The city can make plans for this land. I want to know why those plans never brought water to our kitchen.","How many trips for water do we make in a day?","Let’s count. Washing up this morning, breakfast, dishes. We’re still a long way from supper, aren’t we?"],["What should I put beside the offer on the table?","I’d put our questions right there where we can see them.","Which one goes first?","You’ve heard mine and your mother’s. What would you like to ask, Ruth?"]],"at":[36,57,-37],"stop":[36,0]}},
+  "meetinghouseWalk11":{"main":[{"name":"Hannah","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#9C3B32","bot":"#9C3B32","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["How much cloth did it take to line the box?","Open your hand, Sam. About that much. I’d worn the elbows right through, but the skirt was still good.","Why use the good part where no one can see it?","Because that’s where you’ll see it every time you lift the lid."],["Did you hear that click?","The first time, yes. And the second. How many times do you mean to shut that box?","Just once more?","Here, let me do it this time."]],"at":[-68,51,3],"stop":[-68,40]}],"side":{"name":"Moses","model":{"h":26,"kind":"knee","skin":"#6B4226","hair":"#1E1612","top":"#C2A15C","shirt":"#F1E6D3","bot":"#654A3B","legs":"#D9D2C0","hat":"felt","hatc":"#4F382C"},"turns":[["Have you picked out a piece of wood, Moses?","That straight one, Uncle Sam. I’d leave the one with all the little branches sticking out.","What’s wrong with the other one?","You’d have to cut off all those branches before you could start on my box."],["What would you put in yours?","A smooth stone. And another one just the same size.","Why two?","One for me and one for Phebe. Otherwise she’ll want mine."]],"at":[36,37,-37],"stop":[36,0]}},
+  "meetinghouseWalk16":{"main":[{"name":"A neighbour learning the cuts","model":{"h":38,"kind":"knee","skin":"#8D5B3A","hair":"#231A17","top":"#754333","shirt":"#EFE1CB","bot":"#5A4534","legs":"#BFB39F","hat":"felt","hatc":"#382B23"},"turns":[["Want to try the next corner?","I’ll try. Show me where the top log will sit and I’ll make the first cut.","Shall we try the fit now?","Yes, before I cut any deeper. It’s a lot easier to take a chip off than put one back."],["Can you see the old meetinghouse?","From here I can almost hear us singing in it. Remember how close we stood last winter?","Were you by the door?","Halfway out of it. Save me a little room in this one."]],"at":[-68,54,3],"stop":[-68,40]}],"side":{"name":"A woman gathering moss","model":{"h":36,"kind":"long","skin":"#5C3A26","hair":"#1E1612","top":"#3D6850","bot":"#3D6850","apron":"#EDE6D4","hat":"kerchief","hatc":"#F4EFE4","collar":"#E9D8A6"},"turns":[["How will you find the cracks?","I’ll stand inside while it’s still light. If I see daylight between two logs, I’ll tuck moss in there.","How can I help from outside?","Go along the wall with a handful of moss. If you see my fingers poke through, pass me some."],["Where did the children go?","Off with their arms full of wood chips. You’ve been keeping them busy.","Are they coming back?","As soon as they smell supper. So are you, I hope."]],"at":[36,51,-37],"stop":[36,0]}},
+  "meetinghouseWalk33":{"main":[{"name":"Another petitioner","model":{"h":38,"kind":"knee","skin":"#8D5B3A","hair":"#231A17","top":"#754333","shirt":"#EFE1CB","bot":"#5A4534","legs":"#BFB39F","hat":"felt","hatc":"#382B23"},"turns":[["I’ve signed one petition. Where’s this one going?","Thomas Peters means to take it all the way to London.","Where can I tell him my story?","Last I heard he was in the Annapolis Valley. You’d have a long walk ahead of you, Sam."],["What do you want them to know?","How long we waited. I can name children who learnt to walk while we waited for land.","Shall I tell them about my four years?","Yes, and what you found when you got there. Tell both parts."]],"at":[68,54,20],"stop":[68,57]}],"side":{"name":"Mercy","model":{"h":36,"kind":"long","skin":"#8D5B3A","hair":"#1E1612","top":"#3F6E5A","bot":"#3F6E5A","apron":"#F2EDE2","hat":"kerchief","hatc":"#F4EFE4","collar":"#F4EFE4"},"turns":[["Could you do your sewing out on our land?","A fisherman might carry a torn shirt that far. A whole sail? I’d sooner go to the boat.","So you’d have to walk all that way for work?","Both ways. Think of the weight of your tools, Sam. You’d feel every mile."],["What would you say about our land?","I’d ask the man who measured it to come eat what we can grow on it.","How long should he stay?","Long enough to see what’s left in the pot by winter."]],"at":[36,51,-37],"stop":[36,0]}},
+  "officeWalk213":{"main":[{"name":"A soldier writing home","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["How shall I start?","Dear Mama. The others all call her Ma. She’ll know it’s me.","Shall I read it back as we go?","Please. And if I forget to say hello to my brothers, remind me. I’d never hear the end of it."],["What about the food?","Say there’s plenty. When I left, she worried they’d send me to bed hungry.","Should I put in what we ate?","Leave that out. She’ll write back with three better ways to cook it."]],"at":[68,54,20],"stop":[68,57]}],"side":{"name":"A soldier with news from home","model":{"h":37,"kind":"pants","skin":"#573625","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Whose turn is it next?","Mine, if you’ve got time. My sister says the cow got loose again.","What shall I write back?","Ask who had to chase her now I’m here. I wouldn’t mind hearing the cow’s side of the story, too."],["Shall we sit at the desk?","Can we wait until those fellows go through? There’s a bit about someone being sick.","Do you want me to read that part back?","Yes, quietly. I want to be sure it sounds the way I mean it."]],"at":[36,53,-37],"stop":[36,0]}},
+  "officeWalk218":{"main":[{"name":"The French forester","model":{"h":38,"kind":"pants","skin":"#E2BB98","hair":"#DDDDCA","top":"#456752","bot":"#4E4740","hat":"cap","hatc":"#584A38","old":1},"turns":[["Why did you stop here?","I wondered why you left so much room around that boulder. I see it now.","You saw how steep it gets on the far side?","Yes. You’ve saved that little engine quite a climb. Walk ahead with me and show me where you’d go next."],["How far shall we walk?","Let’s go as far as the next turn. You watch the slope. I’ll watch where the water runs.","What if it crosses our path?","Then we’ll have another turn to talk about."]],"at":[68,54,3],"stop":[68,40]}],"side":{"name":"A railway worker","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["What comes first?","The ties. Those are the short pieces of wood that go across the path. The rails rest on them.","And after the rails?","Spikes to hold them down. Then we start all over again."],["Would you mind going the long way round?","I’d rather carry a tie a few extra yards than pull it out of the mud and lay it twice.","Shall we see how firm the ground is up ahead?","I’ll come with you. Leave the ties here for now."]],"at":[36,54,-37],"stop":[36,0]}},
+  "officeWalk228":{"main":[{"name":"A woman from the village","model":{"h":37,"kind":"long","skin":"#D7AC8B","hair":"#583A26","top":"#704760","bot":"#4C3943","apron":"#DEDCCC","collar":"#FCF9F5"},"turns":[["Has the news reached the end of the road?","See those people by the last house? They’re coming out now.","How did you hear the war was over?","The bell brought me to the door. Three people tried to tell me at once."],["Do you remember our band?","I heard them up the road last Christmas. I remember the snow, too.","Did you see what happened to the tuba?","I saw a man trying to play it and laugh at the same time."]],"at":[-68,53,20],"stop":[-68,57]}],"side":{"name":"A man from Isaac’s company","model":{"h":38,"kind":"pants","skin":"#4A2E1F","hair":"#1E1612","top":"#8A7B52","bot":"#776A45","puttee":"#6B6142","hat":"cap","hatc":"#8A7B52","btn":1,"shoe":"#3E2E22"},"turns":[["Have you started packing?","In my head I’m halfway across the ocean. My things are still all over the hut.","Do we know when we sail?","No. I’d like to put a date in my next letter, but I don’t want them waiting on the wharf till we know for sure."],["Can you hear the bell from here?","Clear as anything. Do you know how long I’ve been listening for a sound like that?","What does it make you think of?","A door opening at home. I keep imagining who’ll get there first."]],"at":[36,54,-37],"stop":[36,0]}},
+  "hallWalk504":{"main":[{"name":"Bev","model":{"h":30,"kind":"skirt","skin":"#7a4e32","hair":"#1e1612","top":"#4fa3e0","bot":"#4fa3e0","legs":"#7a4e32","socks":"#ffffff","shoe":"#2a2622","puffs":1,"ribbon":"#f2c230","belt":"#ffffff"},"turns":[["How long have you wanted to be a nurse?","Long enough to know what to do about those blue lips of yours.","What’s the treatment?","Ten minutes on a warm rock. Then tell me about that job you’re going to invent."],["Bev, I’m sorry I said you can’t move. Are you mad at me?","No. I wish Dad could hear you and say, ‘Well, if Ruth says so, we’d better stay.’ I don’t know what he’ll decide.","Want me to stay awhile?","Yes. Look, you can still see the last little ring where the stone went in."]],"at":[-68,43,20],"stop":[-68,57]}],"side":{"name":"Grandpa Isaac","model":{"h":38,"kind":"pants","skin":"#5C3A26","hair":"#A7A7A2","top":"#C4472E","bot":"#4A5A6E","shoe":"#3A2A1E","old":1},"turns":[["Can you see us from the fishing rocks?","I can hear you from the fishing rocks. Especially that first step into the water.","Is that me or Bev?","Both of you, Ruthie. You take turns."],["Where did you sit by the water at my age?","I had a spot of my own in Birchtown. I could’ve found it in the dark.","Could you find it again?","I think my feet would take me there before I’d even thought about it."]],"at":[36,54,-37],"stop":[36,0]}},
+  "hallWalk507":{"main":[{"name":"An elder in the shade","model":{"h":38,"kind":"pants","skin":"#5C3A26","hair":"#A7A7A2","top":"#575365","bot":"#4A5A6E","shoe":"#3A2A1E","old":1,"shirt":"#ECE2D4","tie":"#835637","hat":"felt","hatc":"#584736"},"turns":[["What did you vote for?","To stay here and have the city put in water pipes and sewers.","Did everybody want to stay?","Almost everybody. If you tell someone about that vote, Ruth, remember the ‘almost’."],["Why talk about a bucket?","Because when I say running water, I want you to picture all the trips you wouldn’t have to make.","What would you do with the time?","This very thing. Sit here in the shade and talk to my neighbours."]],"at":[-68,54,20],"stop":[-68,57]}],"side":{"name":"An elder by the door","model":{"h":38,"kind":"pants","skin":"#825236","hair":"#A7A7A2","top":"#425F70","bot":"#4A5A6E","shoe":"#3A2A1E","old":1,"shirt":"#ECE2D4","tie":"#835637","hat":"felt","hatc":"#4C3829"},"turns":[["Did the professor see how close people are?","He did. That’s the part that sticks with me. He put it right in his report.","So did he say we should stay?","I thought that’s what I’d read on the next page. Then he went and recommended moving us anyway."],["Can I ask about the vote again?","Ask me. Then ask the man outside. We might remember different bits of that night.","What if I get it wrong?","Come back and tell us what you heard. We’ll have another talk."]],"at":[36,54,-37],"stop":[36,0]}},
+  "hallWalk525":{"main":[{"name":"A woman at church","model":{"h":36,"kind":"skirt","skin":"#8D5B3A","hair":"#C3C1BB","top":"#524573","bot":"#524573","legs":"#8D5B3A","belt":"#F4F1E8","shoe":"#332826","old":1},"turns":[["Grandpa’s family came to Birchtown in 1783. What about here?","Black Loyalists settled around Preston in the 1780s too.","Was that when everyone came?","Other families came during and after the War of 1812. You might hear people call them Black Refugees."],["Is this seat taken?","It is now. Come and sit by me.","What if I don’t know the tune?","Listen to the first verse. By the second one you might have to help me with the words."]],"at":[68,51,20],"stop":[68,57]}],"side":{"name":"Mama’s cousin","model":{"h":37,"kind":"skirt","skin":"#5C3A26","hair":"#271B16","top":"#246860","bot":"#2B545C","legs":"#5C3A26","collar":"#FFF2DD","bun":1},"turns":[["Can I sit beside you?","Of course. Your mother tells me you and your grandfather go fishing before breakfast.","Do you want the whole story?","Every fish. Start with the walk down to the water. I’d like to picture it."],["Is it all right if I miss home?","Of course it is. You can be glad to see your cousins and still miss the Basin.","Can I tell you about Bev?","Please do. What did the two of you like to do together?"]],"at":[36,53,-37],"stop":[36,0]}}
 };
 
 // Optional places are imagined extensions of the illustration. Each has a
@@ -8919,9 +8948,9 @@ function nearbyPlace(scene,secondary=false){
 
 // A remembered scene follows a real choice on this path. Check both ends
 // against the route so a different branch or Undo cannot leak an encounter.
-const WALK_MEMORIES = {"6":[{"start":"1","to":"2","object":"tools","title":"The carpenter on the ship","note":"You took an early ship. Boston King told Moses that he too had been a carpenter.","turn":["Hannah, do you think Moses remembers the carpenter on the ship?","He’s watching how you fit those poles together. I think he knows there’s more than one carpenter in the world.","Should I let him help?","Have him pass you the small pieces. He’ll want to know where every one goes."]},{"start":"1","to":"3","object":"paper","title":"A paper kept close","note":"You waited for Phebe. When a man grabbed you on the docks, three dockworkers and Hannah stepped in and you showed the guard your certificate.","turn":["Hannah, where can I keep my paper dry?","You put it inside your shirt on the docks. That might still be the driest place till we finish the roof.","Do you ever think of the men who stepped in?","I remember all three of them. I remember how quickly they moved."]}],
-  "211":[{"start":"201","to":"202","object":"pen","title":"A second recruiting office","note":"You tried another office. You watched a white boy sign up while the sergeant told you there was no room.","turn":["Did you try more than one office too?","Once was enough for me. What did the second man tell you?","He said they were full. Did you hear that one?","I’ve heard a lot of excuses. It matters who they let through the door after they send you away."]},{"start":"201","to":"203","object":"bench","title":"The church in Truro","note":"You went to hear Reverend White. He told you about helping one man get in.","turn":["Why wasn’t one man getting in enough?","Suppose I get in and the fellow beside me gets turned away tomorrow. What’s changed for him?","What do you want to see change here?","Who gets to choose the work we do."]},{"start":"201","to":"204","object":"letter","title":"The letter with Lena","note":"You wrote to the paper. Lena made copies and the minister read the letter aloud.","turn":["What would you have put in that letter?","The words the sergeant used. I’d want people to hear them just as I heard them.","Why did it matter to have it read aloud?","Somebody in that room might have heard the same thing and thought it only happened to him."]},{"start":"201","to":"205","object":"crate","title":"Watching the ships leave","note":"You went back to the docks and loaded ships that carried other men overseas.","turn":["Did you ever watch a troopship leave Halifax?","I’ve seen families waving from the dock. Were you there too?","I was loading the ships. Did you ever wonder who did that?","I’ll be thinking about it the next time I see a full hold."]}],
-  "505":[{"start":"501","to":"502","object":"box","title":"Grandpa’s pine box","note":"You asked about the wooden box. Grandpa told you how long it has been in the family.","turn":["What would you keep in a box to remember this church?","A programme with everybody’s name on it, and the words of a song.","How would I remember the tune?","Come sit beside me and sing. We’ll go through it together."]},{"start":"501","to":"503","object":"jug","title":"A trip for milk","note":"You heard two women talking about the city’s offer while you waited at Miss Pearl’s store.","turn":["People were talking about moving at the store. Do they talk here too?","Listen when the singing ends. People come up to this hill to see one another as well.","What if I still have questions?","Ask a person you know what it would mean for their family. You may hear different answers."]},{"start":"519","to":"504","object":"rock","title":"The rocks with Bev","note":"You went swimming with Bev and heard that her family might move.","turn":["Would I still see a friend here if she moved?","She might come back to sing. But could the two of you still walk up the hill together?","What if it’s a long way?","Then somebody has to work out how she’ll get here, and how she’ll get home."]}]};
+const WALK_MEMORIES = {"6":[{"start":"1","to":"2","object":"tools","title":"The carpenter on the ship","note":"You took an early ship. Boston King told Moses that he too had been a carpenter.","turn":["Do you think Moses remembers Boston King?","I think so. On the ship he wanted to see every whale and gull. Now look how closely he watches a carpenter at work.","Do you think he’d like to help me?","Have him pass you the small pieces. He’ll want to know where every one goes."]},{"start":"1","to":"3","object":"paper","title":"A paper kept close","note":"You waited for Phebe. When a man grabbed you on the docks, three dockworkers and Hannah stepped in and you showed the guard your certificate.","turn":["Do you ever think of those men on the docks?","All three of them, Sam. I can still see them step between you and the man who grabbed you.","I heard you calling the guard. How did you know he’d help?","I didn’t. I knew you had your paper. I was hoping he’d stop long enough to read it."]}],
+  "211":[{"start":"201","to":"202","object":"pen","title":"A second recruiting office","note":"You tried another office. You watched a white boy sign up while the sergeant told you there was no room.","turn":["Did you try a second recruiting office too?","Once was enough for me. What did the second man tell you?","Full, he said. How could they be full with a white boy signing up right there?","They had room for him, Isaac. I wish I’d been standing beside you."]},{"start":"201","to":"203","object":"bench","title":"The church in Truro","note":"You went to hear Reverend White. He told you about helping one man get in.","turn":["Reverend White helped a man enlist. Why ask for more?","Suppose I get in and the fellow beside me gets turned away tomorrow. What’s changed for him?","Now that we’re in, what would you ask for?","I’d ask why the army decided for us that we’d train with shovels. I’d like a say in the work I do."]},{"start":"201","to":"204","object":"letter","title":"The letter with Lena","note":"You wrote to the paper. Lena made copies and the minister read the letter aloud.","turn":["Lena helped me write about the day I was turned away. What would you have said?","The sergeant’s exact words. Let people hear what he said to you.","The paper didn’t print it. Was it worth reading it at church?","Somebody in that room might have heard the same thing and thought it only happened to him."]},{"start":"201","to":"205","object":"crate","title":"Watching the ships leave","note":"You went back to the docks and loaded ships that carried other men overseas.","turn":["Did you ever watch a troopship leave Halifax?","I’ve seen families waving from the dock. Were you there too?","I loaded those ships. Ever wonder how it feels to wave back?","I do. If we sail from Halifax, come find me at the rail. We’ll wave together."]}],
+  "505":[{"start":"501","to":"502","object":"box","title":"Grandpa’s pine box","note":"You asked about the wooden box. Grandpa told you how long it has been in the family.","turn":["Grandpa has an old box. What would you save in it to remember Seaview?","If he’d let me, I’d tuck in a programme with all our names and the words to a hymn.","How would I remember the tune?","We could learn it together. I’ll start, and if I forget how the next bit goes you’ll have to sing it back to me."]},{"start":"501","to":"503","object":"jug","title":"A trip for milk","note":"You heard two women talking about the city’s offer while you waited at Miss Pearl’s store.","turn":["They were talking about moving at the store. Are they talking here too?","At every table. I keep hearing people ask their neighbours what the city offered them.","What if I want to ask someone about it?","Sit with someone you know. You could ask if they feel like talking about it. They might just want some company."]},{"start":"519","to":"504","object":"rock","title":"The rocks with Bev","note":"You went swimming with Bev and heard that her family might move.","turn":["Could a friend still come to Seaview if she moved?","Of course she could. Is there something you’d miss even if you saw her every Sunday?","The walk up the hill. Is that silly?","No, Ruth. You can tell a friend a whole week’s worth of news on that walk."]}]};
 function walkMemory(id){
   const memories=WALK_MEMORIES[id];
   if(!memories)return null;
@@ -9201,7 +9230,19 @@ function perspectiveQuest(id, standalone=false) {
       return /^the /i.test(speaker)?'Hello!':'Hello, '+speaker+'!';
     }
     const people=el('div',{class:'fq-people',role:'group','aria-label':'People you can talk with'});
+    const visitorVoice=WALK_ASIDES[q.setting];
+    let misses=0;
+    function talkToVisitor(){
+      if(!visitorVoice||visiting)return;
+      if(walking){stopWalk(false);identify(-1);}
+      hintBox.hidden=true;
+      startConversation(visitorVoice,false);
+    }
+    // A moving target must also be reachable by keyboard, in text view and with motion off.
+    const petTalk=visitorVoice&&el('button',{type:'button',class:'fq-btn fq-pet-talk',
+      text:'Talk with '+visitorVoice.name.replace(/^The /,'the '),onclick:talkToVisitor});
     function showPeople(){
+      if(petTalk)petTalk.hidden=visiting||(!walking&&!textMode);
       greeting.hidden=true;
       if(memoryPanel)memoryPanel.hidden=visiting||talking;
       people.replaceChildren();
@@ -9900,15 +9941,70 @@ function perspectiveQuest(id, standalone=false) {
       }finally{paint();}
     }
     const chat=el('dialog',{class:'fq-chat'});
+    // Small speaker badge. Never point the human portrait camera at a passing animal.
+    function animalPortrait(canvas,kind){
+      const c=canvas.getContext('2d');
+      if(!c)return false;
+      canvas.width=256;canvas.height=256;
+      c.scale(2,2);
+      const shape=(d,colour)=>{c.fillStyle=colour;c.fill(new Path2D(d));};
+      function tint(a,b){
+        const grad=c.createLinearGradient(10,10,80,118);
+        grad.addColorStop(0,a);grad.addColorStop(1,b);
+        return grad;
+      }
+      function dot(x,y,r,col){
+        c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill();
+      }
+      const ink='#231e1e',cream='#fff2ce',nut=tint('#d99147','#824122');
+      c.fillStyle=tint('#81b5af','#204449');c.fillRect(0,0,128,128);
+      dot(64,68,55,tint('#ffdf99','#bb8141'));
+      if(kind==='Gull'||kind==='Crow'){
+        const gull=kind==='Gull';
+        shape('M4 128Q30 94 29 69C26 25 78 17 91 54L94 68Q77 93 105 128',gull?tint('#fffdfa','#c8c7b5'):tint('#4c6370','#111922'));
+        shape('M4 128Q34 88 62 98L86 128',gull?'#8197a2':'#263744');
+        shape('M87 53Q118 54 124 73L113 70L87 80L77 66Z',gull?'#db8b26':'#202028');
+        shape('M87 53Q118 54 124 73L114 68L77 66Z',gull?'#ffcd54':'#495667');
+        shape('M78 66L113 67L119 70Z',ink);
+        dot(69,54,8,gull?'#cd9436':'#719296');dot(69,54,6,ink);dot(67,52,2,cream);
+      }else{
+        const cat=kind==='Cat';
+        shape('M21 128Q32 85 64 84Q96 85 107 128',nut);
+        shape('M52 128L37 87H91L69 128',cream);
+        shape('M24 56Q64 6 104 56Q116 105 64 112Q12 105 24 56',nut);
+        for(let side of [1,-1]){
+          c.save();
+          if(side===-1){c.translate(128,0);c.scale(-1,1);}
+          if(cat){
+            shape('M22 70L15 14Q43 26 49 43Z','#aa582d');
+            shape('M25 55L21 24L41 42Z','#63312b');
+            shape('M50 36L55 54L59 34ZM24 62L38 67L23 69Z','#713c27');
+            shape('M32 64Q47 52 56 70Q42 80 32 64','#bad595');
+          }else{
+            shape('M44 40Q30 28 13 50C2 68 11 97 23 89Q30 84 31 65Z','#582d23');
+            shape('M64 34Q56 39 60 55L48 80H64Z',cream);
+          }
+          dot(45,66,cat?6:7,ink);dot(43,63,2,cream);
+          dot(53,87,15,cream);
+          shape('M64 87Q62 100 49 94Q56 97 64 84',ink);
+          if(cat)shape('M48 86L6 81L48 88ZM48 90L8 96L48 92Z','#fce7bb');
+          c.restore();
+        }
+        shape(cat?'M56 81Q64 78 72 81L64 88Z':'M51 79Q64 71 77 79Q76 89 64 92Q52 89 51 79',cat?'#8c4841':ink);
+      }
+      return true;
+    }
     function startConversation(person,inSide=visiting){
       if(chat.open)return;
       if(window.__ra?.RA.state==='reading')stopSpeaking();
+      misses=0;
+      const animal=person===visitorVoice;
       const roaming=walking&&!textMode;
       if(roaming)pauseCrossing();
       const label='Talk with';
       chat.setAttribute('aria-label',label+' '+person.name);
       const portrait=el('canvas',{class:'fq-portrait',width:320,height:400,'aria-hidden':'true'});
-      portrait.hidden=!roaming||!drawPortrait(person,portrait);
+      portrait.hidden=animal?!animalPortrait(portrait,person.kind):!roaming||!drawPortrait(person,portrait);
       const name=el('h3',{class:'readable',text:person.name,tabindex:'-1',autofocus:''});
       const heading=el('div',{class:'fq-chat-head'},[name]);
       const asked=el('p',{class:'readable fq-asked'});
@@ -9926,7 +10022,7 @@ function perspectiveQuest(id, standalone=false) {
       const next=el('button',{class:'fq-continue',type:'button',onclick:()=>{
         hush();
         next.hidden=said.hidden=true;
-        const remaining=choices.find(b=>!b.hidden);
+        const remaining=questions.querySelector('button:not([hidden])');
         questions.hidden=!remaining;
         actions.hidden=false;
         again.hidden=!!remaining;
@@ -9938,14 +10034,14 @@ function perspectiveQuest(id, standalone=false) {
       }
       const hasMemory=memory&&person===main[0];
       const topics=hasMemory?[...person.turns,memory.turn]:person.turns;
-      const prior=historyFor(person);
+      const prior=animal?[]:historyFor(person);
       const choices=topics.map(([,answer,follow,reply],topic)=>{
         const choice=el('button',{type:'button',class:'readable'});
         if(hasMemory&&topic===topics.length-1)choice.classList.add('fq-recall');
         choice.onclick=()=>{
           hush();
           const second=choice.hasAttribute('data-follow');
-          rememberJourney('talk',voiceKey(person)+'.'+topic+(second?'.2':'.1'));
+          if(!animal)rememberJourney('talk',voiceKey(person)+'.'+topic+(second?'.2':'.1'));
           asked.textContent='You asked “'+choice.textContent+'”';
           said.textContent=second?reply:answer;
           asked.hidden=said.hidden=again.hidden=false;
@@ -9953,6 +10049,7 @@ function perspectiveQuest(id, standalone=false) {
           else{
             choice.textContent=follow;
             choice.setAttribute('data-follow','');
+            questions.prepend(choice);
           }
           questions.hidden=prompt.hidden=actions.hidden=true;
           next.hidden=false;
@@ -9966,24 +10063,23 @@ function perspectiveQuest(id, standalone=false) {
         asked.hidden=said.hidden=again.hidden=true;
         asked.textContent=said.textContent='';
         prompt.hidden=questions.hidden=false;
-        prompt.textContent=greetingFor();
+        prompt.textContent=animal?person.hello:greetingFor();
         choices.forEach((b,i)=>{
           b.textContent=topics[i][0];b.hidden=false;b.removeAttribute('data-follow');
         });
+        questions.append(...choices);
         if(chat.open)choices[0].focus();
       }
-      questions.append(...choices);
       next.hidden=true;
       chat.replaceChildren(portrait,heading,read,el('div',{class:'fq-exchange'},[prompt,questions,next]),actions);
       restart();
       if(prior.length){
-        // Let a student resume an unfinished exchange, with the previous
-        // answer still visible. Ask again always restores every topic.
-        again.hidden=false;
-        const unfinished=choices.findIndex((b,i)=>prior.includes(i+'.1')&&!prior.includes(i+'.2'));
+        // Restore the reply that explains the latest unanswered follow-up.
+        // Keep the original topic numbers for existing saves.
+        const pending=prior.slice().reverse().find(code=>code.endsWith('.1')&&
+          topics[parseInt(code,10)]&&!prior.includes(code.replace(/1$/,'2')));
         const fresh=choices.some((b,i)=>!prior.includes(i+'.1'));
-        if(unfinished!==-1||fresh){
-          prompt.textContent='Welcome back. What else would you like to ask?';
+        if(pending||fresh){
           choices.forEach((b,i)=>{
             if(prior.includes(i+'.2'))b.hidden=true;
             else if(prior.includes(i+'.1')){
@@ -9991,10 +10087,13 @@ function perspectiveQuest(id, standalone=false) {
               b.setAttribute('data-follow','');
             }
           });
-        }else prompt.textContent='Welcome back. Which question would you like to revisit?';
-        again.hidden=unfinished!==-1||fresh;
-        prompt.textContent=greetingFor();
-      }else prompt.textContent=greetingFor();
+          if(pending){
+            const i=parseInt(pending,10);
+            prompt.textContent=topics[i][1];
+            questions.prepend(choices[i]);
+          }
+        }
+      }
       chat.onclose=()=>{
         hush();
         if(roaming&&walking&&stage.isConnected){
@@ -10006,6 +10105,7 @@ function perspectiveQuest(id, standalone=false) {
       chat.scrollTop=0;
     }
     function changePlace(enter,target=primary){
+      misses=0;
       // Own only one set of meshes at a time, on the original canvas.
       release();
       lastExit=enter?null:place;dismissed.clear();
@@ -10276,17 +10376,27 @@ function perspectiveQuest(id, standalone=false) {
         if(i===-3){sceneLabel.textContent=speaker;return;}
         if(i===-2){
           const verb=toolbar?.verb;
+          if(visitorVoice&&!visiting&&verb==='talk'){sceneLabel.textContent=petTalk.textContent;return;}
           sceneLabel.textContent=world.animal;
           return;
         }
         if(visiting||i>=3){sceneLabel.textContent=stopName(i);return;}
         const t=task.targets[i];
+        const aside=WALK_THOUGHTS[q.setting];
+        if(!inHand&&!using&&toolbar.verb==='look'&&aside?.[0]===i){
+          sceneLabel.textContent=t.name+' · '+speaker+' “'+aside[1]+'”';
+          return;
+        }
         sceneLabel.textContent=inHand?carryItem(inHand).name+' → '+t.name:(using?task.use:t.verb+' · '+t.name);
       }
     }
     // project() returns canvas coordinates. Use those same coordinates for touch and mouse hits.
     function pointAt(e){
       const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+      if(visitorVoice&&!visiting&&toolbar.verb==='talk'&&player.animalAt){
+        const [u,v]=player.animalAt;
+        if(Math.hypot(x-u*box.width/640,y-v*box.height/360)<Math.max(22,box.width*.04))return -2;
+      }
       const u=x*640/box.width,v=y*360/box.height;
       const hit=world.sceneHit(u,v);
       if(hit>=0)return hit;
@@ -10385,16 +10495,18 @@ function perspectiveQuest(id, standalone=false) {
       canvas.addEventListener('pointerdown',e=>{
         if(talking||!e.isPrimary)return;
         pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId,angle:player.inspect?.angle};
+        if(visitorVoice&&walking&&!visiting&&!player.inspect&&toolbar.verb==='talk')pointerStart.visitor=pointAt(e)===-2;
         canvas.setPointerCapture?.(e.pointerId);
       });
       canvas.addEventListener('pointerup',e=>{if(pointerStart&&e.pointerId===pointerStart.id){const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(walking){
           if(pointerStart.dragging){finishTurn();return;}
           if(Math.hypot(dx,dy)<12){
             const rect=canvas.getBoundingClientRect();
-            const picked=player.inspect?-1:pointAt(e);
+            const picked=pointerStart.visitor?-2:player.inspect?-1:pointAt(e);
             if(player.inspect)toolbar.touchDetail((e.clientX-rect.left)*640/rect.width,(e.clientY-rect.top)*360/rect.height);
             else if(inHand&&picked<0)tryItem(-1);
             else if(picked===-3)selfView.click();
+            else if(picked===-2&&visitorVoice&&toolbar.verb==='talk')talkToVisitor();
             else if(picked===-2){
               notice.textContent=world.animal;identify(-2);
               clearTimeout(animalLabel);
@@ -10492,9 +10604,15 @@ function perspectiveQuest(id, standalone=false) {
       if(visiting||!recipe||recipe[1]!==i){
         bagMessage=visiting?'Try it back in the main scene.':recipe?'Try another spot. '+recipe[2]:
           availableUses().length?'Try another item. '+availableUses()[0][2]:'Keep this for another scene. Select it again to put it away.';
+        if(++misses>=3){
+          misses=0;
+          const match=recipe||availableUses()[0];
+          if(!visiting&&match)bagMessage='Try '+carryItem(match[0]).name+' on '+task.targets[match[1]].name+'.';
+        }
         remember();
         return true;
       }
+      misses=0;
       solved.add(id+'.'+inHand);
       inHand='';
       if(!standalone)carrySave();
@@ -10621,6 +10739,7 @@ function perspectiveQuest(id, standalone=false) {
         }else if(verb==='use'&&i>=0)pick(i);
       }
       function select(key){
+        misses=0;
         inHand='';bagMessage='';
         show(null);
         stopWalk(false);
@@ -10664,6 +10783,7 @@ function perspectiveQuest(id, standalone=false) {
           if(target<0){inspect(i);return;}
           i=target;
         }
+        if(verb!=='talk')misses=0;
         if(verb==='look'){inspect(i);return;}
         if(verb==='walk'&&canPreview(i)){goToObject(i,true);return;}
         if(verb==='use'&&i<(visiting?2:3)){
@@ -10674,9 +10794,26 @@ function perspectiveQuest(id, standalone=false) {
         }
         if(verb==='talk'&&!visiting&&i<3&&speakerClues.includes(i))i=firstPerson()+speakerClues.indexOf(i);
         if(verb==='talk'&&!personAt(i)&&i<(visiting?2:3)){
-          tip('Tap someone you want to talk to.');return;
+          missedTarget();return;
         }
+        misses=0;
         goToObject(i);
+      }
+      function missedTarget(){
+        const talk=verb==='talk';
+        if(++misses<3){
+          tip(talk?'Tap someone you want to talk to.':verb==='look'?
+            'Tap a person or an object for a close-up.':'Tap an object to use or examine it.');
+          return;
+        }
+        misses=0;
+        const friend=locals()[0];
+        if(talk&&friend)showHint('Try the speech bubble on '+friend.name+'. You can also choose a name under the suitcase.');
+        else if(talk)showHint('Go back to the main scene to talk with '+main[0].name+'.');
+        else{
+          const name=visiting?place.sights[0].label:task.targets[Math.max(0,nextStop())].name;
+          showHint('Try the '+(verb==='look'?'eye':'hand')+' on '+name+'.');
+        }
       }
       function tip(text){
         notice.textContent=text;
@@ -10684,8 +10821,7 @@ function perspectiveQuest(id, standalone=false) {
       function ground(point){
         if(tryItem(-1))return;
         if(verb==='walk')headTo(point);
-        else tip(verb==='talk'?'Tap someone you want to talk to.':verb==='look'?
-          'Tap a person or an object for a close-up.':'Tap an object to use or examine it.');
+        else missedTarget();
       }
       const movesBox=el('details',{class:'fq-navigation'},[el('summary',{text:'Movement controls and map'}),drive,guide]);
       const pathsRow=el('div',{class:'fq-options'},!extra?[passage]:extra.approach[0]<0?[otherPassage,passage]:[passage,otherPassage]);
@@ -10771,6 +10907,7 @@ function perspectiveQuest(id, standalone=false) {
           if(!short){talk.hidden=visiting;if(talk.parentNode!==talkPanel)talkPanel.prepend(talk);}
           if(people.parentNode!==talkPanel)talkPanel.append(people);
         }
+        if(petTalk&&petTalk.parentNode!==people.parentNode)people.after(petTalk);
         // Keep a way back on touch screens, even with the map closed.
         const returnRow=visiting&&!player.inspect?contextRow:pathsRow;
         if(passage.parentNode!==returnRow){

@@ -251,7 +251,7 @@ button:enabled:hover{filter:brightness(1.1)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.6.0', VERSION_LABEL='Sam’s Adventure · December 19, 2026 · Character proportions';
+const VERSION='1.8.0', VERSION_LABEL='Sam’s Adventure · December 21, 2026 · Conversations and hints';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -443,7 +443,7 @@ function updStuck(dt){if(locked()||msgCur||dlgOpen||cardFin||still()||!S.f['st_'
 function openMenu(){
  const sv=saveSlot||lsGet('save');
  dialog('<h2>What the Box Remembers</h2><div class="btns col"><button data-a="save">Save game</button><button data-a="restore"'+(sv?'':' disabled')+'>Restore game</button><button data-a="chap">Chapters</button><button data-a="words">Words in this story</button><button data-a="docs">Real documents</button><button data-a="games">Games from the story</button><button data-a="tsize">'+sizeLabel()+'</button><button data-a="motion">'+motionLabel()+'</button><button data-a="hint">Hint</button><button data-a="help">How to play</button><button data-a="about">About this adventure</button><button data-a="close">Back to the game</button></div>',
- {save(){saveSlot=snap();lsSet('save',saveSlot);closeDialog();say(playful()?"Game saved. Very wise. This is a 1990s adventure game, after all.":"Game saved.");},restore(){closeDialog();restoreSnap(sv,'Game restored.');},chap(){closeDialog();openChapters();},
+ {save(){saveSlot=snap();lsSet('save',saveSlot);closeDialog();say("Game saved.");},restore(){closeDialog();restoreSnap(sv,'Game restored.');},chap(){closeDialog();openChapters();},
   notes(){closeDialog();listDlg('History notes',S.notes.map(n=>'<li>'+esc(n)+'</li>'),'No notes yet. They are added as you play.');},
   words(){closeDialog();openWords();},
   games(){closeDialog();openGames();},docs(){closeDialog();openDocs();},tsize(b){cycleSize();b.textContent=sizeLabel();},motion(b){setMotion(motionOff);b.textContent=motionLabel();},hint(){closeDialog();showHint();},help(){closeDialog();openHelp();},about(){closeDialog();say(ABOUT,'About this adventure');},close(){closeDialog();}},true);
@@ -662,8 +662,18 @@ const ME={id:'me',name:'yourself',words:['me','myself','self','yourself',HERO,'y
  look:()=>ME_LOOK,use:()=>"Not now.",talk:()=>"You have nothing to say to yourself just now."};
 function spotsHere(){const L=room.spots.filter(h=>!h.when||h.when());if(ME.when())L.push(ME);return L;}
 function spotAt(x,y){const L=spotsHere();let best=null;for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];if(!best)best=L[i];}}return best;}
-const DEF={look:h=>"It’s just "+(val(h.name)||'something')+".",use:()=>quiet()?"Not now.":pick(["You can’t do that.","Better leave that where it is."]),talk:()=>"There is nothing to say to it."};
-function defItem(id,h){return quiet()?"Not now.":pick(["That doesn’t work.","The "+itemName(id)+" and "+(val(h.name)||'that')+" don’t go together."]);}
+// Give a scene hint on the third missed action. Keep this out of saves and scores.
+let lastMiss=-1,missScene='',misses=0;
+function retryTip(text,empty=false){
+ if(S.scene!==missScene||actSeq!==lastMiss+(empty?0:1))misses=0;
+ missScene=S.scene;lastMiss=actSeq;
+ if(++misses<3)return text;
+ misses=0;
+ const n=typeof qStep==='function'?PG():null,st=n&&qStep(n);
+ return (st?qHintText(n,st,1):hintNow()[0])||text;
+}
+const DEF={look:h=>(val(h.name)||'Something here').replace(/^./,c=>c.toUpperCase())+'.',use:()=>retryTip("Try the eye for a closer look."),talk:()=>retryTip("Choose someone to talk to.")};
+function defItem(id,h){return retryTip("Try using that somewhere else.");}
 function lookAt(o){if(o.kind==='item'){const r=val(ITEMS[o.obj].look);return typeof r==='string'?say(r):r;}const r=typeof o.obj.look==='function'?o.obj.look.call(o.obj):o.obj.look;if(typeof r==='string')say(r);else if(r===undefined)say(DEF.look(o.obj));}
 const HOWWALK='To walk, pick the arrows, then press and hold on the picture. Sam walks toward the pointer and stops when you let go.';
 async function act(h,verb,item){
@@ -681,7 +691,7 @@ function onTap(x,y){
  hero.keyDir=null;const h=spotAt(x,y),v=S.verb;
  if(v==='walk'){++actSeq;walkTo(x,y);return;}
  if(v==='look'){if(h)lookAt({kind:'spot',obj:h});else say(val(room.desc));return;}
- if(!h){say(v==='talk'?(quiet()?"Nobody is there.":"You chat with the empty air. It is a very good listener."):v==='item'?"There is nothing there to use the "+itemName(S.item)+" on.":"There is nothing there to use.");return;}
+ if(!h){say(retryTip(v==='talk'?"Tap the person you want to talk to.":v==='item'?"Tap what you want to use this on.":"Tap something you want to use.",true));return;}
  act(h,v,S.item);
 }
 
@@ -704,7 +714,7 @@ function parse(raw){
  if(!verb){const o=resolve(toks);if(o)return lookAt(o);return say('I don’t understand “'+raw.trim()+'”.');}
  const rest=toks.slice(1),pi=rest.findIndex(w=>PREPS.has(w)),A=(pi<0?rest:rest.slice(0,pi)).filter(w=>!PREPS.has(w)),B=pi<0?[]:rest.slice(pi+1).filter(w=>!PREPS.has(w)),Pn=A.length?A:B;
  if(verb==='look'){if(!Pn.length||Pn.every(w=>['room','here','around','about'].includes(w)))return say(val(room.desc));const o=resolve(Pn,'spot');return o?lookAt(o):say(noSee(Pn));}
- if(verb==='talk'){if(!Pn.length)return say('Talk to whom?');const o=resolve(Pn,'spot');if(!o)return say(noSee(Pn));if(o.kind==='item')return say('The '+itemName(o.obj)+' has nothing to say.');return act(o.obj,'talk');}
+ if(verb==='talk'){if(!Pn.length)return say('Talk to whom?');const o=resolve(Pn,'spot');if(!o)return say(noSee(Pn));if(o.kind==='item')return say('Who would you like to talk to?');return act(o.obj,'talk');}
  if(verb==='go'){if(!Pn.length)return say('Go where?');const o=resolveKind(Pn,'spot');if(o)return o.obj.go?act(o.obj,'walk'):say(HOWWALK);return say(noSee(Pn));}
  if(verb==='give'||(A.length&&B.length)){let it=A,tg=B;if(!ITEMFIRST.has(vw)){it=B;tg=A;}if(!B.length){it=Pn;tg=Pn;}const io=resolveKind(it,'item'),to=resolveKind(tg,'spot');if(io&&to)return act(to.obj,'item',io.obj);if(!io&&verb==='give')return say("You don’t have that.");if(io&&!to)return say('Use the '+itemName(io.obj)+' on what?');}
  if(!Pn.length)return say(vw.charAt(0).toUpperCase()+vw.slice(1)+' what?');
@@ -728,7 +738,7 @@ sys(['sound'],soundCommand);sys(['sound on'],()=>soundCommand(true));sys(['sound
 const silly=(a,b)=>()=>say(playful()?a:b||'Not now.');
 sys(['wait','z'],()=>say('Time passes.'));
 sys(['hello','hi'],()=>say('Hello.'));
-sys(['quit','q'],silly('And leave your family to do their own arithmetic? Never.','You stay.'));
+sys(['quit','q'],()=>say('You can save your place in the menu before you leave.'));
 
 // ---------- keyboard ----------
 const cmdForm=$('#cmd'),cmdIn=$('#cmdin');
@@ -1480,11 +1490,11 @@ spotAt=function(x,y){const L=spotsHere();let best=null,ba=Infinity;
  if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);if(ts&&hitShape(ts,x,y))return t;}
 for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
 // 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
-{const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?(val(h.name)||'This person').replace(/^./,c=>c.toUpperCase())+(h.talk?' nods, but says nothing more just now.':' nods to you.'):t0(h);
- DEF.use=h=>h&&h.who?'Better not. Try talking instead.':u0(h);}
+{const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?"There’s a quiet pause.":t0(h);
+ DEF.use=h=>h&&h.who?retryTip('Use the speech bubble to talk.'):u0(h);}
 
 // 3. Talking to a person always gets an answer. Some people's talk reads out the rest of the page; once the page has all
-//    been told, that gave silence, which looked broken. Now, if talking shows nothing at all, the person nods instead.
+//    been told, that gave silence, which looked broken. Now, if talking shows nothing at all, acknowledge the pause.
 let MSGN=0;
 {const p0=pushMsg;pushMsg=function(){MSGN++;return p0.apply(this,arguments);};
  const a0=act;act=async function(h,verb){const n0=MSGN;const r=await a0.apply(this,arguments);
@@ -1621,7 +1631,7 @@ ROOMS.tavern={
    talk(){return script(async()=>{if(untold(1).length){await tell(1,4,6);await facts(1);}await decide(1);});}})),
   per('officer',286,123,'left',null,bxPerson('officer',{words:['officer','british officer','british','redcoat','officers'],sort:-30,noidle:1,look:"British and American officers check every Black person who wants to leave on the British ships.",talk:"He is busy with the line. The clerk is the one to speak to."})),
   per('amofficer',210,123,'right',null,bxPerson('amofficer',{words:['american','american officer'],sort:-30,noidle:1,look:"British and American officers check every Black person who wants to leave on the British ships.",talk:"He is busy with the line. The clerk is the one to speak to."})),
-  per('hannah',134,150,'right',null,bxPerson('hannah',{talk:"Hannah reaches for your hand and holds it.",words:['hannah','sister'],look:"Your older sister, Hannah. She holds your hand so tightly it hurts."})),
+  per('hannah',134,150,'right',null,bxPerson('hannah',{talk:"“I’m here, Hannah.” You squeeze her hand back.",words:['hannah','sister'],look:"Your older sister, Hannah. She holds your hand so tightly it hurts."})),
   per('moses',120,160,'right',null,bxPerson('moses',{talk:"Moses stays close beside you.",words:['moses','nephew','boy'],look:"Hannah’s son Moses. He is seven."})),
   per('phebe',146,162,'right',null,bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",words:['phebe','niece','girl'],look:"Hannah’s daughter Phebe. She is four, and she has been coughing all week."})),
   per('bl5',186,142,'right',null,bxPerson('ahead',{name:'the man ahead of you',words:['man','man ahead'],look:"He is next in the line, ahead of you."})),
@@ -1669,9 +1679,9 @@ ROOMS.deck={
   per('mercy',176,152,'left',null,bxPerson('mercy',{words:['mercy','wife'],when:()=>at(40),look:"Mercy, your wife.",talk(){return script(()=>decide(40));}})),
   {id:'ahead',name:'the rail at the bow',words:['rail','bow','ahead','horizon','land','look out'],when:()=>at(2),shape:[290,96,30,28],look(){return this.use();},
    use(){return script(async()=>{await rest(2);goPage(4);});},go(){this.use();}},
-  per('hannah',246,156,'left','sit',bxPerson('hannah',{talk:"Hannah reaches for your hand and holds it.",when:()=>at(2),words:['hannah','sister'],sort:6,noidle:1,look:"Hannah sits with her back against a barrel, rocking Phebe."})),
-  per('phebe',232,160,'left','sit',bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",when:()=>at(2),words:['phebe','niece','girl'],sort:8,noidle:1,look:"Phebe, in Hannah’s arms."})),
-  per('moses',112,126,'up',null,bxPerson('moses',{talk:"Moses stays close beside you.",when:()=>at(2),words:['moses','nephew','boy'],look:"Moses wants to see everything: the sailors climbing the rigging, the grey whales that roll past, the gulls that follow the ship."})),
+  per('hannah',246,156,'left','sit',bxPerson('hannah',{talk:"“Will you keep an eye on Moses, Sam?” Hannah asks, rocking Phebe.",when:()=>at(2),words:['hannah','sister'],sort:6,noidle:1,look:"Hannah sits with her back against a barrel, rocking Phebe."})),
+  per('phebe',232,160,'left','sit',bxPerson('phebe',{talk:"“Stay here,” Phebe says, catching your sleeve. “I’m right here,” you tell her.",when:()=>at(2),words:['phebe','niece','girl'],sort:8,noidle:1,look:"Phebe, in Hannah’s arms."})),
+  per('moses',112,126,'up',null,bxPerson('moses',{talk:"“Look up there, Uncle Sam!” Moses points to the sailors in the rigging. “How do they get back down?”",when:()=>at(2),words:['moses','nephew','boy'],look:"Moses wants to see everything: the sailors climbing the rigging, the grey whales that roll past, the gulls that follow the ship."})),
   per('boston',134,142,'left',null,bxPerson('boston',{when:()=>at(2),words:['boston','boston king','king','man','older man','carpenter'],look:"An older man named Boston King.",
    talk(){return script(async()=>{if(untold(2).includes(2))await tell(2,2,2);else await say("Boston King nods to you.");});}})),
   per('bl2',44,150,'right',null,bxPerson('pass1',{name:'a passenger',words:['passenger','passengers','people','woman'],look:"Every passenger is a Black Loyalist. Every person on board has a paper like yours, or a story like yours."})),
@@ -2070,7 +2080,7 @@ ROOMS.meet={
   {id:'handbill',name:'a paper on the bench',words:['paper','notice','handbill','printed notice','bench'],when:()=>at(34)&&!has('handbill'),shape:[222,158,16,8],look(){return this.use();},use(){return script(()=>keep(34));}},
   per('hannah',134,160,'up',null,bxPerson('hannah',{words:['hannah','sister'],when:()=>bxMV()!=='school',look:()=>bxMV()==='dg'?"Hannah, your sister.":"Hannah is beside you, singing with her eyes closed.",talk(){return at(10)?script(()=>decide(10)):at(34)?script(async()=>{await upTo(34,3);await decide(34);}):say("Hannah nods to you.");}})),
   per('violet',226,150,'left',null,bxPerson('violet',{words:['violet','violet king'],when:()=>bxMV()==='meet',look:"Violet King.",talk(){return script(async()=>{if(!(at(10)&&await keep(10)))await say("Violet King nods to you.");});}})),
-  per('moses',112,170,'up',null,bxPerson('moses',{talk:"Moses stays close beside you.",words:['moses','nephew','boy'],look:()=>bxMV()==='school'?"Moses goes to the school every day. He comes home and teaches you new words.":"Moses, your nephew."})),
+  per('moses',112,170,'up',null,bxPerson('moses',{talk:()=>bxMV()==='school'?"“Your turn, Uncle Sam,” Moses says. “Try the word again. I’ll do it with you.”":"Moses stays close beside you.",words:['moses','nephew','boy'],look:()=>bxMV()==='school'?"Moses goes to the school every day. He comes home and teaches you new words.":"Moses, your nephew."})),
   per('phebe',150,172,'up',null,bxPerson('phebe',{talk:"Phebe holds on to your sleeve.",words:['phebe','niece','girl'],look:()=>bxMV()==='school'?"Phebe goes to the school every day.":"Phebe, your niece."})),
   per('bl2',44,150,'right','sit',bxPerson('c1',{name:'a neighbour',words:['neighbour','neighbor','people','everyone','congregation'],when:()=>bxMV()!=='school',noidle:1,look:hov('faith135')})),
   per('bl5',100,152,'right','sit',bxPerson('c2',{name:'a neighbour',words:[],when:()=>bxMV()!=='school',noidle:1,look:"Everyone joins in. People clap in time."})),
