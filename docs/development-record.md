@@ -35,6 +35,7 @@ Select the speech bubble and tap a passing animal, or use the suitcase and choos
 | [The Day the Soldiers Came](review-pictures/day-the-soldiers-came-dialogue.jpg) | 44 | 117 | 6 | 8 | Émile and Papa (701), the cat (703) and the parish hall (704). | [#176](https://github.com/NSEducation/storygames/pull/176) |
 | [What the Box Remembers](review-pictures/what-the-box-remembers-dialogue.jpg) | 33 | 91 | 6 | 6 | Sam at the meetinghouse (16), Isaac on the dock (205), Ruth fishing (501). | [#177](https://github.com/NSEducation/storygames/pull/177) |
 | [World War One](review-pictures/world-war-one-dialogue.jpg) | 44 | 122 | 5 | 8 | The orchard dog (1), the sergeant on drill (9), the bedside (313). | [#178](https://github.com/NSEducation/storygames/pull/178) |
+| [The Words We Carry](review-pictures/words-we-carry-dialogue.jpg) | 55 | 152 | 8 | 10 | Lizzie on the ice (15), Theresa’s visit after 231 (214) and Frank coming home (957). The memory note now recalls the leaky dam and the races. | [#179](https://github.com/NSEducation/storygames/pull/179) |
 
 The exchange counts include main and nearby conversations, interviews and questions tied to previous choices. Each exchange has two questions and two replies. Adventure edits are separate. Each release also updates its entries in the shared gallery.
 
