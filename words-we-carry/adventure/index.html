@@ -251,7 +251,7 @@ button:enabled:hover{filter:brightness(1.1)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.6.0', VERSION_LABEL='Lizzie’s Adventure · December 19, 2026 · Character proportions';
+const VERSION='1.8.0', VERSION_LABEL='Lizzie’s Adventure · December 21, 2026 · Conversations and hints';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -439,7 +439,7 @@ function updStuck(dt){if(locked()||msgCur||dlgOpen||cardFin||still()||!S.f['st_'
 function openMenu(){
  const sv=saveSlot||lsGet('save');
  dialog('<h2>The Words We Carry</h2><div class="btns col"><button data-a="save">Save game</button><button data-a="restore"'+(sv?'':' disabled')+'>Restore game</button><button data-a="chap">Chapters</button><button data-a="words">Words in this story</button><button data-a="games">Games from the story</button><button data-a="tsize">'+sizeLabel()+'</button><button data-a="motion">'+motionLabel()+'</button><button data-a="hint">Hint</button><button data-a="help">How to play</button><button data-a="about">About this adventure</button><button data-a="close">Back to the game</button></div>',
- {save(){saveSlot=snap();lsSet('save',saveSlot);closeDialog();say(playful()?"Game saved. Very wise. This is a 1990s adventure game, after all.":"Game saved.");},restore(){closeDialog();restoreSnap(sv,'Game restored.');},chap(){closeDialog();openChapters();},
+ {save(){saveSlot=snap();lsSet('save',saveSlot);closeDialog();say("Game saved.");},restore(){closeDialog();restoreSnap(sv,'Game restored.');},chap(){closeDialog();openChapters();},
   notes(){closeDialog();listDlg('History notes',S.notes.map(n=>'<li>'+esc(n)+'</li>'),'No notes yet. They are added as you play.');},
   words(){closeDialog();openWords();},
   games(){closeDialog();openGames();},tsize(b){cycleSize();b.textContent=sizeLabel();},motion(b){setMotion(motionOff);b.textContent=motionLabel();},hint(){closeDialog();showHint();},help(){closeDialog();openHelp();},about(){closeDialog();say(ABOUT,'About this adventure');},close(){closeDialog();}},true);
@@ -651,8 +651,18 @@ const ME={id:'me',name:'yourself',words:['me','myself','self','yourself','lizzie
  use:()=>quiet()?"Not now.":"You straighten your apron. There. Ready for anything.",talk:()=>quiet()?"You have nothing to say to yourself just now.":"You count to twenty under your breath, for the fun of it. Still fast."};
 function spotsHere(){const L=room.spots.filter(h=>!h.when||h.when());if(ME.when())L.push(ME);return L;}
 function spotAt(x,y){const L=spotsHere();let best=null;for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];if(!best)best=L[i];}}return best;}
-const DEF={look:h=>"It’s just "+(val(h.name)||'something')+".",use:()=>quiet()?"Not now.":pick(["You can’t do that.","Nothing happens.","Better leave that where it is."]),talk:()=>quiet()?"There is nothing to say to it.":pick(["It doesn’t answer. Most things don’t.","Silence. Long, awkward silence.","You would get more conversation out of a clam."])};
-function defItem(id,h){return quiet()?"Not now.":pick(["That doesn’t work.","The "+itemName(id)+" and "+(val(h.name)||'that')+" don’t go together.","Nothing happens. Nice try, though."]);}
+// Give a scene hint on the third missed action. Keep this out of saves and scores.
+let lastMiss=-1,missScene='',misses=0;
+function retryTip(text,empty=false){
+ if(S.scene!==missScene||actSeq!==lastMiss+(empty?0:1))misses=0;
+ missScene=S.scene;lastMiss=actSeq;
+ if(++misses<3)return text;
+ misses=0;
+ const n=typeof qStep==='function'?PG():null,st=n&&qStep(n);
+ return (st?qHintText(n,st,1):hintNow()[0])||text;
+}
+const DEF={look:h=>(val(h.name)||'Something here').replace(/^./,c=>c.toUpperCase())+'.',use:()=>retryTip("Try the eye for a closer look."),talk:()=>retryTip("Choose someone to talk to.")};
+function defItem(id,h){return retryTip("Try using that somewhere else.");}
 function lookAt(o){if(o.kind==='item')return say(val(ITEMS[o.obj].look));const r=val(o.obj.look);if(typeof r==='string')say(r);else if(r===undefined)say(DEF.look(o.obj));}
 const HOWWALK='To walk, pick the arrows, then press and hold on the picture. Lizzie walks toward the pointer and stops when you let go.';
 async function act(h,verb,item){
@@ -670,7 +680,7 @@ function onTap(x,y){
  hero.keyDir=null;const h=spotAt(x,y),v=S.verb;
  if(v==='walk'){++actSeq;walkTo(x,y);return;}
  if(v==='look'){if(h)lookAt({kind:'spot',obj:h});else say(val(room.desc));return;}
- if(!h){say(v==='talk'?(quiet()?"Nobody is there.":"You chat with the empty air. It is a very good listener."):v==='item'?"There is nothing there to use the "+itemName(S.item)+" on.":"There is nothing there to use.");return;}
+ if(!h){say(retryTip(v==='talk'?"Tap the person you want to talk to.":v==='item'?"Tap what you want to use this on.":"Tap something you want to use.",true));return;}
  act(h,v,S.item);
 }
 
@@ -693,7 +703,7 @@ function parse(raw){
  if(!verb){const o=resolve(toks);if(o)return lookAt(o);return say('I don’t understand “'+raw.trim()+'”.');}
  const rest=toks.slice(1),pi=rest.findIndex(w=>PREPS.has(w)),A=(pi<0?rest:rest.slice(0,pi)).filter(w=>!PREPS.has(w)),B=pi<0?[]:rest.slice(pi+1).filter(w=>!PREPS.has(w)),Pn=A.length?A:B;
  if(verb==='look'){if(!Pn.length||Pn.every(w=>['room','here','around','about'].includes(w)))return say(val(room.desc));const o=resolve(Pn,'spot');return o?lookAt(o):say(noSee(Pn));}
- if(verb==='talk'){if(!Pn.length)return say('Talk to whom?');const o=resolve(Pn,'spot');if(!o)return say(noSee(Pn));if(o.kind==='item')return say('The '+itemName(o.obj)+' has nothing to say.');return act(o.obj,'talk');}
+ if(verb==='talk'){if(!Pn.length)return say('Talk to whom?');const o=resolve(Pn,'spot');if(!o)return say(noSee(Pn));if(o.kind==='item')return say('Who would you like to talk to?');return act(o.obj,'talk');}
  if(verb==='go'){if(!Pn.length)return say('Go where?');const o=resolveKind(Pn,'spot');if(o)return o.obj.go?act(o.obj,'walk'):say(HOWWALK);return say(noSee(Pn));}
  if(verb==='give'||(A.length&&B.length)){let it=A,tg=B;if(!ITEMFIRST.has(vw)){it=B;tg=A;}if(!B.length){it=Pn;tg=Pn;}const io=resolveKind(it,'item'),to=resolveKind(tg,'spot');if(io&&to)return act(to.obj,'item',io.obj);if(!io&&verb==='give')return say("You don’t have that.");if(io&&!to)return say('Use the '+itemName(io.obj)+' on what?');}
  if(!Pn.length)return say(vw.charAt(0).toUpperCase()+vw.slice(1)+' what?');
@@ -715,13 +725,13 @@ sys(['notes','history','history notes'],()=>listDlg('History notes',S.notes.map(
 function soundCommand(on){toggleSound(on);say('Sound is now '+(soundOn?'on':'off')+'.');}
 sys(['sound'],soundCommand);sys(['sound on'],()=>soundCommand(true));sys(['sound off'],()=>soundCommand(false));
 const silly=(a,b)=>()=>say(playful()?a:b||'Not now.');
-sys(['xyzzy','plugh'],silly('A hollow voice says, “Wrong game.”'));
-sys(['dance','jig'],silly('You do a little jig. Johnny, wherever he is, would copy it badly.'));
-sys(['sing','hum'],silly('You hum a bit of something. It is mostly in tune.'));
+sys(['xyzzy','plugh'],silly('Try typing “look” to see what’s here.'));
+sys(['dance','jig'],silly('You dance a few steps, tapping out the beat.'));
+sys(['sing','hum'],silly('You hum a tune under your breath.'));
 sys(['wait','z'],()=>say('Time passes.'));
 sys(['count','count money','count tin','count the money','count the tin'],()=>has('tin')?script(countTin):say('Count what?'));
 sys(['hello','hi','kwe'],()=>say('Kwe’!'));
-sys(['quit','q'],silly('And leave your family to do their own arithmetic? Never.','You stay.'));
+sys(['quit','q'],()=>say('You can save your place in the menu before you leave.'));
 
 // ---------- keyboard ----------
 const cmdForm=$('#cmd'),cmdIn=$('#cmdin');
@@ -1453,7 +1463,7 @@ ROOMS.yard={
   if(v==='jul')for(let i=0;i<2;i++){const x=(t*14+i*150)%380-30,y=20+i*9+Math.sin(t*2+i)*3,f=Math.floor(t*5+i)%2;R('#f4f4f4',x,y,3,1);R('#f4f4f4',x-2,y-1+f*2,2,1);R('#f4f4f4',x+3,y-1+f*2,2,1);}
  },
  spots:[
-  {id:'sea',name:'the harbour',words:['harbour','harbor','water','sea','narrows','kjipuktuk'],shape:[0,50,320,44],look:()=>V()==='nov'?"The Narrows, grey as a slate. A ship is working its way up toward the Basin. There are always ships now, because of the war.":"The Narrows of Kjipuktuk. Your people have lived and camped around this harbour for thousands of years.",use:()=>playful()?"The water is right there. Unfortunately, so are your chores.":"Not now."},
+  {id:'sea',name:'the harbour',words:['harbour','harbor','water','sea','narrows','kjipuktuk'],shape:[0,50,320,44],look:()=>V()==='nov'?"The Narrows, grey as a slate. A ship is working its way up toward the Basin. There are always ships now, because of the war.":"The Narrows of Kjipuktuk. Your people have lived and camped around this harbour for thousands of years.",use:()=>playful()?"You can hear the water lapping at the shore. There’s work to finish here first.":"Not now."},
   {id:'halifax',name:'Halifax',words:['halifax','city','town','bells','churches','church'],shape:[0,30,320,20],look(){if(V()==='jul'){award('look1');return"Halifax. It is so close across the water that you can hear its church bells. There they go now.";}return"Halifax, across the water.";}},
   {id:'nhouse',name:'the neighbours’ house',words:['neighbours house','neighbors house','other house','neighbours'],shape:[264,60,52,42],look:"A neighbour’s house. Families have lived here at the cove for generations, in houses and wikuoms."},
   {id:'wikuom',name:'the wikuom',words:['wikuom','wigwam'],shape:[[160,64],[185,116],[135,116]],look(){award('look2');return"A neighbour’s wikuom: poles tied at the top and covered with overlapping sheets of birchbark.";},use:"You do not walk into other people’s homes without being asked. Nukumi Agnes would hear about it by supper."},
@@ -1463,7 +1473,7 @@ ROOMS.yard={
    use(){if(V()!=='jul')return"Not now.";if(!(S.f.dStarr||S.f.dMarket||S.f.dPiktuk))return"You could sit here all day. But three people want your help, and you have not helped anyone yet.";return script(async()=>{if(await yes("Nukumi Agnes is coming down from Sipekne’katik on the evening train. Sit on the step and wait for evening? (This moves the story on. You can still help the others first.)","Wait for evening"))goScene('eve');});}},
   {id:'sill',name:'the windowsill',words:['window','windowsill','sill'],shape:[20,100,26,20],at:[36,142],face:'up',look:()=>V()==='jul'&&!has('tin')?"The windowsill, where the money tin lives. The tin is not there. A trail of small, bare footprints leads off toward the beach.":"The window. The sill is where the money tin lives.",
    item(id){if(id==='tin'&&V()==='nov')return packTin('sill');}},
-  {id:'canoe',name:'the canoe',words:['canoe','boat','store'],shape:[202,94,62,14],at:[226,116],face:'up',look:()=>V()==='jul'&&!has('tin')?"The canoe, pulled up on the beach. Today it is also a store. The storekeeper is seven.":"The canoe, pulled up on the beach.",use:()=>playful()?"You are not allowed to take the canoe out alone. You asked. Twice.":"Not now."},
+  {id:'canoe',name:'the canoe',words:['canoe','boat','store'],shape:[202,94,62,14],at:[226,116],face:'up',look:()=>V()==='jul'&&!has('tin')?"The canoe, pulled up on the beach. Today it is also a store. The storekeeper is seven.":"The canoe, pulled up on the beach.",use:()=>playful()?"You’ll need company to take the canoe out.":"Not now."},
   {id:'bench',name:'Papa’s bench',words:['bench','workbench','root','hornbeam'],shape:[230,114,50,28],at:[250,146],face:'up',look:()=>(V()==='jul'?"Papa’s bench. He is shaping a hockey stick from a hornbeam root. ":"Papa’s bench. ")+"Mi’kmaw carvers made some of the first hockey sticks, each one from a single piece of wood.",use:"Papa’s crooked knife is not a toy. You know this because he says it every single day."},
   {id:'shavings',name:'the wood shavings',words:['shavings','shaving','curls','wood shavings'],when:()=>V()==='jul',shape:[236,138,32,6],at:[250,146],face:'up',look:"Curls of hornbeam, pale as butter, all around Papa’s bench.",
    use(){if(has('shaving')||S.f.gaveShaving)return"One moustache is plenty.";return script(async()=>{await reach();addItem('shaving');await say("You pick out a long, curly shaving. Held under your nose, it makes a very fine moustache. You know someone who would agree.");});}},
@@ -1495,9 +1505,9 @@ ROOMS.yard={
   per('johnny',240,103,'down','sit',{id:'johnny',words:['johnny','brother','storekeeper','store man'],at:[228,116],when:()=>V()!=='night'&&V()!=='oct',pos:()=>({jul:[240,103,'down','sit'],eve:[150,180,'right','sit'],eve2:[306,118,'left'],nov:[70,160,'down']})[V()],
    look:()=>V()==='jul'?(has('tin')?"Johnny, the store man. The moustache is holding up well.":"Your little brother Johnny. He is seven. He is sitting in the canoe with the family money tin, playing store."):"Johnny. He is seven, and he never stops moving, even sitting down.",
    talk(){const v=V();if(v!=='jul')return script(()=>talk('johnny',v==='nov'?"Are we taking the canoe?":v==='eve2'?"Last one in is a rotten egg!":"Shh. Nukumi is talking."));
-    if(has('tin'))return script(()=>talk('johnny',"The store man says: no credit."));return script(async()=>{await talk('johnny',"This is my store. Everything costs a hundred dollars.");await say("He hugs the money tin. He will not give it up for nothing. Storekeepers drive a hard bargain. Maybe he would trade.");});},
+    if(has('tin'))return script(()=>talk('johnny',"The shop’s closed. The shopkeeper’s busy with his moustache."));return script(async()=>{await talk('johnny',"This is my store. Everything costs a hundred dollars.");await say("Johnny hugs the tin. “I’ll take a trade,” he says. “What have you got?”");});},
    use(){if(V()!=='jul'||has('tin'))return"He is too quick to catch, and he knows it.";return script(async()=>{await reach();await talk('johnny',"A hundred dollars!");await say("You reach for the tin. Johnny hugs it tighter. You will have to offer the storekeeper something he wants.");});},
-   item(id){if(id==='shaving'&&!has('tin'))return script(async()=>{await reach(500);removeItem('shaving');S.f.gaveShaving=1;await say("You hold the shaving under your nose like a moustache. Johnny’s eyes go wide. He has never wanted anything so much in his whole life.");await talk('johnny',"I am the store man now.");addItem('tin');award('tin');feedback('coin');await say("He says it in his deepest voice, sticks the moustache under his own nose, and hands over the tin without even looking at it.\n\nNow count it for Mama. (Hold the tin, then tap yourself or Mama.)");});
+   item(id){if(id==='shaving'&&!has('tin'))return script(async()=>{await reach(500);removeItem('shaving');S.f.gaveShaving=1;await say("You hold the shaving under your nose like a moustache. Johnny’s eyes go wide. He reaches for the shaving.");await talk('johnny',"That’s a proper shopkeeper’s moustache! I’ll trade you the tin for it.");addItem('tin');award('tin');feedback('coin');await say("He says it in his deepest voice, sticks the moustache under his own nose, and hands over the tin without even looking at it.\n\nNow count it for Mama. (Hold the tin, then tap yourself or Mama.)");});
     if(id==='tin')return script(()=>talk('johnny',"No returns."));}}),
   per('agnes',172,170,'right','sit',{id:'agnes',words:['nukumi','agnes','grandmother','nukumi agnes'],when:()=>V()==='eve',at:[160,184],look:"Nukumi Agnes, Papa’s mother. She keeps the family’s stories, and she does not hand them out like candy.",talk(){return sayBack();}}),
   per('lonecloud',176,152,'left',null,{id:'lonecloud',words:['lonecloud','mr lonecloud','jerry'],when:()=>V()==='eve2'||V()==='night',at:[192,158],look:"Mr. Lonecloud. He has been everywhere, even on stage in the United States, and he knows how to write to the government.",talk(){if(V()==='eve2')return landDo(0);return "Mr. Lonecloud asked the government for forty dollars, to help families move to the reserve at Sipekne’katik if they wanted to. The government said no.";}}),
@@ -1507,7 +1517,7 @@ ROOMS.yard={
   per('n3',160,176,'right','sit',{id:'n3',words:['auntie'],when:()=>V()==='night',look:"One of the aunties, with a shawl around her shoulders.",talk:"“Somebody ask the young ones,” she says. “They are the ones who will have to live with it.”"})
  ]
 };
-ME.item=id=>id==='tin'?script(countTin):id==='shaving'?(playful()?"You try the moustache on. Very distinguished. Nobody is looking, which is a waste.":"Not now."):undefined;
+ME.item=id=>id==='tin'?script(countTin):id==='shaving'?(playful()?"You hold the shaving under your nose. “Good morning,” you say in your deepest voice.":"Not now."):undefined;
 
 scene('jul',{chap:'1. Kepe’kek, July 1916',room:'yard',at:[150,176,'down'],card:['Kepe’kek, Turtle Grove','July 1916'],setup(){S.f.t='jul';S.f.cv='jul';S.f.winter=0;},
  hint:()=>!has('shaving')&&!has('tin')?"The money tin is not on the windowsill. Look at the canoe. Then look under Papa’s bench for something a seven-year-old would trade for.":!has('tin')?"Hold the wood shaving (open your bag), then tap Johnny.":!S.f.counted?"Open your bag, hold the money tin, and tap yourself or Mama to count it.":"Talk to Papa, Mama or Grandpa Joe. Each of them wants a helper. When you have helped at least one, you can sit on the front step to wait for evening.",
@@ -2309,7 +2319,7 @@ julTalk('joe',[
  {q:"Safe travels, Grandpa.",end:1}]);
 julTalk('johnny',[
  {k:'s1',q:"What does your store sell?",a:()=>talk('johnny',"This is my store. Everything costs a hundred dollars.")},
- {q:"One money tin, please.",a:async()=>{await talk('johnny',"A hundred dollars!");await say("He hugs the money tin. He will not give it up for nothing. Storekeepers drive a hard bargain. Maybe he would trade.");}},
+ {q:"One money tin, please.",a:async()=>{await talk('johnny',"A hundred dollars! Unless you’ve got something good to trade?");await say("Johnny hugs the tin and watches your hands.");}},
  {k:'s3',q:"Mama wants that tin, Johnny.",a:()=>talk('johnny',"Mama can come to the store like everybody else.")},
  {q:"I will come back with something to trade.",end:1}],()=>!has('tin'));
 
@@ -2393,7 +2403,7 @@ node('yard',{id:'billets',name:'the billets of wood',words:['billets','billet','
 node('yard',{id:'coalpit',name:'the cold fire',words:['charcoal','ashes','fire pit'],when:()=>JUL()&&!LIT(),shape:[190,160,22,10],gives:'coal',cool:20,look:"The fire pit. Cold ashes, and black lumps of charcoal.",got:"You pick a lump of charcoal out of the ashes."});
 node('yard',{id:'gumtree',name:'the spruces',words:['spruce','spruces','gum','tree'],when:JUL,shape:[96,78,26,32],gives:'gum',cool:35,look:"Two spruces. Where a branch broke off long ago, gum has run down the bark and gone hard.",got:"You scrape a lump of hard gum from an old scar on the trunk."});
 // the animal the story hides on this page: the turtle, with the story's own words
-ROOMS.yard.spots.push({id:'turtle',name:'the turtle',words:['turtle','animal','mikjikj'],when:JUL,shape:[9,179,15,9],look(){return spotted('turtle');},use:"You let it be. It was here first."});
+ROOMS.yard.spots.push({id:'turtle',name:'the turtle',words:['turtle','animal','mikjikj'],when:JUL,shape:[9,179,15,9],look(){return spotted('turtle');},use:"You let the turtle be.",talk:()=>playful()?"“Surprised I can talk?” the turtle asks. “I’m surprised you waited for me to finish.”":"The turtle watches you."});
 {const b0=ROOMS.yard.bg,d0=ROOMS.yard.dyn;
  ROOMS.yard.bg=function(){b0.call(this);if(!JUL())return;
   R('#6e6a62',95,118,9,17);R('#efe9da',96,119,7,15);for(const y of[121,125,129])R('#6e6a62',97+(y%3),y,3,1);ell('#c9b48a',99.5,119,3.5,1.5);   // bark roll
@@ -3308,8 +3318,8 @@ function feedBird(){return script(async()=>{
 for(const rid of PETROOMS){const r=ROOMS[rid];if(!r){console.error('tame: no room '+rid);continue;}(r.crit=r.crit||[]).push(BCRIT);
  r.spots.push({id:'chick',name:'the chickadee',words:['chickadee','jiki’kes','jikikes','little bird','companion','pet','my chickadee'],when:birdHere,shape:()=>[B.x-8,B.y-10,16,14],
   look(){if(S.f.pet)return "The chickadee. It is not yours, exactly. It is a wild bird that has decided you are worth following.";spotted('chickadee');return say(S.f.tame?"It is watching your hands again. It remembers the fat.":"This one is watching your hands. A chickadee will take a bit of fat from a hand that holds very still.");},
-  use(){if(has('fat'))return feedBird();return S.f.pet?"It hops to your other shoulder. Nobody asked it to.":"You hold out an empty hand. The chickadee is not fooled.";},
-  talk(){return "“Chick-a-dee-dee-dee,” it says. You could not agree more.";},
+  use(){if(has('fat'))return feedBird();return S.f.pet?"It hops to your other shoulder.":"The chickadee looks from your empty hand to your face.";},
+  talk(){return playful()&&S.scene==='jul'?(S.f.pet?"“I tried both shoulders,” says the chickadee. “This one has a better view.”":"“I’ve been saying hello for ages,” says the chickadee. “You keep calling it singing.”"):"“Chick-a-dee-dee-dee,” the bird calls.";},
   item(id){return FOODS.has(id)?feedBird():"The chickadee is not interested in that.";}});}
 sys(['feed chickadee','feed the chickadee','feed bird','feed the bird','tame chickadee','tame the chickadee','tame bird','tame the bird'],()=>birdHere()?feedBird():say("There is no chickadee close enough to feed."));
 // the other animals are wild animals, and stay that way
