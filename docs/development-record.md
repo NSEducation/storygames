@@ -368,6 +368,10 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**21 December 2026** · [The Milling Table · #199](https://github.com/NSEducation/storygames/pull/199) · [Leaving Loch Broom](character-art.html#kirsty-clachan)
+
+Kirsty’s packing scene (3), the departure from Clachan (4) and the hidden churchyard (sK1) share the family and landscape from the start of her story. Her small and enlarged portrait and My Journey use the existing smile at the chest. She looks worried at the farewell. The [review notes](graphics-review.md#leaving-loch-broom--21-december-2026) cover the branch checks, historical evidence and open questions for community reviewers. The walking adventures and 3D quests remain separate work.
+
 **21 December 2026** · [The Milling Table · #198](https://github.com/NSEducation/storygames/pull/198) · [Kirsty and the spindle](character-art.html#kirsty-spindle)
 
 The gift at Loch Broom (2), both conversations with Seanmhair (5 and 6) and one ending with Kate at West River (55) now have separate paintings. Faces, hands and the hearth change with each moment. The gallery keeps the ending behind a spoiler control. Checked both choices, the ending, all 25 labels, motion and the gallery at phone and Chromebook sizes. See the [artwork review](graphics-review.md#kirsty-seanmhair-and-kate--21-december-2026) for checks and questions about the people, byre, clothing and spinning equipment. Community review remains open.

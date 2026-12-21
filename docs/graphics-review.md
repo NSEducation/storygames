@@ -2,6 +2,24 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Leaving Loch Broom · 21 December 2026
+
+[#199](https://github.com/NSEducation/storygames/pull/199) · [Compare the pictures](character-art.html#kirsty-clachan) · [Begin Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty)
+
+**The Milling Table, 3 and 4 and the secret churchyard.** Donald, six, is finding room for his favourite stone. His mother and his sister Kirsty, twelve, have watched him do this several times. The game now uses Kirsty’s smiling portrait by the open chest, in the enlarged portrait and in My Journey. At Clachan, her expression changes. She looks back at Mother while Donald holds her sleeve. Father watches the water. A farewell beside the church shows the people staying behind. Students can arrive straight from the opening, from the chest or after either conversation with Seanmhair. The family’s belongings leave all those paths possible.
+
+**What to show community reviewers**
+
+- Compare Mother, Kirsty and Donald at home with the family at the shore, including Father, neighbours, passengers and rowers. [Royal Museums Greenwich](https://www.rmg.co.uk/collections/objects/rmgc-object-3551) has an officer’s chest of the period. This family’s box, fittings and the position of the lid outside the frame are interpretations. [Baile nan Gàidheal, An Rubha](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/anrubha4.pdf#page=6) describes regional hearths. The family home, the fuel and the staging by firelight are inferred. Check the [bonnet](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/anrubha6.pdf#page=26), cap, ribbon and [shoes](https://www.dsl.ac.uk/entry/snd/brogue_n1). Clothing practices varied. Some inherited labels generalize them.
+- The [Clachan Lochbroom Heritage Trust](https://clht.org.uk/) describes the last communion and the rowing boats. The present church dates to 1817. The [Highland Historic Environment Record](https://her.highland.gov.uk/Monument/MHG7829) and [burial ground survey](https://clachanlochbroomburialground.co.uk/gravestones/) help place the scene. The small stone kirk, thatch, orientation, grave markers and path are an interpretation of the earlier site. The closer side view leaves the ship outside the frame. There are no invented readable inscriptions.
+- [The Hector reconstruction](https://htnsarchived.ca/pdf_Griffin/2003/Griffin-Vol28.4-Dec2003.pdf#page=4) supports three masts. [Patterson’s later history, p. 81](https://www.electriccanadian.com/history/novascotia/pictou/pictou.pdf#page=98) mentions painted imitation ports. Father’s explanation about pirates belongs to the story. Check the hull, rigging and boat handling. Scotland’s [grey seals](https://www.nature.scot/plants-animals-and-fungi/mammals/marine-mammals/seals) make the animal plausible. Its appearance that day is fictional.
+
+**Previous release.** Replayed [#198](https://github.com/NSEducation/storygames/pull/198) on GitHub Pages. Both spindle conversations, the ending, 25 detail labels, motion, the gallery and isolated cross-story views passed. All 60 comparison captures matched.
+
+**Visual review.** Compared with Sam and Hannah and Émile’s portraits, Donald’s concentration and the exchange of looks between Mother and Kirsty read clearly even on a phone. Lantern Reach and the West Pubnico dory in 701 informed the changing reflections, the scale of the boats against the shore and the timing of the oars. The fire picks out the folds of the cloth and the edges of the chest. The churchyard keeps the light and headlands of the departure. Review corrected the rowers’ direction, an extra oar, clipping at the cap and thatch, softness in the magnifier and a jump when gulls looped. The moving boat still softens slightly and closed lids look smoother than the surrounding paint at high magnification.
+
+**Checks.** GPT-6.3 Astra High handled integration, motion, gallery and testing. Astra Ultra handled the difficult artwork. A separate Astra Ultra reviewer checked the branches, sources, bias, before and after captures and corrections and cleared the batch for publication. Community review and testing on school hardware remain open. Chromium at 390 × 844 and 1366 × 768 covered all four approaches, both exits from each, the glint, seal, quiz, return visits, saves from before the update, portraits, My Journey, the comparison gallery and isolated views from Angus and Mary. Checked touch, keyboard, rotation, motion over time, reduced motion and 400% zoom. All 14 original labels and six additions work across 27 regions. The self-contained story grew by 2.1 MB. All five games passed the story and save checks. Six inventory rows changed. The full inventory check still stops at the older 701 follow-up discrepancy. Comparing all 22,700 entries against main found the same 815 outstanding discrepancies and none added here.
+
 ## Kirsty, Seanmhair and Kate · 21 December 2026
 
 [#198](https://github.com/NSEducation/storygames/pull/198) · [Compare all four scenes](character-art.html#kirsty-spindle) · [Open Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty)
@@ -523,7 +541,7 @@ The new painting batches in #180 and #182 through #191 directly covered 17 story
 | Angus | 34 | 20 | 11 |
 | Mary | 39 | 19 | 11 |
 
-**Resume in The Milling Table.** Recheck #198 on the live site, including the gallery ending. Next take Kirsty’s packing scene (3) and the departure at Clachan (4). Check Donald’s age, his stone and the three-masted Hector against 1, then follow the branches on deck and below (7 and 8). Revisit the spindle in 25 and Kate in Angus’s 218 and 245 as those passages come up. Continue through all three Gaelic stories before the adventure rooms and quests.
+**Resume in The Milling Table.** Recheck #199 on the live site, including the hidden location, the grey seal, the glint and the comparison gallery. Next follow Kirsty onto the Hector in 7 and 8. Preserve the gull, rail, fading hills, singing woman and the lantern below deck. Check both entrances to 8 and its three choices. Include the second Leaving picture from 7 in the cross-story checks. Revisit the spindle in 25 and Kate in Angus’s 218 and 245 as those passages come up. Carry the new character and location references into the later adventure and quest work. The walkable scenes at the house, church and boats are separate and remain open.
 
 **Returning to the other games**
 
