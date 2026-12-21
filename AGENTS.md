@@ -81,6 +81,19 @@ Read the [Storygames development record](docs/development-record.md) for sitewid
 
 ## Current project: graphics upgrade (December 2026)
 
+### Automatic artwork review across all five games
+
+Mark has requested GPT-6.3 Astra for the following assignments. The scheduled coordinator checks the available models and delegates the work with explicit model and reasoning settings. These assignments apply equally to each game's story illustrations, adventure rooms, 3D quests and other artwork.
+
+- **High** handles routine production, integration, animations, interaction checks and regression tests.
+- **Ultra** handles difficult scenes, including complex faces, sensitive historical events, challenging lighting and 3D staging.
+- **A separate Ultra reviewer** examines each batch before merge. Give the reviewer the actual game captures, relevant branches and sources. Check historical accuracy, bias and stereotypes, and have the reviewer check corrections. Follow the [review procedure](docs/graphics-review.md#review-before-publishing).
+- Record the assignments actually run, sources, findings and open questions in the PR. If a requested setting is unavailable, report the limitation, leave affected changes pending and continue other available work. AI review leaves community review open.
+
+Mark’s next classroom unit is Gaelic history. Finish **The Milling Table** first, starting with Kirsty, Angus and Mary’s story illustrations, then their adventure environments and optional quests. Continue through the other games once the Gaelic work is complete. Show each new illustration as it is ready, with a full-size link and short review notes. Continue publishing checked work unless Mark asks to pause.
+
+### Visual and technical standards
+
 - For 3D quests across all five games, Mark wants the highest achievable realism in High mode, with a separate School Chromebook setting. Use the playable [Lantern Reach](lantern-reach/README.md) scene as the visual benchmark. Inspect the full-size opening, motion, close-ups and interaction in the actual game. Work one quest at a time when needed. Record which parts still use earlier graphics in the [development record](docs/development-record.md#graphics-in-the-209-quests).
 - Goal: richer, more detailed illustrations and maps across all five games, with more things students can hover over or tap.
 - Mark has requested automatic review and improvement across every story illustration, character adventure and quest, including people and interiors. Resume from [the graphics review](docs/graphics-review.md) and [inventory](docs/graphics-inventory.csv). Use the [style guide](docs/style-guide.md) for continuity. Compare actual rendered views to the harbour. Passing functional tests alone does not complete a visual review.

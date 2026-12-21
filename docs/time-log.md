@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 80 | 580–780 |
-| Hands-on time | 30–50 hours | 304 minutes | 35 h 04 min to 55 h 04 min |
+| Prompts or tasks | 500–700 | 83 | 583–783 |
+| Hands-on time | 30–50 hours | 316 minutes | 35 h 16 min to 55 h 16 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 48 min to 56 h 20 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The eight December 21 prompts add one active day and thirty-two estimated minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 57 min to 56 h 35 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The eleven December 21 prompts add one active day and forty-four estimated minutes.
 
 ## Work since the baseline
 
@@ -69,6 +69,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted four openings and four hospital scenes with distinct expressions and checked their animations. | [#187](https://github.com/NSEducation/storygames/pull/187) [#188](https://github.com/NSEducation/storygames/pull/188) [#189](https://github.com/NSEducation/storygames/pull/189) [#190](https://github.com/NSEducation/storygames/pull/190) [#191](https://github.com/NSEducation/storygames/pull/191) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Counted remaining artwork across the five games and estimated the time for story scenes, adventures and quests. | [#192](https://github.com/NSEducation/storygames/pull/192) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Compared reasoning settings for artwork and suggested checks for historical accuracy and stereotyping. | [#193](https://github.com/NSEducation/storygames/pull/193) |
+| 2026-12-21 | Codex | 3 | 12 estimated | Set up High production and Ultra reviews for five games, put Gaelic stories first and added full-size previews. | [#194](https://github.com/NSEducation/storygames/pull/194) |
 
 ## Starting point
 
