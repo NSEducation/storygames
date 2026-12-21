@@ -2,6 +2,14 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Angus at Kinloch · 21 December 2026
+
+[#184](https://github.com/NSEducation/storygames/pull/184) · [Open the story](https://nseducation.github.io/storygames/milling-table/#character=angus) · [Compare the opening](opening-art.html#angus) · [Full painting](review-pictures/opening-milling-table-201-after.jpg)
+
+The Milling Table, passage 201. Angus holds his stick on the hillside. The two cattle, thatched homes and bay occupy different distances. The eagle still flies across the scene. The story and character page share one embedded painting. Compared the expressions and hands with Sam and Hannah, and the light, materials and distance with Lantern Reach. The new expressions and small environmental movements replace the earlier drawn poses. Ask Gaelic readers to check Angus’s age and clothing, the gathered hide shoes, the cattle, buildings and sightline over Kinloch. The arrangement of the homes is illustrative.
+
+Checked 390 × 844 and 1366 × 768 in Chromium, including all 5 original details, Look closer, keyboard and touch, motion and reduced motion, the comparison gallery, a choice and Undo, map and adventure opening. The remaining illustrations and playable locations need their own reviews. Community and physical device checks remain open.
+
 ## Ruth and Grandpa Isaac · 21 December 2026
 
 [#183](https://github.com/NSEducation/storygames/pull/183) · [Open the story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=ruth) · [Compare the opening](opening-art.html#ruth) · [Full painting](review-pictures/opening-what-the-box-remembers-501-after.jpg)
