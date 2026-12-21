@@ -66,7 +66,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted Sam and Hannah outside Fraunces Tavern and matched the nine interactive details to the new picture. | [#180](https://github.com/NSEducation/storygames/pull/180) |
 | 2026-12-21 | Codex | 2 | 8 estimated | Set Sam and Hannah as the character reference and Lantern Reach as the standard for every setting across all five games. | [#181](https://github.com/NSEducation/storygames/pull/181) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted four openings and Émile’s homecomings and rebuilt the playable West Pubnico doorstep. | [#182](https://github.com/NSEducation/storygames/pull/182) [#183](https://github.com/NSEducation/storygames/pull/183) [#184](https://github.com/NSEducation/storygames/pull/184) [#185](https://github.com/NSEducation/storygames/pull/185) [#186](https://github.com/NSEducation/storygames/pull/186) |
-| 2026-12-21 | Codex | 1 | 4 estimated | Repainted 2 story openings with attention to expression and movement. | [#187](https://github.com/NSEducation/storygames/pull/187) [#188](https://github.com/NSEducation/storygames/pull/188) |
+| 2026-12-21 | Codex | 1 | 4 estimated | Repainted 3 story openings with attention to expression and movement. | [#187](https://github.com/NSEducation/storygames/pull/187) [#188](https://github.com/NSEducation/storygames/pull/188) [#189](https://github.com/NSEducation/storygames/pull/189) |
 
 ## Starting point
 
