@@ -251,7 +251,7 @@ button:enabled:hover{filter:brightness(1.1)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.7.0', VERSION_LABEL='Émile’s Adventure · December 20, 2026 · West Pubnico wharf';
+const VERSION='1.8.0', VERSION_LABEL='Émile’s Adventure · December 21, 2026 · Conversations and hints';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -445,7 +445,7 @@ function updStuck(dt){if(locked()||msgCur||dlgOpen||cardFin||still()||!S.f['st_'
 function openMenu(){
  const sv=saveSlot||lsGet('save');
  dialog('<h2>The Day the Soldiers Came</h2><div class="btns col"><button data-a="save">Save game</button><button data-a="restore"'+(sv?'':' disabled')+'>Restore game</button><button data-a="chap">Chapters</button><button data-a="words">Words in this story</button><button data-a="docs">Real documents</button><button data-a="games">Games from the story</button><button data-a="tsize">'+sizeLabel()+'</button><button data-a="motion">'+motionLabel()+'</button><button data-a="hint">Hint</button><button data-a="help">How to play</button><button data-a="about">About this adventure</button><button data-a="close">Back to the game</button></div>',
- {save(){saveSlot=snap();lsSet('save',saveSlot);closeDialog();say(playful()?"Game saved. Very wise. This is a 1990s adventure game, after all.":"Game saved.");},restore(){closeDialog();restoreSnap(sv,'Game restored.');},chap(){closeDialog();openChapters();},
+ {save(){saveSlot=snap();lsSet('save',saveSlot);closeDialog();say("Game saved.");},restore(){closeDialog();restoreSnap(sv,'Game restored.');},chap(){closeDialog();openChapters();},
   notes(){closeDialog();listDlg('History notes',S.notes.map(n=>'<li>'+esc(n)+'</li>'),'No notes yet. They are added as you play.');},
   words(){closeDialog();openWords();},
   games(){closeDialog();openGames();},docs(){closeDialog();openDocs();},tsize(b){cycleSize();b.textContent=sizeLabel();},motion(b){setMotion(motionOff);b.textContent=motionLabel();},hint(){closeDialog();showHint();},help(){closeDialog();openHelp();},about(){closeDialog();say(ABOUT,'About this adventure');},close(){closeDialog();}},true);
@@ -669,8 +669,18 @@ const ME={id:'me',name:'yourself',words:['me','myself','self','yourself',HERO,'y
  look:()=>ME_LOOK,use:()=>"Not now.",talk:()=>"You have nothing to say to yourself just now."};
 function spotsHere(){const L=room.spots.filter(h=>!h.when||h.when());if(ME.when())L.push(ME);return L;}
 function spotAt(x,y){const L=spotsHere();let best=null;for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];if(!best)best=L[i];}}return best;}
-const DEF={look:h=>"It’s just "+(val(h.name)||'something')+".",use:()=>quiet()?"Not now.":pick(["You can’t do that.","Better leave that where it is."]),talk:()=>"There is nothing to say to it."};
-function defItem(id,h){return quiet()?"Not now.":pick(["That doesn’t work.","The "+itemName(id)+" and "+(val(h.name)||'that')+" don’t go together."]);}
+// Give a scene hint on the third missed action. Keep this out of saves and scores.
+let lastMiss=-1,missScene='',misses=0;
+function retryTip(text,empty=false){
+ if(S.scene!==missScene||actSeq!==lastMiss+(empty?0:1))misses=0;
+ missScene=S.scene;lastMiss=actSeq;
+ if(++misses<3)return text;
+ misses=0;
+ const n=typeof qStep==='function'?PG():null,st=n&&qStep(n);
+ return (st?qHintText(n,st,1):hintNow()[0])||text;
+}
+const DEF={look:h=>(val(h.name)||'Something here').replace(/^./,c=>c.toUpperCase())+'.',use:()=>retryTip("Try the eye for a closer look."),talk:()=>retryTip("Choose someone to talk to.")};
+function defItem(id,h){return retryTip("Try using that somewhere else.");}
 function lookAt(o){if(o.kind==='item'){const r=val(ITEMS[o.obj].look);return typeof r==='string'?say(r):r;}const r=typeof o.obj.look==='function'?o.obj.look.call(o.obj):o.obj.look;if(typeof r==='string')say(r);else if(r===undefined)say(DEF.look(o.obj));}
 const HOWWALK='To walk, pick the arrows, then press and hold on the picture. Émile walks toward the pointer and stops when you let go.';
 async function act(h,verb,item){
@@ -688,7 +698,7 @@ function onTap(x,y){
  hero.keyDir=null;const h=spotAt(x,y),v=S.verb;
  if(v==='walk'){++actSeq;walkTo(x,y);return;}
  if(v==='look'){if(h)lookAt({kind:'spot',obj:h});else say(val(room.desc));return;}
- if(!h){say(v==='talk'?(quiet()?"Nobody is there.":"You chat with the empty air. It is a very good listener."):v==='item'?"There is nothing there to use the "+itemName(S.item)+" on.":"There is nothing there to use.");return;}
+ if(!h){say(retryTip(v==='talk'?"Tap the person you want to talk to.":v==='item'?"Tap what you want to use this on.":"Tap something you want to use.",true));return;}
  act(h,v,S.item);
 }
 
@@ -711,7 +721,7 @@ function parse(raw){
  if(!verb){const o=resolve(toks);if(o)return lookAt(o);return say('I don’t understand “'+raw.trim()+'”.');}
  const rest=toks.slice(1),pi=rest.findIndex(w=>PREPS.has(w)),A=(pi<0?rest:rest.slice(0,pi)).filter(w=>!PREPS.has(w)),B=pi<0?[]:rest.slice(pi+1).filter(w=>!PREPS.has(w)),Pn=A.length?A:B;
  if(verb==='look'){if(!Pn.length||Pn.every(w=>['room','here','around','about'].includes(w)))return say(val(room.desc));const o=resolve(Pn,'spot');return o?lookAt(o):say(noSee(Pn));}
- if(verb==='talk'){if(!Pn.length)return say('Talk to whom?');const o=resolve(Pn,'spot');if(!o)return say(noSee(Pn));if(o.kind==='item')return say('The '+itemName(o.obj)+' has nothing to say.');return act(o.obj,'talk');}
+ if(verb==='talk'){if(!Pn.length)return say('Talk to whom?');const o=resolve(Pn,'spot');if(!o)return say(noSee(Pn));if(o.kind==='item')return say('Who would you like to talk to?');return act(o.obj,'talk');}
  if(verb==='go'){if(!Pn.length)return say('Go where?');const o=resolveKind(Pn,'spot');if(o)return o.obj.go?act(o.obj,'walk'):say(HOWWALK);return say(noSee(Pn));}
  if(verb==='give'||(A.length&&B.length)){let it=A,tg=B;if(!ITEMFIRST.has(vw)){it=B;tg=A;}if(!B.length){it=Pn;tg=Pn;}const io=resolveKind(it,'item'),to=resolveKind(tg,'spot');if(io&&to)return act(to.obj,'item',io.obj);if(!io&&verb==='give')return say("You don’t have that.");if(io&&!to)return say('Use the '+itemName(io.obj)+' on what?');}
  if(!Pn.length)return say(vw.charAt(0).toUpperCase()+vw.slice(1)+' what?');
@@ -735,7 +745,7 @@ sys(['sound'],soundCommand);sys(['sound on'],()=>soundCommand(true));sys(['sound
 const silly=(a,b)=>()=>say(playful()?a:b||'Not now.');
 sys(['wait','z'],()=>say('Time passes.'));
 sys(['hello','hi'],()=>say('Hello.'));
-sys(['quit','q'],silly('And leave your family to do their own arithmetic? Never.','You stay.'));
+sys(['quit','q'],()=>say('You can save your place in the menu before you leave.'));
 
 // ---------- keyboard ----------
 const cmdForm=$('#cmd'),cmdIn=$('#cmdin');
@@ -1495,11 +1505,11 @@ spotAt=function(x,y){const L=spotsHere();let best=null,ba=Infinity;
  if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);if(ts&&hitShape(ts,x,y))return t;}
 for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
 // 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
-{const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?(val(h.name)||'This person').replace(/^./,c=>c.toUpperCase())+(h.talk?' nods, but says nothing more just now.':' nods to you.'):t0(h);
- DEF.use=h=>h&&h.who?'Better not. Try talking instead.':u0(h);}
+{const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?"There’s a quiet pause.":t0(h);
+ DEF.use=h=>h&&h.who?retryTip('Use the speech bubble to talk.'):u0(h);}
 
 // 3. Talking to a person always gets an answer. Some people's talk reads out the rest of the page; once the page has all
-//    been told, that gave silence, which looked broken. Now, if talking shows nothing at all, the person nods instead.
+//    been told, that gave silence, which looked broken. Now, if talking shows nothing at all, acknowledge the pause.
 let MSGN=0;
 {const p0=pushMsg;pushMsg=function(){MSGN++;return p0.apply(this,arguments);};
  const a0=act;act=async function(h,verb){const n0=MSGN;const r=await a0.apply(this,arguments);
@@ -1606,7 +1616,7 @@ function qHintText(n,st,lv){const hs=st.hint||[];if(hs[lv])return val(hs[lv]);
  const l0=lookAt;lookAt=function(o){if(S&&!S.f.fin&&!busy&&o.kind==='spot'){const n=PG(),st=qStep(n);if(st&&qMatch(st,o.obj,'look')){script(()=>qDo(n,st));return;}
    const x=qExtraFor(n,o.obj,'look');if(x){script(()=>qExtra(n,x));return;}}return l0.apply(this,arguments);};}
 // while a quest is on, the page's later words, its notes, its choices and the way out all wait
-const qWait=n=>say(pick(["There is something to do here first.","Not yet. Something here still needs doing.","Wait. Look around first: something here needs doing."]),'Not yet');
+const qWait=n=>say(qStep(n)?qHintText(n,qStep(n),1):hintNow()[0]||'Look around before moving on.','Hint');
 {const t0=tell;tell=async function(n,a,b){n=String(n);if(qOn(n)){const u=qUnlocked(n),to=b===undefined?ORIG[n].p.length-1:b;if((a||0)>u)return;return t0(n,a,Math.min(to,u));}return t0(n,a,b);};
  const f0=facts;facts=async function(n){if(qOn(String(n)))return;return f0(n);};
  const o0=offer;offer=async function(n,i){n=String(n);if(qOn(n)){await rest(n);return qWait(n),false;}const g=GATE[n]&&GATE[n][i];if(g&&!g.need()){await rest(n);return say(val(g.lock),'Not yet'),false;}return o0(n,i);};
@@ -1619,18 +1629,12 @@ const qWait=n=>say(pick(["There is something to do here first.","Not yet. Someth
  const tp=window.__told.page;window.__told.page=n=>{qSkip=1;try{tp(n);}finally{qSkip=0;}};}   // tests jump freely
 
 // ---------- A little humour, in everyday moments only ----------
-// When a player tries something that does nothing, the answer can be funny, but never on a serious page: never in a
-// quiet place, never near the deportation, sickness, death, war or the Explosion, and never about anyone's people.
+// Keep light exchanges out of serious scenes.
 const GRAVE=/\b(die[sd]?|dying|dead|death|bur(y|ied|ial)|grave|funeral|sick|sickness|fever|smallpox|flu|influenza|cough\w*|wound\w*|hurt|blood|bleed\w*|shot|shots|shoot\w*|kill\w*|drown\w*|burn\w*|explosion|deport\w*|exile|prisoners?|prison|chains|irons|bayonets?|muskets?|guns?|attack\w*|raid|fight\w*|battle|trench\w*|enslaved|slaves?|slavery|cry|cries|crying|tears|weep\w*)\b/i;
 // a storyline can add pages (QCFG.nofun) and words (QCFG.grave: for 1755, the soldiers and the ships) that keep the jokes away
 const QCFG={nofun:[],grave:null,only:null};   // only: if set, jokes only on these pages
 const fun=()=>{if(!S||S.f.fin||quiet())return false;const n=PG();if(!n||!ORIG[n]||QCFG.nofun.includes(n)||(QCFG.only&&!QCFG.only.includes(n)))return false;const txt=ORIG[n].p.join(' ');
  return !GRAVE.test(txt)&&!(QCFG.grave&&QCFG.grave.test(txt));};
-{const nm=h=>val(h.name)||'that',U=s=>s.charAt(0).toUpperCase()+s.slice(1);
- const use0=DEF.use,talk0=DEF.talk,di0=defItem;
- DEF.use=h=>fun()&&!h.who?pick(["You give "+nm(h)+" a gentle poke. Nothing happens.",U(nm(h))+" stays exactly where it is. It seems happy there.","If you do that, someone will ask what you think you are doing.","That would only make a mess, and you know who would have to clean it up.","Nothing. Not even a squeak."]):use0(h);
- DEF.talk=h=>fun()&&!h.who?pick(["You say hello to "+nm(h)+". It does not say hello back.",U(nm(h))+" has nothing to say. It is a very good listener, though.","You talk to "+nm(h)+" for a while. It keeps its opinions to itself."]):talk0(h);
- defItem=function(id,h){return fun()&&!(h&&h.who)?pick(["You hold the "+itemName(id)+" up to "+nm(h)+". Neither of them is impressed.","The "+itemName(id)+" and "+nm(h)+" have nothing in common.","That does not work, but it was a brave try."]):di0(id,h);};}
 
 // ===== ÉMILE'S KEEPSAKES (the story's own, with the story's own words) =====
 const KEEP={rope:['rope',['rope','coil']],compass:['compass',['compass']],medal:['Mémère’s medal',['medal']],rosin:['fiddle rosin',['rosin']],
@@ -2447,8 +2451,8 @@ ROOMS.hall={
   {id:'crowd',name:'the crowd',words:['crowd','people','men','young men','walls','benches'],shape:[14,118,296,50],look:"The hall is so full that the young men stand along the walls."},
   per('stehelin',180,118,'down',null,bxPerson('stehelin',{name:'Major Stehelin',words:['major','stehelin','officer','sign','165th','battalion'],look:"Major Émile Stehelin, from New France, near Weymouth, speaks in French.",
    talk(){if(!at(704))return say("He nods to you.");return script(async()=>{if(untold(704).includes(1)){await upTo(704,1);return;}if(untold(704).length)await rest(704);await offer(704,0);});}})),
-  per('oldfisher',300,160,'left',null,bxPerson('oldfisher',{name:'an old fisherman',words:['old fisherman','fisherman','old man'],look:"An old fisherman at the back.",talk:"He shakes his head."})),
-  per('alice',26,160,'right',null,bxPerson('alice',{name:'Alice Comeau',words:['alice','comeau','tin box','box','money','collecting'],look:"By the door, a young woman from Clare named Alice Comeau is collecting money for the battalion in a tin box.",talk:"She holds out the tin box."})),
+  per('oldfisher',300,160,'left',null,bxPerson('oldfisher',{name:'an old fisherman',words:['old fisherman','fisherman','old man'],look:"An old fisherman at the back.",talk:"“Can you hear him from back here?” you ask. “Every word,” the fisherman says, shaking his head."})),
+  per('alice',26,160,'right',null,bxPerson('alice',{name:'Alice Comeau',words:['alice','comeau','tin box','box','money','collecting'],look:"By the door, a young woman from Clare named Alice Comeau is collecting money for the battalion in a tin box.",talk:"“What’s the tin for?” you ask. “I’m collecting for the battalion,” Alice says. “You can ask without putting a coin in.”"})),
   per('basile',150,168,'right',null,bxPerson('basile',{name:'Basile Surette',words:['basile','surette','friend','highlanders','kilt'],look:"Your friend Basile Surette.",
    talk(){if(!at(704))return say("He grins at you.");return script(async()=>{if(untold(704).length){await rest(704);return;}await offer(704,1);});}})),
   per('odile',40,172,'right',null,bxPerson('odile704',{name:'Odile',words:['odile','sister','family','home','boat'],noidle:1,look:"Your little sister Odile, who is twelve and misses nothing, is watching you from the door.",
@@ -2480,8 +2484,8 @@ ROOMS.meteghan={
    talk(){if(!at(710))return say("“Attention.”");return script(async()=>{if(untold(710).length){await rest(710);return;}await offer(710,0);});}})),
   per('fabien',200,164,'left',null,bxPerson('fabien710',{name:'Fabien Aucoin',words:['fabien','aucoin','fiddle','music','riddles'],when:()=>emOn(710),look:"In the next tent is Fabien Aucoin, from Chéticamp.",
    talk(){return script(async()=>{if(untold(710).length){await rest(710);return;}await offer(710,1);});}})),
-  per('s2',60,150,'right',null,bxPerson('men710',{name:'the men',words:['men','soldiers','boy','moncton'],when:()=>emOn(710,711),look:"The men come from Acadian communities across the Maritimes.",talk:"He nods to you."})),
-  per('s3',268,152,'left',null,bxPerson('men710b',{name:'a soldier',words:['soldier'],when:()=>emOn(710,711),look:"They all speak French, but not the same French.",talk:"He nods to you."}))
+  per('s2',60,150,'right',null,bxPerson('men710',{name:'the men',words:['men','soldiers','boy','moncton'],when:()=>emOn(710,711),look:"The men come from Acadian communities across the Maritimes.",talk:"“Where’s home?” one of the men asks. “West Pubnico,” you tell him."})),
+  per('s3',268,152,'left',null,bxPerson('men710b',{name:'a soldier',words:['soldier'],when:()=>emOn(710,711),look:"They all speak French, but not the same French.",talk:"“Say that again, would you? I want to hear how you say it back home.”"}))
  ]
 };
 
@@ -2503,8 +2507,8 @@ ROOMS.belltent={
   {id:'lantern',name:'the lantern',words:['lantern','light','pole'],shape:[150,50,20,20],look:"The tent is warm and loud."},
   per('fabien',120,168,'right','sit',bxPerson('fabien712',{name:'Fabien',words:['fabien','fiddle','riddle','devinette'],noidle:1,when:()=>at(712),look:"Fabien tunes his fiddle with his ear right against the wood.",
    talk(){return script(async()=>{if(untold(712).length){await rest(712);return;}if(!S.f.r12asked){S.f.r12asked=1;if(await riddle('r12')){await say(GAME.riddles.r12.win);if(!has('rosin')){addItem('rosin');award('keep_rosin');}}return;}await say("Fabien plays a reel from Chéticamp.");});}})),
-  per('s4',60,166,'right','sit',bxPerson('men712',{name:'the boy from Moncton',words:['boy','moncton'],noidle:1,when:()=>at(712),look:"The boy from Moncton asks one that nobody can answer for two whole days.",talk:"He grins."})),
-  per('s5',230,170,'left','sit',bxPerson('men712b',{name:'a soldier',words:['soldier','men'],noidle:1,when:()=>at(712),look:"Here, every village has its own.",talk:"He laughs."}))
+  per('s4',60,166,'right','sit',bxPerson('men712',{name:'the boy from Moncton',words:['boy','moncton'],noidle:1,when:()=>at(712),look:"The boy from Moncton asks one that nobody can answer for two whole days.",talk:"“Just a hint?” you ask. He grins. “That’s what you all keep asking.”"})),
+  per('s5',230,170,'left','sit',bxPerson('men712b',{name:'a soldier',words:['soldier','men'],noidle:1,when:()=>at(712),look:"Here, every village has its own.",talk:"“If you get the answer, tell me first. I’d like to sleep tonight.”"}))
  ]
 };
 
@@ -2728,7 +2732,7 @@ ROOMS.lajoux={
   {id:'road',name:'the hauling road',words:['road','hauling road','horses','haul','team','village'],shape:[150,112,64,76],look:"The road down the mountain.",
    use(){if(at(724))return script(async()=>{if(untold(724).length)await rest(724);await offer(724,1);});return say("Not now.");}},
   {id:'no2mill',name:'the next mill',words:['next mill','no 2','no. 2','construction company','black soldiers'],when:()=>emLV()==='summer',shape:[20,82,76,36],look:"At the next mill, the workers are the Black soldiers of No. 2 Construction Company, the battalion you saw at Halifax."},
-  {id:'horses',name:'Bijou and Pacha',words:['horses','horse','bijou','pacha'],when:()=>at(726),shape:[122,146,66,26],look:"Two horses, big brown mountain horses called Bijou and Pacha.",talk:"Bijou is gentle. Pacha bites."},
+  {id:'horses',name:'Bijou and Pacha',words:['horses','horse','bijou','pacha'],when:()=>at(726),shape:[122,146,66,26],look:"Two horses, big brown mountain horses called Bijou and Pacha.",talk:()=>fun()?"Pacha flicks an ear. “You talk to horses all day, Émile. Why so surprised when one answers?”":"Bijou stands quietly beside Pacha."},
   per('baker',192,140,'left',null,bxPerson('baker724',{name:'the baker',words:['baker','bread','woman','village'],when:()=>at(724),look:"In the village below the camp, the people speak French.",
    talk(){return script(async()=>{if(untold(724).includes(2))await upTo(724,2);else await say("She gives you a loaf.");});}})),
   per('isaacw',282,142,'left',null,bxPerson('isaac725',{name:'Isaac Ward',words:['isaac','ward','sawyer','share','parcel','crew','birchtown'],when:()=>emOn(725,727,728,729,730),look:"His name is Isaac Ward, and he is from Birchtown, near Shelburne.",
@@ -3552,7 +3556,7 @@ QCFG.nofun=['725','728','730','891','892','893','768','785','784'];
 // ---------- part 1: West Pubnico, the training camps, Christmas ----------
 // 701. On the wharf with Papa: haul a trap, then read the new poster. Then the three choices, as before.
 questify(701,{open:0,steps:[
- {touch:'traps',tell:1,say:"You haul up a trap. The lobster inside waves a claw at you, as if this is all your fault.",hint:["Papa has traps to pull. Give him a hand.","The lobster traps."]},
+ {touch:'traps',tell:1,say:"You haul up a trap. A lobster raises one claw.",hint:["Papa has traps to pull. Give him a hand.","The lobster traps."]},
  {look:'poster',tell:4,hint:["There is something new in the window of the store.","Look at the poster."]}]});
 // 702. Papa's answer: help him rebait a trap while he thinks; then his answer, and the compass.
 questify(702,{open:0,steps:[
@@ -3561,7 +3565,7 @@ questify(702,{open:0,steps:[
  done:async()=>{await rest(702);if(!has('compass')){addItem('compass');award('keep_compass');await say(GAME.items.compass.text,GAME.items.compass.name);}goPage(704);}});
 // 711. Learning the English commands, then teaching them to the others.
 questify(711,{open:-1,steps:[
- {talk:'sergeant710',tell:0,say:"You practise the commands on a tent pole first. It obeys every one.",hint:["Some of the men don’t understand the drill. Someone speaks both languages.","The sergeant from Moncton: talk to him."]},
+ {talk:'sergeant710',tell:0,say:"“Louder, Landry!” the sergeant calls. “I’m right here and I barely heard you. Try the tent at the far end.”",hint:["Some of the men don’t understand the drill. Someone speaks both languages.","The sergeant from Moncton: talk to him."]},
  {talk:'men710',tell:1,hint:["The men in your tent have a question.","Talk to the men."]},
  {look:'sergeant710',tell:2,hint:["Someone is watching you explain.","Look at the sergeant."]}]});
 // 715. Laughing with Lucien, then teaching him an Acadian word.
@@ -3572,39 +3576,39 @@ questify(716,{open:0,steps:[
  {talk:'lucien714',tell:2,hint:["You are flat on your back. Lucien is standing over you.","Talk to Lucien."]}]});
 // 719. Christmas on the docks at Saint John: carry the cargo, then the schoolteacher's gift.
 questify(719,{open:-1,steps:[
- {touch:'cargo',tell:1,say:"A sack of flour wins the first round. You win the next forty.",hint:["There are ships to unload, holidays or not.","Carry the cargo."]},
+ {touch:'cargo',tell:1,say:"You shift a sack of flour onto your shoulder and carry it off the ship.",hint:["There are ships to unload, holidays or not.","Carry the cargo."]},
  {talk:'teacher719',tell:2,hint:["A family has asked you to supper. Their son has something for you.","Talk to the schoolteacher."]}],
  done:async()=>{await rest(719);if(!has('dictionary')){addItem('dictionary');award('keep_dictionary');await say(GAME.items.dictionary.text,GAME.items.dictionary.name);}goPage(720);}});
 
 // ---------- part 2: England, La Joux, the Highlanders, the college ----------
 // 726. The horses Bijou and Pacha, then Monsieur Vuillet.
 questify(726,{open:0,steps:[
- {touch:'horses',tell:1,say:"Pacha tries to eat your sleeve. Bijou looks embarrassed for him.",hint:["Your two horses need to get to know you.","Bijou and Pacha: give them a pat."]},
+ {touch:'horses',tell:1,say:"“Easy, Pacha,” you say, easing your sleeve out of reach. “I need that.”",hint:["Your two horses need to get to know you.","Bijou and Pacha: give them a pat."]},
  {talk:'vuillet726',tell:2,hint:["An old carter knows how to talk to horses.","Talk to Monsieur Vuillet."]}]});
 // 728. Sharing the parcel from home with Isaac's crew (for the African Nova Scotian reviewers: the story's own words).
 questify(728,{open:0,steps:[
  {talk:'isaac725',tell:2,hint:["There are plenty of cookies to go round.","Share them with Isaac: talk to him."]}]});
 // 740. Camp Aldershot: yes, a kilt.
 questify(740,{open:0,steps:[
- {talk:'basile740',tell:1,say:"Basile takes one look at you in your kilt and has to sit down.",hint:["The quartermaster has given you your new uniform. Basile wants to see it.","Talk to Basile."]}]});
+ {talk:'basile740',tell:1,say:"“How does it feel?” Basile asks. “Ask me again when the wind dies down.”",hint:["The quartermaster has given you your new uniform. Basile wants to see it.","Talk to Basile."]}]});
 // 742. The pipes behind the cookhouse: Sergeant MacLeod, and a song in return.
 questify(742,{open:0,steps:[
  {talk:'macleod740',tell:2,hint:["Sergeant MacLeod has played you a tune. Give him one back.","Talk to Sergeant MacLeod."]}]});
 // 774. A letter to L'Évangéline.
 questify(774,{open:-1,steps:[
- {touch:'papers',tell:1,say:"You write it out four times. The fourth one is the best. The third one had a cat’s paw print on it.",hint:["You have something to say to every Acadian who reads the newspaper.","Write your letter: the bound newspapers."]}]});
+ {touch:'papers',tell:1,say:"You read the letter aloud, make a few changes and write out a clean copy.",hint:["You have something to say to every Acadian who reads the newspaper.","Write your letter: the bound newspapers."]}]});
 
 // ---------- part 3: La Joux in 1918, the Starr factory, conscription ----------
 // 731. A letter to Odile, past the censor.
 questify(731,{open:-1,steps:[
- {touch:'hut',tell:2,say:"The censor will have to read all about Pacha’s table manners. Serves him right.",hint:["You owe Odile a letter. Write it by candlelight.","Write in the army hut."]}]});
+ {touch:'hut',tell:2,say:"You leave out the name of the place. There’s room to tell Odile about the horses.",hint:["You owe Odile a letter. Write it by candlelight.","Write in the army hut."]}]});
 // 733. Dominion Day: the tug-of-war (then the race or the rest of the day, as before).
 questify(733,{open:0,steps:[
  {touch:'rope733',tell:1,say:"You dig in your heels and pull with everything you have. So does Isaac’s crew. They pull together on the count of three.",hint:["The tug-of-war is about to start. Your crew needs you.","Grab the tug-of-war rope."]},
  {look:'rope733',tell:2,hint:["Who is cheering?","Look at the rope, and the crowd around it."]}]});
 // 775. The Starr factory: the grinding wheel, the hockey sticks, and Peter (the story's own words).
 questify(775,{open:-1,steps:[
- {touch:'wheel',tell:0,say:"The wheel throws sparks like a blacksmith’s fire. You keep both eyebrows. Just.",hint:["You have a job sharpening skates.","The grinding wheel."]},
+ {touch:'wheel',tell:0,say:"Sparks fly as you hold the skate blade to the wheel.",hint:["You have a job sharpening skates.","The grinding wheel."]},
  {look:'sticks',tell:2,hint:["The best hockey sticks are not made in the factory at all.","Look at the hockey sticks."]},
  {talk:'peter775',tell:3,hint:["Peter has seen your face.","Talk to Peter."]}]});
 // 779. Camp Aldershot again: the other conscripts.
