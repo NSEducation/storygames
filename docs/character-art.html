@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.5.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · Kirsty and Donald at Loch Broom">
+<meta name="VERSION" content="1.6.0">
+<meta name="VERSION_LABEL" content="December 21, 2026 · Kirsty aboard the Hector">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -58,6 +58,7 @@ footer{padding-top:1.3rem;border-top:1px solid #c3cdbd;margin-top:1.4rem}
  figcaption{font-size:.84rem;top:.42rem;left:.42rem;padding:.12rem .5rem}
 }
 .story-pictures figcaption{position:static;display:inline-block;margin-top:.35rem}
+.story-pictures>.note+section{margin-top:.6rem}
 details{margin-top:1.2rem;border-top:1px solid #bdc9bb;padding-top:.55rem}
 summary{cursor:pointer;width:fit-content;min-height:44px;padding:.7rem 0;color:#16554e;font-weight:bold}
 summary:hover{text-decoration:underline}
@@ -133,7 +134,17 @@ const clachan={
     'A row of dark gravestones stands beside a small church with a steeple. The loch and hills fill the background.',
     'Weathered gravestones lean in the long grass. A path leads to a low stone church with a thatched roof beside the loch.']
 };
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan);
+const hector={
+  id:'kirsty-hector', label:'Kirsty aboard the Hector', game:'The Milling Table',
+  slug:'milling-table', key:'kirsty', folder:'hector',
+  note:'The painting is an artist’s reconstruction. Photography did not yet exist in 1773.',
+  moments:[
+    [7,'The last hill','Leaving Loch Broom, July 1773',
+     'Kirsty raises one hand beside a woman in a red gown. A gull flies low over the deck, with green hills behind it.',
+     'Kirsty rests a hand on the rail and looks back at the hills. Beside her, a woman holding a pair of small shoes sings softly with her eyes closed.']
+  ]
+};
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -187,16 +198,25 @@ function render(){
   start.textContent='Open storyline →';
   const pictures=byId('plates');
   pictures.classList.toggle('story-pictures',!!row.moments);
-  if(row.spoiler){
+  if(row.folder){
     const folder='review-pictures/'+row.folder+'/';
     const compare=([id,title,context,before,after])=>{
       const where=typeof id==='number'?context+' · Passage '+id:context;
       return plate(title,where,[folder+'earlier-'+id+'.webp',folder+id+'.webp'],[before,after],[1942,809]);
     };
-    const details=document.createElement('details'),summary=document.createElement('summary');
-    summary.textContent=row.summary;
-    details.append(summary,compare(row.spoiler));
-    pictures.replaceChildren(...row.moments.map(compare),details);
+    pictures.replaceChildren(...row.moments.map(compare));
+    if(row.note){
+      const note=document.createElement('p');
+      note.className='note';
+      note.textContent=row.note;
+      pictures.prepend(note);
+    }
+    if(row.spoiler){
+      const details=document.createElement('details'),summary=document.createElement('summary');
+      summary.textContent=row.summary;
+      details.append(summary,compare(row.spoiler));
+      pictures.append(details);
+    }
     return;
   }
   if(row===armouries){

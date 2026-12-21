@@ -368,6 +368,10 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**21 December 2026** · [The Milling Table · #201](https://github.com/NSEducation/storygames/pull/201) · [Kirsty aboard the Hector](character-art.html#kirsty-hector)
+
+In 7, Kirsty rests a hand on the ship’s rail and watches the last hill. A woman sings beside her. The [review notes](graphics-review.md#the-last-hill--21-december-2026) distinguish the painting from historical evidence. The gallery includes the earlier drawing. Choose the rail at Clachan to see this picture. The alternative path still leads straight to the hold.
+
 **21 December 2026** · [The Milling Table · #199](https://github.com/NSEducation/storygames/pull/199) · [Leaving Loch Broom](character-art.html#kirsty-clachan)
 
 Kirsty’s packing scene (3), the departure from Clachan (4) and the hidden churchyard (sK1) share the family and landscape from the start of her story. Her small and enlarged portrait and My Journey use the existing smile at the chest. She looks worried at the farewell. The [review notes](graphics-review.md#leaving-loch-broom--21-december-2026) cover the branch checks, historical evidence and open questions for community reviewers. The walking adventures and 3D quests remain separate work.
