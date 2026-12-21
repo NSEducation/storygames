@@ -33,6 +33,7 @@ Select the speech bubble and tap a passing animal, or use the suitcase and choos
 | --- | ---: | ---: | ---: | ---: | --- | --- |
 | [The Milling Table](review-pictures/milling-table-dialogue.jpg) | 33 | 108 | 7 | 6 | Kirsty’s dog (1), Effie and the string (210), Mary at the market (507). The hall label in 543 now agrees with the passage’s spring date. | [#175](https://github.com/NSEducation/storygames/pull/175) |
 | [The Day the Soldiers Came](review-pictures/day-the-soldiers-came-dialogue.jpg) | 44 | 117 | 6 | 8 | Émile and Papa (701), the cat (703) and the parish hall (704). | [#176](https://github.com/NSEducation/storygames/pull/176) |
+| [What the Box Remembers](review-pictures/what-the-box-remembers-dialogue.jpg) | 33 | 91 | 6 | 6 | Sam at the meetinghouse (16), Isaac on the dock (205), Ruth fishing (501). | [#177](https://github.com/NSEducation/storygames/pull/177) |
 
 The exchange counts include main and nearby conversations, interviews and questions tied to previous choices. Each exchange has two questions and two replies. Adventure edits are separate. Each release also updates its entries in the shared gallery.
 
