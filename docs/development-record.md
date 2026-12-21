@@ -8,6 +8,14 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The Hector at sea · 21 December 2026
+
+[The Milling Table](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the four scenes](character-art.html#kirsty-whale) · [Review, sources and recordings](graphics-review.md#the-hector-at-sea--21-december-2026) · [#210](https://github.com/NSEducation/storygames/pull/210)
+
+Rechecked #208 on the live site, including a saved Kirsty game, Angus at the milling board and the recorded cover. The published motion guidance in #209 also passed at all three widths. Applied it to Kirsty on deck in 12, both responses to illness in 13 and 14 and the gale in 15. The people stay still. Look for the whale’s breath and a passing bird, a flicker of light beside the bunks, or spray at the bow. Donald’s scene stays quiet. In 12 students can also discover the whale in Look closer. In 13 all four faces fit the first phone view.
+
+Use [the sea passage test](../review-tests/milling_sea.py) to check all six paths from 8 to 16, including the notes, saved return, zoom, motion and Undo on phone and Chromebook layouts. All 117 story pictures were compared with #209. The other 113 produced identical SVG, and all 117 portrait images matched. Only the four passages and their portrait checks changed in the [inventory](graphics-inventory.csv). The full inventory check still stops at the pre-existing Acadian 701 follow-up. Comparing all 22,700 entries with the earlier version found the same 803 unrelated mismatches. The new paintings add about 2.69 MB to the self-contained game. The gallery recordings are separate. Community and school device review remain open.
+
 ## A song at the milling board · 21 December 2026
 
 [The Milling Table](https://nseducation.github.io/storygames/milling-table/) · [Compare the cover](character-art.html#milling-board) · [Video](review-pictures/milling-board/title-motion.mp4) · [Sources and open questions](graphics-review.md#the-milling-frolic--21-december-2026) · [#208](https://github.com/NSEducation/storygames/pull/208)
