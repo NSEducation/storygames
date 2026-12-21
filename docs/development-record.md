@@ -8,6 +8,16 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Three paths from the family bunk · 21 December 2026
+
+[The Milling Table](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the first pair](character-art.html#kirsty-dance) · [Sources and open questions](graphics-review.md#three-choices-aboard-the-hector--21-december-2026) · [#207](https://github.com/NSEducation/storygames/pull/207)
+
+At Clachan go below deck, directly or by way of the rail. Choose what Kirsty does at the bunk. Share an oatcake to see Donald try a dance step, save it to read his joke, or spin to teach Annie and three other girls. Each choice leads to passage 12. Use Undo to try the others. Only sharing opens the later path to the piper’s ending.
+
+The illustrations in 9–11 have 11, 8 and 11 notes respectively. All 16 earlier notes remain available. Each picture has its own recording in the gallery. Use **Next** to change paths and **Show still** for the full painting. With reduced motion, the still appears first. The book keeps the three paintings inside its own page and animates the people and objects there. Opening the story does not download the gallery recordings. Existing story text, questions, saved progress, sounds and class sharing are unchanged.
+
+Run `python3 review-tests/milling_choices.py` for these paths, `python3 review-tests/milling_motion.py` for the preceding deck and bunk, and `python3 review-tests/kirsty_shipyard.py` for the optional reading activity. Compare the results visually too.
+
 ## Build the Hector in Kirsty’s full story · 21 December 2026
 
 [Start with Shipyard visits on](https://nseducation.github.io/storygames/milling-table/?shipyard=1#character=kirsty) · [Play the short recording](review-pictures/kirsty-shipyard/shipyard.mp4) · [#206](https://github.com/NSEducation/storygames/pull/206)

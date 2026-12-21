@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.8.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · The family bunk">
+<meta name="VERSION" content="1.9.0">
+<meta name="VERSION_LABEL" content="December 21, 2026 · Three choices aboard the Hector">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -157,7 +157,40 @@ const hold={
      'Kirsty and Annie smile at each other across the gap between the bunks. Donald points up as Mother and Father lean in. A piper sits behind them with his pipes in his lap.']
   ]
 };
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold);
+// Give each path its own link so only one recording loads at a time.
+const atSea=[
+  {
+    id:'kirsty-dance', label:'Kirsty on deck',
+    note:'If Kirsty shares her oatcakes with the piper, he plays that evening.',
+    motion:{9:'Donald follows the dancer’s step. The piper moves his fingers and three birds cross the evening sky.'},
+    moments:[
+      [9,'A dance at sea','Aboard the Hector, 1773',
+       'A piper stands beneath a sail. Children and adults stand in a row along the rail at sunset.',
+       'Kirsty and Annie catch each other’s eye as Annie loses her footing. Behind them an older dancer lifts one foot and Donald tries the step. The piper plays beside them.']
+    ]
+  },
+  {
+    id:'kirsty-oatcakes', label:'Kirsty and Donald',
+    note:'If Kirsty keeps her oatcakes, she and Donald unwrap them two weeks later.',
+    motion:{10:'Donald lifts his finger and pokes the oatcake again. The lantern swings and a drop falls from the beam.'},
+    moments:[
+      [10,'“It has a beard”','Aboard the Hector, 1773',
+       'Donald stands next to Kirsty and reaches across the table towards three pale oatcakes.',
+       'Kirsty holds the cloth open and gives Donald a rueful smile. He grins as he pokes a tuft of grey mould on an oatcake.']
+    ]
+  },
+  {
+    id:'kirsty-lesson', label:'Kirsty teaches at sea',
+    note:'If Kirsty takes out her grandmother’s spindle, Annie is the first to come over.',
+    motion:{11:'The spindle turns and swings below Kirsty’s hand as the ship rolls.'},
+    moments:[
+      [11,'A spinning lesson','Aboard the Hector, 1773',
+       'Two girls sit on either side of Kirsty as she spins. A woman stands behind them.',
+       'Kirsty draws wool into a fine thread with a spindle hanging from it. Annie and three other girls lean in. One of their mothers tries the wool between her fingers.']
+    ]
+  }
+].map(path=>({game:'The Milling Table',slug:'milling-table',key:'kirsty',folder:'hector',...path}));
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
