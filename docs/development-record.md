@@ -8,6 +8,16 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A song at the milling board · 21 December 2026
+
+[The Milling Table](https://nseducation.github.io/storygames/milling-table/) · [Compare the cover](character-art.html#milling-board) · [Video](review-pictures/milling-board/title-motion.mp4) · [Sources and open questions](graphics-review.md#the-milling-frolic--21-december-2026) · [#208](https://github.com/NSEducation/storygames/pull/208)
+
+The cover and the milling frolic in passage 215 share a painting. On either page watch the neighbours catch the heavy wool and bring it down together. Tap a person or the cloth to learn about the work. On the cover, tap the bare wall or focus the picture and press Enter to open Look closer. The title and Continue button stay in place. In the story, follow Angus through making the board in 213 and tap the board in 215 to read his joke.
+
+Checked the last public Hector batch, then compared this cover with and without a saved game. The new [cover test](../review-tests/milling_cover.py) exercises the notes, enlarged picture, animation on each side of the board, reduced motion, saved positions, both choices and Undo. The opening, map and Angus’s adventure loaded at phone and Chromebook sizes. No story, saved progress keys, class sharing or recorded sound changed.
+
+The inventory comparison kept all 22,700 entries. Four existing open dialogue labels for quest 215 were brought into line with the current game. They remain open for visual review. The full inventory check still stops at a pre-existing dialogue difference in Acadian quest 701. There are 803 unrelated differences remaining, down from 807. Continue the story art at Kirsty’s passage 12.
+
 ## Three paths from the family bunk · 21 December 2026
 
 [The Milling Table](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the first pair](character-art.html#kirsty-dance) · [Sources and open questions](graphics-review.md#three-choices-aboard-the-hector--21-december-2026) · [#207](https://github.com/NSEducation/storygames/pull/207)

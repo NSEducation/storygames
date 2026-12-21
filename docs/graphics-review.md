@@ -2,6 +2,33 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## The milling frolic · 21 December 2026
+
+[Open the cover](https://nseducation.github.io/storygames/milling-table/) · [Compare](character-art.html#milling-board) · [Earlier title](review-pictures/milling-board/earlier-title.webp) · [Earlier passage 215](review-pictures/milling-board/earlier-215.webp) · [Shared painting](review-pictures/milling-board/title.webp) · [Animated preview](review-pictures/milling-board/title-motion.webp) · [Video](review-pictures/milling-board/title-motion.mp4) · [#208](https://github.com/NSEducation/storygames/pull/208)
+
+The cover borrows the November 1830 gathering in the family’s log house. In passage 213 Angus, now seventeen, and his father make a pine board for the cloth Mother and Effie wove. In 215 read the joke in the story and tap the board for Angus’s aside about the cow. Both choices lead to dancing in 216. Passage 248, the modern epilogue, the overhead game, the adventure and the quest show different moments or views. Keep them separate.
+
+### Evidence and questions for community reviewers
+
+- The [Office of Gaelic Affairs, March 2013](https://novascotia.ca/oga/pubs/Calendar-2013-oga.pdf#page=8) describes women and men milling together in Nova Scotia, with a solo verse and a shared chorus. Compare the [Nova Scotia Museum](https://museum.novascotia.ca/whats-on/milling-frolic-0), [Dan Livingstone’s account in the Creighton collection](https://archives.novascotia.ca/pdf/creighton/Mf289-357.pdf#page=8) and [Emily McEwan on the movements](https://gaelic.co/milling-frolic/). Later accounts support the wet cloth, rhythm and passing to the left. The animation shows a few strokes and the start of a pass. Check the timing, grip and weight with people who mill cloth.
+- [Highland Village, An Rubha, pp. 19 and 24](https://highlandvillage.novascotia.ca/sites/default/files/inline/images/anrubha7.pdf#page=24) describes hewn log construction and milling boards. Rougher surfaces gave useful friction. The smooth pine follows the fictional board in 213. Ask about that difference, the room’s scale, glass, candle lantern, pottery, dyed wool, [clothing](https://highlandvillage.novascotia.ca/sites/default/files/2026-04/an_rubha_vol.15.1_final.pdf#page=15), caps and glimpses of shoes. The picture interprets one household. The existing general notes on caps deserve separate historical review.
+- Across the board, review Lachlan, Marion, Angus, the older singer in blue, the neighbour in green joining in and the neighbour watching the beat. Check the three foreground participants too. Their sleeves, forearms, heads and hands show their part in the work. The changed grips at centre help distinguish Angus and the singer while keeping the same rhythm. Compare who makes, teaches, leads and listens here with 213, the older dancer in 216 and Lachlan leading in 248. Avoid assumptions about marriage, identity, health or skill from clothing, build or skin tone. Human review remains open.
+- This family gathering takes place in [unceded Mi’kma’ki](https://mikmaqrights.com/?p=581). Review the youth’s knowledge and bargaining in adjacent passages 212 and 214 with Mi’kmaw reviewers. Their earlier illustrations still need the same attention to faces, texture and light.
+
+### What changed on screen
+
+Compare [the earlier Continue screen](review-pictures/milling-board/before-phone.png) with [the revised one](review-pictures/milling-board/phone.png). The earlier cover and 215 each had four notes. All survive, including the story-only joke. Select a face, a cap, the lantern, a shoe, the wool or the board. On the title, select bare wall or use Tab and Enter to open Look closer. There are 14 notes on the cover and 13 in 215, where the story already covers coats. The title card, saved position, audio, map and story choices stay in place.
+
+We compared the six visible faces to [Sam and Hannah](review-pictures/opening-what-the-box-remembers-1-after.jpg), Angus to his [younger self](review-pictures/opening-milling-table-201-after.jpg) and the sleeves and wood grain to [Kirsty aboard the Hector](review-pictures/hector/7.webp). At phone size the three foreground backs, wet board and far row give the room depth. The singer turns towards Angus while the neighbour at right watches her hands. The lamp reflection and cool window light take their cue from [Lantern Reach](art-standards.html#places) and the moving West Pubnico dory in 701. Check finer expressions in Look closer. Here the work is a repeating illustrated movement, and the recording shows what runs in the book.
+
+**Movement.** The old scene had a slow camera drift, nods, blinking, a lamplight effect and a coordinated beat. The camera now stays still so the shoe labels remain in frame. All nine people move with the cloth. Five people blink, one keeps her eyes lowered and four mouths move as they sing. The light flickers. The near row moves screen left and the far row screen right in the longer stroke, each towards their own left. In the first 1.2 seconds the lifts measure about six and eight pixels on a 390-pixel phone. The lamp stays over the board. No song recording was added.
+
+**Checks.** GPT-6.3 Astra High handled integration, motion, labels, recording and tests. GPT-6.3 Astra Ultra handled the painting. A separate Ultra reviewer checked branch context, gender and racial stereotyping, sources, faces and both sizes before and after. We changed two grips, softened the jaw and collar edges, fixed a split wrist and a doubled bonnet during the lift, and restored the grain under the cloth. A faint join can still show at the right wrist when pausing at high zoom. Try reduced motion for an unobstructed still. At 390 × 844 and 1366 × 768 the artwork was the only visible change on the saved title. The phone comparison also passed at triple pixel density. The later gathering and epilogue kept their original animation groups and gave identical stills at both sizes.
+
+**Playback.** Limiting repainting to the moving faces brought a brief 1366-wide Chromium sample from about 8 to 55 animation callbacks per second under light load. Performance varied with load. We compared all 120 frames before and after that change and recorded the optimized book for the gallery. The 864 × 360 preview runs six seconds at 20 frames per second. On a separate local playback check the MP4 dropped no frames at phone size and two frames on the first larger run, then none on repeat. Simultaneous playback and screenshot tests dropped more. These tests used a shared computer.
+
+The cross-story preview of 215 was tested separately from Kirsty and Mary, including the return. The usual player menu omits this group because all its entries belong to Angus. The gallery and story controls are separate. Hands-on testing on school devices and community review remain open.
+
 ## Three choices aboard the Hector · 21 December 2026
 
 [Play Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [The Milling Table, #207](https://github.com/NSEducation/storygames/pull/207)
@@ -622,19 +649,19 @@ The [CSV](graphics-inventory.csv) now covers 22,700 checks. Shared drawings appe
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
-### Planning count at #207 · 21 December 2026
+### Planning count at #208 · 21 December 2026
 
-The recent painting batches through [#207](https://github.com/NSEducation/storygames/pull/207) cover **30 of 1,208 story passages**. The 17 through #191 are joined by Isaac’s 1918 scene (#195) and twelve Kirsty passages (#196, #198, #199, #201, #204 and #207). Count each use of a shared painting. The 1,178 still to check include earlier artwork that may be worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
+The recent painting batches through [#208](https://github.com/NSEducation/storygames/pull/208) cover **31 of 1,208 story passages**. The 17 through #191 are joined by Isaac’s 1918 scene (#195), twelve Kirsty passages (#196, #198, #199, #201, #204 and #207) and Angus’s 1830 milling frolic (#208). Count each story use of a shared painting. The cover adds no extra passage. The 1,177 still to check include earlier artwork that may be worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
 
 | Game | Passages in these painting batches | Other passages to check |
 |---|---:|---:|
-| The Milling Table | 14 | 103 |
+| The Milling Table | 15 | 102 |
 | The Day the Soldiers Came | 8 | 446 |
 | What the Box Remembers | 4 | 141 |
 | The Words We Carry | 2 | 290 |
 | World War One | 2 | 198 |
 
-In **The Milling Table**, Kirsty has twelve of 44 passages in these batches (1–11 and 55), Angus one of 34 (201) and Mary one of 39 (501). The hidden churchyard at Clachan is a separate picture. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
+In **The Milling Table**, Kirsty has twelve of 44 passages in these batches (1–11 and 55), Angus two of 34 (201 and 215) and Mary one of 39 (501). The hidden churchyard at Clachan is a separate picture. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
 
 The 484 adventure rooms and 209 quests still need final review, including 58 rooms and 33 quests in The Milling Table. The 387 additional quest room records are part of those quests.
 
@@ -661,7 +688,7 @@ Use the [gender and racial stereotype checks](style-guide.md#gender-and-racial-s
 
 **Teacher-approved standard for The Milling Table.** Open [Kirsty on the Hector at full size](review-pictures/hector/7.webp) and [watch the moving deck](review-pictures/hector/7-motion.mp4). Match the natural expressions, believable posture, daylight, fabric, worn timber and atmospheric depth in every subsequent painting. Check the older paintings against this standard too. In actual phone-size playback, make sure appropriate movement can be seen within the first seconds. Preserve quiet scenes. Record the moving book art, keeping the full still available. Embed each new or corrected picture in chat when publishing, with a direct playback link for animated work.
 
-**Resume in The Milling Table.** Recheck #207 on the live site. Try all three paths from the family bunk, the enlarged paintings and the first seconds of each gallery recording on a phone. Continue at passage 12, which all three paths reach in August 1773. Keep the whale and verify the rig and the open sea. Follow both responses to illness. In 13 Kirsty carries water and sings to frightened children. In 14 she tells Donald stories. Give both children room to respond to loss without adding spectacle. Preserve the quiet in 14. Compare the rig again in the gale at 15. Check the crumbs in 16 against 10, the spindle in 25 against 11 and the piper in 56 against 8 and 9. Revisit Kate in Angus’s 218 and 245. The separate adventures and quests remain open.
+**Resume in The Milling Table.** Recheck #208 on the live site. Watch the hands on both sides of the board, open the cover with a Kirsty save, check Angus’s passage 215 and play the gallery recording on a phone. The previous three paths from the family bunk passed live checks at both sizes. Continue at passage 12, which all three paths reach in August 1773. Keep the whale and verify the rig and the open sea. Follow both responses to illness. In 13 Kirsty carries water and sings to frightened children. In 14 she tells Donald stories. Give both children room to respond to loss without adding spectacle. Preserve the quiet in 14. Compare the rig again in the gale at 15. Check the crumbs in 16 against 10, the spindle in 25 against 11 and the piper in 56 against 8 and 9. Revisit Kate in Angus’s 218 and 245. The separate adventures and quests remain open.
 
 **Returning to the other games**
 

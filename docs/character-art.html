@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.9.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · Three choices aboard the Hector">
+<meta name="VERSION" content="1.10.0">
+<meta name="VERSION_LABEL" content="December 21, 2026 · A milling frolic">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -190,6 +190,18 @@ const atSea=[
     ]
   }
 ].map(path=>({game:'The Milling Table',slug:'milling-table',key:'kirsty',folder:'hector',...path}));
+const millingBoard={
+  id:'milling-board', label:'The Milling Table cover', game:'The Milling Table',
+  slug:'milling-table', folder:'milling-board',
+  note:'The cover shows a November evening in Angus’s family home. The neighbours sing to keep time as they beat the wet wool to make it thicker.',
+  motion:{title:'The singers lift the cloth and bring it down together on the board.'},
+  moments:[
+    ['title','A milling frolic','Cape Breton · November 1830 · Passage 215',
+     'Six neighbours sit opposite three others at a long wooden board. A flat loop of red cloth lies between them.',
+     'A young man in a russet coat and an older woman in blue exchange smiles as they work. Nine neighbours grip a loop of wet wool. A candle lantern lights the faces and glints on the wet board.']
+  ]
+};
+art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -262,8 +274,8 @@ function render(){
   byId('heading').textContent=row.label;
   byId('book').textContent=row.game;
   const start=byId('start');
-  start.href='../'+row.slug+'/#character='+row.key;
-  start.textContent='Open storyline →';
+  start.href='../'+row.slug+'/'+(row.key?'#character='+row.key:'');
+  start.textContent=row.key?'Open storyline →':'Open game →';
   const pictures=byId('plates');
   pictures.classList.toggle('story-pictures',!!row.moments);
   if(row.folder){
