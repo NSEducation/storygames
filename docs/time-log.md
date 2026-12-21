@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 95 | 595–795 |
-| Hands-on time | 30–50 hours | 352 minutes | 35 h 52 min to 55 h 52 min |
+| Prompts or tasks | 500–700 | 96 | 596–796 |
+| Hands-on time | 30–50 hours | 356 minutes | 35 h 56 min to 55 h 56 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 24 min to 57 h 20 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty December 21 prompts add one active day and eighty estimated minutes. The three scheduled artwork runs on December 21 add no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 27 min to 57 h 25 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-one December 21 prompts add one active day and eighty-four estimated minutes. The three scheduled artwork runs on December 21 add no hands-on minutes.
 
 ## Work since the baseline
 
@@ -79,6 +79,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Added explicit gender and racial stereotype checks to painting instructions and independent reviews across all five games. | [#203](https://github.com/NSEducation/storygames/pull/203) |
 | 2026-12-21 | Codex (scheduled) | 1 | 0 | Painted Kirsty meeting Annie in the hold of the Hector, animated the lantern and added a gameplay recording. | [#204](https://github.com/NSEducation/storygames/pull/204) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Built The Shipyard preview for Kirsty, with three short question rounds and a model ship that students assemble as they read. | [#205](https://github.com/NSEducation/storygames/pull/205) |
+| 2026-12-21 | Codex | 1 | 4 estimated | Added optional Shipyard visits to all seven endings of Kirsty’s full story, saved unfinished builds and tested the alternate paths. | [#206](https://github.com/NSEducation/storygames/pull/206) |
 
 ## Starting point
 
