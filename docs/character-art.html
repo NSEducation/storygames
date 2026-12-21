@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.4.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · Kirsty and the spindle">
+<meta name="VERSION" content="1.5.0">
+<meta name="VERSION_LABEL" content="December 21, 2026 · Kirsty and Donald at Loch Broom">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -100,7 +100,7 @@ const wards={
 art.splice(art.findIndex(r=>r.id==='fishing')+1,0,wards);
 const spindle={
   id:'kirsty-spindle', label:'Kirsty and the spindle', game:'The Milling Table',
-  slug:'milling-table', key:'kirsty',
+  slug:'milling-table', key:'kirsty', folder:'spindle',
   moments:[
     [2,'Seanmhair’s gift','Loch Broom, 1773',
      'Kirsty stands beside her seated grandmother. Each holds one end of a spindle wound with pale yarn.',
@@ -112,11 +112,28 @@ const spindle={
      'Kirsty stands with her hands at her sides while her grandmother raises a finger.',
      'Seanmhair raises a finger as she speaks. Kirsty leans forward to listen, with the peat fire glowing behind them.']
   ],
-  ending:[55,'Kate and the spindle','West River, Pictou County, 1832',
+  summary:'Compare an ending · Passage 55 (spoiler)',
+  spoiler:[55,'Kate and the spindle','West River, Pictou County, 1832',
     'Kirsty, now an old woman, and Kate sit between the spinning wheel and the hearth. They hold opposite ends of the spindle.',
     'Kirsty offers Seanmhair’s spindle to her granddaughter Kate. Kate looks down at it and smiles.']
 };
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle);
+const clachan={
+  id:'kirsty-clachan', label:'Kirsty and Donald', game:'The Milling Table',
+  slug:'milling-table', key:'kirsty', folder:'clachan',
+  moments:[
+    [3,'Donald’s stone','The night before sailing',
+     'Donald holds out a stone beside the closed sea chest. Mother stands on one side of the chest and Kirsty on the other.',
+     'Donald lowers a smooth stone onto the folded clothes in the open chest. Mother and Kirsty lean in, smiling.'],
+    [4,'Farewells at Clachan','Loch Broom, July 1773',
+     'Kirsty, Donald and their parents stand in a row near the church. A small boat lies between them and the ship.',
+     'Kirsty looks back at Mother. Donald grips Kirsty’s sleeve as he and Father watch the boats. The three-masted Hector waits offshore.']
+  ],
+  summary:'Compare a secret location (spoiler)',
+  spoiler:['sK1','The churchyard','Secret location · Passage 4',
+    'A row of dark gravestones stands beside a small church with a steeple. The loch and hills fill the background.',
+    'Weathered gravestones lean in the long grass. A path leads to a low stone church with a thatched roof beside the loch.']
+};
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -169,16 +186,17 @@ function render(){
   start.href='../'+row.slug+'/#character='+row.key;
   start.textContent='Open storyline →';
   const pictures=byId('plates');
-  pictures.classList.toggle('story-pictures',row===wards||row===spindle);
-  if(row===spindle){
-    const folder='review-pictures/spindle/';
-    const compare=([number,title,context,before,after])=>
-      plate(title,context+' · Passage '+number,[folder+'earlier-'+number+'.webp',folder+number+'.webp'],
-        [before,after],[1942,809]);
-    const ending=document.createElement('details'),summary=document.createElement('summary');
-    summary.textContent='Compare an ending · Passage 55 (spoiler)';
-    ending.append(summary,compare(row.ending));
-    pictures.replaceChildren(...row.moments.map(compare),ending);
+  pictures.classList.toggle('story-pictures',!!row.moments);
+  if(row.spoiler){
+    const folder='review-pictures/'+row.folder+'/';
+    const compare=([id,title,context,before,after])=>{
+      const where=typeof id==='number'?context+' · Passage '+id:context;
+      return plate(title,where,[folder+'earlier-'+id+'.webp',folder+id+'.webp'],[before,after],[1942,809]);
+    };
+    const details=document.createElement('details'),summary=document.createElement('summary');
+    summary.textContent=row.summary;
+    details.append(summary,compare(row.spoiler));
+    pictures.replaceChildren(...row.moments.map(compare),details);
     return;
   }
   if(row===armouries){
