@@ -345,6 +345,10 @@ Separate geometry checks covered every main scene and all 387 nearby visits. The
 
 ## Artwork standards across all five games
 
+**21 December 2026** · [Automatic review · #194](https://github.com/NSEducation/storygames/pull/194) · [Review before publishing](graphics-review.md#review-before-publishing)
+
+The existing four-hour schedule now instructs the coordinator to assign GPT-6.3 Astra High to regular artwork production and tests, Ultra to difficult scenes and a separate Ultra reviewer to historical accuracy and bias checks. Confirmed that the saved instructions and schedule match the request. The coordinator selects workers at run time. The scheduler has no separate model selector. The first production and independent review assignments started with Isaac’s two Halifax scenes. Community review remains separate. The Milling Table takes priority for the next unit. Each new illustration gets a full-size preview for the teacher.
+
 **21 December 2026** · [People and places](https://nseducation.github.io/storygames/docs/art-standards.html) · [Review criteria](style-guide.md#reviewing-a-scene) · [#181](https://github.com/NSEducation/storygames/pull/181)
 
 [Sam and Hannah](art-standards.html#people) set the minimum quality for character illustrations. [Lantern Reach](art-standards.html#places) sets the minimum for every environment, including stills, 2D adventures, interiors and 3D quests. Use both references together when a scene shows people in a setting. The project instructions, style guide and review checklist carry the decision into future work.

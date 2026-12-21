@@ -466,7 +466,26 @@ The first comparison sheets show [all 19 story openings](review-pictures/story-f
 
 The new painting batches in #180 and #182 through #191 directly covered 17 story passages. The remaining 1,191 outside those batches include earlier paintings to compare again and passages with shared character improvements. Some can keep their existing art. Count a shared painting in each passage where it appears. The Day the Soldiers Came has 446 uses outside these batches, The Words We Carry 290, World War One 198, What the Box Remembers 142 and The Milling Table 115. This is a measure of review work. The 17 recent passages can still need revisions. Separately, 484 adventure rooms and 209 quests await final sign-off. The 387 additional quest room records are part of those quests.
 
+## Review before publishing
+
+[Automatic artwork review · #194](https://github.com/NSEducation/storygames/pull/194) · [Project instructions](../AGENTS.md#automatic-artwork-review-across-all-five-games)
+
+1. **Check the story.** Read the passage, how the player reached it and what each person knows. Compare every use of the picture. Keep the character recognisable across age, clothing and circumstances. Record existing movement and interaction before editing.
+2. **Produce and test.** Use GPT-6.3 Astra High for regular work and Ultra for difficult scenes. Compare full-size references with actual phone and Chromebook captures. Test actions, zoom, labels, motion over time and reduced motion.
+3. **Review independently.** Assign a separate GPT-6.3 Astra Ultra reviewer the before and after views. Check who acts, speaks and makes decisions. Compare facial detail, lighting and expressions across people. Look for stereotypes in clothing, posture, features, roles and the portrayal of hardship. Check for recurring patterns across scenes. Consult relevant community sources and historical records for the place and date. Distinguish evidence, fictional events and artistic choices.
+4. **Resolve and publish.** Correct material errors or biased portrayals and recheck the changes. Keep unresolved work visible in the inventory. List uncertain details, sources, settings used and people for community review in the PR. Publish passing batches, verify the live scene and leave human review open until actual feedback arrives.
+
 ## Next views
+
+**Classroom priority · The Milling Table.** Cover the three Gaelic storylines before taking on new work in the other games. Start with the 117 passages where students read, inspect illustrations and choose a path. Continue with the 58 rooms and outdoor settings used for movement and interaction in the separate character adventures, then the 33 optional 3D quests including their interiors. Each count includes previously improved scenes to verify. Show the author each illustration at full size as it becomes available, and include live comparison links after publication.
+
+| Story | Passages | Adventure settings | Quests |
+|---|---:|---:|---:|
+| Kirsty | 44 | 19 | 11 |
+| Angus | 34 | 20 | 11 |
+| Mary | 39 | 19 | 11 |
+
+**Returning to the other games**
 
 **Shared picture to correct.** In What the Box Remembers, Isaac’s 1918 Armouries scene in passage 233 reuses the 1915 recruiting desk and description from 201. The sergeant handing out uniforms keeps his eyes down in 233. Give that moment its own illustration and matching accessible description. Recheck the enlarged details and both years together.
 
