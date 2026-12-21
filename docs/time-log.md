@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 86 | 586–786 |
+| Prompts or tasks | 500–700 | 87 | 587–787 |
 | Hands-on time | 30–50 hours | 328 minutes | 35 h 28 min to 55 h 28 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 06 min to 56 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The fourteen December 21 prompts add one active day and fifty-six estimated minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 06 min to 56 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The fourteen December 21 prompts add one active day and fifty-six estimated minutes. The scheduled artwork run on December 21 adds no hands-on minutes.
 
 ## Work since the baseline
 
@@ -71,6 +71,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Compared reasoning settings for artwork and suggested checks for historical accuracy and stereotyping. | [#193](https://github.com/NSEducation/storygames/pull/193) |
 | 2026-12-21 | Codex | 5 | 20 estimated | Set up High production and Ultra reviews, prioritized Gaelic stories, added inline previews and revised Kirsty’s opening and Isaac’s 1918 scene. | [#194](https://github.com/NSEducation/storygames/pull/194) [#195](https://github.com/NSEducation/storygames/pull/195) [#196](https://github.com/NSEducation/storygames/pull/196) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Verified Kirsty’s published picture and updated the automatic review to embed artwork in the final reply. | [#197](https://github.com/NSEducation/storygames/pull/197) |
+| 2026-12-21 | Codex (scheduled) | 1 | 0 | Repainted four scenes with Kirsty, Seanmhair and Kate and added side-by-side comparisons. | [#198](https://github.com/NSEducation/storygames/pull/198) |
 
 ## Starting point
 
