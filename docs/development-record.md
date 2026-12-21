@@ -394,6 +394,10 @@ Separate geometry checks covered every main scene and all 387 nearby visits. The
 
 ## Artwork standards across all five games
 
+**21 December 2026** · [Motion in story paintings · #209](https://github.com/NSEducation/storygames/pull/209) · [Public standard](art-standards.html#motion) · [Illustration guide](style-guide.md#motion-in-story-paintings) · [Review checks](graphics-review.md#checking-motion-in-a-story-illustration)
+
+New and revised story illustrations keep people still. Movement comes from the setting, such as waves, birds, smoke or changing light. Playable adventures and 3D quests retain character animation. Updated the project instructions and verified the saved artwork automation still runs every four hours with The Milling Table first. Existing paintings, recordings and their tests remain in place until each view is revised. No inventory entries changed.
+
 **21 December 2026** · [Representation in paintings · #203](https://github.com/NSEducation/storygames/pull/203) · [Review questions](style-guide.md#gender-and-racial-stereotypes)
 
 The painting brief and independent review now explicitly cover gender and racial stereotypes, including the way background figures are depicted and how roles recur across scenes. Verified the saved instructions and the unchanged four-hour schedule. This update changes guidance only. Community review remains open.

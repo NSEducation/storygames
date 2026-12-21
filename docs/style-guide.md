@@ -10,7 +10,7 @@ Use [Sam and Hannah outside Fraunces Tavern](art-standards.html#people) as the m
 
 ![Hannah looks up at Sam and lays her hand on his while he holds his folded certificate. Other Black Loyalists wait behind them in New York in July 1783.](review-pictures/opening-what-the-box-remembers-1-after.jpg)
 
-Read the passage and identify what each person knows, feels and is doing. Match the scene’s own light, weather, clothes and medium. Painting, drawn animation and interactive scenes can all meet this standard.
+Read the passage and identify what each person knows, feels and is doing. Match the scene’s own light, weather, clothes and medium. For a story illustration, choose a single instant that conveys the action even with motion off.
 
 - **Faces.** Light each face so the eyes, cheeks and mouth describe the expression while preserving the person’s skin tone. Check the direction of each gaze. Let the story determine whether a person looks concerned, amused, tired or at ease.
 - **Gesture and proportion.** Check the angle of the neck, the weight on each foot or seat, the shoulders and the hands. Sam’s grip on the paper and Hannah’s touch show what passes between them. Find the action that matters in the new scene.
@@ -34,9 +34,27 @@ Use [Lantern Reach](art-standards.html#places) as the minimum quality for **all 
 - **Depth and atmosphere.** Use overlap, perspective, contrast and the weather to separate nearby details from the distance. Keep paths, doors and important objects readable in the smallest view. Let the story determine the season and time of day.
 - **Material and scale.** Show how wood, cloth, stone, glass or metal respond to the light. Check wear, construction and local details against the setting and date. Use people, doors and tools to judge relative size. Keep each scene’s own medium and point of view.
 
+## Motion in story paintings
+
+Use this direction for new and revised paintings and drawings in all five books, including covers, portraits, openings, endings, close-ups and gallery versions. Apply it to every person, including distant figures and crowds.
+
+**Hold the pose.** A glance between singers or fingers gathering a fold of wool can tell the story in a single frame. Keep faces, eyes, mouths, bodies, hands, clothing and anything held still. Avoid blinking, breathing, nodding, stepping, lip movement and repeated gestures. Keep the framing steady while the student reads. Leave zoom and panning under the student’s control.
+
+**Let the setting move.** Choose two or three subtle movements where they fit. Use fewer or none for a quiet moment. Follow the weather, season, location, light source and mood of the passage. Keep the movement easy to see in the first few seconds at normal phone size without drawing attention away from the text.
+
+| Setting | Possible movement |
+| --- | --- |
+| On deck | Waves catching the light, a distant gull passing, a loose sail stirring |
+| By the milling board | A flickering lantern flame and its reflection on the wet wood |
+| At a cottage | Smoke rising from a lit chimney and grass bending in the same breeze |
+
+Light may change on someone’s face while the features stay in place. Check that expressions and skin tones remain clear throughout the loop. Keep existing discoveries, labels and choices usable with all movement off.
+
+**Playable scenes.** Keep people walking, talking, using objects and reacting in the character adventures and 3D quests. When a location appears in both a book and a playable scene, match the people, place and light across the two. Apply the motion rules for the view the student is using.
+
 ## Reviewing a scene
 
-Use both references when people appear in a setting. Compare before and after captures with the references at 390 × 844 and 1366 × 768, then inspect the full-size view. Check every reuse, including small crops and close-ups. Preserve labels, zoom, animation, interactions and reduced motion. Keep playable 3D scenes fully interactive and check High and School Chromebook modes.
+Use both references when people appear in a setting. Compare before and after captures with the references at 390 × 844 and 1366 × 768, then inspect the full-size view. Check every reuse, including small crops and close-ups. Preserve labels, zoom, interactions and appropriate environmental motion. Check [motion in story paintings](#motion-in-story-paintings) with the game’s motion switch and the device’s reduced-motion setting. Keep playable 3D scenes fully interactive and check High and School Chromebook modes.
 
 Record the comparison, any concerns and the people to show community reviewers in the artwork review and pull request. Mark a shortfall **needs-work** in the inventory. A working page alone cannot establish visual quality. The reference sets a level of craft. Historical details still need independent review.
 
@@ -46,7 +64,7 @@ Record the comparison, any concerns and the people to show community reviewers i
 - Draw with a darker shade of each local colour. Use a stronger edge on an object in reach, softer edges on the far shore and less contrast in the distance. Use a single direction for window light and place a shadow directly below objects in contact with the floor.
 - Keep faces distinct with proportion, expression, hair and age. Follow each character’s existing references. Check the head, wrists, hands and feet during turns. A tool meets the hand, a seated person rests on the seat, and someone wading meets the waterline at the depth in the story.
 - Show the clothing appropriate to that character at that moment. Mary at home and Mary working in a hospital need different clothes. Check uniforms, cultural details, buildings and objects with reviewers. Do not invent an emblem or use an illustration as proof of a historical detail. Leave the original painted portraits in place.
-- Build the scene only when opened. Keep the geometry static while moving the character. Draw at a lower pixel count during motion, then restore detail when the camera settles. Use the same 16 by 9 view for the WebGL fallback. Respect reduced motion, provide a text view and keep the story choices accessible.
+- Build a playable scene only when opened. Keep the geometry static while moving the character. Draw at a lower pixel count during motion, then restore detail when the camera settles. Use the same 16 by 9 view for the WebGL fallback. Respect reduced motion, provide a text view and keep the story choices accessible.
 
 ![Angus and his parents at Kinloch](plates/croft.webp)
 
