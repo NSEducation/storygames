@@ -2,6 +2,14 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Chickadee and Nukumi · 21 December 2026
+
+[#182](https://github.com/NSEducation/storygames/pull/182) · [Open the story](https://nseducation.github.io/storygames/words-we-carry/#character=chickadee) · [Compare the opening](opening-art.html#chickadee) · [Full painting](review-pictures/opening-words-we-carry-701-after.jpg)
+
+The Words We Carry, passage 701. Chickadee steadies the bark as Nukumi rolls it. Moving snow, smoke and a flying chickadee cross the wintry lakeshore. The story and character page share one embedded painting. Compared the expressions and hands with Sam and Hannah, and the light, materials and distance with Lantern Reach. The new expressions and small environmental movements replace the earlier drawn poses. Mi’kmaw readers can check both figures, the wikuoms, hairstyles, clothing, necklaces, moccasins on the load and the way the bark is rolled and tied.
+
+Checked 390 × 844 and 1366 × 768 in Chromium, including all 5 original details, Look closer, keyboard and touch, motion and reduced motion, the comparison gallery, a choice and Undo, map and adventure opening. The remaining illustrations and playable locations need their own reviews. Community and physical device checks remain open.
+
 ## Sam and Hannah outside Fraunces Tavern · 21 December 2026
 
 [#180](https://github.com/NSEducation/storygames/pull/180) · [Open Sam’s story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=sam) · [Compare the two pictures](opening-art.html#sam) · [Full painting](review-pictures/opening-what-the-box-remembers-1-after.jpg)
