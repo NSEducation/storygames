@@ -65,7 +65,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Revised conversations, added optional animal replies and character remarks, and improved hints after missed clicks. | [#175](https://github.com/NSEducation/storygames/pull/175) [#176](https://github.com/NSEducation/storygames/pull/176) [#177](https://github.com/NSEducation/storygames/pull/177) [#178](https://github.com/NSEducation/storygames/pull/178) [#179](https://github.com/NSEducation/storygames/pull/179) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted Sam and Hannah outside Fraunces Tavern and matched the nine interactive details to the new picture. | [#180](https://github.com/NSEducation/storygames/pull/180) |
 | 2026-12-21 | Codex | 2 | 8 estimated | Set Sam and Hannah as the character reference and Lantern Reach as the standard for every setting across all five games. | [#181](https://github.com/NSEducation/storygames/pull/181) |
-| 2026-12-21 | Codex | 1 | 4 estimated | Repainted the openings for Chickadee, Ruth and Angus. | [#182](https://github.com/NSEducation/storygames/pull/182) [#183](https://github.com/NSEducation/storygames/pull/183) [#184](https://github.com/NSEducation/storygames/pull/184) |
+| 2026-12-21 | Codex | 1 | 4 estimated | Repainted the openings for Chickadee, Ruth, Angus and Vimy Ridge. | [#182](https://github.com/NSEducation/storygames/pull/182) [#183](https://github.com/NSEducation/storygames/pull/183) [#184](https://github.com/NSEducation/storygames/pull/184) [#185](https://github.com/NSEducation/storygames/pull/185) |
 
 ## Starting point
 
