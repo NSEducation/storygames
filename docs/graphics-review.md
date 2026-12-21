@@ -2,6 +2,14 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Isaac at the recruiting desk · 21 December 2026
+
+[#188](https://github.com/NSEducation/storygames/pull/188) · [Open the story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=isaac) · [Compare the opening](opening-art.html#isaac) · [Full painting](review-pictures/opening-what-the-box-remembers-201-after.jpg)
+
+What the Box Remembers, passage 201 and its character page. Isaac watches the sergeant’s face across the desk. The pen rests on the paper. The two waiting men have separate expressions and sight lines. Each man blinks independently. Light moves on the water and dust drifts in the window light with the slow camera movement. Compared the faces, gesture and posture with Sam and Hannah, and the light and depth of the setting with Lantern Reach. Ask African Nova Scotian reviewers about Isaac, the sergeant, both waiting men and the handling of discrimination in this scene. Clothing, posters, the office and staging are reconstructions. The three previously clipped phone highlights are in view.
+
+Checked before and after in Chromium at 390 × 844 and 1366 × 768, including all 8 original details, zoom, keyboard and touch, focus return, motion and reduced motion, the comparison gallery, a choice, Undo, map, inventory and adventure opening. Physical devices, community feedback and the remaining scenes still require separate review.
+
 ## The notice at the Victoria General · 21 December 2026
 
 [#187](https://github.com/NSEducation/storygames/pull/187) · [Open the story](https://nseducation.github.io/storygames/world-war-one/#character=nurse) · [Compare the opening](opening-art.html#nurse) · [Full painting](review-pictures/opening-world-war-one-301-after.jpg)
