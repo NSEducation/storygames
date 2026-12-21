@@ -90,7 +90,7 @@ Mark has requested GPT-6.3 Astra for the following assignments. The scheduled co
 - **A separate Ultra reviewer** examines each batch before merge. Give the reviewer the actual game captures, relevant branches and sources. Check historical accuracy, bias and stereotypes, and have the reviewer check corrections. Follow the [review procedure](docs/graphics-review.md#review-before-publishing).
 - Record the assignments actually run, sources, findings and open questions in the PR. If a requested setting is unavailable, report the limitation, leave affected changes pending and continue other available work. AI review leaves community review open.
 
-Mark’s next classroom unit is Gaelic history. Finish **The Milling Table** first, starting with Kirsty, Angus and Mary’s story illustrations, then their adventure environments and optional quests. Continue through the other games once the Gaelic work is complete. Show each new and corrected illustration directly in the chat as soon as it is ready. Include the actual image inline so the teacher can see it without opening a link. Continue publishing checked work unless Mark asks to pause.
+Mark’s next classroom unit is Gaelic history. Finish **The Milling Table** first, starting with Kirsty, Angus and Mary’s story illustrations, then their adventure environments and optional quests. Continue through the other games once the Gaelic work is complete. Show each new and corrected illustration directly in the chat as soon as it is ready. Embed each picture in the final reply using Markdown image syntax with its verified public HTTPS image URL. Tool previews alone can be hidden in the chat. Continue publishing checked work unless Mark asks to pause.
 
 ### Visual and technical standards
 
