@@ -69,7 +69,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted four openings and four hospital scenes with distinct expressions and checked their animations. | [#187](https://github.com/NSEducation/storygames/pull/187) [#188](https://github.com/NSEducation/storygames/pull/188) [#189](https://github.com/NSEducation/storygames/pull/189) [#190](https://github.com/NSEducation/storygames/pull/190) [#191](https://github.com/NSEducation/storygames/pull/191) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Counted remaining artwork across the five games and estimated the time for story scenes, adventures and quests. | [#192](https://github.com/NSEducation/storygames/pull/192) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Compared reasoning settings for artwork and suggested checks for historical accuracy and stereotyping. | [#193](https://github.com/NSEducation/storygames/pull/193) |
-| 2026-12-21 | Codex | 5 | 20 estimated | Set up High production and Ultra reviews, prioritized Gaelic stories, added inline previews and corrected Isaac’s 1918 scene. | [#194](https://github.com/NSEducation/storygames/pull/194) [#195](https://github.com/NSEducation/storygames/pull/195) |
+| 2026-12-21 | Codex | 5 | 20 estimated | Set up High production and Ultra reviews, prioritized Gaelic stories, added inline previews and revised Kirsty’s opening and Isaac’s 1918 scene. | [#194](https://github.com/NSEducation/storygames/pull/194) [#195](https://github.com/NSEducation/storygames/pull/195) [#196](https://github.com/NSEducation/storygames/pull/196) |
 
 ## Starting point
 

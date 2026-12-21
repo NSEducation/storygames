@@ -2,6 +2,16 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Kirsty above Loch Broom · 21 December 2026
+
+[#196](https://github.com/NSEducation/storygames/pull/196) · [Compare the opening](opening-art.html#kirsty) · [Full game view](review-pictures/opening-milling-table-1-after.jpg) · [Open Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty)
+
+**The Milling Table, character page and passage 1.** Twelve-year-old Ciorstaidh MacKay draws wool into a fine thread a week before sailing. Her smile and the way she holds the fibres show the pride she takes in her spinning. The later gift of a spindle from her grandmother belongs to the next scene. Compared the expression, hand positions and changing light on her face with Sam and Hannah. Water, softening mountain ridges and light across the wool establish depth and distance against the Lantern Reach reference. The selectable gull now has shaded flight feathers. Its wings and the eyelids remain smoother than the painting under magnification.
+
+**Evidence and corrections.** The draft and earlier drawing showed two masts. The [Heritage Trust of Nova Scotia](https://htnsarchived.ca/pdf_Griffin/2003/Griffin-Vol28.4-Dec2003.pdf#page=4) describes three. Added a short mizzen, rigging and pennant. See [Ullapool Museum](https://www.ullapoolmuseum.co.uk/visit-us/) for the departure, [Baile nan Gàidheal, An Rubha, pp. 16–17](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/an_rubha_vol.15.2.pdf#page=16) for spindles and the [Scottish National Dictionary](https://www.dsl.ac.uk/entry/snd00082590) for the snood. The green ribbon sits at the braid. The dictionary also describes a ribbon around the head. Ask Gaelic readers and spinners about its placement, the low whorl and the alternatives to this spindle. The sheep, thatch, house forms, anchorage and exact rig are artistic reconstructions. Community and physical device review remain open.
+
+**Checks.** Compared 390 × 844 and 1366 × 768 captures before and after in Chromium. Kept the six labels and gull discovery. Checked the separate houses and sheep, thread, ship and both stern spars. Trimmed a touch area where the ribbon overlapped a distant roof. Checked blinks, spindle highlights, gull flight, distant birds, clouds, water, pennant, motion off and reduced motion. Tested enlarged pictures, focus return, the choice to visit Seanmhair, Undo, map, inventory, adventure opening and gallery. Also rechecked Angus’s opening. Story and save tables are unchanged. The two inventory updates add no new differences to the earlier quest records.
+
 ## Isaac at the Halifax Armouries · 21 December 2026
 
 [#195](https://github.com/NSEducation/storygames/pull/195) · [Earlier and updated pictures](character-art.html#isaac-armouries) · [Open Isaac’s story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=isaac)
@@ -494,6 +504,8 @@ The new painting batches in #180 and #182 through #191 directly covered 17 story
 | Kirsty | 44 | 19 | 11 |
 | Angus | 34 | 20 | 11 |
 | Mary | 39 | 19 | 11 |
+
+**Resume in The Milling Table.** The three openings now have recent paintings. Continue with the spinning and family scenes in Kirsty’s 2, 5, 6 and the later return to the spindle in 55. Check which spindle is in view, when it changes hands and the expressions on each route. Include the packing and shore alternatives in 3 and 4. Keep working through the remaining passages in the three Gaelic storylines.
 
 **Returning to the other games**
 
