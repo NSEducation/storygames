@@ -568,7 +568,9 @@ The Milling Table review also covers the redrawn cover, Angus’s passages 215 a
 
 [Compare the 19 opening pictures](opening-art.html) · [Checks](#opening-illustration-checks)
 
-The [gallery and checks](https://github.com/NSEducation/storygames/pull/79) went live with the five game updates on 19 December. The gallery compares the first picture of each storyline with the [conversation release](https://github.com/NSEducation/storygames/tree/4b2369c). Choose a name, switch between **Before**, **Compare** and **After**, or select **Open story** to try the picture labels in the game. Each review identifies the people shown and gives questions for community readers.
+The [gallery and checks](https://github.com/NSEducation/storygames/pull/79) went live with the five game updates on 19 December. Except for Sam, the gallery compares the first picture of each storyline with the [conversation release](https://github.com/NSEducation/storygames/tree/4b2369c). Choose a name, switch between **Before**, **Compare** and **After**, or select **Open story** to try the picture labels in the game. Each review identifies the people shown and gives questions for community readers.
+
+On December 21, [#180](https://github.com/NSEducation/storygames/pull/180) replaced [Sam’s opening picture](opening-art.html#sam) in **What the Box Remembers**. His comparison now shows the version immediately before this change. The chapter and passage 1 share the new painting of Sam and Hannah in New York. We checked both sizes, all nine interactive details, motion settings, navigation, a map and the adventure opening in Chromium. [Review notes](graphics-review.md#sam-and-hannah-outside-fraunces-tavern--21-december-2026) list the people and clothing for community review. Physical device testing remains open.
 
 | Game and review | Pictures | Original labels kept | Labels added | Details to check with readers |
 | --- | ---: | ---: | ---: | --- |

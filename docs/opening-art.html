@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="VERSION" content="1.0.0">
-<meta name="VERSION_LABEL" content="December 19, 2026 · Illustrated openings">
+<meta name="VERSION" content="1.1.0">
+<meta name="VERSION_LABEL" content="December 21, 2026 · Sam and Hannah outside Fraunces Tavern">
 <title>Opening illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -118,7 +118,7 @@ const plates = [
   ["milling-table", 1, "The Milling Table", "kirsty", "Kirsty", "Spinning above Loch Broom", "A girl with a drop spindle on a green hillside above a long sea loch, with an old ship anchored far below", "Kirsty draws wool into a fine thread with a drop spindle. Sheep graze nearby and the Hector lies at anchor in Loch Broom."],
   ["milling-table", 201, "The Milling Table", "angus", "Angus", "Watching the cattle on Rum", "A boy with a stick watching black cattle on a green hillside above a bay, with steep mountains behind", "Angus holds his stick and watches two cattle on the hillside. Below the mountains of Rum, thatched homes overlook a bay."],
   ["milling-table", 501, "The Milling Table", "mary", "Mary", "A winter walk in Port Hood", "A young woman in a winter coat walking along a snowy village road above the sea, with white houses and a church", "Mary walks through snowy Port Hood in a winter coat. Sleigh tracks curve between houses and a church above the sea."],
-  ["what-the-box-remembers", 1, "What the Box Remembers", "sam", "Sam", "Waiting outside the tavern", "A long line of Black Loyalists outside a New York tavern, waiting to be written into the Book of Negroes", "Sam holds his certificate and takes Hannah’s hand. A line of Black Loyalists waits outside a New York tavern to be entered in the Book of Negroes."],
+  ["what-the-box-remembers", 1, "What the Box Remembers", "sam", "Sam", "Waiting outside the tavern", "Sam and Hannah stand in front of a line of Black Loyalists outside a New York tavern.", "Sam holds his certificate and takes Hannah’s hand. A line of Black Loyalists waits outside a New York tavern to be entered in the Book of Negroes."],
   ["what-the-box-remembers", 201, "What the Box Remembers", "isaac", "Isaac", "At the recruiting desk", "A recruiting office in Halifax in 1915, with posters on the walls and a sergeant at the desk", "In a Halifax recruiting office in 1915, Isaac faces a sergeant across a desk. The pen rests on the paper. Two men wait behind Isaac."],
   ["what-the-box-remembers", 501, "What the Box Remembers", "ruth", "Ruth", "Fishing on Bedford Basin", "Ruth and Grandpa fishing from the rocks on the shore of the Bedford Basin early in the morning", "Ruth holds a fishing line taut as Grandpa Isaac lowers a hand towards her. They sit on the rocks above Bedford Basin at sunrise."],
   ["world-war-one", 1, "World War One", "vimy", "Vimy Ridge", "Pruning near Middleton", "A young person and a father pruning apple trees in a snowy orchard above a small Valley town", "An orchard worker prunes an apple branch as his father holds a saw. Beyond the snowy rows lies a town in the Annapolis Valley."],
@@ -152,7 +152,7 @@ function show() {
     const figure = $(side), image = figure.querySelector('img');
     figure.hidden = !(mode === 'both' || mode === side);
     image.alt = side === 'before' ? before : after;
-    image.src = 'review-pictures/opening-' + slug + '-' + passage + '-' + side + '.jpg';
+    image.src = 'review-pictures/opening-' + slug + '-' + passage + '-' + side + '.jpg' + (role === 'sam' ? '?v=20261221' : '');
   }
   $('note').textContent = mode === 'before' ? before : after;
   history.replaceState(null,'','#'+role);
