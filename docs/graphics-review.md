@@ -2,6 +2,14 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Mary in Port Hood · 21 December 2026
+
+[#189](https://github.com/NSEducation/storygames/pull/189) · [Open the story](https://nseducation.github.io/storygames/milling-table/#character=mary) · [Compare the opening](opening-art.html#mary) · [Full painting](review-pictures/opening-milling-table-501-after.jpg)
+
+The Milling Table, passage 501 and its character page. Mary glances back over her scarf mid-stride. Light breaks across the runner tracks and shore beneath the cloud. Her blink, the drifting view, snow, clouds, reflected light and both layers of waves remain in motion. Smoke rises from the chimney. A separate highlight outline keeps the touch area intact in this scene and Angus’s pasture. Compared the faces, gesture and posture with Sam and Hannah, and the light and depth of the setting with Lantern Reach. Ask Gaelic readers about Mary’s age, hat, button boots and winter clothes. The arrangement of the houses, church and shore is an interpretation of Port Hood.
+
+Checked before and after in Chromium at 390 × 844 and 1366 × 768, including all 5 original details, zoom, keyboard and touch, focus return, motion and reduced motion, the comparison gallery, a choice, Undo, map, inventory and adventure opening. Physical devices, community feedback and the remaining scenes still require separate review.
+
 ## Isaac at the recruiting desk · 21 December 2026
 
 [#188](https://github.com/NSEducation/storygames/pull/188) · [Open the story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=isaac) · [Compare the opening](opening-art.html#isaac) · [Full painting](review-pictures/opening-what-the-box-remembers-201-after.jpg)
