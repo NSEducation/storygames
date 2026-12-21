@@ -2,6 +2,16 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## The Shipyard classroom sample · 21 December 2026
+
+[Try the activity](shipyard.html) · [#205](https://github.com/NSEducation/storygames/pull/205) · [On the second visit](review-pictures/shipyard/question-2.png) · [Completed model on a phone](review-pictures/shipyard/final-placed-3-390.png) · [Recorded play, shortened](review-pictures/shipyard/shipyard.mp4)
+
+A stand-alone model illustrates the hull, masts and sails. The exact 1773 design is unknown. [Vernon Shea on the replica research, pp. 4 and 6](https://htnsarchived.ca/pdf_Griffin/2003/Griffin-Vol28.4-Dec2003.pdf#page=4) and [rigging, pp. 9–10](https://htnsarchived.ca/pdf_Griffin/2004/Griffin-Vol29.1-Mar2004.pdf#page=9) inform the drawing. Colour, scale, sail positions, rigging details, port spacing and stand are illustrative. The model is a learning aid. It does not replace any painting or count as a completed game scene.
+
+GPT-6.3 Astra High handled the branching activity, tests and capture. Astra Ultra drew the model. A separate Astra Ultra reviewer checked historical context, agency, gender and racial stereotyping, the original and preview at 390 × 844 and 1366 × 768, and the corrections. Kirsty can ask, listen and teach. Seanmhair decides to stay. Mother challenges an explanation. The story places the promised land in unceded Mi’kma’ki. The questions keep the piper account within the story and distinguish a promise from what Kirsty observes. No new portrayal of people. For community review, the preview uses the existing pictures in 1–8 and the text outcomes in 9–11.
+
+The reused pictures retain readable expressions against the Sam and Hannah reference and the light and depth of the harbour work in the deck and hold scenes. Distant faces and fine lines in the rigging are harder to distinguish on a phone. Check real school screens, the model, question wording, representation and pacing with teachers and community reviewers. The artwork queue is unchanged.
+
 ## The family bunk · 21 December 2026
 
 [The Milling Table, #204](https://github.com/NSEducation/storygames/pull/204) · [Compare the pictures and play the scene](character-art.html#kirsty-hold) · [Painting](review-pictures/hector/8.webp) · [Animated preview](review-pictures/hector/8-motion.webp) · [Gameplay video](review-pictures/hector/8-motion.mp4)

@@ -8,6 +8,16 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The Shipyard classroom preview · 21 December 2026
+
+[Play the preview](https://nseducation.github.io/storygames/docs/shipyard.html) · [See the three stages](review-pictures/shipyard/shipyard.mp4) · [#205](https://github.com/NSEducation/storygames/pull/205)
+
+This separate sample uses Kirsty’s first eleven passages in *The Milling Table*. Make a choice after passages 1, 4 and 8 to visit the shipyard. Each visit offers three questions based on the path just read. Two correct answers unlock the next part of a model of the *Hector*. Fit the hull, masts and sails by selecting the plan or using the button. The story choice stands regardless of the answers.
+
+**For teachers** Try packing with Donald, then take another path through Seanmhair’s house. The second round changes. Read again opens the relevant passage. Students can retry misses or keep reading and use the ship at the top to finish later. Progress stays in this browser when storage is available. On a shared device, use Menu → Start over between students. This resets the sample only. There is no score report or student identification.
+
+This is a short, closely spaced demonstration. The full games, their quizzes, readings, audio, maps, quests and saves remain separate. The preview reuses stills for 1–6 and motion captures for 7–8 with a still option. The full story link opens the regular game. Before expanding, check pacing over a full storyline, school devices, accessibility and historical interpretation with teachers and community reviewers. Test the 24 routes with `node review-tests/shipyard.cjs` after changing the excerpt.
+
 ## Site inventory
 
 [Home](https://nseducation.github.io/storygames/) · [Teacher guide](https://nseducation.github.io/storygames/teachers/) · [Art](https://nseducation.github.io/storygames/teachers/#art) · [Recipes](https://nseducation.github.io/storygames/teachers/#recipes) · [Handouts](https://nseducation.github.io/storygames/teachers/#handouts)
