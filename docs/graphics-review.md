@@ -2,6 +2,14 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Ruth and Grandpa Isaac · 21 December 2026
+
+[#183](https://github.com/NSEducation/storygames/pull/183) · [Open the story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=ruth) · [Compare the opening](opening-art.html#ruth) · [Full painting](review-pictures/opening-what-the-box-remembers-501-after.jpg)
+
+What the Box Remembers, passage 501. Twelve-year-old Ruth and her grandfather Isaac fish at Africville in July 1964. Their hands, line, glints of light on the water and the railway behind them are visible together. The line tugs, ripples spread and gulls pass. The story and character page share one embedded painting. Compared the expressions and hands with Sam and Hannah, and the light, materials and distance with Lantern Reach. The new expressions and small environmental movements replace the earlier drawn poses. Ask African Nova Scotian readers to check Ruth and Grandpa Isaac, their clothes, the fishing technique, railway and shoreline. The view over Bedford Basin is an interpretation.
+
+Checked 390 × 844 and 1366 × 768 in Chromium, including all 2 original details, Look closer, keyboard and touch, motion and reduced motion, the comparison gallery, a choice and Undo, map and adventure opening. The remaining illustrations and playable locations need their own reviews. Community and physical device checks remain open.
+
 ## Chickadee and Nukumi · 21 December 2026
 
 [#182](https://github.com/NSEducation/storygames/pull/182) · [Open the story](https://nseducation.github.io/storygames/words-we-carry/#character=chickadee) · [Compare the opening](opening-art.html#chickadee) · [Full painting](review-pictures/opening-words-we-carry-701-after.jpg)
