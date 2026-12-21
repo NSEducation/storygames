@@ -16,6 +16,14 @@ Read the passage and identify what each person knows, feels and is doing. Match 
 - **Gesture and proportion.** Check the angle of the neck, the weight on each foot or seat, the shoulders and the hands. Sam’s grip on the paper and Hannah’s touch show what passes between them. Find the action that matters in the new scene.
 - **Individuality.** Give people in the background the same care. Vary age, build, posture, hair and the fit of everyday clothing using evidence for that time and place. Avoid repeated faces, caricature, romanticized hardship and assumptions about health, identity or status.
 
+### Gender and racial stereotypes
+
+Apply these questions when planning each painting and again in the independent review. Include people in the background.
+
+- What in the story or in sources from this community, period and place supports each person’s role, clothing and expression? Never infer ability, temperament or status from gender or race. Where the story depicts discrimination, show how it affects the person’s choices and how they respond.
+- Can students read each face at phone size? Preserve individual features and skin tones. Check that shadow or glare does not hide expressions on darker skin.
+- Across related scenes, who teaches, solves problems, makes decisions, offers care or receives help? Who is consistently left watching? Check repeated patterns against the evidence. Revise unsupported portrayals and have the independent reviewer check the correction before publication.
+
 ## Environment standard
 
 Use [Lantern Reach](art-standards.html#places) as the minimum quality for **all settings in all five games**. This includes painted and drawn story scenes, static backgrounds, indoor and outdoor views, 2D adventures, 3D walks, transitions, still fallbacks and previews. Open the [full-size reference](review-pictures/lantern-automatic.jpg) and [play the scene](../lantern-reach/) to see how the light, water and distance work together. The [original reference](https://github.com/NSEducation/storygames/blob/39757ded2e9c5377696d23eb80aa2243419d9e68/docs/review-pictures/lantern-automatic.jpg) preserves the view.

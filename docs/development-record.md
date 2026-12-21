@@ -345,6 +345,10 @@ Separate geometry checks covered every main scene and all 387 nearby visits. The
 
 ## Artwork standards across all five games
 
+**21 December 2026** · [Representation in paintings · #203](https://github.com/NSEducation/storygames/pull/203) · [Review questions](style-guide.md#gender-and-racial-stereotypes)
+
+The painting brief and independent review now explicitly cover gender and racial stereotypes, including the way background figures are depicted and how roles recur across scenes. Verified the saved instructions and the unchanged four-hour schedule. This update changes guidance only. Community review remains open.
+
 **21 December 2026** · [Automatic review · #194](https://github.com/NSEducation/storygames/pull/194) · [Review before publishing](graphics-review.md#review-before-publishing)
 
 The existing four-hour schedule now instructs the coordinator to assign GPT-6.3 Astra High to regular artwork production and tests, Ultra to difficult scenes and a separate Ultra reviewer to historical accuracy and bias checks. Confirmed that the saved instructions and schedule match the request. The coordinator selects workers at run time. The scheduler has no separate model selector. The first production and independent review assignments started with Isaac’s two Halifax scenes. Community review remains separate. The Milling Table takes priority for the next unit. Show new and corrected illustrations directly in the teacher’s chat.

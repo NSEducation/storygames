@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 92 | 592–792 |
-| Hands-on time | 30–50 hours | 344 minutes | 35 h 44 min to 55 h 44 min |
+| Prompts or tasks | 500–700 | 93 | 593–793 |
+| Hands-on time | 30–50 hours | 348 minutes | 35 h 48 min to 55 h 48 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 18 min to 57 h 10 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The eighteen December 21 prompts add one active day and seventy-two estimated minutes. The two scheduled artwork runs on December 21 add no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 21 min to 57 h 15 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The nineteen December 21 prompts add one active day and seventy-six estimated minutes. The two scheduled artwork runs on December 21 add no hands-on minutes.
 
 ## Work since the baseline
 
@@ -76,6 +76,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Checked the automatic schedule and counted the published painting batches separately from earlier character edits. | [#200](https://github.com/NSEducation/storygames/pull/200) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Painted Kirsty’s farewell aboard the Hector and checked the gull, the singing woman and the enlarged picture. | [#201](https://github.com/NSEducation/storygames/pull/201) |
 | 2026-12-21 | Codex | 2 | 8 estimated | Made wind and waves easier to see on the Hector, restored motion controls and added a moving gallery preview. Set the standard for future paintings. | [#202](https://github.com/NSEducation/storygames/pull/202) |
+| 2026-12-21 | Codex | 1 | 4 estimated | Added explicit gender and racial stereotype checks to painting instructions and independent reviews across all five games. | [#203](https://github.com/NSEducation/storygames/pull/203) |
 
 ## Starting point
 
