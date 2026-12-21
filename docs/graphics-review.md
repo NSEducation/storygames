@@ -2,6 +2,26 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## The family bunk · 21 December 2026
+
+[The Milling Table, #204](https://github.com/NSEducation/storygames/pull/204) · [Compare the pictures and play the scene](character-art.html#kirsty-hold) · [Painting](review-pictures/hector/8.webp) · [Animated preview](review-pictures/hector/8-motion.webp) · [Gameplay video](review-pictures/hector/8-motion.mp4)
+
+**Kirsty, passage 8.** At Clachan go straight below or stop at the rail first. Donald, six, says the bunk makes him feel like a loaf in an oven. Both parents lean in. Kirsty and Annie Fraser, both twelve, catch each other’s eye. The young piper sits farther down the passage. The student still gets to decide whether to share an oatcake, keep the food or take out the spindle.
+
+**Questions for community reviewers**
+
+- Compare the two families’ positions, the girls’ first exchange, Donald’s gesture and both parents’ reactions. The view interprets the story’s two shelves. The [Heritage Trust of Nova Scotia, pp. 4–6](https://htnsarchived.ca/pdf_Griffin/2003/Griffin-Vol28.4-Dec2003.pdf#page=4) describes the choices the replica builders faced. The hold’s dimensions, access to daylight and position of the lamp are uncertain. [Royal Museums Greenwich](https://www.rmg.co.uk/collections/objects/rmgc-object-17838) has a lantern from a different ship captured in 1782, with replacement glazing.
+- Check the young man’s grip and his pipes at rest. [Scottish Studies, p. 147](https://open.journals.ed.ac.uk/ScottishStudies/article/download/297/323#page=19) traces the piper and the passengers’ offer of food to accounts written long after the crossing. He stays unnamed. Two drones are visible. [Iain MacInnes, pp. 89–92](https://www.cst.cam.ac.uk/archive/rja14/musicfiles/manuscripts/macinnes/imthesis5.pdf#page=5) describes variation in the number of drones. [National Museums Scotland](https://www.nms.ac.uk/collections/search/object?entry=395241&material=Cocus+wood&page=1&view=cards) has an eighteenth-century set for comparison.
+- Check caps, ribbon ties, the fit of the clothes and the shoes by the bundle. Compare [Baile nan Gàidheal, p. 26](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/anrubha6.pdf#page=26) on the blue bonnet and [Sally Tuckett, pp. 72–73](https://era.ed.ac.uk/bitstream/handle/1842/9568/Tuckett2011.pdf#page=81) on variation in headwear. The six existing descriptions remain. Some describe customs more broadly than the evidence supports.
+
+**Visual comparison and representation.** Compare the glance between the girls with Kirsty at the rail in 7, the exchange between Sam and Hannah, and Émile’s portraits. Both parents listen to Donald. In earlier passages Kirsty asks questions and Seanmhair teaches. Kirsty can become the teacher in 11. The review considered gender and racial stereotypes across the sequence, including who speaks, listens, works and stays in the background. We revised the crowd around the hatch to show distinct actions among people of different ages. We clarified Donald’s pointing hand, the texture of the children’s skin and the shape of the piper’s instrument. A further pass softened the outlines of the children’s eyelids during blinks at 400%. The warm reflections on rough timber and the cool daylight farther up the passage draw on Lantern Reach and West Pubnico 701. Distant faces are softer than the foreground group.
+
+**Movement and interaction.** The old drawing used a slow camera drift, glow, flame, breathing and blinking. The drift blurred the painting on a phone. Now the lamp swings about its ring, carrying the light across the beam while the frame stays sharp. The flame flickers, dust drifts in the hatch light, the children blink and the folds of the clothes move slightly with each breath. In the first two seconds, the candle moved five pixels across a 340-pixel-wide phone picture. The lamp briefly crosses a distant passenger. Try **Look closer** for small movements. It pauses for inspection at 200%. Device and game motion settings work here too. The 12-second gallery replay shows the game in motion.
+
+**Checks.** GPT-6.3 Astra Ultra handled the painting. Astra High handled integration, motion, the gallery, recordings and tests. A separate Ultra reviewer checked sources, bias, before and after captures and fixes. Rechecked the published deck, gallery, saved preferences and earlier paintings in #202. Tested the hold at 390 × 844 and 1366 × 768 in Chromium. The original six labels and six new ones work on the picture and in the magnifier. Checked 24 combinations of routes and choices, Undo, earlier saves, all three openings, the map and an adventure. The painting adds about 0.82 MB to the book. The gallery recordings load separately. See [#204](https://github.com/NSEducation/storygames/pull/204) for tests and publication evidence. Physical device and community review remain open.
+
+**Still open.** The optional quest still uses the earlier room and figures in both graphics modes. The cover group and the walkable landscapes also need a full painting review. In the [inventory](graphics-inventory.csv), four descriptions of Annie’s and Mother’s dialogue in quest 8 now match the current wording. Those views stay open. Comparison with the starting commit found 815 older metadata differences among the 22,700 records. The other 811 are outside this scene. No new differences appeared.
+
 ## Wind on the deck · 21 December 2026
 
 [The Milling Table, #202](https://github.com/NSEducation/storygames/pull/202) · [Moving picture](review-pictures/hector/7-motion.webp) · [12-second video](review-pictures/hector/7-motion.mp4) · [Compare](character-art.html#kirsty-hector)
@@ -546,19 +566,19 @@ The [CSV](graphics-inventory.csv) now covers 22,700 checks. Shared drawings appe
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
-### Planning count at #201 · 21 December 2026
+### Planning count at #204 · 21 December 2026
 
-The recent painting batches through [#201](https://github.com/NSEducation/storygames/pull/201) cover **26 of 1,208 story passages**. The 17 through #191 are joined by Isaac’s 1918 scene (#195) and eight Kirsty passages (#196, #198, #199 and #201). Count each use of a shared painting. The 1,182 still to check include earlier artwork that may be worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
+The recent painting batches through [#204](https://github.com/NSEducation/storygames/pull/204) cover **27 of 1,208 story passages**. The 17 through #191 are joined by Isaac’s 1918 scene (#195) and nine Kirsty passages (#196, #198, #199, #201 and #204). Count each use of a shared painting. The 1,181 still to check include earlier artwork that may be worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
 
 | Game | Passages in these painting batches | Other passages to check |
 |---|---:|---:|
-| The Milling Table | 10 | 107 |
+| The Milling Table | 11 | 106 |
 | The Day the Soldiers Came | 8 | 446 |
 | What the Box Remembers | 4 | 141 |
 | The Words We Carry | 2 | 290 |
 | World War One | 2 | 198 |
 
-In **The Milling Table**, Kirsty has eight of 44 passages in these batches (1–7 and 55), Angus one of 34 (201) and Mary one of 39 (501). The hidden churchyard at Clachan is a separate picture. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
+In **The Milling Table**, Kirsty has nine of 44 passages in these batches (1–8 and 55), Angus one of 34 (201) and Mary one of 39 (501). The hidden churchyard at Clachan is a separate picture. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
 
 The 484 adventure rooms and 209 quests still need final review, including 58 rooms and 33 quests in The Milling Table. The 387 additional quest room records are part of those quests.
 
@@ -585,7 +605,7 @@ Use the [gender and racial stereotype checks](style-guide.md#gender-and-racial-s
 
 **Teacher-approved standard for The Milling Table.** Open [Kirsty on the Hector at full size](review-pictures/hector/7.webp) and [watch the moving deck](review-pictures/hector/7-motion.mp4). Match the natural expressions, believable posture, daylight, fabric, worn timber and atmospheric depth in every subsequent painting. Check the older paintings against this standard too. In actual phone-size playback, make sure appropriate movement can be seen within the first seconds. Preserve quiet scenes. Record the moving book art, keeping the full still available. Embed each new or corrected picture in chat when publishing, with a direct playback link for animated work.
 
-**Resume in The Milling Table.** Recheck #202 live, including movement on deck, the motion switch, the magnifier and the comparison gallery. Next follow Kirsty into the hold of the Hector in 8. Keep the light of the lantern and the details of the family’s bunk. Check both entrances and the three choices. The piper stays aboard on every path to this point. Follow the choices about sharing food and taking out the spindle. Revisit the spindle in 25 and Kate in Angus’s 218 and 245 as those passages come up. Carry the character and location references into the later adventure and quest work. The walkable scenes are separate and remain open.
+**Resume in The Milling Table.** Recheck #204 live, including the lamp at phone size, the enlarged picture, motion controls and both recordings. Follow the three choices from 8. At phone and Chromebook sizes, 9 still has moving water, birds, breathing and blinks. In 10 and 11 the lantern light flickers. Keep those actions and recheck details available only in the magnifier. First paint passage 9 on deck at dusk, where the piper plays, Annie laughs and the older dancers show the younger ones how to manage on a tilting deck. Keep his appearance consistent with 8 and check his hands and pipes. In 10 the oatcakes have been under the bunk for two weeks. In 11 Kirsty teaches others to spin before she knows a storm is coming. All three lead to 12. Revisit the spindle in 25 and Kate in Angus’s 218 and 245. Carry the character and location references into the adventures and quests. Those playable views have separate artwork and remain open.
 
 **Returning to the other games**
 
