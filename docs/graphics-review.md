@@ -518,9 +518,21 @@ The [CSV](graphics-inventory.csv) now covers 22,700 checks. Shared drawings appe
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
-### Planning count at #191 · 21 December 2026
+### Planning count at #199 · 21 December 2026
 
-The new painting batches in #180 and #182 through #191 directly covered 17 story passages. The remaining 1,191 outside those batches include earlier paintings to compare again and passages with shared character improvements. Some can keep their existing art. Count a shared painting in each passage where it appears. The Day the Soldiers Came has 446 uses outside these batches, The Words We Carry 290, World War One 198, What the Box Remembers 142 and The Milling Table 115. This is a measure of review work. The 17 recent passages can still need revisions. Separately, 484 adventure rooms and 209 quests await final sign-off. The 387 additional quest room records are part of those quests.
+The recent painting batches through [#199](https://github.com/NSEducation/storygames/pull/199) cover **25 of 1,208 story passages**. The 17 through #191 are joined by Isaac’s 1918 scene (#195) and seven Kirsty passages (#196, #198 and #199). Count each use of a shared painting. The 1,183 still to check include earlier artwork that may be worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
+
+| Game | Passages in these painting batches | Other passages to check |
+|---|---:|---:|
+| The Milling Table | 9 | 108 |
+| The Day the Soldiers Came | 8 | 446 |
+| What the Box Remembers | 4 | 141 |
+| The Words We Carry | 2 | 290 |
+| World War One | 2 | 198 |
+
+In **The Milling Table**, Kirsty has seven of 44 passages in these batches (1–6 and 55), Angus one of 34 (201) and Mary one of 39 (501). The hidden churchyard at Clachan is a separate picture. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
+
+The 484 adventure rooms and 209 quests still need final review, including 58 rooms and 33 quests in The Milling Table. The 387 additional quest room records are part of those quests.
 
 ## Review before publishing
 
