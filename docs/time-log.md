@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 89 | 589–789 |
-| Hands-on time | 30–50 hours | 332 minutes | 35 h 32 min to 55 h 32 min |
+| Prompts or tasks | 500–700 | 90 | 590–790 |
+| Hands-on time | 30–50 hours | 336 minutes | 35 h 36 min to 55 h 36 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 09 min to 56 h 55 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The fifteen December 21 prompts add one active day and sixty estimated minutes. The two scheduled artwork runs on December 21 add no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 12 min to 57 h 00 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The sixteen December 21 prompts add one active day and sixty-four estimated minutes. The two scheduled artwork runs on December 21 add no hands-on minutes.
 
 ## Work since the baseline
 
@@ -74,6 +74,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex (scheduled) | 1 | 0 | Repainted four scenes with Kirsty, Seanmhair and Kate and added side-by-side comparisons. | [#198](https://github.com/NSEducation/storygames/pull/198) |
 | 2026-12-21 | Codex (scheduled) | 1 | 0 | Repainted the sea chest, Clachan shore and hidden churchyard and matched Kirsty’s portrait to the packing scene. | [#199](https://github.com/NSEducation/storygames/pull/199) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Checked the automatic schedule and counted the published painting batches separately from earlier character edits. | [#200](https://github.com/NSEducation/storygames/pull/200) |
+| 2026-12-21 | Codex | 1 | 4 estimated | Painted Kirsty’s farewell aboard the Hector and checked the gull, the singing woman and the enlarged picture. | [#201](https://github.com/NSEducation/storygames/pull/201) |
 
 ## Starting point
 

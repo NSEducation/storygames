@@ -2,6 +2,22 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## The last hill · 21 December 2026
+
+[#201](https://github.com/NSEducation/storygames/pull/201) · [Compare the pictures](character-art.html#kirsty-hector) · [Begin Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty)
+
+**The Milling Table, passage 7.** At Clachan choose **Stand at the rail and watch the hills until they are gone**. Twelve-year-old Kirsty says *Beannachd leat* to the last of the land. A woman sings a tune Kirsty doesn’t know. The picture uses the same likeness and clothes as Mother at Clachan, following the earlier drawing. The passage leaves the singer unnamed.
+
+**Evidence and questions for community reviewers**
+
+- The gallery identifies this as a reconstruction. The voyage took place in July 1773, over half a century before [Niépce’s surviving photograph](https://www.hrc.utexas.edu/niepce-heliograph/). The light, headland and weather are imagined. [Clachan Lochbroom Heritage Trust](https://clht.org.uk/) describes the departure. [Baile nan Gàidheal](https://highlandvillage.novascotia.ca/stories/gaelic-cultural-expression) gives context for the oral transmission of songs. The singer and her tune belong to the story.
+- The [Heritage Trust of Nova Scotia, pp. 4–6](https://htnsarchived.ca/pdf_Griffin/2003/Griffin-Vol28.4-Dec2003.pdf#page=4) explains why the builders had to choose among possible vessel types. Compare the [canvas](https://paulturnbull.org/project/southseas/refs/falc/1115.html) and [rail](https://paulturnbull.org/project/southseas/refs/falc/0224.html) with Falconer’s period descriptions. The exact fittings, line placement and sightline from the deck remain uncertain.
+- Check both faces, the way the clothes fit and the [hide shoes](https://www.dsl.ac.uk/entry/snd/brogue_n1) carried by their ties. Their owner is unspecified. The ribbon and cap continue from 4. Some inherited labels generalize customs. [Sally Tuckett, pp. 72–73](https://era.ed.ac.uk/bitstream/handle/1842/9568/Tuckett2011.pdf#page=81) discusses variation in headwear. The ribbon’s position on the braid is an interpretation.
+
+**Visual review.** Compared with Sam and Hannah and the Émile portraits, Kirsty’s gaze and fingers resting on the rail read clearly even on a phone. The singer closes her eyes as she sings. As in playable Lantern Reach and West Pubnico 701, worn timber, light through canvas and the change from choppy water nearby to hazy hills give the deck depth. We restored the shoes, shifted lines clear of Kirsty’s head, subdued the water highlights and removed detached hair strokes at 400%. The painting softens at that scale and the collectible gull still looks drawn. A [July bird survey at Loch Broom](https://data.jncc.gov.uk/data/57f61d79-3b4b-4816-bb8d-b0aae487b794/US-0719-report.pdf#page=2) supports keeping a gull here.
+
+**Checks.** Astra High handled integration, animation, gallery and testing. Astra Ultra handled the painting. A separate Ultra reviewer checked the sources, story, representation, before and after views and fixes. At 390 × 844 and 1366 × 768 we checked all four approaches, both routes to the hold, all eight detail labels, the gull, zoom, portraits, My Journey, four cross-story views, old and new saves, Undo, motion over time and reduced motion. At 320 pixels the suggestion button now wraps with enlarged text. In short landscape windows, use Look closer to see the whole deck without scrolling. The three changed inventory entries match. The full check still stops at the earlier 701 dialogue mismatch. Community and physical Chromebook review remain open.
+
 ## Leaving Loch Broom · 21 December 2026
 
 [#199](https://github.com/NSEducation/storygames/pull/199) · [Compare the pictures](character-art.html#kirsty-clachan) · [Begin Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty)
@@ -518,19 +534,19 @@ The [CSV](graphics-inventory.csv) now covers 22,700 checks. Shared drawings appe
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
-### Planning count at #199 · 21 December 2026
+### Planning count at #201 · 21 December 2026
 
-The recent painting batches through [#199](https://github.com/NSEducation/storygames/pull/199) cover **25 of 1,208 story passages**. The 17 through #191 are joined by Isaac’s 1918 scene (#195) and seven Kirsty passages (#196, #198 and #199). Count each use of a shared painting. The 1,183 still to check include earlier artwork that may be worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
+The recent painting batches through [#201](https://github.com/NSEducation/storygames/pull/201) cover **26 of 1,208 story passages**. The 17 through #191 are joined by Isaac’s 1918 scene (#195) and eight Kirsty passages (#196, #198, #199 and #201). Count each use of a shared painting. The 1,182 still to check include earlier artwork that may be worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
 
 | Game | Passages in these painting batches | Other passages to check |
 |---|---:|---:|
-| The Milling Table | 9 | 108 |
+| The Milling Table | 10 | 107 |
 | The Day the Soldiers Came | 8 | 446 |
 | What the Box Remembers | 4 | 141 |
 | The Words We Carry | 2 | 290 |
 | World War One | 2 | 198 |
 
-In **The Milling Table**, Kirsty has seven of 44 passages in these batches (1–6 and 55), Angus one of 34 (201) and Mary one of 39 (501). The hidden churchyard at Clachan is a separate picture. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
+In **The Milling Table**, Kirsty has eight of 44 passages in these batches (1–7 and 55), Angus one of 34 (201) and Mary one of 39 (501). The hidden churchyard at Clachan is a separate picture. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
 
 The 484 adventure rooms and 209 quests still need final review, including 58 rooms and 33 quests in The Milling Table. The 387 additional quest room records are part of those quests.
 
@@ -553,7 +569,7 @@ The 484 adventure rooms and 209 quests still need final review, including 58 roo
 | Angus | 34 | 20 | 11 |
 | Mary | 39 | 19 | 11 |
 
-**Resume in The Milling Table.** Recheck #199 on the live site, including the hidden location, the grey seal, the glint and the comparison gallery. Next follow Kirsty onto the Hector in 7 and 8. Preserve the gull, rail, fading hills, singing woman and the lantern below deck. Check both entrances to 8 and its three choices. Include the second Leaving picture from 7 in the cross-story checks. Revisit the spindle in 25 and Kate in Angus’s 218 and 245 as those passages come up. Carry the new character and location references into the later adventure and quest work. The walkable scenes at the house, church and boats are separate and remain open.
+**Resume in The Milling Table.** Recheck #201 on the live site, including the moving gull, the magnifier and the comparison gallery. Next follow Kirsty into the hold of the Hector in 8. Keep the light of the lantern and the details of the family’s bunk. Check both entrances and the three choices. The piper stays aboard on every path to this point. Follow the choices about sharing food and taking out the spindle. Revisit the spindle in 25 and Kate in Angus’s 218 and 245 as those passages come up. Carry the character and location references into the later adventure and quest work. The walkable scenes are separate and remain open.
 
 **Returning to the other games**
 
