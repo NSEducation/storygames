@@ -16,7 +16,7 @@ from time import monotonic
 
 from playwright.sync_api import sync_playwright
 from five_walks import GAMES, previous_walks
-from quest_tasks import CLASSIC, ROOT, Quiet
+from quest_tasks import ROOT, Quiet
 from walk_routes import QUESTS_PER_GAME, TOTAL_QUESTS
 
 
@@ -163,7 +163,8 @@ def meet_alice(page, touch):
 
 def visit(page, args, slug, setting):
     scene = f'{slug}-{setting}'
-    classic = setting in CLASSIC
+    # The whole gallery and the embedded walks now have the icon toolbar.
+    classic = page.locator('.pq-card.fq-classic').count() == 1
     people = page.evaluate('key => WALK_PEOPLE[key]', setting)
     assert people['main'] and people['side'], scene
     main = list(people['main'])
@@ -251,7 +252,7 @@ def run(page, args, origin):
                               [slug, passage])
                 if page.locator('.dory-walk').count():
                     activate(page.locator('.dory-walk'), args.touch)
-                if not args.text:
+                if not args.text and not page.locator('.pq-stage.pq-roaming').count():
                     activate(page.locator('.pq-walk'), args.touch)
             else:
                 page.evaluate('id => go(id, false)', passage)
@@ -269,7 +270,7 @@ def run(page, args, origin):
                     activate(page.locator('.dory-walk'), args.touch)
             count = visit(page, args, slug, setting)
             if not args.preview:
-                activate(page.locator('.fq-return' if setting in CLASSIC else '.pq-body > .secondary'), args.touch)
+                activate(page.locator('.fq-return' if page.locator('.pq-card.fq-classic').count() else '.pq-body > .secondary'), args.touch)
                 assert route == page.evaluate('JSON.stringify([current, trail])'), setting
             assert not errors, errors
             total += 1

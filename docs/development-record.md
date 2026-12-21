@@ -1,6 +1,6 @@
 # Storygames development record
 
-**20 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
+**21 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
 
 [Site inventory](#site-inventory) · [Quest graphics](#graphics-in-the-209-quests) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
@@ -22,6 +22,22 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 | **Total** | **19** | **1,208** | **258** | **209** | **164** | **95** | **39** |
 
 Each character has eleven optional quests across their story branches. Most have ten object walks and one perspective quest. Angus has nine object walks and two perspective quests. Ending passages are included in the passage count. The sound count includes both entry and interaction cues. The teacher guide also provides five paired discussions and eight handout links.
+
+## Conversations and character voices
+
+**21 December 2026** · [Conversation tests](../review-tests/dialogue.py) · [Preview](https://nseducation.github.io/storygames/quest-preview/)
+
+Select the speech bubble and tap a passing animal, or use the suitcase and choose its name. Text view offers the same conversation. Animal replies are optional game fiction. They add no clues or points and stay out of the saved journey. A returning player sees the reply behind an unfinished question. Three missed Talk attempts bring up a specific hint. On the story picture, try a detail by mouse, touch or **Look closer**. The original description stays with it.
+
+| Game and comparison | Quests | Human exchanges revised | Animal chats | Story remarks | Try this | Release |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| [The Milling Table](review-pictures/milling-table-dialogue.jpg) | 33 | 108 | 7 | 6 | Kirsty’s dog (1), Effie and the string (210), Mary at the market (507). The hall label in 543 now agrees with the passage’s spring date. | [#175](https://github.com/NSEducation/storygames/pull/175) |
+
+The exchange counts include main and nearby conversations, interviews and questions tied to previous choices. Each exchange has two questions and two replies. Adventure edits are separate. Each release also updates its entries in the shared gallery.
+
+Checked the offline phone text fallback, return visits, earlier choices, saved speaker and question numbers, third attempts with a simulated camera and the inventory puzzles. Compared rendered conversations at 390 × 844 and 1366 × 768, tested the picture notes in both sizes and opened the games, maps and prototypes in Chromium. The simulated screens do not measure physical device performance.
+
+**Review still needed** · The additional dialogue is fictional. Ask community readers to check voice, family relationships, period language and how humour sits beside difficult events. Check the timing of moving targets and read-aloud on school devices. No human pictures changed.
 
 ## Carrying objects between quests
 
