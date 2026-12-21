@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 77 | 577–777 |
-| Hands-on time | 30–50 hours | 292 minutes | 34 h 52 min to 54 h 52 min |
+| Prompts or tasks | 500–700 | 78 | 578–778 |
+| Hands-on time | 30–50 hours | 296 minutes | 34 h 56 min to 54 h 56 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 39 min to 56 h 05 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The five December 21 prompts add one active day and twenty estimated minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 42 min to 56 h 10 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The six December 21 prompts add one active day and twenty-four estimated minutes.
 
 ## Work since the baseline
 
@@ -66,6 +66,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted Sam and Hannah outside Fraunces Tavern and matched the nine interactive details to the new picture. | [#180](https://github.com/NSEducation/storygames/pull/180) |
 | 2026-12-21 | Codex | 2 | 8 estimated | Set Sam and Hannah as the character reference and Lantern Reach as the standard for every setting across all five games. | [#181](https://github.com/NSEducation/storygames/pull/181) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted four openings and Émile’s homecomings and rebuilt the playable West Pubnico doorstep. | [#182](https://github.com/NSEducation/storygames/pull/182) [#183](https://github.com/NSEducation/storygames/pull/183) [#184](https://github.com/NSEducation/storygames/pull/184) [#185](https://github.com/NSEducation/storygames/pull/185) [#186](https://github.com/NSEducation/storygames/pull/186) |
+| 2026-12-21 | Codex | 1 | 4 estimated | Repainted the nursing sister’s opening and checked movement and expressions. | [#187](https://github.com/NSEducation/storygames/pull/187) |
 
 ## Starting point
 
