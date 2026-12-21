@@ -61,6 +61,12 @@ The same belongings appear below the story picture. Select one there to read abo
 
 ## Graphics in the 209 quests
 
+### Émile comes home to West Pubnico
+
+**21 December 2026** · [#186](https://github.com/NSEducation/storygames/pull/186) · [Play 739](https://nseducation.github.io/storygames/day-the-soldiers-came/#quest=739) · [Compare the four story routes](quest-art.html#fishingWalk739)
+
+Three paintings replace a repeated drawing in 739, 807, 812 and 820. Only the recovery route shows Émile using his cane. In the March walk the indoor room has become a thawing yard above the harbour. Papa sits on the step and Émile wears his service uniform. The invitation and gallery use the new view. Checked the original labels, one new cane detail, walking, close-ups, dialogue, side trips, motion, both graphics settings and return at phone and Chromebook sizes. The updated test checks all eleven Émile walks and the preview with the current icon controls. The adjoining rooms retain earlier artwork. See [the review record](graphics-review.md#émile-comes-home--21-december-2026) for the remaining likeness, setting, historical and hardware checks.
+
 ### Émile at the parish meeting, the wharf and Halifax
 
 **20 December 2026** · [#168](https://github.com/NSEducation/storygames/pull/168) · [Visual comparisons and outstanding work](graphics-review.md#émile-in-west-pubnico-and-halifax--20-december-2026)

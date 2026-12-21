@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = 'day-the-soldiers-came'
 PREVIEW = 'quest-preview'
 ORIGIN = 'https://offline.test/'
-SERVICE = {'710', '713', '717', '722', '723', '785'}
-CIVIL = {'701', '703', '704', '739', '770'}
+SERVICE = {'710', '713', '717', '722', '723', '739', '785'}
+CIVIL = {'701', '703', '704', '770'}
 
 # Measure the geometry at the GPU boundary without changing any game files.
 # The playable figure is the last object in the static 10-float vertex buffer.
@@ -136,15 +136,13 @@ def run(browser, args, slug):
         canvas = find('.pq-world')
         quality = find('.fq-graphics select')
 
-        classic = passage in ('703', '704')
-
         def classic_menu(selector):
-            if classic and find(selector).get_attribute('aria-expanded') != 'true':
+            if find(selector).get_attribute('aria-expanded') != 'true':
                 find(selector).press('Enter')
 
         def home():
             classic_menu('.fq-explore-menu')
-            if classic and not find('.pq-home').is_visible():
+            if not find('.pq-home').is_visible():
                 find('.fq-navigation > summary').press('Enter')
             find('.pq-home').press('Enter')
 
@@ -157,7 +155,7 @@ def run(browser, args, slug):
                 assert previous == stage.evaluate('s=>[s.dataset.x,s.dataset.z]')
             assert page.evaluate('pqSchool()') == (mode == 'school')
             assert canvas.is_visible()
-            assert find('.pq-beacon:visible').count() == (0 if classic else 3)
+            assert find('.pq-beacon:visible').count() == 0
             assert not find('.pq-body .pq-vista').is_visible()
             assert not errors, errors
             page.wait_for_function("() => document.querySelector('.pq-world').face")
@@ -174,7 +172,7 @@ def run(browser, args, slug):
                        [306, 312, 323, 334, 400, 500, 600, 700, 800, 900, 1000, 1100]), (tag, mesh)
             # In West Pubnico the second tile belongs to the person Émile meets.
             edge = 512 if mode == 'school' else 1024
-            assert mesh['face'] == [edge * (2 if passage in ('701', '703', '704') else 1), edge], (tag, mesh)
+            assert mesh['face'] == [edge * (2 if passage in ('701', '703', '704', '739') else 1), edge], (tag, mesh)
             classic_menu('.fq-settings')
             inspect = find('.fq-self')
             assert inspect.is_visible() and inspect.get_attribute('aria-pressed') == 'false'
@@ -243,7 +241,7 @@ def run(browser, args, slug):
               'triangles High/School', *(records[passage, m]['points']//3 for m in ('high', 'school')),
               'controls OK', flush=True)
         if story:
-            find('.fq-return' if classic else '.pq-launch').press('Enter')
+            find('.fq-return').press('Enter')
             assert page.evaluate('JSON.stringify([current,trail])') == before
     assert not errors, errors
     context.close()
