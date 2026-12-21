@@ -566,6 +566,8 @@ The 484 adventure rooms and 209 quests still need final review, including 58 roo
 
 [Automatic artwork review · #194](https://github.com/NSEducation/storygames/pull/194) · [Project instructions](../AGENTS.md#automatic-artwork-review-across-all-five-games)
 
+Use the [gender and racial stereotype checks](style-guide.md#gender-and-racial-stereotypes) in both the painting brief and the independent review. Record uncertain interpretations for community reviewers.
+
 1. **Check the story.** Read the passage, how the player reached it and what each person knows. Compare every use of the picture. Keep the character recognisable across age, clothing and circumstances. Record existing movement and interaction before editing.
 2. **Produce and test.** Use GPT-6.3 Astra High for regular work and Ultra for difficult scenes. Compare full-size references with actual phone and Chromebook captures. Test actions, zoom, labels, motion over time and reduced motion.
 3. **Review independently.** Assign a separate GPT-6.3 Astra Ultra reviewer the before and after views. Check who acts, speaks and makes decisions. Compare facial detail, lighting and expressions across people. Look for stereotypes in clothing, posture, features, roles and the portrayal of hardship. Check for recurring patterns across scenes. Consult relevant community sources and historical records for the place and date. Distinguish evidence, fictional events and artistic choices.
