@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 79 | 579–779 |
-| Hands-on time | 30–50 hours | 300 minutes | 35 to 55 hours |
+| Prompts or tasks | 500–700 | 80 | 580–780 |
+| Hands-on time | 30–50 hours | 304 minutes | 35 h 04 min to 55 h 04 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 45 min to 56 h 15 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The seven December 21 prompts add one active day and twenty-eight estimated minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 48 min to 56 h 20 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The eight December 21 prompts add one active day and thirty-two estimated minutes.
 
 ## Work since the baseline
 
@@ -68,6 +68,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted four openings and Émile’s homecomings and rebuilt the playable West Pubnico doorstep. | [#182](https://github.com/NSEducation/storygames/pull/182) [#183](https://github.com/NSEducation/storygames/pull/183) [#184](https://github.com/NSEducation/storygames/pull/184) [#185](https://github.com/NSEducation/storygames/pull/185) [#186](https://github.com/NSEducation/storygames/pull/186) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted four openings and four hospital scenes with distinct expressions and checked their animations. | [#187](https://github.com/NSEducation/storygames/pull/187) [#188](https://github.com/NSEducation/storygames/pull/188) [#189](https://github.com/NSEducation/storygames/pull/189) [#190](https://github.com/NSEducation/storygames/pull/190) [#191](https://github.com/NSEducation/storygames/pull/191) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Counted remaining artwork across the five games and estimated the time for story scenes, adventures and quests. | [#192](https://github.com/NSEducation/storygames/pull/192) |
+| 2026-12-21 | Codex | 1 | 4 estimated | Compared reasoning settings for artwork and suggested checks for historical accuracy and stereotyping. | [#193](https://github.com/NSEducation/storygames/pull/193) |
 
 ## Starting point
 
