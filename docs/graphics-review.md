@@ -2,6 +2,23 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Émile, Frank and Fabien · 21 December 2026
+
+[#191](https://github.com/NSEducation/storygames/pull/191) · [Compare all four scenes](character-art.html#emile-wards) · [Open Émile’s story](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=emile)
+
+**The Day the Soldiers Came.** One drawing of beds and a nurse previously appeared in four passages. The new paintings follow the people in each branch.
+
+- In [753](review-pictures/pubnico/ward/753.webp), Émile tries two words of Mi’kmaw. He watches Frank’s face as Frank laughs. Look for the [sling on Frank’s arm](review-pictures/pubnico/ward/phone-sling.jpg) and the nurse writing between their beds in England.
+- In [734](review-pictures/pubnico/ward/734.webp), Émile stops at the rail. Fabien is one of three men from his hut who fell ill that night at La Joux.
+- In [735](review-pictures/pubnico/ward/735.webp), Émile holds a cup and hums. Fabien opens one eye to comment on Émile’s singing. His tired smile is a moment between friends.
+- In [880](review-pictures/pubnico/ward/880.webp), Émile is the patient. Fabien draws [Maman’s wool quilt](review-pictures/pubnico/ward/phone-quilt.jpg) over him. The quilt belongs to this route.
+
+**Visual checks.** Compared faces, hands and relaxed or tense shoulders with Sam and Hannah and the existing Émile and Frank portraits. Compared the fall of light, iron rails, wool, window reflections and depth of the beds with Lantern Reach. Daylight in the English hospital gives way to lamp light at La Joux. Matched the eyelids to the shadows on each side of the face after checking mid-blink frames. The three featured figures in each scene blink independently. The painted bodies hold their poses. Moving highlights and shadows on fabric suggest breathing. The view drifts, and the three night scenes have moving flames, light and dust. Background patients are less detailed. Ask Acadian and Mi’kmaw reviewers about the men, their expressions, appearance and clothing. Ask military nursing reviewers about the staff, uniforms, beds and the arrangement of the camp hospital. The poses and quilt pattern are reconstructions.
+
+**Checks.** Compared earlier and updated views at 390 × 844 and 1366 × 768 in Chromium. Tested mouse, keyboard, touch, Look closer, enlarged views, returning focus, animation and reduced motion. All twelve original labels and four new details are reachable. Checked the cover, map, first adventure, choice, Undo and comparison gallery. Physical school devices and community review remain open.
+
+**Across the five games.** Confirmed the published versions of #187–190 at both sizes, including the four opening galleries, 25 learning details, zoom, motion, maps, inventory, story choices, Undo and adventure openings. Lizzie’s hidden glint moved with the painting and still unlocks the same secret. Compared the story and save tables with #186. Only the glint coordinates changed in those tables. The audit against #190 covers 1,208 passages, 258 endings, 19 paths and 209 quests. The inventory still has 815 earlier differences in quest records, beginning with Papa’s follow-up in 701. Compared all 22,700 entries before and after this ward update. Only the four passage entries changed. Resolve the older differences with the dialogue review before refreshing those records.
+
 ## Lizzie and Johnny at Kepe’kek · 21 December 2026
 
 [#190](https://github.com/NSEducation/storygames/pull/190) · [Open the story](https://nseducation.github.io/storygames/words-we-carry/#character=lizzie) · [Compare the opening](opening-art.html#lizzie) · [Full painting](review-pictures/opening-words-we-carry-1-after.jpg)
@@ -448,7 +465,7 @@ The first comparison sheets show [all 19 story openings](review-pictures/story-f
 ## Next views
 
 1. Recheck the published West Pubnico wharf, the bench and Basile in 704, and the four new Halifax views with their enlarged labels. Watch for the transition from the high-resolution wharf into the older rooms. Check the shoulder seam, hands and nearby coats from Follow view in 704. The listeners in the distance still need more detail. Keep the icons below the scene and the short dialogue.
-   In **739**, compare the new yard with the kitchen and shed. Check the remaining close-up and costume details against the four homecoming pictures. Follow up with the ward, woods and Vimy. Check the enlarged labels on phones in the other games as their turns come.
+   In **739**, compare the new yard with the kitchen and shed. Check the remaining close-up and costume details against the four homecoming pictures. Follow up with the woods, Vimy and remaining hospital views. Compare the adjoining passages with 734, 735, 753 and 880. Check the enlarged labels on phones in the other games as their turns come.
 2. Follow the storyline through the next unresolved stills, adventure rooms, quest views and alternate branches. Check repeated subjects wherever they appear. Tackle known missing images in their respective games. Keep a separate list of anything blocked and continue on another available scene.
 3. Continue through all 19 paths. Include alternate endings, maps, objects, indoor views, neighbours, close-ups, replies, labels, thumbnails, gallery and fallback pictures. Keep prototype labels and preserve historical and community review notes.
 
