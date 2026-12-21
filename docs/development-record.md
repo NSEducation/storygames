@@ -8,6 +8,14 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two ways into Piktuk · 21 December 2026
+
+[The Milling Table](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the paintings](character-art.html#kirsty-crumbs) · [Evidence and recordings](graphics-review.md#two-ways-into-piktuk--21-december-2026) · [#211](https://github.com/NSEducation/storygames/pull/211)
+
+Kirsty has yet to decide how to use her share in 16. Hugh holds the crumbs in his palm. The ordinary choices lead to two Mi’kmaw residents steadying a canoe in 17. In the hidden ending in 56, the piper remembers Kirsty’s gift. Tap Hugh to identify him. Find the eagle in the picture or in Look closer. On phones, the full scene fits when the magnifier opens in each of these passages. All 14 earlier notes remain, with 12 more to explore. Motion stays in the lantern light, on the water and in the air.
+
+[The arrival checks](../review-tests/milling_arrival.py) cover the interaction and motion settings. Compared all 117 passage illustrations with #210. The other 114 produce identical SVG. All portraits, choices, saves and audio are unchanged. The book grew by 2,258,511 bytes. Gallery recordings load separately. Six inventory entries changed. The existing label discrepancies in the sitewide check still need their own review. Check the canoe, people, pipe details and the date in source d1 with community and historical reviewers. Physical school Chromebook testing remains open.
+
 ## The Hector at sea · 21 December 2026
 
 [The Milling Table](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the four scenes](character-art.html#kirsty-whale) · [Review, sources and recordings](graphics-review.md#the-hector-at-sea--21-december-2026) · [#210](https://github.com/NSEducation/storygames/pull/210)
