@@ -62,7 +62,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex (scheduled) | 1 | 0 | Rebuilt Émile’s wharf, parish hall listeners and four Halifax scenes. Fixed clipped labels and a touch issue with Papa’s choices. | [#168](https://github.com/NSEducation/storygames/pull/168) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Compared the original inventory row with the 3D walks and checked Émile’s story with and without the rope. | [#169](https://github.com/NSEducation/storygames/pull/169) |
 | 2026-12-20 | Codex | 1 | 4 estimated | Restored the illustrated inventory row, saved items, item cursors and puzzles using finds from earlier quests. | [#170](https://github.com/NSEducation/storygames/pull/170) [#171](https://github.com/NSEducation/storygames/pull/171) [#172](https://github.com/NSEducation/storygames/pull/172) [#173](https://github.com/NSEducation/storygames/pull/173) [#174](https://github.com/NSEducation/storygames/pull/174) |
-| 2026-12-21 | Codex | 1 | 4 estimated | Revised conversations, added optional animal replies and character remarks, and improved hints after missed clicks. | [#175](https://github.com/NSEducation/storygames/pull/175) [#176](https://github.com/NSEducation/storygames/pull/176) [#177](https://github.com/NSEducation/storygames/pull/177) |
+| 2026-12-21 | Codex | 1 | 4 estimated | Revised conversations, added optional animal replies and character remarks, and improved hints after missed clicks. | [#175](https://github.com/NSEducation/storygames/pull/175) [#176](https://github.com/NSEducation/storygames/pull/176) [#177](https://github.com/NSEducation/storygames/pull/177) [#178](https://github.com/NSEducation/storygames/pull/178) |
 
 ## Starting point
 
