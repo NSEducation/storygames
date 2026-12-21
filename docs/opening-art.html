@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="VERSION" content="1.2.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · Artwork standards">
+<meta name="VERSION" content="1.3.0">
+<meta name="VERSION_LABEL" content="December 21, 2026 · Chickadee and Nukumi">
 <title>Opening illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -155,7 +155,7 @@ function show() {
     const figure = $(side), image = figure.querySelector('img');
     figure.hidden = !(mode === 'both' || mode === side);
     image.alt = side === 'before' ? before : after;
-    image.src = 'review-pictures/opening-' + slug + '-' + passage + '-' + side + '.jpg' + (role === 'sam' ? '?v=20261221' : '');
+    image.src = 'review-pictures/opening-' + slug + '-' + passage + '-' + side + '.jpg' + (['sam','chickadee'].includes(role) ? '?v=20261221' : '');
   }
   $('note').textContent = mode === 'before' ? before : after;
   history.replaceState(null,'','#'+role);
