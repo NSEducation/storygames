@@ -1,4 +1,4 @@
-"""Check Émile's five hall and fishing pictures, labels and alternate portraits.
+"""Check Émile's hall, homecoming and fishing pictures, labels and alternate portraits.
 Run with python3 review-tests/pubnico_reading.py. The browser stays on localhost.
 """
 from functools import partial
@@ -11,7 +11,9 @@ from playwright.sync_api import sync_playwright
 from opening_art import Quiet, ROOT, TIPS, page_for, scene
 
 BOOK = 'day-the-soldiers-came/'
-PICTURES = {704: (12, 'Alice’s tin box'), 771: (8, 'Lobster'),
+PICTURES = {704: (12, 'Alice’s tin box'), 739: (11, 'Snowshoes'),
+            807: (11, 'Uniform'), 812: (12, 'Walking cane'), 820: (11, 'Dory'),
+            771: (8, 'Lobster'),
             773: (10, 'Debate notes'), 800: (8, 'Oar'), 892: (10, 'Copied page')}
 PORTRAITS = {
     'emile': [701],
@@ -60,6 +62,9 @@ def check(browser, origin, phone):
     for number, (count, key) in PICTURES.items():
         art = scene(page, number)
         tips = art.evaluate(TIPS)
+        if number in (739, 807, 812, 820):
+            assert art.evaluate("e=>e.classList.contains('home-step')")
+            assert any(t.startswith('Walking cane|') for t in tips) == (number == 812)
         assert len(tips) >= count and key in [t.split('|')[0] for t in tips], number
         hit(page.locator('.folio-open').first)
         dialog = page.locator('dialog.folio[open]')
