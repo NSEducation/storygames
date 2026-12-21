@@ -368,6 +368,10 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**21 December 2026** · [The Milling Table · #198](https://github.com/NSEducation/storygames/pull/198) · [Kirsty and the spindle](character-art.html#kirsty-spindle)
+
+The gift at Loch Broom (2), both conversations with Seanmhair (5 and 6) and one ending with Kate at West River (55) now have separate paintings. Faces, hands and the hearth change with each moment. The gallery keeps the ending behind a spoiler control. Checked both choices, the ending, all 25 labels, motion and the gallery at phone and Chromebook sizes. See the [artwork review](graphics-review.md#kirsty-seanmhair-and-kate--21-december-2026) for checks and questions about the people, byre, clothing and spinning equipment. Community review remains open.
+
 **21 December 2026** · [Isaac at the Halifax Armouries · #195](https://github.com/NSEducation/storygames/pull/195) · [Compare 1915 and 1918](character-art.html#isaac-armouries)
 
 In What the Box Remembers, 233 now shows Isaac receiving a uniform under orders in 1918. His expression and the sergeant’s lowered eyes leave the question of recognition open. Passage 201 keeps the original 1915 scene and eight labels. Tested the real branch from 201 through 205, 227 and 233 to 304, all nine new details, motion, enlarged pictures and the gallery in both layouts. The portrayal of both men and conscription, the clothing and the handover remain open for community review.

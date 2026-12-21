@@ -2,6 +2,24 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Kirsty, Seanmhair and Kate · 21 December 2026
+
+[#198](https://github.com/NSEducation/storygames/pull/198) · [Compare all four scenes](character-art.html#kirsty-spindle) · [Open Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty)
+
+**The Milling Table, 2, 5, 6 and 55.** In 1773, twelve-year-old Kirsty watches a familiar spindle settle in her hand. The worn wood and the exchange with Seanmhair distinguish this gift from the work Kirsty was doing outside in 1. Ask Seanmhair to come along (5) and she holds Kirsty’s hand as she gently declines. Ask what to say to people there (6) and she teaches Kirsty about welcome and respecting another person’s home. Their expressions stay with that conversation. The first winter is still ahead of them. At West River in 1832 (55), Kirsty is over seventy and Kate is fifteen. The exchange echoes 2, with a different relationship and a different house. The ending is folded away in the gallery. Students can also reach it without having visited 2, so no new inventory condition was added.
+
+**What to check with community reviewers**
+
+- [Baile nan Gàidheal on the dealgan](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/an_rubha_vol.15.2.pdf#page=16) describes several forms of spindle and the passing down of tools. The turned whorl and thread are a visual interpretation. [The MacIsaac family wheel](https://people.stfx.ca/lstanley/material/Textile/textile.htm) is a regional comparison for a seated wheel. The [museum’s account of spinning](https://highlandvillage.novascotia.ca/sites/default/files/inline/documents/an_rubha_july_1_2019_done.pdf#page=19) also describes walking wheels. The wheel in 55 is at rest. Check the hands, the pulley and the return of the drive band added during review.
+- [An account of the 1773 journey](https://www.gutenberg.org/cache/epub/2064/pg2064-images.html) describes stone walls, light from a door and a central fire. Treat this visitor’s judgments about Highland people with caution. [Arnol](https://www.historicenvironment.scot/visit/all/blackhouse-arnol/history-and-stories/) is a later comparison from Lewis. [Ullapool Museum’s Loch Broom survey, p. 22](https://www.ullapoolmuseum.co.uk/wp-content/uploads/2021/11/LIB20-004-Lost-Invelael-Rapid-Walkover-Survey-Report.pdf#page=22) describes summer grazing. Whether a cow would be in the byre in July is uncertain. Check both houses, dress, cap, ribbon and the [hide shoes](https://www.dsl.ac.uk/entry/snd/brogue_n1), especially their presence at West River. The existing clothing labels generalize customs that varied.
+- Review the facial expressions, the goodbyes and the lesson about another person’s door in context. [Gaelic oral tradition](https://highlandvillage.novascotia.ca/stories/gaelic-cultural-expression) helps explain telling the family story by name. [Pictou Landing First Nation](https://plfn.ca/about/) provides local context for the Mi’kmaw community at Piktuk. The family’s story is one among many on this land.
+
+**Visual review.** Rechecked the published #196 opening, spinning, gull, six details, gallery and handoff to 2 at both sizes. Compared the new game captures against the earlier ones, full-size Sam and Hannah, Émile, the West Pubnico walk with Papa and playable Lantern Reach. The closer framing makes the different smiles, the pause between the two faces in 5 and the distance between hands in 55 legible on a phone. Daylight on the faces, the depth behind the fire, worn wood, stone and smoke connect the people to the rooms. The rooms are interpreted from different angles. Reworked the wheel’s incomplete drive band, adjusted eyelid colour and flame movement and brought the selected detail back into view when tapping the linen cap on a phone. Eyelids still look smoother than the painted skin at high magnification. GPT-6.3 Astra High handled integration, movement, gallery and tests. Ultra handled the difficult paintings and a separate Ultra reviewer checked the changes. Community review remains open.
+
+**Checks.** Chromium at 390 × 844 with touch and 1366 × 768 with keyboard. Followed both options after 2, used Undo and reached 55 through 50, checked the saved ending and restarted. Kept 8, 6, 6 and 5 labels respectively. Checked all 33 enlarged regions, hover and tap, 400% zoom, panning, keyboard focus and the gallery spoiler. Compared drift, each person’s blink and breathing, glow, smoke or sparks and flame over time. Tested the browser’s reduced motion preference and the existing hidden motion control separately. Tested the unused cross-story panel in isolation for 2 and 55 from Angus 218 and 245, including zoom and return. The classroom game does not currently display this panel.
+
+**Open technical checks.** The self-contained page grew by 1.65 MB. Test on a physical school Chromebook and watch page weight as more paintings are added. The five-game source and save checks passed. Of 22,700 inventory entries, only these six changed. The full inventory refresh still stops on a previously changed reply in West Pubnico 701. There were 815 existing mismatches before and after this update, with no new ones.
+
 ## Kirsty above Loch Broom · 21 December 2026
 
 [#196](https://github.com/NSEducation/storygames/pull/196) · [Compare the opening](opening-art.html#kirsty) · [Full game view](review-pictures/opening-milling-table-1-after.jpg) · [Open Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty)
@@ -505,7 +523,7 @@ The new painting batches in #180 and #182 through #191 directly covered 17 story
 | Angus | 34 | 20 | 11 |
 | Mary | 39 | 19 | 11 |
 
-**Resume in The Milling Table.** The three openings now have recent paintings. Continue with the spinning and family scenes in Kirsty’s 2, 5, 6 and the later return to the spindle in 55. Check which spindle is in view, when it changes hands and the expressions on each route. Include the packing and shore alternatives in 3 and 4. Keep working through the remaining passages in the three Gaelic storylines.
+**Resume in The Milling Table.** Recheck #198 on the live site, including the gallery ending. Next take Kirsty’s packing scene (3) and the departure at Clachan (4). Check Donald’s age, his stone and the three-masted Hector against 1, then follow the branches on deck and below (7 and 8). Revisit the spindle in 25 and Kate in Angus’s 218 and 245 as those passages come up. Continue through all three Gaelic stories before the adventure rooms and quests.
 
 **Returning to the other games**
 
