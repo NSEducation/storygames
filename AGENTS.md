@@ -29,7 +29,7 @@ Read the [Storygames development record](docs/development-record.md) for sitewid
 
 - Story pages draw scenes, people and maps as SVG built in JavaScript (drawing functions such as `head`, `torso`, `stand`, `sit`, `elder`, `drawRoutes`, `animateRoute`).
 - Adventure pages paint their scenes on `<canvas>` and include walking, paths, hint boxes and talking characters.
-- There are almost no image files. The art is code.
+- Some scenes combine an embedded painting with interactive outlines and animated details. Sam’s opening in What the Box Remembers is one example.
 - Hover and tap labels use `data-tip` attributes. Keep every existing label, and add more for places, animals, plants and objects where they help students learn.
 
 ## Read the big files efficiently
@@ -47,6 +47,9 @@ Read the [Storygames development record](docs/development-record.md) for sitewid
 
 ## Content standards (the most important section)
 
+- Across all five games, every new or revised character illustration must meet or exceed [Sam and Hannah outside Fraunces Tavern](docs/review-pictures/opening-what-the-box-remembers-1-after.jpg) in What the Box Remembers, passage 1 (#180). Follow the [character illustration standard](docs/style-guide.md#character-illustration-standard).
+- [Lantern Reach](docs/review-pictures/lantern-automatic.jpg) sets the minimum quality for **every environment**, including stills, paintings, 2D adventures, interiors, backgrounds, 3D quests and fallback images. Follow the [environment standard](docs/style-guide.md#environment-standard) for lighting, depth, materials, atmosphere and scale.
+- Open the [full-size references](docs/art-standards.html) before starting. Apply both when a scene contains people and a setting. Compare actual game captures at phone and Chromebook sizes. Record the comparison and any shortfalls in the review notes. Keep a view open for revision if it falls short.
 - Every story takes place in Mi'kma'ki, the unceded land of the Mi'kmaq.
 - Hold a very high bar on bias, stereotypes and tropes. Never caricature any people.
 - Draw clothing, tools, homes and boats as historically accurately as possible for the place and the year, including what people might actually have worn, not generic or stereotyped "costume" dress. If you are unsure, say so in the pull request. Do not guess silently.
