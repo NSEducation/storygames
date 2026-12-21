@@ -2,6 +2,14 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Lizzie and Johnny at Kepe’kek · 21 December 2026
+
+[#190](https://github.com/NSEducation/storygames/pull/190) · [Open the story](https://nseducation.github.io/storygames/words-we-carry/#character=lizzie) · [Compare the opening](opening-art.html#lizzie) · [Full painting](review-pictures/opening-words-we-carry-1-after.jpg)
+
+The Words We Carry, passage 1 and its character page. Lizzie, Johnny, Mama and Papa look towards one another as they work on the hockey stick and basket. The four figures blink, with movement in the light on the water, clouds, grass and gulls. The turtle and secret glint still respond. The magnifier now keeps Papa’s cap in view beneath the controls. Compared the faces, gesture and posture with Sam and Hannah, and the light and depth of the setting with Lantern Reach. Ask Mi’kmaw reviewers about Lizzie, Johnny and both parents, everyday clothing, carving and basketry, the wikuom, canoe and harbour view. The arrangement of the family and buildings is an interpretation.
+
+Checked before and after in Chromium at 390 × 844 and 1366 × 768, including all 7 original details, zoom, keyboard and touch, focus return, motion and reduced motion, the comparison gallery, a choice, Undo, map, inventory and adventure opening. Physical devices, community feedback and the remaining scenes still require separate review.
+
 ## Mary in Port Hood · 21 December 2026
 
 [#189](https://github.com/NSEducation/storygames/pull/189) · [Open the story](https://nseducation.github.io/storygames/milling-table/#character=mary) · [Compare the opening](opening-art.html#mary) · [Full painting](review-pictures/opening-milling-table-501-after.jpg)
