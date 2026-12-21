@@ -2,6 +2,18 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## The Shipyard in Kirsty’s story · 21 December 2026
+
+[Play](https://nseducation.github.io/storygames/milling-table/?shipyard=1#character=kirsty) · [#206](https://github.com/NSEducation/storygames/pull/206) · [Before](review-pictures/kirsty-shipyard/before.png) · [After](review-pictures/kirsty-shipyard/after.png) · [Second visit](review-pictures/kirsty-shipyard/question-2.png) · [Completed model on a phone](review-pictures/kirsty-shipyard/placed-3-390.png) · [Gameplay, shortened](review-pictures/kirsty-shipyard/shipyard.mp4)
+
+The book reuses the three-part model from #205. No new painting, character, recording of speech or music. The 23-second silent capture follows one play through 4, 12 and 32. Four cuts and timing adjustments condense it. On 390 × 844 and 1366 × 768, the hull markings, crossed yards and bow sail are visible. The control below the illustration adds a row at some widths. It leaves the existing people and artwork visible. Motion off and reduced motion both suppress part movement.
+
+GPT-6.3 Astra High covered questions, path checking, browser checks and the gameplay capture. An independent Astra Ultra reviewer checked the references, 44 passages, 25 prompts and the actual original and revised screens. The reviewer retested the pitch of the questions, the corrected reread for missed answers, the voyage date, the replica caveat and the warning on restarting. Mothers, children, elders, musicians, rowers and bystanders retain their individual roles. Kirsty can teach and learn. Both later branches recognize Mi’kma’ki as unceded and distinguish an observation from an assumption about people ashore. The model is a classroom interpretation. The fictional characters’ actions are evidence within the story.
+
+Against Sam and Hannah and Lantern Reach, the earlier art still needs work. At 17 check the ship’s masts, residents and houses against the text. At 25 improve light and detail on the Mi’kmaw girl’s face. At 31 make the grandmother’s map legible and check it with community reviewers. At 50 revisit the figure and lighting. These entries remain in the illustration queue. Check school hardware, pacing around illness, fictional meetings, language and replica details with teachers, Mi’kmaw and Gaelic reviewers and maritime specialists. The automated review does not provide community approval.
+
+The full inventory checker still flags old source text beginning with the Acadian quest at 701. Compared with 8df52fe, all 22,700 target keys and generated labels are unchanged. The same 811 rows differ from the generated inventory. This review only appended notes to the four existing passage entries above. The self-contained book grew by 170,622 bytes. The video and screenshots load separately when opened.
+
 ## The Shipyard classroom sample · 21 December 2026
 
 [Try the activity](shipyard.html) · [#205](https://github.com/NSEducation/storygames/pull/205) · [On the second visit](review-pictures/shipyard/question-2.png) · [Completed model on a phone](review-pictures/shipyard/final-placed-3-390.png) · [Recorded play, shortened](review-pictures/shipyard/shipyard.mp4)

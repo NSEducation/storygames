@@ -8,6 +8,25 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Build the Hector in Kirsty’s full story · 21 December 2026
+
+[Start with Shipyard visits on](https://nseducation.github.io/storygames/milling-table/?shipyard=1#character=kirsty) · [Play the short recording](review-pictures/kirsty-shipyard/shipyard.mp4) · [#206](https://github.com/NSEducation/storygames/pull/206)
+
+From the regular game, choose Kirsty, then **Build the Hector** and **Start building**. The classroom link enables visits when starting Kirsty or continuing a save made before this feature. A deliberate pause stays in effect. The button appears below the art except on quiet passages. Students can pause visits from the model, use **Save for later**, or finish any available visit from the model. The separate sample below keeps its own progress.
+
+| When students make a choice | What the questions cover |
+| --- | --- |
+| Leaving Clachan in 4 | Home, the painted squares and the farewell the reader saw |
+| Aboard ship in 12 | The hold, separating the sick, and the events in 9, 10 or 11 |
+| Spring in 32 | Piktuk, the family’s decision and what happened over the winter |
+| Earlier third visit for shorter routes | Truro at 40, including the path back to 32, or the hidden piper choice from 16 |
+
+Three questions per visit. Two correct answers earn the next part of the model, in order from hull to masts to sails. Reading the source text again, missing a question and choosing to retry all leave the student’s story choice intact. The ending quiz remains separate. Screen size, motion, sound, inventory, My Journey, alternate endings and earlier bookmarks retain their normal roles.
+
+The local bookmark holds the visit, part numbers, latest option numbers, question order and pending story button. Class sharing excludes this information. **Starting Kirsty again replaces her model.** At a finished story use **Choose a story** to revisit the model first. With storage blocked, keep the tab open. The sample and the full game do not exchange scores or progress.
+
+The path test checks 14,640 choice sequences, including two ways to reach 17, inventory changes and hidden endings. These give 7,344 distinct sequences of pages, seven endings and 23 reachable questions. Two other questions support incomplete older paths. Run `node review-tests/kirsty-shipyard.cjs` and `python3 review-tests/kirsty_shipyard.py` after changes. Classroom pacing, device performance and community review remain open. Angus, Mary and the other games retain their existing activities.
+
 ## The Shipyard classroom preview · 21 December 2026
 
 [Play the preview](https://nseducation.github.io/storygames/docs/shipyard.html) · [See the three stages](review-pictures/shipyard/shipyard.mp4) · [#205](https://github.com/NSEducation/storygames/pull/205)
