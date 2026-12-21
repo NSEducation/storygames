@@ -418,7 +418,7 @@ button:hover:enabled{filter:brightness(1.13)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.6.0', VERSION_LABEL='Angus’s Adventure · December 19, 2026 · Character proportions';
+const VERSION='1.8.0', VERSION_LABEL='Angus’s Adventure · December 21, 2026 · Conversations and hints';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -612,7 +612,7 @@ function updStuck(dt){if(locked()||msgCur||dlgOpen||cardFin||still()||!S.f['st_'
 function openMenu(){
  const sv=saveSlot||lsGet('save');
  dialog('<h2>The Milling Table</h2><div class="btns col"><button data-a="save">Save game</button><button data-a="restore"'+(sv?'':' disabled')+'>Restore game</button><button data-a="chap">Chapters</button><button data-a="words">Words in this story</button><button data-a="docs">Real documents</button><button data-a="games">Games from the story</button><button data-a="tsize">'+sizeLabel()+'</button><button data-a="motion">'+motionLabel()+'</button><button data-a="hint">Hint</button><button data-a="help">How to play</button><button data-a="about">About this adventure</button><button data-a="close">Back to the game</button></div>',
- {save(){saveSlot=snap();lsSet('save',saveSlot);closeDialog();say(playful()?"Game saved. Very wise. This is a 1990s adventure game, after all.":"Game saved.");},restore(){closeDialog();restoreSnap(sv,'Game restored.');},chap(){closeDialog();openChapters();},
+ {save(){saveSlot=snap();lsSet('save',saveSlot);closeDialog();say("Game saved.");},restore(){closeDialog();restoreSnap(sv,'Game restored.');},chap(){closeDialog();openChapters();},
   notes(){closeDialog();listDlg('History notes',S.notes.map(n=>'<li>'+esc(n)+'</li>'),'No notes yet. They are added as you play.');},
   words(){closeDialog();openWords();},
   games(){closeDialog();openGames();},docs(){closeDialog();openDocs();},tsize(b){cycleSize();b.textContent=sizeLabel();},motion(b){setMotion(motionOff);b.textContent=motionLabel();},hint(){closeDialog();showHint();},help(){closeDialog();openHelp();},about(){closeDialog();say(ABOUT,'About this adventure');},close(){closeDialog();}},true);
@@ -834,8 +834,18 @@ const ME={id:'me',name:'yourself',words:['me','myself','self','yourself',HERO,'y
  look:()=>ME_LOOK,use:()=>"Not now.",talk:()=>"You have nothing to say to yourself just now."};
 function spotsHere(){const L=room.spots.filter(h=>!h.when||h.when());if(ME.when())L.push(ME);return L;}
 function spotAt(x,y){const L=spotsHere();let best=null;for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];if(!best)best=L[i];}}return best;}
-const DEF={look:h=>"It’s just "+(val(h.name)||'something')+".",use:()=>quiet()?"Not now.":pick(["You can’t do that.","Better leave that where it is."]),talk:()=>"There is nothing to say to it."};
-function defItem(id,h){return quiet()?"Not now.":pick(["That doesn’t work.","The "+itemName(id)+" and "+(val(h.name)||'that')+" don’t go together."]);}
+// Give a scene hint on the third missed action. Keep this out of saves and scores.
+let lastMiss=-1,missScene='',misses=0;
+function retryTip(text,empty=false){
+ if(S.scene!==missScene||actSeq!==lastMiss+(empty?0:1))misses=0;
+ missScene=S.scene;lastMiss=actSeq;
+ if(++misses<3)return text;
+ misses=0;
+ const n=typeof qStep==='function'?PG():null,st=n&&qStep(n);
+ return (st?qHintText(n,st,1):hintNow()[0])||text;
+}
+const DEF={look:h=>(val(h.name)||'Something here').replace(/^./,c=>c.toUpperCase())+'.',use:()=>retryTip("Try the eye for a closer look."),talk:()=>retryTip("Choose someone to talk to.")};
+function defItem(id,h){return retryTip("Try using that somewhere else.");}
 function lookAt(o){if(o.kind==='spot')recordFind(o.obj);if(o.kind==='item'){const r=val(ITEMS[o.obj].look);return typeof r==='string'?say(r):r;}const r=typeof o.obj.look==='function'?o.obj.look.call(o.obj):o.obj.look;if(typeof r==='string')say(r);else if(r===undefined)say(DEF.look(o.obj));}
 const HOWWALK='Pick Walk. Tap the ground to walk there, or hold to steer and let go to stop.';
 async function act(h,verb,item){
@@ -853,7 +863,7 @@ function onTap(x,y,target=spotAt(x,y)){
  hero.keyDir=null;const h=target,v=S.verb;
  if(v==='walk'){++actSeq;walkTo(x,y);return;}
  if(v==='look'){if(h)lookAt({kind:'spot',obj:h});else say(val(room.desc));return;}
- if(!h){say(v==='talk'?(quiet()?"Nobody is there.":"You chat with the empty air. It is a very good listener."):v==='item'?"There is nothing there to use the "+itemName(S.item)+" on.":"There is nothing there to use.");return;}
+ if(!h){say(retryTip(v==='talk'?"Tap the person you want to talk to.":v==='item'?"Tap what you want to use this on.":"Tap something you want to use.",true));return;}
  act(h,v,S.item);
 }
 
@@ -876,7 +886,7 @@ function parse(raw){
  if(!verb){const o=resolve(toks);if(o)return lookAt(o);return say('I don’t understand “'+raw.trim()+'”.');}
  const rest=toks.slice(1),pi=rest.findIndex(w=>PREPS.has(w)),A=(pi<0?rest:rest.slice(0,pi)).filter(w=>!PREPS.has(w)),B=pi<0?[]:rest.slice(pi+1).filter(w=>!PREPS.has(w)),Pn=A.length?A:B;
  if(verb==='look'){if(!Pn.length||Pn.every(w=>['room','here','around','about'].includes(w)))return say(val(room.desc));const o=resolve(Pn,'spot');return o?lookAt(o):say(noSee(Pn));}
- if(verb==='talk'){if(!Pn.length)return say('Talk to whom?');const o=resolve(Pn,'spot');if(!o)return say(noSee(Pn));if(o.kind==='item')return say('The '+itemName(o.obj)+' has nothing to say.');return act(o.obj,'talk');}
+ if(verb==='talk'){if(!Pn.length)return say('Talk to whom?');const o=resolve(Pn,'spot');if(!o)return say(noSee(Pn));if(o.kind==='item')return say('Who would you like to talk to?');return act(o.obj,'talk');}
  if(verb==='go'){if(!Pn.length)return say('Go where?');const o=resolveKind(Pn,'spot');if(o)return o.obj.go?act(o.obj,'walk'):say(HOWWALK);return say(noSee(Pn));}
  if(verb==='give'||(A.length&&B.length)){let it=A,tg=B;if(!ITEMFIRST.has(vw)){it=B;tg=A;}if(!B.length){it=Pn;tg=Pn;}const io=resolveKind(it,'item'),to=resolveKind(tg,'spot');if(io&&to)return act(to.obj,'item',io.obj);if(!io&&verb==='give')return say("You don’t have that.");if(io&&!to)return say('Use the '+itemName(io.obj)+' on what?');}
  if(!Pn.length)return say(vw.charAt(0).toUpperCase()+vw.slice(1)+' what?');
@@ -900,7 +910,7 @@ sys(['sound'],soundCommand);sys(['sound on'],()=>soundCommand(true));sys(['sound
 const silly=(a,b)=>()=>say(playful()?a:b||'Not now.');
 sys(['wait','z'],()=>say('Time passes.'));
 sys(['hello','hi'],()=>say('Hello.'));
-sys(['quit','q'],silly('And leave your family to do their own arithmetic? Never.','You stay.'));
+sys(['quit','q'],()=>say('You can save your place in the menu before you leave.'));
 
 // ---------- keyboard ----------
 const cmdForm=$('#cmd'),cmdIn=$('#cmdin');
@@ -1656,11 +1666,11 @@ spotAt=function(x,y){const L=spotsHere();let best=null,ba=Infinity;
  if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);if(ts&&hitShape(ts,x,y))return t;}
 for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
 // 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
-{const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?(val(h.name)||'This person').replace(/^./,c=>c.toUpperCase())+(h.talk?' nods, but says nothing more just now.':' nods to you.'):t0(h);
- DEF.use=h=>h&&h.who?'Better not. Try talking instead.':u0(h);}
+{const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?"There’s a quiet pause.":t0(h);
+ DEF.use=h=>h&&h.who?retryTip('Use the speech bubble to talk.'):u0(h);}
 
 // 3. Talking to a person always gets an answer. Some people's talk reads out the rest of the page; once the page has all
-//    been told, that gave silence, which looked broken. Now, if talking shows nothing at all, the person nods instead.
+//    been told, that gave silence, which looked broken. Now, if talking shows nothing at all, acknowledge the pause.
 let MSGN=0;
 {const p0=pushMsg;pushMsg=function(){MSGN++;return p0.apply(this,arguments);};
  const a0=act;act=async function(h,verb){const n0=MSGN;const r=await a0.apply(this,arguments);
@@ -1750,7 +1760,7 @@ function qHintText(n,st,lv){const hs=st.hint||[];if(hs[lv])return val(hs[lv]);
  const l0=lookAt;lookAt=function(o){if(S&&!S.f.fin&&!busy&&o.kind==='spot'){const n=PG(),st=qStep(n);if(st&&qMatch(st,o.obj,'look')){script(()=>qDo(n,st));return;}
    const x=qExtraFor(n,o.obj,'look');if(x){script(()=>qExtra(n,x));return;}}return l0.apply(this,arguments);};}
 // while a quest is on, the page's later words, its notes, its choices and the way out all wait
-const qWait=n=>say(pick(["There is something to do here first.","Not yet. Something here still needs doing.","Wait. Look around first: something here needs doing."]),'Not yet');
+const qWait=n=>say(qStep(n)?qHintText(n,qStep(n),1):hintNow()[0]||'Look around before moving on.','Hint');
 {const t0=tell;tell=async function(n,a,b){n=String(n);if(qOn(n)){const u=qUnlocked(n),to=b===undefined?ORIG[n].p.length-1:b;if((a||0)>u)return;return t0(n,a,Math.min(to,u));}return t0(n,a,b);};
  const f0=facts;facts=async function(n){if(qOn(String(n)))return;return f0(n);};
  const o0=offer;offer=async function(n,i){n=String(n);if(qOn(n)){await rest(n);return qWait(n),false;}const g=GATE[n]&&GATE[n][i];if(g&&!g.need()){await rest(n);return say(val(g.lock),'Not yet'),false;}return o0(n,i);};
@@ -1763,18 +1773,12 @@ const qWait=n=>say(pick(["There is something to do here first.","Not yet. Someth
  const tp=window.__told.page;window.__told.page=n=>{qSkip=1;try{tp(n);}finally{qSkip=0;}};}   // tests jump freely
 
 // ---------- A little humour, in everyday moments only ----------
-// When a player tries something that does nothing, the answer can be funny, but never on a serious page: never in a
-// quiet place, never near the deportation, sickness, death, war or the Explosion, and never about anyone's people.
+// Keep light exchanges out of serious scenes.
 const GRAVE=/\b(die[sd]?|dying|dead|death|bur(y|ied|ial)|grave|funeral|sick|sickness|fever|smallpox|flu|influenza|cough\w*|wound\w*|hurt|blood|bleed\w*|shot|shots|shoot\w*|kill\w*|drown\w*|burn\w*|explosion|deport\w*|exile|prisoners?|prison|chains|irons|bayonets?|muskets?|guns?|attack\w*|raid|fight\w*|battle|trench\w*|enslaved|slaves?|slavery|cry|cries|crying|tears|weep\w*)\b/i;
 // a storyline can add pages (QCFG.nofun) and words (QCFG.grave: for 1755, the soldiers and the ships) that keep the jokes away
 const QCFG={nofun:[],grave:null,only:null};   // only: if set, jokes only on these pages
 const fun=()=>{if(!S||S.f.fin||quiet())return false;const n=PG();if(!n||!ORIG[n]||QCFG.nofun.includes(n)||(QCFG.only&&!QCFG.only.includes(n)))return false;const txt=ORIG[n].p.join(' ');
  return !GRAVE.test(txt)&&!(QCFG.grave&&QCFG.grave.test(txt));};
-{const nm=h=>val(h.name)||'that',U=s=>s.charAt(0).toUpperCase()+s.slice(1);
- const use0=DEF.use,talk0=DEF.talk,di0=defItem;
- DEF.use=h=>fun()&&!h.who?pick(["You give "+nm(h)+" a gentle poke. Nothing happens.",U(nm(h))+" stays exactly where it is. It seems happy there.","If you do that, someone will ask what you think you are doing.","That would only make a mess, and you know who would have to clean it up.","Nothing. Not even a squeak."]):use0(h);
- DEF.talk=h=>fun()&&!h.who?pick(["You say hello to "+nm(h)+". It does not say hello back.",U(nm(h))+" has nothing to say. It is a very good listener, though.","You talk to "+nm(h)+" for a while. It keeps its opinions to itself."]):talk0(h);
- defItem=function(id,h){return fun()&&!(h&&h.who)?pick(["You hold the "+itemName(id)+" up to "+nm(h)+". Neither of them is impressed.","The "+itemName(id)+" and "+nm(h)+" have nothing in common.","That does not work, but it was a brave try."]):di0(id,h);};}
 
 // ===== ANGUS'S KEEPSAKES (the story's own, with the story's own words) =====
 const KEEP={knife:['knife',['knife','grandfather knife']],board:['pine shaving',['shaving','curl','pine shaving']],basket:['ash basket',['basket','ash basket']]};
@@ -2454,7 +2458,7 @@ ROOMS.rumshore={
    talk(){return script(async()=>{if(untold(205).includes(2)&&!untold(205).includes(1))return upTo(205,2);if(!S.f.rid_r3){const ok=await riddle('r3');if(ok){await say(GAME.riddles.r3.win,'Grandfather');await secret('sA1');}return;}await say("Grandfather looks back at the township.");});}})),
   per('rw3',224,160,'left',null,bxPerson('oldwoman205',{name:'An old woman',words:['old woman','woman','son'],when:()=>at(205),look(){return untold(205).includes(1)&&!untold(205).includes(0)?script(()=>upTo(205,1)):say("She will not get in the boat until her son carries her.");},talk(){return say("She does not answer.");}})),
   per('rm3',250,166,'left',null,bxPerson('son205',{name:'Her son',words:['her son'],when:()=>at(205),look:"Her son.",talk(){return say("He is waiting for his mother.");}})),
-  per('effie',108,178,'right',null,bxPerson('effie205',{name:'Effie',words:['effie','sister'],when:()=>at(205),look(){return untold(205).includes(3)&&!untold(205).includes(2)?script(()=>upTo(205,3)):say("Effie holds the dog.");},talk(){return say("Effie holds the dog tighter.");}})),
+  per('effie',108,178,'right',null,bxPerson('effie205',{name:'Effie',words:['effie','sister'],when:()=>at(205),look(){return untold(205).includes(3)&&!untold(205).includes(2)?script(()=>upTo(205,3)):say("Effie holds the dog.");},talk(){return say("“Stay here with me a minute, Angus.” Effie holds the dog a little closer.");}})),
   per('amother',180,170,'left',null,bxPerson('mother205',{name:'Mother',words:['mother','mum'],when:()=>at(205),look:"Mother.",talk(){return say("Mother is counting the bundles.");}}))
  ]
 };
@@ -2489,7 +2493,7 @@ ROOMS.rumdeck={
   {id:'sails',name:'the sails',words:['sails','sail','mast'],shape:[14,0,282,72],look:"The sails are full."},
   per('grandfather',200,164,'left','sit',bxPerson('gf206',{name:'Grandfather',words:['grandfather','family line','names'],when:()=>at(206),look:"Grandfather.",
    talk(){return script(async()=>{if(untold(206).includes(1))return upTo(206,1);await say("Grandfather starts the family line again.");});}})),
-  per('effie',232,172,'left',null,bxPerson('effie206',{name:'Effie',words:['effie','sister'],when:()=>at(206),look:"Effie.",talk(){return say(fun()?"Effie says the family line for you, all the way back. She only gets two of the names wrong.":"Effie is bored.");}})),
+  per('effie',232,172,'left',null,bxPerson('effie206',{name:'Effie',words:['effie','sister'],when:()=>at(206),look:"Effie.",talk(){return say(fun()?"“You start, Angus,” says Effie. “I’ll see how far back I can go.”":"“Will you say the names with me?” Effie asks.");}})),
   per('amother',60,166,'right','sit',bxPerson('mother206',{name:'Mother',words:['mother','mum'],when:()=>at(206),look:"Mother.",talk(){return say("Mother says the ship is better than the stories, at least.");}})),
   per('sailor26',150,160,'right',null,bxPerson('sailor206',{name:'A sailor',words:['sailor'],when:()=>at(206),look:"A sailor.",talk(){return say("He is busy with a rope.");}}))
  ]
@@ -2546,7 +2550,7 @@ ROOMS.cousins={
   per('storyteller',230,170,'left',null,bxPerson('donald208',{name:'Old Donald',words:['donald','old donald','storyteller','story','end','tale'],when:()=>at(208)&&!untold(208).includes(2),look:"Old Donald. He has walked twelve miles in the dark.",
    talk(){if(qOn('208'))return say("He is stamping off the snow.");return script(()=>offer(208,0));}})),
   per('cousin',150,166,'right',null,bxPerson('cousin208',{name:'A cousin',words:['cousin','cousins'],when:()=>at(208),look:"One of the cousins.",talk(){return say("He says you swing an axe like a man rowing a boat.");}})),
-  per('effie',110,176,'right',null,bxPerson('effie208',{name:'Effie',words:['effie','sister'],when:()=>at(208),look:"Effie.",talk(){return say(fun()?"Effie says she will stay awake for the whole story. She is already yawning.":"Effie is sleepy.");}})),
+  per('effie',110,176,'right',null,bxPerson('effie208',{name:'Effie',words:['effie','sister'],when:()=>at(208),look:"Effie.",talk(){return say(fun()?"“Wake me if I miss a bit,” Effie whispers. “I’m staying up for the whole story.”":"Effie is sleepy.");}})),
   per('amother',190,172,'left',null,bxPerson('mother208',{name:'Mother',words:['mother','mum'],when:()=>at(208),look:"Mother.",talk(){return say("Mother says it is the warmest winter she has ever spent.");}}))
  ]
 };
@@ -2697,7 +2701,7 @@ ROOMS.loghouse={
    talk(){return script(async()=>{if(at(216)&&untold(216).includes(2)&&!untold(216).includes(1))return upTo(216,2);await say(at(215)?"He thunders out the chorus.":"He says that board will last a hundred years.");});}})),
   per('afather',240,170,'left',null,bxPerson('father215',{name:'Father',words:['father','dad'],when:()=>aOn(215,216),look:"Father.",talk(){return say("Father pounds the cloth and passes it on.");}})),
   per('amother',60,174,'right',null,bxPerson('mother215',{name:'Mother',words:['mother','mum'],when:()=>aOn(215,216),look:"Mother.",talk(){return say("Mother says the cloth is nearly done.");}})),
-  per('effie',126,176,'right',null,bxPerson('effie215',{name:'Effie',words:['effie','sister'],when:()=>at(215),look:"Effie.",talk(){return say(fun()?"Effie is pounding the cloth harder than anyone, mostly on the wrong beat.":"Effie is pounding the cloth.");}}))
+  per('effie',126,176,'right',null,bxPerson('effie215',{name:'Effie',words:['effie','sister'],when:()=>at(215),look:"Effie.",talk(){return say(fun()?"“Here it comes, Angus!” Effie calls. “You take the cloth. I’ll take the loud bit.”":"Effie is pounding the cloth.");}}))
  ]
 };
 
@@ -3060,7 +3064,7 @@ questify(207,{open:0,steps:[
  {talk:'father207',tell:2,hint:["Father has very little money.","Talk to Father."]}]});
 // 208. The cousins' house: split the wood, then the door. Then: stay up, or fall asleep.
 questify(208,{open:0,steps:[
- {touch:'woodpile',tell:1,say:"You split a log. Most of it.",hint:["You are learning to swing an axe.","The woodbox: split some wood."]},
+ {touch:'woodpile',tell:1,say:"You split a log and set the pieces by the woodbox.",hint:["You are learning to swing an axe.","The woodbox: split some wood."]},
  {look:'door',tell:2,hint:["Someone is stamping off snow at the door.","Look at the door."]}]});
 // 209. The back land: help build the hut, then look at it
 questify(209,{open:0,steps:[
@@ -3069,11 +3073,11 @@ questify(209,{open:0,steps:[
 // 210. Spring: Father's joke, a stump, the neighbour's news. Then: the shore, or the head of the bay.
 questify(210,{open:0,steps:[
  {talk:'father209',tell:1,hint:["Father has just handed you the axe.","Talk to Father."]},
- {touch:'stumps',tell:2,say:"The stump comes out. Only nine hundred to go.",hint:["Every tree is a day’s work. Every stump is another day.","Pull a stump."]},
+ {touch:'stumps',tell:2,say:"The roots give way. You and Father stop for a breath.",hint:["Every tree is a day’s work. Every stump is another day.","Pull a stump."]},
  {talk:'nb210',tell:3,hint:["Word has come from the shore.","Talk to the neighbour."]}]});
 // 211. The Acadian fishermen: trade the butter with your hands
 questify(211,{open:0,steps:[
- {talk:'landry211',tell:1,say:"You hold up the butter. He holds up a cod. That seems fair to everyone.",hint:["You don’t speak French. Watch his hands.","Trade with the old man: talk to him."]}]});
+ {talk:'landry211',tell:1,say:"You hold up the butter. He holds up a cod. You both nod.",hint:["You don’t speak French. Watch his hands.","Trade with the old man: talk to him."]}]});
 // 212. We’koqma’q (FOR REVIEW): "Kwe’", his answer, his question. Then: the ash, or the knife.
 questify(212,{open:0,steps:[
  {talk:'boy212',tell:1,hint:["You know one Mi’kmaw word.","Talk to the boy."]},
@@ -3097,7 +3101,7 @@ questify(215,{open:0,steps:[
  {look:'singer215',tell:2,hint:["Somebody is singing the verse.","Look at the singer."]}]});
 // 216. Later that night: the old woman dancing, Effie under the board, the walk home. Then: stay, or go to work.
 questify(216,{open:0,steps:[
- {look:'oldwoman216',say:"You try to keep up with her. You do not keep up with her.",hint:["Someone is outdancing everyone half her age.","Look at the old woman dancing."]},
+ {look:'oldwoman216',say:"“How’s she still going?” you ask, catching your breath.",hint:["Someone is outdancing everyone half her age.","Look at the old woman dancing."]},
  {look:'effie',tell:1,hint:["Somebody is missing from the dancing.","Look under the board."]},
  {talk:'nb215',tell:2,hint:["Walking home under the stars, a neighbour has something to say.","Talk to the neighbour."]}]});
 
@@ -3105,7 +3109,7 @@ questify(216,{open:0,steps:[
 // 217. The wedding: meet Kate, put your foot in it, wait. Then: ask her to marry you, or about her grandmother.
 questify(217,{open:0,steps:[
  {talk:'kate217',tell:1,hint:["At the wedding, someone new is helping her aunt.","Talk to the young woman."]},
- {talk:'kate217',tell:2,say:"You tell her the Rum ships were much more comfortable. It seems like a good thing to say at the time.",hint:["She tells you about her grandmother’s ship.","Talk to Kate again."]},
+ {talk:'kate217',tell:2,say:"“Our crossing from Rum was much easier,” you say.",hint:["She tells you about her grandmother’s ship.","Talk to Kate again."]},
  {look:'kate217',tell:3,hint:["She is not speaking to you. Give it time.","Look at Kate."]}]});
 // 219. Kate tells it the way her grandmother told it: listen, then think of the basket
 questify(219,{open:0,steps:[
@@ -3114,7 +3118,7 @@ questify(219,{open:0,steps:[
 // 218. Married: Kate's few things, then the first winter at the board
 questify(218,{open:0,steps:[
  {look:'spindle',tell:1,hint:["Kate brings very little with her from Pictou County.","Look at Kate’s things on the shelf."]},
- {touch:'board',tell:2,say:"You mill, and Kate spins, and you both sing. Kate sings in tune.",hint:["The first winter, there is cloth to mill.","The milling board."]}]});
+ {touch:'board',tell:2,say:"“I’ll start it,” Kate says as she spins. “Come in with me on the chorus.” You sing as you mill.",hint:["The first winter, there is cloth to mill.","The milling board."]}]});
 // 220. The blight (quiet): the potatoes, then the next year. Then: the gate, or the house.
 questify(220,{open:0,steps:[
  {look:'potatoes',tell:1,hint:["One wet, warm week, something happens to the potato plants.","Look at the potatoes."]},
