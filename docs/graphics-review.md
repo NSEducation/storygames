@@ -462,7 +462,13 @@ The [CSV](graphics-inventory.csv) now covers 22,700 checks. Shared drawings appe
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
+### Planning count at #191 · 21 December 2026
+
+The new painting batches in #180 and #182 through #191 directly covered 17 story passages. The remaining 1,191 outside those batches include earlier paintings to compare again and passages with shared character improvements. Some can keep their existing art. Count a shared painting in each passage where it appears. The Day the Soldiers Came has 446 uses outside these batches, The Words We Carry 290, World War One 198, What the Box Remembers 142 and The Milling Table 115. This is a measure of review work. The 17 recent passages can still need revisions. Separately, 484 adventure rooms and 209 quests await final sign-off. The 387 additional quest room records are part of those quests.
+
 ## Next views
+
+**Shared picture to correct.** In What the Box Remembers, Isaac’s 1918 Armouries scene in passage 233 reuses the 1915 recruiting desk and description from 201. The sergeant handing out uniforms keeps his eyes down in 233. Give that moment its own illustration and matching accessible description. Recheck the enlarged details and both years together.
 
 1. Recheck the published West Pubnico wharf, the bench and Basile in 704, and the four new Halifax views with their enlarged labels. Watch for the transition from the high-resolution wharf into the older rooms. Check the shoulder seam, hands and nearby coats from Follow view in 704. The listeners in the distance still need more detail. Keep the icons below the scene and the short dialogue.
    In **739**, compare the new yard with the kitchen and shed. Check the remaining close-up and costume details against the four homecoming pictures. Follow up with the woods, Vimy and remaining hospital views. Compare the adjoining passages with 734, 735, 753 and 880. Check the enlarged labels on phones in the other games as their turns come.
