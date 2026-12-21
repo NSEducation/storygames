@@ -2,6 +2,16 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Isaac at the Halifax Armouries · 21 December 2026
+
+[#195](https://github.com/NSEducation/storygames/pull/195) · [Earlier and updated pictures](character-art.html#isaac-armouries) · [Open Isaac’s story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=isaac)
+
+**What the Box Remembers, passage 233.** The recruiting desk from 201 belongs to Isaac’s 1915 attempt to volunteer. In 1918 he has been ordered to report for service. His eyes search the sergeant’s face while both men support the weight of a folded uniform. The sergeant does not look up. The resemblance is deliberate and the story leaves his identity uncertain. The branch does not specify Isaac’s unit. The setting, clothing, ages and exchange are reconstructions for African Nova Scotian and military history review.
+
+**Evidence and review.** Checked [Black Canada and the Great War](https://www.torontomu.ca/black-canada-and-the-great-war/), the [Black Cultural Centre for Nova Scotia](https://bccns.com/our-history/black-battalion-history/) and the [Canadian War Museum on conscription](https://www.warmuseum.ca/firstworldwar/history/life-at-home-during-the-war/recruitment-and-conscription/conscription-1917/). The [Armoury record](https://www.pc.gc.ca/apps/dfhd/page_fhbro_eng.aspx?id=4372) and [service dress jacket](https://www.warmuseum.ca/wp-content/uploads/2023/08/CWM_SupplyLine_ServiceDressJacket_EN_FINAL_20140922.pdf) informed the room and tunic. Compared the hands, lighting on both faces and their different expressions with Sam and Hannah. The steel trusses, window light on the floor, rough wool and brass give the hall depth against the Lantern Reach reference. The independent reviewer caught bright streaks resembling extra insignia. Rechecked the softened shading with the animation running and stopped.
+
+**Checks.** At 390 × 844 and 1366 × 768 in Chromium the original 201 captures are unchanged. Tested 201 → 205 → 227 → 233 → 304, Undo before the ending, all nine new labels at normal and enlarged size, 400% zoom, pan, focus return, touch and keyboard. Checked blinking, moving light, breathing, dust, still frames and system reduced motion. The existing hidden motion button’s handler was exercised in the test. Checked the cover, map, adventure opening and comparison gallery. Physical devices and community review remain open. Of 22,700 review entries only 233 changed. The 815 previously recorded quest differences are unchanged.
+
 ## Émile, Frank and Fabien · 21 December 2026
 
 [#191](https://github.com/NSEducation/storygames/pull/191) · [Compare all four scenes](character-art.html#emile-wards) · [Open Émile’s story](https://nseducation.github.io/storygames/day-the-soldiers-came/#character=emile)
@@ -477,7 +487,7 @@ The new painting batches in #180 and #182 through #191 directly covered 17 story
 
 ## Next views
 
-**Classroom priority · The Milling Table.** Cover the three Gaelic storylines before taking on new work in the other games. Start with the 117 passages where students read, inspect illustrations and choose a path. Continue with the 58 rooms and outdoor settings used for movement and interaction in the separate character adventures, then the 33 optional 3D quests including their interiors. Each count includes previously improved scenes to verify. Show the author each illustration at full size as it becomes available, and include live comparison links after publication.
+**Classroom priority · The Milling Table.** Cover the three Gaelic storylines before taking on new work in the other games. Start with the 117 passages where students read, inspect illustrations and choose a path. Continue with the 58 rooms and outdoor settings used for movement and interaction in the separate character adventures, then the 33 optional 3D quests including their interiors. Each count includes previously improved scenes to verify. Display each new and corrected illustration inline in the chat. The teacher wants to review the pictures without opening links.
 
 | Story | Passages | Adventure settings | Quests |
 |---|---:|---:|---:|
@@ -487,7 +497,6 @@ The new painting batches in #180 and #182 through #191 directly covered 17 story
 
 **Returning to the other games**
 
-**Shared picture to correct.** In What the Box Remembers, Isaac’s 1918 Armouries scene in passage 233 reuses the 1915 recruiting desk and description from 201. The sergeant handing out uniforms keeps his eyes down in 233. Give that moment its own illustration and matching accessible description. Recheck the enlarged details and both years together.
 
 1. Recheck the published West Pubnico wharf, the bench and Basile in 704, and the four new Halifax views with their enlarged labels. Watch for the transition from the high-resolution wharf into the older rooms. Check the shoulder seam, hands and nearby coats from Follow view in 704. The listeners in the distance still need more detail. Keep the icons below the scene and the short dialogue.
    In **739**, compare the new yard with the kitchen and shed. Check the remaining close-up and costume details against the four homecoming pictures. Follow up with the woods, Vimy and remaining hospital views. Compare the adjoining passages with 734, 735, 753 and 880. Check the enlarged labels on phones in the other games as their turns come.

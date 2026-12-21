@@ -347,7 +347,7 @@ Separate geometry checks covered every main scene and all 387 nearby visits. The
 
 **21 December 2026** · [Automatic review · #194](https://github.com/NSEducation/storygames/pull/194) · [Review before publishing](graphics-review.md#review-before-publishing)
 
-The existing four-hour schedule now instructs the coordinator to assign GPT-6.3 Astra High to regular artwork production and tests, Ultra to difficult scenes and a separate Ultra reviewer to historical accuracy and bias checks. Confirmed that the saved instructions and schedule match the request. The coordinator selects workers at run time. The scheduler has no separate model selector. The first production and independent review assignments started with Isaac’s two Halifax scenes. Community review remains separate. The Milling Table takes priority for the next unit. Each new illustration gets a full-size preview for the teacher.
+The existing four-hour schedule now instructs the coordinator to assign GPT-6.3 Astra High to regular artwork production and tests, Ultra to difficult scenes and a separate Ultra reviewer to historical accuracy and bias checks. Confirmed that the saved instructions and schedule match the request. The coordinator selects workers at run time. The scheduler has no separate model selector. The first production and independent review assignments started with Isaac’s two Halifax scenes. Community review remains separate. The Milling Table takes priority for the next unit. Show new and corrected illustrations directly in the teacher’s chat.
 
 **21 December 2026** · [People and places](https://nseducation.github.io/storygames/docs/art-standards.html) · [Review criteria](style-guide.md#reviewing-a-scene) · [#181](https://github.com/NSEducation/storygames/pull/181)
 
@@ -367,6 +367,10 @@ This standalone scene opens from What’s new on the home page. It takes place i
 - **Checks** — [Desktop and touch tests](../review-tests/lantern_reach.py) cover the crossing, free steering, camera, spyglass, signal response, settings, feedback without submission and the fallback at 1366 × 768 and 390 × 844. A separate real-time run confirmed the reply with no WebGL errors. Checked the ChromeOS default with a simulated browser identity, settings changes during a crossing, blocked local storage and the direct classroom link. [Matched software rendering checks](../review-tests/lantern_performance.py) showed a lower median draw time than Faster. Physical Chromebook, phone and embedded-page performance still need checking. The light station, rigging, dory equipment and invented signal remain open for local maritime review.
 
 ## Character illustrations
+
+**21 December 2026** · [Isaac at the Halifax Armouries · #195](https://github.com/NSEducation/storygames/pull/195) · [Compare 1915 and 1918](character-art.html#isaac-armouries)
+
+In What the Box Remembers, 233 now shows Isaac receiving a uniform under orders in 1918. His expression and the sergeant’s lowered eyes leave the question of recognition open. Passage 201 keeps the original 1915 scene and eight labels. Tested the real branch from 201 through 205, 227 and 233 to 304, all nine new details, motion, enlarged pictures and the gallery in both layouts. The portrayal of both men and conscription, the clothing and the handover remain open for community review.
 
 **21 December 2026** · [The Day the Soldiers Came · #191](https://github.com/NSEducation/storygames/pull/191) · [Compare Émile’s four hospital scenes](character-art.html#emile-wards)
 
