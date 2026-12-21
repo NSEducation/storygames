@@ -2,6 +2,10 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+**Current direction for all five games** · [Motion in story paintings](style-guide.md#motion-in-story-paintings) · [Review before publishing](#review-before-publishing) · [#209](https://github.com/NSEducation/storygames/pull/209)
+
+Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
+
 ## The milling frolic · 21 December 2026
 
 [Open the cover](https://nseducation.github.io/storygames/milling-table/) · [Compare](character-art.html#milling-board) · [Earlier title](review-pictures/milling-board/earlier-title.webp) · [Earlier passage 215](review-pictures/milling-board/earlier-215.webp) · [Shared painting](review-pictures/milling-board/title.webp) · [Animated preview](review-pictures/milling-board/title-motion.webp) · [Video](review-pictures/milling-board/title-motion.mp4) · [#208](https://github.com/NSEducation/storygames/pull/208)
@@ -669,12 +673,19 @@ The 484 adventure rooms and 209 quests still need final review, including 58 roo
 
 [Automatic artwork review · #194](https://github.com/NSEducation/storygames/pull/194) · [Project instructions](../AGENTS.md#automatic-artwork-review-across-all-five-games)
 
-Use the [gender and racial stereotype checks](style-guide.md#gender-and-racial-stereotypes) in both the painting brief and the independent review. Record uncertain interpretations for community reviewers.
+Include [motion in story paintings](style-guide.md#motion-in-story-paintings) and the [gender and racial stereotype checks](style-guide.md#gender-and-racial-stereotypes) in both the painting brief and the independent review. Record uncertain interpretations for community reviewers.
 
 1. **Check the story.** Read the passage, how the player reached it and what each person knows. Compare every use of the picture. Keep the character recognisable across age, clothing and circumstances. Record existing movement and interaction before editing.
 2. **Produce and test.** Use GPT-6.3 Astra High for regular work and Ultra for difficult scenes. Compare full-size references with actual phone and Chromebook captures. Test actions, zoom, labels, motion over time and reduced motion.
 3. **Review independently.** Assign a separate GPT-6.3 Astra Ultra reviewer the before and after views. Check who acts, speaks and makes decisions. Compare facial detail, lighting and expressions across people. Look for stereotypes in clothing, posture, features, roles and the portrayal of hardship. Check for recurring patterns across scenes. Consult relevant community sources and historical records for the place and date. Distinguish evidence, fictional events and artistic choices.
 4. **Resolve and publish.** Correct material errors or biased portrayals and recheck the changes. Keep unresolved work visible in the inventory. List uncertain details, sources, settings used and people for community review in the PR. Publish passing batches, verify the live scene and leave human review open until actual feedback arrives.
+
+### Checking motion in a story illustration
+
+- Record existing movement and interactions first. In each new or revisited picture keep people still. Retain fitting environmental details. When replacing character loops, check enlarged views, thumbnails, every shared use and any gallery recordings. Keep earlier release notes as history.
+- Watch the opening seconds at normal phone size and inspect a full loop. Compare the locations of eyes, lips, hands, clothing and held objects across frames, including in the background. Distinguish changes in light from movement of the features. Confirm the intended environmental details move while students can comfortably read. A quiet picture may be entirely still.
+- Check the game’s motion switch and system reduced motion separately. Confirm the still, labels, keyboard and touch interactions work. In the same PR as each revised painting, update any tests expecting character movement to check steady people and the chosen surroundings. Existing examples include [the milling board](../review-tests/milling_cover.py), [the Hector choices](../review-tests/milling_choices.py) and [West Pubnico](../review-tests/pubnico_reading.py). Refresh previews from the game. Record what moved and what stayed still.
+- In playable adventures and 3D quests continue to test character movement, conversations and responses to player actions.
 
 ## Next views
 
@@ -686,9 +697,9 @@ Use the [gender and racial stereotype checks](style-guide.md#gender-and-racial-s
 | Angus | 34 | 20 | 11 |
 | Mary | 39 | 19 | 11 |
 
-**Teacher-approved standard for The Milling Table.** Open [Kirsty on the Hector at full size](review-pictures/hector/7.webp) and [watch the moving deck](review-pictures/hector/7-motion.mp4). Match the natural expressions, believable posture, daylight, fabric, worn timber and atmospheric depth in every subsequent painting. Check the older paintings against this standard too. In actual phone-size playback, make sure appropriate movement can be seen within the first seconds. Preserve quiet scenes. Record the moving book art, keeping the full still available. Embed each new or corrected picture in chat when publishing, with a direct playback link for animated work.
+**Teacher-approved standard for The Milling Table.** Open [Kirsty on the Hector at full size](review-pictures/hector/7.webp) and [watch the moving deck](review-pictures/hector/7-motion.mp4). Match the natural expressions, believable posture, daylight, fabric, worn timber and atmospheric depth in every subsequent painting. Check the older paintings against this standard too. Use the waves and gulls as motion references. Check that any movement in the surroundings is visible in the first seconds at phone size. Preserve quiet scenes. Record the moving book art, keeping the full still available. Embed each new or corrected picture in chat when publishing, with a direct playback link for animated work.
 
-**Resume in The Milling Table.** Recheck #208 on the live site. Watch the hands on both sides of the board, open the cover with a Kirsty save, check Angus’s passage 215 and play the gallery recording on a phone. The previous three paths from the family bunk passed live checks at both sizes. Continue at passage 12, which all three paths reach in August 1773. Keep the whale and verify the rig and the open sea. Follow both responses to illness. In 13 Kirsty carries water and sings to frightened children. In 14 she tells Donald stories. Give both children room to respond to loss without adding spectacle. Preserve the quiet in 14. Compare the rig again in the gale at 15. Check the crumbs in 16 against 10, the spindle in 25 against 11 and the piper in 56 against 8 and 9. Revisit Kate in Angus’s 218 and 245. The separate adventures and quests remain open.
+**Resume in The Milling Table.** Recheck the last published painting in #208 on the live site. Open the cover with a Kirsty save, check Angus’s passage 215 and play the gallery recording on a phone. When revisiting the milling board, keep the singers and their grips still and use the flame and reflected light for movement. The previous three paths from the family bunk passed live checks at both sizes. Continue at passage 12, which all three paths reach in August 1773. Keep the whale and verify the rig and the open sea. Follow both responses to illness. In 13 Kirsty carries water and sings to frightened children. In 14 she tells Donald stories. Give both children room to respond to loss without adding spectacle. Preserve the quiet in 14. Compare the rig again in the gale at 15. Check the crumbs in 16 against 10, the spindle in 25 against 11 and the piper in 56 against 8 and 9. Revisit Kate in Angus’s 218 and 245. The separate adventures and quests remain open.
 
 **Returning to the other games**
 
@@ -705,7 +716,7 @@ Use the [gender and racial stereotype checks](style-guide.md#gender-and-racial-s
 
 - Check the live result from the preceding change first. Read the latest main branch, outstanding PRs, [development record](development-record.md) and last progress notes. Work through related shots in one game at a time.
 - Use the CSV key and area to identify a view. Story links open the character. The key gives the passage to reach. Adventure links open a chapter where supported. Quest keys begin with the originating page. Revisit all relevant states even when they share a picture.
-- Watch each playable scene at rest and in motion. Look for a natural way to show what people are doing, where the wind or water moves and how objects respond to a student’s actions. Keep the controls usable with reduced motion.
+- Watch each playable adventure and 3D quest at rest and in motion. Look for a natural way to show what people are doing, where the wind or water moves and how objects respond to a student’s actions. Keep the controls usable with reduced motion.
 - Compare full-size before and after captures at 390 × 844 and 1366 × 768. Exercise movement, both graphic settings, labels, keyboard, touch, reduced motion, interviews and text fallback. Compare the actual camera in motion with the harbour. Inspect the result visually even when all automated checks pass.
 - Record evidence in the last three columns of the CSV. Use **open** for unchecked, **needs-work** for a visible shortfall, **updated** for a changed view awaiting review, **verified** for a published view that passes the visual comparison and **blocked** with a reason. Record the numeric PR and the check or remaining issue. Never mark a whole scene verified from its opening alone.
 - Run `python3 review-tests/graphics_inventory.py` for totals and consistency. After changing what the games display, refresh the appropriate snapshot using `python3 review-tests/story_art.py --refresh` or `python3 review-tests/adventure_art.py --refresh` with Chromium and Python Playwright. Quest data is read directly. Inspect changes and run `python3 review-tests/graphics_inventory.py --write`. This preserves previous decisions, rejects duplicate targets and flags retired or changed reviewed keys for reconciliation.

@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 98 | 598–798 |
-| Hands-on time | 30–50 hours | 360 minutes | 36 to 56 hours |
+| Prompts or tasks | 500–700 | 100 | 600–800 |
+| Hands-on time | 30–50 hours | 368 minutes | 36 h 8 min to 56 h 8 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 30 min to 57 h 30 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-two December 21 prompts add one active day and eighty-eight estimated minutes. The four scheduled artwork runs on December 21 add no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 36 min to 57 h 40 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-four December 21 prompts add one active day and ninety-six estimated minutes. The four scheduled artwork runs on December 21 add no hands-on minutes.
 
 ## Work since the baseline
 
@@ -82,6 +82,8 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Added optional Shipyard visits to all seven endings of Kirsty’s full story, saved unfinished builds and tested the alternate paths. | [#206](https://github.com/NSEducation/storygames/pull/206) |
 | 2026-12-21 | Codex (scheduled) | 1 | 0 | Painted and animated Kirsty’s three choices aboard the Hector and recorded each path for the gallery. | [#207](https://github.com/NSEducation/storygames/pull/207) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted and animated the cover of The Milling Table and the milling frolic in Angus’s story. | [#208](https://github.com/NSEducation/storygames/pull/208) |
+| 2026-12-21 | ChatGPT chat | 1 | 4 estimated | Discussed keeping the people in story paintings still and animating their surroundings. | — |
+| 2026-12-21 | Codex | 1 | 4 estimated | Updated the artwork standards, review instructions and scheduled work across all five games. | [#209](https://github.com/NSEducation/storygames/pull/209) |
 
 ## Starting point
 

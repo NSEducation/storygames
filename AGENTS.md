@@ -29,7 +29,7 @@ Read the [Storygames development record](docs/development-record.md) for sitewid
 
 - Story pages draw scenes, people and maps as SVG built in JavaScript (drawing functions such as `head`, `torso`, `stand`, `sit`, `elder`, `drawRoutes`, `animateRoute`).
 - Adventure pages paint their scenes on `<canvas>` and include walking, paths, hint boxes and talking characters.
-- Some scenes combine an embedded painting with interactive outlines and animated details. Sam’s opening in What the Box Remembers is one example.
+- Some scenes combine an embedded painting with interactive outlines and movement in the surroundings. Keep the painting and the areas students can select aligned.
 - Hover and tap labels use `data-tip` attributes. Keep every existing label, and add more for places, animals, plants and objects where they help students learn.
 
 ## Read the big files efficiently
@@ -91,6 +91,12 @@ Mark has requested GPT-6.3 Astra for the following assignments. The scheduled co
 - Record the assignments actually run, sources, findings and open questions in the PR. If a requested setting is unavailable, report the limitation, leave affected changes pending and continue other available work. AI review leaves community review open.
 
 Mark’s next classroom unit is Gaelic history. Finish **The Milling Table** first, starting with Kirsty, Angus and Mary’s story illustrations, then their adventure environments and optional quests. Continue through the other games once the Gaelic work is complete. Show each new and corrected illustration directly in the chat as soon as it is ready. Embed each picture in the final reply using Markdown image syntax with its verified public HTTPS image URL. Tool previews alone can be hidden in the chat. Continue publishing checked work unless Mark asks to pause.
+
+### Motion in story paintings
+
+Across all five games, apply the [painting motion guide](docs/style-guide.md#motion-in-story-paintings) in every brief, implementation and independent review. Keep everyone in new and revised story illustrations still, including people in the background. Show action through pose and expression. No blinking, lip movements, breathing loops, nodding or moving limbs, clothes or tools in hand.
+
+Animate the surroundings when they suit the story. Aim for two or three gentle details students can notice in the first seconds on a phone. Quiet scenes may stay still. Keep reduced motion, the motion switch, zoom and all interactive details working. When revisiting older paintings, replace character loops and update their tests and previews together. Keep character animation in playable adventures and 3D quests.
 
 ### Visual and technical standards
 
