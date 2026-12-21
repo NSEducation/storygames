@@ -1,5 +1,17 @@
 # Story Games artwork review
 
+## Sam and Hannah outside Fraunces Tavern · 21 December 2026
+
+[#180](https://github.com/NSEducation/storygames/pull/180) · [Open Sam’s story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=sam) · [Compare the two pictures](opening-art.html#sam) · [Full painting](review-pictures/opening-what-the-box-remembers-1-after.jpg)
+
+Sam is nineteen. His older sister Hannah takes his hand as they wait in New York in July 1783. The earlier figures had stiff poses and faces that were hard to read. The new painting uses warm light, individual expressions and a closer view of their hands and Sam’s folded certificate. Hannah wears a striped gown and a light neckerchief. The adults and children behind them have different clothes, faces and ways of standing.
+
+**For African Nova Scotian reviewers.** Please check the siblings’ ages, expressions and clothing, including Hannah’s uncovered hair, and how the other Black Loyalists are represented in line. The clothing, tavern frontage and sightline to the harbour are reconstructions. The folded paper represents the certificate. The game’s original document link provides the historical source.
+
+**Checked in Chromium.** Compared the character screen, passage 1, enlarged picture and gallery at 1366 × 768 and 390 × 844. Checked all nine labels, including the shoe buckles farther back in line. Tried keyboard, touch, focus return, zoom, story choices and Undo, plus the map and adventure opening. Repeated the hat selections at 375 × 667. The siblings blink independently and the frame moves gently. Both stop with reduced motion. The painted queue stays still. Other passages, the playable quest, physical school devices and community review remain separate work.
+
+**Review list follow-up.** The refreshed story snapshot matches the tracked copy. Compared all 22,700 review targets with 1e2fbb2. Both versions have the same 818 earlier differences between quest or preview labels and the spreadsheet, including 14 previously reviewed rows. The inventory check stops at Papa’s follow-up in 701. Reconcile those labels with the dialogue releases separately. Only Sam’s chapter and passage 1 review notes changed here.
+
 ## Émile in West Pubnico and Halifax · 20 December 2026
 
 [#168](https://github.com/NSEducation/storygames/pull/168) · [Enter the parish hall](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#quest=704) · [Dawn at the wharf](https://nseducation.github.io/storygames/day-the-soldiers-came/emile-adventure/) · [The lights in the village](https://nseducation.github.io/storygames/day-the-soldiers-came/emile-adventure/?scene=p783)
