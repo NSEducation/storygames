@@ -574,6 +574,8 @@ The Milling Table review also covers the redrawn cover, Angus’s passages 215 a
 
 ## Opening illustrations
 
+**21 December 2026** · [#184](https://github.com/NSEducation/storygames/pull/184) · [Angus at Kinloch](opening-art.html#angus) in The Milling Table. Angus holds his stick on the hillside. The two cattle, thatched homes and bay occupy different distances. The eagle still flies across the scene. The chapter and passage 201 retain 5 interactive details. Tested at phone and Chromebook sizes, including zoom, movement and navigation. [Artwork review](graphics-review.md) lists people and period details for community review.
+
 **21 December 2026** · [#183](https://github.com/NSEducation/storygames/pull/183) · [Ruth and Grandpa Isaac](opening-art.html#ruth) in What the Box Remembers. Twelve-year-old Ruth and her grandfather Isaac fish at Africville in July 1964. Their hands, line, glints of light on the water and the railway behind them are visible together. The line tugs, ripples spread and gulls pass. The chapter and passage 501 retain 2 interactive details. Tested at phone and Chromebook sizes, including zoom, movement and navigation. [Artwork review](graphics-review.md) lists people and period details for community review.
 
 **21 December 2026** · [#182](https://github.com/NSEducation/storygames/pull/182) · [Chickadee and Nukumi](opening-art.html#chickadee) in The Words We Carry. Chickadee steadies the bark as Nukumi rolls it. Moving snow, smoke and a flying chickadee cross the wintry lakeshore. The chapter and passage 701 retain 5 interactive details. Tested at phone and Chromebook sizes, including zoom, movement and navigation. [Artwork review](graphics-review.md) lists people and period details for community review.
