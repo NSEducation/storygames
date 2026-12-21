@@ -368,6 +368,10 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**21 December 2026** · [The Milling Table · #202](https://github.com/NSEducation/storygames/pull/202) · [Watch the deck](review-pictures/hector/7-motion.mp4) · [Compare](character-art.html#kirsty-hector)
+
+In 7, look past Kirsty to the water and the slope of the headland against the rail. The sail fills and foam blows across the wave crests. Select **Look closer** for the moving close-up. It pauses automatically at 200% for study. Play or pause there without changing the rest of the book. Use **Motion** in the toolbar or the phone menu for the whole game. Device reduced motion still takes precedence. The gallery can switch between the animated recording and the full-size still. Both recordings are separate from the game. See the [review notes](graphics-review.md#wind-on-the-deck--21-december-2026).
+
 **21 December 2026** · [The Milling Table · #201](https://github.com/NSEducation/storygames/pull/201) · [Kirsty aboard the Hector](character-art.html#kirsty-hector)
 
 In 7, Kirsty rests a hand on the ship’s rail and watches the last hill. A woman sings beside her. The [review notes](graphics-review.md#the-last-hill--21-december-2026) distinguish the painting from historical evidence. The gallery includes the earlier drawing. Choose the rail at Clachan to see this picture. The alternative path still leads straight to the hold.

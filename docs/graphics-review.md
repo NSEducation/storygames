@@ -2,6 +2,18 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
+## Wind on the deck · 21 December 2026
+
+[The Milling Table, #202](https://github.com/NSEducation/storygames/pull/202) · [Moving picture](review-pictures/hector/7-motion.webp) · [12-second video](review-pictures/hector/7-motion.mp4) · [Compare](character-art.html#kirsty-hector)
+
+**Kirsty, passage 7.** The teacher could see the gulls in #201. At phone size the sail moved little more than a pixel, the enlarged print paused everything and the gallery only had a still. Now the headland rises and falls against the rail. Nearer waves break into spray, the sail draws and fine hairs lift. Kirsty blinks and the woman beside her sings quietly. The tiny mouth movement is easiest to see in **Look closer**. The finished painting, existing portraits and story stay the same. This revisits one view already counted.
+
+**Evidence and remaining questions.** See [the original review](#the-last-hill--21-december-2026) for the locations, shoes, clothing and voyage. [Falconer’s dictionary, 1780 edition](https://paulturnbull.org/project/southseas/refs/falc/0592.html) describes the action of the wind on canvas. The sail fills without constant flapping. The weather, deck arrangement and motion of the ship are interpretations. Keep the singer unnamed. Community review of both people, the clothing labels and rigging remains open.
+
+**Visual comparison.** At phone and Chromebook sizes compare Kirsty’s gaze, the singer’s closed eyes and the hand on the rail with Sam and Hannah and Émile. The figures stay steady against the moving coast. Compare the near wave crests and distant hills with playable Lantern Reach and West Pubnico 701. We softened the first sharply triangular foam shapes and shortened the area where the sky and moving water blend. The gull still looks drawn at high zoom. This is an animated painting. The last hill stays in sight for inspection.
+
+**Checks.** Astra High handled movement, recording and tests. A separate Astra Ultra reviewer checked historical sources, representation and before and after captures including the revised whitecaps. Chromium at 390 × 844 and 1366 × 768, plus higher-density phone checks. Checked all eleven current paintings over time with motion on and reduced, including a switch during play. The earlier code saved a device setting as a permanent choice. Now only an explicit choice is saved. An older saved off setting can be changed in the menu. Use `python3 review-tests/milling_motion.py` to check for actual water movement, playback and stills. Physical iPhone, school Chromebook and community review remain open.
+
 ## The last hill · 21 December 2026
 
 [#201](https://github.com/NSEducation/storygames/pull/201) · [Compare the pictures](character-art.html#kirsty-hector) · [Begin Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty)
@@ -569,7 +581,9 @@ The 484 adventure rooms and 209 quests still need final review, including 58 roo
 | Angus | 34 | 20 | 11 |
 | Mary | 39 | 19 | 11 |
 
-**Resume in The Milling Table.** Recheck #201 on the live site, including the moving gull, the magnifier and the comparison gallery. Next follow Kirsty into the hold of the Hector in 8. Keep the light of the lantern and the details of the family’s bunk. Check both entrances and the three choices. The piper stays aboard on every path to this point. Follow the choices about sharing food and taking out the spindle. Revisit the spindle in 25 and Kate in Angus’s 218 and 245 as those passages come up. Carry the character and location references into the later adventure and quest work. The walkable scenes are separate and remain open.
+**Teacher-approved standard for The Milling Table.** Open [Kirsty on the Hector at full size](review-pictures/hector/7.webp) and [watch the moving deck](review-pictures/hector/7-motion.mp4). Match the natural expressions, believable posture, daylight, fabric, worn timber and atmospheric depth in every subsequent painting. Check the older paintings against this standard too. In actual phone-size playback, make sure appropriate movement can be seen within the first seconds. Preserve quiet scenes. Record the moving book art, keeping the full still available. Embed each new or corrected picture in chat when publishing, with a direct playback link for animated work.
+
+**Resume in The Milling Table.** Recheck #202 live, including movement on deck, the motion switch, the magnifier and the comparison gallery. Next follow Kirsty into the hold of the Hector in 8. Keep the light of the lantern and the details of the family’s bunk. Check both entrances and the three choices. The piper stays aboard on every path to this point. Follow the choices about sharing food and taking out the spindle. Revisit the spindle in 25 and Kate in Angus’s 218 and 245 as those passages come up. Carry the character and location references into the later adventure and quest work. The walkable scenes are separate and remain open.
 
 **Returning to the other games**
 

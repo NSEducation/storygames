@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.6.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · Kirsty aboard the Hector">
+<meta name="VERSION" content="1.7.0">
+<meta name="VERSION_LABEL" content="December 21, 2026 · Wind on the deck">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -58,6 +58,7 @@ footer{padding-top:1.3rem;border-top:1px solid #c3cdbd;margin-top:1.4rem}
  figcaption{font-size:.84rem;top:.42rem;left:.42rem;padding:.12rem .5rem}
 }
 .story-pictures figcaption{position:static;display:inline-block;margin-top:.35rem}
+.story-pictures .motion-switch{float:right;min-height:44px;margin-top:.35rem;font-size:.94rem;font-weight:bold}
 .story-pictures>.note+section{margin-top:.6rem}
 details{margin-top:1.2rem;border-top:1px solid #bdc9bb;padding-top:.55rem}
 summary{cursor:pointer;width:fit-content;min-height:44px;padding:.7rem 0;color:#16554e;font-weight:bold}
@@ -138,6 +139,7 @@ const hector={
   id:'kirsty-hector', label:'Kirsty aboard the Hector', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'hector',
   note:'The painting is an artist’s reconstruction. Photography did not yet exist in 1773.',
+  motion:{7:'The waves catch the light as the sail fills and gulls cross the sky.'},
   moments:[
     [7,'The last hill','Leaving Loch Broom, July 1773',
      'Kirsty raises one hand beside a woman in a red gown. A gull flies low over the deck, with green hills behind it.',
@@ -188,6 +190,28 @@ function plate(title,where,files,description,dimensions,notes){
   section.append(head,images);
   return section;
 }
+// The moving preview comes from the game. Keep the full-resolution still
+// available, including for readers who prefer less movement.
+const lessMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function addMotion(figure,file,description){
+  const image=figure.querySelector('img'), link=figure.querySelector('a');
+  const still=image.src, alt=image.alt;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='motion-switch';
+  function show(playing){
+    image.src=link.href=playing?file:still;
+    image.alt=playing?alt+' '+description:alt;
+    button.toggleAttribute('data-playing',playing);
+    button.textContent=playing?'Show still':'Play animation';
+    button.onclick=()=>show(!playing);
+  }
+  image.addEventListener('error',()=>{
+    if(image.src!==still){show(false);button.remove();}
+  });
+  figure.append(button);
+  show(!lessMotion.matches);
+}
 function render(){
   const row=art.find(r=>r.id===location.hash.slice(1))||art[0];
   picker.value=row.id;
@@ -202,7 +226,9 @@ function render(){
     const folder='review-pictures/'+row.folder+'/';
     const compare=([id,title,context,before,after])=>{
       const where=typeof id==='number'?context+' · Passage '+id:context;
-      return plate(title,where,[folder+'earlier-'+id+'.webp',folder+id+'.webp'],[before,after],[1942,809]);
+      const section=plate(title,where,[folder+'earlier-'+id+'.webp',folder+id+'.webp'],[before,after],[1942,809]);
+      if(row.motion?.[id])addMotion(section.querySelector('figure:last-child'),folder+id+'-motion.webp',row.motion[id]);
+      return section;
     };
     pictures.replaceChildren(...row.moments.map(compare));
     if(row.note){
@@ -254,6 +280,11 @@ byId('prev').onclick=()=>advance(-1);
 byId('next').onclick=()=>advance(1);
 picker.onchange=()=>{location.hash=picker.value};
 window.addEventListener('hashchange',render);
+function respectMotion(){
+  if(lessMotion.matches)document.querySelectorAll('.motion-switch[data-playing]').forEach(button=>button.click());
+}
+if(lessMotion.addEventListener)lessMotion.addEventListener('change',respectMotion);
+else lessMotion.addListener(respectMotion);
 byId('picker').hidden=false;
 render();
 </script>
