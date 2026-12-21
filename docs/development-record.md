@@ -364,6 +364,10 @@ This standalone scene opens from What’s new on the home page. It takes place i
 
 ## Character illustrations
 
+**21 December 2026** · [The Day the Soldiers Came · #191](https://github.com/NSEducation/storygames/pull/191) · [Compare Émile’s four hospital scenes](character-art.html#emile-wards)
+
+Émile and Frank share a joke in England in 753. At La Joux, Émile worries about Fabien in 734 and sits with him through the night in 735. In 880 they trade places. Four separate pictures replace a repeated ward drawing. The faces blink at different times. Small changes in the light on cloth suggest breathing, and lamps flicker in the night scenes. Checked all 12 original details and four new ones, the enlarged pictures, focus, motion and reduced motion in Chromium at 390 × 844 and 1366 × 768. See the [artwork review](graphics-review.md) for the other four games’ live checks. Physical devices, likenesses, uniforms, the camp hospital and quilt design remain open for review.
+
 **20 December 2026** · [The Day the Soldiers Came · #157](https://github.com/NSEducation/storygames/pull/157) · [Compare twelve faces](review-pictures/cast/day-the-soldiers-came-expressions.jpg)
 
 Anne, Pierre, Muin and Émile now look towards the people they are listening to in selected scenes. Changes in the eyes, mouth and posture distinguish attention, alarm and reassurance. Service caps and helmet straps now frame the face. Compared the cover and all 454 passages with the previous version. 1,056 face drawings occur across the cover and 357 passages, including repeated and partially hidden figures. All 1,736 distinct labels counted per picture remain. Checked the cast and labels in hidden locations too. Tested story choices, Look closer, zoom, focus return, bird movement, blinking, reduced motion, a map and an adventure at phone and laptop sizes in Chromium. Physical Chromebook performance and a full visual review of every branch remain open.

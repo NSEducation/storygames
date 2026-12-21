@@ -1,4 +1,4 @@
-"""Check Émile's hall, homecoming and fishing pictures, labels and alternate portraits.
+"""Check Émile's hall, ward, homecoming and fishing pictures, labels and alternate portraits.
 Run with python3 review-tests/pubnico_reading.py. The browser stays on localhost.
 """
 from functools import partial
@@ -13,6 +13,8 @@ from opening_art import Quiet, ROOT, TIPS, page_for, scene
 BOOK = 'day-the-soldiers-came/'
 PICTURES = {704: (12, 'Alice’s tin box'), 739: (11, 'Snowshoes'),
             807: (11, 'Uniform'), 812: (12, 'Walking cane'), 820: (11, 'Dory'),
+            734: (4, 'Émile'), 735: (4, 'Cup of water'),
+            753: (4, 'Arm sling'), 880: (4, 'Maman’s wool quilt'),
             771: (8, 'Lobster'),
             773: (10, 'Debate notes'), 800: (8, 'Oar'), 892: (10, 'Copied page')}
 PORTRAITS = {
@@ -62,6 +64,12 @@ def check(browser, origin, phone):
     for number, (count, key) in PICTURES.items():
         art = scene(page, number)
         tips = art.evaluate(TIPS)
+        if number in (734, 735, 753, 880):
+            assert art.evaluate('''e => e.classList.contains('ward-scene') &&
+                new Set([...e.querySelectorAll('[data-sitter]')].map(n=>n.dataset.sitter)).size===3 &&
+                !!e.querySelector('.anim-breathe')'''), number
+            assert bool(art.locator('.anim-flame').count()) == (number != 753)
+            assert {'Hospital bed', 'Lieutenant', 'Veil'} <= {t.split('|')[0] for t in tips}
         if number in (739, 807, 812, 820):
             assert art.evaluate("e=>e.classList.contains('home-step')")
             assert any(t.startswith('Walking cane|') for t in tips) == (number == 812)
