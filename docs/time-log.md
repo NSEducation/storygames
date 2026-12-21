@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 74 | 574–774 |
-| Hands-on time | 30–50 hours | 280 minutes | 34 h 40 min to 54 h 40 min |
+| Prompts or tasks | 500–700 | 76 | 576–776 |
+| Hands-on time | 30–50 hours | 288 minutes | 34 h 48 min to 54 h 48 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 30 min to 55 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The December 21 dialogue and illustration requests add one active day and eight estimated minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **33 h 36 min to 56 h**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The four December 21 prompts add one active day and sixteen estimated minutes.
 
 ## Work since the baseline
 
@@ -64,6 +64,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-20 | Codex | 1 | 4 estimated | Restored the illustrated inventory row, saved items, item cursors and puzzles using finds from earlier quests. | [#170](https://github.com/NSEducation/storygames/pull/170) [#171](https://github.com/NSEducation/storygames/pull/171) [#172](https://github.com/NSEducation/storygames/pull/172) [#173](https://github.com/NSEducation/storygames/pull/173) [#174](https://github.com/NSEducation/storygames/pull/174) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Revised conversations, added optional animal replies and character remarks, and improved hints after missed clicks. | [#175](https://github.com/NSEducation/storygames/pull/175) [#176](https://github.com/NSEducation/storygames/pull/176) [#177](https://github.com/NSEducation/storygames/pull/177) [#178](https://github.com/NSEducation/storygames/pull/178) [#179](https://github.com/NSEducation/storygames/pull/179) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted Sam and Hannah outside Fraunces Tavern and matched the nine interactive details to the new picture. | [#180](https://github.com/NSEducation/storygames/pull/180) |
+| 2026-12-21 | Codex | 2 | 8 estimated | Set Sam and Hannah as the character reference and Lantern Reach as the standard for every setting across all five games. | [#181](https://github.com/NSEducation/storygames/pull/181) |
 
 ## Starting point
 

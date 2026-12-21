@@ -1,5 +1,7 @@
 # Story Games artwork review
 
+**Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
+
 ## Sam and Hannah outside Fraunces Tavern · 21 December 2026
 
 [#180](https://github.com/NSEducation/storygames/pull/180) · [Open Sam’s story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=sam) · [Compare the two pictures](opening-art.html#sam) · [Full painting](review-pictures/opening-what-the-box-remembers-1-after.jpg)
@@ -92,9 +94,17 @@ Reviewed all 117 passage drawings in the browser. The 109 passages with faces ha
 
 These entries are marked **updated**. Check clothing, gestures and historical technique with community reviewers, especially the exchanges at Piktuk and We’koqma’q, milling, Frank's scenes and nursing uniforms. The hand in 214 illustrates a gesture. The story gives no exact price. Review the backgrounds, other artwork and remaining small figures separately. The framed portraits, adventure graphics and quests keep their existing art.
 
-[Lantern Reach](https://nseducation.github.io/storygames/lantern-reach/) sets the visual standard. Look at the way the lantern lights the wood, the changing reflections, the view across the water and the scale of nearby objects. Judge characters just as closely, including their proportions, expressions, hands, clothing, movement and shadows.
+[Lantern Reach](https://nseducation.github.io/storygames/lantern-reach/) sets the standard for every environment. Look at the way the lantern lights the wood, the changing reflections, the view across the water and the scale of nearby objects. Judge characters just as closely, including their proportions, expressions, hands, clothing, movement and shadows.
 
 ## Approved visual references
+
+**December 21, 2026** · [Environment standard](style-guide.md#environment-standard) · [Full-size Lantern Reach opening](review-pictures/lantern-automatic.jpg)
+
+Apply Lantern Reach to every interior and exterior, including still illustrations, painted backgrounds, 2D adventures, 3D quests and their fallback views. Compare light, depth, scale, material detail and atmosphere. Use the light and weather of the actual story.
+
+**December 21, 2026** · [Character illustration standard](art-standards.html#people) · [Sam’s opening, #180](https://github.com/NSEducation/storygames/pull/180)
+
+Use the new painting of Sam and Hannah in passage 1 of What the Box Remembers as the minimum standard for people in all five games. Compare faces, light on skin, gaze, gesture, clothing and the individuals in the background. The story determines each person’s appearance and actions. The scene’s historical details remain open for community review.
 
 **December 19, 2026** · [West Pubnico in motion](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=wharf#day-the-soldiers-came/701) · [Video](review-pictures/pubnico/wharf-motion.mp4)
 
@@ -104,7 +114,7 @@ Keep the view of Émile and Papa on the dory with the sun behind the wharf as a 
 
 **December 19, 2026** · [Émile in motion and Papa’s compass, #119](https://github.com/NSEducation/storygames/pull/119)
 
-Mark approved the West Pubnico checkpoint on December 19. The automatic review has resumed. Use Émile’s playable close-up as a reference for people in motion and Papa’s compass in passage 702 as a reference for still illustrations. Keep comparing the lighting, water and depth of each setting with Lantern Reach.
+Mark approved the West Pubnico checkpoint on December 19. The automatic review has resumed. Use Émile’s playable close-up as a reference for people in motion and Papa’s compass in passage 702 for the detail of illustrated objects. Keep comparing the lighting, water and depth of each setting with Lantern Reach.
 
 [See the playable Émile](https://nseducation.github.io/storygames/quest-preview/?graphics=high&view=emile#day-the-soldiers-came/701) · [School Chromebook view](https://nseducation.github.io/storygames/quest-preview/?graphics=school&view=emile#day-the-soldiers-came/701) · [Open his story](https://nseducation.github.io/storygames/day-the-soldiers-came/?graphics=high#character=emile) and choose **Ask Papa what he thinks about the war**.
 
@@ -368,6 +378,7 @@ The first comparison sheets show [all 19 story openings](review-pictures/story-f
 
 ## How to continue the review
 
+- Open the [Sam and Hannah painting](review-pictures/opening-what-the-box-remembers-1-after.jpg) for people and the [Lantern Reach harbour](review-pictures/lantern-automatic.jpg) for every environment. Compare the finished scene with both whenever people appear in a setting. Record what you saw and keep any unresolved visual issues visible in the inventory.
 - Build each change into the finished scene. Keep the same character proportions when upgrading the face, clothing and movement. Reuse the model for every angle, costume and appearance that shares it. Leave a view on the review list if it still needs work on the people, light, depth or interaction after a shared change.
 
 - Check the live result from the preceding change first. Read the latest main branch, outstanding PRs, [development record](development-record.md) and last progress notes. Work through related shots in one game at a time.

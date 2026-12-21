@@ -2,7 +2,7 @@
 
 **21 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
 
-[Site inventory](#site-inventory) · [Quest graphics](#graphics-in-the-209-quests) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
+[Site inventory](#site-inventory) · [Quest graphics](#graphics-in-the-209-quests) · [Artwork standards](#artwork-standards-across-all-five-games) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
@@ -336,6 +336,14 @@ The updated [quest preview](../quest-preview/) covers 20 interviews. The [galler
 The [offline Chromium checks](../review-tests/quest_graphics.py) covered all five stories and the preview at 1366 × 768 and 390 × 844. They checked switching modes with a clue, visiting a nearby place, a conversation and follow-up, returning, remembered settings and the text fallback. The story checks also opened each map, a story illustration and an adventure prototype.
 
 Separate geometry checks covered every main scene and all 387 nearby visits. The scenery used about 15% fewer triangles overall in School mode than in the preceding release. In five sample walks at 900 CSS pixels wide, the initial moving picture used 640 × 360 pixels in School mode and 1280 × 720 in High. Injected delays reduced School mode to 448 × 252 before it returned to 960 × 540 at rest in the test scene. These are software checks. Please try the busiest walks on a managed school Chromebook and review people, materials and seasonal details with community members.
+
+## Artwork standards across all five games
+
+**21 December 2026** · [People and places](https://nseducation.github.io/storygames/docs/art-standards.html) · [Review criteria](style-guide.md#reviewing-a-scene) · [#181](https://github.com/NSEducation/storygames/pull/181)
+
+[Sam and Hannah](art-standards.html#people) set the minimum quality for character illustrations. [Lantern Reach](art-standards.html#places) sets the minimum for every environment, including stills, 2D adventures, interiors and 3D quests. Use both references together when a scene shows people in a setting. The project instructions, style guide and review checklist carry the decision into future work.
+
+Both illustration galleries link to the standards page. Checked the links, images, gallery controls and section navigation at 320, 390 and 1366 pixels wide in Chromium. Checked Sam’s opening, map and adventure at phone and Chromebook sizes. These standards guide future work. Individual scenes still need a visual comparison and community review.
 
 ## Lantern Reach
 

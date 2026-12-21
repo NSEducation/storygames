@@ -1,8 +1,36 @@
 # Illustrating the stories
 
-[Compare character illustrations](character-art.html#market) · [Explore all 209 scenes](https://nseducation.github.io/storygames/docs/quest-art.html) · [Storyline guide](development-record.md#storyline-links)
+[Artwork standards](art-standards.html) · [Compare character illustrations](character-art.html#market) · [Explore all 209 scenes](https://nseducation.github.io/storygames/docs/quest-art.html) · [Storyline guide](development-record.md#storyline-links)
 
 The book illustration establishes the place. Students notice details, read the passage and can choose to walk through the scene before making a decision. Every 3D activity is optional. Keep the same location, clothing, season and point of view when moving between the two.
+
+## Character illustration standard
+
+Use [Sam and Hannah outside Fraunces Tavern](art-standards.html#people) as the minimum quality for new and revised character illustrations in all five games. This includes supporting people, portraits, covers, openings and endings. Open the [full painting](review-pictures/opening-what-the-box-remembers-1-after.jpg) and [Sam’s story](https://nseducation.github.io/storygames/what-the-box-remembers/#character=sam) before starting. The [reference preserved in #180](https://github.com/NSEducation/storygames/blob/39757ded2e9c5377696d23eb80aa2243419d9e68/docs/review-pictures/opening-what-the-box-remembers-1-after.jpg) stays the standard if the gallery changes.
+
+![Hannah looks up at Sam and lays her hand on his while he holds his folded certificate. Other Black Loyalists wait behind them in New York in July 1783.](review-pictures/opening-what-the-box-remembers-1-after.jpg)
+
+Read the passage and identify what each person knows, feels and is doing. Match the scene’s own light, weather, clothes and medium. Painting, drawn animation and interactive scenes can all meet this standard.
+
+- **Faces.** Light each face so the eyes, cheeks and mouth describe the expression while preserving the person’s skin tone. Check the direction of each gaze. Let the story determine whether a person looks concerned, amused, tired or at ease.
+- **Gesture and proportion.** Check the angle of the neck, the weight on each foot or seat, the shoulders and the hands. Sam’s grip on the paper and Hannah’s touch show what passes between them. Find the action that matters in the new scene.
+- **Individuality.** Give people in the background the same care. Vary age, build, posture, hair and the fit of everyday clothing using evidence for that time and place. Avoid repeated faces, caricature, romanticized hardship and assumptions about health, identity or status.
+
+## Environment standard
+
+Use [Lantern Reach](art-standards.html#places) as the minimum quality for **all settings in all five games**. This includes painted and drawn story scenes, static backgrounds, indoor and outdoor views, 2D adventures, 3D walks, transitions, still fallbacks and previews. Open the [full-size reference](review-pictures/lantern-automatic.jpg) and [play the scene](../lantern-reach/) to see how the light, water and distance work together. The [original reference](https://github.com/NSEducation/storygames/blob/39757ded2e9c5377696d23eb80aa2243419d9e68/docs/review-pictures/lantern-automatic.jpg) preserves the view.
+
+![The lantern lights the boards and rope in a wooden dory. Reflected sunlight connects the boat to a distant schooner and light station.](review-pictures/lantern-automatic.jpg)
+
+- **Lighting and contact.** Locate each source of light. Follow the direction of shadows, reflections and reflected colour. In a painted kitchen, check the light on a bowl, the shadow at its base and the floor under each chair.
+- **Depth and atmosphere.** Use overlap, perspective, contrast and the weather to separate nearby details from the distance. Keep paths, doors and important objects readable in the smallest view. Let the story determine the season and time of day.
+- **Material and scale.** Show how wood, cloth, stone, glass or metal respond to the light. Check wear, construction and local details against the setting and date. Use people, doors and tools to judge relative size. Keep each scene’s own medium and point of view.
+
+## Reviewing a scene
+
+Use both references when people appear in a setting. Compare before and after captures with the references at 390 × 844 and 1366 × 768, then inspect the full-size view. Check every reuse, including small crops and close-ups. Preserve labels, zoom, animation, interactions and reduced motion. Keep playable 3D scenes fully interactive and check High and School Chromebook modes.
+
+Record the comparison, any concerns and the people to show community reviewers in the artwork review and pull request. Mark a shortfall **needs-work** in the inventory. A working page alone cannot establish visual quality. The reference sets a level of craft. Historical details still need independent review.
 
 ## Building the view
 
