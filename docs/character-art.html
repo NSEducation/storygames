@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.40.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · Donald’s stone and the boats at Clachan">
+<meta name="VERSION" content="1.41.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · The last hill and the light below deck">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -417,7 +417,8 @@ const hector={
   id:'kirsty-hector', label:'Kirsty aboard the Hector', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'hector',
   note:'The painting is an artist’s reconstruction. Photography did not yet exist in 1773.',
-  motion:{7:'The waves catch the light as the sail fills and gulls cross the sky.'},
+  motionVersion:'20261222-hector',
+  motion:{7:'Gulls fly overhead. Waves break into whitecaps and a shadow crosses the sail.'},
   moments:[
     [7,'The last hill','Leaving Loch Broom, July 1773',
      'Kirsty raises one hand beside a woman in a red gown. A gull flies low over the deck, with green hills behind it.',
@@ -428,7 +429,8 @@ const hold={
   id:'kirsty-hold', label:'Kirsty below deck', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'hector',
   note:'This reconstruction shows one possible layout for the bunks.',
-  motion:{8:'The lantern sways as the ship rolls.'},
+  motionVersion:'20261222-hector',
+  motion:{8:'A candle flickers inside the lantern. Its light moves along the beam overhead.'},
   moments:[
     [8,'The family bunk','Aboard the Hector, July 1773',
      'Kirsty, Donald, their parents and the piper stand in a row between the bunks. A lantern hangs overhead.',
@@ -922,11 +924,14 @@ function render(){
   pictures.classList.toggle('story-pictures',!!(row.moments || row.storyFiles));
   if(row.folder){
     const folder='review-pictures/'+row.folder+'/';
-    const picture=name=>folder+name+'.webp'+(row.imageVersion?'?v='+row.imageVersion:'');
+    const picture=(name,version=row.imageVersion)=>folder+name+'.webp'+(version?'?v='+version:'');
     const compare=([id,title,context,before,after])=>{
       const where=typeof id==='number'?context+' · Passage '+id:context;
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
-      if(row.motion?.[id])addMotion(section.querySelector('figure:last-child'),picture(id+'-motion'),row.motion[id],row.spoiler?title:null);
+      if(row.motion?.[id]){
+        const recording=picture(id+'-motion',row.motionVersion);
+        addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],row.spoiler||row===hector||row===hold?title:null);
+      }
       return section;
     };
     pictures.replaceChildren(...row.moments.map(compare));
