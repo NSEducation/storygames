@@ -8,13 +8,21 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Angus on the road and Mary by the train · 22 December 2026
+
+[Angus 221](character-art.html#schoolhouse) · [Mary 520](character-art.html#ward) · [Review and sources](graphics-review.md#forty-miles-and-the-hospital-train--22-december-2026) · [#220](https://github.com/NSEducation/storygames/pull/220)
+
+Both story passages and their comparisons now share the new paintings. See a neighbour looking back towards Angus on the road in spring 1847, then look past Mary at a patient on the way to the train in 1918. The figures hold their poses. Play the recordings to see the wet branches, birds, steam and ripples. Check clothing, the interpreted route and railway layout with human reviewers. Compare the two paths out of the failed harvest, the move to Étaples, all 20 notes, magnification, saved progress and reduced motion at phone and Chromebook sizes. The 3D interviews are still separate.
+
+Two of the [26 pictures flagged in #219](graphics-review.md#gallery-check--22-december-2026) are painted. Complete the remaining 24 across four games, then resume the wider Gaelic review. Keep the separate inventory issue with 803 quest and preview labels open.
+
 ## Checking gallery pictures against the stories · 22 December 2026
 
 [Émile with Papa](opening-art.html#emile) · [Émile with Mémère](character-art.html#fishing) · [List of drawings](graphics-review.md#gallery-check--22-december-2026) · [#219](https://github.com/NSEducation/storygames/pull/219)
 
 The galleries now show the paintings already used in passages 701 and 703 of The Day the Soldiers Came. Compare the dory with the drawing above or beside it. In the character gallery, scroll past the interview to see Mémère mending the net. The captions sit below the pictures so the bird is visible on a phone. A browser test compares both stills with the book.
 
-Across the five games, 17 other character comparisons, five openings and four distinct covers still show drawings. The inventory flags them for painting. The Gaelic comparisons still to address are Angus on the road in 221 and Mary by the train in 520. The game pages and passage totals are unchanged.
+At #219, 17 other character comparisons, five openings and four distinct covers still showed drawings. The inventory flags them for painting. The Gaelic entries were Angus on the road in 221 and Mary by the train in 520. The game pages and passage totals are unchanged.
 
 ## Angus hears his father’s name · 22 December 2026
 
