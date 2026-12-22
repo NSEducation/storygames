@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## On top of the snow · 22 December 2026
+
+[The snowshoes](character-art.html#kirsty-snowshoes) · [The farm gate](character-art.html#kirsty-potatoes) · [Sources and questions](graphics-review.md#snowshoes-and-potatoes--22-december-2026) · [#235](https://github.com/NSEducation/storygames/pull/235)
+
+Search in 25 and use Undo to bring the snowshoes to the storehouse choice in 20. Compare Kirsty’s footprints with Father’s in 33 and collect the potatoes in 34. Find the moose and check the two returns to spring. Tested the new detail outlines at 320, 390 and 1366 pixels. The paintings keep the people still. Watch the spruce, the snow and the smoke. Compare the bindings, loads, route and farm with local readers and makers. The public road views from #234 passed at both sizes.
+
 ## A winter journey · 22 December 2026
 
 [Follow Kirsty](character-art.html#kirsty-road) · [Stop with Father](character-art.html#kirsty-turn) · [Sources and questions](graphics-review.md#on-the-road-to-truro--22-december-2026) · [#234](https://github.com/NSEducation/storygames/pull/234)
