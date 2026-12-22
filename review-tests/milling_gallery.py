@@ -9,7 +9,7 @@ from milling_motion import ROOT, SITE, local
 from milling_winter import ENVIRONMENT, STILL
 
 
-KIRSTY_RECORDINGS = (30, 35, 33, 34, 40, 53, 50, 58)
+KIRSTY_RECORDINGS = (30, 35, 33, 34, 40, 53, 50, 58, 51, 52)
 
 
 def check_recording(passage):
@@ -67,6 +67,8 @@ def check(browser, width, height):
         ('kirsty-children', 53, 'hector', None),
         ('kirsty-doorstep', 50, 'hector', None),
         ('kirsty-welcome', 58, 'hector', None),
+        ('kirsty-riverfarm', 51, 'hector', None),
+        ('kirsty-gaelic', 52, 'hector', None),
         ('schoolhouse', 221, 'road-train', 224),
         ('ward', 520, 'road-train', 522),
     ]:
@@ -97,8 +99,9 @@ def check(browser, width, height):
             animal = 'moose' if passage == 33 else 'gull'
             assert animal not in after.lower()
             assert animal in updated.get_attribute('alt').lower()
-        if passage == 58:
-            assert 'lobster' in after.lower()
+        if passage in (58, 51):
+            animal = 'lobster' if passage == 58 else 'beaver'
+            assert animal in after.lower()
         if passage in KIRSTY_RECORDINGS:
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
