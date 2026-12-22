@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## In the chalk trench · 22 December 2026
+
+[Cover comparison](character-art.html#hall1914) · [Recording](review-pictures/chalk/cover-motion.mp4) · [Sources and questions](graphics-review.md#a-skylark-above-the-trench--22-december-2026) · [#233](https://github.com/NSEducation/storygames/pull/233)
+
+Follow Frank’s pointing hand to the boards on the World War One cover. Try the canvas bag and the lark. Take any of the four starts and compare who has something to show someone else. The book and four gallery entries now show the same painting. This finishes the 26 drawings identified in #219. Return to Kirsty’s winter in The Milling Table.
+
 ## On the platform and at the tent · 22 December 2026
 
 [Middleton](character-art.html#hall1914) · [Ypres](character-art.html#ward1917) · [Sources and questions](graphics-review.md#a-reunion-and-a-receiving-tent--22-december-2026) · [#232](https://github.com/NSEducation/storygames/pull/232)
