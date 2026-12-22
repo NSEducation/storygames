@@ -112,6 +112,21 @@ VOYAGE_MOVEMENT = {
     10: {'lantern': (.491, .171, .552, .3), 'drop': (.578, .056, .604, .138)},
     11: {'lantern': (.535, .115, .585, .241), 'beam': (.423, 0, .677, .04)},
 }
+NAMES_STILL = {
+    202: {
+        'Grandfather, bonnet, hands, net and needle': (0, 0, .349, .69),
+        'stool, legs and brogues': (0, .69, .305, 1),
+        'Angus, bed and thatch on the right': (.53, 0, 1, 1),
+        'rafters above the smoke': (.349, 0, .53, .083),
+    },
+}
+NAMES_MOVEMENT = {
+    202: {
+        'smoke': (.386, .393, .456, .686),
+        'flame': (.363, .732, .433, .88),
+        'embers': (.358, .882, .469, .955),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -145,7 +160,9 @@ def check_recording(passage):
         return image.crop(tuple(int(x * size) for x, size in zip(region, image.size * 2)))
 
     stem = 'title' if passage == 215 else str(passage)
-    if passage == 215:
+    if passage == 202:
+        folder, protected, movement, tolerance = 'family-names', NAMES_STILL, NAMES_MOVEMENT, 0
+    elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
         folder, protected, movement, tolerance = 'clachan', CLACHAN_STILL, CLACHAN_MOVEMENT, 0
@@ -159,9 +176,9 @@ def check_recording(passage):
     with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}-motion.webp') as clip:
         assert clip.size == (1056, 440) and clip.n_frames == 160 and clip.info['loop'] == 0
         first = clip.convert('RGB')
-        if passage == 215:
-            # The shared cover and story must retain the same framing as the standalone painting.
-            with Image.open(ROOT / 'docs/review-pictures/milling-board/title.webp') as painting:
+        if passage in (202, 215):
+            # The recording must retain the same framing as the standalone painting.
+            with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}.webp') as painting:
                 still = painting.convert('RGB').resize(first.size)
             difference = ImageChops.difference(first, still).convert('L')
             assert sum(difference.histogram()[40:]) < .01 * first.width * first.height
@@ -191,7 +208,7 @@ def check(browser, width, height):
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, *KIRSTY_RECORDINGS, 207, 215, 221, 520):
+    for passage in (23, *KIRSTY_RECORDINGS, 202, 207, 215, 221, 520):
         if passage == 'sK1':
             page.evaluate("renderSecret('sK1')")
         else:
@@ -217,6 +234,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-names', 202, 'family-names', None),
         ('croft', 207, 'angus', 201),
         ('milling-board', 215, 'milling-board', None),
         ('winter', 23, 'hector', 24),
@@ -262,7 +280,7 @@ def check(browser, width, height):
         after = updated.get_attribute('alt').removeprefix('Updated illustration. ')
         assert before and after and before != after, key
         button = section.locator('.motion-switch')
-        if folder in ('spindle', 'clachan', 'milling-board') or passage in VOYAGE_RECORDINGS:
+        if folder in ('spindle', 'clachan', 'family-names', 'milling-board') or passage in VOYAGE_RECORDINGS:
             assert button.get_attribute('aria-label') == 'Play animation for ' + section.locator('h2').inner_text()
         if phone:
             button.tap()
@@ -294,10 +312,15 @@ def check(browser, width, height):
             for detail in details[passage]:
                 assert detail in description
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
-        if passage == 215:
-            assert page.locator('#start').evaluate('a => a.href') == SITE + 'milling-table/'
+        if passage in (202, 215):
+            route = 'milling-table/#character=angus' if passage == 202 else 'milling-table/'
+            assert page.locator('#start').evaluate('a => a.href') == SITE + route
             description = updated.get_attribute('alt').removeprefix('Updated illustration. ' + after).lower()
-            assert all(word in description for word in ('candle', 'log wall', 'pine board'))
+            if passage == 202:
+                assert 'netting needle' in after and 'Grandfather' in after and 'Angus' in after
+                assert all(word in description for word in ('peat fire', 'embers', 'smoke'))
+            else:
+                assert all(word in description for word in ('candle', 'log wall', 'pine board'))
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
         if passage in (33, 50, 58):
             animal = 'moose' if passage == 33 else 'gull'
@@ -309,7 +332,7 @@ def check(browser, width, height):
         if passage == 54:
             assert 'hare' in before.lower() and 'hare' in after.lower()
             assert 'wrist' in after.lower() and 'snowshoes' in after.lower()
-        if passage == 215 or passage in KIRSTY_RECORDINGS:
+        if passage in (202, 215) or passage in KIRSTY_RECORDINGS:
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
@@ -340,7 +363,7 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
-    for number in (215, *KIRSTY_RECORDINGS):
+    for number in (202, 215, *KIRSTY_RECORDINGS):
         check_recording(number)
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))
