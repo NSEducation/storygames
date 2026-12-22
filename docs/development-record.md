@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Winter words at Piktuk · 22 December 2026
+
+[Compare the shore](character-art.html#kirsty-winter-words) · [Evidence and questions](graphics-review.md#winter-words-at-piktuk--22-december-2026) · [#239](https://github.com/NSEducation/storygames/pull/239)
+
+Find the uneven thread in 25 and follow it to the hidden winter ending. Learn wela’lin in Angus 214 or Mary 523 and return to Kirsty’s choice in 32. Check the raised hand, snowshoes, hare and twelve notes. Snow, water and spruce tips move around still people. The river farm and Truro endings passed public checks. Kirsty has paintings in all 44 story passages, with earlier motion and community review still open.
+
 ## Two places to call home · 22 December 2026
 
 [River farm](character-art.html#kirsty-riverfarm) · [Gaelic by the birch](character-art.html#kirsty-gaelic) · [Evidence and open questions](graphics-review.md#two-places-to-call-home--22-december-2026) · [#238](https://github.com/NSEducation/storygames/pull/238)

@@ -3,7 +3,8 @@
 Run python3 review-tests/milling_winter.py from the repository root.
 Use --road-only for both roads and --truro-only for the two choices in Truro.
 Use --farm-only to stay at Piktuk and welcome another ship.
-Use --endings-only for the other two choices from 32.
+Use --endings-only for the river and Truro choices from 32.
+Use --friends-only to open the hidden path via Angus and Mary.
 milling_shore.py covers the other routes out of the storehouse.
 """
 import argparse
@@ -18,6 +19,7 @@ from milling_motion import SITE, local
 # Keys in MTX for the original notes, including those once available in Look closer only.
 FAMILY = {'shelter', 'gown73', 'brogue', 'kertch', 'snood'}
 NOTES = {
+    54: {'snood', 'snowshoes'},
     51: {'stumpsP', 'logP', 'coat73', 'brogue', 'bonnet', 'gown73', 'kertch', 'snood'},
     52: {'snood', 'coat73', 'brogue', 'bonnet'},
     50: {'ships50', 'logP', 'potatoesP', 'gown73', 'brogue', 'kertch', 'snood'},
@@ -36,6 +38,7 @@ NOTES = {
     32: {'potatoesP', 'logP', 'coat73', 'brogue', 'bonnet', 'gown73', 'kertch', 'snood'},
 }
 ANIMALS = {
+    54: ('hare', 'Snowshoe hare', 'Apli’kmuj', 'geàrr', 'GYAHR'),
     51: ('beaver', 'Beaver', 'Kopit'),
     50: ('gull', 'Herring gull', 'faoileag', 'FOO-lak'),
     58: ('lobster', 'Lobster', 'giomach', 'GEE-mukh', 'Jakej'),
@@ -50,6 +53,73 @@ ANIMALS = {
 # Points on the painting itself (1942 × 809). A misplaced outline can
 # still open the right note when tested only at the outline's centre.
 POINTS = {
+    54: [
+        ('Piktuk', 61, 289),
+        ('Piktuk', 162, 231),
+        ('Piktuk', 175, 384),
+        ('Piktuk', 89, 467),
+        ('Piktuk', 255, 223),
+        ('Birch', 1025, 85),
+        ('Birch', 1053, 219),
+        ('Birch', 1621, 110),
+        ('Spruce', 1819, 153),
+        ('Spruce', 1875, 45),
+        ('Spruce', 1761, 257),
+        ('Spruce', 1888, 262),
+        ('Spruce', 1865, 562),
+        ('Wool wraps', 444, 465),
+        ('Wool wraps', 358, 697),
+        ('Wool wraps', 508, 639),
+        ('Wool wraps', 838, 421),
+        ('Wool wraps', 1007, 656),
+        ('Wool wraps', 1472, 491),
+        ('Wool wraps', 1367, 607),
+        ('Wool wraps', 1381, 164),
+        ('Wool wraps', 1589, 759),
+        ('Snowshoes', 253, 371),
+        ('Snowshoes', 290, 408),
+        ('Snowshoes', 377, 267),
+        ('Snowshoes', 409, 229),
+        ('Snowshoes', 297, 522),
+        ('Snowshoes', 256, 615),
+        ('Carrying cord', 339, 457),
+        ('Carrying cord', 467, 361),
+        ('Carrying cord', 555, 448),
+        ('Kirsty', 539, 199),
+        ('Kirsty', 724, 191),
+        ('Kirsty', 805, 228),
+        ('Kirsty', 778, 287),
+        ('Kirsty', 657, 275),
+        ('Kirsty', 610, 396),
+        ('The Mi’kmaw girl', 1230, 277),
+        ('The Mi’kmaw girl', 1274, 318),
+        ('The Mi’kmaw girl', 1195, 368),
+        ('The Mi’kmaw girl', 1228, 249),
+        ('The Mi’kmaw girl', 1261, 133),
+        ('The Mi’kmaw girl', 1337, 271),
+        ('Snood', 619, 487),
+        ('Snood', 649, 468),
+        ('Snood', 698, 455),
+        ('Snood', 617, 546),
+        ('Snood', 641, 101),
+        ('Snood', 696, 56),
+        ('Mitten', 792, 547),
+        ('Mitten', 728, 520),
+        ('Mitten', 754, 466),
+        ('Mitten', 817, 490),
+        ('Mitten', 723, 605),
+        ('An open hand', 1110, 453),
+        ('An open hand', 1143, 519),
+        ('An open hand', 1189, 538),
+        ('An open hand', 1217, 489),
+        ('An open hand', 1252, 521),
+        ('The third thread', 1116, 590),
+        ('The third thread', 1154, 603),
+        ('The third thread', 1145, 618),
+        ('The third thread', 1185, 626),
+        ('The third thread', 1203, 649),
+        ('hare', 1842, 430),
+    ],
     51: [
         ('River', 75, 452),
         ('River', 225, 372),
@@ -442,6 +512,7 @@ POINTS = {
 # The snow, wildlife and light must loop together at eight seconds.
 SNOW = {'winterFallFar': 8000, 'winterFallNear': 8000}
 DURATIONS = {
+    54: {**SNOW, 'winter-spruce': 8000, 'harbour-gleam': 2000},
     51: {'river-smoke': 4000, 'otter-ring': 2000, 'harbour-gleam': 2000, 'over-the-river': 8000, 'yard-beat': 1000},
     52: {'camp-smoke': 4000, 'over-the-barn': 8000, 'yard-beat': 1000, 'autumn-leaf': 8000},
     50: {'gull-beat': 4000, 'harbour-gleam': 2000, 'hector-glide': 8000, 'camp-smoke': 4000},
@@ -471,6 +542,11 @@ DURATIONS = {
 # Fractions of the reading view. Check different areas independently
 # so moving snow cannot hide a stationary animal or a moving face.
 ENVIRONMENT = {
+    54: {
+        'water': (0.005, 0.313, 0.108, 0.592),
+        'snow': (0.455, 0.01, 0.532, 0.432),
+        'spruce': (0.889, 0.137, 0.986, 0.375),
+    },
     51: {
         'bird': (0.087, 0.075, 0.193, 0.192),
         'river': (0.015, 0.584, 0.132, 0.745),
@@ -541,6 +617,26 @@ ENVIRONMENT = {
          'water': (0.629, 0.27, 0.725, 0.337), 'squirrel': (0.954, 0.49, 0.985, 0.635)},
 }
 STILL = {
+    54: {
+        'Kirsty': (0.26, 0.01, 0.436, 0.405),
+        'smile': (0.399, 0.309, 0.453, 0.393),
+        'curl above brow': (0.449, 0.176, 0.461, 0.206),
+        'snood': (0.333, 0.013, 0.391, 0.129),
+        'braid': (0.296, 0.407, 0.349, 0.754),
+        'mitten': (0.343, 0.543, 0.432, 0.763),
+        'Kirsty’s wrap': (0.205, 0.575, 0.308, 0.949),
+        'shoes': (0.159, 0.321, 0.204, 0.436),
+        'frames': (0.125, 0.409, 0.169, 0.682),
+        'friend': (0.575, 0.221, 0.715, 0.464),
+        'eyes': (0.586, 0.271, 0.669, 0.367),
+        'smile and cheek': (0.609, 0.39, 0.675, 0.488),
+        'hair': (0.64, 0.117, 0.698, 0.211),
+        'hand': (0.569, 0.568, 0.646, 0.689),
+        'wool': (0.57, 0.72, 0.617, 0.794),
+        'sleeve': (0.552, 0.853, 0.65, 0.945),
+        'wrap': (0.66, 0.567, 0.802, 0.985),
+        'hare': (0.916, 0.474, 0.98, 0.584),
+    },
     51: {
         'Kirsty': (0.547, 0.174, 0.643, 0.46),
         'curl above brow': (0.545, 0.106, 0.567, 0.142),
@@ -776,7 +872,7 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
 
     def at(n):
         assert run('Number(current)') == n, (width, n, run('current'), errors)
-        if n in (51, 52, 53, 58):
+        if n in (51, 52, 53, 54, 58):
             assert run("placeAll().h.kirsty.done && !placeLive('kirsty')")
             assert run("n => JSON.parse(localStorage[KEY_FOUND]).includes(STORY[n].end)", n)
             assert not find('#undo').is_visible()
@@ -1016,7 +1112,7 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
             press('#menuBtn')
 
     def portrait(n, selector):
-        key = 'kirsty' if 24 <= n <= 27 or n == 33 else 'kirstyQuiet'
+        key = 'kirsty' if 24 <= n <= 27 or n in (33, 54) else 'kirstyQuiet'
         if n in (50, 53, 58):
             key = 'kirstyAdult'
         assert find(selector).evaluate('(img,k) => img.src === castPlates[k] && img.naturalWidth > 0', key)
@@ -1038,7 +1134,7 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
         assert find('.jr-entry').count() == run('trail.length + 1')
         assert run('RUNPATH.at(-1).label') in find('.jr-sub').first.inner_text()
         press('.jr-close')
-        if n in (51, 52, 53, 58):
+        if n in (51, 52, 53, 54, 58):
             page.reload(wait_until='domcontentloaded', timeout=90000)
             assert run("n => JSON.parse(localStorage[KEY_FOUND]).includes(STORY[n].end)", n)
             assert run("placeAll().h.kirsty.done && !placeLive('kirsty')")
@@ -1060,6 +1156,45 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
         choose(n)
     collect(19, 'shell')
     collect(20, 'foodlist')
+    if ending == 54:
+        # The hidden ending needs the friendship AND a word learned on a
+        # different journey. Try both ways of meeting and learning it.
+        choose(21)
+        choose(22 if phone else 23)
+        choose(24)
+        collect(25, 'snowshoes')
+        for n in (28, 29 if phone else 31, 32):
+            choose(n)
+        assert find('#sheet .door.locked').is_visible()
+        assert not run("knowsWords('welalin')")
+        friend = 'angus' if phone else 'mary'
+        page.goto(SITE + 'milling-table/#character=' + friend, timeout=90000)
+        press('.class-start')
+        steps = ((202, 205, 206, 207, 208, 210, 212, 214) if phone else
+                 (503, 504, 505, 506, 508, 509, 510, 511, 512, 514,
+                  515, 517, 518, 519, 520, 521, 522, 523))
+        for n in steps:
+            if run('STORY[current].next') == n:
+                press('#sheet button.primary:has-text("Keep reading")')
+            else:
+                index = run('n => STORY[current].c.findIndex(c => c[1] === n)', n)
+                assert index >= 0, (n, run('current'))
+                press(find('#sheet button.choice').nth(index))
+            assert run('Number(current)') == n, (n, run('current'))
+        press(find('#sheet .term').filter(has_text='wela’lin').first)
+        assert run("knowsWords('welalin')")
+        page.goto(SITE + 'milling-table/?continue=kirsty', timeout=90000)
+        at(32)
+        assert run("PACK.has('snowshoes')")
+        press('#sheet button.choice.door')
+        at(54)
+        assert run("PROG.doors.includes('32')")
+        inspect(54)
+        assert not errors, errors
+        print(width, friend, 'word, door, hare and saved ending passed', flush=True)
+        page.close()
+        return
+
     if ending is not None:
         # The game closes the saved journey at an ending. Start the
         # next route in a fresh browser context, just as a new reader can.
@@ -1172,6 +1307,8 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group()
+    group.add_argument('--friends-only', action='store_true',
+                       help='Learn the word in another story and play the hidden winter ending.')
     group.add_argument('--endings-only', action='store_true',
                        help='Follow the river and Truro choices to their endings.')
     group.add_argument('--farm-only', action='store_true',
@@ -1188,6 +1325,9 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))
         for size in [(390, 844), (1366, 768)]:
+            if args.friends_only:
+                check(chromium, *size, ending=54)
+                continue
             if args.endings_only:
                 for n in (51, 52):
                     check(chromium, *size, ending=n)
