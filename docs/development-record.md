@@ -8,6 +8,14 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Following the footprints · 21 December 2026
+
+[Compare the paintings](character-art.html#kirsty-tracks) · [See the three pictures in story order](art-standards.html#framing) · [Watch the scene](review-pictures/hector/22-motion.mp4) · [#215](https://github.com/NSEducation/storygames/pull/215)
+
+In *The Milling Table*, choose **Follow the strange footprints** after the first snow. In passage 22 we now look past Kirsty from beneath a spruce. Her glove bears her weight. Students can compare the deep furrow at her back with the shallow tracks that turn through the birches. All seven notes and the snowshoe hare remain available. The gallery keeps the close view from #214 for comparison. This replaces a picture already counted among the 29 upgraded Gaelic passages.
+
+The [review notes](graphics-review.md#following-the-footprints--21-december-2026) cover corrections to the ribbon target and the hare’s position, the phone and Chromebook layouts, and the questions about snowshoe tracks and Highland headwear. Test the revised scene on school hardware and discuss the details with Mi’kmaw and Gaelic readers. The three responses after the girls’ greeting are next.
+
 ## The first snow at Piktuk · 21 December 2026
 
 [Play Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the four pictures](character-art.html#kirsty-snow) · [Recordings and sources](graphics-review.md#the-first-snow-at-piktuk--21-december-2026) · [#214](https://github.com/NSEducation/storygames/pull/214)
@@ -427,6 +435,10 @@ The [offline Chromium checks](../review-tests/quest_graphics.py) covered all fiv
 Separate geometry checks covered every main scene and all 387 nearby visits. The scenery used about 15% fewer triangles overall in School mode than in the preceding release. In five sample walks at 900 CSS pixels wide, the initial moving picture used 640 × 360 pixels in School mode and 1280 × 720 in High. Injected delays reduced School mode to 448 × 252 before it returned to 960 × 540 at rest in the test scene. These are software checks. Please try the busiest walks on a managed school Chromebook and review people, materials and seasonal details with community members.
 
 ## Artwork standards across all five games
+
+**21 December 2026** · [Photojournalistic framing · #215](https://github.com/NSEducation/storygames/pull/215) · [Public examples](art-standards.html#framing) · [Illustration guide](style-guide.md#photojournalistic-framing) · [Review procedure](graphics-review.md#review-before-publishing)
+
+For each painting, choose an observer’s position, height and distance that help students notice something in the passage. Compare neighbouring views along each route for repeated framing, expressions and whose perspective leads. The saved artwork task now includes these checks in both the brief and the independent review. Verified the updated instructions and unchanged schedule. Playable camera controls and animations are unchanged.
 
 **21 December 2026** · [Motion in story paintings · #209](https://github.com/NSEducation/storygames/pull/209) · [Public standard](art-standards.html#motion) · [Illustration guide](style-guide.md#motion-in-story-paintings) · [Review checks](graphics-review.md#checking-motion-in-a-story-illustration)
 

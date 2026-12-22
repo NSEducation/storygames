@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.14.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · The first snow at Piktuk">
+<meta name="VERSION" content="1.15.0">
+<meta name="VERSION_LABEL" content="December 21, 2026 · Following the tracks">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -299,13 +299,13 @@ const atSea=[
     ]
   },
   {
-    id:'kirsty-tracks', label:'Following the tracks',
-    note:'Kirsty sets off along the edge of the forest. Look behind her. Why does she leave such a deep trail when the tracks she follows are so shallow?',
+    id:'kirsty-tracks', label:'Following the tracks', imageVersion:'20261221-tracks',
+    note:'Look over Kirsty’s shoulder. The broad tracks bend left behind the trees. A moose browses off the trail. How did someone walk on top of the snow while Kirsty sinks so deep?',
     motion:{22:'Snow drifts through the trees and a snowshoe hare twitches an ear.'},
     moments:[
       [22,'Along the tree line','The forest at Piktuk, November 1773',
-       'Kirsty stands at the end of a row of oval tracks. A moose stands near the trees and a white hare sits in the snow.',
-       'Kirsty braces a gloved hand in the deep snow. Shallow prints lead between birch and spruce trees. A moose browses among the twigs.']
+       'Kirsty looks across the tracks, brow furrowed, one gloved hand pressed into the snow. A moose stands among the trees.',
+       'Seen from behind, Kirsty leans on one hand in waist-deep snow. Beside her deep trail, shallow prints with a crisscross pattern curve towards the birches. A moose feeds to the right.']
     ]
   },
   {
@@ -419,10 +419,11 @@ function render(){
   pictures.classList.toggle('story-pictures',!!row.moments);
   if(row.folder){
     const folder='review-pictures/'+row.folder+'/';
+    const picture=name=>folder+name+'.webp'+(row.imageVersion?'?v='+row.imageVersion:'');
     const compare=([id,title,context,before,after])=>{
       const where=typeof id==='number'?context+' · Passage '+id:context;
-      const section=plate(title,where,[folder+'earlier-'+id+'.webp',folder+id+'.webp'],[before,after],[1942,809]);
-      if(row.motion?.[id])addMotion(section.querySelector('figure:last-child'),folder+id+'-motion.webp',row.motion[id]);
+      const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],[1942,809]);
+      if(row.motion?.[id])addMotion(section.querySelector('figure:last-child'),picture(id+'-motion'),row.motion[id]);
       return section;
     };
     pictures.replaceChildren(...row.moments.map(compare));
