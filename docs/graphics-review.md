@@ -6,6 +6,14 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## A name in the book and a parcel for Mary-Lou · 22 December 2026
+
+**In progress** · The Words We Carry, Frank 905 and Theresa 223 on branch `art/words-office-parcel`. Keep the queue at four of 26 until publication.
+
+Compare the two replies from 902, the sergeant’s reaction in 905 and the next scene in 906. From 222 follow the Christmas visit to 223 before 300 or 239. Respect the family’s privacy, the language Grandma writes in and what Mom has chosen to share.
+
+The office has ten details, a glow, moving dust, blinks, breathing and frame drift. The earlier kitchen has the Lu’sknikn note, dust, blinks, breathing and drift. Check each existing detail. Keep people and everything in their hands still.
+
 ## Sharing food and setting a price · 22 December 2026
 
 [Review #221](https://github.com/NSEducation/storygames/pull/221) · [Chickadee 720](character-art.html#council) · [Lizzie 7](character-art.html#market) · [Winter recording](review-pictures/camp-market/720-motion.mp4) · [Market recording](review-pictures/camp-market/7-motion.mp4)
