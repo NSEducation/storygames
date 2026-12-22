@@ -81,14 +81,40 @@ VOYAGE_STILL = {
         'seated passengers, piper and pipes': (.6, .287, .779, .896),
         'lantern base': (.608, .257, .655, .277),
     },
+    9: {
+        'Kirsty, Annie and rigging': (0, 0, .431, 1),
+        'passengers and older dancer': (.413, .148, .578, .943),
+        'Donald, dancers and deck': (.435, .383, .856, 1),
+        'woman beside Donald': (.676, .18, .717, .78),
+        'piper’s face and bonnet': (.764, 0, .986, .209),
+        'mouth, blowpipe and drones': (.829, 0, 1, .477),
+        'hands, bag and chanter': (.737, .431, .996, .99),
+    },
+    10: {
+        'Kirsty and the cloth': (0, .085, .475, 1),
+        'Donald’s face and sleeve': (.571, .146, 1, 1),
+        'finger, oatcakes and wrapping': (.233, .634, .897, 1),
+        'lantern base and hatch': (.49, .306, .56, .679),
+    },
+    11: {
+        'Annie, the girl above her and the shoes': (0, 0, .2, 1),
+        'Kirsty and Annie': (.193, .047, .5, 1),
+        'raised hand, wool, thread and spindle': (.245, .268, .568, .98),
+        'older spinner and pupil': (.625, .044, 1, 1),
+        'younger pupil and both tufts of wool': (.325, .308, .859, .851),
+    },
 }
 VOYAGE_MOVEMENT = {
     7: {'gulls': (.65, .056, .9, .396), 'whitecaps': (.61, .59, 1, .806)},
     8: {'lantern': (.608, .134, .655, .25), 'beam': (.524, 0, .741, .08)},
+    9: {'birds': (.439, 0, .76, .172), 'waves': (.579, .221, .665, .334),
+        'reflection': (.724, .22, .799, .305)},
+    10: {'lantern': (.491, .171, .552, .3), 'drop': (.578, .056, .604, .138)},
+    11: {'lantern': (.535, .115, .585, .241), 'beam': (.423, 0, .677, .04)},
 }
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
-VOYAGE_RECORDINGS = (7, 8)
+VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
 KIRSTY_RECORDINGS = (*SPINDLE_RECORDINGS, *CLACHAN_RECORDINGS, *VOYAGE_RECORDINGS,
                      30, 35, 33, 34, 40, 53, 50, 58, 51, 52, 54)
 
@@ -168,6 +194,9 @@ def check(browser, width, height):
         *(('kirsty-clachan', n, 'clachan', None) for n in CLACHAN_RECORDINGS),
         ('kirsty-hector', 7, 'hector', None),
         ('kirsty-hold', 8, 'hector', None),
+        ('kirsty-dance', 9, 'hector', None),
+        ('kirsty-oatcakes', 10, 'hector', None),
+        ('kirsty-lesson', 11, 'hector', None),
         ('kirsty-door', 23, 'hector', None),
         ('kirsty-road', 30, 'hector', None),
         ('kirsty-turn', 35, 'hector', None),
@@ -209,7 +238,11 @@ def check(browser, width, height):
         else:
             button.press('Enter')
         link = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')
-        version = '?v=20261222-hector' if passage in VOYAGE_RECORDINGS else ''
+        version = ''
+        if passage in (7, 8):
+            version = '?v=20261222-hector'
+        elif passage in (9, 10, 11):
+            version = '?v=20261222-choices'
         assert link == SITE + base + '-motion.webp' + version
         assert updated.get_attribute('alt').removeprefix('Updated illustration. ').startswith(after + ' ')
         if folder == 'spindle':
@@ -221,7 +254,11 @@ def check(browser, width, height):
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
         if passage in VOYAGE_RECORDINGS:
             description = updated.get_attribute('alt').removeprefix('Updated illustration. ' + after).lower()
-            for detail in (('gulls', 'whitecaps') if passage == 7 else ('candle', 'beam')):
+            details = {
+                7: ('gulls', 'whitecaps'), 8: ('candle', 'beam'), 9: ('birds', 'waves'),
+                10: ('drop', 'lantern'), 11: ('candle', 'beam'),
+            }
+            for detail in details[passage]:
                 assert detail in description
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
         if passage in (33, 50, 58):

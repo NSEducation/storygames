@@ -17,12 +17,23 @@ OLD = {
     10: {'Bunks', 'Snood', 'Mouldy oatcakes'},
     11: {'Bunks', 'Snood', 'Drop spindle', 'Gown and apron', 'Brogues', 'Linen cap'},
 }
-# Sample objects in the first two seconds, independently of blinks or camera motion.
+# Sample the surroundings separately from people, clothing and held objects.
+# The rectangles are in source pixels on the 1942 × 809 plates.
 REGIONS = {
-    9: {'sea': (.59, .225, .66, .33), 'older dancer': (.47, .64, .52, .75),
-        'Donald': (.565, .69, .62, .79), 'chanter': (.747, .665, .79, .745)},
-    10: {'lantern': (.486, .11, .56, .355), 'finger': (.61, .73, .675, .85)},
-    11: {'lantern': (.52, .055, .595, .255), 'spindle': (.493, .77, .57, .945)},
+    9: {'birds': (855, 12, 1470, 124), 'sea': (1135, 185, 1290, 265),
+        'reflection': (1412, 185, 1496, 221), 'foam': (1500, 209, 1595, 295)},
+    10: {'beam': (897, 0, 1216, 42), 'glass': (964, 144, 1055, 231),
+         'flame': (1001, 161, 1020, 200), 'drip': (1130, 45, 1156, 106)},
+    11: {'beam': (856, 0, 1289, 22), 'glass': (1047, 107, 1121, 182),
+         'flame': (1076, 117, 1095, 156)},
+}
+STILL = {
+    9: [(0, 0, 840, 809), (0, 310, 1942, 809), (842, 132, 1126, 310),
+        (1299, 132, 1402, 310), (1480, 0, 1942, 173), (1613, 172, 1942, 310)],
+    10: [(0, 0, 885, 809), (1230, 0, 1942, 809), (0, 245, 1942, 809),
+         (887, 57, 951, 245), (1070, 119, 1230, 244)],
+    11: [(0, 0, 841, 809), (1303, 0, 1942, 809), (0, 196, 1942, 809),
+         (841, 35, 1034, 196), (1133, 35, 1302, 196)],
 }
 
 
@@ -111,7 +122,8 @@ def check(browser, width, height):
         assert find('.folio-text p').inner_text() == art.get_attribute('aria-label')
         buttons = find('.folio-tip')
         unique = list(dict.fromkeys(labels))
-        assert buttons.count() == len(unique)
+        assert buttons.count() == len(unique) == {9: 11, 10: 8, 11: 11}[n]
+        assert find('.folio-level').inner_text() == '100%'
         for i, label in enumerate(unique):
             press(buttons.nth(i))
             assert find('.folio-text p').inner_text() == label.replace('|', ' — ', 1)
@@ -125,12 +137,13 @@ def check(browser, width, height):
         display_motion(True)
         page.wait_for_timeout(600)
         names = set(art.evaluate('e => e.getAnimations({subtree:true}).map(a=>a.animationName)'))
-        assert {'story-blink', 'a-breathe'} <= names
+        assert not {'story-blink', 'a-breathe', 'a-drift', 'dance-step', 'chanter-note',
+                    'spindle-turn', 'donald-poke', 'lesson-roll'} & names, names
+        assert not art.locator('.anim-breathe,.story-lid').count()
         if n == 9:
-            assert {'evening-flight', 'evening-wing', 'hector-swell'} <= names
+            assert {'evening-flight', 'evening-wing', 'sea-crest'} <= names
         else:
-            assert {'a-flick', 'a-glow'} <= names
-        assert 'a-drift' not in names
+            assert {'hold-flame', 'hold-light'} <= names
         a = frame(art)
         page.wait_for_timeout(630)
         assert changes(a, frame(art)) > 0
@@ -142,21 +155,37 @@ def check(browser, width, height):
         press('.folio-motion')
         still(board)
         press('.folio-close')
+        for expected in (False, True):
+            if not find('#motionBtn').is_visible():
+                press('#menuBtn')
+            press('#motionBtn')
+            assert art.evaluate("e => e.getAnimations({subtree:true}).some(a => a.playState === 'running')") == expected
+        page.mouse.move(5, 85)
+        art.evaluate("e => e.scrollIntoView({block:'center', behavior:'instant'})")
         # Sample at fixed animation times so a slow test machine cannot skip
         # the first movement. Only the active illustration is paused.
         frames = []
-        for ms in (0, 450, 740, 1180, 1580, 1960):
+        for ms in (0, 360, 740, 1080, 1580, 1960, 8000):
             art.evaluate("""(el,ms) => el.getAnimations({subtree:true}).forEach(a => {
                 a.pause(); a.currentTime = ms;
             })""", ms)
             frames.append(frame(art))
         w, h = frames[0].size
-        for name, (x, y, r, b) in REGIONS[n].items():
-            crops = [im.crop((int(w*x), int(h*y), int(w*r), int(h*b))) for im in frames]
-            moved = max(changes(crops[0], f) for f in crops[1:])
-            ratio = moved / (crops[0].width * crops[0].height)
-            print(width, n, name, f'{ratio:.1%} changed', flush=True)
-            assert ratio > .03, (width, n, name, moved)
+        assert changes(frames[0], frames[-1]) < 8, (width, n, 'loop seam')
+
+        def samples(box):
+            x, y, r, b = box
+            scaled = (round(w*x/1942), round(h*y/809), round(w*r/1942), round(h*b/809))
+            return [im.crop(scaled) for im in frames]
+
+        for region in STILL[n]:
+            first, *rest = samples(region)
+            assert all(not ImageChops.difference(first, f).getbbox() for f in rest), (width, n, region)
+        for name, region in REGIONS[n].items():
+            first, *rest = samples(region)
+            moved = max(changes(first, f) for f in rest[:-1])
+            print(width, n, name, moved, 'pixels changed', flush=True)
+            assert moved > 0, (width, n, name, moved)
         display_motion(False)
         still(art)
 
@@ -176,6 +205,10 @@ def check(browser, width, height):
         details()
         animate()
         choose(12)
+        for care in (13, 14):
+            choose(care)
+            press('#undo')
+            assert page.evaluate('Number(current)') == 12
         press('#undo')
         assert page.evaluate('Number(current)') == n
         press('#undo')
