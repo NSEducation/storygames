@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Frank at the desk and Theresa’s Christmas parcel · 22 December 2026
+
+[Frank 905](character-art.html#farm) · [Theresa 223](character-art.html#classroom) · [Sources and review](graphics-review.md#a-name-in-the-book-and-a-parcel-for-mary-lou--22-december-2026) · [#222](https://github.com/NSEducation/storygames/pull/222)
+
+Look across the recruiting desk as Frank answers the sergeant. At Grandma’s table, watch Theresa tie the parcel for Mary-Lou. The book and both galleries share the new paintings. Snow falls outside both windows. The office stove flickers and smoke drifts from a house outside Grandma’s kitchen. Students can inspect all nineteen details with motion on or off. Review with Mi’kmaw readers, including Sipekne’katik and Survivor-informed perspectives, and a military historian.
+
 ## Chickadee at the lakes and Lizzie at the market · 22 December 2026
 
 [Chickadee 720](character-art.html#council) · [Lizzie 7](character-art.html#market) · [Sources and review](graphics-review.md#sharing-food-and-setting-a-price--22-december-2026) · [#221](https://github.com/NSEducation/storygames/pull/221)

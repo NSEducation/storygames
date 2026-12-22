@@ -1,0 +1,150 @@
+"""Compare the recruiting office and parcel gallery entries with The Words We Carry offline."""
+import base64
+import shutil
+
+from PIL import Image, ImageChops
+from playwright.sync_api import sync_playwright
+
+from milling_motion import ROOT, SITE, local
+
+
+SCENES = [('farm', 'frank', 905, 922), ('classroom', 'theresa', 223, 220)]
+DIRECTORY = 'docs/review-pictures/office-parcel/'
+# Coordinates in the 340 × 142 reading view. Each passage lists areas that
+# move, followed by areas around faces, hands and clothing that stay still.
+REGIONS = {
+    905: (
+        {'snow': (0, 0, 45, 18), 'stove': (216, 87, 231, 102), 'dust': (193, 54, 210, 80)},
+        [(24, 22, 32, 39), (14, 43, 190, 142), (56, 17, 68, 43), (76, 0, 190, 43),
+         (232, 0, 340, 142), (190, 104, 232, 142)],
+    ),
+    223: (
+        {'snow': (18, 18, 31, 72), 'chimney': (38, 25, 54, 43)},
+        [(61, 0, 340, 142), (43, 78, 61, 142)],
+    ),
+}
+
+
+def check_recording(passage):
+    base = ROOT / DIRECTORY / str(passage)
+    with Image.open(base.with_suffix('.webp')) as painting, Image.open(str(base) + '-motion.webp') as clip:
+        assert painting.size == (1942, 809)
+        assert clip.size == (1056, 440)
+        assert clip.info['loop'] == 0 and clip.n_frames == 160
+        # At full size snow must clear the jacket shoulder and flat cap
+        # (242, 216 and 391, 84 in the painting), or the curtain and latch.
+        # A few pixels here can disappear in the phone comparison.
+        margins = {
+            905: [(126, 112, 135, 124), (207, 44, 217, 55)],
+            223: [(30, 49, 35, 62), (138, 36, 155, 42)],
+        }
+        edges = {box: clip.crop(box).tobytes() for box in margins[passage]}
+        first = clip.convert('L')
+        # At phone size the recording should show the same scene as the still.
+        size = (340, 142)
+        delta = ImageChops.difference(first.resize(size), painting.convert('L').resize(size))
+        assert sum(delta.histogram()[40:]) < .03 * size[0] * size[1]
+        # Snow also crosses the chimney. words_camp_market.py tests the
+        # smoke alone in the game with snow hidden.
+        effects, people = REGIONS[passage]
+        first = first.resize(size)
+        opening = Image.new('L', size)
+        for frame in range(clip.n_frames):
+            clip.seek(frame)
+            clip.load()
+            assert clip.info['duration'] == 50
+            for box, pixels in edges.items():
+                assert clip.crop(box).tobytes() == pixels, (passage, frame, box)
+            change = ImageChops.difference(clip.convert('L').resize(size), first)
+            for box in people:
+                assert not change.crop(box).getbbox(), (passage, frame, box)
+            if frame < 40:
+                opening = ImageChops.lighter(opening, change)
+        for detail, box in effects.items():
+            assert sum(opening.crop(box).histogram()[8:]) >= 10, (passage, detail)
+
+
+def check(browser, width, height):
+    phone = width < 600
+    page = browser.new_page(viewport={'width': width, 'height': height}, is_mobile=phone,
+                            has_touch=phone, reduced_motion='reduce', service_workers='block')
+    page.route('**/*', local)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
+
+    def activate(control):
+        if phone:
+            control.tap()
+        else:
+            control.press('Enter')
+
+    page.goto(SITE + 'words-we-carry/#character=frank', timeout=90000)
+    for key, character, passage, interview in SCENES:
+        page.evaluate('id => render(String(id))', passage)
+        urls = page.locator('#sheet svg.art image').evaluate_all(
+            'images => images.map(image => image.href.baseVal)')
+        embedded = [base64.b64decode(url.split(',', 1)[1]) for url in urls
+                    if url.startswith('data:image/webp;base64,')]
+        assert (ROOT / DIRECTORY / f'{passage}.webp').read_bytes() in embedded, key
+
+    page.goto(SITE + 'docs/character-art.html#farm')
+    assert page.locator('#who option').evaluate_all(
+        'options => options.slice(2,5).map(o => o.value)') == ['farm', 'classroom', 'modern']
+    for key, character, passage, interview in SCENES:
+        if key == 'classroom':
+            activate(page.locator('#next'))
+        page.wait_for_function('key => location.hash === "#" + key', arg=key)
+        page.locator('#heading').filter(has_text=character.capitalize()).wait_for()
+        assert page.locator('#who').input_value() == key
+        assert page.locator('#start').get_attribute('href') == '../words-we-carry/#character=' + character
+        story, talk, cover = page.locator('#plates section').all()
+        assert story.locator('.sub p').inner_text().endswith(f'Passage {passage}')
+        assert talk.locator('h2').inner_text() == '3D interview'
+        assert talk.locator('.sub p').inner_text().endswith(f'Passage {interview}')
+        assert talk.locator('img').last.get_attribute('src') == f'plates/talk-{key}.webp'
+        assert cover.locator('h2').inner_text() == 'Game cover'
+        assert cover.locator('img').last.get_attribute('src') == 'review-pictures/character-words-we-carry-cover-after.jpg'
+        page.evaluate('Promise.all(Array.from(document.images, img => img.decode()))')
+        assert page.evaluate('Array.from(document.images).every(i => i.alt && i.src === i.parentNode.href)')
+        assert story.locator('figcaption').all_text_contents() == ['Earlier', 'Updated']
+        earlier, updated = story.locator('img').all()
+        assert earlier.evaluate('i => i.src') == SITE + DIRECTORY + f'earlier-{passage}.webp'
+        assert earlier.get_attribute('alt').split('. ', 1)[1] != updated.get_attribute('alt').split('. ', 1)[1]
+        button = story.locator('.motion-switch')
+        assert button.bounding_box()['height'] >= 44
+        still_alt = updated.get_attribute('alt')
+
+        def preview(playing):
+            button.filter(has_text='Show still' if playing else 'Play animation').wait_for()
+            link = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')
+            suffix = '-motion.webp' if playing else '.webp'
+            assert link == SITE + DIRECTORY + str(passage) + suffix
+            assert (updated.get_attribute('alt') != still_alt) == playing
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+        preview(False)
+        activate(button)
+        preview(True)
+        activate(button)
+        preview(False)
+        page.emulate_media(reduced_motion='no-preference')
+        page.reload()
+        preview(True)
+        page.emulate_media(reduced_motion='reduce')
+        preview(False)
+        print(width, key, passage, 'art, links, playback and reduced motion passed', flush=True)
+    activate(page.locator('#prev'))
+    page.wait_for_function('location.hash === "#farm"')
+    assert not errors, errors
+    page.close()
+
+
+if __name__ == '__main__':
+    for _, _, number, _ in SCENES:
+        check_recording(number)
+    with sync_playwright() as pw:
+        chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))
+        check(chromium, 390, 844)
+        check(chromium, 1366, 768)
+        chromium.close()

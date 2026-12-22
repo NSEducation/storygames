@@ -1,4 +1,4 @@
-"""Play Chickadee’s winter camp and Lizzie’s market on a phone and a Chromebook.
+"""Play the four illustrated visits in The Words We Carry on a phone and a Chromebook.
 
 Run python3 review-tests/words_camp_market.py at the repository root.
 """
@@ -12,8 +12,16 @@ from milling_motion import SITE, local
 ROUTES = {
     'chickadee': [702, 705, 706, 707, 709, 710, 711, 712, 713, 714, 718, 720],
     'lizzie': [6, 7],
+    'frank': [902, 905],
+    'theresa': [290, 291, 206, 231, 207, 208, 209, 210, 211, 212, 213,
+                214, 215, 216, 234, 217, 218, 219, 220, 236, 221, 222, 223],
 }
+CENTRES = {720: .64, 7: .56, 905: .54, 223: .56}
 NOTES = {
+    905: {'The Red Ensign', 'Recruiting poster', 'Puttees and boots', 'Uniform',
+          'Service cap', 'Work boots', 'Wool cloth', 'Flat cap', 'Coats', 'No feathered headdress',
+          'Frank', 'The boy in line', 'The sergeant', 'Pen and ink'},
+    223: {'Lu’sknikn', 'Theresa', 'Mom', 'Grandma Lizzie', 'Two pairs'},
     720: {'Wikuom', 'Toboggan', 'Moccasins', 'Long hair, and no hats', 'Fur and hide',
           'Chickadee', 'Nukumi', 'Thin ice'},
     7: {'Basket makers', 'Ash-splint baskets', 'Work boots', 'Wool cloth', 'Felt hat',
@@ -23,6 +31,8 @@ NOTES = {
 ANIMATIONS = {
     720: {'lake-crossing', 'visit-beat', 'lake-light', 'lake-smoke'},
     7: {'market-crossing', 'visit-beat', 'market-shade', 'market-leaves'},
+    905: {'visit-snow', 'office-fire', 'office-dust'},
+    223: {'visit-snow', 'parcel-chimney'},
 }
 
 # Source image coordinates. Check each movement in isolation so a flying
@@ -32,6 +42,9 @@ ENVIRONMENT = {
           'reflections': (645, 322, 779, 400)},
     7: {'leaves': (0, 0, 145, 128), 'birds': (168, 0, 260, 102),
         'shade on cobbles': (0, 565, 282, 685)},
+    905: {'snow': (0, 0, 326, 100), 'fire': (1237, 500, 1315, 578),
+          'dust': (1110, 294, 1193, 459)},
+    223: {'snow': (88, 95, 183, 423), 'chimney': (212, 122, 300, 249)},
 }
 STILL = {
     720: {'Chickadee and bundle': (785, 158, 1390, 809), 'hair': (983, 0, 1350, 190),
@@ -39,6 +52,15 @@ STILL = {
     7: {'shoppers and people down the street': (0, 133, 405, 550),
         'Mrs. Ward and baskets': (333, 0, 930, 809), 'Mama and basket': (930, 0, 1540, 809),
         'Lizzie': (1450, 45, 1780, 745), 'customer': (1610, 0, 1944, 809)},
+    905: {'man holding hat': (133, 113, 191, 242), 'men waiting': (58, 242, 430, 809),
+          'flat cap': (301, 86, 372, 243), 'boy in line': (420, 77, 675, 690),
+          'Frank': (630, 0, 1095, 809), 'open hand': (410, 610, 578, 809),
+          'coat': (920, 478, 1186, 788), 'sergeant': (1325, 0, 1942, 809),
+          'pen and ink': (1130, 625, 1585, 809)},
+    223: {'Mom': (340, 0, 960, 700), 'sleeve': (235, 440, 510, 705),
+          'hand on Theresa’s head': (917, 47, 1190, 205), 'Theresa': (636, 76, 1468, 693),
+          'string, socks and tin': (746, 467, 1390, 809),
+          'Grandma Lizzie': (1410, 0, 1942, 809)},
 }
 
 
@@ -52,16 +74,27 @@ def sample(art, n):
             a.pause(); a.currentTime = t;
         })""", ms)
         frames.append(frame(art))
+    if n == 223:
+        # Snow crosses the chimney. Replay smoke alone against the same
+        # snow as the first frame to prove both movements are visible.
+        smoke = []
+        for ms in times[1:6]:
+            art.evaluate("""(el, t) => el.getAnimations({subtree:true}).forEach(a => {
+                a.currentTime = a.animationName === 'parcel-chimney' ? t : 0;
+            })""", ms)
+            smoke.append(frame(art))
     # Let the game handle the next change to reduced motion on its own.
     art.evaluate("el => el.getAnimations({subtree:true}).forEach(a => a.play())")
     w, h = frames[0].size
-    source_width = 1942 if n == 720 else 1944
+    source_width = int(art.locator('image').first.get_attribute('width'))
     for moving, regions in [(True, ENVIRONMENT[n]), (False, STILL[n])]:
         for name, (left, top, right, bottom) in regions.items():
             box = (round(left*w/source_width), round(top*h/809),
                    round(right*w/source_width), round(bottom*h/809))
             first = frames[0].crop(box)
             others = frames[1:6] if moving else frames[1:]
+            if n == 223 and name == 'chimney':
+                others = smoke
             delta = max(changes(first, f.crop(box)) for f in others)
             print(w, n, name, delta, 'pixels changed', flush=True)
             assert (delta >= 5 if moving else delta == 0), (w, n, name, delta)
@@ -123,6 +156,19 @@ def check(browser, width, height, hero):
         })""")
         notes = dict.fromkeys(text for text, point in tips)
         assert NOTES[n] <= {text.split('|')[0] for text in notes}, (width, n, notes)
+        if n == 223:
+            # Both the pan and the tin open the same note.
+            assert sum(text.startswith('Lu’sknikn|') for text, _ in tips) == 2
+        if n == 905:
+            # The note on Mi’kmaw coats belongs to Frank’s coat alone.
+            assert sum(text.startswith('Coats|') for text, _ in tips) == 1
+            assert art.evaluate("""svg => {
+                const view = svg.querySelector('image').getScreenCTM();
+                return [[148,383], [1113,562]].map(([x,y]) => {
+                    const p = new DOMPoint(x,y).matrixTransform(view);
+                    return document.elementFromPoint(p.x,p.y)?.dataset.tip?.split('|')[0];
+                });
+            }""") == ['Wool cloth', 'Coats']
         assert not art.locator('[data-tip-off]').count()
         for text, point in tips:
             assert point, (width, n, text)
@@ -144,10 +190,9 @@ def check(browser, width, height, hero):
         level = find('.folio-level')
         assert level.inner_text() == ('150%' if phone else '100%')
         if phone:
-            # The enlarged opening keeps both generations at the lake
-            # or both makers and Lizzie in view.
+            # Check that the enlarged view opens on the people in each scene.
             centre = board.evaluate('b => (b.scrollLeft + b.clientWidth/2) / b.scrollWidth')
-            assert abs(centre - (.64 if n == 720 else .56)) < .01, (n, centre)
+            assert abs(centre - CENTRES[n]) < .01, (n, centre)
         assert find('.folio-tip').count() == len(notes)
         for text in notes:
             press(find('.folio-picks').get_by_text(text.split('|')[0], exact=True))
@@ -220,7 +265,18 @@ def check(browser, width, height, hero):
     page.goto(SITE + 'words-we-carry/?continue=' + hero, timeout=90000)
     assert run('[current, trail, RUNPATH, [...PACK]]') == saved
     assert art.get_attribute('data-visit') == str(n)
-    if hero == 'lizzie':
+    if hero == 'frank':
+        choose(906)
+        undo(905)
+        undo(902)
+        choose(904)
+        assert not find('#sheet svg.art[data-visit="905"]').count()
+        choose(906)
+    elif hero == 'theresa':
+        choose(239)
+        undo(223)
+        choose(300)
+    elif hero == 'lizzie':
         choose(46)
         choose(8)
         undo(46)
