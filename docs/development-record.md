@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A winter journey · 22 December 2026
+
+[Follow Kirsty](character-art.html#kirsty-road) · [Stop with Father](character-art.html#kirsty-turn) · [Sources and questions](graphics-review.md#on-the-road-to-truro--22-december-2026) · [#234](https://github.com/NSEducation/storygames/pull/234)
+
+Take the road from Piktuk to Truro at the storehouse. Look for the deep track, the empty sacks and the patch of light Father stops to study. Try the same route after collecting the snowshoes and going back to the storehouse. Both views fit a phone before zooming. The snow and spruce move around the two figures. This brings Kirsty to 35 of 44 passages in the painting batches and The Milling Table to 41 of 117.
+
 ## In the chalk trench · 22 December 2026
 
 [Cover comparison](character-art.html#hall1914) · [Recording](review-pictures/chalk/cover-motion.mp4) · [Sources and questions](graphics-review.md#a-skylark-above-the-trench--22-december-2026) · [#233](https://github.com/NSEducation/storygames/pull/233)
