@@ -9,7 +9,7 @@ from milling_motion import ROOT, SITE, local
 from milling_winter import ENVIRONMENT, STILL
 
 
-TRURO = (30, 35, 33, 34, 40, 53)
+KIRSTY_RECORDINGS = (30, 35, 33, 34, 40, 53, 50, 58)
 
 
 def check_recording(passage):
@@ -47,7 +47,7 @@ def check(browser, width, height):
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, *TRURO, 207, 221, 520):
+    for passage in (23, *KIRSTY_RECORDINGS, 207, 221, 520):
         page.evaluate('id => render(String(id))', passage)
         urls = page.locator('#sheet svg.art image').evaluate_all(
             'images => images.map(image => image.href.baseVal)')
@@ -65,6 +65,8 @@ def check(browser, width, height):
         ('kirsty-potatoes', 34, 'hector', None),
         ('kirsty-words', 40, 'hector', None),
         ('kirsty-children', 53, 'hector', None),
+        ('kirsty-doorstep', 50, 'hector', None),
+        ('kirsty-welcome', 58, 'hector', None),
         ('schoolhouse', 221, 'road-train', 224),
         ('ward', 520, 'road-train', 522),
     ]:
@@ -91,10 +93,13 @@ def check(browser, width, height):
         link = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')
         assert link == SITE + base + '-motion.webp'
         assert updated.get_attribute('alt').removeprefix('Updated illustration. ').startswith(after + ' ')
-        if passage == 33:
-            assert 'moose' not in after.lower()
-            assert 'moose' in updated.get_attribute('alt').lower()
-        if passage in TRURO:
+        if passage in (33, 50, 58):
+            animal = 'moose' if passage == 33 else 'gull'
+            assert animal not in after.lower()
+            assert animal in updated.get_attribute('alt').lower()
+        if passage == 58:
+            assert 'lobster' in after.lower()
+        if passage in KIRSTY_RECORDINGS:
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
@@ -123,7 +128,7 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
-    for number in TRURO:
+    for number in KIRSTY_RECORDINGS:
         check_recording(number)
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))
