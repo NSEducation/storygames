@@ -8,6 +8,14 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Checking gallery pictures against the stories · 22 December 2026
+
+[Émile with Papa](opening-art.html#emile) · [Émile with Mémère](character-art.html#fishing) · [List of drawings](graphics-review.md#gallery-check--22-december-2026) · [#219](https://github.com/NSEducation/storygames/pull/219)
+
+The galleries now show the paintings already used in passages 701 and 703 of The Day the Soldiers Came. Compare the dory with the drawing above or beside it. In the character gallery, scroll past the interview to see Mémère mending the net. The captions sit below the pictures so the bird is visible on a phone. A browser test compares both stills with the book.
+
+Across the five games, 17 other character comparisons, five openings and four distinct covers still show drawings. The inventory flags them for painting. The Gaelic comparisons still to address are Angus on the road in 221 and Mary by the train in 520. The game pages and passage totals are unchanged.
+
 ## Angus hears his father’s name · 22 December 2026
 
 [Play Angus](https://nseducation.github.io/storygames/milling-table/#character=angus) · [See the comparison](character-art.html#croft) · [Review evidence](graphics-review.md#angus-hears-his-fathers-name--22-december-2026) · [#218](https://github.com/NSEducation/storygames/pull/218)
