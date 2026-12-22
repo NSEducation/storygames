@@ -6,6 +6,30 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Gallery check · 22 December 2026
+
+[Review #219](https://github.com/NSEducation/storygames/pull/219) · [Opening with Papa](opening-art.html#emile) · [Mémère in the yard](character-art.html#fishing) · [Inventory](graphics-inventory.csv)
+
+A comparison marked **Updated** can record a change to faces in a drawing. Check the actual passage before counting a new painting. The following 26 pictures in the two galleries still use drawings in the games. Count repeated covers once. The totals below describe the gallery sample only.
+
+| Game | Character gallery story pictures | Opening pictures | Title cover |
+|---|---|---|---|
+| The Milling Table | [Angus 221](character-art.html#schoolhouse), [Mary 520](character-art.html#ward) | — | — |
+| The Words We Carry | Chickadee 720, Lizzie 7, Frank 905, Theresa 223, Muin 532 | Theresa 201, Muin 501, Frank 900 | 1 |
+| The Day the Soldiers Came | Anne 100, Pierre 203, Muin 503 | — | 1 |
+| What the Box Remembers | Sam and Mercy 35, Isaac 227, Ruth 519 | — | 1 |
+| World War One | Vimy 57, Somme 203, Nursing Sister 321, Home Front 419 | Somme 201, Home Front 401 | 1 |
+
+**Follow-up in The Milling Table.** Use the passage number. The schoolhouse link opens an interview and a separate picture of the road. In 520 use the game’s revised stretcher scene (#151), including the patient and both orderlies. The gallery still has the earlier staging. Paint the actual branch, then check every comparison, including previous overview links, at phone size. Keep the game’s interactive details and test the motion rules above. Follow the [Gaelic priority](#next-views).
+
+**Finding the missing paintings.** Rendered all 1,208 passages to identify pictures already embedded in the books. Compared the older overview pairs and all 19 openings and five title covers with the games. Of 20 character overviews, Angus 207 and Kirsty 23 were corrected in #218. Émile 703 was the one remaining overview hiding a painting. The opening gallery also missed Émile 701. Reused the [dory](review-pictures/pubnico/story-1366-after.png) from #118 and [yard](review-pictures/pubnico/yard-illustration.webp) from #129. These are still captures. The 42 other updated still placements in dedicated comparisons, including the second use of Kirsty 23, match 41 distinct files embedded in the games. This check adds no painting or final visual approvals to the [planning count](#planning-count-at-218--22-december-2026).
+
+**Review.** At 390 × 844 and 1366 × 768, compare the wider view of the trap with the close view of the compass in 702. Mémère handles the net while Émile listens in 703. The parish scene in 704 opens out to the audience. Passage 771 crops the trap view more tightly and 890 returns to the yard. Both galleries use stills here. The earlier camera drift in 701, 703 and 890 remains for the game review. Preserve the birds and the squirrel in 890 and check Mémère’s glance towards the snowshoes on that branch. No game art, motion or controls changed. The opening, map, undo, adventure prototype, descriptions, image links, keyboard and touch controls passed. All 52 character options and 19 opening options retained their order. Only Émile’s two entries changed. Run `python3 review-tests/pubnico_gallery.py` to compare the pictures with gameplay. Replayed #218 live across all three approaches, both ships and both exits, including saved progress and motion controls.
+
+**Inventory check.** The full checker still stops at an older follow-up in quest 701. Compared the 22,700 generated keys and labels with both #218 and this change. The same 803 labels differ in both versions, covering 801 dialogue rows, one walk and one quest scene. All 28 changed records match the source. Preserved the earlier notes, flagged 26 drawings as needing work and linked the two existing Émile paintings to this gallery review.
+
+**Evidence and open questions.** GPT-6.3 Astra High handled the audit, integration and regression test. The independent Astra Ultra reviewer checked both sizes, branch context, framing, work, expression and stereotyping. After review the captions moved below the pictures to uncover the bird on phones. The reviewer checked the fix. [Le Village historique acadien](https://levillage.novascotia.ca/about) and the [Nova Scotia Archives](https://archives.novascotia.ca/communityalbums/Pubnico/archives/?ID=949) give local fishing and waterfront context. The [fisheries maps, figures 17–18](https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs97-6-3606-eng.pdf#page=48) leave the use of this specific measure in 1916 uncertain. [Kekina’muek](https://www.mikmaweydebert.ca/home/wp-content/uploads/2015/06/Pg_9_DOC_Kekinamuek_LearningAbouttheMikmaq.pdf#page=70) gives context for snowshoe materials. Ask Acadian and Mi’kmaw readers about attribution, lacing, the painted brown wood versus the blackened wood in the story, working gear, clothing and buildings. Community review remains open.
+
 ## Angus hears his father’s name · 22 December 2026
 
 [Play Angus](https://nseducation.github.io/storygames/milling-table/#character=angus) · [Compare the two views](character-art.html#croft) · [Earlier drawing](review-pictures/angus/earlier-207.webp) · [Full painting](review-pictures/angus/207.webp) · [Recorded in Look closer](review-pictures/angus/207-motion.webp) · [Eight-second film](review-pictures/angus/207-motion.mp4) · [#218](https://github.com/NSEducation/storygames/pull/218)

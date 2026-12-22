@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 111 | 611–811 |
-| Hands-on time | 30–50 hours | 396 minutes | 36 h 36 min to 56 h 36 min |
+| Prompts or tasks | 500–700 | 112 | 612–812 |
+| Hands-on time | 30–50 hours | 400 minutes | 36 h 40 min to 56 h 40 min |
 | Active days | 29 | 3 new dates | 32 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 57 min to 58 h 15 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The two scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report and its screenshot add two prompts and eight estimated minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 00 min to 58 h 20 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The two scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes.
 
 ## Work since the baseline
 
@@ -94,6 +94,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-22 | Codex (scheduled) | 1 | 0 | Painted the three replies to the greeting, the hidden shore and the winter lesson. Recorded the five views in the game. | [#216](https://github.com/NSEducation/storygames/pull/216) |
 | 2026-12-22 | Codex (scheduled) | 1 | 0 | Painted both land questions and the spring decision, checked the five routes into spring and recorded the three scenes. | [#217](https://github.com/NSEducation/storygames/pull/217) |
 | 2026-12-22 | Codex | 2 | 8 estimated | Checked the gallery report, painted Angus’s arrival in 207 and matched the Angus and Kirsty comparisons to their stories. | [#218](https://github.com/NSEducation/storygames/pull/218) |
+| 2026-12-22 | Codex | 1 | 4 estimated | Checked the five games for outdated comparisons, restored two Émile paintings in the galleries and listed drawings still awaiting paintings. | [#219](https://github.com/NSEducation/storygames/pull/219) |
 
 ## Starting point
 
