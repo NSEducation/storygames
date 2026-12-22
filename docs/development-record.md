@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two papers at Grand-Pré · 22 December 2026
+
+[On deck](character-art.html#shore) · [At the church](character-art.html#harvest) · [Sources and review](graphics-review.md#two-papers-at-grand-pré--22-december-2026) · [#226](https://github.com/NSEducation/storygames/pull/226)
+
+Ask the captain about Grand-mère through Anne’s choices. Run to read the notice in Pierre’s first choice. Inspect the two documents, find the goose and try the motion control. The paintings keep all earlier discoveries, with new questions on what each paper can tell the person reading it. The meetings are historical fiction. The dates, clothes, church and ship remain open for community review.
+
 ## Five lives at the Narrows · 22 December 2026
 
 [The Words We Carry](../words-we-carry/) · [Compare the cover](character-art.html#modern) · [Sources and review](graphics-review.md#five-lives-at-the-narrows--22-december-2026) · [#225](https://github.com/NSEducation/storygames/pull/225)

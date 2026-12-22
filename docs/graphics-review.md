@@ -6,6 +6,22 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Two papers at Grand-Pré · 22 December 2026
+
+[Review #226](https://github.com/NSEducation/storygames/pull/226) · [Anne 100](character-art.html#shore) · [Pierre 203](character-art.html#harvest) · [On deck](review-pictures/shore-notice/100-motion.mp4) · [At the fence](review-pictures/shore-notice/203-motion.mp4)
+
+**For Acadian and Mi’kmaw readers and historians.** Check Anne at fourteen, Pierre and Étienne at seventeen, the captain, their gestures, Anne’s cap, the shoes and Étienne’s knitted tuque in September. The clothing notes retain the earlier sources. Check the account of home production alongside Indigenous knowledge of footwear and the trade in imported cloth. Please also check deck access, the sequence of dates, palisade, tents and tower. Both documents and the conversations come from the story. The marks on the paper are illustrative.
+
+**Thirteen of the 26 drawings have paintings.** Verified the public #225 title, gallery, recordings, all five names and story openings. The two new pictures in The Day the Soldiers Came appear in the actual choices, enlarged views and comparison gallery.
+
+**A question on deck.** Come up beside the hatch as Anne braces a foot and looks straight at the captain. He studies the list while she waits. In 4, ask about Grand-mère. The other two choices reach 36 directly or through 35. [Winslow’s journal](https://archives.novascotia.ca/deportation/archives/?Number=NSHSIII&Page=171), [orders of 13 October](https://archives.novascotia.ca/deportation/archives/?Number=NSHSIII&Page=172) and the [23 October transport list](https://archives.novascotia.ca/deportation/archives/?Number=NSHSIII&Page=178) give evidence of embarkation, restrictions and destinations. The timing of Anne’s fourth day deserves review. These records cannot identify her fictional ship. Compare the [spyglass](https://www.rmg.co.uk/collections/objects/rmgc-object-43867).
+
+**A warning at the fence.** Look past Pierre’s profile as Étienne turns towards him. The new view leaves the friend, the pinned sheet and the sky distinct on a phone. The story describes a soldier looking away before this exchange. Compare the other choices at 201, all of which rejoin at 205. [September summons](https://archives.novascotia.ca/deportation/archives/?Number=NSHSIII&Page=94) · [Landscape of Grand Pré](https://www.landscapeofgrandpre.ca/1755-acadian-deportation.html) · [Parks Canada on the church](https://parks.canada.ca/lhn-nhs/ns/grandpre/culture/eglise-church) · [Musée acadien on clothing](https://www.umoncton.ca/umcm-maum/node/23). The earlier 201 waistcoat is blue-grey. The olive wool here follows the portrait and the adjacent drawings. Check that difference later.
+
+**Motion and discovery.** Replaced drift, breathing and blinking with a steady view. A gull passes over the waves. Light shifts in the clouds. At the fence watch the grass and look for the goose passing behind the bell tower. Adjusted its path clear of the hat. All four people, paper, spyglass and clothing stay still. The book’s motion button was hidden. It now uses the same saved choice and system preference handling as The Words We Carry. Opening a clothing note in the illustration still works after the new questions were added. The two paintings keep their own notes visible instead of rotating clothing labels.
+
+**Checks.** Tested all fifteen notes, touch, keyboard, enlargement, goose discovery, undo, save and neighbouring routes at 390 × 844 and 1366 × 768. Compared with Hector 7, Sam and Hannah, Lantern Reach, Émile and West Pubnico. GPT-6.3 Astra Ultra led the two paintings. High captured earlier views, integrated the gallery, recorded and tested both scenes. Independent Ultra review included the sources, portraits, historical uncertainty, age, expression and racial and gender representation. Human review remains open. The other 452 pictures, all 454 portraits and the story remain unchanged. Two updated inventory records match. The same 803 older label differences remain.
+
 ## Five lives at the Narrows · 22 December 2026
 
 [Review #225](https://github.com/NSEducation/storygames/pull/225) · [Title](../words-we-carry/) · [Comparison](character-art.html#council) · [Eight seconds from the game](review-pictures/narrows/cover-motion.mp4)
@@ -124,11 +140,11 @@ A comparison marked **Updated** can record a change to faces in a drawing. Check
 |---|---|---|---|
 | The Milling Table | [Angus 221](character-art.html#schoolhouse), [Mary 520](character-art.html#ward) · painted in [#220](https://github.com/NSEducation/storygames/pull/220) | — | — |
 | The Words We Carry | [Chickadee 720](character-art.html#council), [Lizzie 7](character-art.html#market) · painted in [#221](https://github.com/NSEducation/storygames/pull/221). [Frank 905](character-art.html#farm), [Theresa 223](character-art.html#classroom) · painted in [#222](https://github.com/NSEducation/storygames/pull/222). [Muin 532](character-art.html#modern) · painted in [#223](https://github.com/NSEducation/storygames/pull/223) | [Muin 501](opening-art.html#muin) · painted in [#223](https://github.com/NSEducation/storygames/pull/223). [Theresa 201](opening-art.html#theresa) and [Frank 900](opening-art.html#frank) · painted in [#224](https://github.com/NSEducation/storygames/pull/224) | [Title](character-art.html#council) · painted in [#225](https://github.com/NSEducation/storygames/pull/225) |
-| The Day the Soldiers Came | Anne 100, Pierre 203, Muin 503 | — | 1 |
+| The Day the Soldiers Came | [Anne 100](character-art.html#shore) and [Pierre 203](character-art.html#harvest) · painted in [#226](https://github.com/NSEducation/storygames/pull/226). Still to do · Muin 503 | — | 1 |
 | What the Box Remembers | Sam and Mercy 35, Isaac 227, Ruth 519 | — | 1 |
 | World War One | Vimy 57, Somme 203, Nursing Sister 321, Home Front 419 | Somme 201, Home Front 401 | 1 |
 
-**Follow-up.** The two Gaelic comparisons match their published story passages. Continue with the other 15 drawings in this table, keeping each game in a separate PR. They include ten character comparisons, two openings and three covers. Then resume the [Gaelic priority](#next-views).
+**Follow-up.** The two Gaelic comparisons match their published story passages. Continue with the other 13 drawings in this table, keeping each game in a separate PR. They include eight character comparisons, two openings and three covers. Then resume the [Gaelic priority](#next-views).
 
 **Finding the missing paintings.** Rendered all 1,208 passages to identify pictures already embedded in the books. Compared the older overview pairs and all 19 openings and five title covers with the games. Of 20 character overviews, Angus 207 and Kirsty 23 were corrected in #218. Émile 703 was the one remaining overview hiding a painting. The opening gallery also missed Émile 701. Reused the [dory](review-pictures/pubnico/story-1366-after.png) from #118 and [yard](review-pictures/pubnico/yard-illustration.webp) from #129. These are still captures. The 42 other updated still placements in dedicated comparisons, including the second use of Kirsty 23, match 41 distinct files embedded in the games. This check adds no painting or final visual approvals to the [planning count](#planning-count-at-218--22-december-2026).
 
@@ -1076,12 +1092,12 @@ The first comparison sheets show [all 19 story openings](review-pictures/story-f
 
 ### Planning count at #222 · 22 December 2026
 
-Painting batches cover **63 of 1,208 story passages**. The count includes 17 through #191, Isaac’s 1918 scene (#195), thirty-three Kirsty passages (#196, #198, #199, #201, #204, #207, #210, #211, #213, #214, #216 and #217), Angus’s 1830 milling frolic (#208), his arrival in 1826 (#218), the road and hospital train (#220), the lake and market (#221), the office and parcel (#222), Muin’s rink and classroom (#223), and the brook and winter shore (#224). Count each story use of a shared painting once. Reframing passage 22 in #215, covers and secret locations add no passages. The 1,145 still to check include earlier artwork worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
+Painting batches cover **65 of 1,208 story passages**. The count includes 17 through #191, Isaac’s 1918 scene (#195), thirty-three Kirsty passages (#196, #198, #199, #201, #204, #207, #210, #211, #213, #214, #216 and #217), Angus’s 1830 milling frolic (#208), his arrival in 1826 (#218), the road and hospital train (#220), the lake and market (#221), the office and parcel (#222), Muin’s rink and classroom (#223), the brook and winter shore (#224), and the list and notice (#226). Count each story use of a shared painting once. Reframing passage 22 in #215, covers and secret locations add no passages. The 1,143 still to check include earlier artwork worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
 
 | Game | Passages in these painting batches | Other passages to check |
 |---|---:|---:|
 | The Milling Table | 39 | 78 |
-| The Day the Soldiers Came | 8 | 446 |
+| The Day the Soldiers Came | 10 | 444 |
 | What the Box Remembers | 4 | 141 |
 | The Words We Carry | 10 | 282 |
 | World War One | 2 | 198 |
@@ -1112,7 +1128,7 @@ For each route, show the reviewer the pictures a student actually sees together,
 
 ## Next views
 
-**First complete the [gallery list](#gallery-check--22-december-2026).** Check #225 on the public site. Of 15 drawings left, begin The Day the Soldiers Came with Anne 100 (the captain’s list) and Pierre 203 (the notice). Preserve the goose and six notes in 203 and the three notes in 100. Follow with Muin 503 and the shared cover including its hidden detail. Then finish What the Box Remembers and World War One before resuming the Gaelic sequence.
+**First complete the [gallery list](#gallery-check--22-december-2026).** Check #226 on the public site. Of 13 drawings left, finish The Day the Soldiers Came with Muin 503 (Nukumi rolling up the wikuom covers) and the shared title including the hidden g9 detail. Then finish What the Box Remembers and World War One before resuming the Gaelic sequence. Keep Pierre’s waistcoat in 201 on the later continuity list.
 
 **Keep open.** Check Grandma’s pose in 202, continuity in 206, the orange shirts in 533 and the weather and clothing in 901–904 with their own paintings. Check the classroom support note locally.
 
