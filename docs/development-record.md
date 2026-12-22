@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Chickadee at the lakes and Lizzie at the market · 22 December 2026
+
+[Chickadee 720](character-art.html#council) · [Lizzie 7](character-art.html#market) · [Sources and review](graphics-review.md#sharing-food-and-setting-a-price--22-december-2026) · [#221](https://github.com/NSEducation/storygames/pull/221)
+
+In The Words We Carry, follow Chickadee’s glance to the neighbouring wikuom or watch Lizzie weighing a reply to the customer. The story and gallery show the same new paintings. Birds cross both skies. Smoke and lake reflections move in winter, sunlight and shade in the street. Students can turn motion off, enlarge the still paintings and explore all 21 details. Device preferences no longer overwrite their saved choice. Please check the people, bark homes and baskets with Mi’kmaw and African Nova Scotian readers.
+
 ## Angus on the road and Mary by the train · 22 December 2026
 
 [Angus 221](character-art.html#schoolhouse) · [Mary 520](character-art.html#ward) · [Review and sources](graphics-review.md#forty-miles-and-the-hospital-train--22-december-2026) · [#220](https://github.com/NSEducation/storygames/pull/220)
