@@ -8,6 +8,14 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The first snow at Piktuk · 21 December 2026
+
+[Play Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the four pictures](character-art.html#kirsty-snow) · [Recordings and sources](graphics-review.md#the-first-snow-at-piktuk--21-december-2026) · [#214](https://github.com/NSEducation/storygames/pull/214)
+
+Stay at Piktuk after the dispute at the storehouse. Outside the shelter in 21, compare Donald’s guess with the tracks. Follow them in 22 to see why Kirsty has trouble keeping up, or wait for Mother to lift the blanket in 23. In 24 the two girls greet each other. Look at Mother’s hand, then try all three ways Kirsty can respond. The chickadee and the hare still have their own cards. Look closer opens with the whole scene in view on a phone. The History Note’s close button now takes a tap in the centre.
+
+[The winter checks](../review-tests/milling_winter.py) cover the still figures, snowfall, wildlife, firelight and interactions. The four paintings bring the Gaelic total to 29 of 117 passages. The source of the quotation in 24 needs checking against the cited 2018 presentation. See the questions for community readers and historians in the review. The new artwork adds 3.20 MB to the self-contained game. Check the first load on a school Chromebook.
+
 ## On shore at Piktuk · 21 December 2026
 
 [Play The Milling Table](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Gallery](character-art.html#kirsty-shelter) · [Pictures, recordings and historical questions](graphics-review.md#on-shore-at-piktuk--21-december-2026) · [#213](https://github.com/NSEducation/storygames/pull/213)
