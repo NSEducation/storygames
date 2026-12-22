@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Birds above Loch Broom · 22 December 2026
+
+[The opening](opening-art.html#kirsty) · [Evidence and questions](graphics-review.md#birds-above-loch-broom--22-december-2026) · [#241](https://github.com/NSEducation/storygames/pull/241)
+
+Watch the flock in Kirsty’s chapter. Start the story to find the nearer gull above the three-masted Hector. The face, thread and spindle stay still. Check Fit, zoom, pause, the six details and the sky and water at phone size. Both replies and the West River ending in the previous batch passed live checks. Next check the family at the chest in 3 and at the water in 4, including the hidden churchyard at Clachan.
+
 ## By the fire with Kirsty · 22 December 2026
 
 [The spindle](character-art.html#kirsty-spindle) · [Evidence and questions](graphics-review.md#by-the-fire-with-kirsty--22-december-2026) · [#240](https://github.com/NSEducation/storygames/pull/240)
