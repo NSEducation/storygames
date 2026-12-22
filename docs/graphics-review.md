@@ -2,7 +2,7 @@
 
 **Artwork standards across all five games** · [People · Sam and Hannah](art-standards.html#people) · [All settings · Lantern Reach](art-standards.html#places) · [Review criteria](style-guide.md#reviewing-a-scene)
 
-**Current direction for all five games** · [Motion in story paintings](style-guide.md#motion-in-story-paintings) · [Review before publishing](#review-before-publishing) · [#209](https://github.com/NSEducation/storygames/pull/209)
+**Current direction for all five games** · [Photojournalistic framing](style-guide.md#photojournalistic-framing) · [Motion in story paintings](style-guide.md#motion-in-story-paintings) · [Review before publishing](#review-before-publishing)
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
@@ -825,7 +825,9 @@ The 484 adventure rooms and 209 quests still need final review, including 58 roo
 
 [Automatic artwork review · #194](https://github.com/NSEducation/storygames/pull/194) · [Project instructions](../AGENTS.md#automatic-artwork-review-across-all-five-games)
 
-Include [motion in story paintings](style-guide.md#motion-in-story-paintings) and the [gender and racial stereotype checks](style-guide.md#gender-and-racial-stereotypes) in both the painting brief and the independent review. Record uncertain interpretations for community reviewers.
+Include [photojournalistic framing](style-guide.md#photojournalistic-framing), [motion in story paintings](style-guide.md#motion-in-story-paintings) and the [gender and racial stereotype checks](style-guide.md#gender-and-racial-stereotypes) in both the painting brief and the independent review. Record uncertain interpretations for community reviewers.
+
+For each route, show the reviewer the pictures a student actually sees together, including the entry to a branch and the return to a shared passage. Compare the distance, height and angle of view, the gesture or expression that draws attention and whose viewpoint the student shares. Record why the framing fits, any unintended repetition or bias, and what changed after review. Check the result at reading size with motion off before testing movement and touch targets.
 
 1. **Check the story.** Read the passage, how the player reached it and what each person knows. Compare every use of the picture. Keep the character recognisable across age, clothing and circumstances. Record existing movement and interaction before editing.
 2. **Produce and test.** Use GPT-6.3 Astra High for regular work and Ultra for difficult scenes. Compare full-size references with actual phone and Chromebook captures. Test actions, zoom, labels, motion over time and reduced motion.
