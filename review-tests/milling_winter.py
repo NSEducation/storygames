@@ -2,6 +2,7 @@
 
 Run python3 review-tests/milling_winter.py from the repository root.
 Use --road-only for both roads and --truro-only for the two choices in Truro.
+Use --farm-only to stay at Piktuk and welcome another ship.
 milling_shore.py covers the other routes out of the storehouse.
 """
 import argparse
@@ -16,6 +17,8 @@ from milling_motion import SITE, local
 # Keys in MTX for the original notes, including those once available in Look closer only.
 FAMILY = {'shelter', 'gown73', 'brogue', 'kertch', 'snood'}
 NOTES = {
+    50: {'ships50', 'logP', 'potatoesP', 'gown73', 'brogue', 'kertch', 'snood'},
+    58: {'ships58', 'gown73', 'brogue', 'kertch', 'snood', 'coat73', 'bonnet'},
     40: {'boundout', 'snood'},
     53: {'wheel', 'gown73', 'brogue', 'kertch'},
     33: {'coat73', 'brogue', 'bonnet', 'snood', 'snowshoes'},
@@ -30,6 +33,8 @@ NOTES = {
     32: {'potatoesP', 'logP', 'coat73', 'brogue', 'bonnet', 'gown73', 'kertch', 'snood'},
 }
 ANIMALS = {
+    50: ('gull', 'Herring gull', 'faoileag', 'FOO-lak'),
+    58: ('lobster', 'Lobster', 'giomach', 'GEE-mukh', 'Jakej'),
     33: ('moose', 'Moose', 'Tia’m'),
     21: ('chickadee', 'Chickadee', 'Jiji’kes'),
     22: ('hare', 'Snowshoe hare', 'Apli’kmuj', 'geàrr', 'GYAHR'),
@@ -41,6 +46,89 @@ ANIMALS = {
 # Points on the painting itself (1942 × 809). A misplaced outline can
 # still open the right note when tested only at the outline's centre.
 POINTS = {
+    50: [
+        ('Piktuk', 90, 480),
+        ('Piktuk', 151, 507),
+        ('Piktuk', 283, 429),
+        ('Ships', 158, 410),
+        ('Ships', 187, 453),
+        ('Log house', 449, 388),
+        ('Log house', 524, 337),
+        ('Log house', 961, 114),
+        ('Log house', 1893, 89),
+        ('Door frame', 1050, 99),
+        ('Door frame', 1061, 486),
+        ('Potatoes', 93, 582),
+        ('Potatoes', 243, 655),
+        ('Potatoes', 104, 693),
+        ('Gown and apron', 635, 377),
+        ('Gown and apron', 791, 440),
+        ('Gown and apron', 618, 709),
+        ('Gown and apron', 959, 412),
+        ('Brogues', 403, 636),
+        ('Brogues', 465, 653),
+        ('Kirsty', 786, 174),
+        ('Kirsty', 824, 235),
+        ('Linen cap', 630, 123),
+        ('Linen cap', 701, 47),
+        ('Loose wool', 793, 636),
+        ('Loose wool', 841, 565),
+        ('Loose wool', 744, 702),
+        ('The older learner', 1408, 186),
+        ('The older learner', 1354, 370),
+        ('The older learner', 1504, 612),
+        ('The older learner', 1280, 699),
+        ('Snood', 1594, 188),
+        ('Snood', 1579, 233),
+        ('The younger learner', 1786, 395),
+        ('The younger learner', 1856, 636),
+        ('The younger learner', 1677, 579),
+        ('The thread', 1160, 179),
+        ('The thread', 1182, 326),
+        ('The thread', 1184, 401),
+        ('Drop spindle', 1185, 488),
+        ('Drop spindle', 1183, 571),
+        ('Drop spindle', 1180, 629),
+        ('Drop spindle', 1185, 683),
+        ('gull', 211, 137),
+    ],
+    58: [
+        ('Piktuk', 1490, 390),
+        ('Piktuk', 1820, 410),
+        ('Ships', 1767, 269),
+        ('Ships', 1721, 190),
+        ('Log house', 324, 109),
+        ('Log house', 221, 80),
+        ('Tree stumps', 105, 265),
+        ('Tree stumps', 360, 317),
+        ('The younger child', 216, 305),
+        ('The younger child', 246, 478),
+        ('The younger child', 159, 622),
+        ('Gown and apron', 566, 246),
+        ('Gown and apron', 564, 546),
+        ('Gown and apron', 482, 630),
+        ('Kirsty', 662, 134),
+        ('Linen cap', 588, 83),
+        ('A new arrival', 857, 157),
+        ('A new arrival', 841, 292),
+        ('A new arrival', 835, 525),
+        ('A new arrival', 798, 762),
+        ('Snood', 929, 305),
+        ('Sharing the load', 695, 360),
+        ('Sharing the load', 681, 443),
+        ('Sharing the load', 746, 277),
+        ('Coat and breeches', 1105, 375),
+        ('Coat and breeches', 1242, 320),
+        ('Coat and breeches', 1103, 236),
+        ('Bonnet', 1151, 104),
+        ('Looking back', 1192, 143),
+        ('Brogues', 1037, 610),
+        ('Sea chest', 1252, 554),
+        ('Sea chest', 1246, 476),
+        ('Seaweed', 1162, 742),
+        ('Seaweed', 1857, 641),
+        ('lobster', 1720, 718),
+    ],
     40: [
         ('Bound out', 586, 550),
         ('Bound out', 586, 637),
@@ -232,6 +320,8 @@ POINTS = {
 # The snow, wildlife and light must loop together at eight seconds.
 SNOW = {'winterFallFar': 8000, 'winterFallNear': 8000}
 DURATIONS = {
+    50: {'gull-beat': 4000, 'harbour-gleam': 2000, 'hector-glide': 8000, 'camp-smoke': 4000},
+    58: {'gull-beat': 4000, 'harbour-gleam': 2000, 'arrival-gull': 8000, 'pool-light': 4000},
     40: {'camp-smoke': 4000, 'camp-glow': 1000, 'camp-flame': 1000, 'camp-spark': 2000, 'truro-ember': 8000},
     53: {'camp-smoke': 4000, 'camp-glow': 1000, 'camp-flame': 1000, 'camp-spark': 2000, 'truro-ember': 8000, 'truro-leaf': 8000, 'truro-turn': 2000},
     33: {**SNOW, 'winter-spruce': 8000, 'moose-ear': 8000},
@@ -257,6 +347,16 @@ DURATIONS = {
 # Fractions of the reading view. Check different areas independently
 # so moving snow cannot hide a stationary animal or a moving face.
 ENVIRONMENT = {
+    50: {
+        'gull': (0.023, 0.03, 0.208, 0.289),
+        'harbour': (0.02, 0.54, 0.131, 0.628),
+        'chimney smoke': (0.205, 0.204, 0.289, 0.39),
+    },
+    58: {
+        'gull': (0.731, 0.015, 0.993, 0.136),
+        'harbour': (0.782, 0.39, 0.975, 0.546),
+        'tide pool': (0.821, 0.88, 0.98, 0.975),
+    },
     40: {
         'hearth': (0.867, 0.603, 0.979, 0.742),
         'steam': (0.899, 0.285, 0.969, 0.465),
@@ -306,6 +406,34 @@ ENVIRONMENT = {
          'water': (0.629, 0.27, 0.725, 0.337), 'squirrel': (0.954, 0.49, 0.985, 0.635)},
 }
 STILL = {
+    50: {
+        'Kirsty': (0.303, 0.07, 0.455, 0.392),
+        'the learner': (0.654, 0.024, 0.781, 0.374),
+        'small child': (0.867, 0.288, 0.975, 0.575),
+        'Kirsty’s hands': (0.323, 0.66, 0.487, 0.842),
+        'fleece': (0.395, 0.711, 0.447, 0.933),
+        'both small hands': (0.855, 0.64, 0.928, 0.793),
+        'snood': (0.791, 0.156, 0.844, 0.32),
+        'fingers and thread': (0.551, 0.184, 0.625, 0.505),
+        'the spindle': (0.595, 0.564, 0.627, 0.874),
+        'open hand': (0.596, 0.89, 0.68, 0.931),
+        'shoes': (0.183, 0.756, 0.247, 0.839),
+        'ship': (0.062, 0.47, 0.115, 0.556),
+    },
+    58: {
+        'Kirsty': (0.278, 0.069, 0.375, 0.275),
+        'new arrival': (0.398, 0.108, 0.473, 0.26),
+        'child watching the stones': (0.078, 0.32, 0.129, 0.441),
+        'man looking out to sea': (0.571, 0.085, 0.634, 0.242),
+        'hand on bundle': (0.374, 0.303, 0.403, 0.371),
+        'other hand on bundle': (0.321, 0.52, 0.38, 0.587),
+        'small hands': (0.056, 0.526, 0.18, 0.613),
+        'coat and breeches': (0.549, 0.272, 0.618, 0.472),
+        'chest and hand': (0.592, 0.534, 0.71, 0.713),
+        'blue dress': (0.391, 0.526, 0.482, 0.822),
+        'shoes': (0.212, 0.865, 0.448, 0.945),
+        'ship': (0.872, 0.165, 0.952, 0.341),
+    },
     40: {
         'Kirsty': (0.195, 0.08, 0.32, 0.42),
         'her ribbon': (0.196, 0.54, 0.265, 0.67),
@@ -456,7 +584,7 @@ def sample(art, n):
             assert (delta >= 5 if moving else delta == 0), (w, n, name, delta)
 
 
-def check(browser, width, height, replies_only=False, land_only=False, road_only=False, truro_only=False):
+def check(browser, width, height, replies_only=False, land_only=False, road_only=False, truro_only=False, farm_only=False):
     phone = width == 390
     page = browser.new_page(viewport={'width': width, 'height': height},
                             is_mobile=phone, has_touch=phone, reduced_motion='reduce',
@@ -482,11 +610,11 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
 
     def at(n):
         assert run('Number(current)') == n, (width, n, run('current'), errors)
-        if n == 53:
+        if n in (53, 58):
             assert run("placeAll().h.kirsty.done && !placeLive('kirsty')")
-            assert run("JSON.parse(localStorage[KEY_FOUND]).includes(STORY[53].end)")
+            assert run("n => JSON.parse(localStorage[KEY_FOUND]).includes(STORY[n].end)", n)
             assert not find('#undo').is_visible()
-            assert 'Bound Out' in find('.end-name').inner_text()
+            assert run('n => STORY[n].end', n) in find('.end-name').inner_text()
         else:
             assert run("Number(placeLive('kirsty').at)") == n
         if n in NOTES:
@@ -512,9 +640,9 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
         key, *words = ANIMALS[n]
         assert all(word in card.inner_text() for word in words), (n, card.inner_text())
         links = card.locator('a').evaluate_all('all => all.map(a => a.href)')
-        if key in ('hare', 'chickadee', 'moose'):
+        if key in ('hare', 'chickadee', 'moose', 'lobster'):
             assert 'https://mikmaqonline.org/' in links
-        if key in ('hare', 'fox', 'squirrel'):
+        if key in ('hare', 'fox', 'squirrel', 'lobster', 'gull'):
             assert 'https://www.cainntmomhathar.com/' in links
         assert run('k => PROG.chicks.filter(item => item === k).length', key) == 1
         assert run("k => JSON.parse(localStorage['milling-table-game']).chicks.includes(k)", key)
@@ -723,7 +851,7 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
 
     def portrait(n, selector):
         key = 'kirsty' if 24 <= n <= 27 or n == 33 else 'kirstyQuiet'
-        if n == 53:
+        if n in (50, 53, 58):
             key = 'kirstyAdult'
         assert find(selector).evaluate('(img,k) => img.src === castPlates[k] && img.naturalWidth > 0', key)
 
@@ -744,9 +872,9 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
         assert find('.jr-entry').count() == run('trail.length + 1')
         assert run('RUNPATH.at(-1).label') in find('.jr-sub').first.inner_text()
         press('.jr-close')
-        if n == 53:
+        if n in (53, 58):
             page.reload(wait_until='domcontentloaded', timeout=90000)
-            assert run("JSON.parse(localStorage[KEY_FOUND]).includes(STORY[53].end)")
+            assert run("n => JSON.parse(localStorage[KEY_FOUND]).includes(STORY[n].end)", n)
             assert run("placeAll().h.kirsty.done && !placeLive('kirsty')")
             return
         state = '[current, trail, RUNPATH, [...PACK], PROG.chicks, PROG.words, PROG.glints, PROG.secrets, PROG.visited]'
@@ -766,6 +894,16 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
         choose(n)
     collect(19, 'shell')
     collect(20, 'foodlist')
+    if farm_only:
+        for n in (40, 32, 50):
+            choose(n)
+        inspect(50)
+        choose(58)
+        inspect(58)
+        assert not errors, errors
+        print(width, 'Kirsty at the door and the saved shore ending passed', flush=True)
+        page.close()
+        return
     if truro_only:
         choose(40)
         inspect(40)
@@ -858,6 +996,8 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group()
+    group.add_argument('--farm-only', action='store_true',
+                       help='Play through to the spinning lesson and the shore.')
     group.add_argument('--truro-only', action='store_true',
                        help='Try returning to Piktuk in spring and staying in Truro.')
     group.add_argument('--road-only', action='store_true',
@@ -871,5 +1011,5 @@ if __name__ == '__main__':
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))
         for size in [(390, 844), (1366, 768)]:
             check(chromium, *size, replies_only=args.replies_only, land_only=args.land_only,
-                  road_only=args.road_only, truro_only=args.truro_only)
+                  road_only=args.road_only, truro_only=args.truro_only, farm_only=args.farm_only)
         chromium.close()

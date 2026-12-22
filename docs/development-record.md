@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## At the door and on the shore · 22 December 2026
+
+[Spinning on the step](character-art.html#kirsty-doorstep) · [A welcome in Piktuk](character-art.html#kirsty-welcome) · [Sources and questions](graphics-review.md#at-the-door-and-on-the-shore--22-december-2026) · [#237](https://github.com/NSEducation/storygames/pull/237)
+
+In 32 stay on the harbour. In 50 follow the thread, find the gull and choose to put the spindle away. In 58 look into the pool. Both animals can also be found in Look closer. Checked 79 points and all fourteen earlier notes at three sizes, including the smaller child’s hands, the new arrival, seaweed and lobster. Compare 24, 25 and the ending in 55 for missing memories, and ask local readers about land, spindle practice, clothing and the ship. The Truro choices and ending passed live checks.
+
 ## At the table and the wheel · 22 December 2026
 
 [One word at a time](character-art.html#kirsty-words) · [A lesson at the wheel](character-art.html#kirsty-children) · [Sources and questions](graphics-review.md#two-moments-in-truro--22-december-2026) · [#236](https://github.com/NSEducation/storygames/pull/236)
