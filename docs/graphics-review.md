@@ -6,6 +6,51 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Three replies and a winter lesson · 22 December 2026
+
+**For Mi’kmaw and Gaelic reviewers** · [#216](https://github.com/NSEducation/storygames/pull/216) · [Play Kirsty](https://nseducation.github.io/storygames/milling-table/#character=kirsty)
+
+How do the girls come across as each takes the lead? Check the clothing, shelter, split root, snowshoe bindings, bark call and season. Which details need changing? Please check how the story explains Piktuk, including the word card, the secret location and its Fact or Fiction answer. Do the questions after the lesson leave it clear that giving help conveyed no right to land? The paintings interpret the story. Community and archival review remain open.
+
+| Compare pictures | Full still | Recorded in Look closer |
+|---|---|---|
+| [25 · The third thread](character-art.html#kirsty-thread) | [Doorway](review-pictures/hector/25.webp) | [Fire and smoke](review-pictures/hector/25-motion.webp) · [MP4](review-pictures/hector/25-motion.mp4) |
+| [26 · A question at the shore](character-art.html#kirsty-bubbles) | [Water level](review-pictures/hector/26.webp) | [Ripples, snow and fox](review-pictures/hector/26-motion.webp) · [MP4](review-pictures/hector/26-motion.mp4) |
+| [Secret · Where the water breathes](character-art.html#kirsty-pool) | [The next day](review-pictures/hector/sK2.webp) | [Bubbles and reflections](review-pictures/hector/sK2-motion.webp) · [MP4](review-pictures/hector/sK2-motion.mp4) |
+| [27 · A hiding game](character-art.html#kirsty-peek) | [Over Kirsty’s shoulder](review-pictures/hector/27.webp) | [Snow and spruce](review-pictures/hector/27-motion.webp) · [MP4](review-pictures/hector/27-motion.mp4) |
+| [28 · Trying a moose call](character-art.html#kirsty-call) | [Across the clearing](review-pictures/hector/28.webp) | [The winter woods](review-pictures/hector/28-motion.webp) · [MP4](review-pictures/hector/28-motion.mp4) |
+
+### Whose idea is it?
+
+Compare 21 → 22 or 23 → 24 with each reply at phone size. At the greeting we look across the parcel and meet the girls’ eyes. How the player answers changes the view. Compare the light, relaxed attention, materials and depth with [the Hector](review-pictures/hector/7.webp), [Sam and Hannah and Lantern Reach](art-standards.html), the Émile portraits and the West Pubnico dory in 701.
+
+- **25** looks in from Mother’s position. The girl holds her third strand taut. Kirsty has stopped spinning to laugh with her. Compare Seanmhair’s spindle in 11. The coil beside the bark anticipates the next lesson, when Kirsty becomes the beginner. The gift of snowshoes comes on another visit.
+- **26** gets down to water level. Kirsty watches her friend’s hands. The first draft put both hems in the water. A strip of dry snow now separates the girls from the pool. The shoes beside them do not imply Kirsty received the gift on this branch. The next day’s hidden visit looks directly into the water just before she puts her hand in.
+- **27** follows Kirsty into hiding. Mother’s sleeve and Kirsty’s braid frame the other girl’s joke. Her grandmother glances across at Mother. Compare the grandmother’s later role in drawing a map in 31. Keep her likeness when revisiting that picture.
+- **28** pulls back to show the men on snowshoes in the landscape. The hunter demonstrates. Father touches his throat as he listens. Showing Father among the learners is an interpretation of a passage that refers to the men as a group. The revision separates his fingers from his mouth, clarifies the bindings and removes the antler-like points on the distant moose. The animal goes on feeding. The later claim about paper comes from a neighbour. Check how Father and the grandmother answer the two different questions in 29 and 31.
+
+The individual reactions and who teaches, listens, asks or starts a joke follow the branch. Both families initiate exchanges. No change of build or complexion signals hunger, illness or identity. No extra crowd or implied exchange of land was added.
+
+### Evidence and uncertainties
+
+- Compare [High Life Highland’s spindle](https://www.highlifehighland.com/blog/posts/giving-it-a-whorl) and [Todd Labrador’s explanation of using split spruce root](https://parks.canada.ca/pn-np/ns/kejimkujik/culture/autochtone-indigenous/canot-canoe). These are material references. The visit, gestures and particular objects are imagined.
+- [Pictou Landing First Nation](https://plfn.ca/about/) uses Piktuk. [Parks Canada’s map made with Mi’kmawey Debert](https://parks.canada.ca/lhn-nhs/ns/halifax/culture/autochtone-indigenous/carte-mikmaki-map) gives “Explosion place”. Compare the [place names in the land use study](https://iaac-aeic.gc.ca/050/documents/p80164/137902E.pdf#page=126) and [another account of the name](https://www.novascotia.ca/nse/ea/maryvale.wind.project/Maryvale.EA.Appendix.02.pdf#page=28). [Reports of gas along the East River](https://mininghistory.ns.ca/cadm001/cadm001_04.htm) do not establish the exact spot or prove the story’s explanation. Leave the existing text for local language and place review.
+- Compare [Kekina’muek, p. 63](https://www.ap.smu.ca/~lcampbel/Learning_Mikmaq_Nova_Scotia_Kekinamuek-Manual.pdf#page=63), the [Canadian Museum of History interview with Todd Labrador](https://www.historymuseum.ca/teachers-zone/history-box/early-canada/moose-call/) and [Unama’ki Institute of Natural Resources, p. 6](https://www.uinr.ca/wp-content/uploads/2014/05/Moose-MEK-web-1.pdf#page=6). The call and bindings are interpretations. The autumn rut and the story’s late-winter practice are distinct. Keep the [attribution question in 24](#whose-words-are-in-the-history-note) open.
+
+### What to check in the game
+
+Before the change all four passage paintings drifted and the people blinked and breathed. The older shelter had a fire. The outdoor views had snow, cloud and tree movement, with a fox and glint in 26. The old secret panned across open water with a bird, trees and waves. The new close view leaves the sky out of frame. Look for ripples, reflections and rising bubbles there. The new frame stays fixed throughout. The fox moves its tail on the bank. The glint only appears where it can be used in the book. Use **Show still** in the gallery for the full-size paintings without gameplay overlays.
+
+### How we checked these views
+
+- Replayed the previous live release, including the two approaches to the greeting, the gallery, the framing examples and all four earlier videos. For this update, compared actual earlier and new captures at 390 × 844 and 1366 × 768. The tests used Chromium layouts. Performance on a physical school device remains unmeasured.
+- With the separate reviewer, followed the two approaches to 24, three responses and two land questions in all twelve combinations. Checked 30 and 40, the glint, both Fact or Fiction answers, return, My Journey, portraits, zoom, reload and Undo. Searching 25, undoing to 20 and choosing 30 allows the stored shoes to be used on the way to 33. Going to 30 directly is a separate case. Checked the existing cross-story renderer in isolation, including reuse of 25 for the spindle. It has no active button in this edition.
+- Retained all 14 original notes. There are 45 notes across the five views plus the fox. Checked keyboard and touch, hearth audio and mute, the motion switch, system reduced motion and the stills. Close-up zoom can move a face or the moose outside the visible area. The view starts at 100% and **Fit** restores the whole picture.
+- Measured the opening seconds on 340 × 142 phone pictures. Recorded four seconds for 25 and eight for each other picture in Look closer. Checked 720 frames at 20 fps and separate phone samples. After snow crossed the rim of the call, allowed extra space around both the call and bonnet and recorded the whole scene again. No movement remained in the tested faces, hands, clothes or held objects. The MP4s are 1056 × 440. The animated WebPs for 26 and 28 use 720 × 300 to reduce the download. Full stills remain 1944 × 810.
+- Replayed each recording’s route through the other approach to the greeting, with a different reply leading to 28. Samples one second apart matched at every point. Tested stills and playback in the gallery at widths of 320, 390 and 1366 pixels and checked all 32 comparisons and 24 animations that use the same gallery viewer.
+- The source audit against `4ff2d6c` preserved story tables and save keys. In a renderer comparison of all 117 passages only 25–28 changed. All 117 portraits matched. Cover, map, opening, choices, adventure and both inventory modes passed. The inventory comparison changed nine records out of 22,700. It left 803 pre-existing differences in unrelated records for separate work.
+- GPT-6.3 Astra High handled integration, animation, test coverage and static review. GPT-6.3 Astra Ultra directed the paintings with image generation. A separate Ultra reviewer checked the sources, historical uncertainties, representation, captures, movement, routes and corrections. This review leaves the questions for people from the communities open.
+
 ## Following the footprints · 21 December 2026
 
 [Compare both views](character-art.html#kirsty-tracks) · [The route in three stills](art-standards.html#framing) · [Painting](review-pictures/hector/22.webp) · [Gameplay](review-pictures/hector/22-motion.webp) · [Video](review-pictures/hector/22-motion.mp4) · [#215](https://github.com/NSEducation/storygames/pull/215)
@@ -830,19 +875,19 @@ The [CSV](graphics-inventory.csv) now covers 22,700 checks. Shared drawings appe
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
-### Planning count at #214 · 21 December 2026
+### Planning count at #216 · 22 December 2026
 
-The recent painting batches through [#214](https://github.com/NSEducation/storygames/pull/214) cover **45 of 1,208 story passages**. The 17 through #191 are joined by Isaac’s 1918 scene (#195), twenty-six Kirsty passages (#196, #198, #199, #201, #204, #207, #210, #211, #213 and #214) and Angus’s 1830 milling frolic (#208). Count each story use of a shared painting. The cover adds no extra passage. The 1,163 still to check include earlier artwork that may be worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
+Painting batches cover **49 of 1,208 story passages**. The count includes 17 through #191, Isaac’s 1918 scene (#195), thirty Kirsty passages (#196, #198, #199, #201, #204, #207, #210, #211, #213, #214 and #216) and Angus’s 1830 milling frolic (#208). Count each story use of a shared painting once. Reframing passage 22 in #215, covers and secret locations add no passages. The 1,159 still to check include earlier artwork worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
 
 | Game | Passages in these painting batches | Other passages to check |
 |---|---:|---:|
-| The Milling Table | 29 | 88 |
+| The Milling Table | 33 | 84 |
 | The Day the Soldiers Came | 8 | 446 |
 | What the Box Remembers | 4 | 141 |
 | The Words We Carry | 2 | 290 |
 | World War One | 2 | 198 |
 
-In **The Milling Table**, Kirsty has twenty-six of 44 passages in these batches (1–24, 55 and 56), Angus two of 34 (201 and 215) and Mary one of 39 (501). The hidden churchyard at Clachan is a separate picture. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
+In **The Milling Table**, Kirsty has thirty of 44 passages in these batches (1–28, 55 and 56), Angus two of 34 (201 and 215) and Mary one of 39 (501). The hidden churchyard at Clachan and the pool at Piktuk are separate pictures. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
 
 The 484 adventure rooms and 209 quests still need final review, including 58 rooms and 33 quests in The Milling Table. The 387 additional quest room records are part of those quests.
 
@@ -878,7 +923,7 @@ For each route, show the reviewer the pictures a student actually sees together,
 
 **Teacher-approved standard for The Milling Table.** Open [Kirsty on the Hector at full size](review-pictures/hector/7.webp) and [watch the moving deck](review-pictures/hector/7-motion.mp4). Match the natural expressions, believable posture, daylight, fabric, worn timber and atmospheric depth in every subsequent painting. Check the older paintings against this standard too. Use the waves and gulls as motion references. Check that any movement in the surroundings is visible in the first seconds at phone size. Preserve quiet scenes. Record the moving book art, keeping the full still available. Embed each new or corrected picture in chat when publishing, with a direct playback link for animated work.
 
-**Resume in The Milling Table.** Recheck [#215](https://github.com/NSEducation/storygames/pull/215) live, including the [framing examples](art-standards.html#framing). Start at the first snow, follow the tracks in 22 or stay in for 23, then check 24 from both paths. Look for both animals, both greetings, the History Note, all six routes through 25–27 to 28 and the recordings. Paint the three responses next. Compare each separately with 24 and 28. Try a view from the doorway towards the girls laughing at the third thread in 25, a low view across the bubbles towards the girl’s hands in 26 and a child’s view past an adult’s sleeve as the girl peeks out in 27. Let the passage guide the distance and angle. In 28 leave room for the learners and teachers in the landscape. Keep the viewpoint steady within each painting. In 25 compare the spindle with 11, the exchange of skills, spruce root and the snowshoes with 21–23. Check the place name and bubbles in 26 with Mi’kmaw readers. Keep the girl’s initiative in 27. In 28 check the teaching, the paper and the land question with 29 and 31 before the routes join in 32. Follow the walk to Truro in 30 and work in 40 too. Check who remembers the beach in 29 if the player took 18. Carry the attribution question from 24 into 32 and 50. Keep the earlier archival checks on 17, 19 and 32 and compare the spindle with Kate’s in Angus’s 218 and 245.
+**Resume in The Milling Table.** Recheck [#216](https://github.com/NSEducation/storygames/pull/216) live. From both approaches to 24, check 25–27, the hidden shore in 26, the winter lesson and the five gallery entries and recordings. Compare both land questions from 28. Paint 29 and 31 together with 32. Check whether Kirsty remembers the beach in 29 when the player took 18. Let the grandmother lead the map drawing in 31, comparing her and the girl with 23, 24 and 27. Review the walk to Truro in 30 from 20 and the work in 40. Include the alternate use of the snowshoes on the way to 33. Carry the attribution question from 24 into 32 and 50. Keep the earlier archival checks on 17, 19 and 32, the place name review for 26 and the hidden shore, and compare the spindle with Kate’s in Angus’s 218 and 245.
 
 **Earlier motion still to revisit.** The painting counts track art coverage. Review older works against the current standard for both quality and motion. In particular check 7–11 and the cover shared with 215. Keep the singers and grips still when revising the milling board. Retain appropriate flames, reflections, birds, water and weather. Update the recordings and the tests for those paintings together. The separate adventures and quests remain open.
 
