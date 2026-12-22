@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Springhill hears the news · 22 December 2026
+
+[The Somme](../world-war-one/#character=somme) · [Street](opening-art.html#somme) · [Gate](character-art.html#office1915) · [Sources and questions](graphics-review.md#the-telegram-and-the-pithead--22-december-2026) · [#230](https://github.com/NSEducation/storygames/pull/230)
+
+Follow the cap from Ned’s hand across the street to the band. Look for the crow and search for cord beside the coal cart. Listen to the miners and try the notes on Jenkins, MacPherson and Doucette. The pithead note explains the sloping rails. Both paintings keep the people still while the birds and smoke move. Motion can be switched off in the book.
+
 ## Two views of the Basin · 22 December 2026
 
 [Cover](../what-the-box-remembers/) · [Ruth fishing](character-art.html#hall) · [Sources and questions](graphics-review.md#a-stone-and-a-mackerel--22-december-2026) · [#229](https://github.com/NSEducation/storygames/pull/229)
