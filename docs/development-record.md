@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The empty township · 22 December 2026
+
+[Secret location](character-art.html#angus-township) · [Evidence and questions](graphics-review.md#the-empty-township--22-december-2026) · [#252](https://github.com/NSEducation/storygames/pull/252)
+
+Answer Grandfather on the shore in 205 to visit the houses before the boats leave. The quiet painting brings the pot on the step and the sheep into view. The secret now has six picture notes. The accompanying history note and quiz explanation distinguish the two removals and avoid assigning a birthplace or exact household count to the shepherds. It is separate from the numbered passages. Next compare the winter stay with the route straight to the backland.
+
 ## The names and the knots · 22 December 2026
 
 [On deck](character-art.html#angus-string) · [Evidence and questions](graphics-review.md#the-names-and-the-knots--22-december-2026) · [#251](https://github.com/NSEducation/storygames/pull/251)
