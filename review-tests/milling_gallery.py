@@ -163,6 +163,26 @@ TALE_MOVEMENT = {
         'embers': (.416, .902, .52, .973),
     },
 }
+SHORE_STILL = {
+    205: {
+        'distant neighbour, Father, Mother and bundles': (0, 0, .264, 1),
+        'Grandfather and staff': (.19, .177, .29, .744),
+        'three neighbours and cargo in the rowboat': (.275, .357, .372, .558),
+        'rowboat bow and oars': (.36, .455, .418, .547),
+        'smaller ship': (.335, .202, .39, .341),
+        'larger ship': (.401, .13, .491, .35),
+        'Angus, Effie and dog': (.494, 0, 1, 1),
+        'Angus’s coat': (.474, .578, .536, .87),
+        'shingle, feet and paws': (0, .718, 1, 1),
+    },
+}
+SHORE_MOVEMENT = {
+    205: {
+        'gull': (.264, 0, .374, .16),
+        'light on water': (.415, .395, .477, .569),
+        'foam': (.297, .627, .466, .703),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -183,6 +203,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
+ANGUS_RECORDINGS = (202, 203, 204, 205)
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -202,6 +223,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'kinloch-hill', HILL_STILL, HILL_MOVEMENT, 0
     elif passage == 204:
         folder, protected, movement, tolerance = 'unfinished-tale', TALE_STILL, TALE_MOVEMENT, 0
+    elif passage == 205:
+        folder, protected, movement, tolerance = 'effie-shore', SHORE_STILL, SHORE_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -216,7 +239,7 @@ def check_recording(passage):
     with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}-motion.webp') as clip:
         assert clip.size == (1056, 440) and clip.n_frames == 160 and clip.info['loop'] == 0
         first = clip.convert('RGB')
-        if passage in (202, 203, 204, 215):
+        if passage in (*ANGUS_RECORDINGS, 215):
             # The recording must retain the same framing as the standalone painting.
             with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}.webp') as painting:
                 still = painting.convert('RGB').resize(first.size)
@@ -248,7 +271,7 @@ def check(browser, width, height):
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, *KIRSTY_RECORDINGS, 202, 203, 204, 207, 215, 221, 520):
+    for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 207, 215, 221, 520):
         if passage == 'sK1':
             page.evaluate("renderSecret('sK1')")
         else:
@@ -274,6 +297,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-shore', 205, 'effie-shore', None),
         ('angus-tale', 204, 'unfinished-tale', None),
         ('angus-names', 202, 'family-names', None),
         ('angus-hill', 203, 'kinloch-hill', None),
@@ -322,7 +346,7 @@ def check(browser, width, height):
         after = updated.get_attribute('alt').removeprefix('Updated illustration. ')
         assert before and after and before != after, key
         button = section.locator('.motion-switch')
-        if (folder in ('spindle', 'clachan', 'family-names', 'kinloch-hill', 'unfinished-tale', 'milling-board')
+        if (folder in ('spindle', 'clachan') or passage in (*ANGUS_RECORDINGS, 215)
                 or passage in VOYAGE_RECORDINGS):
             assert button.get_attribute('aria-label') == 'Play animation for ' + section.locator('h2').inner_text()
         if phone:
@@ -355,7 +379,7 @@ def check(browser, width, height):
             for detail in details[passage]:
                 assert detail in description
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
-        if passage in (202, 203, 204, 215):
+        if passage in (*ANGUS_RECORDINGS, 215):
             route = 'milling-table/#character=angus' if passage != 215 else 'milling-table/'
             assert page.locator('#start').evaluate('a => a.href') == SITE + route
             description = updated.get_attribute('alt').removeprefix('Updated illustration. ' + after).lower()
@@ -369,6 +393,10 @@ def check(browser, width, height):
             elif passage == 204:
                 assert all(name in after for name in ('Angus', 'Effie', 'Donald'))
                 assert all(word in description for word in ('smoke', 'flames', 'embers'))
+            elif passage == 205:
+                assert 'dog' not in before and 'gull' in before
+                assert all(word in after for word in ('Effie', 'Angus', 'dog', 'rowboat', 'two ships'))
+                assert 'gull' not in after and all(word in description for word in ('gull', 'water', 'foam'))
             else:
                 assert all(word in description for word in ('candle', 'log wall', 'pine board'))
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
@@ -382,7 +410,7 @@ def check(browser, width, height):
         if passage == 54:
             assert 'hare' in before.lower() and 'hare' in after.lower()
             assert 'wrist' in after.lower() and 'snowshoes' in after.lower()
-        if passage in (202, 203, 204, 215) or passage in KIRSTY_RECORDINGS:
+        if passage in (*ANGUS_RECORDINGS, 215) or passage in KIRSTY_RECORDINGS:
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
@@ -413,7 +441,7 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
-    for number in (202, 203, 204, 215, *KIRSTY_RECORDINGS):
+    for number in (*ANGUS_RECORDINGS, 215, *KIRSTY_RECORDINGS):
         check_recording(number)
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))

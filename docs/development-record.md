@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The dog on the shore · 22 December 2026
+
+[On the shingle](character-art.html#angus-shore) · [Evidence and questions](graphics-review.md#the-dog-on-the-shore--22-december-2026) · [#250](https://github.com/NSEducation/storygames/pull/250)
+
+Effie holds the dog in 205. Look above the ships for the gull. The family, boat and bundles stay still while reflected light and a small wave move. Try all three paths to the beach and the question that opens the empty township. Next count the days at sea in 206.
+
 ## The unfinished tale · 22 December 2026
 
 [Listen with Effie](character-art.html#angus-tale) · [Evidence and questions](graphics-review.md#the-unfinished-tale--22-december-2026) · [#249](https://github.com/NSEducation/storygames/pull/249)
