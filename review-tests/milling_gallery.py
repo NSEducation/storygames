@@ -2,9 +2,36 @@
 import base64
 import shutil
 
+from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
 from milling_motion import ROOT, SITE, local
+from milling_winter import ENVIRONMENT, STILL
+
+
+def check_recording(passage):
+    # Check the same people, sacks, branches and snow as in the live book.
+    def crop(image, region):
+        return image.crop(tuple(int(x * size) for x, size in zip(region, image.size * 2)))
+
+    with Image.open(ROOT / f'docs/review-pictures/hector/{passage}-motion.webp') as clip:
+        assert clip.size == (1056, 440) and clip.n_frames == 160 and clip.info['loop'] == 0
+        first = clip.convert('RGB')
+        phone = first.resize((340, 142))
+        opening = Image.new('L', phone.size)
+        for frame in range(clip.n_frames):
+            clip.seek(frame)
+            image = clip.convert('RGB')
+            assert clip.info['duration'] == 50
+            delta = ImageChops.difference(image, first)
+            # Resampling can shift a few levels at the edge of a snowy patch.
+            for name, region in STILL[passage].items():
+                assert max(high for _, high in crop(delta, region).getextrema()) < 8, (passage, frame, name)
+            if frame < 40:
+                change = ImageChops.difference(image.resize(phone.size), phone)
+                opening = ImageChops.lighter(opening, change.convert('L'))
+        for name, region in ENVIRONMENT[passage].items():
+            assert sum(crop(opening, region).histogram()[8:]) >= 5, (passage, name)
 
 
 def check(browser, width, height):
@@ -14,9 +41,10 @@ def check(browser, width, height):
     page.route('**/*', local)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, 207, 221, 520):
+    for passage in (23, 30, 35, 207, 221, 520):
         page.evaluate('id => render(String(id))', passage)
         urls = page.locator('#sheet svg.art image').evaluate_all(
             'images => images.map(image => image.href.baseVal)')
@@ -28,6 +56,8 @@ def check(browser, width, height):
         ('croft', 207, 'angus', 201),
         ('winter', 23, 'hector', 24),
         ('kirsty-door', 23, 'hector', None),
+        ('kirsty-road', 30, 'hector', None),
+        ('kirsty-turn', 35, 'hector', None),
         ('schoolhouse', 221, 'road-train', 224),
         ('ward', 520, 'road-train', 522),
     ]:
@@ -53,6 +83,24 @@ def check(browser, width, height):
             button.press('Enter')
         link = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')
         assert link == SITE + base + '-motion.webp'
+        assert updated.get_attribute('alt').removeprefix('Updated illustration. ').startswith(after + ' ')
+        if passage in (30, 35):
+            # Start with autoplay and then change the system setting mid-loop.
+            page.emulate_media(reduced_motion='no-preference')
+            page.reload()
+            section.locator('.motion-switch[data-playing]').wait_for()
+            page.emulate_media(reduced_motion='reduce')
+            section.locator('.motion-switch:not([data-playing])').wait_for()
+            assert updated.evaluate('i => i.src === i.parentNode.href && i.src') == SITE + base + '.webp'
+            assert updated.get_attribute('alt') == 'Updated illustration. ' + after
+            # A failed animation must leave a working full-size still.
+            page.route(link, lambda route: route.fulfill(content_type='image/webp', body=b''))
+            page.reload()
+            button.click()
+            button.wait_for(state='detached')
+            restored = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')
+            assert restored == SITE + base + '.webp'
+            page.unroute(link)
         if interview:
             last = page.locator('#plates section').last
             assert last.locator('h2').inner_text() == '3D interview'
@@ -65,6 +113,8 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
+    for number in (30, 35):
+        check_recording(number)
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))
         check(chromium, 390, 844)

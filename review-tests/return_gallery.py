@@ -119,7 +119,7 @@ def check(browser, width, height):
         page.evaluate('document.fonts.ready')
         version = find('meta[name="VERSION"]').get_attribute('content')
         assert tuple(map(int, version.split('.'))) >= (1, 31, 0)
-        assert find('#who option').count() == 52
+        assert find('#who option').count() == 54
         assert find('#start').evaluate('a => a.href') == GAME + '#character=' + key
         talk, panel, cover = find('#plates section').all()
         assert talk.locator('h2').inner_text() == '3D interview'

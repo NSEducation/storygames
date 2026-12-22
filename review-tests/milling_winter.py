@@ -1,6 +1,7 @@
 """Play Kirsty’s first winter and spring by touch and keyboard in Chromium.
 
 Run python3 review-tests/milling_winter.py from the repository root.
+Use --road-only for the two routes towards Truro.
 milling_shore.py covers the other routes out of the storehouse.
 """
 import argparse
@@ -15,6 +16,8 @@ from milling_motion import SITE, local
 # Keys in MTX for the original notes, including those once available in Look closer only.
 FAMILY = {'shelter', 'gown73', 'brogue', 'kertch', 'snood'}
 NOTES = {
+    30: {'coat73', 'brogue', 'bonnet', 'snood'},
+    35: {'coat73', 'brogue', 'bonnet', 'snood'},
     21: FAMILY, 22: {'snood', 'snowshoes', 'moose'}, 23: FAMILY | {'snowshoes'}, 24: FAMILY,
     25: {'shelter', 'snood', 'spindle'}, 26: {'snowshoes', 'snood'}, 27: FAMILY,
     28: {'moose', 'coat73', 'brogue', 'bonnet'}, 'sK2': set(),
@@ -33,6 +36,43 @@ ANIMALS = {
 # Points on the painting itself (1942 × 809). A misplaced outline can
 # still open the right note when tested only at the outline's centre.
 POINTS = {
+    30: [
+        ('Kirsty', 745, 277),
+        ('Father', 1210, 226),
+        ('Bonnet', 1219, 163),
+        ('Coat and breeches', 1308, 348),
+        ('Coat and breeches', 1205, 565),
+        ('Coat and breeches', 1120, 346),
+        ('Brogues', 645, 650),
+        ('Snood', 825, 365),
+        ('Empty sacks', 925, 582),
+        ('Empty sacks', 1165, 441),
+        ('Empty sacks', 1171, 273),
+        ('A mitten', 608, 482),
+        ('Knee-deep snow', 760, 543),
+        ('Their trail', 1535, 456),
+        ('Spruce', 392, 101),
+        ('Father', 1210, 215),
+        ('Empty sacks', 1157, 273),
+    ],
+    35: [
+        ('Father', 912, 195),
+        ('Kirsty', 1154, 177),
+        ('Bonnet', 975, 125),
+        ('Coat and breeches', 1108, 507),
+        ('Coat and breeches', 1341, 425),
+        ('Coat and breeches', 1268, 703),
+        ('Coat and breeches', 1038, 296),
+        ('Brogues', 1155, 751),
+        ('Snood', 1340, 267),
+        ('The sky', 230, 158),
+        ('A mitten', 1004, 393),
+        ('Empty sacks', 982, 572),
+        ('Father’s hand', 1293, 537),
+        ('Snowdrifts', 335, 692),
+        ('Birch', 790, 310),
+        ('Spruce', 1780, 400),
+    ],
     22: [
         ('Snowshoes', 1198, 693), ('Snowshoes', 1400, 581), ('Snood', 737, 379),
         ('Moose', 1664, 228), ('Kirsty', 842, 224), ('A deep trail', 508, 750),
@@ -93,6 +133,8 @@ POINTS = {
 # The snow, wildlife and light must loop together at eight seconds.
 SNOW = {'winterFallFar': 8000, 'winterFallNear': 8000}
 DURATIONS = {
+    30: {**SNOW, 'winter-spruce': 8000},
+    35: {**SNOW, 'winter-spruce': 8000},
     21: {**SNOW, 'chickadee-look': 8000, 'camp-smoke': 4000, 'camp-glow': 1000},
     22: {**SNOW, 'hare-ear': 8000},
     23: {**SNOW, 'camp-glow': 1000},
@@ -112,6 +154,14 @@ DURATIONS = {
 # Fractions of the reading view. Check different areas independently
 # so moving snow cannot hide a stationary animal or a moving face.
 ENVIRONMENT = {
+    30: {
+        'snow': (0.78, 0.06, 0.967, 0.36),
+        'spruce': (0.09, 0.008, 0.26, 0.245),
+    },
+    35: {
+        'snow': (0.015, 0.04, 0.38, 0.61),
+        'spruce': (0.88, 0.18, 0.995, 0.54),
+    },
     21: {'snow': (.69, .02, .91, .35), 'smoke': (.61, .12, .66, .24),
          'chickadee': (.88, .38, .96, .50), 'fire': (.06, .18, .09, .29)},
     22: {'snow': (.50, .02, .76, .35), 'hare': (.157, .64, .19, .715)},
@@ -135,6 +185,26 @@ ENVIRONMENT = {
          'water': (0.629, 0.27, 0.725, 0.337), 'squirrel': (0.954, 0.49, 0.985, 0.635)},
 }
 STILL = {
+    30: {
+        'braid, face and wool': (0.36, 0.245, 0.43, 0.65),
+        'mitten': (0.3, 0.566, 0.332, 0.62),
+        'sack': (0.43, 0.525, 0.513, 0.8),
+        'bonnet and face': (0.61, 0.19, 0.65, 0.295),
+        'Father': (0.579, 0.344, 0.688, 0.716),
+        'hand': (0.702, 0.583, 0.719, 0.644),
+        'footprints': (0.74, 0.63, 0.83, 0.86),
+    },
+    35: {
+        'bonnet': (0.47, 0.129, 0.53, 0.196),
+        'Father’s face': (0.445, 0.195, 0.524, 0.316),
+        'Kirsty’s face': (0.572, 0.114, 0.645, 0.229),
+        'snood and braid': (0.667, 0.17, 0.711, 0.393),
+        'mitten': (0.498, 0.43, 0.545, 0.516),
+        'glove and knee': (0.597, 0.531, 0.692, 0.738),
+        'sacks': (0.463, 0.62, 0.54, 0.809),
+        'stocking and shoe': (0.571, 0.825, 0.624, 0.958),
+        'wrap': (0.702, 0.29, 0.761, 0.433),
+    },
     21: {'Mother': (.095, .01, .26, .37), 'blanket and hand': (.01, .35, .06, .55), 'Donald': (.11, .48, .27, .98),
          'Kirsty': (.32, .20, .49, .74), 'mitten': (.45, .66, .54, .85)},
     22: {'Kirsty': (.38, .20, .46, .80), 'snood': (.34, .42, .41, .57),
@@ -209,7 +279,7 @@ def sample(art, n):
             assert (delta >= 5 if moving else delta == 0), (w, n, name, delta)
 
 
-def check(browser, width, height, replies_only=False, land_only=False):
+def check(browser, width, height, replies_only=False, land_only=False, road_only=False):
     phone = width == 390
     page = browser.new_page(viewport={'width': width, 'height': height},
                             is_mobile=phone, has_touch=phone, reduced_motion='reduce',
@@ -506,6 +576,36 @@ def check(browser, width, height, replies_only=False, land_only=False):
         choose(n)
     collect(19, 'shell')
     collect(20, 'foodlist')
+    if road_only:
+        assert not run("PACK.has('snowshoes')")
+        choose(30)
+        inspect(30)
+        choose(35)
+        inspect(35)
+        choose(32)
+        undo(35)
+        undo(30)
+        undo(20)
+        # The other route also passes through 30. With the snowshoes
+        # from 25 the same button leads straight to 33 instead of 35.
+        for n in (21, 22, 24):
+            choose(n)
+        collect(25, 'snowshoes')
+        for n in (24, 22, 21, 20):
+            undo(n)
+        choose(30)
+        assert run("PACK.has('snowshoes')")
+        press('#sheet button.primary:has-text("Keep reading")')
+        at(33)
+        assert not run("PACK.has('snowshoes')")
+        choose(34)
+        choose(32)
+        for n in (34, 33, 30, 20):
+            undo(n)
+        assert not errors, errors
+        print(width, 'both roads into spring passed', flush=True)
+        page.close()
+        return
     choose(21)
     if not replies_only and not land_only:
         inspect(21)
@@ -554,6 +654,8 @@ def check(browser, width, height, replies_only=False, land_only=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group()
+    group.add_argument('--road-only', action='store_true',
+                       help='Inspect 30 and 35, then try the route with snowshoes.')
     group.add_argument('--land-only', action='store_true',
                        help='Play both paths to the door, then inspect only 29, 31 and 32.')
     group.add_argument('--replies-only', action='store_true',
@@ -562,5 +664,6 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))
         for size in [(390, 844), (1366, 768)]:
-            check(chromium, *size, replies_only=args.replies_only, land_only=args.land_only)
+            check(chromium, *size, replies_only=args.replies_only, land_only=args.land_only,
+                  road_only=args.road_only)
         chromium.close()
