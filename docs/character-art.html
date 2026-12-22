@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.43.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · Light at the milling table">
+<meta name="VERSION" content="1.44.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · The names Angus carries">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -89,6 +89,17 @@ details section{margin-top:.7rem}
 <footer><p class="note">The characters, clothing and settings are artistic interpretations. For classroom discussion, compare the details with the historical notes in the story.</p></footer>
 </main>
 <script>
+const familyNames={
+  id:'angus-names', label:'Angus and Grandfather', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'family-names',
+  note:'Angus has just heard that his family will leave Rum. Grandfather sets down his work and asks Angus to name his father.',
+  motion:{202:'The peat fire flickers. Embers glow and smoke rises past the bed.'},
+  moments:[
+    [202,'The names Angus carries','Kinloch, Isle of Rum · June 1826',
+     'Angus stands beside Grandfather, who raises one hand. A fishing net lies across his knees.',
+     'Angus leans forward by the peat fire, his lips parted. Grandfather looks back at him. A wooden netting needle rests on the fishing net across Grandfather’s knees.']
+  ]
+};
 const croft={
   id:'croft', label:'Angus · From Kinloch to Unama’ki', game:'The Milling Table',
   slug:'milling-table', key:'angus', folder:'angus',
@@ -815,6 +826,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
+art.splice(art.indexOf(croft),0,familyNames);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -934,7 +946,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],row.spoiler||row.motionVersion?title:null);
+        addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],row.spoiler||row.motionVersion||row===familyNames?title:null);
       }
       return section;
     };

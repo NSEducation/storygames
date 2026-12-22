@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The names Angus carries · 22 December 2026
+
+[The visit](character-art.html#angus-names) · [Evidence and questions](graphics-review.md#the-names-angus-carries--22-december-2026) · [#247](https://github.com/NSEducation/storygames/pull/247)
+
+Grandfather pauses with the net across his knees as Angus recalls the family names. The new painting in 202 includes nine details. Watch the peat fire and search for the knife. Recheck the language and house with Gaelic readers. Next compare the hill in 203 with the neighbours’ house in 204 before returning to the boats.
+
 ## Light at the milling table · 22 December 2026
 
 [Compare the cover](character-art.html#milling-board) · [Evidence and questions](graphics-review.md#light-at-the-milling-table--22-december-2026) · [#246](https://github.com/NSEducation/storygames/pull/246)
