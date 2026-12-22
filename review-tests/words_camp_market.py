@@ -1,4 +1,4 @@
-"""Play the four illustrated visits in The Words We Carry on a phone and a Chromebook.
+"""Play the illustrated visits in The Words We Carry on a phone and a Chromebook.
 
 Run python3 review-tests/words_camp_market.py at the repository root.
 """
@@ -13,11 +13,14 @@ ROUTES = {
     'chickadee': [702, 705, 706, 707, 709, 710, 711, 712, 713, 714, 718, 720],
     'lizzie': [6, 7],
     'frank': [902, 905],
+    'muin': [502, 532],
     'theresa': [290, 291, 206, 231, 207, 208, 209, 210, 211, 212, 213,
                 214, 215, 216, 234, 217, 218, 219, 220, 236, 221, 222, 223],
 }
-CENTRES = {720: .64, 7: .56, 905: .54, 223: .56}
+CENTRES = {720: .64, 7: .56, 905: .54, 223: .56, 501: .59, 532: .5}
 NOTES = {
+    501: {'Rink ice', 'Hockey sticks', 'Muin', 'The new winger'},
+    532: {'Mi’kmaw student support workers', 'Muin', 'A classmate'},
     905: {'The Red Ensign', 'Recruiting poster', 'Puttees and boots', 'Uniform',
           'Service cap', 'Work boots', 'Wool cloth', 'Flat cap', 'Coats', 'No feathered headdress',
           'Frank', 'The boy in line', 'The sergeant', 'Pen and ink'},
@@ -29,6 +32,8 @@ NOTES = {
         'Mrs. Ward', 'Mama', 'Lizzie'},
 }
 ANIMATIONS = {
+532: {'maple-fall', 'maple-shade'},
+501: {'rink-window', 'rink-light', 'rink-speck'},
     720: {'lake-crossing', 'visit-beat', 'lake-light', 'lake-smoke'},
     7: {'market-crossing', 'visit-beat', 'market-shade', 'market-leaves'},
     905: {'visit-snow', 'office-fire', 'office-dust'},
@@ -38,6 +43,8 @@ ANIMATIONS = {
 # Source image coordinates. Check each movement in isolation so a flying
 # bird cannot hide a missing reflection or a moving hand.
 ENVIRONMENT = {
+    532: {'maple leaves': (1660, 80, 1932, 386), 'sun on desk': (1548, 635, 1932, 751)},
+    501: {'window light': (0, 0, 412, 218), 'light on ice': (0, 478, 422, 648)},
     720: {'smoke': (235, 0, 417, 150), 'birds': (500, 18, 970, 145),
           'reflections': (645, 322, 779, 400)},
     7: {'leaves': (0, 0, 145, 128), 'birds': (168, 0, 260, 102),
@@ -47,6 +54,10 @@ ENVIRONMENT = {
     223: {'snow': (88, 95, 183, 423), 'chimney': (212, 122, 300, 249)},
 }
 STILL = {
+    532: {'classmates and grip on chair': (0, 0, 1275, 805),
+          'Muin': (1275, 0, 1532, 805), 'Muin’s hair': (1510, 0, 1630, 213)},
+    501: {'two skaters and sticks': (0, 235, 484, 450),
+          'Muin, winger and equipment': (525, 0, 1932, 805)},
     720: {'Chickadee and bundle': (785, 158, 1390, 809), 'hair': (983, 0, 1350, 190),
           'Nukumi and bundle': (1390, 0, 1942, 809), 'toboggan': (0, 515, 700, 809)},
     7: {'shoppers and people down the street': (0, 133, 405, 550),
@@ -86,11 +97,13 @@ def sample(art, n):
     # Let the game handle the next change to reduced motion on its own.
     art.evaluate("el => el.getAnimations({subtree:true}).forEach(a => a.play())")
     w, h = frames[0].size
-    source_width = int(art.locator('image').first.get_attribute('width'))
+    image = art.locator('image').first
+    source_width = int(image.get_attribute('width'))
+    source_height = int(image.get_attribute('height'))
     for moving, regions in [(True, ENVIRONMENT[n]), (False, STILL[n])]:
         for name, (left, top, right, bottom) in regions.items():
-            box = (round(left*w/source_width), round(top*h/809),
-                   round(right*w/source_width), round(bottom*h/809))
+            box = (round(left*w/source_width), round(top*h/source_height),
+                   round(right*w/source_width), round(bottom*h/source_height))
             first = frames[0].crop(box)
             others = frames[1:6] if moving else frames[1:]
             if n == 223 and name == 'chimney':
@@ -159,6 +172,10 @@ def check(browser, width, height, hero):
         if n == 223:
             # Both the pan and the tin open the same note.
             assert sum(text.startswith('Lu’sknikn|') for text, _ in tips) == 2
+        if n == 501:
+            assert len(tips) == 7
+            assert sum(text.startswith('Hockey sticks|') for text, _ in tips) == 3
+            assert any('Once I’m on the ice' in text for text in notes)
         if n == 905:
             # The note on Mi’kmaw coats belongs to Frank’s coat alone.
             assert sum(text.startswith('Coats|') for text, _ in tips) == 1
@@ -251,7 +268,28 @@ def check(browser, width, height, hero):
         assert run('JSON.parse(localStorage.getItem(KEY_MOTION))') is True
 
     page.goto(SITE + 'words-we-carry/#character=' + hero, timeout=90000)
+    if hero == 'muin':
+        chapter = find('.chapter-view svg.art[data-visit="501"]')
+        assert chapter.is_visible()
+        assert 'Once I’m on the ice' not in str(chapter.locator('[data-tip]').evaluate_all('els=>els.map(e=>e.dataset.tip)'))
+        chapter_art = chapter.locator('image').get_attribute('href')
+        motion(chapter, False)
+        page.emulate_media(reduced_motion='no-preference')
+        motion(chapter, True)
+        page.emulate_media(reduced_motion='reduce')
     press('.class-start')
+    if hero == 'muin':
+        assert art.locator('image').get_attribute('href') == chapter_art
+        details(501)
+        playback(501)
+        press('#sheet .carry-search')
+        assert run("PACK.has('cards')")
+        find('#toast').wait_for(state='hidden')
+        for side_trip in (530, 531):
+            choose(side_trip)
+            choose(502)
+            undo(side_trip)
+            undo(501)
     for n in ROUTES[hero]:
         choose(n)
     n = ROUTES[hero][-1]
@@ -265,7 +303,23 @@ def check(browser, width, height, hero):
     page.goto(SITE + 'words-we-carry/?continue=' + hero, timeout=90000)
     assert run('[current, trail, RUNPATH, [...PACK]]') == saved
     assert art.get_attribute('data-visit') == str(n)
-    if hero == 'frank':
+    if hero == 'muin':
+        # Both other answers still show their own scenes and reach the park.
+        choose(503)
+        undo(532)
+        undo(502)
+        for other in (533, 534):
+            choose(other)
+            assert not art.get_attribute('data-visit')
+            choose(503)
+            undo(other)
+            undo(502)
+        for step in (532, 503, 504, 505):
+            choose(step)
+        press('#sheet .carry-story [data-item="cards"]')
+        assert run("PACK.has('cards') && CARRY.uses[505].some(([k])=>k==='cards')")
+        assert find('.carry-story .carry-description').inner_text()
+    elif hero == 'frank':
         choose(906)
         undo(905)
         undo(902)

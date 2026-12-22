@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="VERSION" content="1.12.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · Émile and Papa in the dory">
+<meta name="VERSION" content="1.13.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · Muin at early practice">
 <title>Opening illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -41,6 +41,10 @@ select{max-width:100%;width:17rem;font-weight:bold}
 #play{font-weight:bold;text-decoration:none;color:var(--sea)}
 #gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.38rem;align-items:start}
 figure{margin:0;min-width:0}
+figure a{display:block}
+figure a[href]{cursor:zoom-in}
+.motion-switch{display:block;margin:.35rem 0 0 auto;font-size:.94rem;font-weight:bold;background:var(--ink);color:var(--paper)}
+.motion-switch:hover{background:var(--sea)}
 img{display:block;width:100%;height:auto;box-shadow:0 4px 10px #25382a1a;background:#dedfd3}
 figcaption{margin:0 0 .5rem;color:#53625c}
 #after figcaption{color:var(--sea)}
@@ -98,8 +102,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--sea)
   </nav>
   <noscript>Turn on JavaScript to browse the 19 illustrations.</noscript>
   <div id="gallery">
-    <figure id="before"><figcaption>Before</figcaption><img alt=""></figure>
-    <figure id="after"><figcaption>After</figcaption><img alt=""></figure>
+    <figure id="before"><figcaption>Before</figcaption><a><img alt=""></a></figure>
+    <figure id="after">
+      <figcaption>After</figcaption><a><img alt=""></a>
+      <button id="motion" type="button" class="motion-switch" hidden>Play animation</button>
+    </figure>
   </div>
   <p id="note"></p>
   <footer>Choose a name or use the left and right arrows to browse. Open the story to try the picture labels.<br>
@@ -111,7 +118,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--sea)
 const plates = [
   ["words-we-carry", 1, "The Words We Carry", "lizzie", "Lizzie", "Making a stick at Kepe’kek", "Small houses and birchbark wikuoms on the shore of a harbour, with a city across the water and a man carving beside a canoe", "At Kepe’kek, Lizzie and Johnny stand between Papa carving a hockey stick and Mama weaving a basket. Halifax lies across the harbour."],
   ["words-we-carry", 201, "The Words We Carry", "theresa", "Theresa", "An eel in the brook", "Two girls racing each other along a brook in the woods on a sunny day", "Theresa and Mary-Lou lie on the grassy bank, watching an eel swim through the brook"],
-  ["words-we-carry", 501, "The Words We Carry", "muin", "Muin", "Early practice", "Hockey players on the ice at practice, with one sitting on the bench tying a skate", "Muin holds his stick on the ice while the new winger leans over a skate lace on the bench. Two players practise behind them."],
+  ["words-we-carry", 501, "The Words We Carry", "muin", "Muin", "Early practice",
+   "Muin stands between the benches with his stick. The new winger ties a skate while two teammates practise on the ice.",
+   "Muin leans on the boards and smiles at the new winger. The winger looks up at him as he pulls his skate laces tight.",
+   {before:"muin/earlier-501.webp", after:"muin/501.webp", motion:"muin/501-motion.webp",
+    movement:"Specks drift in the light from the high windows. A patch of sunlight shifts across the ice."}],
   ["words-we-carry", 701, "The Words We Carry", "chickadee", "Chickadee", "Rolling birchbark", "Birchbark wikuoms in the snow beside a frozen lake, with smoke rising and people rolling up bundles", "Chickadee steadies a sheet of birchbark as Nukumi rolls it beside a loaded sled. Wikuoms stand in the snow by the lake."],
   ["words-we-carry", 900, "The Words We Carry", "frank", "Frank", "Splints for baskets", "Small houses on a frozen shore in winter, with smoke rising and two men pounding an ash log", "Frank lifts a splint from an ash log as his father pounds the wood beside the frozen harbour at Fisher’s Grant"],
   ["day-the-soldiers-came", 1, "The Day the Soldiers Came", "anne", "Anne", "Listening at the hearth", "Inside the farmhouse, Grand-mère sits by the hearth holding her rosary while Anne stands beside her chair, looking out the window toward a cart on the road.", "Inside the farmhouse, Grand-mère sits by the hearth holding her rosary while Anne stands beside her chair, looking out the window toward a cart on the road."],
@@ -145,8 +156,13 @@ for (const [i, [, ,book, ,name]] of plates.entries()) {
 }
 let index = Math.max(0, plates.findIndex(p => p[3] === location.hash.slice(1)));
 let mode = 'both';
+const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let animate = !lessMotion.matches;
 function show() {
   const [slug, passage, book, role, name, title, before, after, files] = plates[index];
+  const playing = files?.motion && mode !== 'before' && animate;
+  $('motion').hidden = !files?.motion || mode === 'before';
+  $('motion').textContent = playing ? 'Show still' : 'Play animation';
   $('book').textContent = book + '  ·  ' + name;
   $('title').textContent = title;
   $('play').href = '../' + slug + '/#character=' + role;
@@ -155,13 +171,16 @@ function show() {
   for (const button of views) button.setAttribute('aria-pressed',button.dataset.mode === mode);
   $('gallery').classList.toggle('single',mode !== 'both');
   for (const side of ['before','after']) {
-    const figure = $(side), image = figure.querySelector('img');
+    const figure = $(side), image = figure.querySelector('img'), link = figure.querySelector('a');
     figure.hidden = !(mode === 'both' || mode === side);
-    image.alt = side === 'before' ? before : after;
-    image.src = files ? 'review-pictures/' + files[side]
+    image.alt = side === 'before' ? before : after + (playing ? ' ' + files.movement : '');
+    const file = files ? 'review-pictures/' + (playing && side === 'after' ? files.motion : files[side])
       : 'review-pictures/opening-' + slug + '-' + passage + '-' + side + '.jpg' + (['kirsty','sam','lizzie','mary','isaac','nurse','vimy','angus','ruth','chickadee'].includes(role) ? '?v=20261221' : '');
+    if (files?.motion) link.href = file;
+    else link.removeAttribute('href');
+    if (image.getAttribute('src') !== file) image.src = file;
   }
-  $('note').textContent = mode === 'before' ? before : after;
+  $('note').textContent = $(mode === 'before' ? 'before' : 'after').querySelector('img').alt;
   history.replaceState(null,'','#'+role);
 }
 function shift(delta) {
@@ -171,6 +190,19 @@ function shift(delta) {
 $('role').onchange = e => { index = Number(e.target.value); show(); };
 $('prev').onclick = () => shift(-1);
 $('next').onclick = () => shift(1);
+$('motion').onclick = () => { animate = !animate; show(); };
+$('after').querySelector('img').onerror = () => {
+  if (animate && !$('motion').hidden) {
+    animate = false;
+    show();
+    $('motion').hidden = true;
+  }
+};
+function respectMotion() {
+  if (lessMotion.matches) { animate = false; show(); }
+}
+if (lessMotion.addEventListener) lessMotion.addEventListener('change', respectMotion);
+else lessMotion.addListener(respectMotion);
 for (const button of views) button.onclick = () => { mode = button.dataset.mode; show(); };
 document.addEventListener('keydown',e => {
   if (e.target === $('role') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
