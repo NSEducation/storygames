@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="VERSION" content="1.11.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · Kirsty above Loch Broom">
+<meta name="VERSION" content="1.12.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · Émile and Papa in the dory">
 <title>Opening illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -107,7 +107,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--sea)
   </footer>
 </main>
 <script>
-// Screenshot pairs by game, passage, book, character link, name, heading and picture descriptions.
+// Screenshot pairs by game, passage, book, character link, name, heading, descriptions and optional file paths.
 const plates = [
   ["words-we-carry", 1, "The Words We Carry", "lizzie", "Lizzie", "Making a stick at Kepe’kek", "Small houses and birchbark wikuoms on the shore of a harbour, with a city across the water and a man carving beside a canoe", "At Kepe’kek, Lizzie and Johnny stand between Papa carving a hockey stick and Mama weaving a basket. Halifax lies across the harbour."],
   ["words-we-carry", 201, "The Words We Carry", "theresa", "Theresa", "An eel in the brook", "Two girls racing each other along a brook in the woods on a sunny day", "Theresa and Mary-Lou lie on the grassy bank, watching an eel swim through the brook"],
@@ -117,7 +117,10 @@ const plates = [
   ["day-the-soldiers-came", 1, "The Day the Soldiers Came", "anne", "Anne", "Listening at the hearth", "Inside the farmhouse, Grand-mère sits by the hearth holding her rosary while Anne stands beside her chair, looking out the window toward a cart on the road.", "Inside the farmhouse, Grand-mère sits by the hearth holding her rosary while Anne stands beside her chair, looking out the window toward a cart on the road."],
   ["day-the-soldiers-came", 201, "The Day the Soldiers Came", "pierre", "Pierre", "A pause in the harvest", "Pierre pauses with his scythe in the golden wheat while his father forks wheat onto an ox cart. Behind them, soldiers stand by a fence around the church, and five ships wait in the basin.", "Pierre pauses with his scythe in the golden wheat while his father forks wheat onto an ox cart. Behind them, soldiers stand by a fence around the church, and five ships wait in the basin."],
   ["day-the-soldiers-came", 501, "The Day the Soldiers Came", "qalipu", "Muin", "Torchlight on the Gaspereau", "Muin stands knee-deep in the river at night, holding up a torch and an eel spear, while his sister Kloqoej kneels on the bank with a basket of eels.", "Muin stands knee-deep in the river at night, holding up a torch and an eel spear, while his sister Kloqoej kneels on the bank with a basket of eels."],
-  ["day-the-soldiers-came", 701, "The Day the Soldiers Came", "emile", "Émile", "Hauling the trap", "Dawn on Pubnico Harbour: a father and son haul a lobster trap into their dory, with houses and a church on the shore", "Before dawn at Pubnico Harbour, Émile hauls a lobster trap up to the dory while Papa holds a lobster against his carved measuring stick. The store and church stand behind the wharf."],
+  ["day-the-soldiers-came", 701, "The Day the Soldiers Came", "emile", "Émile", "Hauling the trap",
+   "Émile pulls on a rope while Papa holds a lobster. We see the whole dory below the wharf and white church at West Pubnico.",
+   "Émile leans over the side of the dory to haul a dripping trap from the water. Beside him, Papa measures a lobster with a wooden stick.",
+   {before:"pubnico/story-1366-before.png", after:"pubnico/story-1366-after.png"}],
   ["milling-table", 1, "The Milling Table", "kirsty", "Kirsty", "Spinning above Loch Broom", "Kirsty stands on the hillside with two sheep, three thatched houses and the Hector at anchor below.", "Kirsty smiles as she draws out a fine thread. A wooden spindle hangs from it. Beyond the sheep, the three masts of the Hector rise above Loch Broom."],
   ["milling-table", 201, "The Milling Table", "angus", "Angus", "Watching the cattle on Rum", "A boy with a stick watching black cattle on a green hillside above a bay, with steep mountains behind", "Angus holds his stick and watches two cattle on the hillside. Below the mountains of Rum, thatched homes overlook a bay."],
   ["milling-table", 501, "The Milling Table", "mary", "Mary", "A winter walk in Port Hood", "A young woman in a winter coat walking along a snowy village road above the sea, with white houses and a church", "Mary walks through snowy Port Hood in a winter coat. Sleigh tracks curve between houses and a church above the sea."],
@@ -143,7 +146,7 @@ for (const [i, [, ,book, ,name]] of plates.entries()) {
 let index = Math.max(0, plates.findIndex(p => p[3] === location.hash.slice(1)));
 let mode = 'both';
 function show() {
-  const [slug, passage, book, role, name, title, before, after] = plates[index];
+  const [slug, passage, book, role, name, title, before, after, files] = plates[index];
   $('book').textContent = book + '  ·  ' + name;
   $('title').textContent = title;
   $('play').href = '../' + slug + '/#character=' + role;
@@ -155,7 +158,8 @@ function show() {
     const figure = $(side), image = figure.querySelector('img');
     figure.hidden = !(mode === 'both' || mode === side);
     image.alt = side === 'before' ? before : after;
-    image.src = 'review-pictures/opening-' + slug + '-' + passage + '-' + side + '.jpg' + (['kirsty','sam','lizzie','mary','isaac','nurse','vimy','angus','ruth','chickadee'].includes(role) ? '?v=20261221' : '');
+    image.src = files ? 'review-pictures/' + files[side]
+      : 'review-pictures/opening-' + slug + '-' + passage + '-' + side + '.jpg' + (['kirsty','sam','lizzie','mary','isaac','nurse','vimy','angus','ruth','chickadee'].includes(role) ? '?v=20261221' : '');
   }
   $('note').textContent = mode === 'before' ? before : after;
   history.replaceState(null,'','#'+role);
