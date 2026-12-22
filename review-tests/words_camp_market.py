@@ -17,8 +17,11 @@ ROUTES = {
     'theresa': [290, 291, 206, 231, 207, 208, 209, 210, 211, 212, 213,
                 214, 215, 216, 234, 217, 218, 219, 220, 236, 221, 222, 223],
 }
-CENTRES = {720: .64, 7: .56, 905: .54, 223: .56, 501: .59, 532: .5}
+CENTRES = {201: .56, 900: .5, 720: .64, 7: .56, 905: .54, 223: .56, 501: .59, 532: .5}
 NOTES = {
+    201: {'Brook', 'Theresa', 'Mary-Lou'},
+    900: {'Frank', 'Papa', 'Pictou', 'Coats', 'No feathered headdress', 'Caps and hats',
+          'Ash splints (ASH splints)'},
     501: {'Rink ice', 'Hockey sticks', 'Muin', 'The new winger'},
     532: {'Mi’kmaw student support workers', 'Muin', 'A classmate'},
     905: {'The Red Ensign', 'Recruiting poster', 'Puttees and boots', 'Uniform',
@@ -32,8 +35,10 @@ NOTES = {
         'Mrs. Ward', 'Mama', 'Lizzie'},
 }
 ANIMATIONS = {
-532: {'maple-fall', 'maple-shade'},
-501: {'rink-window', 'rink-light', 'rink-speck'},
+    201: {'brook-flight', 'brook-wing', 'brook-current', 'brook-glint'},
+    900: {'shore-cloud', 'shore-smoke', 'visit-snow'},
+    532: {'maple-fall', 'maple-shade'},
+    501: {'rink-window', 'rink-light', 'rink-speck'},
     720: {'lake-crossing', 'visit-beat', 'lake-light', 'lake-smoke'},
     7: {'market-crossing', 'visit-beat', 'market-shade', 'market-leaves'},
     905: {'visit-snow', 'office-fire', 'office-dust'},
@@ -43,6 +48,10 @@ ANIMATIONS = {
 # Source image coordinates. Check each movement in isolation so a flying
 # bird cannot hide a missing reflection or a moving hand.
 ENVIRONMENT = {
+    201: {'bird': (0, 120, 430, 345), 'stream': (0, 423, 315, 534),
+          'glints': (1460, 690, 1725, 780)},
+    900: {'snow': (0, 0, 1942, 620), 'chimney': (0, 0, 145, 153),
+          'cloud': (725, 58, 1015, 125)},
     532: {'maple leaves': (1660, 80, 1932, 386), 'sun on desk': (1548, 635, 1932, 751)},
     501: {'window light': (0, 0, 412, 218), 'light on ice': (0, 478, 422, 648)},
     720: {'smoke': (235, 0, 417, 150), 'birds': (500, 18, 970, 145),
@@ -54,6 +63,11 @@ ENVIRONMENT = {
     223: {'snow': (88, 95, 183, 423), 'chimney': (212, 122, 300, 249)},
 }
 STILL = {
+    201: {'both girls and outstretched hand': (505, 0, 1942, 621),
+          'eel': (725, 665, 1420, 790)},
+    900: {'Papa': (370, 73, 599, 260), 'his coat': (310, 240, 573, 508),
+          'Frank': (1250, 0, 1596, 594), 'hand and splint': (970, 222, 1070, 316),
+          'axe': (589, 420, 682, 590), 'ash log': (390, 631, 1942, 809)},
     532: {'classmates and grip on chair': (0, 0, 1275, 805),
           'Muin': (1275, 0, 1532, 805), 'Muin’s hair': (1510, 0, 1630, 213)},
     501: {'two skaters and sticks': (0, 235, 484, 450),
@@ -85,15 +99,17 @@ def sample(art, n):
             a.pause(); a.currentTime = t;
         })""", ms)
         frames.append(frame(art))
-    if n == 223:
-        # Snow crosses the chimney. Replay smoke alone against the same
-        # snow as the first frame to prove both movements are visible.
-        smoke = []
+    # Snow crosses the smoke and clouds. Replay one effect at a time.
+    isolated = {}
+    layers = {223: {'chimney': 'parcel-chimney'},
+              900: {'chimney': 'shore-smoke', 'cloud': 'shore-cloud', 'snow': 'visit-snow'}}
+    for name, animation in layers.get(n, {}).items():
+        isolated[name] = []
         for ms in times[1:6]:
-            art.evaluate("""(el, t) => el.getAnimations({subtree:true}).forEach(a => {
-                a.currentTime = a.animationName === 'parcel-chimney' ? t : 0;
-            })""", ms)
-            smoke.append(frame(art))
+            art.evaluate('''(el, [t, name]) => el.getAnimations({subtree:true}).forEach(a => {
+                a.currentTime = a.animationName === name ? t : 0;
+            })''', [ms, animation])
+            isolated[name].append(frame(art))
     # Let the game handle the next change to reduced motion on its own.
     art.evaluate("el => el.getAnimations({subtree:true}).forEach(a => a.play())")
     w, h = frames[0].size
@@ -106,8 +122,8 @@ def sample(art, n):
                    round(right*w/source_width), round(bottom*h/source_height))
             first = frames[0].crop(box)
             others = frames[1:6] if moving else frames[1:]
-            if n == 223 and name == 'chimney':
-                others = smoke
+            if name in isolated:
+                others = isolated[name]
             delta = max(changes(first, f.crop(box)) for f in others)
             print(w, n, name, delta, 'pixels changed', flush=True)
             assert (delta >= 5 if moving else delta == 0), (w, n, name, delta)
@@ -172,6 +188,11 @@ def check(browser, width, height, hero):
         if n == 223:
             # Both the pan and the tin open the same note.
             assert sum(text.startswith('Lu’sknikn|') for text, _ in tips) == 2
+        if n == 201:
+            assert len(tips) == 4 and any('start yesterday' in text for text in notes)
+        if n == 900:
+            assert len(tips) == 11
+            assert sum(text.startswith('Ash splints') for text, _ in tips) == 3
         if n == 501:
             assert len(tips) == 7
             assert sum(text.startswith('Hockey sticks|') for text, _ in tips) == 3
@@ -268,28 +289,42 @@ def check(browser, width, height, hero):
         assert run('JSON.parse(localStorage.getItem(KEY_MOTION))') is True
 
     page.goto(SITE + 'words-we-carry/#character=' + hero, timeout=90000)
-    if hero == 'muin':
-        chapter = find('.chapter-view svg.art[data-visit="501"]')
+    opening = {'muin': 501, 'theresa': 201, 'frank': 900}.get(hero)
+    if opening:
+        chapter = find(f'.chapter-view svg.art[data-visit="{opening}"]')
         assert chapter.is_visible()
-        assert 'Once I’m on the ice' not in str(chapter.locator('[data-tip]').evaluate_all('els=>els.map(e=>e.dataset.tip)'))
+        notes = chapter.locator('[data-tip]').evaluate_all('els=>els.map(e=>e.dataset.tip)')
+        assert not any('Once I’m on the ice' in t or 'start yesterday' in t for t in notes)
         chapter_art = chapter.locator('image').get_attribute('href')
         motion(chapter, False)
         page.emulate_media(reduced_motion='no-preference')
         motion(chapter, True)
         page.emulate_media(reduced_motion='reduce')
     press('.class-start')
-    if hero == 'muin':
+    if opening:
         assert art.locator('image').get_attribute('href') == chapter_art
-        details(501)
-        playback(501)
+        details(opening)
+        playback(opening)
+        if opening == 201:
+            press(art.locator('[data-animal="eel"]'))
+            assert find('#animalpop').is_visible() and 'Katew' in find('#animalpop').inner_text()
+            press('#animalpop button')
+            assert not find('#animalpop').is_visible()
         press('#sheet .carry-search')
-        assert run("PACK.has('cards')")
+        item = {501: 'cards', 201: 'pebble', 900: 'splint'}[opening]
+        assert page.evaluate('key => PACK.has(key)', item)
         find('#toast').wait_for(state='hidden')
-        for side_trip in (530, 531):
-            choose(side_trip)
-            choose(502)
-            undo(side_trip)
-            undo(501)
+        if opening == 201:
+            choose(290)
+            choose(202)
+            undo(290)
+            undo(201)
+        else:
+            for side_trip in ((530, 531) if opening == 501 else (901, 903)):
+                choose(side_trip)
+                choose(502 if opening == 501 else 902)
+                undo(side_trip)
+                undo(opening)
     for n in ROUTES[hero]:
         choose(n)
     n = ROUTES[hero][-1]

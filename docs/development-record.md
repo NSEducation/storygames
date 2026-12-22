@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The brook and the winter shore · 22 December 2026
+
+[Theresa 201](opening-art.html#theresa) · [Frank 900](opening-art.html#frank) · [Sources and review](graphics-review.md#at-the-brook-and-on-the-winter-shore--22-december-2026) · [#224](https://github.com/NSEducation/storygames/pull/224)
+
+Follow Theresa’s pointing hand to the eel. Watch Mary-Lou’s expression while they disagree over who saw it first. With Frank, look along the splint at the axe in Papa’s hands. The two openings and their gallery comparisons now share each painting and an eight-second recording shows what moves in the game. The ten notes, animal card, alternate readings and saved choices passed on both browser sizes. Mi’kmaw, Survivor-informed, language and basket-maker review remains open. Next is the shared cover.
+
 ## Muin at practice and in class · 22 December 2026
 
 [Early practice 501](opening-art.html#muin) · [Muin’s answer 532](character-art.html#modern) · [Sources and review](graphics-review.md#muin-at-the-boards-and-in-class--22-december-2026) · [#223](https://github.com/NSEducation/storygames/pull/223)

@@ -132,7 +132,7 @@ def check(browser, width, height):
     for step, key in [('prev', 'theresa'), ('next', 'muin'), ('next', 'chickadee'), ('prev', 'muin')]:
         press('#' + step)
         assert page.url.endswith('#' + key)
-        assert find('#motion').is_visible() == (key == 'muin')
+        assert find('#motion').is_visible() == (key in ('theresa', 'muin', 'frank'))
         assert find('#play').get_attribute('href') == '../words-we-carry/#character=' + key
         page.evaluate('Promise.all(Array.from(document.images, i => i.decode()))')
 
