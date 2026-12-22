@@ -8,6 +8,14 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Angus hears his father’s name · 22 December 2026
+
+[Play Angus](https://nseducation.github.io/storygames/milling-table/#character=angus) · [See the comparison](character-art.html#croft) · [Review evidence](graphics-review.md#angus-hears-his-fathers-name--22-december-2026) · [#218](https://github.com/NSEducation/storygames/pull/218)
+
+In passage 207 the reader looks over Angus’s shoulder as a cousin calls to Lachlan. Either ship brings the family to this moment on Unama’ki. Try the seven new notes, the six original ones and the grey seal in Look closer. The film shows the gull, seal and changing light on the water. The people stay still.
+
+The old comparison showed two small changes to the drawing. The gallery now shows the previous drawing beside the actual story painting. The [Kirsty overview](character-art.html#winter) now uses the existing painting and recording for passage 23, just like [A voice outside](character-art.html#kirsty-door). Both earlier 3D interviews remain separate. Checked the shared pictures, motion settings, saved progress, the six ways to the shore and both winter options. The landing site, clothing, shoes and ship remain open for community and historical review.
+
 ## Kirsty’s questions at Piktuk · 22 December 2026
 
 [Play Kirsty](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the paintings](character-art.html#kirsty-paper) · [Evidence and open questions](graphics-review.md#kirstys-questions-at-piktuk--22-december-2026) · [#217](https://github.com/NSEducation/storygames/pull/217)
