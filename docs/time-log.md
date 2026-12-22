@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 108 | 608–808 |
+| Prompts or tasks | 500–700 | 109 | 609–809 |
 | Hands-on time | 30–50 hours | 388 minutes | 36 h 28 min to 56 h 28 min |
 | Active days | 29 | 3 new dates | 32 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 51 min to 58 h 05 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The first scheduled run on December 22 adds one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 51 min to 58 h 05 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The two scheduled runs on December 22 add one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -92,6 +92,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | ChatGPT chat | 1 | 4 estimated | Discussed repeated intense expressions and more natural reactions in story paintings. | — |
 | 2026-12-21 | Codex | 1 | 4 estimated | Repainted Kirsty following the tracks from behind and added guidance on candid framing and expressions across all five games. | [#215](https://github.com/NSEducation/storygames/pull/215) |
 | 2026-12-22 | Codex (scheduled) | 1 | 0 | Painted the three replies to the greeting, the hidden shore and the winter lesson. Recorded the five views in the game. | [#216](https://github.com/NSEducation/storygames/pull/216) |
+| 2026-12-22 | Codex (scheduled) | 1 | 0 | Painted both land questions and the spring decision, checked the five routes into spring and recorded the three scenes. | [#217](https://github.com/NSEducation/storygames/pull/217) |
 
 ## Starting point
 

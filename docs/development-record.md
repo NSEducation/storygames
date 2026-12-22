@@ -8,6 +8,16 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Kirsty’s questions at Piktuk · 22 December 2026
+
+[Play Kirsty](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the paintings](character-art.html#kirsty-paper) · [Evidence and open questions](graphics-review.md#kirstys-questions-at-piktuk--22-december-2026) · [#217](https://github.com/NSEducation/storygames/pull/217)
+
+In the shelter, Kirsty watches Father study a piece of paper. On the other path, a Mi’kmaw grandmother marks the family’s shelter on a map she has drawn in the snow. The student can select that small square. Either way, when spring comes we look past Kirsty’s shoulder as Mother asks what she thinks.
+
+Passages 29, 31 and 32 have 32 illustrated notes, plus the chickadee and squirrel. Kirsty’s quieter portrait follows her through both questions, the enlargement and My Journey. The characters and the map stay still. The game moves the surroundings, while the comparison gallery offers full stills and recordings. The spring scene also follows the two paths along the Truro road and Kirsty’s return from work in Truro.
+
+The claim about 78 people, the quotation in 24 and two memories that some players can miss are still open for review. See the evidence above. No changes to story, choices or historical notes.
+
 ## Three replies and a winter lesson · 22 December 2026
 
 [Play Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the five views](character-art.html#kirsty-thread) · [Review notes](graphics-review.md#three-replies-and-a-winter-lesson--22-december-2026) · [#216](https://github.com/NSEducation/storygames/pull/216)

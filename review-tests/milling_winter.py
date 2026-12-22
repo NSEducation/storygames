@@ -1,4 +1,4 @@
-"""Play Kirsty’s first winter by touch and keyboard in Chromium.
+"""Play Kirsty’s first winter and spring by touch and keyboard in Chromium.
 
 Run python3 review-tests/milling_winter.py from the repository root.
 milling_shore.py covers the other routes out of the storehouse.
@@ -18,11 +18,16 @@ NOTES = {
     21: FAMILY, 22: {'snood', 'snowshoes', 'moose'}, 23: FAMILY | {'snowshoes'}, 24: FAMILY,
     25: {'shelter', 'snood', 'spindle'}, 26: {'snowshoes', 'snood'}, 27: FAMILY,
     28: {'moose', 'coat73', 'brogue', 'bonnet'}, 'sK2': set(),
+    29: {'shelter', 'coat73', 'bonnet', 'brogue', 'snood'},
+    31: {'snood', 'toboggan'},
+    32: {'potatoesP', 'logP', 'coat73', 'brogue', 'bonnet', 'gown73', 'kertch', 'snood'},
 }
 ANIMALS = {
     21: ('chickadee', 'Chickadee', 'Jiji’kes'),
     22: ('hare', 'Snowshoe hare', 'Apli’kmuj', 'geàrr', 'GYAHR'),
     26: ('fox', 'Red fox', 'madadh-ruadh', 'MAT-ugh ROO-ugh'),
+    31: ('chickadee', 'Chickadee', 'Jiji’kes'),
+    32: ('squirrel', 'Red squirrel', 'feòrag', 'FYAW-rak'),
 }
 
 # Points on the painting itself (1942 × 809). A misplaced outline can
@@ -62,6 +67,27 @@ POINTS = {
         ('Ripples', 1251, 374), ('Ice', 369, 228), ('Snow', 130, 39), ('Shore stones', 221, 628),
         ('Underwater stones', 1574, 696), ('Reflections', 1584, 109),
     ],
+    29: [
+        ('Shelter', 161, 126), ('Bonnet', 751, 63), ('Coat and breeches', 599, 381),
+        ('Coat and breeches', 1139, 355), ('Brogues', 280, 562), ('Snood', 1688, 560),
+        ('Kirsty', 1473, 255), ('Father', 818, 192), ('The paper', 796, 543), ('Fire', 111, 699),
+        ('The blanket door', 1148, 111),
+    ],
+    31: [
+        ('Snood', 1510, 347), ('Toboggan', 135, 333), ('Grandmother', 664, 131),
+        ('The Mi’kmaw girl', 1064, 146), ('Kirsty', 1381, 161), ('The harbour', 835, 678),
+        ('The stick', 501, 557), ('A small square', 550, 626), ('Harbour ice', 1850, 107),
+        ('chickadee', 1822, 606),
+    ],
+    32: [
+        ('Potatoes', 895, 691), ('Potatoes', 1060, 707), ('Potatoes', 1215, 700),
+        ('Potatoes', 1406, 700), ('Potatoes', 1558, 672), ('Log house', 1105, 350),
+        ('Coat and breeches', 1626, 288), ('Brogues', 1614, 529), ('Brogues', 1279, 648),
+        ('Bonnet', 1614, 140), ('Gown and apron', 477, 362), ('Gown and apron', 701, 683),
+        ('Linen cap', 745, 58), ('Snood', 102, 659), ('Mother', 670, 182), ('Kirsty', 124, 337),
+        ('Donald', 1394, 406), ('The harbour', 1300, 245), ('Stumps', 1831, 615),
+        ('Stumps', 1118, 484), ('squirrel', 1813, 459),
+    ],
 }
 
 # The snow, wildlife and light must loop together at eight seconds.
@@ -77,6 +103,10 @@ DURATIONS = {
     27: {**SNOW, 'winter-spruce': 8000},
     28: {**SNOW, 'winter-spruce': 8000, 'winter-cloud': 8000},
     'sK2': {'bubble-rings': 2000, 'rising-bead': 4000, 'pool-light': 8000},
+    29: {'camp-smoke': 4000, 'camp-glow': 1000, 'camp-flame': 1000, 'camp-spark': 2000},
+    31: {**SNOW, 'winter-spruce': 8000, 'harbour-gleam': 2000, 'chickadee-look': 8000},
+    32: {'winter-spruce': 8000, 'harbour-gleam': 2000, 'clearing-gull': 8000, 'gull-beat': 4000,
+         'squirrel-tail': 8000},
 }
 
 # Fractions of the reading view. Check different areas independently
@@ -97,6 +127,12 @@ ENVIRONMENT = {
          'sky': (0.83, 0.01, 0.96, 0.05)},
     'sK2': {'reflections': (0.68, 0.1, 0.96, 0.25), 'rings': (0.19, 0.47, 0.34, 0.68),
          'bubbles': (0.36, 0.52, 0.45, 0.67), 'right pool': (0.78, 0.34, 0.93, 0.55)},
+    29: {'smoke': (0.012, 0.25, 0.118, 0.592), 'fire': (0.012, 0.69, 0.09, 0.9),
+         'coals': (0.008, 0.957, 0.091, 0.99)},
+    31: {'spruce': (0.05, 0.02, 0.18, 0.14), 'snow': (0.931, 0.24, 0.999, 0.42),
+         'water': (0.85, 0.016, 0.973, 0.096), 'chickadee': (0.92, 0.68, 0.998, 0.83)},
+    32: {'spring leaves': (0.5, 0.012, 0.593, 0.105), 'gull': (0.886, 0.041, 0.995, 0.178),
+         'water': (0.629, 0.27, 0.725, 0.337), 'squirrel': (0.954, 0.49, 0.985, 0.635)},
 }
 STILL = {
     21: {'Mother': (.095, .01, .26, .37), 'blanket and hand': (.01, .35, .06, .55), 'Donald': (.11, .48, .27, .98),
@@ -125,6 +161,18 @@ STILL = {
          'bindings': (0.108, 0.76, 0.482, 0.96)},
     'sK2': {'snow': (0.01, 0.01, 0.39, 0.12), 'ice': (0.01, 0.22, 0.23, 0.31),
          'stone': (0.02, 0.74, 0.17, 0.91)},
+    29: {'shoes': (0.094, 0.586, 0.214, 0.8), 'Father and bonnet': (0.31, 0.007, 0.49, 0.43),
+         'paper and hand': (0.288, 0.54, 0.465, 0.76), 'coat and knees': (0.19, 0.33, 0.67, 0.99),
+         'other hand': (0.45, 0.81, 0.528, 0.99), 'Kirsty': (0.702, 0.044, 0.979, 0.992),
+         'ribbon': (0.812, 0.654, 0.918, 0.832)},
+    31: {'Grandmother': (0.26, 0.004, 0.43, 0.63), 'stick and hand': (0.206, 0.46, 0.275, 0.79),
+         'map': (0.041, 0.704, 0.82, 0.997), 'girl': (0.462, 0.004, 0.615, 0.624),
+         'Kirsty': (0.676, 0.055, 0.799, 0.736), 'mittens': (0.701, 0.525, 0.78, 0.683),
+         'shawl': (0.806, 0.32, 0.9, 0.65), 'toboggan': (0.06, 0.31, 0.155, 0.421)},
+    32: {'Kirsty and braid': (0.006, 0.007, 0.229, 0.995), 'Mother': (0.232, 0.014, 0.45, 0.966),
+         'hand': (0.273, 0.912, 0.323, 0.985), 'Donald': (0.624, 0.394, 0.747, 0.81),
+         'Father': (0.791, 0.145, 0.863, 0.682), 'house': (0.48, 0.33, 0.605, 0.56),
+         'plants': (0.445, 0.828, 0.83, 0.974)},
 }
 
 
@@ -161,7 +209,7 @@ def sample(art, n):
             assert (delta >= 5 if moving else delta == 0), (w, n, name, delta)
 
 
-def check(browser, width, height, replies_only=False):
+def check(browser, width, height, replies_only=False, land_only=False):
     phone = width == 390
     page = browser.new_page(viewport={'width': width, 'height': height},
                             is_mobile=phone, has_touch=phone, reduced_motion='reduce',
@@ -213,7 +261,7 @@ def check(browser, width, height, replies_only=False):
         links = card.locator('a').evaluate_all('all => all.map(a => a.href)')
         if key in ('hare', 'chickadee'):
             assert 'https://mikmaqonline.org/' in links
-        if key in ('hare', 'fox'):
+        if key in ('hare', 'fox', 'squirrel'):
             assert 'https://www.cainntmomhathar.com/' in links
         assert run('k => PROG.chicks.filter(item => item === k).length', key) == 1
         assert run("k => JSON.parse(localStorage['milling-table-game']).chicks.includes(k)", key)
@@ -459,14 +507,14 @@ def check(browser, width, height, replies_only=False):
     collect(19, 'shell')
     collect(20, 'foodlist')
     choose(21)
-    if not replies_only:
+    if not replies_only and not land_only:
         inspect(21)
     for branch in (22, 23):
         choose(branch)
-        if not replies_only:
+        if not replies_only and not land_only:
             inspect(branch)
         choose(24)
-        if branch == 22 and not replies_only:
+        if branch == 22 and not replies_only and not land_only:
             inspect(24)
         for item in ('shell', 'foodlist'):
             press(f'.carry-story button[data-item="{item}"]')
@@ -478,28 +526,41 @@ def check(browser, width, height, replies_only=False):
                 choose(choice)
             if choice == 25:
                 assert find('.carry-search').is_disabled() and run("PACK.has('snowshoes')")
-            if branch == 22:
+            if branch == 22 and not land_only:
                 inspect(choice)
             choose(28)
-            if branch == 22 and choice == 25:
+            if branch == 22 and choice == 25 and not land_only:
                 inspect(28)
+            if not replies_only:
+                for question in (29, 31):
+                    choose(question)
+                    if branch == 22 and choice == 25:
+                        inspect(question)
+                    choose(32)
+                    if branch == 22 and choice == 25 and question == 29:
+                        inspect(32)
+                    undo(question)
+                    undo(28)
             undo(choice)
             undo(24)
         undo(branch)
         undo(21)
         assert not errors, errors
     undo(20)
-    print(width, 'both branches, all six routes to 28 and back passed', flush=True)
+    print(width, 'all routes to', 28 if replies_only else 32, 'and back passed', flush=True)
     page.close()
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--replies-only', action='store_true',
-                        help='Play both paths to the door, then inspect only 25–28 and the secret shore.')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--land-only', action='store_true',
+                       help='Play both paths to the door, then inspect only 29, 31 and 32.')
+    group.add_argument('--replies-only', action='store_true',
+                       help='Play both paths to the door, then inspect only 25–28 and the secret shore.')
     args = parser.parse_args()
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))
         for size in [(390, 844), (1366, 768)]:
-            check(chromium, *size, replies_only=args.replies_only)
+            check(chromium, *size, replies_only=args.replies_only, land_only=args.land_only)
         chromium.close()
