@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## At the rail and below deck · 22 December 2026
+
+[The last hill](character-art.html#kirsty-hector) · [The family bunk](character-art.html#kirsty-hold) · [Evidence and questions](graphics-review.md#at-the-rail-and-below-deck--22-december-2026) · [#243](https://github.com/NSEducation/storygames/pull/243)
+
+At the rail watch the water, birds and sail. Below deck the lantern light reaches the timber and leaves the people behind it clear. Both paintings open at Fit. Both galleries and the Shipyard sample use the new recordings. Clachan passed public checks, including the saved seal. Next check the dance, oatcakes and spinning lesson from 8.
+
 ## Donald’s stone and the shore · 22 December 2026
 
 [Three comparisons](character-art.html#kirsty-clachan) · [Evidence and questions](graphics-review.md#donalds-stone-and-the-shore--22-december-2026) · [#242](https://github.com/NSEducation/storygames/pull/242)

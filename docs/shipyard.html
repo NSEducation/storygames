@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="VERSION" content="1.0.0">
-<meta name="VERSION_LABEL" content="December 21, 2026 · The Shipyard preview">
+<meta name="VERSION" content="1.0.1">
+<meta name="VERSION_LABEL" content="December 22, 2026 · The last hill and the light below deck">
 <title>The Shipyard · The Milling Table</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1935,7 +1935,7 @@ const first = 'review-pictures/';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 function art(file) {
   return first + (file.startsWith('hector/') && state.motion && !reduce.matches
-    ? file.replace('.webp','-motion.webp') : file);
+    ? file.replace('.webp','-motion.webp?v=20261222-hector') : file);
 }
 reduce.addEventListener('change', () => {
   const image = page.querySelector('.painting');
@@ -2043,7 +2043,7 @@ function render(focus=true) {
   page.innerHTML='<div class="layout">'+content+'</div>';
   const painting = page.querySelector('.painting');
   if (painting) painting.addEventListener('error', () => {
-    if (painting.src.endsWith('-motion.webp')) painting.src = first + pictures[state.p][0];
+    if (new URL(painting.src).pathname.endsWith('-motion.webp')) painting.src = first + pictures[state.p][0];
   });
   const illustration=page.querySelector('.drawing');
   if (illustration) {

@@ -65,9 +65,32 @@ CLACHAN_MOVEMENT = {
     4: {'gulls': (.575, 0, .98, .2), 'water': (.87, .45, 1, .68)},
     'sK1': {'gulls': (.45, 0, .99, .21), 'water': (.54, .43, .99, .58)},
 }
+VOYAGE_STILL = {
+    7: {
+        'singer, shoes and mast': (0, .135, .276, 1),
+        'Kirsty’s face and braid': (.24, .16, .535, 1),
+        'Kirsty’s sleeve and hand': (.452, .634, .57, .875),
+        'rail': (.49, .92, .68, 1),
+        'last hill and horizon': (.696, .483, 1, .575),
+    },
+    8: {
+        'family, bundle and shoes': (0, .08, .6, 1),
+        'Donald’s hand': (.34, .417, .39, .636),
+        'Annie and her blanket': (.759, .065, 1, 1),
+        'passengers by the hatch': (.662, .083, .815, .286),
+        'seated passengers, piper and pipes': (.6, .287, .779, .896),
+        'lantern base': (.608, .257, .655, .277),
+    },
+}
+VOYAGE_MOVEMENT = {
+    7: {'gulls': (.65, .056, .9, .396), 'whitecaps': (.61, .59, 1, .806)},
+    8: {'lantern': (.608, .134, .655, .25), 'beam': (.524, 0, .741, .08)},
+}
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
-KIRSTY_RECORDINGS = (*SPINDLE_RECORDINGS, *CLACHAN_RECORDINGS, 30, 35, 33, 34, 40, 53, 50, 58, 51, 52, 54)
+VOYAGE_RECORDINGS = (7, 8)
+KIRSTY_RECORDINGS = (*SPINDLE_RECORDINGS, *CLACHAN_RECORDINGS, *VOYAGE_RECORDINGS,
+                     30, 35, 33, 34, 40, 53, 50, 58, 51, 52, 54)
 
 
 def check_recording(passage):
@@ -77,6 +100,8 @@ def check_recording(passage):
 
     if passage in CLACHAN_RECORDINGS:
         folder, protected, movement, tolerance = 'clachan', CLACHAN_STILL, CLACHAN_MOVEMENT, 0
+    elif passage in VOYAGE_RECORDINGS:
+        folder, protected, movement, tolerance = 'hector', VOYAGE_STILL, VOYAGE_MOVEMENT, 0
     elif passage in SPINDLE_RECORDINGS:
         folder, protected, movement, tolerance = 'spindle', SPINDLE_STILL, SPINDLE_FIRE, 0
     else:
@@ -141,6 +166,8 @@ def check(browser, width, height):
         ('winter', 23, 'hector', 24),
         *(('kirsty-spindle', n, 'spindle', None) for n in SPINDLE_RECORDINGS),
         *(('kirsty-clachan', n, 'clachan', None) for n in CLACHAN_RECORDINGS),
+        ('kirsty-hector', 7, 'hector', None),
+        ('kirsty-hold', 8, 'hector', None),
         ('kirsty-door', 23, 'hector', None),
         ('kirsty-road', 30, 'hector', None),
         ('kirsty-turn', 35, 'hector', None),
@@ -175,14 +202,15 @@ def check(browser, width, height):
         after = updated.get_attribute('alt').removeprefix('Updated illustration. ')
         assert before and after and before != after, key
         button = section.locator('.motion-switch')
-        if folder in ('spindle', 'clachan'):
+        if folder in ('spindle', 'clachan') or passage in VOYAGE_RECORDINGS:
             assert button.get_attribute('aria-label') == 'Play animation for ' + section.locator('h2').inner_text()
         if phone:
             button.tap()
         else:
             button.press('Enter')
         link = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')
-        assert link == SITE + base + '-motion.webp'
+        version = '?v=20261222-hector' if passage in VOYAGE_RECORDINGS else ''
+        assert link == SITE + base + '-motion.webp' + version
         assert updated.get_attribute('alt').removeprefix('Updated illustration. ').startswith(after + ' ')
         if folder == 'spindle':
             description = updated.get_attribute('alt').lower()
@@ -190,6 +218,11 @@ def check(browser, width, height):
         if folder == 'clachan':
             description = updated.get_attribute('alt').removeprefix('Updated illustration. ' + after).lower()
             assert ('smoke' if passage == 3 else 'gulls') in description
+            assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
+        if passage in VOYAGE_RECORDINGS:
+            description = updated.get_attribute('alt').removeprefix('Updated illustration. ' + after).lower()
+            for detail in (('gulls', 'whitecaps') if passage == 7 else ('candle', 'beam')):
+                assert detail in description
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
         if passage in (33, 50, 58):
             animal = 'moose' if passage == 33 else 'gull'
