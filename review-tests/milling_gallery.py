@@ -9,11 +9,11 @@ from milling_motion import ROOT, SITE, local
 from milling_winter import ENVIRONMENT, STILL
 
 
-TRURO_ROAD = (30, 35, 33, 34)
+TRURO = (30, 35, 33, 34, 40, 53)
 
 
 def check_recording(passage):
-    # Check the same people, sacks, branches and snow as in the live book.
+    # Check that the surroundings move while people and the things they hold stay still.
     def crop(image, region):
         return image.crop(tuple(int(x * size) for x, size in zip(region, image.size * 2)))
 
@@ -47,7 +47,7 @@ def check(browser, width, height):
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, *TRURO_ROAD, 207, 221, 520):
+    for passage in (23, *TRURO, 207, 221, 520):
         page.evaluate('id => render(String(id))', passage)
         urls = page.locator('#sheet svg.art image').evaluate_all(
             'images => images.map(image => image.href.baseVal)')
@@ -63,6 +63,8 @@ def check(browser, width, height):
         ('kirsty-turn', 35, 'hector', None),
         ('kirsty-snowshoes', 33, 'hector', None),
         ('kirsty-potatoes', 34, 'hector', None),
+        ('kirsty-words', 40, 'hector', None),
+        ('kirsty-children', 53, 'hector', None),
         ('schoolhouse', 221, 'road-train', 224),
         ('ward', 520, 'road-train', 522),
     ]:
@@ -92,7 +94,7 @@ def check(browser, width, height):
         if passage == 33:
             assert 'moose' not in after.lower()
             assert 'moose' in updated.get_attribute('alt').lower()
-        if passage in TRURO_ROAD:
+        if passage in TRURO:
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
@@ -121,7 +123,7 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
-    for number in TRURO_ROAD:
+    for number in TRURO:
         check_recording(number)
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))

@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## At the table and the wheel · 22 December 2026
+
+[One word at a time](character-art.html#kirsty-words) · [A lesson at the wheel](character-art.html#kirsty-children) · [Sources and questions](graphics-review.md#two-moments-in-truro--22-december-2026) · [#236](https://github.com/NSEducation/storygames/pull/236)
+
+Take the work choice at the storehouse. Follow the pointing finger, try going home to Piktuk and use Undo to try staying. The child at Kirsty’s side experiments with the wool in the ending. Both scenes keep people and their equipment still. The 47 picture locations were checked at 320, 390 and 1366 pixels. Review the terms of service, language, wheel, shoes and memory of the lesson in 25. Both routes in the preceding snowshoe release passed live checks.
+
 ## On top of the snow · 22 December 2026
 
 [The snowshoes](character-art.html#kirsty-snowshoes) · [The farm gate](character-art.html#kirsty-potatoes) · [Sources and questions](graphics-review.md#snowshoes-and-potatoes--22-december-2026) · [#235](https://github.com/NSEducation/storygames/pull/235)
