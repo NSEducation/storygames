@@ -9,6 +9,9 @@ from milling_motion import ROOT, SITE, local
 from milling_winter import ENVIRONMENT, STILL
 
 
+TRURO_ROAD = (30, 35, 33, 34)
+
+
 def check_recording(passage):
     # Check the same people, sacks, branches and snow as in the live book.
     def crop(image, region):
@@ -44,11 +47,11 @@ def check(browser, width, height):
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, 30, 35, 207, 221, 520):
+    for passage in (23, *TRURO_ROAD, 207, 221, 520):
         page.evaluate('id => render(String(id))', passage)
         urls = page.locator('#sheet svg.art image').evaluate_all(
             'images => images.map(image => image.href.baseVal)')
-        # A separate image can supply the seal. Compare the main painting itself.
+        # The game can add an animal separately. Compare the main painting itself.
         pictures[passage] = {base64.b64decode(url.split(',', 1)[1]) for url in urls
                              if url.startswith('data:image/webp;base64,')}
     page.goto(SITE + 'docs/character-art.html#croft')
@@ -58,6 +61,8 @@ def check(browser, width, height):
         ('kirsty-door', 23, 'hector', None),
         ('kirsty-road', 30, 'hector', None),
         ('kirsty-turn', 35, 'hector', None),
+        ('kirsty-snowshoes', 33, 'hector', None),
+        ('kirsty-potatoes', 34, 'hector', None),
         ('schoolhouse', 221, 'road-train', 224),
         ('ward', 520, 'road-train', 522),
     ]:
@@ -84,7 +89,10 @@ def check(browser, width, height):
         link = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')
         assert link == SITE + base + '-motion.webp'
         assert updated.get_attribute('alt').removeprefix('Updated illustration. ').startswith(after + ' ')
-        if passage in (30, 35):
+        if passage == 33:
+            assert 'moose' not in after.lower()
+            assert 'moose' in updated.get_attribute('alt').lower()
+        if passage in TRURO_ROAD:
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
@@ -113,7 +121,7 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
-    for number in (30, 35):
+    for number in TRURO_ROAD:
         check_recording(number)
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))

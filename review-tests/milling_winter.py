@@ -16,6 +16,8 @@ from milling_motion import SITE, local
 # Keys in MTX for the original notes, including those once available in Look closer only.
 FAMILY = {'shelter', 'gown73', 'brogue', 'kertch', 'snood'}
 NOTES = {
+    33: {'coat73', 'brogue', 'bonnet', 'snood', 'snowshoes'},
+    34: {'coat73', 'brogue', 'bonnet', 'snood'},
     30: {'coat73', 'brogue', 'bonnet', 'snood'},
     35: {'coat73', 'brogue', 'bonnet', 'snood'},
     21: FAMILY, 22: {'snood', 'snowshoes', 'moose'}, 23: FAMILY | {'snowshoes'}, 24: FAMILY,
@@ -26,6 +28,7 @@ NOTES = {
     32: {'potatoesP', 'logP', 'coat73', 'brogue', 'bonnet', 'gown73', 'kertch', 'snood'},
 }
 ANIMALS = {
+    33: ('moose', 'Moose', 'Tia’m'),
     21: ('chickadee', 'Chickadee', 'Jiji’kes'),
     22: ('hare', 'Snowshoe hare', 'Apli’kmuj', 'geàrr', 'GYAHR'),
     26: ('fox', 'Red fox', 'madadh-ruadh', 'MAT-ugh ROO-ugh'),
@@ -36,6 +39,49 @@ ANIMALS = {
 # Points on the painting itself (1942 × 809). A misplaced outline can
 # still open the right note when tested only at the outline's centre.
 POINTS = {
+    33: [
+        ('Spruce', 68, 110),
+        ('Deep snow', 179, 339),
+        ('Empty sacks', 408, 175),
+        ('Empty sacks', 367, 435),
+        ('Empty sacks', 885, 487),
+        ('Coat and breeches', 576, 318),
+        ('Coat and breeches', 462, 508),
+        ('Coat and breeches', 351, 269),
+        ('Snowshoes', 431, 643),
+        ('Snowshoes', 660, 691),
+        ('Snowshoes', 857, 666),
+        ('Snowshoes', 1129, 726),
+        ('Snowshoes', 1324, 738),
+        ('Brogues', 914, 645),
+        ('Brogues', 1227, 716),
+        ('A mitten', 1343, 365),
+        ('Kirsty', 1191, 145),
+        ('Father', 519, 127),
+        ('Bonnet', 474, 60),
+        ('Snood', 1139, 234),
+        ('moose', 1670, 265),
+    ],
+    34: [
+        ('Kirsty', 968, 151),
+        ('Father', 1542, 119),
+        ('Bonnet', 1514, 58),
+        ('Coat and breeches', 1508, 365),
+        ('Coat and breeches', 1419, 470),
+        ('Coat and breeches', 1343, 233),
+        ('Brogues', 1359, 633),
+        ('Brogues', 1526, 582),
+        ('Snood', 985, 277),
+        ('Two sacks', 1096, 336),
+        ('Two sacks', 1425, 245),
+        ('Snowshoes', 901, 755),
+        ('Snowshoes', 1064, 747),
+        ('Split wood', 181, 379),
+        ('Water pail', 306, 408),
+        ('Log house', 352, 294),
+        ('Barn', 672, 295),
+        ('The path home', 1613, 411),
+    ],
     30: [
         ('Kirsty', 745, 277),
         ('Father', 1210, 226),
@@ -133,6 +179,8 @@ POINTS = {
 # The snow, wildlife and light must loop together at eight seconds.
 SNOW = {'winterFallFar': 8000, 'winterFallNear': 8000}
 DURATIONS = {
+    33: {**SNOW, 'winter-spruce': 8000, 'moose-ear': 8000},
+    34: {**SNOW, 'camp-smoke': 4000},
     30: {**SNOW, 'winter-spruce': 8000},
     35: {**SNOW, 'winter-spruce': 8000},
     21: {**SNOW, 'chickadee-look': 8000, 'camp-smoke': 4000, 'camp-glow': 1000},
@@ -154,6 +202,15 @@ DURATIONS = {
 # Fractions of the reading view. Check different areas independently
 # so moving snow cannot hide a stationary animal or a moving face.
 ENVIRONMENT = {
+    33: {
+        'snow': (0.34, 0.04, 0.44, 0.27),
+        'spruce': (0.005, 0.04, 0.076, 0.39),
+        'moose ear': (0.816, 0.25, 0.838, 0.3),
+    },
+    34: {
+        'snow': (0.293, 0.065, 0.413, 0.423),
+        'chimney smoke': (0.162, 0.001, 0.216, 0.053),
+    },
     30: {
         'snow': (0.78, 0.06, 0.967, 0.36),
         'spruce': (0.09, 0.008, 0.26, 0.245),
@@ -185,6 +242,35 @@ ENVIRONMENT = {
          'water': (0.629, 0.27, 0.725, 0.337), 'squirrel': (0.954, 0.49, 0.985, 0.635)},
 }
 STILL = {
+    33: {
+        'Father’s face': (0.23, 0.123, 0.278, 0.188),
+        'bonnet': (0.245, 0.056, 0.266, 0.1),
+        'glove and sack': (0.192, 0.243, 0.241, 0.435),
+        'glove': (0.336, 0.512, 0.35, 0.592),
+        'coat and knee': (0.221, 0.463, 0.277, 0.654),
+        'Kirsty’s face': (0.608, 0.119, 0.628, 0.202),
+        'snood': (0.572, 0.25, 0.602, 0.307),
+        'mittens and sack': (0.486, 0.432, 0.51, 0.507),
+        'outstretched mitten': (0.672, 0.433, 0.693, 0.471),
+        'apron': (0.524, 0.491, 0.61, 0.681),
+        'snowshoes': (0.423, 0.79, 0.517, 0.865),
+        'other shoe': (0.575, 0.863, 0.68, 0.926),
+        'moose shoulder': (0.841, 0.313, 0.884, 0.34),
+    },
+    34: {
+        'Kirsty’s face': (0.49, 0.158, 0.518, 0.23),
+        'braid and ribbon': (0.501, 0.319, 0.521, 0.406),
+        'sack': (0.549, 0.308, 0.583, 0.462),
+        'mitten': (0.41, 0.52, 0.423, 0.59),
+        'apron strings': (0.502, 0.472, 0.551, 0.632),
+        'snowshoes': (0.439, 0.86, 0.57, 0.932),
+        'Father’s bonnet': (0.776, 0.054, 0.801, 0.087),
+        'Father’s face': (0.787, 0.107, 0.8, 0.14),
+        'sack and shoulder': (0.713, 0.205, 0.757, 0.35),
+        'glove': (0.661, 0.414, 0.68, 0.452),
+        'other glove': (0.796, 0.196, 0.812, 0.225),
+        'shoes': (0.691, 0.764, 0.72, 0.807),
+    },
     30: {
         'braid, face and wool': (0.36, 0.245, 0.43, 0.65),
         'mitten': (0.3, 0.566, 0.332, 0.62),
@@ -329,7 +415,7 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
         key, *words = ANIMALS[n]
         assert all(word in card.inner_text() for word in words), (n, card.inner_text())
         links = card.locator('a').evaluate_all('all => all.map(a => a.href)')
-        if key in ('hare', 'chickadee'):
+        if key in ('hare', 'chickadee', 'moose'):
             assert 'https://mikmaqonline.org/' in links
         if key in ('hare', 'fox', 'squirrel'):
             assert 'https://www.cainntmomhathar.com/' in links
@@ -539,7 +625,7 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
             press('#menuBtn')
 
     def portrait(n, selector):
-        key = 'kirsty' if 24 <= n <= 27 else 'kirstyQuiet'
+        key = 'kirsty' if 24 <= n <= 27 or n == 33 else 'kirstyQuiet'
         assert find(selector).evaluate('(img,k) => img.src === castPlates[k] && img.naturalWidth > 0', key)
 
     def inspect(n):
@@ -598,7 +684,10 @@ def check(browser, width, height, replies_only=False, land_only=False, road_only
         press('#sheet button.primary:has-text("Keep reading")')
         at(33)
         assert not run("PACK.has('snowshoes')")
-        choose(34)
+        inspect(33)
+        collect(34, 'potatoes')
+        inspect(34)
+        assert run("PACK.has('potatoes')")
         choose(32)
         for n in (34, 33, 30, 20):
             undo(n)
@@ -655,7 +744,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--road-only', action='store_true',
-                       help='Inspect 30 and 35, then try the route with snowshoes.')
+                       help='Inspect the winter roads with and without snowshoes.')
     group.add_argument('--land-only', action='store_true',
                        help='Play both paths to the door, then inspect only 29, 31 and 32.')
     group.add_argument('--replies-only', action='store_true',
