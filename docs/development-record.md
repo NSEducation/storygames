@@ -8,6 +8,16 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## On shore at Piktuk · 21 December 2026
+
+[Play The Milling Table](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Gallery](character-art.html#kirsty-shelter) · [Pictures, recordings and historical questions](graphics-review.md#on-shore-at-piktuk--21-december-2026) · [#213](https://github.com/NSEducation/storygames/pull/213)
+
+At the end of the crossing, have Kirsty build a shelter with her family (18) or follow the beach (19). On the second path, compare the marks on the sand with the working shore in 17. Look for the otter in the water and open its Gaelic name in Look closer. Kirsty’s portrait now reflects her unease. Both paths lead to the food dispute in October (20). Find the quill, the list and the sack, then decide where Kirsty will spend the winter.
+
+[The shore checks](../review-tests/milling_shore.py) cover the paintings and interactions. The history note and source in 17 and 19, and the figure of 78 in the stumps note and 32, need archival and community review. See the linked questions above. The story, audio and saved progress format are unchanged.
+
+Checked both ways ashore and all three routes out of 20. Compared all 117 passage renderings with #212. Only 18, 19 and 20 changed, along with the expression in 19. Checked the cover, map, opening and adventure at phone and Chromebook sizes. The five-game audit found the same story tables, audio and save keys. The game page grew by 2.67 MB. Check first load on a school Chromebook. The full inventory check still stops at the earlier follow-up in Acadian quest 701. Comparing all 22,700 entries with #212 found the same 803 unrelated label differences. Only the three passages and their three portrait records were updated.
+
 ## Two ways into Piktuk · 21 December 2026
 
 [The Milling Table](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the paintings](character-art.html#kirsty-crumbs) · [Evidence and recordings](graphics-review.md#two-ways-into-piktuk--21-december-2026) · [#211](https://github.com/NSEducation/storygames/pull/211)
