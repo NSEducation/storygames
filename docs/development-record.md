@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Donald’s stone and the shore · 22 December 2026
+
+[Three comparisons](character-art.html#kirsty-clachan) · [Evidence and questions](graphics-review.md#donalds-stone-and-the-shore--22-december-2026) · [#242](https://github.com/NSEducation/storygames/pull/242)
+
+Watch the fire behind Donald and the birds and reflections at Clachan. The people and boats stay still. The seal can be found in the enlarged view too. Its name and outline remain after the hidden churchyard and a reload. The chapter and opening from #241 passed public checks. Continue aboard the Hector in 7 and 8.
+
 ## Birds above Loch Broom · 22 December 2026
 
 [The opening](opening-art.html#kirsty) · [Evidence and questions](graphics-review.md#birds-above-loch-broom--22-december-2026) · [#241](https://github.com/NSEducation/storygames/pull/241)
