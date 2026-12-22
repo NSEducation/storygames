@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## On Rum and in Port Hood · 22 December 2026
+
+[Angus](opening-art.html#angus) · [Mary](opening-art.html#mary) · [Evidence and questions](graphics-review.md#on-rum-and-in-port-hood--22-december-2026) · [#245](https://github.com/NSEducation/storygames/pull/245)
+
+Watch the cattle on the hill and the snow beyond Mary. The figures stay still. The bonnet, wide hat and button boots now respond to touch on the picture as well as in Look closer. Checked the five choices out of 201 and 501 and replayed Kirsty’s three shipboard choices on the public site. Next check the milling cover and 215. Ask local readers about the two landscapes and clothing.
+
 ## What Kirsty shares · 22 December 2026
 
 [Dance](character-art.html#kirsty-dance) · [Oatcakes](character-art.html#kirsty-oatcakes) · [Spinning](character-art.html#kirsty-lesson) · [Evidence and questions](graphics-review.md#what-kirsty-shares--22-december-2026) · [#244](https://github.com/NSEducation/storygames/pull/244)

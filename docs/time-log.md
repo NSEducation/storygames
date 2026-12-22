@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 141 | 641–841 |
-| Hands-on time | 30–50 hours | 424 minutes | 37 h 4 min to 57 h 4 min |
+| Prompts or tasks | 500–700 | 145 | 645–845 |
+| Hands-on time | 30–50 hours | 436 minutes | 37 h 16 min to 57 h 16 min |
 | Active days | 29 | 3 new dates | 32 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 18 min to 58 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The four scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment question adds four minutes. The twenty-one automatic follow-on batches add twenty-one tasks and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 27 min to 59 h 5 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The four scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment question and three project planning questions add sixteen minutes. The twenty-two automatic follow-on batches add twenty-two tasks and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -123,6 +123,10 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-22 | Codex (scheduled) | 1 | 0 | Kept Donald and the boat crews still, recorded the fire and loch in three views, fixed the seal discovery and verified the previous opening live. | [#242](https://github.com/NSEducation/storygames/pull/242) |
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Revised light and water on the Hector, recorded both paintings for the gallery and Shipyard and verified Clachan live. | [#243](https://github.com/NSEducation/storygames/pull/243) |
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Revised the three choices at sea and their recordings, checked the next care choices and verified the rail and bunk on the live site. | [#244](https://github.com/NSEducation/storygames/pull/244) |
+| 2026-12-22 | Codex (automatic) | 1 | 0 | Revised the openings for Angus and Mary, restored three direct clothing notes and checked Kirsty’s choices at sea on the public site. | [#245](https://github.com/NSEducation/storygames/pull/245) |
+| 2026-12-22 | ChatGPT chat | 1 | 4 estimated | Discussed a plan for completing and reviewing the five games for a grant application. | — |
+| 2026-12-22 | ChatGPT chat | 1 | 4 estimated | Checked options for Canadian teachers and explained the differences between access plans. | — |
+| 2026-12-22 | ChatGPT chat | 1 | 4 estimated | Compared two possible production schedules using the remaining artwork and recent publishing pace. | — |
 
 ## Starting point
 
