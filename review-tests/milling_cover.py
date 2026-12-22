@@ -5,6 +5,7 @@ fresh visit through a saved Kirsty page, then take both of Angus's choices.
 """
 import shutil
 
+from PIL import ImageChops
 from playwright.sync_api import sync_playwright
 
 from milling_choices import changes, frame
@@ -140,38 +141,62 @@ def check(browser, width, height):
         close_view(title)
         print(width, 'cover' if title else '215', len(unique), 'notes', flush=True)
 
+    def moving(element):
+        # The lantern can return to the same brightness between two samples.
+        first = frame(element)
+        for delay in (310, 170, 410, 270):
+            page.wait_for_timeout(delay)
+            if changes(first, frame(element)):
+                return
+        raise AssertionError((width, 'no movement in the running view'))
+
     def motion(title):
         page.emulate_media(reduced_motion='no-preference')
         page.wait_for_function('!motionBtn.disabled')
-        first = frame(art)
-        page.wait_for_timeout(360)
-        assert changes(first, frame(art))
+        art.evaluate("e => e.scrollIntoView({block:'center', behavior:'instant'})")
+        moving(art)
         open_view(title)
         board = find('.folio-canvas')
-        first = frame(board)
-        page.wait_for_timeout(380)
-        assert changes(first, frame(board))
+        moving(board)
         press('.folio-motion')
         still(board)
         close_view(title)
-        # A flickering light or a blink alone cannot pass. Sample both sides
-        # of the cloth against the wall in the first two seconds of play.
+        page.mouse.move(5, 85)
+        art.evaluate("e => e.scrollIntoView({block:'center', behavior:'instant'})")
+        # Check the lantern against the wall and the two reflections on bare pine.
+        # Keep every person, including both rows of hands and the wet wool, still.
+        names = set(art.evaluate('e => e.getAnimations({subtree:true}).map(a=>a.animationName)'))
+        assert not names & {'story-blink', 'mill-song', 'mill-reach', 'mill-phrase',
+                            'wool-arm', 'wool-contact', 'wool-pass', 'wool-pound', 'wool-turn'}
         frames = []
-        for ms in (0, 350, 580, 990, 1310, 1850):
+        for ms in (0, 360, 580, 1080, 1310, 1920, 8000):
             art.evaluate("""(svg,ms) => svg.getAnimations({subtree:true}).forEach(a => {
                 a.pause(); a.currentTime = ms;
             })""", ms)
             frames.append(frame(art))
         w, h = frames[0].size
-        for label, region in [('Angus', (.32,.48,.46,.60)),
-                              ('near side', (.51,.655,.67,.75)),
-                              ('wall', (.32,.02,.40,.09))]:
-            x, y, r, b = region
-            crops = [f.crop((int(w*x), int(h*y), int(w*r), int(h*b))) for f in frames]
-            count = max(changes(crops[0], f) for f in crops[1:])
-            ratio = count / (crops[0].width * crops[0].height)
-            print(width, label, f'{ratio:.1%} changed', flush=True)
-            assert ratio < .02 if label == 'wall' else ratio > .03
+
+        def samples(x, y, right, bottom):
+            bounds = (round(x*w/1942), round(y*h/809), round(right*w/1942), round(bottom*h/809))
+            return [f.crop(bounds) for f in frames]
+
+        assert not changes(frames[0], frames[-1]), (width, 'eight second loop')
+        regions = {
+            'glass': (918, 44, 978, 94),
+            'wall': (846, 24, 902, 80),
+            'left reflection': (484, 503, 638, 520),
+            'right reflection': (1019, 505, 1176, 528),
+        }
+        for name, box in regions.items():
+            first, *later = samples(*box)
+            count = max(changes(first, f) for f in later)
+            print(width, name, count, 'pixels changed', flush=True)
+            assert count > 0, (width, name)
+        for box in ((0, 0, 687, 489), (1220, 0, 1942, 489), (0, 194, 1942, 486),
+                    (0, 486, 466, 809), (661, 486, 1000, 809), (1202, 486, 1942, 809),
+                    (0, 545, 1942, 809), (708, 107, 833, 208), (1038, 126, 1160, 207)):
+            first, *later = samples(*box)
+            assert all(not ImageChops.difference(first, f).getbbox() for f in later), (width, box)
         page.emulate_media(reduced_motion='reduce')
         page.wait_for_function('motionBtn.disabled')
         still(art)

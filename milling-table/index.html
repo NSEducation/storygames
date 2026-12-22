@@ -1181,99 +1181,9 @@ dialog.history-atlas {
       84%, 99% { opacity: 0; transform: translate(-8px,48px); }
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .mill-phrase { animation: mill-phrase 6s ease-in-out var(--voice) infinite; }
-    /* Different syllables stretch across the beat. Leave space for a breath. */
-    @keyframes mill-phrase {
-      0%,10%,23%,28%,35%,48%,60%,67%,73%,84%,98%,100% { transform: rotate(0); }
-      6%,30%,43%,52%,65%,89% { transform: rotate(var(--short)); }
-      16%,19%,39%,56%,77%,80%,94% { transform: rotate(var(--lift)); }
-    }
-  }
   .hp-pic .art-wrap[role=button] { cursor: zoom-in; }
   .hp-pic .art-wrap[role=button]:focus-visible { outline: 4px solid #ffce72; outline-offset: -4px; }
-  .art-wrap svg.art.frolic { animation: none; }
-  .frolic-work { display:none; }
-  @media (prefers-reduced-motion: no-preference) {
-    html:not(.still) .art-wrap .frolic-work, html:not(.still) .folio.motion-frame .frolic-work { display:inline; }
-    /* Two strokes to the bar. The hands lift, drop quickly and settle
-       before taking a longer stroke to the left on the second beat. */
-    .frolic .mill-beat { animation: wool-pound 1.5s ease-in-out infinite; }
-    @keyframes wool-pound {
-      0%,47%,51%,97%,100% { transform:translateY(0); }
-      26% { transform:translateY(-34px); animation-timing-function:ease-in; }
-      41% { transform:translateY(1px); }
-      44% { transform:translateY(-2px); }
-      73% { transform:translateY(-42px); animation-timing-function:ease-in; }
-      91% { transform:translateY(1px); }
-      94% { transform:translateY(-2px); }
-    }
-    .frolic .mill-pass { animation: wool-pass 1.5s ease-in-out infinite; }
-    @keyframes wool-pass {
-      0%,100% { transform:translateX(0); }
-      28% { transform:translateX(calc(-.23 * var(--pass))); }
-      42% { transform:translateX(calc(-.42 * var(--pass))); }
-      54% { transform:translateX(calc(-.55 * var(--pass))); }
-      82%,91% { transform:translateX(var(--pass)); }
-    }
-    .frolic .mill-turn { transform-origin:0 510px; animation:wool-turn 1.5s ease-in-out infinite; }
-    @keyframes wool-turn {
-      0%,100% { transform:skewX(0); }
-      28% { transform:skewX(3deg); }
-      42% { transform:skewX(5deg); }
-      54% { transform:skewX(7deg); }
-      82%,91% { transform:skewX(-13deg); }
-    }
-    .frolic .mill-arm { animation:wool-arm 1.5s ease-in-out infinite; }
-    @keyframes wool-arm {
-      0%,47%,51%,97%,100% { transform:rotate(0) scaleY(1); }
-      26% { transform:rotate(calc(var(--bend)*.8)) scaleY(var(--first)); animation-timing-function:ease-in; }
-      41% { transform:rotate(0) scaleY(1); }
-      73% { transform:rotate(var(--bend)) scaleY(var(--second)); animation-timing-function:ease-in; }
-      91% { transform:rotate(0) scaleY(1); }
-    }
-    .frolic .mill-air { animation:wool-contact 1.5s ease-in-out infinite; }
-    @keyframes wool-contact {
-      0%,41%,49%,91%,100% { opacity:.85; }
-      26%,73% { opacity:.3; }
-    }
-    .frolic .mill-voice { animation:mill-song 3s ease-in-out var(--delay) infinite; }
-    @keyframes mill-song {
-      0%,100% { transform:rotate(0) translateY(0); }
-      14% { transform:rotate(var(--bow)) translateY(-4px); }
-      23% { transform:rotate(0) translateY(2px); }
-      37% { transform:rotate(calc(-.5 * var(--bow))) translateY(-2px); }
-      49% { transform:rotate(calc(-.8 * var(--bow))) translateY(3px); }
-      67% { transform:rotate(calc(-1 * var(--bow))) translateY(-5px); }
-      74% { transform:rotate(0) translateY(2px); }
-      86% { transform:rotate(var(--bow)) translateY(-3px); }
-    }
-    .frolic .mill-light { animation:mill-light 1.5s ease-in-out infinite; }
-    @keyframes mill-light {
-      0%,100% { opacity:.33; }
-      18% { opacity:.68; }
-      36% { opacity:.46; }
-      48% { opacity:.83; }
-      72% { opacity:.4; }
-      85% { opacity:.64; }
-    }
-    .frolic .mill-wick { animation:mill-wick .75s ease-in-out infinite; transform-origin:949px 72px; }
-    @keyframes mill-wick {
-      0%,100% { transform:skewX(0); }
-      30% { transform:skewX(9deg) scaleY(1.15); }
-      62% { transform:skewX(-7deg) scaleY(.86); }
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .frolic .mill-reach { animation:mill-reach 1.5s ease-in-out infinite; }
-    @keyframes mill-reach {
-      0%,100% { transform:skewX(0) scaleY(1); }
-      26% { transform:skewX(-1deg) scaleY(1.27); animation-timing-function:ease-in; }
-      41%,51% { transform:skewX(-3deg) scaleY(1); }
-      73% { transform:skewX(3deg) scaleY(1.34); animation-timing-function:ease-in; }
-      91% { transform:skewX(6deg) scaleY(1); }
-    }
-  }
+  .art-wrap svg.art.frolic { animation: none; will-change: auto; }
   .folio .folio-text a:any-link { color: #ffdc99; text-decoration: underline; }
   /* The view stays steady. In the magnifier Pause holds the current frame.
      At high magnification the reader can opt back into playback. */
@@ -8114,25 +8024,6 @@ const ART = (() => {
     </svg>`;
   }
 
-  // Seanmhair’s spindle. Trace the painting at native size, including the
-  // edges of both eyes. The near and far lids share timing but catch different light.
-  function spindleLid([start,end,upper,lower,shadow,light,corner,lash]) {
-    const skin=id('lid');
-    const curve=([x,y,u,v])=>`M${start}C${x} ${y} ${u} ${v} ${end}`;
-    const back=([x,y,u,v])=>`C${u} ${v} ${x} ${y} ${start}Z`;
-    // Tuck the upper edge beneath the painted crease, covering the open lashes.
-    const rim=upper.map((v,i)=>i%2?v-3:v);
-    const open=curve(rim)+back(rim);
-    const lid=(closed,fill)=>`<path class="story-lid" fill="${fill}" d="${open}"
-      style="--raised:path('${open}');--lowered:path('${closed}')"/>`;
-    const [x,y,u,v]=lower;
-    return `<defs><linearGradient id="${skin}" x2="1" y2=".15">
-      <stop stop-color="${shadow}"/><stop offset=".54" stop-color="${light}"/><stop offset="1" stop-color="${corner}"/>
-      </linearGradient></defs>`+
-      lid(curve(lower)+back(rim),'url(#'+skin+')')+
-      lid(curve(lower)+back([x,y-3.5,u,v-3.5]),lash);
-  }
-
   // Keep the light off sleeves, the spindle and the shoes. The packing
   // scene uses the same hearth helper with its own original timings.
   function spindleHearth({hearth,flames,smoke,fireArea}) {
@@ -8350,7 +8241,7 @@ const ART = (() => {
     });
   }
 
-  // Clip the cattle tails, the drop and the milling scene in
+  // Clip the cattle tails and the drop in
   // the original coordinates so they also work in the enlarged view.
   function hectorPart(plate,d) {
     const clip=id('cut');
@@ -8416,191 +8307,57 @@ const ART = (() => {
     });
   }
 
-  // Work in the coordinates of the painting inside each nodding head.
-  // Each pair of lids follows the original gaze and catches its own light.
-  // Bound the work for each soft mask. Otherwise some browsers rasterize
-  // the whole painting again for each moving head and each lower lip.
-  function millCut(plate,mask,x,y,w,h) {
-    const bounds=id('crop');
-    return `<defs><clipPath id="${bounds}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs>
-      <g clip-path="url(#${bounds})"><use href="#${plate}" mask="url(#${mask})"/></g>`;
-  }
-  function millFeatures(plate,seat) {
-    const people=[
-      {blink:4.97,eyes:[
-        ['175 175','195 166',[182,173,190,172],[184,176,192,170],'#79442b','#a96240','#64341d','#432113'],
-        ['206 158','217 155',[209,156,213,155],[208,161,216,161],'#754330','#bc7e59','#8e5435','#381c14']
-      ]},
-      {blink:2.26,eyes:[
-        ['401 193','409 187',[401,187,406,188],[402,197,408,191],'#633726','#996049','#8d5034','#3d2019'],
-        ['425 182','442 177',[426,173,436,175],[429,182,435,178],'#743821','#ad6946','#945039','#41211b']
-      ],jaw:[483,207,3.2,.032,'M416 223Q424 218 439 213L443 223L426 236L420 234Z']},
-      {blink:1.43,eyes:[
-        ['809 174','827 174',[818,173,824,172],[818,175,824,182],'#895136','#b26c44','#6a3319','#402217']
-      ]},
-      {blink:5.07,eyes:[
-        ['1027 190','1038 182',[1028,183,1032,181],[1029,192,1035,185],'#66351f','#995d40','#824226','#34180f'],
-        ['1055 175','1074 169',[1057,166,1065,166],[1060,174,1069,172],'#622d1b','#b46b46','#8c482b','#472518']
-      ],jaw:[1112,212,3.4,.089,'M1048 216Q1061 209 1073 205L1076 212L1056 227L1051 224Z']},
-      {blink:3.69,eyes:[
-        ['1350 169','1358 170',[1353,169,1355,169],[1352,172,1356,173],'#905137','#ba7859','#8e5336','#3f2217'],
-        ['1372 175','1389 180',[1375,174,1383,179],[1375,180,1381,179],'#7c4027','#b37351','#8d5031','#3e1e10']
-      ],jaw:[1426,206,2.25,.007,'M1349 215Q1359 212 1373 212L1376 219L1352 226L1349 222Z']},
-      {eyes:[],jaw:[1782,249,2.12,.056,'M1718 268Q1730 266 1741 261L1745 269L1726 281Z']}
-    ];
-    const person=people[seat];
-    if(!person)return '';
-    let face=person.eyes.length?`<g style="--interval:6s;--offset:-${person.blink}s;filter:blur(.59px)">
-      ${person.eyes.map(spindleLid).join('')}
-    </g>`:'';
-    if(person.jaw) {
-      // The lower lip pivots towards the upper teeth. The teeth stay put.
-      const [x,y,lift,lead,d]=person.jaw;
-      const lip=id('lip');
-      face+=`<g class="mill-phrase" style="transform-origin:${x}px ${y}px;--lift:${lift}deg;--short:${lift*.54}deg;--voice:-${lead}s">
-        <defs><mask id="${lip}" maskUnits="userSpaceOnUse" x="${x-90}" y="${y-14}" width="77" height="51">
-          <path fill="white" d="${d}" style="filter:blur(1.1px)"/>
-        </mask></defs>
-        ${millCut(plate,lip,x-90,y-14,77,51)}
-      </g>`;
-    }
-    return face;
-  }
-  // The first frolic, November 1830. The cover and Angus’s story share one
-  // painting. At rest only the original image and its labels are visible.
-  function millingFrolic(plate) {
-    const piece=d=>hectorPart(plate,d);
-    const soft=(d,blur)=>{
-      const edge=id('edge');
-      return `<defs><mask id="${edge}" maskUnits="userSpaceOnUse" x="0" y="275" width="1942" height="520">
-        <path d="${d}" fill="white" style="filter:blur(${blur}px)"/>
-      </mask></defs><use href="#${plate}" mask="url(#${edge})"/>`;
-    };
-    const heads=[
-      [145,171,2.9,.07,'M65 181Q56 161 85 137Q99 99 163 91Q195 88 204 115L198 119L218 145L214 155Q227 175 225 181L219 185L229 211Q231 228 207 231L178 258L131 227L96 197Q71 195 65 181Z'],
-      [466,200,-3.2,.22,'M391 185Q393 138 433 131Q464 112 494 126L529 141Q555 180 531 211L513 230L496 230L503 260L463 278L429 249L416 233Q392 211 404 195L400 167Z'],
-      [787,179,3.6,.13,'M714 199Q735 177 714 157Q725 98 766 98Q827 78 866 143L847 166L838 188L844 200L831 206L826 220L821 237L799 239L777 264L734 241L739 202Z'],
-      [1086,187,-3.1,.03,'M1005 153Q1023 112 1086 105Q1138 99 1161 172L1142 216L1122 216L1127 251L1086 271L1059 244Q1025 226 1026 209Q1005 197 1005 153Z'],
-      [1412,182,-2.5,.18,'M1345 156Q1342 121 1371 107Q1402 82 1463 119L1479 153Q1488 174 1467 185L1451 214L1446 223L1436 266L1401 274L1385 241Q1346 248 1347 228L1349 201L1343 193L1355 165Z'],
-      [1753,209,-3,.08,'M1674 221Q1664 181 1699 165Q1731 110 1792 134L1818 151Q1842 207 1804 223L1788 241L1783 281L1758 307L1721 277L1700 254L1691 226Z'],
-      [332,622,3.7,.15,'M244 589Q232 565 276 546Q310 497 375 529Q412 550 412 601L419 661L395 704L350 733L265 704Q231 681 260 642Z'],
-      [882,575,-3.6,.08,'M800 547Q827 470 915 479Q973 488 968 562Q994 612 955 650L900 663L814 646Q785 618 800 547Z'],
-      [1588,665,3.3,.21,'M1510 624Q1541 558 1613 571Q1699 597 1679 691Q1689 737 1630 752L1581 764L1519 740Q1485 715 1510 624Z']
-    ];
-    // Keep the painted contours of the nose, chin and hair. The movement
-    // fades down the neck so it meets the still collar without a visible cut.
-    const voice=([x,y,r,delay,d],i)=>{
-      const head=id('singer'), neck=id('collar');
-      return `<defs>
-        <linearGradient id="${neck}" x2="0" y2="1">
-          <stop offset=".75" stop-color="white"/>
-          <stop offset="1" stop-color="white" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="${head}" maskUnits="userSpaceOnUse" x="${x-134}" y="${y-134}" width="268" height="268">
-          <path d="${d}" stroke-width="${i<6?16:5}" stroke-linejoin="round" stroke="url(#${neck})"
-            fill="url(#${neck})" style="filter:blur(3.4px)"/>
+  // November 1830. The cover and Angus’s first frolic share one picture.
+  // Keep the flame inside its panes and the light on the logs and bare
+  // pine. The two reflections follow the candle through the same draught.
+  function millingFrolic() {
+    const wall=id('wall'), falloff=id('falloff'), glass=id('glass'), pine=id('pine');
+    const glow=id('glow'), shade=id('shade');
+    return `<g class="hold-motion">
+      <defs>
+        <clipPath id="${wall}">
+          <path d="M706 0H942Q939 12 916 27L913 35L915 94L912 105L915 111H980L984 105L981 94L983 34L978 25Q957 10 954 0H1194V87H1083Q1023 87 996 137L989 182H880L866 130L810 83H706Z"/>
+        </clipPath>
+        <mask id="${falloff}" maskUnits="userSpaceOnUse" x="650" y="-60" width="600" height="265">
+          <path d="M675 -55H1220V50H1100Q970 54 969 145H900Q886 57 804 56H675Z" fill="white" style="filter:blur(12px)"/>
         </mask>
+        <clipPath id="${glass}">
+          <path d="M918 46L928 44V93L918 94Z M935 44H961V93H935Z M969 44L978 46V93H969Z"/>
+        </clipPath>
+        <clipPath id="${pine}">
+          <path d="M478 501H645V519L565 523L478 521Z M1011 502H1185V520L1129 533L1084 534L1011 527Z"/>
+        </clipPath>
+        <radialGradient id="${glow}">
+          <stop stop-color="#fff6bc"/><stop offset=".48" stop-color="#ffbc50" stop-opacity=".78"/>
+          <stop offset="1" stop-color="#ff9625" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="${shade}">
+          <stop stop-color="#622100" stop-opacity=".75"/><stop offset="1" stop-color="#713009" stop-opacity="0"/>
+        </radialGradient>
       </defs>
-      <g class="mill-voice" style="--delay:-${delay}s;--bow:${r}deg;transform-origin:${x}px ${y}px">
-        <g transform="translate(${x} ${y}) scale(1.036) translate(${-x} ${-y})">
-          ${millCut(plate,head,x-134,y-134,268,268)}
-          ${i<6?millFeatures(plate,i):''}
+      <g clip-path="url(#${wall})" mask="url(#${falloff})">
+        <ellipse fill="url(#${shade})" cx="949" cy="62" rx="208" ry="114"/>
+        <g class="beam-light" opacity=".72">
+          <ellipse class="candle-light" fill="url(#${glow})" cx="949" cy="62" rx="195" ry="105"/>
         </g>
-      </g>`;
-    };
-    // Anchor each wrist in the same group as the fold it grips. Rolled
-    // sleeves turn towards the elbow as the forearm comes off the board.
-    const arms=[
-      [118,429,-13,'M126 415Q83 375 91 361L60 352Q28 360 20 400L23 420L54 422L111 449L143 454Z'],
-      [249,427,11,'M220 420L241 405L247 384Q244 340 275 338Q309 329 327 366L316 401L283 420L269 452L232 443Z'],
-      [447,430,-12,'M469 422Q422 379 427 349L406 334Q374 330 352 367L351 394L405 420L440 452L468 443Z'],
-      [554,432,10,'M534 432L552 402Q548 345 594 347Q629 359 625 395L596 421L574 445Z'],
-      [680,422,-8,'M696 417L683 373Q690 318 661 312L637 309Q593 333 630 383L668 424L684 455Z'],
-      [870,427,8,'M846 432Q869 390 848 363Q843 322 875 313L910 323Q943 349 925 370L892 440Z'],
-      [1051,435,-12,'M1082 431Q1042 390 1041 368L1018 348Q971 342 970 403L1002 418L1044 452Z'],
-      [1199,429,9,'M1177 439L1204 396Q1194 340 1237 337Q1274 338 1262 387L1228 426L1210 443Z'],
-      [1410,428,-12,'M1435 427L1388 381Q1384 354 1366 350Q1323 353 1323 401L1398 439L1419 455Z'],
-      [1519,430,13,'M1489 433L1511 408Q1515 367 1549 372Q1592 371 1587 409L1545 445Z'],
-      [1702,427,-13,'M1731 424L1686 390Q1662 322 1630 331Q1594 336 1604 384L1649 414L1719 450Z'],
-      [1840,433,12,'M1808 440L1853 396Q1856 350 1892 351Q1939 359 1932 404L1865 440L1824 451Z'],
-      [193,565,-6,'M170 551L164 578Q105 636 108 673L105 699Q149 664 197 689L193 651L185 624L210 574Z'],
-      [510,576,5,'M486 572L495 624L476 670L477 717Q526 675 553 736L566 672L544 639L527 590Z'],
-      [752,573,-7,'M735 554L713 601L690 632L675 672L673 720Q709 651 769 679L760 613L780 558Z'],
-      [1064,580,7,'M1036 578L1052 615L1042 693Q1117 675 1150 717L1133 648L1091 576Z'],
-      [1390,564,-5,'M1367 555L1373 590L1358 634L1334 667L1330 725L1342 748Q1374 689 1443 716L1407 645L1408 572Z'],
-      [1594,554,9,'M1565 562Q1560 531 1600 534L1622 542L1637 565L1665 591L1721 631Q1765 642 1766 699Q1720 656 1678 698L1676 623Q1650 585 1594 571Z']
-    ];
-    const arm=([x,y,bend,d])=>{
-      const near=y>500;
-      // Her right wrist is partly hidden by her cap in the painting.
-      // Use the lit skin from her other forearm where the lift reveals it.
-      if(near)return `<g class="mill-reach" style="transform-origin:${x}px ${y}px">
-        ${x>1500?`<g transform="translate(1641 597) rotate(-49) scale(1.24 2.1) translate(-1386 -607)">
-          ${piece('M1371 572L1404 574L1403 630L1366 625Z')}
-        </g>`:''}
-        ${piece(d)}
-      </g>`;
-      return `<g class="mill-arm" style="transform-origin:${x}px ${y}px;--bend:${bend}deg;--first:.94;--second:.91">${piece(d)}</g>`;
-    };
-    const gold=id('lantern'), wood=id('board'), shine=id('shine');
-    const light=`<defs><radialGradient id="${gold}">
-      <stop stop-color="#fff5b7" stop-opacity=".56"/><stop offset=".2" stop-color="#ffad33" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#ff8b23" stop-opacity="0"/>
-    </radialGradient></defs>
-    <g class="mill-light" fill="url(#${gold})">
-      <ellipse cx="948" cy="66" rx="225" ry="174"/>
-      <ellipse cx="948" cy="84" rx="72" ry="96"/>
-    </g>
-    <path class="mill-wick" d="M949 74Q943 69 949 55Q955 68 949 74" fill="#ffffe8" style="filter:blur(1.3px)"/>`;
-    // Piece together the narrow strip of wet wood revealed during a stroke
-    // from the exposed grain of this same pine board. Keep it fixed as
-    // the cloth rises. Its shadow is darkest at the point of contact.
-    const back='M75 450L171 417L248 424L363 403L488 421L542 424L625 426L663 408L750 418L811 405L896 410L937 401L1086 423L1159 402L1227 413L1306 404L1428 430L1500 408L1621 416L1694 407L1784 415L1860 450L1888 482L105 490Z';
-    const front='M45 542L167 518L263 523L418 520L502 542L614 526L702 531L791 516L1061 527L1162 548L1265 512L1364 537L1508 519L1585 534L1738 519L1887 540L1855 619L1650 637L1197 639L619 630L190 627L82 594Z';
-    const far='M105 452L93 423L109 403L166 424L204 417L224 411L239 407L262 390L281 408L271 430Q315 429 344 413Q379 392 417 423L419 412L455 403L473 422L502 425L530 428L549 413L580 411L579 433L622 431L657 416L664 424L654 410L681 399L697 414L741 424L775 417L806 409L851 415L858 396L894 408L898 416Q927 394 955 409L1004 428L1034 424L1020 405L1049 403L1082 425L1119 419Q1154 397 1187 410L1207 398L1230 407L1224 423L1289 408L1321 413L1372 427L1398 422L1413 410L1441 415L1482 412L1500 417L1520 402L1542 396L1549 427L1593 415L1661 419L1688 422L1691 417L1706 410L1732 416L1769 406L1814 416L1844 398L1867 414L1863 462L1842 485L1731 491L1631 497L1480 498L1396 492L1332 498L1235 489L1182 489L1095 495L974 490L948 487Q913 467 856 485L836 493L702 492L581 496L488 490L361 494L245 487L153 495L112 494Z';
-    const near='M94 533Q124 490 215 524L265 533L221 585L258 608L420 610L397 549Q436 511 487 542L552 535L611 522L674 533L709 529L770 535L797 529L783 593L979 604L975 540L998 536L1035 527L1153 546L1200 530Q1264 499 1312 526L1362 541L1418 532L1467 537L1510 517L1566 534L1662 530L1724 527L1810 519L1872 543L1842 608L1730 619L1704 613L1655 583L1626 546L1570 557L1510 581L1461 630L1411 593L1367 596L1296 625L1232 632L1130 630L1092 594L1044 599L1013 625L916 625L771 582L722 586L642 622L535 610L481 612L428 631L413 608L233 596L228 612L188 578L157 575L91 580Z';
-    const ends='M136 441Q61 444 52 502Q31 575 128 599L156 557L165 507Q117 514 163 486ZM1810 445Q1894 425 1900 507Q1910 591 1832 611L1795 555L1773 536Q1854 522 1772 489Z';
-    const wet=id('grain');
-    const surface=`<defs>
-      <pattern id="${wet}" width="636" height="50" y="496" patternUnits="userSpaceOnUse">
-        <use href="#${plate}" transform="scale(1.8 1.14) translate(-1150 -639)"/>
-        <use href="#${plate}" transform="translate(636 0) scale(-1.8 1.14) translate(-1150 -639)" clip-path="inset(639px 615px 148px 1150px)"/>
-        <use href="#${plate}" transform="translate(0 50) scale(1.8 -1.14) translate(-1150 -639)" clip-path="inset(639px 615px 148px 1150px)"/>
-        <use href="#${plate}" transform="translate(636 50) scale(-1.8 -1.14) translate(-1150 -639)" clip-path="inset(639px 615px 148px 1150px)"/>
-      </pattern>
-      <mask id="${wood}" maskUnits="userSpaceOnUse" x="0" y="416" width="1942" height="255"><path fill="white" stroke="white" stroke-width="4" style="filter:blur(5px)" d="M72 450H1868L1903 529L1880 590L1844 611L1741 626L1706 613L1634 635L1442 645L1260 636L1057 635L845 620L626 632L441 636L180 615L87 594L46 558L57 503Z"/></mask>
-      <linearGradient id="${shine}" x2="0" y2="1">
-        <stop stop-color="#280e06" stop-opacity=".85"/><stop offset=".33" stop-color="#813c12" stop-opacity=".12"/>
-        <stop offset=".63" stop-color="#350f04" stop-opacity=".59"/><stop offset="1" stop-color="#522405" stop-opacity=".12"/>
-      </linearGradient>
-    </defs>
-    <path d="${arms.slice(0,12).map(a=>a[3]).join(' ')}" fill="#23150d" stroke="#24170f" stroke-width="6" style="filter:blur(2.8px)"/>
-    <path d="M64 420L178 418L194 414L375 419L470 425L640 425L723 419L871 417L921 405L994 424L1128 421L1224 419L1311 413L1444 424L1594 416L1696 418L1895 421L1904 515L1646 480L74 486Z" fill="#200f08" style="filter:blur(4px)"/>
-    <g mask="url(#${wood})">
-      <path d="M0 448H1942V664H0Z" fill="url(#${wet})"/>
-      <path d="M0 448H1942V664H0Z" fill="url(#${shine})"/>
-    </g>
-    ${soft('M173 503L230 497L807 500L807 517L181 518ZM971 497L1760 501L1799 513L969 516Z',4)}
-    <g class="mill-air" fill="#200b04" style="filter:blur(6px)">
-      <path d="${back}${front}${ends}" transform="translate(0 3)"/>
-    </g>`;
-    const row=(path,pass,limbs)=>`<g class="mill-pass" style="--pass:${pass}px">
-
-      ${pass>0?`<g transform="translate(615 0)">${piece('M246 458L327 460L356 489L228 493Z')}</g>`:
-        `<g transform="translate(-331 0) scale(1.055 1)">${piece('M526 562Q571 534 611 524Q642 517 675 532L717 527L715 608L529 611Z')}</g>
-         <g transform="translate(-360 0)">${piece('M1124 546L1187 536Q1256 492 1304 526L1353 544L1340 613L1132 609Z')}</g>
-         <g transform="translate(375 0)">${piece('M1101 567L1240 547L1325 570L1299 610L1283 623L1136 613Z')}</g>`}
-      ${pass>0?limbs.map(arm).join('')+soft(path,2.4):soft(path,2.2)+limbs.map(arm).join('')}
-    </g>`;
-    return `<g class="frolic-work">
-      ${heads.slice(0,6).map(voice).join('')}${light}
-      ${surface}
-      <g class="mill-beat">
-        <g class="mill-turn">${piece(ends)}</g>
-        ${row(far,14,arms.slice(0,12))}
-        ${row(near,-14,arms.slice(12))}
       </g>
-      ${heads.slice(6).map((h,i)=>voice(h,i+6)).join('')}
+      <g clip-path="url(#${glass})">
+        <ellipse fill="url(#${shade})" cx="949" cy="64" rx="45" ry="42"/>
+        <ellipse class="candle-light" fill="url(#${glow})" cx="949" cy="64" rx="45" ry="39"/>
+        <g transform="translate(949 73)">
+          <path class="candle-wick" d="M-2 0Q-6 -4 0 -19Q6 -4 2 0Z" fill="#ffffdf" style="filter:blur(.7px)"/>
+        </g>
+      </g>
+      <g clip-path="url(#${pine})">
+        <g fill="url(#${shade})" opacity=".72">
+          <ellipse cx="550" cy="513" rx="66" ry="13"/>
+          <ellipse cx="1086" cy="517" rx="73" ry="17"/>
+        </g>
+        <g class="candle-light" fill="url(#${glow})">
+          <ellipse cx="550" cy="513" rx="50" ry="11"/>
+          <ellipse cx="1086" cy="517" rx="61" ry="15"/>
+        </g>
+      </g>
     </g>`;
   }
 
@@ -11423,8 +11180,8 @@ function contextTour() {
   return box;
 }
 const COUNTER_URL = '';
-const GAME_VERSION = 'milling-table-2026-12-22-rum-port-hood';
-const VERSION_LABEL = 'December 22, 2026 · On Rum and in Port Hood';
+const GAME_VERSION = 'milling-table-2026-12-22-milling-light';
+const VERSION_LABEL = 'December 22, 2026 · Light at the milling table';
 const KEY_COUNTED = 'milling-table-counted-wfw-2026-11-15'; // Preserve existing visit-count state.
 let PLAYS = null;
 function counterCall(hit, done) {
@@ -12640,7 +12397,7 @@ function openStoryPrint(source, trigger) {
   win.addEventListener('click',e=>{if(e.target===win){const r=win.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)win.close();}});
   // Fit the family, shore and winter scenes in the first phone view. Centre 12
   // between Kirsty and the whale so both are visible on a phone.
-  const startZoom=window.innerWidth<=600 && !scene.matches('.loch-broom,.spindle-scene,.kinloch,.port-hood') && !['7','8','9','10','11','13','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','40','50','51','52','53','54','58','207','221','520','sK2','56'].includes(scene.dataset.clachan) ? 150 : 100;
+  const startZoom=window.innerWidth<=600 && !scene.matches('.loch-broom,.spindle-scene,.kinloch,.port-hood') && !['7','8','9','10','11','13','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','40','50','51','52','53','54','58','207','221','520','sK2','56','215'].includes(scene.dataset.clachan) ? 150 : 100;
   win.showModal();resize(startZoom,{x:scene.dataset.clachan==='12' ? .44 : .5,y:.5});close.focus({preventScroll:true});
 }
 function prepareStoryPrint(wrap,where){
