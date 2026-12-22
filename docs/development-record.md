@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## By the fire with Kirsty · 22 December 2026
+
+[The spindle](character-art.html#kirsty-spindle) · [Evidence and questions](graphics-review.md#by-the-fire-with-kirsty--22-december-2026) · [#240](https://github.com/NSEducation/storygames/pull/240)
+
+Try both replies in 2, then follow 50 to 55. The hearth moves in the four existing paintings. Faces, hands, held objects and framing stay still. Look closer starts with the whole scene on a phone. The ending’s clip waits until the comparison is opened. Recheck the inherited names, missing meetings, wheel description and generations. Both ways to unlock the winter ending passed live checks.
+
 ## Winter words at Piktuk · 22 December 2026
 
 [Compare the shore](character-art.html#kirsty-winter-words) · [Evidence and questions](graphics-review.md#winter-words-at-piktuk--22-december-2026) · [#239](https://github.com/NSEducation/storygames/pull/239)

@@ -1,5 +1,6 @@
 """Catch old drawings left in the character gallery after a story is repainted."""
 import base64
+import re
 import shutil
 
 from PIL import Image, ImageChops
@@ -9,7 +10,36 @@ from milling_motion import ROOT, SITE, local
 from milling_winter import ENVIRONMENT, STILL
 
 
-KIRSTY_RECORDINGS = (30, 35, 33, 34, 40, 53, 50, 58, 51, 52, 54)
+SPINDLE_STILL = {
+    2: {
+        'both faces, hands and spindle': (.21, 0, 1, 1),
+        'Seanmhair’s sleeve': (.145, .66, .21, .99),
+        'shoes': (.01, .85, .12, .98),
+    },
+    5: {
+        'both faces and joined hands': (0, 0, .73, 1),
+        'Seanmhair’s sleeve': (.73, .47, .79, .98),
+        'shoes': (.86, .79, .99, .98),
+    },
+    6: {
+        'Seanmhair and raised finger': (0, 0, .4, 1),
+        'Kirsty': (.65, 0, 1, 1),
+        'shoes': (.5, .77, .61, .87),
+    },
+    55: {
+        'wheel, both spinners and spindle': (0, 0, .82, 1),
+        'pot': (.907, .26, .98, .47),
+        'shoes': (.85, .79, .99, .94),
+    },
+}
+SPINDLE_FIRE = {
+    2: {'fire': (0, .62, .13, .81), 'smoke': (.035, .11, .195, .57)},
+    5: {'fire': (.8, .47, .93, .75), 'smoke': (.75, 0, .9, .455)},
+    6: {'fire': (.415, .51, .52, .74), 'smoke': (.43, .05, .645, .46)},
+    55: {'fire': (.92, .475, .998, .62), 'sparks': (.86, .34, .906, .48)},
+}
+SPINDLE_RECORDINGS = (2, 5, 6, 55)
+KIRSTY_RECORDINGS = (*SPINDLE_RECORDINGS, 30, 35, 33, 34, 40, 53, 50, 58, 51, 52, 54)
 
 
 def check_recording(passage):
@@ -17,7 +47,14 @@ def check_recording(passage):
     def crop(image, region):
         return image.crop(tuple(int(x * size) for x, size in zip(region, image.size * 2)))
 
-    with Image.open(ROOT / f'docs/review-pictures/hector/{passage}-motion.webp') as clip:
+    folder = 'spindle' if passage in SPINDLE_RECORDINGS else 'hector'
+    # Resampling can shift a few levels at the edge of a snowy patch.
+    # The spindle paintings have no snow and should match exactly.
+    if folder == 'spindle':
+        protected, movement, tolerance = SPINDLE_STILL, SPINDLE_FIRE, 0
+    else:
+        protected, movement, tolerance = STILL, ENVIRONMENT, 7
+    with Image.open(ROOT / f'docs/review-pictures/{folder}/{passage}-motion.webp') as clip:
         assert clip.size == (1056, 440) and clip.n_frames == 160 and clip.info['loop'] == 0
         first = clip.convert('RGB')
         phone = first.resize((340, 142))
@@ -27,13 +64,12 @@ def check_recording(passage):
             image = clip.convert('RGB')
             assert clip.info['duration'] == 50
             delta = ImageChops.difference(image, first)
-            # Resampling can shift a few levels at the edge of a snowy patch.
-            for name, region in STILL[passage].items():
-                assert max(high for _, high in crop(delta, region).getextrema()) < 8, (passage, frame, name)
+            for name, region in protected[passage].items():
+                assert max(high for _, high in crop(delta, region).getextrema()) <= tolerance, (passage, frame, name)
             if frame < 40:
                 change = ImageChops.difference(image.resize(phone.size), phone)
                 opening = ImageChops.lighter(opening, change.convert('L'))
-        for name, region in ENVIRONMENT[passage].items():
+        for name, region in movement[passage].items():
             assert sum(crop(opening, region).histogram()[8:]) >= 5, (passage, name)
 
 
@@ -54,10 +90,24 @@ def check(browser, width, height):
         # The game can add an animal separately. Compare the main painting itself.
         pictures[passage] = {base64.b64decode(url.split(',', 1)[1]) for url in urls
                              if url.startswith('data:image/webp;base64,')}
+
+    def expand_ending(passage, section):
+        if passage == 55:
+            details = page.locator('#plates details')
+            summary = details.locator('summary')
+            assert summary.inner_text() == 'Compare an ending · Passage 55 (spoiler)'
+            assert not details.evaluate('d => d.open') and not section.count()
+            if phone:
+                summary.tap()
+            else:
+                summary.press('Enter')
+            section.wait_for()
+
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
         ('croft', 207, 'angus', 201),
         ('winter', 23, 'hector', 24),
+        *(('kirsty-spindle', n, 'spindle', None) for n in SPINDLE_RECORDINGS),
         ('kirsty-door', 23, 'hector', None),
         ('kirsty-road', 30, 'hector', None),
         ('kirsty-turn', 35, 'hector', None),
@@ -75,8 +125,10 @@ def check(browser, width, height):
     ]:
         page.locator('#who').select_option(key)
         page.wait_for_function('key => location.hash === "#" + key', arg=key)
-        section = page.locator('#plates section').first
-        section.locator('.sub').get_by_text('Passage ' + str(passage)).wait_for()
+        label = page.locator('.sub p', has_text=re.compile(f'Passage {passage}$'))
+        section = page.locator('#plates section').filter(has=label)
+        expand_ending(passage, section)
+        section.wait_for()
         directory = f'docs/review-pictures/{folder}/'
         base = directory + str(passage)
         assert (ROOT / (base + '.webp')).read_bytes() in pictures[passage], key
@@ -89,6 +141,8 @@ def check(browser, width, height):
         after = updated.get_attribute('alt').removeprefix('Updated illustration. ')
         assert before and after and before != after, key
         button = section.locator('.motion-switch')
+        if folder == 'spindle':
+            assert button.get_attribute('aria-label') == 'Play animation for ' + section.locator('h2').inner_text()
         if phone:
             button.tap()
         else:
@@ -96,6 +150,9 @@ def check(browser, width, height):
         link = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')
         assert link == SITE + base + '-motion.webp'
         assert updated.get_attribute('alt').removeprefix('Updated illustration. ').startswith(after + ' ')
+        if folder == 'spindle':
+            description = updated.get_attribute('alt').lower()
+            assert ('sparks' if passage == 55 else 'smoke') in description
         if passage in (33, 50, 58):
             animal = 'moose' if passage == 33 else 'gull'
             assert animal not in after.lower()
@@ -110,6 +167,7 @@ def check(browser, width, height):
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
+            expand_ending(passage, section)
             section.locator('.motion-switch[data-playing]').wait_for()
             page.emulate_media(reduced_motion='reduce')
             section.locator('.motion-switch:not([data-playing])').wait_for()
@@ -118,6 +176,7 @@ def check(browser, width, height):
             # A failed animation must leave a working full-size still.
             page.route(link, lambda route: route.fulfill(content_type='image/webp', body=b''))
             page.reload()
+            expand_ending(passage, section)
             button.click()
             button.wait_for(state='detached')
             restored = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')
