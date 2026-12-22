@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Muin at practice and in class · 22 December 2026
+
+[Early practice 501](opening-art.html#muin) · [Muin’s answer 532](character-art.html#modern) · [Sources and review](graphics-review.md#muin-at-the-boards-and-in-class--22-december-2026) · [#223](https://github.com/NSEducation/storygames/pull/223)
+
+Start at the boards, where morning light crosses the ice. Try the three sticks, the ice, the winger and Muin. All three starts lead to class. Choose **Say something** and notice the girl’s response and Muin’s hand on his chair. The story, enlarged views and galleries use the paintings. All seven labels, motion controls, saved choices and project cards passed phone and Chromebook browser checks. Mi’kmaw, Survivor-informed, youth and hockey review remains open. The alternate drawing at 533 still needs orange shirts. Next are the brook and Fisher’s Grant.
+
 ## Frank at the desk and Theresa’s Christmas parcel · 22 December 2026
 
 [Frank 905](character-art.html#farm) · [Theresa 223](character-art.html#classroom) · [Sources and review](graphics-review.md#a-name-in-the-book-and-a-parcel-for-mary-lou--22-december-2026) · [#222](https://github.com/NSEducation/storygames/pull/222)
