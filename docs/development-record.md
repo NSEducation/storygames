@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The names and the knots · 22 December 2026
+
+[On deck](character-art.html#angus-string) · [Evidence and questions](graphics-review.md#the-names-and-the-knots--22-december-2026) · [#251](https://github.com/NSEducation/storygames/pull/251)
+
+In 206 Effie repeats the family line and Angus counts days in knots. Look for the whale’s breath and white water past the rail. Compare both ship choices and the family’s arrival in 207. Next revisit the hidden township from the question at the shore.
+
 ## The dog on the shore · 22 December 2026
 
 [On the shingle](character-art.html#angus-shore) · [Evidence and questions](graphics-review.md#the-dog-on-the-shore--22-december-2026) · [#250](https://github.com/NSEducation/storygames/pull/250)

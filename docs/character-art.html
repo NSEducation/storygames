@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.47.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · The dog on the shore">
+<meta name="VERSION" content="1.48.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · The names and the knots">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -131,6 +131,17 @@ const effieShore={
     [205,'The dog on the shore','Kinloch, Isle of Rum · July 11, 1826',
      'Five people stand in a row beside a bundle. A gull flies above them. Four figures sit in a boat near two sailing ships.',
      'Effie holds the dog and looks up at Angus. He kneels and offers the dog his hand. Mother ties a bundle. Beyond them, neighbours load a rowboat and two ships wait in the bay.']
+  ]
+};
+const knottedString={
+  id:'angus-string', label:'Angus and Effie at sea', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'knotted-string',
+  note:'Angus ties a knot for each day at sea. How has Effie learned all the names?',
+  motion:{206:'A whale blows beside the ship. The mist drifts away and white crests rise on the waves.'},
+  moments:[
+    [206,'The names and the knots','At sea · July and August 1826',
+     'A boy and a girl stand on either side of a woman on deck. A small whale appears below the sail.',
+     'Over Angus’s shoulder we see a knotted string between his hands. Effie looks up at him as she recites the family names. Grandfather smiles. Mother looks along the deck. A whale’s back breaks the surface beyond the rail.']
   ]
 };
 const croft={
@@ -859,7 +870,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -979,7 +990,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
