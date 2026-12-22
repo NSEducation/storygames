@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 114 | 614–814 |
-| Hands-on time | 30–50 hours | 408 minutes | 36 h 48 min to 56 h 48 min |
+| Prompts or tasks | 500–700 | 117 | 617–817 |
+| Hands-on time | 30–50 hours | 420 minutes | 37 to 57 hours |
 | Active days | 29 | 3 new dates | 32 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 06 min to 58 h 30 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The two scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 15 min to 58 h 45 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The two scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. Background processing adds none.
 
 ## Work since the baseline
 
@@ -97,6 +97,8 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-22 | Codex | 1 | 4 estimated | Checked the five games for outdated comparisons, restored two Émile paintings in the galleries and listed drawings still awaiting paintings. | [#219](https://github.com/NSEducation/storygames/pull/219) |
 | 2026-12-22 | Codex | 1 | 4 estimated | Queued the 26 gallery drawings and repainted Angus on the road and Mary at the train in the story and gallery. | [#220](https://github.com/NSEducation/storygames/pull/220) |
 | 2026-12-22 | ChatGPT chat | 1 | 4 estimated | Checked Canadian teacher eligibility and explained shared usage across tools. | — |
+| 2026-12-22 | ChatGPT chat | 2 | 8 estimated | Checked whether artwork runs automatically and explained the four-hour interval. | — |
+| 2026-12-22 | Codex | 1 | 4 estimated | Shortened the artwork schedule and repainted Chickadee at the lake and Lizzie at the market in the book and gallery. | [#221](https://github.com/NSEducation/storygames/pull/221) |
 
 ## Starting point
 
