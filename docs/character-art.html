@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.41.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · The last hill and the light below deck">
+<meta name="VERSION" content="1.42.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · Three choices aboard the Hector">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -442,7 +442,8 @@ const atSea=[
   {
     id:'kirsty-dance', label:'Kirsty on deck',
     note:'If Kirsty shares her oatcakes with the piper, he plays that evening.',
-    motion:{9:'Donald follows the dancer’s step. The piper moves his fingers and three birds cross the evening sky.'},
+    motionVersion:'20261222-choices',
+    motion:{9:'Three birds cross the evening sky. Beyond the rail, sunlight glitters on the waves.'},
     moments:[
       [9,'A dance at sea','Aboard the Hector, 1773',
        'A piper stands beneath a sail. Children and adults stand in a row along the rail at sunset.',
@@ -452,7 +453,8 @@ const atSea=[
   {
     id:'kirsty-oatcakes', label:'Kirsty and Donald',
     note:'If Kirsty keeps her oatcakes, she and Donald unwrap them two weeks later.',
-    motion:{10:'Donald lifts his finger and pokes the oatcake again. The lantern swings and a drop falls from the beam.'},
+    motionVersion:'20261222-choices',
+    motion:{10:'A drop of water falls from the beam beside the flickering lantern.'},
     moments:[
       [10,'“It has a beard”','Aboard the Hector, 1773',
        'Donald stands next to Kirsty and reaches across the table towards three pale oatcakes.',
@@ -462,7 +464,8 @@ const atSea=[
   {
     id:'kirsty-lesson', label:'Kirsty teaches at sea',
     note:'If Kirsty takes out her grandmother’s spindle, Annie is the first to come over.',
-    motion:{11:'The spindle turns and swings below Kirsty’s hand as the ship rolls.'},
+    motionVersion:'20261222-choices',
+    motion:{11:'The candle flickers inside the lantern. Its light shifts along the beam overhead.'},
     moments:[
       [11,'A spinning lesson','Aboard the Hector, 1773',
        'Two girls sit on either side of Kirsty as she spins. A woman stands behind them.',
@@ -930,7 +933,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],row.spoiler||row===hector||row===hold?title:null);
+        addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],row.spoiler||row.motionVersion?title:null);
       }
       return section;
     };

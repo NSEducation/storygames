@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## What Kirsty shares · 22 December 2026
+
+[Dance](character-art.html#kirsty-dance) · [Oatcakes](character-art.html#kirsty-oatcakes) · [Spinning](character-art.html#kirsty-lesson) · [Evidence and questions](graphics-review.md#what-kirsty-shares--22-december-2026) · [#244](https://github.com/NSEducation/storygames/pull/244)
+
+The birds, sea, lantern light and drip move. People, pipes, shoes, cloth and spindle remain in a single pose. This finishes the twelve Kirsty passages flagged for character motion. Check the remaining historical and story questions in the inventory. The previous deck and bunk passed public checks. Next come Angus and Mary’s chapter paintings.
+
 ## At the rail and below deck · 22 December 2026
 
 [The last hill](character-art.html#kirsty-hector) · [The family bunk](character-art.html#kirsty-hold) · [Evidence and questions](graphics-review.md#at-the-rail-and-below-deck--22-december-2026) · [#243](https://github.com/NSEducation/storygames/pull/243)
