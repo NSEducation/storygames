@@ -125,7 +125,7 @@ def check(browser, width, height):
             page.goto(GALLERY + '#' + key)
         page.wait_for_function('k => document.querySelector("#who").value === k', arg=key)
         assert page.url == GALLERY + '#' + key
-        assert find('#who option').count() == 56
+        assert find('#who option').count() == 58
         assert find('#start').evaluate('a => a.href') == GAME + '#character=' + who
         assert cover.locator('.cover-link').evaluate('a => a.href') == GAME
         talk = find('#plates section').filter(has_text='3D interview')
