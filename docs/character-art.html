@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.27.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · Sam and Mercy’s ticket and Isaac’s letter">
+<meta name="VERSION" content="1.28.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · Ruth’s first catch and the Ward family box">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -250,7 +250,14 @@ const river={
      'Nukumi Wisqoq rolls up a wide sheet of birchbark beside the exposed wikuom frame. Muin listens, keeping the far end of the roll steady.']
   ]
 };
-const boxCover='Dusk over the Bedford Basin, with a small white church on the shore, three figures from three generations, and an old pine box';
+const boxCover={
+  folder:'first-catch', place:'One family across three centuries',
+  motion:'A gull crosses the sky. Light glints on the water and on a smooth stone. Open the title page to find it.',
+  desc:[
+    'Hannah, Isaac and Ruth stand in a row above Bedford Basin. A pine box sits on the ground beside Ruth.',
+    'A family portrait across time at dusk on the Bedford Basin. Hannah, young Isaac and Ruth share the shore with the pine box. Seaview church stands beside the houses.'
+  ]
+};
 const meetinghouse={
   id:'meetinghouse', label:'Sam, Mercy and Hannah', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'sam', folder:'ticket-order', cover:boxCover,
@@ -275,7 +282,19 @@ const office={
      'At his Halifax door in 1917, Isaac gives a wry laugh as he reads the letter ordering him to report for military service.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,ward,meetinghouse,office,{"id":"hall","label":"Ruth","game":"What the Box Remembers","slug":"what-the-box-remembers","key":"ruth","place":"Seaview church, Africville · August 1964","quest":509,"passage":"519","desc":"A shining mackerel coming up out of the water as Grandpa cheers","speaker":"Ruth","cover":["Dusk over the Bedford Basin, with a small white church on the shore, three figures from three generations, and an old pine box","Dusk over the Bedford Basin, with a small white church on the shore, three figures from three generations, and an old pine box"]},{"id":"hall1914","label":"Vimy Ridge · the young farmer","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"vimy","place":"Middleton · March 1916","quest":3,"passage":"57","desc":"A small Valley railway station with a steam train, where a family greets a soldier stepping down onto the platform","speaker":"the young farmer","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"office1915","label":"The Somme · the miner","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"somme","place":"Amherst recruiting office · November 1914","quest":205,"passage":"203","desc":"Old coal miners arguing in front of a wooden pithead tower, with a woman selling pies from a basket","speaker":"the miner","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"ward1917","label":"The Nursing Sister","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"nurse","place":"Surgical ward · fall 1916","quest":313,"passage":"321","desc":"A casualty clearing station of big tents in the mud and rain, with stretcher-bearers on the duckboards and a nursing sister","speaker":"the nursing sister","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"kitchen","label":"The Home Front · the mill worker","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"home","place":"Front room · spring 1916","quest":407,"passage":"419","desc":"A telegraph boy on a bicycle on a street of houses, and a woman watching from her gate","speaker":"the mill worker","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]}];
+const hall={
+  id:'hall', label:'Ruth', game:'What the Box Remembers',
+  slug:'what-the-box-remembers', key:'ruth', folder:'first-catch', cover:boxCover,
+  quest:509, speaker:'Ruth', place:'Seaview church, Africville · August 1964',
+  note:'Grandpa cheers as Ruth pulls in her first mackerel of the morning. Why does he go quiet after she catches three more?',
+  motion:{519:'A heron flies above the Bedford Basin. Light catches the water and ripples spread below the fish.'},
+  moments:[
+    [519,'Ruth’s first catch','Africville, Bedford Basin · July 1964',
+     'Ruth and Grandpa Isaac sit on rocks below a large heron in flight. A small silver fish hangs from Ruth’s line.',
+     'On the rocks at Africville, Ruth lifts a shining mackerel on her hand line. Grandpa Isaac cheers.']
+  ]
+};
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,ward,meetinghouse,office,hall,{"id":"hall1914","label":"Vimy Ridge · the young farmer","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"vimy","place":"Middleton · March 1916","quest":3,"passage":"57","desc":"A small Valley railway station with a steam train, where a family greets a soldier stepping down onto the platform","speaker":"the young farmer","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"office1915","label":"The Somme · the miner","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"somme","place":"Amherst recruiting office · November 1914","quest":205,"passage":"203","desc":"Old coal miners arguing in front of a wooden pithead tower, with a woman selling pies from a basket","speaker":"the miner","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"ward1917","label":"The Nursing Sister","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"nurse","place":"Surgical ward · fall 1916","quest":313,"passage":"321","desc":"A casualty clearing station of big tents in the mud and rain, with stretcher-bearers on the duckboards and a nursing sister","speaker":"the nursing sister","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"kitchen","label":"The Home Front · the mill worker","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"home","place":"Front room · spring 1916","quest":407,"passage":"419","desc":"A telegraph boy on a bicycle on a street of houses, and a woman watching from her gate","speaker":"the mill worker","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]}];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
