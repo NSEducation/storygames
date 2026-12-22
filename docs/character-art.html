@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.38.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · Winter words at Piktuk">
+<meta name="VERSION" content="1.39.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · By the fire with Kirsty">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -370,6 +370,12 @@ art.splice(art.findIndex(r=>r.id==='fishing')+1,0,wards);
 const spindle={
   id:'kirsty-spindle', label:'Kirsty and the spindle', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'spindle',
+  motion:{
+    2:'On the left, flames flicker and smoke drifts up from the peat fire.',
+    5:'Smoke rises above the flickering fire behind Seanmhair.',
+    6:'Between the two faces, smoke curls up from the flames.',
+    55:'Sparks rise beside the pot as flames flicker beneath it.'
+  },
   moments:[
     [2,'Seanmhair’s gift','Loch Broom, 1773',
      'Kirsty stands beside her seated grandmother. Each holds one end of a spindle wound with pale yarn.',
@@ -915,7 +921,7 @@ function render(){
     const compare=([id,title,context,before,after])=>{
       const where=typeof id==='number'?context+' · Passage '+id:context;
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
-      if(row.motion?.[id])addMotion(section.querySelector('figure:last-child'),picture(id+'-motion'),row.motion[id]);
+      if(row.motion?.[id])addMotion(section.querySelector('figure:last-child'),picture(id+'-motion'),row.motion[id],row===spindle?title:null);
       return section;
     };
     pictures.replaceChildren(...row.moments.map(compare));
@@ -932,7 +938,13 @@ function render(){
     if(row.spoiler){
       const details=document.createElement('details'),summary=document.createElement('summary');
       summary.textContent=row.summary;
-      details.append(summary,compare(row.spoiler));
+      details.append(summary);
+      if(row===spindle){
+        // Wait until the reader asks for the ending before loading its recording.
+        details.addEventListener('toggle',()=>{
+          if(details.open&&!details.querySelector('section'))details.append(compare(row.spoiler));
+        });
+      }else details.append(compare(row.spoiler));
       pictures.append(details);
     }
     return;
