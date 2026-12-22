@@ -135,7 +135,7 @@ def exercise(br, touch, blocked):
         hit(".pq-launch")
         hit(".pq-clues button:first-child")
         hit(".fq-act")
-        hit(".pq-body > .secondary")
+        hit(".fq-return")
         cl, unused, result = p.evaluate(
             "()=>{const q=storyActivity('509');return [q.clues[0][1],q.clues[1][1],FIELD_TASKS[q.setting].targets[0].result]}"
         )

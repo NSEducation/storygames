@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two views of the Basin · 22 December 2026
+
+[Cover](../what-the-box-remembers/) · [Ruth fishing](character-art.html#hall) · [Sources and questions](graphics-review.md#a-stone-and-a-mackerel--22-december-2026) · [#229](https://github.com/NSEducation/storygames/pull/229)
+
+Find the smooth stone near Ruth on the family cover. Choose Ruth and reel in slowly. Select the heron and compare both hand lines. The cover brings three dates together. The fishing picture catches the moment when Grandpa cheers. These complete the four older gallery drawings in What the Box Remembers. Community review and the rest of the story, adventure and quest review remain open.
+
 ## Two papers a century apart · 22 December 2026
 
 [Sam and Mercy](character-art.html#meetinghouse) · [Isaac](character-art.html#office) · [Sources and questions](graphics-review.md#the-ticket-and-the-order--22-december-2026) · [#228](https://github.com/NSEducation/storygames/pull/228)
