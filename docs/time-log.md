@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 102 | 602–802 |
-| Hands-on time | 30–50 hours | 372 minutes | 36 h 12 min to 56 h 12 min |
+| Prompts or tasks | 500–700 | 103 | 603–803 |
+| Hands-on time | 30–50 hours | 376 minutes | 36 h 16 min to 56 h 16 min |
 | Active days | 29 | 2 new dates | 31 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 39 min to 57 h 45 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-five December 21 prompts add one active day and 100 estimated minutes. The five scheduled artwork runs on December 21 add no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **34 h 42 min to 57 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-six December 21 prompts add one active day and 104 estimated minutes. The five scheduled artwork runs on December 21 add no hands-on minutes.
 
 ## Work since the baseline
 
@@ -86,6 +86,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Updated the artwork standards, review instructions and scheduled work across all five games. | [#209](https://github.com/NSEducation/storygames/pull/209) |
 | 2026-12-21 | Codex (scheduled) | 1 | 0 | Repainted four scenes of Kirsty’s crossing, including both choices below deck, and recorded the whale, lantern and gale. | [#210](https://github.com/NSEducation/storygames/pull/210) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Painted Hugh’s offer, Piktuk and the hidden piper ending, checked the canoe and recorded the three scenes. | [#211](https://github.com/NSEducation/storygames/pull/211) |
+| 2026-12-21 | ChatGPT chat | 1 | 4 estimated | Estimated the emissions from generating story paintings in equivalent kilometres of driving. | — |
 
 ## Starting point
 
