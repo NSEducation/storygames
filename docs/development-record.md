@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two places to call home · 22 December 2026
+
+[River farm](character-art.html#kirsty-riverfarm) · [Gaelic by the birch](character-art.html#kirsty-gaelic) · [Evidence and open questions](graphics-review.md#two-places-to-call-home--22-december-2026) · [#238](https://github.com/NSEducation/storygames/pull/238)
+
+From the spring decision in 32, go upriver to 51 or to Truro in 52. Follow Kirsty’s eyes in the first picture, then find the beaver beside the bank. In the other ending listen to the birds and follow the crow past the chimney. The paintings and gallery keep the people still. Test all 31 notes, the animal card and the ending in My Journey. Review the land, the family’s farm name, the number in the Stumps note and which families came back. The previous harbour paths in 50 and 58 passed their live checks.
+
 ## At the door and on the shore · 22 December 2026
 
 [Spinning on the step](character-art.html#kirsty-doorstep) · [A welcome in Piktuk](character-art.html#kirsty-welcome) · [Sources and questions](graphics-review.md#at-the-door-and-on-the-shore--22-december-2026) · [#237](https://github.com/NSEducation/storygames/pull/237)

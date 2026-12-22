@@ -186,7 +186,7 @@ def check(browser, width, height):
         page.evaluate('Promise.all(Array.from(document.images, i => i.decode()))')
 
     compare(419, GALLERY + '#kitchen', '#plates section:nth-of-type(2)')
-    assert find('#who option').count() == 60
+    assert find('#who option').count() == 62
     assert find('#start').evaluate('a => a.href') == story
     talk, scene, cover = find('#plates section').all()
     assert scene.locator('.sub p').inner_text() == 'Truro · spring 1917 · Passage 419'
