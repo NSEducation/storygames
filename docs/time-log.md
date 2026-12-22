@@ -86,7 +86,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-21 | Codex | 1 | 4 estimated | Updated the artwork standards, review instructions and scheduled work across all five games. | [#209](https://github.com/NSEducation/storygames/pull/209) |
 | 2026-12-21 | Codex (scheduled) | 1 | 0 | Repainted four scenes of Kirsty’s crossing, including both choices below deck, and recorded the whale, lantern and gale. | [#210](https://github.com/NSEducation/storygames/pull/210) |
 | 2026-12-21 | Codex | 1 | 4 estimated | Painted Hugh’s offer, Piktuk and the hidden piper ending, checked the canoe and recorded the three scenes. | [#211](https://github.com/NSEducation/storygames/pull/211) |
-| 2026-12-21 | ChatGPT chat | 1 | 4 estimated | Estimated the emissions from generating story paintings in equivalent kilometres of driving. | — |
+| 2026-12-21 | ChatGPT chat | 1 | 4 estimated | Estimated the emissions from generating story paintings in equivalent kilometres of driving. | [#212](https://github.com/NSEducation/storygames/pull/212) |
 
 ## Starting point
 
