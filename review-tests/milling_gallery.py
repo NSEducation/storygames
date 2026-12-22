@@ -288,9 +288,9 @@ def check(browser, width, height):
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 207, 215, 221, 520):
-        if passage == 'sK1':
-            page.evaluate("renderSecret('sK1')")
+    for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 'sA1', 207, 215, 221, 520):
+        if passage in ('sK1', 'sA1'):
+            page.evaluate('key => renderSecret(key)', passage)
         else:
             page.evaluate('id => render(String(id))', passage)
         urls = page.locator('#sheet svg.art image').evaluate_all(
@@ -300,7 +300,7 @@ def check(browser, width, height):
                              if url.startswith('data:image/webp;base64,')}
 
     def expand_spoiler(passage, section):
-        if passage in (55, 'sK1'):
+        if passage in (55, 'sK1', 'sA1'):
             details = page.locator('#plates details')
             summary = details.locator('summary')
             assert summary.inner_text() == ('Compare an ending · Passage 55 (spoiler)' if passage == 55
@@ -314,6 +314,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-township', 'sA1', 'empty-township', None),
         ('angus-string', 206, 'knotted-string', None),
         ('angus-shore', 205, 'effie-shore', None),
         ('angus-tale', 204, 'unfinished-tale', None),
@@ -346,7 +347,8 @@ def check(browser, width, height):
     ]:
         page.locator('#who').select_option(key)
         page.wait_for_function('key => location.hash === "#" + key', arg=key)
-        context = 'Secret location · Passage 4' if passage == 'sK1' else f'Passage {passage}'
+        context = {'sA1': 'Secret location · Passage 205', 'sK1': 'Secret location · Passage 4'}.get(
+            passage, f'Passage {passage}')
         label = page.locator('.sub p', has_text=re.compile(context + '$'))
         section = page.locator('#plates section').filter(has=label)
         expand_spoiler(passage, section)
@@ -364,6 +366,15 @@ def check(browser, width, height):
         after = updated.get_attribute('alt').removeprefix('Updated illustration. ')
         assert before and after and before != after, key
         button = section.locator('.motion-switch')
+        if passage == 'sA1':
+            assert section.locator('h2').inner_text() == 'The empty township'
+            assert page.locator('#start').evaluate('a => a.href') == SITE + 'milling-table/#character=angus'
+            assert 'Three sheep' in before and 'pot' not in before
+            assert all(word in after for word in ('sheep', 'cooking pot', 'open door', 'crops'))
+            assert not button.count()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            print(width, key, passage, 'secret still and full-size links passed', flush=True)
+            continue
         if (folder in ('spindle', 'clachan') or passage in (*ANGUS_RECORDINGS, 215)
                 or passage in VOYAGE_RECORDINGS):
             assert button.get_attribute('aria-label') == 'Play animation for ' + section.locator('h2').inner_text()
