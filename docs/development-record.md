@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Light at the milling table · 22 December 2026
+
+[Compare the cover](character-art.html#milling-board) · [Evidence and questions](graphics-review.md#light-at-the-milling-table--22-december-2026) · [#246](https://github.com/NSEducation/storygames/pull/246)
+
+The people and wool hold a single pose while candlelight moves across the log wall and wet pine. Check the board’s finish and the milling technique with Gaelic cloth workers. The two earlier openings passed public checks. The next painting takes Angus inside Grandfather’s house in 202.
+
 ## On Rum and in Port Hood · 22 December 2026
 
 [Angus](opening-art.html#angus) · [Mary](opening-art.html#mary) · [Evidence and questions](graphics-review.md#on-rum-and-in-port-hood--22-december-2026) · [#245](https://github.com/NSEducation/storygames/pull/245)
