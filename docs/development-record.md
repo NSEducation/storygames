@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A family in Truro · 22 December 2026
+
+[The Home Front](../world-war-one/#character=home) · [Family](opening-art.html#home) · [At the window](character-art.html#kitchen) · [Sources and questions](graphics-review.md#at-home-and-at-the-window--22-december-2026) · [#231](https://github.com/NSEducation/storygames/pull/231)
+
+Tom holds his cap as his wife counts what they will need. Look for the folded tea towel and listen to her comment about the yard. Later, stay home instead of reading the lists. Watch from beside her as a telegraph boy checks the gate. Try the lamp and steam in 401 and the sparrow and chimney in 419 with motion on and off.
+
 ## Springhill hears the news · 22 December 2026
 
 [The Somme](../world-war-one/#character=somme) · [Street](opening-art.html#somme) · [Gate](character-art.html#office1915) · [Sources and questions](graphics-review.md#the-telegram-and-the-pithead--22-december-2026) · [#230](https://github.com/NSEducation/storygames/pull/230)

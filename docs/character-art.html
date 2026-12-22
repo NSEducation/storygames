@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.29.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · The argument at the Springhill pithead">
+<meta name="VERSION" content="1.30.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · Waiting at the window in Truro">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -59,6 +59,7 @@ footer{padding-top:1.3rem;border-top:1px solid #c3cdbd;margin-top:1.4rem}
 }
 .story-pictures figcaption{position:static;display:inline-block;margin-top:.35rem}
 .story-pictures .motion-switch{float:right;min-height:44px;margin-top:.35rem;font-size:.94rem;font-weight:bold}
+.story-pictures>section>.note{margin-bottom:.65rem}
 .story-pictures>.note+section{margin-top:.6rem}
 details{margin-top:1.2rem;border-top:1px solid #bdc9bb;padding-top:.55rem}
 summary{cursor:pointer;width:fit-content;min-height:44px;padding:.7rem 0;color:#16554e;font-weight:bold}
@@ -308,7 +309,21 @@ const office1915={
      'At the Springhill mine gate, Mrs. Doucette speaks beside her basket of pies. Mr. Jenkins listens and Mr. MacPherson turns an open palm towards you.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,ward,meetinghouse,office,hall,{"id":"hall1914","label":"Vimy Ridge · the young farmer","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"vimy","place":"Middleton · March 1916","quest":3,"passage":"57","desc":"A small Valley railway station with a steam train, where a family greets a soldier stepping down onto the platform","speaker":"the young farmer","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},office1915,{"id":"ward1917","label":"The Nursing Sister","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"nurse","place":"Surgical ward · fall 1916","quest":313,"passage":"321","desc":"A casualty clearing station of big tents in the mud and rain, with stretcher-bearers on the duckboards and a nursing sister","speaker":"the nursing sister","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},{"id":"kitchen","label":"The Home Front · the mill worker","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"home","place":"Front room · spring 1916","quest":407,"passage":"419","desc":"A telegraph boy on a bicycle on a street of houses, and a woman watching from her gate","speaker":"the mill worker","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]}];
+const kitchen={
+  id:'kitchen', label:'The Home Front · the mill worker', game:'World War I · Nova Scotians at War',
+  slug:'world-war-one', key:'home', folder:'truro',
+  quest:407, speaker:'the mill worker', place:'Front room · spring 1916', interviewFirst:true,
+  cover:['Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead',
+         'One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead'],
+  note:'The telegraph boy slows at her gate, checks the number and rides on. What does the mill worker know from watching him? Why does she put the kettle on?',
+  motion:{419:'A sparrow beats its wings above the street. Smoke curls from a chimney.'},
+  moments:[
+    [419,'Waiting at the window','Truro · spring 1917',
+     'A woman in a wide hat stands outside by a picket fence. A boy on a bicycle passes a row of houses.',
+     'At a window in Truro, the mill worker presses her palm to the glass. A telegraph boy on a bicycle looks down towards her gate. Two children walk along the street, one carrying books.']
+  ]
+};
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,ward,meetinghouse,office,hall,{"id":"hall1914","label":"Vimy Ridge · the young farmer","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"vimy","place":"Middleton · March 1916","quest":3,"passage":"57","desc":"A small Valley railway station with a steam train, where a family greets a soldier stepping down onto the platform","speaker":"the young farmer","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},office1915,{"id":"ward1917","label":"The Nursing Sister","game":"World War I · Nova Scotians at War","slug":"world-war-one","key":"nurse","place":"Surgical ward · fall 1916","quest":313,"passage":"321","desc":"A casualty clearing station of big tents in the mud and rain, with stretcher-bearers on the duckboards and a nursing sister","speaker":"the nursing sister","cover":["Soldiers standing on duckboards in a chalk trench with sandbags, while a lark sings overhead","One soldier points across the duckboards as another approaches. A third stands near the trench wall. A lark flies overhead"]},kitchen];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
@@ -766,9 +781,11 @@ function render(){
       const note=document.createElement('p');
       note.className='note';
       note.textContent=row.note;
-      pictures.prepend(note);
+      if(row.interviewFirst)pictures.querySelector('.sub').after(note);
+      else pictures.prepend(note);
     }
-    if(row.quest)pictures.append(interview(row));
+    if(row.interviewFirst)pictures.prepend(interview(row));
+    else if(row.quest)pictures.append(interview(row));
     if(row.cover)pictures.append(cover(row));
     if(row.spoiler){
       const details=document.createElement('details'),summary=document.createElement('summary');
