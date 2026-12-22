@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The curve of the shore · 22 December 2026
+
+[Angus on the hill](character-art.html#angus-hill) · [Evidence and questions](graphics-review.md#the-curve-of-the-shore--22-december-2026) · [#248](https://github.com/NSEducation/storygames/pull/248)
+
+Sit behind Angus in 203 and follow the shore towards a sail. Try the oats, roofs and cattle. The small lens on the rock explains when deer lived on Rùm. The gull, mist and water move. Next follow the other choice to the neighbours’ house in 204 and compare all three memories in 205.
+
 ## The names Angus carries · 22 December 2026
 
 [The visit](character-art.html#angus-names) · [Evidence and questions](graphics-review.md#the-names-angus-carries--22-december-2026) · [#247](https://github.com/NSEducation/storygames/pull/247)

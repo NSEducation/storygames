@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.44.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · The names Angus carries">
+<meta name="VERSION" content="1.45.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · The curve of the shore">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -98,6 +98,17 @@ const familyNames={
     [202,'The names Angus carries','Kinloch, Isle of Rum · June 1826',
      'Angus stands beside Grandfather, who raises one hand. A fishing net lies across his knees.',
      'Angus leans forward by the peat fire, his lips parted. Grandfather looks back at him. A wooden netting needle rests on the fishing net across Grandfather’s knees.']
+  ]
+};
+const kinlochHill={
+  id:'angus-hill', label:'Angus above Kinloch', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'kinloch-hill',
+  note:'Will that ship bring sheep to Rum or take Angus’s family away? The earlier drawing shows a deer, but red deer had disappeared from the island by 1826.',
+  motion:{203:'A gull crosses the sky. Mist moves over the hillside and sunlight glints on the water. A magnifying glass marks a clue on the rock at the lower left.'},
+  moments:[
+    [203,'The curve of the shore','Above Kinloch, Isle of Rum · June 1826',
+     'Angus stands between three sheep and a deer. A ship sails past steep mountains.',
+     'Angus sits on a rock with his back to us. Past his blue bonnet, the shore curves around thatched houses and green fields. A lone ship approaches the bay.']
   ]
 };
 const croft={
@@ -826,7 +837,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -946,7 +957,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],row.spoiler||row.motionVersion||row===familyNames?title:null);
+        addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],row.spoiler||row.motionVersion||row===familyNames||row===kinlochHill?title:null);
       }
       return section;
     };
