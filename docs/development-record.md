@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two papers a century apart · 22 December 2026
+
+[Sam and Mercy](character-art.html#meetinghouse) · [Isaac](character-art.html#office) · [Sources and questions](graphics-review.md#the-ticket-and-the-order--22-december-2026) · [#228](https://github.com/NSEducation/storygames/pull/228)
+
+In What the Box Remembers, follow Sam through 34 to the ticket in 35. Decide what to do with the box. Take Isaac through 205 to the letter in 227 and compare the office in 1915. Both paintings and their gallery views keep people still. Look for the flurry by the log house and the gull beyond Isaac. The motion switch is available again. Check the ticket’s date and the local timing of the order with historians and community readers. The other 143 passage pictures are unchanged.
+
 ## From the basin to the river · 22 December 2026
 
 [Title](../day-the-soldiers-came/) · [Muin](character-art.html#river) · [Sources and review](graphics-review.md#the-basin-and-the-birchbark--22-december-2026) · [#227](https://github.com/NSEducation/storygames/pull/227)
