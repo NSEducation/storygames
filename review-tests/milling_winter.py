@@ -3,6 +3,7 @@
 Run python3 review-tests/milling_winter.py from the repository root.
 milling_shore.py covers the other routes out of the storehouse.
 """
+import argparse
 import shutil
 
 from playwright.sync_api import sync_playwright
@@ -11,22 +12,57 @@ from milling_choices import changes, frame
 from milling_motion import SITE, local
 
 
-# Keys in MTX for all 19 notes, including the seven previously in Look closer only.
+# Keys in MTX for the original notes, including those once available in Look closer only.
 FAMILY = {'shelter', 'gown73', 'brogue', 'kertch', 'snood'}
-NOTES = {21: FAMILY, 22: {'snood', 'snowshoes', 'moose'}, 23: FAMILY | {'snowshoes'}, 24: FAMILY}
+NOTES = {
+    21: FAMILY, 22: {'snood', 'snowshoes', 'moose'}, 23: FAMILY | {'snowshoes'}, 24: FAMILY,
+    25: {'shelter', 'snood', 'spindle'}, 26: {'snowshoes', 'snood'}, 27: FAMILY,
+    28: {'moose', 'coat73', 'brogue', 'bonnet'}, 'sK2': set(),
+}
 ANIMALS = {
     21: ('chickadee', 'Chickadee', 'Jiji’kes'),
     22: ('hare', 'Snowshoe hare', 'Apli’kmuj', 'geàrr', 'GYAHR'),
+    26: ('fox', 'Red fox', 'madadh-ruadh', 'MAT-ugh ROO-ugh'),
 }
 
 # Points on the painting itself (1942 × 809). A misplaced outline can
 # still open the right note when tested only at the outline's centre.
-TRACKS = [
-    ('Snowshoes', 1198, 693), ('Snowshoes', 1400, 581), ('Snood', 737, 379),
-    ('Moose', 1664, 228), ('Kirsty', 842, 224), ('A deep trail', 508, 750),
-    ('Spruce', 142, 200), ('Birch', 1142, 183), ('Birch', 1244, 174),
-    ('hare', 272, 612),
-]
+POINTS = {
+    22: [
+        ('Snowshoes', 1198, 693), ('Snowshoes', 1400, 581), ('Snood', 737, 379),
+        ('Moose', 1664, 228), ('Kirsty', 842, 224), ('A deep trail', 508, 750),
+        ('Spruce', 142, 200), ('Birch', 1142, 183), ('Birch', 1244, 174),
+        ('hare', 272, 612),
+    ],
+    25: [
+        ('Shelter', 295, 103), ('Snood', 1361, 404), ('Drop spindle', 1090, 666),
+        ('The Mi’kmaw girl', 568, 254), ('The third thread', 686, 384), ('Kirsty', 1108, 235),
+        ('Wool', 1263, 559), ('Spruce root and birchbark', 226, 704), ('The blanket door', 142, 313),
+        ('Fire', 1771, 458),
+    ],
+    26: [
+        ('Snowshoes', 185, 540), ('Snood', 486, 332), ('The Mi’kmaw girl', 939, 154),
+        ('Mittens', 1302, 322), ('Mittens', 966, 365), ('Kirsty', 650, 148), ('Bubbles', 1182, 726),
+        ('The harbour', 1710, 253), ('Spruce', 129, 133), ('fox', 1665, 448), ('g2', 1744, 718),
+    ],
+    27: [
+        ('Shelter', 282, 98), ('Gown and apron', 823, 665), ('Brogues', 90, 456),
+        ('Linen cap', 617, 78), ('Snood', 246, 693), ('The Mi’kmaw girl', 1564, 353),
+        ('Kirsty', 551, 400), ('Grandmother', 1244, 175), ('A mitten', 1526, 463),
+        ('Mother', 822, 130),
+    ],
+    28: [
+        ('Moose', 1728, 227), ('Coat and breeches', 287, 241), ('Bonnet', 362, 48),
+        ('The Mi’kmaw hunter', 657, 71), ('Father', 412, 114), ('The call', 811, 63),
+        ('Snowshoes', 537, 730), ('Snowshoes', 924, 738), ('Brogues', 253, 685),
+        ('Brogues', 388, 651), ('Tracks', 113, 412), ('Birch', 968, 219),
+    ],
+    'sK2': [
+        ('Bubbles', 779, 463), ('Bubbles', 1089, 226), ('Bubbles', 1588, 350),
+        ('Ripples', 1251, 374), ('Ice', 369, 228), ('Snow', 130, 39), ('Shore stones', 221, 628),
+        ('Underwater stones', 1574, 696), ('Reflections', 1584, 109),
+    ],
+}
 
 # The snow, wildlife and light must loop together at eight seconds.
 SNOW = {'winterFallFar': 8000, 'winterFallNear': 8000}
@@ -35,6 +71,12 @@ DURATIONS = {
     22: {**SNOW, 'hare-ear': 8000},
     23: {**SNOW, 'camp-glow': 1000},
     24: {**SNOW, 'camp-glow': 1000},
+    25: {'camp-smoke': 4000, 'camp-glow': 1000, 'camp-flame': 1000, 'camp-spark': 2000},
+    26: {**SNOW, 'winter-cloud': 8000, 'winter-spruce': 8000, 'twinkle': 2000, 'fox-brush': 8000,
+         'bubble-rings': 2000},
+    27: {**SNOW, 'winter-spruce': 8000},
+    28: {**SNOW, 'winter-spruce': 8000, 'winter-cloud': 8000},
+    'sK2': {'bubble-rings': 2000, 'rising-bead': 4000, 'pool-light': 8000},
 }
 
 # Fractions of the reading view. Check different areas independently
@@ -45,6 +87,16 @@ ENVIRONMENT = {
     22: {'snow': (.50, .02, .76, .35), 'hare': (.157, .64, .19, .715)},
     23: {'snow': (.81, .02, .99, .39), 'fire': (.08, .21, .12, .31)},
     24: {'snow': (.70, .01, .86, .08), 'fire': (.01, .19, .03, .31)},
+    25: {'smoke': (0.88, 0.2, 0.96, 0.43), 'fire': (0.87, 0.45, 0.97, 0.64)},
+    26: {'clouds': (0.68, 0.02, 0.97, 0.09), 'spruce': (0.035, 0.27, 0.144, 0.35),
+         'snow': (0.72, 0.13, 0.96, 0.37), 'ripples': (0.53, 0.85, 0.78, 0.99),
+         'fox': (0.893, 0.54, 0.935, 0.635), 'glint': (0.88, 0.85, 0.92, 0.94)},
+    27: {'spruce': (0.91, 0.31, 0.965, 0.5), 'falling snow': (0.73, 0.02, 0.93, 0.21),
+         'gap': (0.473, 0.31, 0.515, 0.51)},
+    28: {'spruce': (0.54, 0.41, 0.64, 0.49), 'snow': (0.53, 0.04, 0.8, 0.26),
+         'sky': (0.83, 0.01, 0.96, 0.05)},
+    'sK2': {'reflections': (0.68, 0.1, 0.96, 0.25), 'rings': (0.19, 0.47, 0.34, 0.68),
+         'bubbles': (0.36, 0.52, 0.45, 0.67), 'right pool': (0.78, 0.34, 0.93, 0.55)},
 }
 STILL = {
     21: {'Mother': (.095, .01, .26, .37), 'blanket and hand': (.01, .35, .06, .55), 'Donald': (.11, .48, .27, .98),
@@ -57,6 +109,22 @@ STILL = {
     24: {'Kirsty and her ribbon': (.04, .17, .29, .94), 'Mother': (.33, .13, .43, .42),
          'hand on heart': (.33, .51, .40, .68), 'grandmother': (.57, .16, .67, .63),
          'girl': (.75, .28, .97, .96), 'hands and meat': (.35, .70, .65, .89)},
+    25: {'girl': (0.21, 0.12, 0.33, 0.55), 'thread': (0.22, 0.29, 0.45, 0.75),
+         'Kirsty': (0.52, 0.09, 0.66, 0.43), 'spindle': (0.49, 0.46, 0.77, 0.96)},
+    26: {'girl': (0.44, 0.05, 0.53, 0.31), 'Kirsty': (0.25, 0.1, 0.36, 0.31),
+         'hands': (0.3, 0.54, 0.37, 0.66), 'ribbon': (0.226, 0.38, 0.286, 0.48),
+         'mittens': (0.47, 0.39, 0.54, 0.51), 'raised mitten': (0.65, 0.39, 0.71, 0.45),
+         'skirt': (0.44, 0.56, 0.64, 0.77), 'snowshoes': (0.03, 0.62, 0.18, 0.83)},
+    27: {'Kirsty': (0.17, 0.34, 0.35, 0.96), 'Mother': (0.29, 0.02, 0.42, 0.31),
+         'apron and sleeve': (0.34, 0.62, 0.43, 0.99), 'girl': (0.78, 0.31, 0.85, 0.5),
+         'mitten': (0.78, 0.54, 0.81, 0.62), 'grandmother': (0.6, 0.06, 0.69, 0.65),
+         'folded hands': (0.61, 0.66, 0.72, 0.77)},
+    28: {'Father': (0.16, 0.02, 0.23, 0.64), 'teacher': (0.315, 0.03, 0.37, 0.68),
+         'bonnet': (0.146, 0.003, 0.23, 0.121), 'cone': (0.365, 0.005, 0.465, 0.145),
+         'hand': (0.425, 0.454, 0.454, 0.535),
+         'bindings': (0.108, 0.76, 0.482, 0.96)},
+    'sK2': {'snow': (0.01, 0.01, 0.39, 0.12), 'ice': (0.01, 0.22, 0.23, 0.31),
+         'stone': (0.02, 0.74, 0.17, 0.91)},
 }
 
 
@@ -64,7 +132,10 @@ def sample(art, n):
     # First two seconds for visibility. Continue through the full loop
     # to check for motion across hair, hands, clothing and held objects.
     loop = max(DURATIONS[n].values())
-    times = [0, 320, 670, 1060, 1430, 1920, *range(2200, loop, 400), loop]
+    # After turning motion back on, Chromium can change the antialiasing
+    # on a transformed ripple or branch during its first loop. Compare
+    # two successive returns to the start once those layers have painted.
+    times = [0, 320, 670, 1060, 1430, 1920, *range(2200, loop, 400), loop, 2 * loop]
     # Let the browser finish pausing before seeking to the first frame.
     art.evaluate("""async el => {
         const animations = el.getAnimations({subtree:true});
@@ -77,7 +148,7 @@ def sample(art, n):
             a.currentTime = t;
         })""", ms)
         frames.append(frame(art))
-    seam = changes(frames[0], frames[-1])
+    seam = changes(frames[-2], frames[-1])
     assert not seam, (n, 'loop did not close', seam)
     w, h = frames[0].size
     for moving, regions in [(True, ENVIRONMENT[n]), (False, STILL[n])]:
@@ -90,7 +161,7 @@ def sample(art, n):
             assert (delta >= 5 if moving else delta == 0), (w, n, name, delta)
 
 
-def check(browser, width, height):
+def check(browser, width, height, replies_only=False):
     phone = width == 390
     page = browser.new_page(viewport={'width': width, 'height': height},
                             is_mobile=phone, has_touch=phone, reduced_motion='reduce',
@@ -140,8 +211,9 @@ def check(browser, width, height):
         key, *words = ANIMALS[n]
         assert all(word in card.inner_text() for word in words), (n, card.inner_text())
         links = card.locator('a').evaluate_all('all => all.map(a => a.href)')
-        assert 'https://mikmaqonline.org/' in links
-        if key == 'hare':
+        if key in ('hare', 'chickadee'):
+            assert 'https://mikmaqonline.org/' in links
+        if key in ('hare', 'fox'):
             assert 'https://www.cainntmomhathar.com/' in links
         assert run('k => PROG.chicks.filter(item => item === k).length', key) == 1
         assert run("k => JSON.parse(localStorage['milling-table-game']).chicks.includes(k)", key)
@@ -164,16 +236,16 @@ def check(browser, width, height):
     def details(n):
         run("scrollTo({top:0,behavior:'instant'})")
         art.scroll_into_view_if_needed()
-        if n == 22:
+        if n in POINTS:
             targets = art.evaluate("""(el, points) => {
                 const matrix = el.querySelector('image').getScreenCTM();
                 return points.map(([name,x,y]) => {
                     const p = new DOMPoint(x,y).matrixTransform(matrix);
-                    const hit = document.elementFromPoint(p.x,p.y)?.closest('[data-tip],[data-animal]');
-                    return hit?.dataset.animal || hit?.dataset.tip.split('|')[0];
+                    const hit = document.elementFromPoint(p.x,p.y)?.closest('[data-tip],[data-animal],[data-glint]');
+                    return hit?.dataset.animal || hit?.dataset.glint || hit?.dataset.tip.split('|')[0];
                 });
-            }""", TRACKS)
-            assert targets == [name for name, x, y in TRACKS], (width, targets)
+            }""", POINTS[n])
+            assert targets == [name for name, x, y in POINTS[n]], (width, targets)
         # One detail can have several disjoint outlines. Find a
         # tappable point on each shape rather than trusting the box centre.
         tips = art.evaluate("""el => [...el.querySelectorAll('[data-tip]')].map(node => {
@@ -300,6 +372,23 @@ def check(browser, width, height):
         motion(art, False)
         assert run('JSON.parse(localStorage.getItem(KEY_MOTION))') is True
 
+    def bubbles():
+        glint = art.locator('[data-glint="g2"]')
+        assert glint.get_attribute('role') == 'button' and glint.get_attribute('tabindex') == '0'
+        press(glint)
+        assert not glint.count()
+        assert run("PROG.glints.includes('g2') && PROG.secrets.includes('sK2')")
+        find('#toast').wait_for(state='hidden')
+        press('button.secret:has-text("Where the water breathes")')
+        assert 'The girl brings you back the next day' in find('#sheet .story').inner_text()
+        assert run("PROG.visited.includes('sK2')")
+        assert art.get_attribute('data-clachan') == 'sK2'
+        details('sK2')
+        playback('sK2')
+        press('#sheet button.primary:has-text("Return to the story")')
+        at(26)
+        assert not glint.count()
+
     def greetings():
         for word, say in [('kwe’', 'GWEH'), ('Fàilte', 'FAHL-chuh')]:
             term = find('.story button.term').filter(has_text=word).first
@@ -332,7 +421,7 @@ def check(browser, width, height):
             press('#menuBtn')
 
     def portrait(n, selector):
-        key = 'kirsty' if n == 24 else 'kirstyQuiet'
+        key = 'kirsty' if 24 <= n <= 27 else 'kirstyQuiet'
         assert find(selector).evaluate('(img,k) => img.src === castPlates[k] && img.naturalWidth > 0', key)
 
     def inspect(n):
@@ -341,6 +430,8 @@ def check(browser, width, height):
         playback(n)
         if n == 24:
             greetings()
+        if n == 26:
+            bubbles()
         portrait(n, '.cast-zoom .cast-print')
         press('.cast-zoom')
         portrait(n, '.cast-view .cast-print')
@@ -350,7 +441,7 @@ def check(browser, width, height):
         assert find('.jr-entry').count() == run('trail.length + 1')
         assert run('RUNPATH.at(-1).label') in find('.jr-sub').first.inner_text()
         press('.jr-close')
-        state = '[current, trail, RUNPATH, [...PACK], PROG.chicks, PROG.words]'
+        state = '[current, trail, RUNPATH, [...PACK], PROG.chicks, PROG.words, PROG.glints, PROG.secrets, PROG.visited]'
         saved = run(state)
         page.goto(SITE + 'milling-table/?continue=kirsty', timeout=90000)
         assert run(state) == saved
@@ -368,12 +459,14 @@ def check(browser, width, height):
     collect(19, 'shell')
     collect(20, 'foodlist')
     choose(21)
-    inspect(21)
+    if not replies_only:
+        inspect(21)
     for branch in (22, 23):
         choose(branch)
-        inspect(branch)
+        if not replies_only:
+            inspect(branch)
         choose(24)
-        if branch == 22:
+        if branch == 22 and not replies_only:
             inspect(24)
         for item in ('shell', 'foodlist'):
             press(f'.carry-story button[data-item="{item}"]')
@@ -385,7 +478,11 @@ def check(browser, width, height):
                 choose(choice)
             if choice == 25:
                 assert find('.carry-search').is_disabled() and run("PACK.has('snowshoes')")
+            if branch == 22:
+                inspect(choice)
             choose(28)
+            if branch == 22 and choice == 25:
+                inspect(28)
             undo(choice)
             undo(24)
         undo(branch)
@@ -397,8 +494,12 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--replies-only', action='store_true',
+                        help='Play both paths to the door, then inspect only 25–28 and the secret shore.')
+    args = parser.parse_args()
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))
         for size in [(390, 844), (1366, 768)]:
-            check(chromium, *size)
+            check(chromium, *size, replies_only=args.replies_only)
         chromium.close()

@@ -1,12 +1,20 @@
 # Storygames development record
 
-**21 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
+**22 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
 
 [Site inventory](#site-inventory) · [Quest graphics](#graphics-in-the-209-quests) · [Artwork standards](#artwork-standards-across-all-five-games) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
+
+## Three replies and a winter lesson · 22 December 2026
+
+[Play Kirsty’s story](https://nseducation.github.io/storygames/milling-table/#character=kirsty) · [Compare the five views](character-art.html#kirsty-thread) · [Review notes](graphics-review.md#three-replies-and-a-winter-lesson--22-december-2026) · [#216](https://github.com/NSEducation/storygames/pull/216)
+
+After the greeting at Piktuk, each choice gives the reader a different place to stand. Look in from the doorway as the girls test a strand of yarn. Look across a pool as the Mi’kmaw girl answers Kirsty with a gesture. Or peek past Mother to see who is copying whom. On the shore path, the glint opens a closer look at the water the next day. All three paths lead to a wider view of a winter lesson before Kirsty asks about land.
+
+The five pictures have 45 illustrated notes between them. In **Look closer**, students can pause the surroundings, zoom in and choose details. The fox and secret are still discoverable. The game keeps the people still in these paintings. The gallery pairs the earlier pictures with new full-size stills and recordings from the game. The book runs the movement itself, so it needs no video download.
 
 ## Following the footprints · 21 December 2026
 
@@ -116,7 +124,7 @@ Each character has eleven optional quests across their story branches. Most have
 
 ## Conversations and character voices
 
-**21 December 2026** · [Conversation tests](../review-tests/dialogue.py) · [Preview](https://nseducation.github.io/storygames/quest-preview/)
+**22 December 2026** · [Conversation tests](../review-tests/dialogue.py) · [Preview](https://nseducation.github.io/storygames/quest-preview/)
 
 Select the speech bubble and tap a passing animal, or use the suitcase and choose its name. Text view offers the same conversation. Animal replies are optional game fiction. They add no clues or points and stay out of the saved journey. A returning player sees the reply behind an unfinished question. Three missed Talk attempts bring up a specific hint. On the story picture, try a detail by mouse, touch or **Look closer**. The original description stays with it.
 
@@ -154,7 +162,7 @@ The same belongings appear below the story picture. Select one there to read abo
 
 ### Émile comes home to West Pubnico
 
-**21 December 2026** · [#186](https://github.com/NSEducation/storygames/pull/186) · [Play 739](https://nseducation.github.io/storygames/day-the-soldiers-came/#quest=739) · [Compare the four story routes](quest-art.html#fishingWalk739)
+**22 December 2026** · [#186](https://github.com/NSEducation/storygames/pull/186) · [Play 739](https://nseducation.github.io/storygames/day-the-soldiers-came/#quest=739) · [Compare the four story routes](quest-art.html#fishingWalk739)
 
 Three paintings replace a repeated drawing in 739, 807, 812 and 820. Only the recovery route shows Émile using his cane. In the March walk the indoor room has become a thawing yard above the harbour. Papa sits on the step and Émile wears his service uniform. The invitation and gallery use the new view. Checked the original labels, one new cane detail, walking, close-ups, dialogue, side trips, motion, both graphics settings and return at phone and Chromebook sizes. The updated test checks all eleven Émile walks and the preview with the current icon controls. The adjoining rooms retain earlier artwork. See [the review record](graphics-review.md#émile-comes-home--21-december-2026) for the remaining likeness, setting, historical and hardware checks.
 
