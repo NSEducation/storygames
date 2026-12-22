@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Five lives at the Narrows · 22 December 2026
+
+[The Words We Carry](../words-we-carry/) · [Compare the cover](character-art.html#modern) · [Sources and review](graphics-review.md#five-lives-at-the-narrows--22-december-2026) · [#225](https://github.com/NSEducation/storygames/pull/225)
+
+The title brings together five moments in one family’s stories. Try each person to find out when their story begins. Select the sky to enlarge the whole painting or focus the cover and press Enter. Look for a gull, reflections, firelight and smoke. The same painting appears in the five gallery comparisons. The story and cover recordings have separate controls. Community review of the people, canoe, homes, basket, uniform and places remains open.
+
 ## The brook and the winter shore · 22 December 2026
 
 [Theresa 201](opening-art.html#theresa) · [Frank 900](opening-art.html#frank) · [Sources and review](graphics-review.md#at-the-brook-and-on-the-winter-shore--22-december-2026) · [#224](https://github.com/NSEducation/storygames/pull/224)

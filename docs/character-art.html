@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.23.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · Muin chooses what to share">
+<meta name="VERSION" content="1.24.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · Five lives at the Narrows">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -46,7 +46,7 @@ figcaption{position:absolute;top:.7rem;left:.7rem;padding:.2rem .75rem;backgroun
 figure+figure figcaption{background:#fae4b5f5;color:#212f22}
 footer{padding-top:1.3rem;border-top:1px solid #c3cdbd;margin-top:1.4rem}
 .note{max-width:76ch;font-size:1rem}
-#start{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+#start,.cover-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 @media(max-width:760px){
  .controls{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
  label{grid-column:1/-1}
@@ -140,8 +140,8 @@ const fishing={
   ]
 };
 const wordsCover=[
-  'Sunset over the Narrows of Kjipuktuk, with birchbark wikuoms on the shore, canoes coming in, and five figures from five times standing together',
-  'Chickadee, Lizzie, Frank, Theresa and Muin at sunset by the Narrows of Kjipuktuk. The five figures represent different times.'
+  'Chickadee, Lizzie, Frank, Theresa and Muin at sunset by the Narrows of Kjipuktuk. The five figures represent different times.',
+  'Five moments from different times at sunset over the Narrows of Kjipuktuk. Chickadee holds up a shell, Lizzie opens a basket, Frank looks across the harbour, Theresa laughs and Muin turns with a hand on his backpack strap.'
 ];
 const council={
   id:'council', label:'Chickadee', game:'The Words We Carry',
@@ -597,7 +597,7 @@ function plate(title,where,files,description,dimensions,notes){
 // The moving preview comes from the game. Keep the full-resolution still
 // available, including for readers who prefer less movement.
 const lessMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-function addMotion(figure,file,description){
+function addMotion(figure,file,description,subject){
   const image=figure.querySelector('img'), link=figure.querySelector('a');
   const still=image.src, alt=image.alt;
   const button=document.createElement('button');
@@ -608,6 +608,7 @@ function addMotion(figure,file,description){
     image.alt=playing?alt+' '+description:alt;
     button.toggleAttribute('data-playing',playing);
     button.textContent=playing?'Show still':'Play animation';
+    if(subject)button.setAttribute('aria-label',button.textContent+' for '+subject);
     button.onclick=()=>show(!playing);
   }
   image.addEventListener('error',()=>{
@@ -622,6 +623,19 @@ function interview(row){
       row.speaker+' · '+row.place,[640,360]);
 }
 function cover(row){
+  if(row.cover===wordsCover){
+    const folder='review-pictures/narrows/';
+    const section=plate('Game cover',row.game+' · Five moments from different times',
+      [folder+'earlier-cover.webp',folder+'cover.webp'],row.cover,[1942,809]);
+    const link=document.createElement('a');
+    link.href='../'+row.slug+'/';
+    link.className='cover-link';
+    link.textContent='Open title page →';
+    section.querySelector('.sub').append(link);
+    addMotion(section.querySelector('figure:last-child'),folder+'cover-motion.webp',
+      'A gull crosses the sky. Light shimmers on the water and the campfire flickers as smoke rises.','the game cover');
+    return section;
+  }
   return plate('Game cover',row.game,
     ['before','after'].map(edition=>'review-pictures/character-'+row.slug+'-cover-'+edition+'.jpg'),
     row.cover,[600,250]);

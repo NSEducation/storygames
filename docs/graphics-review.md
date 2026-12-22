@@ -6,6 +6,22 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Five lives at the Narrows · 22 December 2026
+
+[Review #225](https://github.com/NSEducation/storygames/pull/225) · [Title](../words-we-carry/) · [Comparison](character-art.html#council) · [Eight seconds from the game](review-pictures/narrows/cover-motion.mp4)
+
+**For community review.** The cover brings together moments from different times. Please check the five fictional relatives, both seated figures in the canoe, the ends and sides of the hull, the bark homes and the composite shoreline with Mi’kmaw readers. The homes look low and rounded. Check Lizzie’s basket and lid with makers, Frank’s hair and service dress with historians, and the young people’s ages, gaze and clothing with local and Survivor-informed readers. The view gives no date for the skyline or identity to the steeple.
+
+**Eleven of the 26 drawings have paintings.** Verified the public #224 book, gallery, assets, recordings, discoveries, branches and saved choices at both sizes. This completes the nine pictures in the sample for The Words We Carry. Count the title once across the book and all five comparisons. The passage total stays at 63.
+
+**Looking across time.** The old group lined up beneath a sunset with Frank tallest. In the new painting, the children are close enough to see what they’re attending to. A shell recalls a possibility at 706. Lizzie’s basket recalls the market at 7. At 1 she works out the money. Her hidden quill box is separate. Frank looks past his shoulder towards the water. The uniform belongs later in his story than his first scene with Papa. On one route Johnny takes his cap in 907. Theresa laughs and Muin holds a backpack strap. The camera drops to water level in Theresa’s first scene and looks across the boards in Muin’s. Lizzie starts in 1916, after the opening of her uncle’s story in 1915. The dates follow the characters in menu order.
+
+**Evidence.** [Mi’kmawey Debert](https://www.mikmaweydebert.ca/home/wp-content/uploads/2015/06/Pg_9_DOC_Kekinamuek_LearningAbouttheMikmaq.pdf#page=109) describes wikuom construction. Compare [Todd Labrador’s canoe account](https://parks.canada.ca/pn-np/ns/kejimkujik/culture/autochtone-indigenous/canot-canoe) and [the Narrows and surrounding harbour](https://maritimemuseum.novascotia.ca/stories/explosion-narrows-1917-halifax-harbour-explosion). The two figures are seated. Paddles and boat type are unclear. [Family work in basketry](https://highlandvillage.novascotia.ca/sites/default/files/inline/images/an_rubha_2024_october.pdf#page=17) and the [War Museum’s account of service dress](https://www.warmuseum.ca/s3/supplyline/assets/teacherresources/CWM_SupplyLine_ServiceDressJacket_EN_FINAL_20140922.pdf#page=2) leave room for variation. The painting cannot identify a particular jacket pattern or unit.
+
+**Try the cover.** Touch each face or point to it for the character’s name, age and period. Select open sky or use Enter or Space to enlarge. The first view includes all five. Select a name to move closer. Chickadee’s hand and shell now share an outline. The old cover moved the frame, faces, bodies, clouds, birds, water and fire. Look for a gull, reflections and a flickering fire with rising smoke in the new one. The canoe, everyone in it, faces, hands, clothes, basket, strap and shell stay still. Check the game motion button and reduced motion. Play or pause each gallery panel separately.
+
+**Tests and review.** Compared full-size Hector 7, Sam and Hannah, Lantern Reach, Émile and West Pubnico, all five title routes and the adjacent opening views. GPT-6.3 Astra Ultra led the painting. Astra High captured the game, integrated the gallery and checked controls and routes. A separate Ultra reviewer checked sources, individual agency, historical uncertainty and racial and gender stereotyping, including both people in the canoe. Browser checks covered touch at 390 × 844 and keyboard at 1366 × 768. The 160 lossless frames confirm environmental movement only. The original 292 story renderings match after normalizing local gradient and clip identifiers. Portraits, animals and old notes match. The same 803 unrelated inventory labels differ. Human review remains open.
+
 ## At the brook and on the winter shore · 22 December 2026
 
 [Review #224](https://github.com/NSEducation/storygames/pull/224) · [Theresa 201](opening-art.html#theresa) · [Frank 900](opening-art.html#frank) · [Brook recording](review-pictures/brook-shore/201-motion.mp4) · [Shore recording](review-pictures/brook-shore/900-motion.mp4)
@@ -102,17 +118,17 @@ See [Sipekne’katik](https://www.sipeknekatik.ca/history-1), [Mary Hatfield’s
 
 [Review #219](https://github.com/NSEducation/storygames/pull/219) · [Opening with Papa](opening-art.html#emile) · [Mémère in the yard](character-art.html#fishing) · [Inventory](graphics-inventory.csv)
 
-A comparison marked **Updated** can record a change to faces in a drawing. Check the actual passage before counting a new painting. These 26 pictures used drawings in the games at #219. The first row was painted in #220. The linked Words We Carry passages followed in #221, #222, #223 and #224. Count repeated covers once. The totals below describe the gallery sample only.
+A comparison marked **Updated** can record a change to faces in a drawing. Check the actual passage before counting a new painting. These 26 pictures used drawings in the games at #219. The first row was painted in #220. The linked Words We Carry passages followed in #221, #222, #223 and #224, then the title in #225. Count repeated covers once. The totals below describe the gallery sample only.
 
 | Game | Character gallery story pictures | Opening pictures | Title cover |
 |---|---|---|---|
 | The Milling Table | [Angus 221](character-art.html#schoolhouse), [Mary 520](character-art.html#ward) · painted in [#220](https://github.com/NSEducation/storygames/pull/220) | — | — |
-| The Words We Carry | [Chickadee 720](character-art.html#council), [Lizzie 7](character-art.html#market) · painted in [#221](https://github.com/NSEducation/storygames/pull/221). [Frank 905](character-art.html#farm), [Theresa 223](character-art.html#classroom) · painted in [#222](https://github.com/NSEducation/storygames/pull/222). [Muin 532](character-art.html#modern) · painted in [#223](https://github.com/NSEducation/storygames/pull/223) | [Muin 501](opening-art.html#muin) · painted in [#223](https://github.com/NSEducation/storygames/pull/223). [Theresa 201](opening-art.html#theresa) and [Frank 900](opening-art.html#frank) · painted in [#224](https://github.com/NSEducation/storygames/pull/224) | 1 |
+| The Words We Carry | [Chickadee 720](character-art.html#council), [Lizzie 7](character-art.html#market) · painted in [#221](https://github.com/NSEducation/storygames/pull/221). [Frank 905](character-art.html#farm), [Theresa 223](character-art.html#classroom) · painted in [#222](https://github.com/NSEducation/storygames/pull/222). [Muin 532](character-art.html#modern) · painted in [#223](https://github.com/NSEducation/storygames/pull/223) | [Muin 501](opening-art.html#muin) · painted in [#223](https://github.com/NSEducation/storygames/pull/223). [Theresa 201](opening-art.html#theresa) and [Frank 900](opening-art.html#frank) · painted in [#224](https://github.com/NSEducation/storygames/pull/224) | [Title](character-art.html#council) · painted in [#225](https://github.com/NSEducation/storygames/pull/225) |
 | The Day the Soldiers Came | Anne 100, Pierre 203, Muin 503 | — | 1 |
 | What the Box Remembers | Sam and Mercy 35, Isaac 227, Ruth 519 | — | 1 |
 | World War One | Vimy 57, Somme 203, Nursing Sister 321, Home Front 419 | Somme 201, Home Front 401 | 1 |
 
-**Follow-up.** The two Gaelic comparisons match their published story passages. Continue with the other 16 drawings in this table, keeping each game in a separate PR. They include ten character comparisons, two openings and four covers. Then resume the [Gaelic priority](#next-views).
+**Follow-up.** The two Gaelic comparisons match their published story passages. Continue with the other 15 drawings in this table, keeping each game in a separate PR. They include ten character comparisons, two openings and three covers. Then resume the [Gaelic priority](#next-views).
 
 **Finding the missing paintings.** Rendered all 1,208 passages to identify pictures already embedded in the books. Compared the older overview pairs and all 19 openings and five title covers with the games. Of 20 character overviews, Angus 207 and Kirsty 23 were corrected in #218. Émile 703 was the one remaining overview hiding a painting. The opening gallery also missed Émile 701. Reused the [dory](review-pictures/pubnico/story-1366-after.png) from #118 and [yard](review-pictures/pubnico/yard-illustration.webp) from #129. These are still captures. The 42 other updated still placements in dedicated comparisons, including the second use of Kirsty 23, match 41 distinct files embedded in the games. This check adds no painting or final visual approvals to the [planning count](#planning-count-at-218--22-december-2026).
 
@@ -1096,7 +1112,7 @@ For each route, show the reviewer the pictures a student actually sees together,
 
 ## Next views
 
-**First complete the [gallery list](#gallery-check--22-december-2026).** Verify #224 on the public site. Of 16 drawings left, begin with the shared title cover of The Words We Carry. Keep the five names. Compare all five placements in the character gallery, the book and all routes from its menu. Keep the different time periods clear. Then work through The Day the Soldiers Came, What the Box Remembers and World War One in order before resuming the Gaelic sequence.
+**First complete the [gallery list](#gallery-check--22-december-2026).** Check #225 on the public site. Of 15 drawings left, begin The Day the Soldiers Came with Anne 100 (the captain’s list) and Pierre 203 (the notice). Preserve the goose and six notes in 203 and the three notes in 100. Follow with Muin 503 and the shared cover including its hidden detail. Then finish What the Box Remembers and World War One before resuming the Gaelic sequence.
 
 **Keep open.** Check Grandma’s pose in 202, continuity in 206, the orange shirts in 533 and the weather and clothing in 901–904 with their own paintings. Check the classroom support note locally.
 

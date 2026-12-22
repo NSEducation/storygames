@@ -146,10 +146,10 @@ def check(browser, width, height):
     assert talk.locator('h2').inner_text() == '3D interview'
     assert talk.locator('.sub p').inner_text() == 'At school · Mi’kmaq History Month · Passage 513'
     assert cover.locator('h2').inner_text() == 'Game cover'
-    assert find('#plates img').evaluate_all('items => items.slice(2).map(i => i.getAttribute("src"))') == [
-        'review-pictures/character-talk-modern.webp', 'plates/talk-modern.webp',
-        'review-pictures/character-words-we-carry-cover-before.jpg',
-        'review-pictures/character-words-we-carry-cover-after.jpg']
+    assert find('#plates img').evaluate_all('items => items.slice(2).map(i => i.src)') == [
+        SITE + 'docs/review-pictures/character-talk-modern.webp', SITE + 'docs/plates/talk-modern.webp',
+        SITE + 'docs/review-pictures/narrows/earlier-cover.webp',
+        SITE + 'docs/review-pictures/narrows/cover.webp']
     page.evaluate('Promise.all(Array.from(document.images, i => i.decode()))')
     assert page.evaluate('Array.from(document.images).every(i => i.alt && i.src === i.parentNode.href)')
     for step, key in [('prev', 'classroom'), ('next', 'modern'), ('next', 'shore'), ('prev', 'modern')]:

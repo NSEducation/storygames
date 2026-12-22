@@ -104,7 +104,7 @@ def check(browser, width, height):
         assert talk.locator('.sub p').inner_text().endswith(f'Passage {interview}')
         assert talk.locator('img').last.get_attribute('src') == f'plates/talk-{key}.webp'
         assert cover.locator('h2').inner_text() == 'Game cover'
-        assert cover.locator('img').last.get_attribute('src') == 'review-pictures/character-words-we-carry-cover-after.jpg'
+        assert cover.locator('img').last.evaluate('i => i.src') == SITE + 'docs/review-pictures/narrows/cover.webp'
         page.evaluate('Promise.all(Array.from(document.images, img => img.decode()))')
         assert page.evaluate('Array.from(document.images).every(i => i.alt && i.src === i.parentNode.href)')
         assert story.locator('figcaption').all_text_contents() == ['Earlier', 'Updated']
