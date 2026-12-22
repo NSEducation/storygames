@@ -8,11 +8,25 @@ Keep painted people still and place subtle movement in the surroundings. Earlier
 
 ## A name in the book and a parcel for Mary-Lou · 22 December 2026
 
-**In progress** · The Words We Carry, Frank 905 and Theresa 223 on branch `art/words-office-parcel`. Keep the queue at four of 26 until publication.
+[Review #222](https://github.com/NSEducation/storygames/pull/222) · [Frank 905](character-art.html#farm) · [Theresa 223](character-art.html#classroom) · [Office recording](review-pictures/office-parcel/905-motion.mp4) · [Parcel recording](review-pictures/office-parcel/223-motion.mp4)
 
-Compare the two replies from 902, the sergeant’s reaction in 905 and the next scene in 906. From 222 follow the Christmas visit to 223 before 300 or 239. Respect the family’s privacy, the language Grandma writes in and what Mom has chosen to share.
+**For Mi’kmaw, Sipekne’katik, Survivor-informed and military history review.** Please check Frank, the three waiting applicants, the sergeant, Theresa, Mom and Grandma Lizzie. Look at ages, gestures, expressions, family relationships, clothing and language. The faces, rented shop, uniforms and badge, arrangement of the flag, recruiting image, December kitchen and packing details are artistic interpretations. The story leaves open whether the parcel reached Mary-Lou. The sources below give context. They do not establish the lives or likenesses of the fictional families.
 
-The office has ten details, a glow, moving dust, blinks, breathing and frame drift. The earlier kitchen has the Lu’sknikn note, dust, blinks, breathing and drift. Check each existing detail. Keep people and everything in their hands still.
+**Six of the 26 drawings now have paintings, with 20 left.** Checked the published winter visit and Halifax market in #221, including both comparison pages, motion preferences, recordings, both ways through the market and the separate saved-berries path. Here the book, enlarged view and comparison again share the same painting for each passage. The interviews, chapter portraits and cover remain distinct work.
+
+**Frank answers.** Each approach to 902 leads to a pause after the sergeant questions whether the army will take a Mi’kmaw recruit. Come in close to the desk for 905. At twenty-two, Frank is describing his own experience. His open hand, the boy’s laugh and the sergeant’s almost-smile carry the exchange. One applicant listens, another looks down at his cap. No one has put Frank in uniform yet. The correction to his name belongs to 904. Both routes continue to the wide Armouries in 906.
+
+[Mi’kmawey Debert](https://www.mikmaweydebert.ca/2018/10/mikmaq-history-month-2018-poster-artwork-by-gerald-r-gloade/) and [National Defence](https://www.canada.ca/en/department-national-defence/services/military-history/history-heritage/popular-books/aboriginal-people-canadian-military/world-wars.html) document Mi’kmaw service and uneven recruitment. [The battalion account](https://www.gutenberg.org/files/64101/64101-h/64101-h.htm#Page_71) describes recruiting in New Glasgow. Compare the [service jacket](https://www.warmuseum.ca/wp-content/uploads/2023/08/CWM_SupplyLine_ServiceDressJacket_EN_FINAL_20140922.pdf#page=2), [Red Ensign](https://www.warmuseum.ca/firstworldwar/objects-and-photos/equipment-and-vehicles/uniforms-and-personal-gear/canadian-red-ensign/) and [poster collection](https://archives.novascotia.ca/warposters/archives/?ID=25). The flag’s shield is out of sight. The soldier on the poster is an interpretation. Both notes mention these limits.
+
+**A parcel for Mary-Lou.** At Christmas 1964 we are just past Grandma Lizzie’s shoulder. Twelve-year-old Theresa ties the string while Mom touches her hair. Keep the family’s words inside the folded note. Both paths into 206 reach this part of the story. Compare Theresa’s November reply in 222 with the note Grandma wrote in Mi’kmaw in 223. Leave the later choices in 300 and 239 open. Mom chooses when to tell her story. Mary-Lou will make her own choices about language.
+
+See [Sipekne’katik](https://www.sipeknekatik.ca/history-1), [Mary Hatfield’s account](https://www.mikmaweydebert.ca/home/wp-content/uploads/2016/10/Hatfield_Mary_Edited_14Oct2016.pdf), [Parks Canada and Survivors on the Shubenacadie school](https://parks.canada.ca/culture/designation/lieu-site/pensionnat-shubenacadie-residential-school) and [Halifax Public Libraries on Four Cents](https://www.halifaxpubliclibraries.ca/blogs/post/mikmaq-history-month-2020-a-virtual-celebration/). No Survivor’s words, family or face stand in for a character.
+
+**Changes after review.** The clothing note about Mi’kmaw coats belongs on Frank’s folded coat. An unnamed applicant’s coat now gives the general wool note. The question on Theresa asks who the tin is for. The two enlarged views open on the relevant hands and expressions. The final window outlines keep snow clear of a waiting man’s hair and shoulder, another’s flat cap, the kitchen curtain and the latch.
+
+**Motion and access.** Both earlier drawings drifted and used breathing, blinking and dust. The office also had stove light. The new steady frames show snow through both windows, fire and dust in the shop, and smoke from a neighbouring chimney outside the kitchen. Check the first two seconds on a phone and the full eight seconds against the still people, pen, sleeves and parcel. Look closer remains still. Use the Motion control and the device preference separately. The original eleven details remain, with eight more to explore.
+
+**Inventory.** The comparison of all 292 story pictures found only 905 and 223 changed. Portraits, text, animals and connections between stories stayed the same. Both updated rows match the rendered inventory. The same 803 unrelated label differences remain across 22,700 keys. Community review remains open.
 
 ## Sharing food and setting a price · 22 December 2026
 
@@ -54,17 +68,17 @@ The office has ten details, a glow, moving dust, blinks, breathing and frame dri
 
 [Review #219](https://github.com/NSEducation/storygames/pull/219) · [Opening with Papa](opening-art.html#emile) · [Mémère in the yard](character-art.html#fishing) · [Inventory](graphics-inventory.csv)
 
-A comparison marked **Updated** can record a change to faces in a drawing. Check the actual passage before counting a new painting. These 26 pictures used drawings in the games at #219. The first row was painted in #220. The linked Words We Carry passages followed in #221. Count repeated covers once. The totals below describe the gallery sample only.
+A comparison marked **Updated** can record a change to faces in a drawing. Check the actual passage before counting a new painting. These 26 pictures used drawings in the games at #219. The first row was painted in #220. The linked Words We Carry passages followed in #221 and #222. Count repeated covers once. The totals below describe the gallery sample only.
 
 | Game | Character gallery story pictures | Opening pictures | Title cover |
 |---|---|---|---|
 | The Milling Table | [Angus 221](character-art.html#schoolhouse), [Mary 520](character-art.html#ward) · painted in [#220](https://github.com/NSEducation/storygames/pull/220) | — | — |
-| The Words We Carry | [Chickadee 720](character-art.html#council), [Lizzie 7](character-art.html#market) · painted in [#221](https://github.com/NSEducation/storygames/pull/221). Still to do · Frank 905, Theresa 223, Muin 532 | Theresa 201, Muin 501, Frank 900 | 1 |
+| The Words We Carry | [Chickadee 720](character-art.html#council), [Lizzie 7](character-art.html#market) · painted in [#221](https://github.com/NSEducation/storygames/pull/221). [Frank 905](character-art.html#farm), [Theresa 223](character-art.html#classroom) · painted in [#222](https://github.com/NSEducation/storygames/pull/222). Still to do · Muin 532 | Theresa 201, Muin 501, Frank 900 | 1 |
 | The Day the Soldiers Came | Anne 100, Pierre 203, Muin 503 | — | 1 |
 | What the Box Remembers | Sam and Mercy 35, Isaac 227, Ruth 519 | — | 1 |
 | World War One | Vimy 57, Somme 203, Nursing Sister 321, Home Front 419 | Somme 201, Home Front 401 | 1 |
 
-**Follow-up.** The two Gaelic comparisons match their published story passages. Continue with the other 22 drawings in this table, keeping each game in a separate PR. They include 15 character comparisons, five openings and four covers. Then resume the [Gaelic priority](#next-views).
+**Follow-up.** The two Gaelic comparisons match their published story passages. Continue with the other 20 drawings in this table, keeping each game in a separate PR. They include 11 character comparisons, five openings and four covers. Then resume the [Gaelic priority](#next-views).
 
 **Finding the missing paintings.** Rendered all 1,208 passages to identify pictures already embedded in the books. Compared the older overview pairs and all 19 openings and five title covers with the games. Of 20 character overviews, Angus 207 and Kirsty 23 were corrected in #218. Émile 703 was the one remaining overview hiding a painting. The opening gallery also missed Émile 701. Reused the [dory](review-pictures/pubnico/story-1366-after.png) from #118 and [yard](review-pictures/pubnico/yard-illustration.webp) from #129. These are still captures. The 42 other updated still placements in dedicated comparisons, including the second use of Kirsty 23, match 41 distinct files embedded in the games. This check adds no painting or final visual approvals to the [planning count](#planning-count-at-218--22-december-2026).
 
@@ -1010,16 +1024,16 @@ The [CSV](graphics-inventory.csv) now covers 22,700 checks. Shared drawings appe
 
 The first comparison sheets show [all 19 story openings](review-pictures/story-first.jpg) and [all 19 adventure openings](review-pictures/adv-first.jpg) before this work. The adventure scenes generally use small sprites and sparse backgrounds. Angus has a separate 3D view. In the stories, compare the shoulders and hands in the First World War openings with the more natural figures in the first Acadian scenes. Three project icons are missing across the project and teacher pages. The Word Wall, Trench Model and Poppy Wreath are flagged in the list.
 
-### Planning count at #221 · 22 December 2026
+### Planning count at #222 · 22 December 2026
 
-Painting batches cover **57 of 1,208 story passages**. The count includes 17 through #191, Isaac’s 1918 scene (#195), thirty-three Kirsty passages (#196, #198, #199, #201, #204, #207, #210, #211, #213, #214, #216 and #217), Angus’s 1830 milling frolic (#208), his arrival in 1826 (#218), the road and hospital train (#220), and the lake and market (#221). Count each story use of a shared painting once. Reframing passage 22 in #215, covers and secret locations add no passages. The 1,151 still to check include earlier artwork worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
+Painting batches cover **59 of 1,208 story passages**. The count includes 17 through #191, Isaac’s 1918 scene (#195), thirty-three Kirsty passages (#196, #198, #199, #201, #204, #207, #210, #211, #213, #214, #216 and #217), Angus’s 1830 milling frolic (#208), his arrival in 1826 (#218), the road and hospital train (#220), the lake and market (#221), and the office and parcel (#222). Count each story use of a shared painting once. Reframing passage 22 in #215, covers and secret locations add no passages. The 1,149 still to check include earlier artwork worth keeping and scenes with revised faces or motion. An inventory row marked “updated” can describe one of those smaller changes. Community review remains open.
 
 | Game | Passages in these painting batches | Other passages to check |
 |---|---:|---:|
 | The Milling Table | 39 | 78 |
 | The Day the Soldiers Came | 8 | 446 |
 | What the Box Remembers | 4 | 141 |
-| The Words We Carry | 4 | 288 |
+| The Words We Carry | 6 | 286 |
 | World War One | 2 | 198 |
 
 In **The Milling Table**, Kirsty has 33 of 44 passages in these batches (1–29, 31, 32, 55 and 56), Angus four of 34 (201, 207, 215 and 221) and Mary two of 39 (501 and 520). The hidden churchyard at Clachan and the pool at Piktuk are separate pictures. The [live checks](https://github.com/NSEducation/storygames/pull/199) covered all four routes to Clachan, both departures, the seal, the secret visit and saved progress at phone and Chromebook sizes.
@@ -1048,7 +1062,9 @@ For each route, show the reviewer the pictures a student actually sees together,
 
 ## Next views
 
-**First complete the [gallery list](#gallery-check--22-december-2026).** Recheck #221 in the game and both gallery views. Continue the remaining 22 with Frank 905 and Theresa 223 in The Words We Carry, then Muin 532, openings 201, 501 and 900, and the shared cover. Record each replacement here and against its inventory key. Preserve all discoverable details and replace the in-game image and each comparison together.
+**First complete the [gallery list](#gallery-check--22-december-2026).** Recheck #222 in the game and both gallery views. Start the remaining 20 with Muin 532 in The Words We Carry, then openings 201, 501 and 900 and the shared cover. Compare 532 with 501 for age and likeness. Record each replacement here and against its inventory key. Preserve all discoverable details and replace the in-game image and each comparison together.
+
+**Muin, next pair started.** The current rink (501) and classroom (532) both use frame drift, breathing, blinks and dust. Look at [Early practice](opening-art.html#muin) and [Muin’s classroom](character-art.html#modern). Keep the two rink details on ice and sticks and the note on Mi’kmaw student support workers in 532. School in 502 calls for orange shirts, unlike the older illustration. Compare the quick start in 501, working on the project in 530 and calling Grandma in 531. Follow all three through 502. In 532, Muin decides what to say and what stays private. Compare 533 and 534 without combining his choices. Each leads to 503. Both paintings remain outstanding.
 
 **Classroom priority · The Milling Table.** Cover the three Gaelic storylines before taking on new work in the other games. Start with the 117 passages where students read, inspect illustrations and choose a path. Continue with the 58 rooms and outdoor settings used for movement and interaction in the separate character adventures, then the 33 optional 3D quests including their interiors. Each count includes previously improved scenes to verify. Display each new and corrected illustration inline in the chat. The teacher wants to review the pictures without opening links.
 
