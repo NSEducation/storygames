@@ -19,6 +19,15 @@ ANIMALS = {
     22: ('hare', 'Snowshoe hare', 'Apli’kmuj', 'geàrr', 'GYAHR'),
 }
 
+# Points on the painting itself (1942 × 809). A misplaced outline can
+# still open the right note when tested only at the outline's centre.
+TRACKS = [
+    ('Snowshoes', 1198, 693), ('Snowshoes', 1400, 581), ('Snood', 737, 379),
+    ('Moose', 1664, 228), ('Kirsty', 842, 224), ('A deep trail', 508, 750),
+    ('Spruce', 142, 200), ('Birch', 1142, 183), ('Birch', 1244, 174),
+    ('hare', 272, 612),
+]
+
 # The snow, wildlife and light must loop together at eight seconds.
 SNOW = {'winterFallFar': 8000, 'winterFallNear': 8000}
 DURATIONS = {
@@ -33,15 +42,15 @@ DURATIONS = {
 ENVIRONMENT = {
     21: {'snow': (.69, .02, .91, .35), 'smoke': (.61, .12, .66, .24),
          'chickadee': (.88, .38, .96, .50), 'fire': (.06, .18, .09, .29)},
-    22: {'snow': (.23, .01, .47, .34), 'hare': (.13, .58, .17, .69)},
+    22: {'snow': (.50, .02, .76, .35), 'hare': (.157, .64, .19, .715)},
     23: {'snow': (.81, .02, .99, .39), 'fire': (.08, .21, .12, .31)},
     24: {'snow': (.70, .01, .86, .08), 'fire': (.01, .19, .03, .31)},
 }
 STILL = {
     21: {'Mother': (.095, .01, .26, .37), 'blanket and hand': (.01, .35, .06, .55), 'Donald': (.11, .48, .27, .98),
          'Kirsty': (.32, .20, .49, .74), 'mitten': (.45, .66, .54, .85)},
-    22: {'Kirsty': (.61, .06, .76, .86), 'snood': (.56, .53, .64, .69),
-         'hand in snow': (.88, .68, .98, .84)},
+    22: {'Kirsty': (.38, .20, .46, .80), 'snood': (.34, .42, .41, .57),
+         'wrap and apron': (.26, .48, .42, .86), 'hand in snow': (.47, .65, .56, .75)},
     23: {'blanket and hand': (.13, .12, .21, .32), 'Mother': (.27, .12, .37, .39),
          'Kirsty': (.11, .46, .31, .96), 'grandmother': (.47, .15, .55, .82),
          'girl': (.64, .21, .705, .76), 'toboggan': (.60, .85, .75, .94)},
@@ -155,6 +164,16 @@ def check(browser, width, height):
     def details(n):
         run("scrollTo({top:0,behavior:'instant'})")
         art.scroll_into_view_if_needed()
+        if n == 22:
+            targets = art.evaluate("""(el, points) => {
+                const matrix = el.querySelector('image').getScreenCTM();
+                return points.map(([name,x,y]) => {
+                    const p = new DOMPoint(x,y).matrixTransform(matrix);
+                    const hit = document.elementFromPoint(p.x,p.y)?.closest('[data-tip],[data-animal]');
+                    return hit?.dataset.animal || hit?.dataset.tip.split('|')[0];
+                });
+            }""", TRACKS)
+            assert targets == [name for name, x, y in TRACKS], (width, targets)
         # One detail can have several disjoint outlines. Find a
         # tappable point on each shape rather than trusting the box centre.
         tips = art.evaluate("""el => [...el.querySelectorAll('[data-tip]')].map(node => {

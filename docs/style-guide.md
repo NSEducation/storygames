@@ -2,7 +2,19 @@
 
 [Artwork standards](art-standards.html) · [Compare character illustrations](character-art.html#market) · [Explore all 209 scenes](https://nseducation.github.io/storygames/docs/quest-art.html) · [Storyline guide](development-record.md#storyline-links)
 
-The book illustration establishes the place. Students notice details, read the passage and can choose to walk through the scene before making a decision. Every 3D activity is optional. Keep the same location, clothing, season and point of view when moving between the two.
+The book illustration establishes the place. Students notice details, read the passage and can choose to walk through the scene before making a decision. Every 3D activity is optional. Keep the location, clothing, season and character’s knowledge consistent as the viewpoint changes.
+
+## Photojournalistic framing
+
+Paint an unposed moment that students could have witnessed. These pictures are historical interpretations. Use the [sequence at Piktuk](art-standards.html#framing) to see how changing the view changes what students notice.
+
+**Choose a place to stand.** For each new or revised story painting, describe the moment, the observer’s position and height, the distance to the subject and what first catches the eye. In a wide view, show how people move through a place. From a few steps away, show what passes between them. Move close when a glance, a hand or a small object carries the story. Keep the frame steady within each painting.
+
+**Look with the character.** Stand beneath low branches and follow the trail beyond a child’s shoulder. Look out from inside a doorway. Sit at the height of someone working at a table. A back view can invite students to discover something alongside the character. Keep the important action, clues and selectable details clear of foreground objects. Use the same care with light, materials and distance in a wide view as in a portrait.
+
+**Let people react in their own time.** Decide what occupies each person, including bystanders. One girl grins as she holds up her uneven thread. Her friend leans closer, just starting to laugh. A resting mouth, loose shoulders or a glance away can be enough. Let the passage earn a fixed stare or a tense brow. Preserve fear, grief, humour and joy where the story supports them. Avoid asking everyone to show the same feeling at once.
+
+**Read the pictures in order.** In the brief and the independent review, put the preceding, current and following views side by side at phone size. Trace each choice separately through the next shared scene. Look for repeated distances, eye levels, poses and expressions. Keep a repeated view when it helps reveal a change. Check who gets seen up close, whose perspective guides the reader and who is repeatedly obscured. Correct patterns that diminish someone’s role. Check the larger views and all interactive areas after reframing.
 
 ## Character illustration standard
 
@@ -12,7 +24,7 @@ Use [Sam and Hannah outside Fraunces Tavern](art-standards.html#people) as the m
 
 Read the passage and identify what each person knows, feels and is doing. Match the scene’s own light, weather, clothes and medium. For a story illustration, choose a single instant that conveys the action even with motion off.
 
-- **Faces.** Light each face so the eyes, cheeks and mouth describe the expression while preserving the person’s skin tone. Check the direction of each gaze. Let the story determine whether a person looks concerned, amused, tired or at ease.
+- **Faces.** Light visible faces so the eyes, cheeks and mouth describe the expression while preserving the person’s skin tone. Check the direction of each gaze. Let the story determine whether a person looks concerned, amused, tired or at ease.
 - **Gesture and proportion.** Check the angle of the neck, the weight on each foot or seat, the shoulders and the hands. Sam’s grip on the paper and Hannah’s touch show what passes between them. Find the action that matters in the new scene.
 - **Individuality.** Give people in the background the same care. Vary age, build, posture, hair and the fit of everyday clothing using evidence for that time and place. Avoid repeated faces, caricature, romanticized hardship and assumptions about health, identity or status.
 
@@ -21,7 +33,7 @@ Read the passage and identify what each person knows, feels and is doing. Match 
 Apply these questions when planning each painting and again in the independent review. Include people in the background.
 
 - What in the story or in sources from this community, period and place supports each person’s role, clothing and expression? Never infer ability, temperament or status from gender or race. Where the story depicts discrimination, show how it affects the person’s choices and how they respond.
-- Can students read each face at phone size? Preserve individual features and skin tones. Check that shadow or glare does not hide expressions on darker skin.
+- Can students read the gesture or expression that matters at phone size? Preserve individual features and skin tones. Check that shadow or glare does not hide expressions on darker skin.
 - Across related scenes, who teaches, solves problems, makes decisions, offers care or receives help? Who is consistently left watching? Check repeated patterns against the evidence. Revise unsupported portrayals and have the independent reviewer check the correction before publication.
 
 ## Environment standard

@@ -92,6 +92,10 @@ Mark has requested GPT-6.3 Astra for the following assignments. The scheduled co
 
 Mark’s next classroom unit is Gaelic history. Finish **The Milling Table** first, starting with Kirsty, Angus and Mary’s story illustrations, then their adventure environments and optional quests. Continue through the other games once the Gaelic work is complete. Show each new and corrected illustration directly in the chat as soon as it is ready. Embed each picture in the final reply using Markdown image syntax with its verified public HTTPS image URL. Tool previews alone can be hidden in the chat. Continue publishing checked work unless Mark asks to pause.
 
+### Viewpoint and expression in story paintings
+
+Use [photojournalistic framing](docs/style-guide.md#photojournalistic-framing) in all five games. In each brief, choose where an observer could stand, how close they are and what the student should notice. Give people their own lines of sight and reactions. A turned back, relaxed shoulders or hands at work can tell the story. Compare adjacent paintings along **each playable route** at phone size in both production and independent review. Check repeated close-ups, intense expressions, who gets to lead the eye and who keeps being hidden. Record the comparison and any corrections.
+
 ### Motion in story paintings
 
 Across all five games, apply the [painting motion guide](docs/style-guide.md#motion-in-story-paintings) in every brief, implementation and independent review. Keep everyone in new and revised story illustrations still, including people in the background. Show action through pose and expression. No blinking, lip movements, breathing loops, nodding or moving limbs, clothes or tools in hand.
