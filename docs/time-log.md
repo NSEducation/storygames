@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 129 | 629–829 |
+| Prompts or tasks | 500–700 | 130 | 630–830 |
 | Hands-on time | 30–50 hours | 424 minutes | 37 h 4 min to 57 h 4 min |
 | Active days | 29 | 3 new dates | 32 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 18 min to 58 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The three scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment question adds four minutes. The ten automatic follow-on batches add ten tasks and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 18 min to 58 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The three scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment question adds four minutes. The eleven automatic follow-on batches add eleven tasks and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -111,6 +111,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Painted the Springhill telegram and pithead, checked the three routes and both galleries, recorded both views and tested the previous release. | [#230](https://github.com/NSEducation/storygames/pull/230) |
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Painted the family and the telegraph boy in Truro, tested both routes and galleries, recorded both views and checked the live Springhill release. | [#231](https://github.com/NSEducation/storygames/pull/231) |
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Painted the reunion in Middleton and the receiving tent near Ypres, checked the routes, recorded both views and replayed Truro live. | [#232](https://github.com/NSEducation/storygames/pull/232) |
+| 2026-12-22 | Codex (automatic) | 1 | 0 | Painted the shared trench cover, recorded the lark and puddles, checked all four starts and replayed Middleton and Ypres live. | [#233](https://github.com/NSEducation/storygames/pull/233) |
 
 ## Starting point
 

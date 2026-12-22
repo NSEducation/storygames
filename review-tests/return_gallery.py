@@ -127,8 +127,8 @@ def check(browser, width, height):
         picture(talk.locator('img').first, f'review-pictures/character-talk-{section}.webp')
         picture(talk.locator('img').last, f'plates/talk-{section}.webp')
         assert cover.locator('h2').inner_text() == 'Game cover'
-        for index, edition in enumerate(('before', 'after')):
-            picture(cover.locator('img').nth(index), f'review-pictures/character-world-war-one-cover-{edition}.jpg')
+        picture(cover.locator('img').first, 'review-pictures/chalk/earlier-cover.webp')
+        picture(cover.locator('img').last, 'review-pictures/chalk/cover.webp')
         assert panel.locator('.sub p').inner_text() == f'{place} · Passage {scene}'
         assert panel.locator('.note').inner_text().endswith('?')
         assert panel.locator('figcaption').all_text_contents() == ['Earlier', 'Updated']
