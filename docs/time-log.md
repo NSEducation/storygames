@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 138 | 638–838 |
+| Prompts or tasks | 500–700 | 139 | 639–839 |
 | Hands-on time | 30–50 hours | 424 minutes | 37 h 4 min to 57 h 4 min |
 | Active days | 29 | 3 new dates | 32 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 18 min to 58 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The three scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment question adds four minutes. The nineteen automatic follow-on batches add nineteen tasks and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 18 min to 58 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The four scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment question adds four minutes. The nineteen automatic follow-on batches add nineteen tasks and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -120,6 +120,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Painted the friends on the winter shore, checked the hidden ending through Angus and Mary, surveyed earlier motion and replayed the two published endings. | [#239](https://github.com/NSEducation/storygames/pull/239) |
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Kept the people still in four spindle paintings, animated the hearth, recorded each scene and checked both ways into the published winter ending. | [#240](https://github.com/NSEducation/storygames/pull/240) |
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Kept Kirsty and the spindle still above Loch Broom, recorded the birds and water, checked the gallery and verified all four published hearth scenes. | [#241](https://github.com/NSEducation/storygames/pull/241) |
+| 2026-12-22 | Codex (scheduled) | 1 | 0 | Kept Donald and the boat crews still, recorded the fire and loch in three views, fixed the seal discovery and verified the previous opening live. | [#242](https://github.com/NSEducation/storygames/pull/242) |
 
 ## Starting point
 

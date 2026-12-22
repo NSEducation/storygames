@@ -38,8 +38,36 @@ SPINDLE_FIRE = {
     6: {'fire': (.415, .51, .52, .74), 'smoke': (.43, .05, .645, .46)},
     55: {'fire': (.92, .475, .998, .62), 'sparks': (.86, .34, .906, .48)},
 }
+CLACHAN_STILL = {
+    3: {
+        'family, stone and chest': (0, 0, .8, 1),
+        'Donald’s sleeve': (.8, .62, .845, .99),
+        'shoes': (.86, .67, .99, .835),
+    },
+    4: {
+        'family, hands and bundle': (.135, .17, .625, 1),
+        'Father’s face and bonnet': (.46, 0, .565, .2),
+        'Mother’s cap': (.21, 0, .37, .18),
+        'people by the church': (0, .222, .205, .49),
+        'passengers and rowers': (.672, .466, .847, .589),
+        'oars': (.759, .543, .845, .633),
+        'distant boat': (.725, .405, .757, .44),
+        'Father’s coat and hand': (.623, .72, .67, .985),
+        'Hector hull and rigging': (.82, .25, .96, .39),
+    },
+    'sK1': {
+        'church and path': (.05, .19, .5, 1),
+        'gravestones': (.633, .646, .82, .92),
+    },
+}
+CLACHAN_MOVEMENT = {
+    3: {'fire': (.85, .4, .97, .57), 'smoke': (.84, .05, .968, .34)},
+    4: {'gulls': (.575, 0, .98, .2), 'water': (.87, .45, 1, .68)},
+    'sK1': {'gulls': (.45, 0, .99, .21), 'water': (.54, .43, .99, .58)},
+}
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
-KIRSTY_RECORDINGS = (*SPINDLE_RECORDINGS, 30, 35, 33, 34, 40, 53, 50, 58, 51, 52, 54)
+CLACHAN_RECORDINGS = (3, 4, 'sK1')
+KIRSTY_RECORDINGS = (*SPINDLE_RECORDINGS, *CLACHAN_RECORDINGS, 30, 35, 33, 34, 40, 53, 50, 58, 51, 52, 54)
 
 
 def check_recording(passage):
@@ -47,13 +75,13 @@ def check_recording(passage):
     def crop(image, region):
         return image.crop(tuple(int(x * size) for x, size in zip(region, image.size * 2)))
 
-    folder = 'spindle' if passage in SPINDLE_RECORDINGS else 'hector'
-    # Resampling can shift a few levels at the edge of a snowy patch.
-    # The spindle paintings have no snow and should match exactly.
-    if folder == 'spindle':
-        protected, movement, tolerance = SPINDLE_STILL, SPINDLE_FIRE, 0
+    if passage in CLACHAN_RECORDINGS:
+        folder, protected, movement, tolerance = 'clachan', CLACHAN_STILL, CLACHAN_MOVEMENT, 0
+    elif passage in SPINDLE_RECORDINGS:
+        folder, protected, movement, tolerance = 'spindle', SPINDLE_STILL, SPINDLE_FIRE, 0
     else:
-        protected, movement, tolerance = STILL, ENVIRONMENT, 7
+        # Resampling can shift a few levels at the edge of a snowy patch.
+        folder, protected, movement, tolerance = 'hector', STILL, ENVIRONMENT, 7
     with Image.open(ROOT / f'docs/review-pictures/{folder}/{passage}-motion.webp') as clip:
         assert clip.size == (1056, 440) and clip.n_frames == 160 and clip.info['loop'] == 0
         first = clip.convert('RGB')
@@ -84,18 +112,22 @@ def check(browser, width, height):
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
     for passage in (23, *KIRSTY_RECORDINGS, 207, 221, 520):
-        page.evaluate('id => render(String(id))', passage)
+        if passage == 'sK1':
+            page.evaluate("renderSecret('sK1')")
+        else:
+            page.evaluate('id => render(String(id))', passage)
         urls = page.locator('#sheet svg.art image').evaluate_all(
             'images => images.map(image => image.href.baseVal)')
         # The game can add an animal separately. Compare the main painting itself.
         pictures[passage] = {base64.b64decode(url.split(',', 1)[1]) for url in urls
                              if url.startswith('data:image/webp;base64,')}
 
-    def expand_ending(passage, section):
-        if passage == 55:
+    def expand_spoiler(passage, section):
+        if passage in (55, 'sK1'):
             details = page.locator('#plates details')
             summary = details.locator('summary')
-            assert summary.inner_text() == 'Compare an ending · Passage 55 (spoiler)'
+            assert summary.inner_text() == ('Compare an ending · Passage 55 (spoiler)' if passage == 55
+                                            else 'Compare a secret location (spoiler)')
             assert not details.evaluate('d => d.open') and not section.count()
             if phone:
                 summary.tap()
@@ -108,6 +140,7 @@ def check(browser, width, height):
         ('croft', 207, 'angus', 201),
         ('winter', 23, 'hector', 24),
         *(('kirsty-spindle', n, 'spindle', None) for n in SPINDLE_RECORDINGS),
+        *(('kirsty-clachan', n, 'clachan', None) for n in CLACHAN_RECORDINGS),
         ('kirsty-door', 23, 'hector', None),
         ('kirsty-road', 30, 'hector', None),
         ('kirsty-turn', 35, 'hector', None),
@@ -125,9 +158,10 @@ def check(browser, width, height):
     ]:
         page.locator('#who').select_option(key)
         page.wait_for_function('key => location.hash === "#" + key', arg=key)
-        label = page.locator('.sub p', has_text=re.compile(f'Passage {passage}$'))
+        context = 'Secret location · Passage 4' if passage == 'sK1' else f'Passage {passage}'
+        label = page.locator('.sub p', has_text=re.compile(context + '$'))
         section = page.locator('#plates section').filter(has=label)
-        expand_ending(passage, section)
+        expand_spoiler(passage, section)
         section.wait_for()
         directory = f'docs/review-pictures/{folder}/'
         base = directory + str(passage)
@@ -141,7 +175,7 @@ def check(browser, width, height):
         after = updated.get_attribute('alt').removeprefix('Updated illustration. ')
         assert before and after and before != after, key
         button = section.locator('.motion-switch')
-        if folder == 'spindle':
+        if folder in ('spindle', 'clachan'):
             assert button.get_attribute('aria-label') == 'Play animation for ' + section.locator('h2').inner_text()
         if phone:
             button.tap()
@@ -153,6 +187,10 @@ def check(browser, width, height):
         if folder == 'spindle':
             description = updated.get_attribute('alt').lower()
             assert ('sparks' if passage == 55 else 'smoke') in description
+        if folder == 'clachan':
+            description = updated.get_attribute('alt').removeprefix('Updated illustration. ' + after).lower()
+            assert ('smoke' if passage == 3 else 'gulls') in description
+            assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
         if passage in (33, 50, 58):
             animal = 'moose' if passage == 33 else 'gull'
             assert animal not in after.lower()
@@ -167,7 +205,7 @@ def check(browser, width, height):
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
-            expand_ending(passage, section)
+            expand_spoiler(passage, section)
             section.locator('.motion-switch[data-playing]').wait_for()
             page.emulate_media(reduced_motion='reduce')
             section.locator('.motion-switch:not([data-playing])').wait_for()
@@ -176,7 +214,7 @@ def check(browser, width, height):
             # A failed animation must leave a working full-size still.
             page.route(link, lambda route: route.fulfill(content_type='image/webp', body=b''))
             page.reload()
-            expand_ending(passage, section)
+            expand_spoiler(passage, section)
             button.click()
             button.wait_for(state='detached')
             restored = updated.evaluate('async i => {await i.decode(); return i.src === i.parentNode.href && i.src}')

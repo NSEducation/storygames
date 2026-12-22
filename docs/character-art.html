@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.39.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · By the fire with Kirsty">
+<meta name="VERSION" content="1.40.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · Donald’s stone and the boats at Clachan">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -395,6 +395,11 @@ const spindle={
 const clachan={
   id:'kirsty-clachan', label:'Kirsty and Donald', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'clachan',
+  motion:{
+    3:'Behind Donald, smoke curls up from the flickering peat fire.',
+    4:'Gulls pass overhead and the ship’s red pennant flutters. Ripples spread around a seal near the shore.',
+    sK1:'Gulls cross the sky above the hills. Sunlight shimmers on Loch Broom.'
+  },
   moments:[
     [3,'Donald’s stone','The night before sailing',
      'Donald holds out a stone beside the closed sea chest. Mother stands on one side of the chest and Kirsty on the other.',
@@ -921,7 +926,7 @@ function render(){
     const compare=([id,title,context,before,after])=>{
       const where=typeof id==='number'?context+' · Passage '+id:context;
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
-      if(row.motion?.[id])addMotion(section.querySelector('figure:last-child'),picture(id+'-motion'),row.motion[id],row===spindle?title:null);
+      if(row.motion?.[id])addMotion(section.querySelector('figure:last-child'),picture(id+'-motion'),row.motion[id],row.spoiler?title:null);
       return section;
     };
     pictures.replaceChildren(...row.moments.map(compare));
@@ -939,12 +944,10 @@ function render(){
       const details=document.createElement('details'),summary=document.createElement('summary');
       summary.textContent=row.summary;
       details.append(summary);
-      if(row===spindle){
-        // Wait until the reader asks for the ending before loading its recording.
-        details.addEventListener('toggle',()=>{
-          if(details.open&&!details.querySelector('section'))details.append(compare(row.spoiler));
-        });
-      }else details.append(compare(row.spoiler));
+      // Wait until the reader asks for the ending or secret before loading its pictures.
+      details.addEventListener('toggle',()=>{
+        if(details.open&&!details.querySelector('section'))details.append(compare(row.spoiler));
+      });
       pictures.append(details);
     }
     return;
