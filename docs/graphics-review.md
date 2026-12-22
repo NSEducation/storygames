@@ -6,6 +6,14 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Sharing food and setting a price · 22 December 2026
+
+**In progress** · The Words We Carry, Chickadee 720 and Lizzie 7. Follow this batch on branch `art/words-camp-market`. Keep the 26-picture count unchanged until publication.
+
+At the lakes follow 718 to 720 without the stored berries, then compare 719 and 811. On the route with the berries keep the diversion to 744. In the market follow 6 to 7 and compare Lizzie’s choices in 46 and 47. The original road and train characters in #220 both led with a large left profile. Vary distance and angle in these views.
+
+The earlier winter picture has smoke, swaying trees, clouds and birds. The earlier market has clouds and birds. Both have frame drift, breathing and blinks. Keep people still and retain the five and ten interactive notes respectively.
+
 ## Forty miles and the hospital train · 22 December 2026
 
 [Review #220](https://github.com/NSEducation/storygames/pull/220) · [Angus 221](character-art.html#schoolhouse) · [Mary 520](character-art.html#ward) · [Road recording](review-pictures/road-train/221-motion.mp4) · [Train recording](review-pictures/road-train/520-motion.mp4)
