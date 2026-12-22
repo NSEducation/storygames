@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 122 | 622–822 |
-| Hands-on time | 30–50 hours | 420 minutes | 37 to 57 hours |
+| Prompts or tasks | 500–700 | 124 | 624–824 |
+| Hands-on time | 30–50 hours | 424 minutes | 37 h 4 min to 57 h 4 min |
 | Active days | 29 | 3 new dates | 32 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 15 min to 58 h 45 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The three scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The four automatic follow-on batches add four tasks and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 18 min to 58 h 50 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The three scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment question adds four minutes. The five automatic follow-on batches add five tasks and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -104,6 +104,8 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Painted Theresa’s brook and Frank’s winter shore, kept the eel and notes, recorded both openings and verified the previous release. | [#224](https://github.com/NSEducation/storygames/pull/224) |
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Painted the five lives on the cover of The Words We Carry, added dates and enlargement, recorded the game and checked all five comparisons and the previous release. | [#225](https://github.com/NSEducation/storygames/pull/225) |
 | 2026-12-22 | Codex (automatic) | 1 | 0 | Painted Anne with the captain and Pierre at the fence, restored the motion button, recorded both scenes and checked the previous release. | [#226](https://github.com/NSEducation/storygames/pull/226) |
+| 2026-12-22 | Codex | 1 | 4 estimated | Checked Frank’s enlistment scene and flagged the laughter for review, including the picture and adventure hint. | [#222](https://github.com/NSEducation/storygames/pull/222) |
+| 2026-12-22 | Codex (automatic) | 1 | 0 | Painted the Grand-Pré cover and Nukumi packing with Muin, recorded both scenes and checked the last release. | [#227](https://github.com/NSEducation/storygames/pull/227) |
 
 ## Starting point
 

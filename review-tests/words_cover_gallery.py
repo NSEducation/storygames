@@ -128,7 +128,7 @@ def check(browser, width, height):
         preview(False)
     press(find('#next'))
     wait_row('shore')
-    assert cover.locator('.cover-link, .motion-switch').count() == 0
+    assert cover.locator('.cover-link').evaluate('a => a.href') == SITE + 'day-the-soldiers-came/'
     press(find('#prev'))
     wait_row('modern')
 
