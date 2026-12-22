@@ -143,6 +143,26 @@ HILL_MOVEMENT = {
         'light on water': (.238, .307, .67, .614),
     },
 }
+TALE_STILL = {
+    204: {
+        'Angus, Effie, ribbon and woman behind them': (0, 0, .352, 1),
+        'older neighbour’s cap, hand, sleeve and lap': (.34, 0, .48, .599),
+        'skirts on the left': (.34, .599, .459, .728),
+        'neighbour’s shoes': (.359, .724, .42, .805),
+        'Donald, his hands, shoes and nearest neighbour': (.578, 0, 1, 1),
+        'man at the back and folded hands': (.531, 0, .61, .78),
+        'tied bundle': (.496, .661, .565, .779),
+        'edge of the bed': (.46, .295, .485, .333),
+        'thatch and rafters': (.478, 0, .54, .175),
+    },
+}
+TALE_MOVEMENT = {
+    204: {
+        'smoke': (.459, .403, .52, .723),
+        'flames': (.436, .78, .495, .89),
+        'embers': (.416, .902, .52, .973),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -180,6 +200,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'family-names', NAMES_STILL, NAMES_MOVEMENT, 0
     elif passage == 203:
         folder, protected, movement, tolerance = 'kinloch-hill', HILL_STILL, HILL_MOVEMENT, 0
+    elif passage == 204:
+        folder, protected, movement, tolerance = 'unfinished-tale', TALE_STILL, TALE_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -194,7 +216,7 @@ def check_recording(passage):
     with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}-motion.webp') as clip:
         assert clip.size == (1056, 440) and clip.n_frames == 160 and clip.info['loop'] == 0
         first = clip.convert('RGB')
-        if passage in (202, 203, 215):
+        if passage in (202, 203, 204, 215):
             # The recording must retain the same framing as the standalone painting.
             with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}.webp') as painting:
                 still = painting.convert('RGB').resize(first.size)
@@ -226,7 +248,7 @@ def check(browser, width, height):
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, *KIRSTY_RECORDINGS, 202, 203, 207, 215, 221, 520):
+    for passage in (23, *KIRSTY_RECORDINGS, 202, 203, 204, 207, 215, 221, 520):
         if passage == 'sK1':
             page.evaluate("renderSecret('sK1')")
         else:
@@ -252,6 +274,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-tale', 204, 'unfinished-tale', None),
         ('angus-names', 202, 'family-names', None),
         ('angus-hill', 203, 'kinloch-hill', None),
         ('croft', 207, 'angus', 201),
@@ -299,7 +322,8 @@ def check(browser, width, height):
         after = updated.get_attribute('alt').removeprefix('Updated illustration. ')
         assert before and after and before != after, key
         button = section.locator('.motion-switch')
-        if folder in ('spindle', 'clachan', 'family-names', 'kinloch-hill', 'milling-board') or passage in VOYAGE_RECORDINGS:
+        if (folder in ('spindle', 'clachan', 'family-names', 'kinloch-hill', 'unfinished-tale', 'milling-board')
+                or passage in VOYAGE_RECORDINGS):
             assert button.get_attribute('aria-label') == 'Play animation for ' + section.locator('h2').inner_text()
         if phone:
             button.tap()
@@ -331,7 +355,7 @@ def check(browser, width, height):
             for detail in details[passage]:
                 assert detail in description
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
-        if passage in (202, 203, 215):
+        if passage in (202, 203, 204, 215):
             route = 'milling-table/#character=angus' if passage != 215 else 'milling-table/'
             assert page.locator('#start').evaluate('a => a.href') == SITE + route
             description = updated.get_attribute('alt').removeprefix('Updated illustration. ' + after).lower()
@@ -342,6 +366,9 @@ def check(browser, width, height):
                 assert 'deer' in before and 'deer' not in after
                 assert 'sits' in after and 'ship' in after
                 assert all(word in description for word in ('gull', 'mist', 'water', 'magnifying glass'))
+            elif passage == 204:
+                assert all(name in after for name in ('Angus', 'Effie', 'Donald'))
+                assert all(word in description for word in ('smoke', 'flames', 'embers'))
             else:
                 assert all(word in description for word in ('candle', 'log wall', 'pine board'))
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
@@ -355,7 +382,7 @@ def check(browser, width, height):
         if passage == 54:
             assert 'hare' in before.lower() and 'hare' in after.lower()
             assert 'wrist' in after.lower() and 'snowshoes' in after.lower()
-        if passage in (202, 203, 215) or passage in KIRSTY_RECORDINGS:
+        if passage in (202, 203, 204, 215) or passage in KIRSTY_RECORDINGS:
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
@@ -386,7 +413,7 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
-    for number in (202, 203, 215, *KIRSTY_RECORDINGS):
+    for number in (202, 203, 204, 215, *KIRSTY_RECORDINGS):
         check_recording(number)
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))

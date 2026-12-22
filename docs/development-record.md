@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The unfinished tale · 22 December 2026
+
+[Listen with Effie](character-art.html#angus-tale) · [Evidence and questions](graphics-review.md#the-unfinished-tale--22-december-2026) · [#249](https://github.com/NSEducation/storygames/pull/249)
+
+Look across the fire at Donald in 204. Try his hand, both children and the neighbours. The firelight, embers and smoke move. Compare the two linen caps and Effie’s ribbon with Gaelic and clothing specialists. Next bring all three memories to the shore in 205.
+
 ## The curve of the shore · 22 December 2026
 
 [Angus on the hill](character-art.html#angus-hill) · [Evidence and questions](graphics-review.md#the-curve-of-the-shore--22-december-2026) · [#248](https://github.com/NSEducation/storygames/pull/248)
