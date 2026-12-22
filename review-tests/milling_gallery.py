@@ -198,6 +198,20 @@ STRING_MOVEMENT = {
         'crests': (.005, .262, .185, .348),
     },
 }
+VISITOR_STILL = {
+    208: {
+        'door, Donald, both families and blanket': (.148, 0, 1, 1),
+        'upper stonework': (0, 0, .149, .38),
+        'floor beneath the fire': (0, .956, .149, 1),
+    },
+}
+VISITOR_MOVEMENT = {
+    208: {
+        'flames': (.006, .522, .062, .74),
+        'light on stone': (.072, .512, .117, .736),
+        'embers': (.002, .776, .074, .859),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -218,7 +232,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206)
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208)
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -242,6 +256,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'effie-shore', SHORE_STILL, SHORE_MOVEMENT, 0
     elif passage == 206:
         folder, protected, movement, tolerance = 'knotted-string', STRING_STILL, STRING_MOVEMENT, 0
+    elif passage == 208:
+        folder, protected, movement, tolerance = 'winter-visitor', VISITOR_STILL, VISITOR_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -314,6 +330,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-visitor', 208, 'winter-visitor', None),
         ('angus-township', 'sA1', 'empty-township', None),
         ('angus-string', 206, 'knotted-string', None),
         ('angus-shore', 205, 'effie-shore', None),
@@ -430,6 +447,10 @@ def check(browser, width, height):
                 assert 'whale' in before and 'string' not in before
                 assert all(word in after for word in ('Angus', 'Effie', 'Grandfather', 'Mother', 'string', 'whale'))
                 assert all(word in description for word in ('whale', 'mist', 'crests'))
+            elif passage == 208:
+                assert 'pot' in before and 'Donald' not in before
+                assert all(word in after for word in ('Donald', 'cousin', 'Father', 'Mother', 'Effie', 'Angus', 'blanket'))
+                assert all(word in description for word in ('flames', 'stones', 'embers'))
             else:
                 assert all(word in description for word in ('candle', 'log wall', 'pine board'))
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()

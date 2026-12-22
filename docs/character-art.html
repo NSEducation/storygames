@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.49.0">
-<meta name="VERSION_LABEL" content="December 22, 2026 · The empty township">
+<meta name="VERSION" content="1.50.0">
+<meta name="VERSION_LABEL" content="December 22, 2026 · A winter visitor">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -142,6 +142,17 @@ const knottedString={
     [206,'The names and the knots','At sea · July and August 1826',
      'A boy and a girl stand on either side of a woman on deck. A small whale appears below the sail.',
      'Over Angus’s shoulder we see a knotted string between his hands. Effie looks up at him as she recites the family names. Grandfather smiles. Mother looks along the deck. A whale’s back breaks the surface beyond the rail.']
+  ]
+};
+const winterVisitor={
+  id:'angus-visitor', label:'Angus at the cousins’ house', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'winter-visitor',
+  note:'Donald has walked twelve miles in the dark to finish his tale. Who is still awake to hear it?',
+  motion:{208:'The flames flicker. Light shifts across the stones and the embers brighten and fade.'},
+  moments:[
+    [208,'A winter visitor','Near the Strait of Canso · Winter 1826',
+     'Six figures sit or stand beside a fireplace in a log house. A pot hangs over the fire.',
+     'Donald stands in the open doorway with snow on his coat and a bonnet in his hand. A cousin leans towards him. Father shifts along the seat. Mother watches Effie whisper to Angus as they share a wool blanket.']
   ]
 };
 const emptyTownship={
@@ -879,7 +890,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,emptyTownship);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,emptyTownship);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -999,7 +1010,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;

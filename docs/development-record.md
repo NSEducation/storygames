@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A winter visitor · 22 December 2026
+
+[At the cousins’ house](character-art.html#angus-visitor) · [Evidence and questions](graphics-review.md#a-winter-visitor--22-december-2026) · [#253](https://github.com/NSEducation/storygames/pull/253)
+
+In 208 Donald arrives at the door and Effie whispers to Angus. The stone fireplace lights the edge of the room. Both choices about hearing the story lead to 210. Next compare the alternate winter branch in 209 with the landing in 207 and the next spring.
+
 ## The empty township · 22 December 2026
 
 [Secret location](character-art.html#angus-township) · [Evidence and questions](graphics-review.md#the-empty-township--22-december-2026) · [#252](https://github.com/NSEducation/storygames/pull/252)
