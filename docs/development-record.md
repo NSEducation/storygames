@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## On the platform and at the tent · 22 December 2026
+
+[Middleton](character-art.html#hall1914) · [Ypres](character-art.html#ward1917) · [Sources and questions](graphics-review.md#a-reunion-and-a-receiving-tent--22-december-2026) · [#232](https://github.com/NSEducation/storygames/pull/232)
+
+At Passchendaele, choose to carry ammunition. In Middleton find Grandmother’s map and listen for the train. In The Nursing Sister, ask for the clearing station and follow the boards from the stretcher to the train. Try Fit in the enlarged pictures. Both scenes have new details and the galleries offer recordings from the game.
+
 ## A family in Truro · 22 December 2026
 
 [The Home Front](../world-war-one/#character=home) · [Family](opening-art.html#home) · [At the window](character-art.html#kitchen) · [Sources and questions](graphics-review.md#at-home-and-at-the-window--22-december-2026) · [#231](https://github.com/NSEducation/storygames/pull/231)
