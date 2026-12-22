@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From the basin to the river · 22 December 2026
+
+[Title](../day-the-soldiers-came/) · [Muin](character-art.html#river) · [Sources and review](graphics-review.md#the-basin-and-the-birchbark--22-december-2026) · [#227](https://github.com/NSEducation/storygames/pull/227)
+
+Look past Anne and Pierre to the five ships. Find the bottle. Play as Muin and help Nukumi pack. Explore the frame and sheets of bark, try her question, then follow any of his three choices. The four title comparisons and passage 503 use the same paintings as the game. Checked both screen sizes, motion preferences, saving, route changes and the previous live release. Review dress, construction and geography with local readers.
+
 ## Two papers at Grand-Pré · 22 December 2026
 
 [On deck](character-art.html#shore) · [At the church](character-art.html#harvest) · [Sources and review](graphics-review.md#two-papers-at-grand-pré--22-december-2026) · [#226](https://github.com/NSEducation/storygames/pull/226)
