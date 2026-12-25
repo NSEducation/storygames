@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A question by the brook · 25 December 2026
+
+[Beside the brook](character-art.html#angus-question) · [Evidence and questions](graphics-review.md#a-question-by-the-brook--25-december-2026) · [#257](https://github.com/NSEducation/storygames/pull/257)
+
+Take the brook route at 210. Look along the boy’s arm and see where the trees have been cut. Check the eagle, the twelve notes and both ways onward. Next follow the offer in 214 and the hidden visit to the basket maker. Please check the survey figures and the memories in 219 and 222. In the separate hidden township at 205 the author’s history panel and quiz explanation are restored after #252.
+
 ## An extra fish · 25 December 2026
 
 [At the boat](character-art.html#angus-trade) · [Evidence and questions](graphics-review.md#an-extra-fish--25-december-2026) · [#256](https://github.com/NSEducation/storygames/pull/256)
