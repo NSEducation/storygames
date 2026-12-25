@@ -135,7 +135,7 @@ def check(browser, width, height):
     press(find('.ffbtns button').nth(int(touch)))
     assert '1828' in find('#sheet .fact').inner_text()
     assert 'FICTION' in find('.ffres').inner_text()
-    assert 'Shepherds and their families' in find('.ffres').inner_text()
+    assert 'a few shepherds and one family of islanders' in find('.ffres').inner_text()
     assert run('PROG.ff.sA1') == touch
     at(205)
     press('button:has-text("Return to the story")')
