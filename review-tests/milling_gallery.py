@@ -245,6 +245,33 @@ AXE_MOVEMENT = {
         'brook beyond the tree': (.299, .519, .331, .618),
     },
 }
+TRADE_STILL = {
+    211: {
+        'Angus, bonnet, coat and shoes': (.164, 0, .279, 1),
+        'butter and outstretched hand': (.278, .278, .348, .403),
+        'folded edge of cloth': (.342, .278, .37, .403),
+        'cod and supporting fingers': (.35, .318, .512, .421),
+        'cod belly and lower hand': (.38, .411, .51, .456),
+        'tail, palm and wrist': (.42, .448, .51, .476),
+        'forearm and cuff': (.462, .455, .51, .524),
+        'Landry, hat and waistcoat': (.476, 0, .611, 1),
+        'Landry’s back': (.59, .205, .644, 1),
+        'second fisher, curls and shoulders': (.785, 0, 1, 1),
+        'second fisher’s shoulder': (.757, .205, .814, .27),
+        'edge of the second fisher’s sleeve': (.746, .266, .814, .33),
+        'hands, boat, oar, rope and herring': (.61, .325, 1, 1),
+        'stones, seaweed and foreground': (0, .632, 1, 1),
+        'headland and sky': (0, 0, 1, .116),
+    },
+}
+TRADE_MOVEMENT = {
+    211: {
+        'foam near Angus': (.287, .411, .462, .598),
+        'far wash': (.036, .183, .158, .343),
+        'glints behind the butter': (.284, .133, .462, .274),
+        'glints between the fishers': (.623, .136, .772, .294),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -265,7 +292,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210)
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211)
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -295,6 +322,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'backland-brook', BROOK_STILL, BROOK_MOVEMENT, 0
     elif passage == 210:
         folder, protected, movement, tolerance = 'spring-axe', AXE_STILL, AXE_MOVEMENT, 0
+    elif passage == 211:
+        folder, protected, movement, tolerance = 'shore-trade', TRADE_STILL, TRADE_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -367,6 +396,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-trade', 211, 'shore-trade', None),
         ('angus-axe', 210, 'spring-axe', None),
         ('angus-brook', 209, 'backland-brook', None),
         ('angus-visitor', 208, 'winter-visitor', None),
@@ -498,6 +528,10 @@ def check(browser, width, height):
                 assert 'stands' in before and 'axe' in before
                 assert all(word in after for word in ('Lachlan', 'grin', 'Angus', 'both hands', 'axe', 'stump', 'Snow'))
                 assert all(word in description for word in ('smoke', 'chimney', 'brook', 'both sides'))
+            elif passage == 211:
+                assert 'Two figures' in before and 'boat' in before
+                assert all(word in after for word in ('Angus', 'butter', 'Mother', 'Landry', 'cod', 'Acadian', 'rope', 'silver fish'))
+                assert all(word in description for word in ('glints', 'water', 'foam', 'shore'))
             else:
                 assert all(word in description for word in ('candle', 'log wall', 'pine board'))
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
