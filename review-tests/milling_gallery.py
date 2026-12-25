@@ -227,6 +227,24 @@ BROOK_MOVEMENT = {
         'current': (.721, .695, .839, .996),
     },
 }
+AXE_STILL = {
+    210: {
+        'faces, bonnets and shoulders': (0, 0, .88, .482),
+        'Lachlan, his sleeve and hand': (0, .48, .297, 1),
+        'near elbow and roots': (0, .612, .347, 1),
+        'axe head, stump and foreground': (0, .667, 1, 1),
+        'Angus, hands, handle and shoe': (.413, .48, 1, 1),
+        'upper edge of the blade': (.377, .643, 1, 1),
+        'log house and snow': (.88, .201, 1, .484),
+    },
+}
+AXE_MOVEMENT = {
+    210: {
+        'chimney smoke': (.88, 0, .989, .198),
+        'brook beside Angus': (.348, .488, .412, .655),
+        'brook beyond the tree': (.299, .519, .331, .618),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -247,7 +265,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209)
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210)
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -275,6 +293,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'winter-visitor', VISITOR_STILL, VISITOR_MOVEMENT, 0
     elif passage == 209:
         folder, protected, movement, tolerance = 'backland-brook', BROOK_STILL, BROOK_MOVEMENT, 0
+    elif passage == 210:
+        folder, protected, movement, tolerance = 'spring-axe', AXE_STILL, AXE_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -347,6 +367,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-axe', 210, 'spring-axe', None),
         ('angus-brook', 209, 'backland-brook', None),
         ('angus-visitor', 208, 'winter-visitor', None),
         ('angus-township', 'sA1', 'empty-township', None),
@@ -473,6 +494,10 @@ def check(browser, width, height):
                 assert 'fox' in before and 'brook' not in before
                 assert all(word in after for word in ('Mother', 'stone', 'Angus', 'Father', 'pole', 'Effie', 'moss', 'brook', 'fox'))
                 assert all(word in description for word in ('leaves', 'ripples', 'brook'))
+            elif passage == 210:
+                assert 'stands' in before and 'axe' in before
+                assert all(word in after for word in ('Lachlan', 'grin', 'Angus', 'both hands', 'axe', 'stump', 'Snow'))
+                assert all(word in description for word in ('smoke', 'chimney', 'brook', 'both sides'))
             else:
                 assert all(word in description for word in ('candle', 'log wall', 'pine board'))
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
