@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Mostly joking · 25 December 2026
+
+[At the stump](character-art.html#angus-axe) · [Evidence and questions](graphics-review.md#mostly-joking--25-december-2026) · [#255](https://github.com/NSEducation/storygames/pull/255)
+
+Reach 210 through either choice in 208 or directly from 209. Father has just handed Angus the axe. Compare their expressions, the water and the smoke, then take each path to the shore or the head of the bay. Next check the trade with the Acadian fishers in 211.
+
 ## Before the snow · 25 December 2026
 
 [At the brook](character-art.html#angus-brook) · [Evidence and questions](graphics-review.md#before-the-snow--25-december-2026) · [#254](https://github.com/NSEducation/storygames/pull/254)

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.51.0">
-<meta name="VERSION_LABEL" content="December 25, 2026 · Before the snow">
+<meta name="VERSION" content="1.52.0">
+<meta name="VERSION_LABEL" content="December 25, 2026 · Mostly joking">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -164,6 +164,17 @@ const backlandBrook={
     [209,'Before the snow','The back land · Autumn 1826',
      'Four people stand in a clearing beside a partly built log hut. A fox stands in the open near two logs.',
      'Mother carries a stone in both hands. Angus and Father grip opposite ends of a pole beside a stump. Effie presses moss between the logs of the hut. Across the brook a red fox looks out through ferns.']
+  ]
+};
+const springAxe={
+  id:'angus-axe', label:'Angus and the axe', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'spring-axe',
+  note:'What do you see in Angus’s face as his father jokes about the work ahead? The family is cutting trees on unceded Mi’kmaw land.',
+  motion:{210:'Smoke rises from the chimney. The brook glints on both sides of the tree between them.'},
+  moments:[
+    [210,'Mostly joking','Cape Breton · Spring 1827',
+     'Angus stands with the axe at his feet. His father holds out one hand. A log house stands beyond the stumps.',
+     'Lachlan leans in with a grin. Angus tilts his head to look up at him, both hands on the axe handle. The blade rests on a stump. Snow lies beside the log house.']
   ]
 };
 const emptyTownship={
@@ -901,7 +912,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,emptyTownship);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,emptyTownship);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1021,7 +1032,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
