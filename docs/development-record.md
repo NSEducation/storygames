@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## An extra fish · 25 December 2026
+
+[At the boat](character-art.html#angus-trade) · [Evidence and questions](graphics-review.md#an-extra-fish--25-december-2026) · [#256](https://github.com/NSEducation/storygames/pull/256)
+
+Take the shore path from 210. What does each person offer? Look at both fishers, the butter in Angus’s hand and the herring on the seat. Check the waves, the fourteen notes and the return to 213. Next compare 212 and 214 at We’koqma’q, including the separate invitation into the basket maker’s home.
+
 ## Mostly joking · 25 December 2026
 
 [At the stump](character-art.html#angus-axe) · [Evidence and questions](graphics-review.md#mostly-joking--25-december-2026) · [#255](https://github.com/NSEducation/storygames/pull/255)
