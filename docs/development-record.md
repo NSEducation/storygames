@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Close to the floor · 26 December 2026
+
+[The dancers](character-art.html#angus-dance) · [Evidence and questions](graphics-review.md#close-to-the-floor--26-december-2026) · [#261](https://github.com/NSEducation/storygames/pull/261)
+
+Sing a verse or join the chorus in 215. In the next picture, notice who is leading and what Angus watches. Look under the board, then compare the choices that take Angus to a wedding or into the woods. The count is 63 of 117. Next paint the meeting with Kate in 217.
+
 ## The long board · 26 December 2026
 
 [From the end of the board](character-art.html#angus-board) · [Evidence and questions](graphics-review.md#the-long-board--26-december-2026) · [#260](https://github.com/NSEducation/storygames/pull/260)

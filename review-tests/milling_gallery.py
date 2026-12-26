@@ -356,6 +356,25 @@ LONG_MOVEMENT = {
         'chickadee': (.91, .42, .99, .55),
     },
 }
+DANCE_STILL = {
+    216: {
+        'fiddler and bow hand': (0, 0, .175, 1),
+        'fiddle, bow and fingers on the strings': (.09, 0, .31, .405),
+        'fiddler’s knee and stool': (.11, .685, .215, .99),
+        'older dancer, clapping neighbour and Angus': (.30, 0, .65, 1),
+        'both dancers’ shoes': (.30, .75, .71, 1),
+        'Angus’s arm and the seated man’s hands': (.65, .23, .79, .66),
+        'two neighbours, Effie, board and folded cloth': (.77, 0, 1, 1),
+        'Effie and her bedding': (.74, .62, 1, 1),
+    },
+}
+DANCE_MOVEMENT = {
+    216: {
+        'lantern on the wall': (.658, 0, .766, .225),
+        'hearth': (.178, .41, .30, .68),
+        'light on bare floorboards': (.216, .795, .273, 1),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -376,7 +395,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -416,6 +435,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'fair-price', PRICE_STILL, PRICE_MOVEMENT, 0
     elif passage == 'sA2':
         folder, protected, movement, tolerance = 'basket-maker', MAKER_STILL, MAKER_MOVEMENT, 0
+    elif passage == 216:
+        folder, protected, movement, tolerance = 'close-to-the-floor', DANCE_STILL, DANCE_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -500,6 +521,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-dance', 216, 'close-to-the-floor', None),
         ('angus-board', 213, 'long-board', None),
         ('angus-maker', 'sA2', 'basket-maker', None),
         ('angus-price', 214, 'fair-price', None),
@@ -668,6 +690,12 @@ def check(browser, width, height):
                 assert 'otter' in before and 'otter' not in after
                 assert all(word in after for word in ('Mi’kmaw boy', 'three fingers', 'basket', 'Angus', 'knife', 'woman', 'splints', 'canoe'))
                 assert all(word in description for word in ('otter', 'canoe', 'ripples', 'lake'))
+            elif passage == 216:
+                assert section.locator('h2').inner_text() == 'Close to the floor'
+                assert 'Five figures' in before and 'board leans' in before
+                assert all(word in after for word in ('older woman', 'foot', 'fiddler', 'Angus', 'toe',
+                                                      'claps', 'two men', 'Effie sleeps', 'under the board'))
+                assert all(word in description for word in ('hearth', 'floorboards', 'lantern'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before
