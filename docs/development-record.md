@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The long board · 26 December 2026
+
+[From the end of the board](character-art.html#angus-board) · [Evidence and questions](graphics-review.md#the-long-board--26-december-2026) · [#260](https://github.com/NSEducation/storygames/pull/260)
+
+Reach 213 from the shore, the brook or the basket trade. Follow the shaving and listen to what the passage says Father is singing. Ask weavers what the surface needs to feel like. In the next picture the neighbours have brought the board inside. The count is 62 of 117. Next follow either choice at 215 to the dance in 216.
+
 ## The basket maker’s work · 26 December 2026
 
 [Secret comparison](character-art.html#angus-maker) · [Evidence and questions](graphics-review.md#the-basket-makers-work--26-december-2026) · [#259](https://github.com/NSEducation/storygames/pull/259)

@@ -3,10 +3,11 @@ import base64
 import re
 import shutil
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 from milling_motion import ROOT, SITE, local
+from milling_names import frame
 from milling_winter import ENVIRONMENT, STILL
 
 
@@ -338,6 +339,23 @@ MAKER_MOVEMENT = {
         'near ripples': (0, .421, .171, .54),
     },
 }
+LONG_STILL = {
+    213: {
+        'cloth, Lachlan and first trestle': (0, 0, .32, 1),
+        'house, stumps, garden and shavings': (.32, .104, .50, 1),
+        'Angus, both wrists and plane': (.50, 0, .83, 1),
+        'forearm and cuff': (.83, .41, .91, 1),
+        'hand over toe of plane': (.83, .55, 1, 1),
+        'full board and tools': (0, .55, 1, 1),
+    },
+}
+LONG_MOVEMENT = {
+    213: {
+        'chimney smoke': (.32, 0, .46, .104),
+        'falling leaf': (.83, .05, .96, .41),
+        'chickadee': (.91, .42, .99, .55),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -358,7 +376,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 214, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -392,6 +410,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'shore-trade', TRADE_STILL, TRADE_MOVEMENT, 0
     elif passage == 212:
         folder, protected, movement, tolerance = 'brook-question', QUESTION_STILL, QUESTION_MOVEMENT, 0
+    elif passage == 213:
+        folder, protected, movement, tolerance = 'long-board', LONG_STILL, LONG_MOVEMENT, 0
     elif passage == 214:
         folder, protected, movement, tolerance = 'fair-price', PRICE_STILL, PRICE_MOVEMENT, 0
     elif passage == 'sA2':
@@ -449,7 +469,13 @@ def check(browser, width, height):
             page.evaluate('id => render(String(id))', passage)
         urls = page.locator('#sheet svg.art image').evaluate_all(
             'images => images.map(image => image.href.baseVal)')
-        # The game can add an animal separately. Compare the main painting itself.
+        if passage == 213:
+            # The still includes the chickadee, which the game draws over the painting.
+            art = page.locator('#sheet svg.art').first
+            assert art.locator('[data-animal=chickadee]').count() == 1
+            art.evaluate("e => e.scrollIntoView({block:'center', behavior:'instant'})")
+            board = frame(art)
+        # Other entries use the main painting itself.
         pictures[passage] = {base64.b64decode(url.split(',', 1)[1]) for url in urls
                              if url.startswith('data:image/webp;base64,')}
 
@@ -474,6 +500,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-board', 213, 'long-board', None),
         ('angus-maker', 'sA2', 'basket-maker', None),
         ('angus-price', 214, 'fair-price', None),
         ('angus-question', 212, 'brook-question', None),
@@ -526,7 +553,18 @@ def check(browser, width, height):
         directory = f'docs/review-pictures/{folder}/'
         stem = 'title' if passage == 215 else str(passage)
         base = directory + stem
-        assert (ROOT / (base + '.webp')).read_bytes() in pictures[passage], key
+        picture = ROOT / (base + '.webp')
+        if passage == 213:
+            # Allow browser resampling. Compare the bird separately so that an
+            # empty stump cannot pass on the strength of the rest of the picture.
+            with Image.open(picture) as still:
+                assert still.size == (1942, 809)
+                size = (194, 81)
+                delta = ImageChops.difference(board.resize(size), still.convert('RGB').resize(size)).convert('L')
+                assert ImageStat.Stat(delta).rms[0] < 12
+                assert ImageStat.Stat(delta.crop((178, 35, 190, 42))).rms[0] < 15
+        else:
+            assert picture.read_bytes() in pictures[passage], key
         earlier, updated = section.locator('img').all()
         page.evaluate('Promise.all(Array.from(document.images, image => image.decode()))')
         assert page.evaluate('Array.from(document.images).every(i => i.alt && i.src === i.parentNode.href)')
@@ -620,6 +658,12 @@ def check(browser, width, height):
                 assert 'eagle' in before and 'eagle' not in after
                 assert all(word in after for word in ('Mi’kmaw boy', 'ash', 'brook', 'Angus', 'sister', 'woman', 'basket', 'canoe'))
                 assert all(word in description for word in ('eagle', 'lake', 'brook', 'glints'))
+            elif passage == 213:
+                assert section.locator('h2').inner_text() == 'The long board'
+                assert 'bird flies' in before and 'trestles' in before
+                assert all(word in after for word in ('Angus', 'plane', 'shaving', 'Lachlan', 'sing',
+                                                      'Mother', 'Effie', 'folded cloth', 'chickadee'))
+                assert all(word in description for word in ('smoke', 'chimney', 'leaf', 'chickadee'))
             elif passage == 214:
                 assert 'otter' in before and 'otter' not in after
                 assert all(word in after for word in ('Mi’kmaw boy', 'three fingers', 'basket', 'Angus', 'knife', 'woman', 'splints', 'canoe'))
