@@ -445,6 +445,30 @@ FIELD_MOVEMENT = {
         'mist over the hills': (.43, .25, .574, .375),
     },
 }
+MEAL_STILL = {
+    222: {
+        'visitor’s face, hair and coat': (.17, 0, .40, 1),
+        'hair alongside the lower window': (.155, .10, .2, .35),
+        'hair and shoulder below the glass': (.105, .28, .2, .43),
+        'coat beside the window': (0, .32, .2, 1),
+        'both hands and both tied parcels': (0, .58, .46, 1),
+        'Kate’s linen cap, face, sleeves and apron': (.36, 0, .637, 1),
+        'Kate’s hands, scoop and oatmeal': (.39, .482, .67, 1),
+        'right edge of Kate’s sleeve': (.62, .38, .646, .62),
+        'Angus’s forehead, nose and chin': (.742, 0, .8, .32),
+        'Angus’s bonnet, face and coat': (.76, 0, 1, 1),
+        'hands, bag and barrel': (.29, .5, .84, 1),
+        'child’s hair, face and sleeves': (.75, .43, 1, 1),
+        'pot handle and chain': (.686, 0, .736, .317),
+    },
+}
+MEAL_MOVEMENT = {
+    222: {
+        'snow beyond the window': (.035, 0, .165, .31),
+        'flames beneath the pot': (.655, .348, .754, .47),
+        'firelight on stone': (.636, .145, .68, .34),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -465,7 +489,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -515,6 +539,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'who-helped', DUSK_STILL, DUSK_MOVEMENT, 0
     elif passage == 220:
         folder, protected, movement, tolerance = 'after-the-rain', FIELD_STILL, FIELD_MOVEMENT, 0
+    elif passage == 222:
+        folder, protected, movement, tolerance = 'meal-in-the-barrel', MEAL_STILL, MEAL_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -612,6 +638,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-meal', 222, 'meal-in-the-barrel', None),
         ('angus-harvest', 220, 'after-the-rain', None),
         ('angus-helped', 219, 'who-helped', None),
         ('angus-winter-house', 218, 'first-winter', None),
@@ -834,6 +861,16 @@ def check(browser, width, height):
                 assert 'two rows' in before and 'log house' in before
                 assert all(word in after for word in ('Angus', 'potato', 'Kate', 'blackened', 'log house'))
                 assert all(word in description for word in ('birds', 'mist', 'smoke'))
+            elif passage == 222:
+                assert section.locator('h2').inner_text() == 'The meal in the barrel'
+                assert 'Winter 1847' in label.inner_text()
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('We’koqma’q', '212', 'thirties', 'two rabbits',
+                                                     'oatmeal', 'hunting grounds', 'settlers'))
+                assert 'Four people' in before and 'table' in before
+                assert all(word in after for word in ('Mi’kmaw man', 'two tied parcels', 'Angus',
+                                                      'Kate', 'scoop', 'bag', 'child', 'stumps'))
+                assert all(word in description for word in ('snow', 'flames', 'pot', 'stones'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before
