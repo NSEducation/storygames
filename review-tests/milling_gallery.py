@@ -566,6 +566,25 @@ NIGHT_MOVEMENT = {
         'star above the moon': (.319, .009, .334, .043),
     },
 }
+BACK_LAND_STILL = {
+    242: {
+        'Angus seated on the stone': (0, 0, .386, 1),
+        'hair, eyes and mouth': (.177, .008, .29, .252),
+        'hand on his knee': (.197, .47, .273, .673),
+        'other hand and walking stick down to the ground': (.325, .302, .432, .959),
+        'coat, knee and seat': (.06, .218, .314, .823),
+        'brogues': (.232, .808, .412, .995),
+        'log house, barn and red fox': (.66, .39, 1, .831),
+        'fox from tail to nose': (.79, .634, .916, .809),
+    },
+}
+BACK_LAND_MOVEMENT = {
+    242: {
+        'birds over the lake': (.386, .072, .688, .232),
+        'cloud': (.685, 0, .939, .134),
+        'grass tips': (.437, .677, .621, .845),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -586,7 +605,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 242, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -648,6 +667,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'standing-to-speak', SPEAKING_STILL, SPEAKING_MOVEMENT, 0
     elif passage == 227:
         folder, protected, movement, tolerance = 'road-in-the-dark', NIGHT_STILL, NIGHT_MOVEMENT, 0
+    elif passage == 242:
+        folder, protected, movement, tolerance = 'back-land', BACK_LAND_STILL, BACK_LAND_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -680,7 +701,7 @@ def check_recording(passage):
             delta = ImageChops.difference(image, first)
             for name, region in protected[passage].items():
                 assert max(high for _, high in crop(delta, region).getextrema()) <= tolerance, (passage, frame, name)
-            if passage in (224, 225, 226, 227):
+            if passage in (224, 225, 226, 227, 242):
                 # No pixel may change outside the specified areas of light, sky and foliage.
                 for region in movement[passage].values():
                     box = tuple(int(x * size) for x, size in zip(region, delta.size * 2))
@@ -731,6 +752,11 @@ def check(browser, width, height):
         elif passage == 223:
             # The hare is painted in the grass. Keep its discovery target in the book.
             assert page.locator('#sheet svg.art [data-animal=hare]').count() == 1
+        elif passage == 242:
+            # The fox is in the painting. Keep a single keyboard target in the book.
+            fox = page.locator('#sheet svg.art [data-animal=fox]')
+            assert fox.count() == 1 and fox.get_attribute('role') == 'button'
+            assert fox.get_attribute('tabindex') == '0'
         # Other entries use the main painting itself.
         pictures[passage] = {base64.b64decode(url.split(',', 1)[1]) for url in urls
                              if url.startswith('data:image/webp;base64,')}
@@ -756,6 +782,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-backland', 242, 'back-land', None),
         ('angus-silent', 227, 'road-in-the-dark', None),
         ('angus-speaks', 226, 'standing-to-speak', None),
         ('angus-refusal', 225, 'that-is-why', None),
@@ -1043,6 +1070,16 @@ def check(browser, width, height):
                 assert all(word in after for word in ('Angus walks alone', 'both hands', 'coat pockets',
                                                       'candle lantern', 'road', 'lake'))
                 assert all(word in description for word in ('flame', 'road', 'stars', 'spruce'))
+            elif passage == 242:
+                assert section.locator('h2').inner_text() == 'Back Land'
+                assert 'Whycocomagh' in label.inner_text() and 'Many years later' in label.inner_text()
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('Mi’kmaq', 'We’koqma’q', 'grandson', 'Rùm',
+                                                     'stayed silent', 'schoolhouse'))
+                assert 'Angus stands' in before and 'red fox' in before
+                assert all(word in after for word in ('sits alone', 'stone', 'walking stick', 'lake',
+                                                      'log house', 'barn', 'red fox'))
+                assert all(word in description for word in ('birds', 'cloud', 'grass'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before

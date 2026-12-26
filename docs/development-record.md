@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Back Land · 26 December 2026
+
+[Back Land](character-art.html#angus-backland) · [Evidence and questions](graphics-review.md#back-land--26-december-2026) · [#272](https://github.com/NSEducation/storygames/pull/272)
+
+In 242 Angus answers his grandson twice. Look down to the water from the stone and find the fox. Returning from the epilogue now restores the ending so My Journey opens. Check the same return separately in the First World War game. The count is 74 of 117. Next choose to think about the letter in 226 to reach 240.
+
 ## The road in the dark · 26 December 2026
 
 [The road in the dark](character-art.html#angus-silent) · [Evidence and questions](graphics-review.md#the-road-in-the-dark--26-december-2026) · [#271](https://github.com/NSEducation/storygames/pull/271)
