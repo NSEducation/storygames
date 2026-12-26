@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The district nurse · 26 December 2026
+
+[The district nurse](character-art.html#mary-district) · [Evidence and questions](graphics-review.md#the-district-nurse--26-december-2026) · [#279](https://github.com/NSEducation/storygames/pull/279)
+
+Start as Mary. Stay in Port Hood. Check the nursing bag, Mother at the gate, the gull and all five discoveries. Compare the same road in December 1917 at 532. Keep the invisible Adventure bag open for the review of the village. The book has 81 of 117 passages in these painting batches. Next choose Antigonish in 501 and follow Mary to the examination in 503.
+
 ## The Milling Board · 26 December 2026
 
 [The Milling Board](character-art.html#angus-last-board) · [Evidence and questions](graphics-review.md#the-milling-board--26-december-2026) · [#278](https://github.com/NSEducation/storygames/pull/278)
