@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Whose Are We? · 26 December 2026
+
+[Whose Are We?](character-art.html#angus-family) · [Evidence and questions](graphics-review.md#whose-are-we--26-december-2026) · [#273](https://github.com/NSEducation/storygames/pull/273)
+
+In Angus 226, choose to think about the letter. Look for the child turning towards Kate and follow Angus’s gaze down to the lake. Find the gull and try the enlarged view. The same painting appears in the language preview. Check both history notes with Gaelic and Mi’kmaw readers. The count is 75 of 117. Next take the other choice at 226 to 241.
+
 ## Back Land · 26 December 2026
 
 [Back Land](character-art.html#angus-backland) · [Evidence and questions](graphics-review.md#back-land--26-december-2026) · [#272](https://github.com/NSEducation/storygames/pull/272)
