@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.65.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · The unsigned petition">
+<meta name="VERSION" content="1.66.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · That is why">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -307,6 +307,17 @@ const unsignedPetition={
     [224,'The unsigned petition','Whycocomagh, Unama’ki · 1855',
      'Two rows of people face a log wall. A man stands to the right of a white rectangle.',
      'A neighbour leans forward, holding out his petition and a pen. Angus sits on the right with one hand on his knee and the other over the bench. A woman in a linen cap leans towards them.']
+  ]
+};
+const thatIsWhy={
+  id:'angus-refusal', label:'Leaving the schoolhouse', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'that-is-why',
+  note:'Angus refuses to sign. What does he risk by saying no? In this imagined meeting, the paper on the desk belongs to his neighbour. The Mi’kmaq at We’koqma’q had already petitioned the government to stop settlers taking their land. Whose words do you hear in the room? Whose words are missing?',
+  motion:{225:'Two candle flames flicker, one on the desk and one on the back wall. Light shifts on the wood below the candle holder.'},
+  moments:[
+    [225,'That is why','Whycocomagh, Unama’ki · 1855',
+     'A man stands with one hand raised. We see the backs of six people facing him.',
+     'Angus turns towards the open door, hands in his coat pockets. He looks back at his neighbour, who stares after him with one hand on the desk. The paper and pen lie beside his hand.']
   ]
 };
 const emptyTownship={
@@ -1054,7 +1065,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1174,7 +1185,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
