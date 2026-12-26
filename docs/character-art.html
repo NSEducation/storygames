@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.59.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · Two crossings at a wedding">
+<meta name="VERSION" content="1.60.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · The first winter">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -241,6 +241,17 @@ const weddingCrossings={
     [217,'Two crossings at a wedding','Unama’ki · 1838',
      'Angus and Kate shake hands beneath a row of flags. A fiddler sits by the window. A man stands beside him and a girl stands near the fire.',
      'Kate looks up at Angus as they shake hands. She speaks and he listens. A fine thread trails from the wool in her other hand. A fiddler watches his strings, a man in green smiles and a girl leans forward on a bench.']
+  ]
+};
+const firstWinter={
+  id:'angus-winter-house', label:'Kate and Angus at home', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'first-winter',
+  note:'Kate brings an old wooden spindle from Pictou County. Can you find it beside her Gaelic Bible? Follow the thread from her fingers to the spinning wheel. How does she turn the wheel while both hands are busy?',
+  motion:{218:'Snow falls outside the window. Flames flicker under the pot and firelight shifts on the floor.'},
+  moments:[
+    [218,'The first winter','Unama’ki · 1839',
+     'Kate sits by the window with wool in her hands. A wheel stands between her and Angus, who rests one hand on a red cloth.',
+     'Kate and Angus sing as they work. Kate draws out wool at the spinning wheel, one foot on the treadle. Angus grips the wet cloth with both hands at the milling board. A spindle and a book lie on a chest.']
   ]
 };
 const emptyTownship={
@@ -988,7 +999,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1108,7 +1119,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
