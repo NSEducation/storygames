@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 178 | 678–878 |
+| Prompts or tasks | 500–700 | 179 | 679–879 |
 | Hands-on time | 30–50 hours | 452 minutes | 37 h 32 min to 57 h 32 min |
 | Active days | 29 | 5 new dates | 34 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 39 min to 59 h 25 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The five scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment, project planning and illustration questions add thirty-two minutes. The twenty-nine automatic follow-on batches on December 22 add twenty-nine tasks and no hands-on minutes. The five automatic batches on December 25 add five tasks, one active day and no hands-on minutes. The sixteen automatic batches on December 26 add sixteen tasks, one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 39 min to 59 h 25 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The five scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment, project planning and illustration questions add thirty-two minutes. The twenty-nine automatic follow-on batches on December 22 add twenty-nine tasks and no hands-on minutes. The five automatic batches on December 25 add five tasks, one active day and no hands-on minutes. The seventeen automatic batches on December 26 add seventeen tasks, one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -159,6 +159,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-26 | Codex (automatic) | 1 | 0 | Painted Back Land in 242. Checked both routes, the fox, motion, gallery and quiz. Restored My Journey after the epilogue. | [#272](https://github.com/NSEducation/storygames/pull/272) |
 | 2026-12-26 | Codex (automatic) | 1 | 0 | Painted Whose Are We? in 240. Checked the two routes, language previews, gull, movement and comparison gallery. | [#273](https://github.com/NSEducation/storygames/pull/273) |
 | 2026-12-26 | Codex (automatic) | 1 | 0 | Painted The Petition in 241. Checked both paths, the pen and lamp, clothing notes, motion, gallery and separate Adventure home. Corrected the review notes for 214, 221 and 222. | [#274](https://github.com/NSEducation/storygames/pull/274) |
+| 2026-12-26 | Codex (automatic) | 1 | 0 | Painted Across the Strait in 245. Checked the choice at the gate, eagle, notes, spindle, water, gallery and separate Adventure ending. Flagged the migration count and family dates. | [#275](https://github.com/NSEducation/storygames/pull/275) |
 
 ## Starting point
 
