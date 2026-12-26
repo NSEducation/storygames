@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Antigonish station · 26 December 2026
+
+[Antigonish station](character-art.html#mary-station) · [Evidence and questions](graphics-review.md#antigonish-station--26-december-2026) · [#282](https://github.com/NSEducation/storygames/pull/282)
+
+Follow Mary from the school memory to the platform in 505. Compare the two choices and the station quest. The book has 84 of 117 passages in these painting batches. Next follow the choice to write to John in 506.
+
 ## The school at Port Hood · 26 December 2026
 
 [The school at Port Hood](character-art.html#mary-school) · [Evidence and questions](graphics-review.md#the-school-at-port-hood--26-december-2026) · [#281](https://github.com/NSEducation/storygames/pull/281)
