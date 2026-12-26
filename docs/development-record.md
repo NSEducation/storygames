@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Across the Strait · 26 December 2026
+
+[Across the Strait](character-art.html#angus-strait) · [Evidence and questions](graphics-review.md#across-the-strait--26-december-2026) · [#275](https://github.com/NSEducation/storygames/pull/275)
+
+In 223 choose the Codroy Valley. Compare the board at the gate with the spindle Kate carries ashore. Find the eagle, check the five notes and ask what Mi’kmaw accounts can tell us about this place. The migration count and ages need author review. Paintings now cover 77 of 117 passages. Next return to 223 and choose Boston for 246.
+
 ## The Petition · 26 December 2026
 
 [The Petition](character-art.html#angus-letter) · [Evidence and questions](graphics-review.md#the-petition--26-december-2026) · [#274](https://github.com/NSEducation/storygames/pull/274)
