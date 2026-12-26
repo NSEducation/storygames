@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## After the rain · 26 December 2026
+
+[After the rain](character-art.html#angus-harvest) · [Evidence and questions](graphics-review.md#after-the-rain--26-december-2026) · [#265](https://github.com/NSEducation/storygames/pull/265)
+
+Look at the field in Angus 220. Follow both choices to the farewell and check what happens to the keepsakes. The count is 67 of 117 story passages. Keep 221. Next paint the exchange in 222. The optional 3D quest in 220 remains separate.
+
 ## Who helped · 26 December 2026
 
 [Who helped](character-art.html#angus-helped) · [Evidence and questions](graphics-review.md#who-helped--26-december-2026) · [#264](https://github.com/NSEducation/storygames/pull/264)
