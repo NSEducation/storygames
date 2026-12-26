@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The first winter · 26 December 2026
+
+[The first winter](character-art.html#angus-winter-house) · [Evidence and questions](graphics-review.md#the-first-winter--26-december-2026) · [#263](https://github.com/NSEducation/storygames/pull/263)
+
+From the wedding, ask Kate to marry Angus or ask about her grandmother first. Both routes lead to the same song in the winter house. Look for the spindle, the wheel and the cloth. The count is 65 of 117. Next paint the summer evening in 219.
+
 ## Two crossings at a wedding · 26 December 2026
 
 [The wedding](character-art.html#angus-wedding) · [Evidence and questions](graphics-review.md#two-crossings-at-a-wedding--26-december-2026) · [#262](https://github.com/NSEducation/storygames/pull/262)

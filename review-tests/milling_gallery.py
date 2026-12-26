@@ -393,6 +393,24 @@ WEDDING_MOVEMENT = {
         'reflection on the floor': (.78, .79, .83, 1),
     },
 }
+HOUSE_STILL = {
+    218: {
+        'spinning wheel, treadle, thread and brogues': (0, .235, .26, 1),
+        'Kate, hands, wool and clothing': (.16, 0, .457, 1),
+        'Angus, both hands, wet cloth, coat and bonnet': (.569, 0, 1, 1),
+        'pot and chain': (.46, 0, .543, .344),
+        'hearth stones': (.45, .43, .57, .61),
+        'drop spindle, Gaelic Bible and board': (0, .81, 1, 1),
+        'edge of the board beside the reflection': (.527, .57, 1, 1),
+    },
+}
+HOUSE_MOVEMENT = {
+    218: {
+        'snow behind the glass': (.055, 0, .15, .23),
+        'flames and sparks': (.48, .28, .566, .42),
+        'reflection on the floor': (.46, .62, .525, .8),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -413,7 +431,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -457,6 +475,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'close-to-the-floor', DANCE_STILL, DANCE_MOVEMENT, 0
     elif passage == 217:
         folder, protected, movement, tolerance = 'wedding-crossings', WEDDING_STILL, WEDDING_MOVEMENT, 0
+    elif passage == 218:
+        folder, protected, movement, tolerance = 'first-winter', HOUSE_STILL, HOUSE_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -541,6 +561,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-winter-house', 218, 'first-winter', None),
         ('angus-wedding', 217, 'wedding-crossings', None),
         ('angus-dance', 216, 'close-to-the-floor', None),
         ('angus-board', 213, 'long-board', None),
@@ -724,6 +745,13 @@ def check(browser, width, height):
                 assert all(word in after for word in ('Kate', 'Angus', 'shake hands', 'speaks', 'listens',
                                                       'thread', 'wool', 'fiddler', 'man in green', 'girl'))
                 assert all(word in description for word in ('sparks', 'coals', 'floor'))
+            elif passage == 218:
+                assert section.locator('h2').inner_text() == 'The first winter'
+                assert 'Gaelic Bible' in page.locator('#plates > .note').inner_text()
+                assert 'window' in before and 'red cloth' in before
+                assert all(word in after for word in ('Kate and Angus sing', 'wool', 'spinning wheel',
+                                                      'treadle', 'wet cloth', 'both hands', 'spindle', 'book'))
+                assert all(word in description for word in ('snow', 'flames', 'floor'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before
