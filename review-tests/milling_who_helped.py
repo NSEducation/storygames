@@ -141,8 +141,6 @@ def check_motion(svg, restored=False):
 
 def check(browser, width, height):
     touch = width < 600
-    page = browser.new_page(viewport={'width': width, 'height': height}, is_mobile=touch,
-                            has_touch=touch, service_workers='block', reduced_motion='reduce')
     errors = []
 
     def offline(route):
@@ -152,9 +150,35 @@ def check(browser, width, height):
             return route.abort()
         return local(route)
 
-    page.route('**/*', offline)
-    page.on('pageerror', lambda e: errors.append(str(e)))
-    page.on('console', lambda m: errors.append(m.text[:180]) if m.type == 'error' else None)
+    def new_page(preference):
+        tab = browser.new_page(viewport={'width': width, 'height': height}, is_mobile=touch,
+                               has_touch=touch, service_workers='block', reduced_motion=preference)
+        tab.route('**/*', offline)
+        tab.on('pageerror', lambda e: errors.append(str(e)))
+        tab.on('console', lambda m: errors.append(m.text[:180]) if m.type == 'error' else None)
+        tab.goto(SITE + 'milling-table/#character=angus', timeout=120000)
+        return tab
+
+    # No switches or media changes in this fresh context. Every pixel in
+    # both views must repeat exactly at zero, eight and sixteen seconds.
+    fresh = new_page('no-preference')
+    fresh.locator('.class-start').first.press('Enter')
+    fresh.wait_for_function('Number(current) === 201')
+    fresh.evaluate("go('219',false)")
+    fresh.locator('#toast').wait_for(state='hidden')
+    scene = fresh.locator('#sheet svg.art[data-clachan="219"]')
+    scene.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    fresh.mouse.move(2, 2)
+    check_motion(scene)
+    fresh.locator('#sheet .folio-open').press('Enter')
+    enlarged = fresh.locator('dialog.folio[open] .folio-canvas svg.art')
+    enlarged.wait_for()
+    check_motion(enlarged)
+    assert not errors, errors
+    fresh.close()
+    print(width, 'fresh page and enlargement repeated exactly at 0, 8 and 16 seconds', flush=True)
+
+    page = new_page('reduce')
     find, run = page.locator, page.evaluate
     art = find('#sheet svg.art[data-clachan="219"]')
     modal = find('dialog.folio[open]')
@@ -205,7 +229,6 @@ def check(browser, width, height):
                 return
         assert not on, 'expected movement'
 
-    page.goto(SITE + 'milling-table/#character=angus', timeout=120000)
     press('.class-start')
     at(201)
     if width != 320:
@@ -393,14 +416,14 @@ def check(browser, width, height):
     page.emulate_media(reduced_motion='no-preference')
     page.wait_for_function('!motionBtn.disabled')
     playback(art, True)
-    check_motion(art)
+    check_motion(art, restored=True)
     press('.folio-open')
     playback(board, True)
     for on in (False, True):
         press('.folio-motion')
         playback(board, on)
     # Freeze the flight, tap the bird and read the card.
-    check_motion(lens)
+    check_motion(lens, restored=True)
     hit_owl(lens)
     discovered(words)
     visible_owl(lens)
