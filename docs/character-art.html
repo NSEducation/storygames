@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.57.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · The long board">
+<meta name="VERSION" content="1.58.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · Close to the floor">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -219,6 +219,17 @@ const longBoard={
     [213,'The long board','The back land, Unama’ki · Autumn 1830',
      'Two figures stand behind a long board on trestles. A bird flies above them. Folded cloth rests at one end. A log house stands at the edge of a clearing.',
      'Angus leans into a wooden plane. A shaving curls up between his hands. Lachlan steadies the pine board with both palms and lifts his face to sing. Mother and Effie’s folded cloth lies beside him. A chickadee perches on a stump near Angus.']
+  ]
+};
+const kitchenDance={
+  id:'angus-dance', label:'Angus at the dance', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'close-to-the-floor',
+  note:'Where is Angus looking? Compare his heel with the older neighbour’s crossing step. How close do their feet stay to the floor? Effie and Mother wove the cloth now folded on the board.',
+  motion:{216:'Flames flicker in the hearth and firelight shifts on the floorboards. A lantern casts a changing glow on the wall.'},
+  moments:[
+    [216,'Close to the floor','Unama’ki · November 1830',
+     'Five figures stand in a row under a lamp. A fiddler sits below the window. A board leans against the wall.',
+     'An older woman in blue crosses one foot over the other and glances towards the fiddler. Angus looks down at her feet as he lifts one toe. A woman claps and two men watch. Effie sleeps under the board, away from the dancers.']
   ]
 };
 const emptyTownship={
@@ -966,7 +977,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1086,7 +1097,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
