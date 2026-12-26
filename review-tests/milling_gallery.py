@@ -411,6 +411,24 @@ HOUSE_MOVEMENT = {
         'reflection on the floor': (.46, .62, .525, .8),
     },
 }
+DUSK_STILL = {
+    219: {
+        'child in green, hands and stockings': (0, 0, .18, 1),
+        'braid, cheek and shoulders of the child facing Kate': (.045, .362, .28, 1),
+        'Kate’s face, hair and ribbon': (.28, 0, .5, 1),
+        'Kate’s open palm, resting hand and apron': (.25, .27, .53, 1),
+        'Angus’s face and curls': (.59, 0, .695, .32),
+        'Angus, his hands and waistcoat': (.49, .29, .76, 1),
+        'bench, coat, bonnet, linen cap and brogues': (0, .5, 1, 1),
+    },
+}
+DUSK_MOVEMENT = {
+    219: {
+        'barred owl in flight': (.73, 0, 1, .29),
+        'chimney smoke': (.18, 0, .26, .15),
+        'light in the window': (.2, .29, .225, .35),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -431,7 +449,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -477,6 +495,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'wedding-crossings', WEDDING_STILL, WEDDING_MOVEMENT, 0
     elif passage == 218:
         folder, protected, movement, tolerance = 'first-winter', HOUSE_STILL, HOUSE_MOVEMENT, 0
+    elif passage == 219:
+        folder, protected, movement, tolerance = 'who-helped', DUSK_STILL, DUSK_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -498,6 +518,9 @@ def check_recording(passage):
             difference = ImageChops.difference(first, still).convert('L')
             assert sum(difference.histogram()[40:]) < .01 * first.width * first.height
         phone = first.resize((340, 142))
+        if passage == 219:
+            # The first frame must include the owl against the brighter sky.
+            assert sum(phone.convert('L').crop((287, 21, 314, 33)).histogram()[:105]) > 25
         opening = Image.new('L', phone.size)
         for frame in range(clip.n_frames):
             clip.seek(frame)
@@ -536,6 +559,16 @@ def check(browser, width, height):
             assert art.locator('[data-animal=chickadee]').count() == 1
             art.evaluate("e => e.scrollIntoView({block:'center', behavior:'instant'})")
             board = frame(art)
+        elif passage == 219:
+            # The owl is a separate discovery in the book. Compare its resting position too.
+            art = page.locator('#sheet svg.art').first
+            assert art.locator('[data-animal=owl]').count() == 1
+            art.evaluate("e => e.scrollIntoView({block:'center', behavior:'instant'})")
+            dusk = frame(art)
+            owl = art.locator('[data-animal=owl]')
+            owl.evaluate("e => e.style.visibility = 'hidden'")
+            empty_sky = frame(art)
+            owl.evaluate("e => e.style.removeProperty('visibility')")
         # Other entries use the main painting itself.
         pictures[passage] = {base64.b64decode(url.split(',', 1)[1]) for url in urls
                              if url.startswith('data:image/webp;base64,')}
@@ -561,6 +594,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-helped', 219, 'who-helped', None),
         ('angus-winter-house', 218, 'first-winter', None),
         ('angus-wedding', 217, 'wedding-crossings', None),
         ('angus-dance', 216, 'close-to-the-floor', None),
@@ -627,6 +661,19 @@ def check(browser, width, height):
                 delta = ImageChops.difference(board.resize(size), still.convert('RGB').resize(size)).convert('L')
                 assert ImageStat.Stat(delta).rms[0] < 12
                 assert ImageStat.Stat(delta.crop((178, 35, 190, 42))).rms[0] < 15
+        elif passage == 219:
+            with Image.open(picture) as still:
+                assert still.size == (1942, 809)
+                size = (340, 142)
+                book = dusk.resize(size)
+                gallery = still.convert('RGB').resize(size)
+                sky = empty_sky.resize(size)
+                delta = ImageChops.difference(book, gallery).convert('L')
+                assert ImageStat.Stat(delta).rms[0] < 12
+                # A clickable discovery may still be invisible if the sky clips it.
+                for scene in (book, gallery):
+                    owl = ImageChops.difference(scene, sky).convert('L').crop((287, 21, 314, 33))
+                    assert sum(owl.histogram()[24:]) > 25
         else:
             assert picture.read_bytes() in pictures[passage], key
         earlier, updated = section.locator('img').all()
@@ -752,6 +799,14 @@ def check(browser, width, height):
                 assert all(word in after for word in ('Kate and Angus sing', 'wool', 'spinning wheel',
                                                       'treadle', 'wet cloth', 'both hands', 'spindle', 'book'))
                 assert all(word in description for word in ('snow', 'flames', 'floor'))
+            elif passage == 219:
+                assert section.locator('h2').inner_text() == 'Who helped'
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('Piktuk', 'Mi’kmaw girl', 'her name', 'We’koqma’q', 'boy'))
+                assert 'Two children stand' in before and 'bench' in before
+                assert all(word in after for word in ('shoulder', 'Kate', 'open hand', 'Angus',
+                                                      'listen', 'second child', 'barred owl'))
+                assert all(word in description for word in ('owl', 'glides', 'smoke', 'window'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before

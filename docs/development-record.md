@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Who helped · 26 December 2026
+
+[Who helped](character-art.html#angus-helped) · [Evidence and questions](graphics-review.md#who-helped--26-december-2026) · [#264](https://github.com/NSEducation/storygames/pull/264)
+
+Ask about Kate’s grandmother at the wedding. Listen from beside a child as Kate recalls the winter at Piktuk. Find the barred owl in the evening sky. The count is 66 of 117. Next paint 220 and compare the two responses to the failed harvest.
+
 ## The first winter · 26 December 2026
 
 [The first winter](character-art.html#angus-winter-house) · [Evidence and questions](graphics-review.md#the-first-winter--26-december-2026) · [#263](https://github.com/NSEducation/storygames/pull/263)
