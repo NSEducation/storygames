@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## That is why · 26 December 2026
+
+[That is why](character-art.html#angus-refusal) · [Evidence and questions](graphics-review.md#that-is-why--26-december-2026) · [#269](https://github.com/NSEducation/storygames/pull/269)
+
+Refuse in 224. Find the change in Angus’s hands, open the 1855 record and follow the route to 248. The count is 71 of 117. Next stand up to speak in 226.
+
 ## The unsigned petition · 26 December 2026
 
 [The unsigned petition](character-art.html#angus-petition) · [Evidence and questions](graphics-review.md#the-unsigned-petition--26-december-2026) · [#268](https://github.com/NSEducation/storygames/pull/268)
