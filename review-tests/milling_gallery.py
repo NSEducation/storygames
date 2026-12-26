@@ -889,7 +889,7 @@ def check(browser, width, height):
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 'sA1', 207, 215, 221, 502, 503, 520):
+    for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 'sA1', 207, 215, 221, 502, 503, 504, 520):
         if passage in ('sK1', 'sA1', 'sA2'):
             page.evaluate('key => renderSecret(key)', passage)
         else:
@@ -939,6 +939,12 @@ def check(browser, width, height):
                 'nodes => [...new Set(nodes.map(node => node.dataset.tip.split("|")[0]))]')
             assert set(notes) == {'Officer', 'Veil', 'Wool cloth', 'Work boots', 'Flat cap', 'Matron'}
             assert art.locator('[data-animal]').count() == 0
+        elif passage == 504:
+            art = page.locator('#sheet svg.art').first
+            notes = art.locator('[data-tip]').evaluate_all(
+                'nodes => [...new Set(nodes.map(node => node.dataset.tip.split("|")[0]))]')
+            assert set(notes) == {'Blackboard', 'Schoolchildren', 'Blouse and skirt', 'Button boots', 'Slate'}
+            assert page.evaluate('STORY[504].snd') == []
         elif passage == 245:
             # The standalone painting lacks the eagle overlay drawn in the book.
             art = page.locator('#sheet svg.art').first
@@ -1054,6 +1060,7 @@ def check(browser, width, height):
         ('schoolhouse', 221, 'road-train', 224),
         ('mary-district', 502, 'the-district-nurse', None),
         ('mary-antigonish', 503, 'antigonish', None),
+        ('mary-school', 504, 'school-at-port-hood', None),
         ('ward', 520, 'road-train', 522),
     ]:
         page.locator('#who').select_option(key)
@@ -1104,6 +1111,40 @@ def check(browser, width, height):
         after = updated.get_attribute('alt').removeprefix('Updated illustration. ')
         assert before and after and before != after, key
         button = section.locator('.motion-switch')
+        if passage == 504:
+            assert page.locator('#start').evaluate('a => a.href') == SITE + 'milling-table/#character=mary'
+            assert page.locator('#who option:checked').inner_text() == 'Mary at school'
+            assert section.locator('h2').inner_text() == 'The school at Port Hood'
+            assert label.inner_text() == 'Port Hood · about 1900 · Passage 504'
+            note = page.locator('#plates > .note').inner_text()
+            assert all(word in note for word in ('Gaelic', 'slate', 'teacher', 'shamed'))
+            assert 'three desks' in before
+            assert all(word in after for word in ('Seven-year-old Mary', 'slate', 'teacher', 'boy'))
+            for path in (ROOT / (directory + 'earlier-504.webp'), picture):
+                with Image.open(path) as still:
+                    assert still.size == (1942, 809) and still.n_frames == 1
+            # Return from a playing comparison. Both schoolroom pictures must stay still.
+            assert not page.locator('.motion-switch, video, audio').count()
+            page.emulate_media(reduced_motion='no-preference')
+            for control in ('#prev', '#next'):
+                if phone:
+                    page.locator(control).tap()
+                else:
+                    page.locator(control).press('Enter')
+                if control == '#prev':
+                    page.locator('.motion-switch[data-playing]').wait_for()
+                    assert page.locator('#who').input_value() == 'mary-antigonish'
+            section.wait_for()
+            assert page.locator('#who').input_value() == key
+            assert not page.locator('.motion-switch, video, audio').count()
+            assert not section.evaluate('s => s.getAnimations({subtree:true}).length')
+            assert section.locator('a').evaluate_all('links => links.map(a => a.href)') == [
+                SITE + directory + 'earlier-504.webp', SITE + base + '.webp']
+            assert updated.evaluate('async i => {await i.decode(); return i.src}') == SITE + base + '.webp'
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.emulate_media(reduced_motion='reduce')
+            print(width, key, passage, 'schoolroom stills, return and full-size links passed', flush=True)
+            continue
         if passage == 'sA1':
             assert section.locator('h2').inner_text() == 'The empty township'
             assert page.locator('#start').evaluate('a => a.href') == SITE + 'milling-table/#character=angus'

@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The school at Port Hood · 26 December 2026
+
+[The school at Port Hood](character-art.html#mary-school) · [Evidence and questions](graphics-review.md#the-school-at-port-hood--26-december-2026) · [#281](https://github.com/NSEducation/storygames/pull/281)
+
+Take Mary to Antigonish and turn the page after 503. Compare the school memory with the later visit in 541. The book has 83 of 117 passages in these painting batches. Next check 505 and the two choices at the station.
+
 ## No. 9 Stationary Hospital · 26 December 2026
 
 [No. 9 Stationary Hospital](character-art.html#mary-antigonish) · [Evidence and questions](graphics-review.md#no-9-stationary-hospital--26-december-2026) · [#280](https://github.com/NSEducation/storygames/pull/280)
