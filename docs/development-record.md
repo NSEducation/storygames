@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Money in Your Boot · 26 December 2026
+
+[Money in Your Boot](character-art.html#angus-woods) · [Evidence and questions](graphics-review.md#money-in-your-boot--26-december-2026) · [#277](https://github.com/NSEducation/storygames/pull/277)
+
+Take either part in the milling at 215, then go to work at 216. Follow the bough Angus hauls through the snow. Look for the chickadee and compare the workers’ plans for their pay. The camp and equipment need community and historical review. Paintings now cover 79 of 117 passages. Next refuse the petition in 224 and keep reading through 225 to The Milling Board in 248.
+
 ## Letters from Boston · 26 December 2026
 
 [Letters from Boston](character-art.html#angus-boston) · [Evidence and questions](graphics-review.md#letters-from-boston--26-december-2026) · [#276](https://github.com/NSEducation/storygames/pull/276)
