@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.54.0">
-<meta name="VERSION_LABEL" content="December 25, 2026 · A question by the brook">
+<meta name="VERSION" content="1.55.0">
+<meta name="VERSION_LABEL" content="December 25, 2026 · A fair price">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -197,6 +197,17 @@ const brookQuestion={
     [212,'A question by the brook','We’koqma’q, Unama’ki · Summer 1827',
      'A Mi’kmaw boy points toward Angus. His little sister and a woman stand near a basket and two homes. An eagle flies overhead.',
      'A Mi’kmaw boy pauses while splitting ash and points up the brook toward cut trees. Angus listens. The boy’s little sister holds splints. A woman works on a basket rim. Two homes overlook the brook. A birchbark canoe rests on shore.']
+  ]
+};
+const fairPrice={
+  id:'angus-price', label:'Angus and the basket', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'fair-price',
+  note:'The boy turns down the knife and names his price in English. Why might he also hold up his fingers? What work can you see in the basket? This is Mi’kma’ki, the unceded land of the Mi’kmaq.',
+  motion:{214:'An otter swims beyond the canoe. Ripples spread around it and sunlight flickers on the lake.'},
+  moments:[
+    [214,'A fair price','We’koqma’q, Unama’ki · Summer 1827',
+     'A Mi’kmaw boy and Angus stand on either side of a basket. The boy raises three fingers. A woman stands near a home. An otter is on the shore and a light shines over the canoe.',
+     'A Mi’kmaw boy sits on a log and holds up three fingers above an ash-splint basket. Angus listens with his grandfather’s knife low beside his knee. A woman sorts splints near a birchbark home. A canoe rests in the shallows.']
   ]
 };
 const emptyTownship={
@@ -934,7 +945,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,emptyTownship);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,emptyTownship);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1054,7 +1065,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
