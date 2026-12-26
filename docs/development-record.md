@@ -8,6 +8,14 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The unsigned petition · 26 December 2026
+
+[The unsigned petition](character-art.html#angus-petition) · [Evidence and questions](graphics-review.md#the-unsigned-petition--26-december-2026) · [#268](https://github.com/NSEducation/storygames/pull/268)
+
+Take Stay in 223. Look at the paper and the pen, open the historical note and follow all three choices. The count is 70 of 117. Next follow the refusal to 225.
+
+On a narrow phone the first glossary tap could activate Search, and part of the Treaty panel blocked its Close button. Both are repaired here. Returning from Text view to 3D also keeps the first clue, position and controls without a script error. Check the equivalent code in the other four books in their own reviews. Keep the schoolhouse walk open for visual work.
+
 ## The board against the wall · 26 December 2026
 
 [The board against the wall](character-art.html#angus-farewell) · [Evidence and questions](graphics-review.md#the-board-against-the-wall--26-december-2026) · [#267](https://github.com/NSEducation/storygames/pull/267)
