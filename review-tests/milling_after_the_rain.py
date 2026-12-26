@@ -72,6 +72,11 @@ def check_motion(svg, restored=False):
             svg.page.wait_for_timeout(140)
         current = frame(svg)
         if t == 7950:
+            # After a switch Chromium sometimes paints the same paused
+            # wing differently in the first seconds. Let the restored
+            # view settle before comparing any pixels, including birds.
+            if restored:
+                svg.page.wait_for_timeout(4200)
             continue
         if initial is None:
             initial, start = current, state

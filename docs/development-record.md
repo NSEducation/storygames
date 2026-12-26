@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The meal in the barrel · 26 December 2026
+
+[The meal in the barrel](character-art.html#angus-meal) · [Evidence and questions](graphics-review.md#the-meal-in-the-barrel--26-december-2026) · [#266](https://github.com/NSEducation/storygames/pull/266)
+
+Stay in 220 and follow the exchange in 222. Compare the visitor with the boy in 212 and 214. This brings the count to 68 of 117 passages. Next check the board, hare and farewell in 223, including all three choices.
+
 ## After the rain · 26 December 2026
 
 [After the rain](character-art.html#angus-harvest) · [Evidence and questions](graphics-review.md#after-the-rain--26-december-2026) · [#265](https://github.com/NSEducation/storygames/pull/265)
