@@ -566,6 +566,28 @@ NIGHT_MOVEMENT = {
         'star above the moon': (.319, .009, .334, .043),
     },
 }
+FAMILY_STILL = {
+    240: {
+        'Kate and Angus, the seat and log house': (.521, 0, 1, 1),
+        'Kate’s cap, eyes and mouth': (.698, .018, .85, .363),
+        'Kate’s hands and the closed book': (.711, .552, .906, .849),
+        'Angus’s face and silver hair': (.566, .046, .671, .28),
+        'Angus’s sleeve, hand and knee': (.49, .381, .692, .652),
+        'trousers, stockings and brogues': (.415, .67, .606, 1),
+        'child in blue, running ahead': (.04, .268, .169, .697),
+        'feet on the path': (.1, .682, .181, .851),
+        'braid, red ribbon and face turned back to Kate': (.188, .189, .281, .521),
+        'green dress, hand and feet': (.187, .41, .365, 1),
+        'sheep': (.37, .51, .46, .659),
+    },
+}
+FAMILY_MOVEMENT = {
+    240: {
+        'gull in open sky': (.353, 0, .513, .243),
+        'lake between wooded slopes': (.293, .31, .425, .397),
+        'grass left of the path': (0, .698, .092, .95),
+    },
+}
 BACK_LAND_STILL = {
     242: {
         'Angus seated on the stone': (0, 0, .386, 1),
@@ -605,7 +627,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 242, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 240, 242, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -667,6 +689,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'standing-to-speak', SPEAKING_STILL, SPEAKING_MOVEMENT, 0
     elif passage == 227:
         folder, protected, movement, tolerance = 'road-in-the-dark', NIGHT_STILL, NIGHT_MOVEMENT, 0
+    elif passage == 240:
+        folder, protected, movement, tolerance = 'whose-are-we', FAMILY_STILL, FAMILY_MOVEMENT, 0
     elif passage == 242:
         folder, protected, movement, tolerance = 'back-land', BACK_LAND_STILL, BACK_LAND_MOVEMENT, 0
     elif passage == 215:
@@ -701,7 +725,7 @@ def check_recording(passage):
             delta = ImageChops.difference(image, first)
             for name, region in protected[passage].items():
                 assert max(high for _, high in crop(delta, region).getextrema()) <= tolerance, (passage, frame, name)
-            if passage in (224, 225, 226, 227, 242):
+            if passage in (224, 225, 226, 227, 240, 242):
                 # No pixel may change outside the specified areas of light, sky and foliage.
                 for region in movement[passage].values():
                     box = tuple(int(x * size) for x, size in zip(region, delta.size * 2))
@@ -752,6 +776,20 @@ def check(browser, width, height):
         elif passage == 223:
             # The hare is painted in the grass. Keep its discovery target in the book.
             assert page.locator('#sheet svg.art [data-animal=hare]').count() == 1
+        elif passage == 240:
+            # As at 205, the book draws the discoverable gull over the painting.
+            art = page.locator('#sheet svg.art').first
+            gull = art.locator('[data-animal=gull]')
+            assert gull.count() == 1 and gull.get_attribute('role') == 'button'
+            assert gull.get_attribute('tabindex') == '0'
+            art.evaluate("e => e.scrollIntoView({block:'center', behavior:'instant'})")
+            resting = frame(art)
+            gull.evaluate("e => e.style.visibility = 'hidden'")
+            change = ImageChops.difference(resting, frame(art)).convert('L')
+            gull.evaluate("e => e.style.removeProperty('visibility')")
+            sky = FAMILY_MOVEMENT[240]['gull in open sky']
+            box = tuple(int(x * size) for x, size in zip(sky, change.size * 2))
+            assert sum(change.crop(box).histogram()[8:]) > 20
         elif passage == 242:
             # The fox is in the painting. Keep a single keyboard target in the book.
             fox = page.locator('#sheet svg.art [data-animal=fox]')
@@ -782,6 +820,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-family', 240, 'whose-are-we', None),
         ('angus-backland', 242, 'back-land', None),
         ('angus-silent', 227, 'road-in-the-dark', None),
         ('angus-speaks', 226, 'standing-to-speak', None),
@@ -1070,6 +1109,15 @@ def check(browser, width, height):
                 assert all(word in after for word in ('Angus walks alone', 'both hands', 'coat pockets',
                                                       'candle lantern', 'road', 'lake'))
                 assert all(word in description for word in ('flame', 'road', 'stars', 'spruce'))
+            elif passage == 240:
+                assert page.locator('#who option:checked').inner_text() == 'Angus and Kate as grandparents'
+                assert section.locator('h2').inner_text() == 'Whose Are We?'
+                assert 'The back land' in label.inner_text() and '1860s' in label.inner_text()
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('Gaelic', 'Kate', 'Sundays', 'Angus', 'Mi’kmaw', 'We’koqma’q'))
+                assert 'stand in a row' in before and 'sheep' in before
+                assert all(word in after for word in ('Kate', 'Angus', 'log house', 'book', 'grandchild', 'lake'))
+                assert 'gull' not in after and all(word in description for word in ('gull', 'lake', 'grass'))
             elif passage == 242:
                 assert section.locator('h2').inner_text() == 'Back Land'
                 assert 'Whycocomagh' in label.inner_text() and 'Many years later' in label.inner_text()

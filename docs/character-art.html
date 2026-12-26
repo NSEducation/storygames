@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.69.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · Back Land">
+<meta name="VERSION" content="1.70.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · Whose Are We?">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -340,6 +340,17 @@ const roadInTheDark={
     [227,'The road in the dark','Whycocomagh, Unama’ki · 1855',
      'Angus stands with his feet apart beside a small lantern. The moon shines above a row of trees.',
      'Angus walks alone with both hands in his coat pockets and his eyes on the road. A candle lantern lights the stones beside his feet. Behind him the road curves through the woods towards a moonlit lake.']
+  ]
+};
+const whoseAreWe={
+  id:'angus-family', label:'Angus and Kate as grandparents', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'whose-are-we',
+  note:'The schoolmaster calls Gaelic “old-fashioned.” What does Kate do about it on Sundays? Angus looks down at the lake and realizes this place feels like home. It is still home to the Mi’kmaw families at We’koqma’q. What had they asked the government to do?',
+  motion:{240:'A gull glides across the sky, light flickers on the lake and grass stirs beside the path.'},
+  moments:[
+    [240,'Whose Are We?','Ending · The back land, Unama’ki · 1860s',
+     'Angus, Kate and their two grandchildren stand in a row. A gull flies above a sheep near the log house.',
+     'Kate sits beside Angus outside their log house. A book rests in her lap. One grandchild turns towards her as the other runs ahead. Angus looks towards the lake beyond the fields.']
   ]
 };
 const backLand={
@@ -1098,7 +1109,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,backLand,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,backLand,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1218,7 +1229,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,backLand].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,backLand].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
