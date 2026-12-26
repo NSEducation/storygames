@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Halifax market · 26 December 2026
+
+[Halifax market](character-art.html#mary-market) · [Evidence and questions](graphics-review.md#halifax-market--26-december-2026) · [#284](https://github.com/NSEducation/storygames/pull/284)
+
+In 505 choose to spend Saturday at the market. What does Mary want to remember about her purchase? Compare the pencil, the basket and both memories in 514. The book has 86 of 117 passages in these painting batches. Next follow both routes to 508 aboard Missinabie.
+
 ## John’s letter · 26 December 2026
 
 [John’s letter](character-art.html#mary-letter) · [Evidence and questions](graphics-review.md#johns-letter--26-december-2026) · [#283](https://github.com/NSEducation/storygames/pull/283)
