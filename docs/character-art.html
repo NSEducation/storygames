@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.67.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · Standing to speak">
+<meta name="VERSION" content="1.68.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · The road in the dark">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -329,6 +329,17 @@ const standingToSpeak={
     [226,'Standing to speak','Whycocomagh, Unama’ki · 1855',
      'Five men stand under a wall light. The man on the left holds out one hand. The man on the right leans on a walking stick.',
      'Beyond a neighbour’s shoulder, Angus stands with one hand on the bench and the other palm up. A woman in a linen cap turns to the man beside her. An older man looks up at Angus, both hands on a walking stick.']
+  ]
+};
+const roadInTheDark={
+  id:'angus-silent', label:'Angus walks home', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'road-in-the-dark',
+  note:'The Mi’kmaq at We’koqma’q had already petitioned the government to stop settlers taking their land. In the imagined schoolhouse meeting, Angus says nothing. His neighbours send their petition without his name. At home, what promise does Kate remember as she spins?',
+  motion:{227:'The lantern flame flickers and its light shifts on the road. A wisp of cloud drifts and stars twinkle. Spruce tips stir.'},
+  moments:[
+    [227,'The road in the dark','Whycocomagh, Unama’ki · 1855',
+     'Angus stands with his feet apart beside a small lantern. The moon shines above a row of trees.',
+     'Angus walks alone with both hands in his coat pockets and his eyes on the road. A candle lantern lights the stones beside his feet. Behind him the road curves through the woods towards a moonlit lake.']
   ]
 };
 const emptyTownship={
@@ -1076,7 +1087,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1196,7 +1207,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;

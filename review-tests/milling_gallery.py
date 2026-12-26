@@ -544,6 +544,28 @@ SPEAKING_MOVEMENT = {
         'reflection on the desk': (.297, .93, .355, 1),
     },
 }
+NIGHT_STILL = {
+    227: {
+        'Angus from his bonnet to his brogues': (.57, 0, .766, 1),
+        'eyes, mouth and hair': (.615, .05, .704, .203),
+        'both hands in the coat pockets': (.58, .389, .75, .51),
+        'laces and shoes': (.61, .816, .702, .98),
+        'lantern ring and roof': (.411, .631, .465, .752),
+        'candle and lantern base': (.411, .832, .462, .9),
+        'moon': (.235, .036, .304, .14),
+        'lake below the moon': (.165, .418, .275, .519),
+    },
+}
+NIGHT_MOVEMENT = {
+    227: {
+        'flame behind glass': (.428, .765, .451, .83),
+        'lantern light on the road': (.46, .843, .554, .94),
+        'wisp of cloud': (.14, .142, .315, .246),
+        'spruce tips': (.035, 0, .164, .146),
+        'star beside the spruce': (.163, .061, .178, .096),
+        'star above the moon': (.319, .009, .334, .043),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -564,7 +586,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -624,6 +646,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'that-is-why', REFUSAL_STILL, REFUSAL_MOVEMENT, 0
     elif passage == 226:
         folder, protected, movement, tolerance = 'standing-to-speak', SPEAKING_STILL, SPEAKING_MOVEMENT, 0
+    elif passage == 227:
+        folder, protected, movement, tolerance = 'road-in-the-dark', NIGHT_STILL, NIGHT_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -656,8 +680,8 @@ def check_recording(passage):
             delta = ImageChops.difference(image, first)
             for name, region in protected[passage].items():
                 assert max(high for _, high in crop(delta, region).getextrema()) <= tolerance, (passage, frame, name)
-            if passage in (224, 225, 226):
-                # Only the two flames and the reflection can change, even between listeners.
+            if passage in (224, 225, 226, 227):
+                # No pixel may change outside the specified areas of light, sky and foliage.
                 for region in movement[passage].values():
                     box = tuple(int(x * size) for x, size in zip(region, delta.size * 2))
                     delta.paste(0, box)
@@ -666,7 +690,9 @@ def check_recording(passage):
                 change = ImageChops.difference(image.resize(phone.size), phone)
                 opening = ImageChops.lighter(opening, change.convert('L'))
         for name, region in movement[passage].items():
-            assert sum(crop(opening, region).histogram()[8:]) >= 5, (passage, name)
+            # A star may occupy only one bright pixel in the phone view.
+            minimum = 1 if passage == 227 and name.startswith('star ') else 5
+            assert sum(crop(opening, region).histogram()[8:]) >= minimum, (passage, name)
 
 
 def check(browser, width, height):
@@ -730,6 +756,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-silent', 227, 'road-in-the-dark', None),
         ('angus-speaks', 226, 'standing-to-speak', None),
         ('angus-refusal', 225, 'that-is-why', None),
         ('angus-petition', 224, 'unsigned-petition', None),
@@ -1006,6 +1033,16 @@ def check(browser, width, height):
                 assert all(word in after for word in ('Angus stands', 'bench', 'palm up',
                                                       'linen cap', 'walking stick'))
                 assert all(word in description for word in ('flames', 'desk', 'wall', 'wood'))
+            elif passage == 227:
+                assert section.locator('h2').inner_text() == 'The road in the dark'
+                assert 'Whycocomagh' in label.inner_text() and '1855' in label.inner_text()
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('Mi’kmaq', 'We’koqma’q', 'petitioned', 'imagined',
+                                                     'says nothing', 'without his name', 'Kate', 'spins'))
+                assert 'feet apart' in before and 'lantern' in before
+                assert all(word in after for word in ('Angus walks alone', 'both hands', 'coat pockets',
+                                                      'candle lantern', 'road', 'lake'))
+                assert all(word in description for word in ('flame', 'road', 'stars', 'spruce'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before
