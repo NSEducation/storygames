@@ -318,6 +318,26 @@ PRICE_MOVEMENT = {
         'ripples near canoe': (0, .423, .118, .49),
     },
 }
+MAKER_STILL = {
+    'sA2': {
+        'leaves, sky and far bank': (0, 0, .25, .25),
+        'maker and far shoulder': (.195, 0, .527, 1),
+        'rolled sleeve beside water': (.18, .35, .287, .677),
+        'elbow by stones': (.16, .5, .27, .76),
+        'shore, log and support': (0, .545, .26, 1),
+        'hands and splitting strip': (.286, .147, .7, 1),
+        'trees and wikuom': (.521, 0, .75, .364),
+        'loose splints and stones': (.622, .345, .89, 1),
+        'girl and wrap': (.737, 0, 1, 1),
+    },
+}
+MAKER_MOVEMENT = {
+    'sA2': {
+        'far water': (0, .253, .195, .352),
+        'middle water': (0, .354, .18, .419),
+        'near ripples': (0, .421, .171, .54),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -338,7 +358,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 214)
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 214, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -374,6 +394,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'brook-question', QUESTION_STILL, QUESTION_MOVEMENT, 0
     elif passage == 214:
         folder, protected, movement, tolerance = 'fair-price', PRICE_STILL, PRICE_MOVEMENT, 0
+    elif passage == 'sA2':
+        folder, protected, movement, tolerance = 'basket-maker', MAKER_STILL, MAKER_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -421,7 +443,7 @@ def check(browser, width, height):
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
     for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 'sA1', 207, 215, 221, 520):
-        if passage in ('sK1', 'sA1'):
+        if passage in ('sK1', 'sA1', 'sA2'):
             page.evaluate('key => renderSecret(key)', passage)
         else:
             page.evaluate('id => render(String(id))', passage)
@@ -432,12 +454,18 @@ def check(browser, width, height):
                              if url.startswith('data:image/webp;base64,')}
 
     def expand_spoiler(passage, section):
-        if passage in (55, 'sK1', 'sA1'):
+        if passage in (55, 'sK1', 'sA1', 'sA2'):
             details = page.locator('#plates details')
             summary = details.locator('summary')
             assert summary.inner_text() == ('Compare an ending · Passage 55 (spoiler)' if passage == 55
                                             else 'Compare a secret location (spoiler)')
             assert not details.evaluate('d => d.open') and not section.count()
+            if passage == 'sA2':
+                assert page.locator('#heading').inner_text() == 'Angus · A second secret location'
+                assert page.locator('#plates').inner_text() == summary.inner_text()
+                assert not page.locator('#plates img, #plates .motion-switch').count()
+                assert not page.evaluate('''performance.getEntriesByType('resource')
+                    .some(entry => entry.name.includes('/review-pictures/basket-maker/'))''')
             if phone:
                 summary.tap()
             else:
@@ -446,6 +474,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-maker', 'sA2', 'basket-maker', None),
         ('angus-price', 214, 'fair-price', None),
         ('angus-question', 212, 'brook-question', None),
         ('angus-trade', 211, 'shore-trade', None),
@@ -485,8 +514,11 @@ def check(browser, width, height):
     ]:
         page.locator('#who').select_option(key)
         page.wait_for_function('key => location.hash === "#" + key', arg=key)
-        context = {'sA1': 'Secret location · Passage 205', 'sK1': 'Secret location · Passage 4'}.get(
-            passage, f'Passage {passage}')
+        context = {
+            'sA1': 'Secret location · Passage 205',
+            'sA2': 'Secret location · Passage 214',
+            'sK1': 'Secret location · Passage 4',
+        }.get(passage, f'Passage {passage}')
         label = page.locator('.sub p', has_text=re.compile(context + '$'))
         section = page.locator('#plates section').filter(has=label)
         expand_spoiler(passage, section)
@@ -592,6 +624,12 @@ def check(browser, width, height):
                 assert 'otter' in before and 'otter' not in after
                 assert all(word in after for word in ('Mi’kmaw boy', 'three fingers', 'basket', 'Angus', 'knife', 'woman', 'splints', 'canoe'))
                 assert all(word in description for word in ('otter', 'canoe', 'ripples', 'lake'))
+            elif passage == 'sA2':
+                assert section.locator('h2').inner_text() == 'The basket maker’s work'
+                assert 'stands by the lake' in before and 'girl in red' in before
+                assert all(word in after for word in ('Mi’kmaw basket maker', 'black ash', 'hands',
+                                                      'girl watches', 'splints', 'log', 'birchbark home'))
+                assert all(word in description for word in ('glints', 'lake', 'ripples'))
             else:
                 assert all(word in description for word in ('candle', 'log wall', 'pine board'))
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()
