@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Standing to speak · 26 December 2026
+
+[Standing to speak](character-art.html#angus-speaks) · [Evidence and questions](graphics-review.md#standing-to-speak--26-december-2026) · [#270](https://github.com/NSEducation/storygames/pull/270)
+
+Stand up at 224. Compare what the man at the gate asks with the two possible endings, 241 and 240. The count is 72 of 117. Next follow the silent walk in 227.
+
 ## That is why · 26 December 2026
 
 [That is why](character-art.html#angus-refusal) · [Evidence and questions](graphics-review.md#that-is-why--26-december-2026) · [#269](https://github.com/NSEducation/storygames/pull/269)
