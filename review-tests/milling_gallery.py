@@ -641,6 +641,22 @@ STRAIT_MOVEMENT = {
         'light on the water': (0, .44, .174, .56),
     },
 }
+BOSTON_STILL = {
+    246: {
+        'brogues hanging on the wall': (.01, .08, .1, .61),
+        'Kate’s face and gathered cap': (.092, .09, .331, .67),
+        'Angus’s bonnet, eyes and mouth': (.246, 0, .45, .41),
+        'Kate’s hand on Lachlan’s sleeve': (.419, .668, .59, 1),
+        'Lachlan’s face, bundle and grip': (.461, 0, .79, .82),
+        'family, clothing and doorway': (0, 0, .81, 1),
+    },
+}
+BOSTON_MOVEMENT = {
+    246: {
+        'leaves falling beyond the door': (.835, 0, 1, .56),
+        'shade on the path and grass': (.814, .56, 1, 1),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -661,7 +677,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 240, 241, 242, 245, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 240, 241, 242, 245, 246, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -727,6 +743,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'whose-are-we', FAMILY_STILL, FAMILY_MOVEMENT, 0
     elif passage == 241:
         folder, protected, movement, tolerance = 'the-petition', LETTER_STILL, LETTER_MOVEMENT, 0
+    elif passage == 246:
+        folder, protected, movement, tolerance = 'letters-from-boston', BOSTON_STILL, BOSTON_MOVEMENT, 0
     elif passage == 245:
         folder, protected, movement, tolerance = 'across-the-strait', STRAIT_STILL, STRAIT_MOVEMENT, 0
     elif passage == 242:
@@ -763,7 +781,7 @@ def check_recording(passage):
             delta = ImageChops.difference(image, first)
             for name, region in protected[passage].items():
                 assert max(high for _, high in crop(delta, region).getextrema()) <= tolerance, (passage, frame, name)
-            if passage in (224, 225, 226, 227, 240, 241, 242, 245):
+            if passage in (224, 225, 226, 227, 240, 241, 242, 245, 246):
                 # No pixel may change outside the specified areas of light, sky and foliage.
                 for region in movement[passage].values():
                     box = tuple(int(x * size) for x, size in zip(region, delta.size * 2))
@@ -876,6 +894,7 @@ def check(browser, width, height):
         ('angus-letter', 241, 'the-petition', None),
         ('angus-backland', 242, 'back-land', None),
         ('angus-strait', 245, 'across-the-strait', None),
+        ('angus-boston', 246, 'letters-from-boston', None),
         ('angus-silent', 227, 'road-in-the-dark', None),
         ('angus-speaks', 226, 'standing-to-speak', None),
         ('angus-refusal', 225, 'that-is-why', None),
@@ -1202,6 +1221,15 @@ def check(browser, width, height):
                 assert 'stand in a row' in before and 'eagle' in before
                 assert all(word in after for word in ('Kate', 'spindle', 'girl', 'Angus', 'sack', 'bundle', 'ship'))
                 assert 'eagle' not in after and all(word in description for word in ('eagle', 'water'))
+            elif passage == 246:
+                assert page.locator('#who option:checked').inner_text() == 'Angus, Kate and Lachlan'
+                assert section.locator('h2').inner_text() == 'Letters from Boston'
+                assert 'The log house, Unama’ki' in label.inner_text() and '1852' in label.inner_text()
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('Lachlan', 'Kate’s hand', 'English', 'twice'))
+                assert all(word in before for word in ('backs', 'bundle', 'doorway'))
+                assert all(word in after for word in ('Lachlan', 'bundle', 'Kate', 'sleeve', 'Angus', 'path'))
+                assert all(word in description for word in ('leaves', 'shade', 'path'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before

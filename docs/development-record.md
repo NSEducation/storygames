@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Letters from Boston · 26 December 2026
+
+[Letters from Boston](character-art.html#angus-boston) · [Evidence and questions](graphics-review.md#letters-from-boston--26-december-2026) · [#276](https://github.com/NSEducation/storygames/pull/276)
+
+Choose Boston in 223. Look at Kate’s hand on Lachlan’s sleeve and follow his glance. Ask what the letters tell us about each person’s use of Gaelic and English. The family dates and local language history need review. Paintings now cover 78 of 117 passages. Next choose paid work in 216 for the lumber camp in 247.
+
 ## Across the Strait · 26 December 2026
 
 [Across the Strait](character-art.html#angus-strait) · [Evidence and questions](graphics-review.md#across-the-strait--26-december-2026) · [#275](https://github.com/NSEducation/storygames/pull/275)

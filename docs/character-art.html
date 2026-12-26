@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.72.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · Across the Strait">
+<meta name="VERSION" content="1.73.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · Letters from Boston">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -384,6 +384,17 @@ const acrossTheStrait={
     [245,'Across the Strait','Ending · The Codroy Valley, Newfoundland · 1852',
      'Two adults and two children stand in a row on the shore. An eagle flies above a ship with white sails.',
      'Kate holds a spindle and a rolled blanket. A girl looks back at her. Angus bends over a sack beside the boat. Behind them a youth carrying a bundle looks towards the ship.']
+  ]
+};
+const lettersFromBoston={
+  id:'angus-boston', label:'Angus, Kate and Lachlan', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'letters-from-boston',
+  note:'Which way is Lachlan’s body turned? Where is he looking? Follow Kate’s hand to his sleeve. Later, when the letters come in English, why do you think she reads each one twice?',
+  motion:{246:'Two leaves tumble past the doorway. Patches of shade shift across the grass and the path.'},
+  moments:[
+    [246,'Letters from Boston','Ending · The log house, Unama’ki · 1852',
+     'Lachlan holds a bundle at his side in a bright doorway. His parents face him, their backs to us.',
+     'Lachlan grips the bundle on his shoulder and smiles back at his parents. Kate rests a hand on his sleeve. Angus leans in, eyes lowered. A path leads past tree stumps and a rail fence.']
   ]
 };
 const emptyTownship={
@@ -1131,7 +1142,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1251,7 +1262,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
