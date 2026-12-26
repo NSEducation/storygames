@@ -490,6 +490,23 @@ FAREWELL_MOVEMENT = {
         'hare’s ears': (.86, .705, .915, .795),
     },
 }
+PETITION_STILL = {
+    224: {
+        'three listeners on the left': (0, 0, .21, .50),
+        'neighbour and listeners behind him, including the woman in a linen cap': (.10, 0, .68, .45),
+        'neighbour’s coat, both hands, pen, paper and the gathered shoe': (.10, .45, .56, 1),
+        'folded hands, bench, Angus’s sleeves, hands and knees': (.55, .31, 1, 1),
+        'Angus’s bonnet, face and both listeners on the right': (.725, 0, 1, .47),
+        'candle holder and ink bottle': (0, .635, .15, .92),
+    },
+}
+PETITION_MOVEMENT = {
+    224: {
+        'flame on the desk': (.04, .50, .075, .63),
+        'flame by the window': (.70, .155, .725, .207),
+        'reflection on the desk': (.015, .925, .10, 1),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -510,7 +527,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -564,6 +581,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'meal-in-the-barrel', MEAL_STILL, MEAL_MOVEMENT, 0
     elif passage == 223:
         folder, protected, movement, tolerance = 'board-against-the-wall', FAREWELL_STILL, FAREWELL_MOVEMENT, 0
+    elif passage == 224:
+        folder, protected, movement, tolerance = 'unsigned-petition', PETITION_STILL, PETITION_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -596,6 +615,12 @@ def check_recording(passage):
             delta = ImageChops.difference(image, first)
             for name, region in protected[passage].items():
                 assert max(high for _, high in crop(delta, region).getextrema()) <= tolerance, (passage, frame, name)
+            if passage == 224:
+                # Only the two flames and the reflection can change, even between listeners.
+                for region in movement[passage].values():
+                    box = tuple(int(x * size) for x, size in zip(region, delta.size * 2))
+                    delta.paste(0, box)
+                assert delta.getbbox() is None, (passage, frame, delta.getbbox())
             if frame < 40:
                 change = ImageChops.difference(image.resize(phone.size), phone)
                 opening = ImageChops.lighter(opening, change.convert('L'))
@@ -664,6 +689,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-petition', 224, 'unsigned-petition', None),
         ('angus-farewell', 223, 'board-against-the-wall', None),
         ('angus-meal', 222, 'meal-in-the-barrel', None),
         ('angus-harvest', 220, 'after-the-rain', None),
@@ -907,6 +933,16 @@ def check(browser, width, height):
                 assert all(word in after for word in ('Kate', 'Angus', 'milling board', 'girl waves',
                                                       'bundle', 'two neighbours', 'cart', 'brown hare'))
                 assert all(word in description for word in ('birds', 'cloud', 'hare', 'ears'))
+            elif passage == 224:
+                assert section.locator('h2').inner_text() == 'The unsigned petition'
+                assert 'Whycocomagh' in label.inner_text() and '1855' in label.inner_text()
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('refuse', 'speak against', 'go home', 'imagined',
+                                                     '1855', 'Mi’kmaq', 'We’koqma’q', '1856', 'sell half'))
+                assert 'Two rows' in before and 'log wall' in before
+                assert all(word in after for word in ('neighbour', 'his petition', 'pen', 'Angus',
+                                                      'knee', 'bench', 'linen cap'))
+                assert all(word in description for word in ('flames', 'desk', 'window', 'ink bottle'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before
