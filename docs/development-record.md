@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The Milling Board · 26 December 2026
+
+[The Milling Board](character-art.html#angus-last-board) · [Evidence and questions](graphics-review.md#the-milling-board--26-december-2026) · [#278](https://github.com/NSEducation/storygames/pull/278)
+
+Take the road or share the meal, stay in 223 and refuse in 224. Follow 225 to the last song. Compare father and son with their first board in 213 and the milling in 215. Ask Gaelic readers about the verses and the work. Angus has paintings in all 34 passages. The book has 80 of 117. Next check Mary’s nursing bag and uniform in 502 against 501 and 503.
+
 ## Money in Your Boot · 26 December 2026
 
 [Money in Your Boot](character-art.html#angus-woods) · [Evidence and questions](graphics-review.md#money-in-your-boot--26-december-2026) · [#277](https://github.com/NSEducation/storygames/pull/277)

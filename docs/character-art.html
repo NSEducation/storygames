@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.74.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · Money in Your Boot">
+<meta name="VERSION" content="1.75.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · The Milling Board">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -406,6 +406,17 @@ const moneyInYourBoot={
     [247,'Money in Your Boot','Ending · A lumber camp in the woods · Winter 1832',
      'Three workers stand in a row beside a log. One holds an axe and another holds a branch. A chickadee flies past the cabin.',
      'Two brothers stretch a cord along a pale strip of wood on a log. One watches the line. The other smiles at Angus, who looks back as he drags a branch through the snow. Across the hollow, a fourth worker cuts a notch in a tree.']
+  ]
+};
+const theMillingBoard={
+  id:'angus-last-board', label:'Angus and his father in 1856', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'the-milling-board',
+  note:'Look at Lachlan’s hand on the board. What did Angus and his father do together in passage 213? Compare this night with the milling in 215. Who starts the song? Who joins in?',
+  motion:{248:'The flames flicker in the hearth and the lantern. Light glints on the wet board.'},
+  moments:[
+    [248,'The Milling Board','Ending · The back land · Fall 1856',
+     'Six people sit in a row along the far side of a long board, their hands on a loop of red cloth. Two children watch from the near side.',
+     'Lachlan sings with one hand flat on the worn board. Angus smiles at his father. Kate looks towards them as she lifts a fold of wet wool. A neighbour looks down at her grip. Two more hands hold the cloth on the near side. One child looks up at Lachlan and another looks down at his hand.']
   ]
 };
 const emptyTownship={
@@ -1153,7 +1164,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1273,7 +1284,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
