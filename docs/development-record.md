@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The board against the wall · 26 December 2026
+
+[The board against the wall](character-art.html#angus-farewell) · [Evidence and questions](graphics-review.md#the-board-against-the-wall--26-december-2026) · [#267](https://github.com/NSEducation/storygames/pull/267)
+
+Reach 223 by either 221 or 222. Find the board and the hare, then follow all three choices. The count is 69 of 117. Next take Stay to the schoolhouse meeting at 224.
+
 ## The meal in the barrel · 26 December 2026
 
 [The meal in the barrel](character-art.html#angus-meal) · [Evidence and questions](graphics-review.md#the-meal-in-the-barrel--26-december-2026) · [#266](https://github.com/NSEducation/storygames/pull/266)
