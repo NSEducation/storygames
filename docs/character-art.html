@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.60.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · The first winter">
+<meta name="VERSION" content="1.61.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · Who helped">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -252,6 +252,17 @@ const firstWinter={
     [218,'The first winter','Unama’ki · 1839',
      'Kate sits by the window with wool in her hands. A wheel stands between her and Angus, who rests one hand on a red cloth.',
      'Kate and Angus sing as they work. Kate draws out wool at the spinning wheel, one foot on the treadle. Angus grips the wet cloth with both hands at the milling board. A spindle and a book lie on a chest.']
+  ]
+};
+const whoHelped={
+  id:'angus-helped', label:'Kate tells the story', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'who-helped',
+  note:'Kate keeps her promise to Kirsty. Take the spindle route at Piktuk. The Mi’kmaw girl tells Kirsty her name twice. Do we hear it? If Angus offers his knife at We’koqma’q, how does the boy tell him what his work is worth?',
+  motion:{219:'The barred owl glides over the hills. Smoke rises from the chimney and light flickers in the window.'},
+  moments:[
+    [219,'Who helped','Unama’ki · Summer 1838',
+     'Kate and Angus sit facing each other on a bench. Two children stand to the left. An owl flies past a log house under the moon.',
+     'We look over a child’s shoulder. Kate holds out an open hand as she tells the story. Angus leans in to listen. A second child looks away. A barred owl spreads its wings above the hills.']
   ]
 };
 const emptyTownship={
@@ -999,7 +1010,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1119,7 +1130,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
