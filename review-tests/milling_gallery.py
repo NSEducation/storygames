@@ -657,6 +657,30 @@ BOSTON_MOVEMENT = {
         'shade on the path and grass': (.814, .56, 1, 1),
     },
 }
+WOODS_STILL = {
+    247: {
+        'distant worker, hands and axe': (.058, .235, .14, .37),
+        'Angus’s bonnet, eyes and mouth': (.202, .025, .272, .16),
+        'Angus’s jaw and collar': (.216, .16, .276, .216),
+        'Angus’s coat and mitten': (.237, .184, .32, .63),
+        'branch in Angus’s hand': (.32, .442, .41, .665),
+        'both brogues and lower legs': (.166, .636, .409, .966),
+        'tips of the branch': (.409, .57, .62, .834),
+        'both brothers’ faces and hats': (.736, .04, 1, .46),
+        'sleeves, hands, cord and timber': (.64, .302, 1, 1),
+    },
+}
+WOODS_MOVEMENT = {
+    247: {
+        'chickadee on the stump': (0, .602, .078, .759),
+        'snow above the distant worker': (0, 0, .154, .228),
+        'snow behind Angus': (.155, 0, .231, .495),
+        'snow in the pines': (.279, 0, .526, .419),
+        'smoke above the roof': (.526, 0, .624, .261),
+        'snow beyond the roof': (.624, 0, .736, .223),
+        'snow beside the path': (.414, .392, .634, .566),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -677,7 +701,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 240, 241, 242, 245, 246, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 240, 241, 242, 245, 246, 247, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -743,6 +767,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'whose-are-we', FAMILY_STILL, FAMILY_MOVEMENT, 0
     elif passage == 241:
         folder, protected, movement, tolerance = 'the-petition', LETTER_STILL, LETTER_MOVEMENT, 0
+    elif passage == 247:
+        folder, protected, movement, tolerance = 'money-in-your-boot', WOODS_STILL, WOODS_MOVEMENT, 0
     elif passage == 246:
         folder, protected, movement, tolerance = 'letters-from-boston', BOSTON_STILL, BOSTON_MOVEMENT, 0
     elif passage == 245:
@@ -781,8 +807,8 @@ def check_recording(passage):
             delta = ImageChops.difference(image, first)
             for name, region in protected[passage].items():
                 assert max(high for _, high in crop(delta, region).getextrema()) <= tolerance, (passage, frame, name)
-            if passage in (224, 225, 226, 227, 240, 241, 242, 245, 246):
-                # No pixel may change outside the specified areas of light, sky and foliage.
+            if passage in (224, 225, 226, 227, 240, 241, 242, 245, 246, 247):
+                # No pixel may change outside the named areas of the setting.
                 for region in movement[passage].values():
                     box = tuple(int(x * size) for x, size in zip(region, delta.size * 2))
                     delta.paste(0, box)
@@ -860,6 +886,20 @@ def check(browser, width, height):
             sky = STRAIT_MOVEMENT[245]['eagle in open sky']
             box = tuple(int(x * size) for x, size in zip(sky, change.size * 2))
             assert sum(change.crop(box).histogram()[8:]) > 20
+        elif passage == 247:
+            # The book adds the chickadee to the bare stump in the standalone painting.
+            art = page.locator('#sheet svg.art').first
+            bird = art.locator('[data-animal=chickadee]')
+            assert bird.count() == 1 and bird.get_attribute('role') == 'button'
+            assert bird.get_attribute('tabindex') == '0'
+            art.evaluate("e => e.scrollIntoView({block:'center', behavior:'instant'})")
+            resting = frame(art)
+            bird.evaluate("e => e.style.visibility = 'hidden'")
+            change = ImageChops.difference(resting, frame(art)).convert('L')
+            bird.evaluate("e => e.style.removeProperty('visibility')")
+            stump = WOODS_MOVEMENT[247]['chickadee on the stump']
+            box = tuple(int(x * size) for x, size in zip(stump, change.size * 2))
+            assert sum(change.crop(box).histogram()[8:]) > 20
         elif passage == 242:
             # The fox is in the painting. Keep a single keyboard target in the book.
             fox = page.locator('#sheet svg.art [data-animal=fox]')
@@ -895,6 +935,7 @@ def check(browser, width, height):
         ('angus-backland', 242, 'back-land', None),
         ('angus-strait', 245, 'across-the-strait', None),
         ('angus-boston', 246, 'letters-from-boston', None),
+        ('angus-woods', 247, 'money-in-your-boot', None),
         ('angus-silent', 227, 'road-in-the-dark', None),
         ('angus-speaks', 226, 'standing-to-speak', None),
         ('angus-refusal', 225, 'that-is-why', None),
@@ -1230,6 +1271,16 @@ def check(browser, width, height):
                 assert all(word in before for word in ('backs', 'bundle', 'doorway'))
                 assert all(word in after for word in ('Lachlan', 'bundle', 'Kate', 'sleeve', 'Angus', 'path'))
                 assert all(word in description for word in ('leaves', 'shade', 'path'))
+            elif passage == 247:
+                assert page.locator('#who option:checked').inner_text() == 'Angus in the lumber camp'
+                assert section.locator('h2').inner_text() == 'Money in Your Boot'
+                assert 'A lumber camp in the woods' in label.inner_text() and 'Winter 1832' in label.inner_text()
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('cord', 'brothers from We’koqma’q', 'pay', 'Angus'))
+                assert all(word in before for word in ('stand in a row', 'axe', 'branch', 'chickadee'))
+                assert all(word in after for word in ('brothers', 'cord', 'log', 'Angus', 'branch', 'notch'))
+                assert 'chickadee' not in after
+                assert all(word in description for word in ('snow', 'smoke', 'chickadee', 'stump'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before
