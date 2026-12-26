@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The Petition · 26 December 2026
+
+[The Petition](character-art.html#angus-letter) · [Evidence and questions](graphics-review.md#the-petition--26-december-2026) · [#274](https://github.com/NSEducation/storygames/pull/274)
+
+At 226 choose to write. Follow the pen to the fresh page and look for the earlier draft by the ink bottle. Check what Kate asks Angus to do, what the visitor wanted recorded and what remains unknown. Compare this with 240. The 224 schoolhouse has its own gallery link. The count is 76 of 117. Next go from 223 to the Codroy Valley in 245.
+
 ## Whose Are We? · 26 December 2026
 
 [Whose Are We?](character-art.html#angus-family) · [Evidence and questions](graphics-review.md#whose-are-we--26-december-2026) · [#273](https://github.com/NSEducation/storygames/pull/273)

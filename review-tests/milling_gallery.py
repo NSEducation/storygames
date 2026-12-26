@@ -588,6 +588,24 @@ FAMILY_MOVEMENT = {
         'grass left of the path': (0, .698, .092, .95),
     },
 }
+LETTER_STILL = {
+    241: {
+        'Angus, bonnet, coat, hands, pen and ink bottle': (0, 0, .628, 1),
+        'earlier draft': (.30, .95, .654, 1),
+        'lamp base': (.66, .53, .73, .75),
+        'brogues on the wall': (.74, .05, .84, .56),
+    },
+}
+LETTER_MOVEMENT = {
+    241: {
+        'lamp flame': (.646, .33, .73, .53),
+        'light on the table': (.641, .75, .743, .985),
+        'sparks': (.925, .226, .995, .434),
+        'hearth flame': (.923, .434, .997, .59),
+        'embers': (.923, .594, 1, .69),
+        'firelight on the stone': (.855, .35, .923, .641),
+    },
+}
 BACK_LAND_STILL = {
     242: {
         'Angus seated on the stone': (0, 0, .386, 1),
@@ -627,7 +645,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 240, 242, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 224, 225, 226, 227, 240, 241, 242, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -691,6 +709,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'road-in-the-dark', NIGHT_STILL, NIGHT_MOVEMENT, 0
     elif passage == 240:
         folder, protected, movement, tolerance = 'whose-are-we', FAMILY_STILL, FAMILY_MOVEMENT, 0
+    elif passage == 241:
+        folder, protected, movement, tolerance = 'the-petition', LETTER_STILL, LETTER_MOVEMENT, 0
     elif passage == 242:
         folder, protected, movement, tolerance = 'back-land', BACK_LAND_STILL, BACK_LAND_MOVEMENT, 0
     elif passage == 215:
@@ -725,7 +745,7 @@ def check_recording(passage):
             delta = ImageChops.difference(image, first)
             for name, region in protected[passage].items():
                 assert max(high for _, high in crop(delta, region).getextrema()) <= tolerance, (passage, frame, name)
-            if passage in (224, 225, 226, 227, 240, 242):
+            if passage in (224, 225, 226, 227, 240, 241, 242):
                 # No pixel may change outside the specified areas of light, sky and foliage.
                 for region in movement[passage].values():
                     box = tuple(int(x * size) for x, size in zip(region, delta.size * 2))
@@ -821,6 +841,7 @@ def check(browser, width, height):
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
         ('angus-family', 240, 'whose-are-we', None),
+        ('angus-letter', 241, 'the-petition', None),
         ('angus-backland', 242, 'back-land', None),
         ('angus-silent', 227, 'road-in-the-dark', None),
         ('angus-speaks', 226, 'standing-to-speak', None),
@@ -1118,6 +1139,16 @@ def check(browser, width, height):
                 assert 'stand in a row' in before and 'sheep' in before
                 assert all(word in after for word in ('Kate', 'Angus', 'log house', 'book', 'grandchild', 'lake'))
                 assert 'gull' not in after and all(word in description for word in ('gull', 'lake', 'grass'))
+            elif passage == 241:
+                assert page.locator('#who option:checked').inner_text() == 'Angus writes as a witness'
+                assert section.locator('h2').inner_text() == 'The Petition'
+                assert 'The log house' in label.inner_text() and '1855' in label.inner_text()
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('We’koqma’q', 'already petitioned', 'Mi’kmaw man',
+                                                      'English', 'Kate', 'spelling', 'witness', 'Halifax'))
+                assert 'stool' in before and 'pot' in before
+                assert all(word in after for word in ('Angus', 'letter', 'pen', 'ink bottle', 'brogues'))
+                assert all(word in description for word in ('lamp flame', 'table', 'fire'))
             elif passage == 242:
                 assert section.locator('h2').inner_text() == 'Back Land'
                 assert 'Whycocomagh' in label.inner_text() and 'Many years later' in label.inner_text()

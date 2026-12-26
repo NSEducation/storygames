@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.70.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · Whose Are We?">
+<meta name="VERSION" content="1.71.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · The Petition">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -351,6 +351,17 @@ const whoseAreWe={
     [240,'Whose Are We?','Ending · The back land, Unama’ki · 1860s',
      'Angus, Kate and their two grandchildren stand in a row. A gull flies above a sheep near the log house.',
      'Kate sits beside Angus outside their log house. A book rests in her lap. One grandchild turns towards her as the other runs ahead. Angus looks towards the lake beyond the fields.']
+  ]
+};
+const thePetition={
+  id:'angus-letter', label:'Angus writes as a witness', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'the-petition',
+  note:'The Mi’kmaq at We’koqma’q had already petitioned the government to stop settlers taking their land. In the story, a Mi’kmaw man asks Angus to write in English about what he saw. Kate makes him copy the letter again to fix his spelling. What can Angus say as a witness? Does he ever learn whether anyone in Halifax read it?',
+  motion:{241:'The lamp flame flickers, its reflection shifts on the table and sparks rise from the fire.'},
+  moments:[
+    [241,'The Petition','Ending · The log house, Unama’ki · 1855',
+     'Angus sits on a stool, pen in hand. A lamp hangs above the table and a pot hangs over the fire.',
+     'Angus bends low over his letter. One hand holds the paper flat as his pen touches the page. Another sheet lies beside the ink bottle. A pair of brogues hangs by the hearth.']
   ]
 };
 const backLand={
@@ -1109,7 +1120,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,backLand,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1229,7 +1240,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,backLand].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
