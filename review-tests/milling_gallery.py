@@ -469,6 +469,27 @@ MEAL_MOVEMENT = {
         'firelight on stone': (.636, .145, .68, .34),
     },
 }
+FAREWELL_STILL = {
+    223: {
+        'log wall, board and shoes': (0, 0, .22, 1),
+        'Angus’s bonnet, hair, face, coat and hands': (.15, 0, .43, 1),
+        'Kate’s cap, hair, face, hands and apron': (.37, 0, .59, 1),
+        'girl’s head, braid, ribbon, raised hand and dress': (.55, .23, .7, 1),
+        'young man’s cap, hair and face': (.69, .21, .75, .33),
+        'coat, hands, tied bundle, trousers and shoes': (.68, .31, .78, .86),
+        'neighbour leaning over the sacks': (.785, .26, .91, .67),
+        'neighbour looking back': (.903, .225, .96, .41),
+        'cart, sacks, both neighbours’ hands and wheels': (.81, .33, 1, .69),
+        'hare below its ears': (.85, .80, .96, .95),
+    },
+}
+FAREWELL_MOVEMENT = {
+    223: {
+        'birds above the ridge': (.67, 0, 1, .16),
+        'low cloud on the hills': (.75, .175, .91, .26),
+        'hare’s ears': (.86, .705, .915, .795),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -489,7 +510,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 'sA2')
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 'sA2')
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -541,6 +562,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'after-the-rain', FIELD_STILL, FIELD_MOVEMENT, 0
     elif passage == 222:
         folder, protected, movement, tolerance = 'meal-in-the-barrel', MEAL_STILL, MEAL_MOVEMENT, 0
+    elif passage == 223:
+        folder, protected, movement, tolerance = 'board-against-the-wall', FAREWELL_STILL, FAREWELL_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -613,6 +636,9 @@ def check(browser, width, height):
             owl.evaluate("e => e.style.visibility = 'hidden'")
             empty_sky = frame(art)
             owl.evaluate("e => e.style.removeProperty('visibility')")
+        elif passage == 223:
+            # The hare is painted in the grass. Keep its discovery target in the book.
+            assert page.locator('#sheet svg.art [data-animal=hare]').count() == 1
         # Other entries use the main painting itself.
         pictures[passage] = {base64.b64decode(url.split(',', 1)[1]) for url in urls
                              if url.startswith('data:image/webp;base64,')}
@@ -638,6 +664,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-farewell', 223, 'board-against-the-wall', None),
         ('angus-meal', 222, 'meal-in-the-barrel', None),
         ('angus-harvest', 220, 'after-the-rain', None),
         ('angus-helped', 219, 'who-helped', None),
@@ -871,6 +898,15 @@ def check(browser, width, height):
                 assert all(word in after for word in ('Mi’kmaw man', 'two tied parcels', 'Angus',
                                                       'Kate', 'scoop', 'bag', 'child', 'stumps'))
                 assert all(word in description for word in ('snow', 'flames', 'pot', 'stones'))
+            elif passage == 223:
+                assert section.locator('h2').inner_text() == 'The board against the wall'
+                assert 'We’koqma’q' in label.inner_text() and '1851' in label.inner_text()
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('213', '215', 'neighbours', 'board'))
+                assert 'Four people' in before and 'white hare' in before
+                assert all(word in after for word in ('Kate', 'Angus', 'milling board', 'girl waves',
+                                                      'bundle', 'two neighbours', 'cart', 'brown hare'))
+                assert all(word in description for word in ('birds', 'cloud', 'hare', 'ears'))
             elif passage == 'sA2':
                 assert section.locator('h2').inner_text() == 'The basket maker’s work'
                 assert 'stands by the lake' in before and 'girl in red' in before

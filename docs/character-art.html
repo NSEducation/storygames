@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.63.0">
-<meta name="VERSION_LABEL" content="December 26, 2026 · The meal in the barrel">
+<meta name="VERSION" content="1.64.0">
+<meta name="VERSION_LABEL" content="December 26, 2026 · The board against the wall">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -285,6 +285,17 @@ const mealInTheBarrel={
     [222,'The meal in the barrel','Unama’ki · Winter 1847',
      'Four people face away from us in a row at a long table. Light comes through a window on the left.',
      'The Mi’kmaw man sets two tied parcels on the table and meets Angus’s eye. Kate holds a scoop of oatmeal over the bag she and Angus hold open. A child looks up. Two stumps stand in the snow outside.']
+  ]
+};
+const boardAgainstTheWall={
+  id:'angus-farewell', label:'Saying goodbye to neighbours', game:'The Milling Table',
+  slug:'milling-table', key:'angus', folder:'board-against-the-wall',
+  note:'Look back at passage 213, when Angus and his father made the board. In 215 the neighbours gathered around it to sing and mill the cloth. What might Angus remember as he looks at it now? What does the cart tell you? What is still up to you?',
+  motion:{223:'Two birds fly over the ridge. Low cloud drifts through the hills. The hare turns its ears.'},
+  moments:[
+    [223,'The board against the wall','Near We’koqma’q in Unama’ki · 1851',
+     'Four people stand apart outside a log house. One carries a bundle. A board leans in front of the house. A white hare sits at the lower right.',
+     'Kate looks at Angus. He looks at the milling board against the log wall. A girl waves. A young man holds a bundle as two neighbours load a cart. A brown hare sits in the grass.']
   ]
 };
 const emptyTownship={
@@ -1032,7 +1043,7 @@ const millingBoard={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
-art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,emptyTownship,basketMaker);
+art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -1152,7 +1163,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
