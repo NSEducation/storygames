@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two crossings at a wedding · 26 December 2026
+
+[The wedding](character-art.html#angus-wedding) · [Evidence and questions](graphics-review.md#two-crossings-at-a-wedding--26-december-2026) · [#262](https://github.com/NSEducation/storygames/pull/262)
+
+At the dance choose to keep building on the back land. Watch Kate at the wedding. Compare asking her to marry Angus with asking about her grandmother first. Both ways lead to a winter in the log house. The count is 64 of 117. Next paint the spinning and milling in 218.
+
 ## Close to the floor · 26 December 2026
 
 [The dancers](character-art.html#angus-dance) · [Evidence and questions](graphics-review.md#close-to-the-floor--26-december-2026) · [#261](https://github.com/NSEducation/storygames/pull/261)
