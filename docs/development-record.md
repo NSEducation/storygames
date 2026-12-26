@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## John’s letter · 26 December 2026
+
+[John’s letter](character-art.html#mary-letter) · [Evidence and questions](graphics-review.md#johns-letter--26-december-2026) · [#283](https://github.com/NSEducation/storygames/pull/283)
+
+Choose to write to John at Antigonish station. Try the letter activity and compare the two ways to reach the ship. The book has 85 of 117 passages in these painting batches. Next follow the market choice to 507.
+
 ## Antigonish station · 26 December 2026
 
 [Antigonish station](character-art.html#mary-station) · [Evidence and questions](graphics-review.md#antigonish-station--26-december-2026) · [#282](https://github.com/NSEducation/storygames/pull/282)
