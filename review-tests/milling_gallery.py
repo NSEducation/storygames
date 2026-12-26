@@ -296,6 +296,28 @@ QUESTION_MOVEMENT = {
         'glints on the lake': (.825, .476, 1, .622),
     },
 }
+PRICE_STILL = {
+    214: {
+        'far shore, trees and sky': (0, 0, .425, .290),
+        'Angus, bonnet and raised knee': (.19, 0, .436, 1),
+        'Angus’s shoulder': (.173, .35, .245, .59),
+        'Angus’s sleeve, coat and knee': (.148, .462, .254, 1),
+        'coat hem, hand, knife and brogue': (.125, .664, .388, 1),
+        'canoe stem and stitching': (.124, .425, .159, .68),
+        'canoe hull, thwart and gunwales': (0, .498, .157, .827),
+        'shore below canoe in Look closer': (0, .821, .15, 1),
+        'price gesture and basket': (.379, .15, .547, 1),
+        'boy, hands and clothes': (.436, 0, .824, 1),
+        'home, woman and splints': (.731, 0, 1, 1),
+    },
+}
+PRICE_MOVEMENT = {
+    214: {
+        'otter': (0, .339, .164, .421),
+        'light on lake': (0, .292, .181, .343),
+        'ripples near canoe': (0, .423, .118, .49),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -316,7 +338,7 @@ BOARD_MOVEMENT = {
         'pine on the right': (.53, .612, .602, .668),
     },
 }
-ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212)
+ANGUS_RECORDINGS = (202, 203, 204, 205, 206, 208, 209, 210, 211, 212, 214)
 SPINDLE_RECORDINGS = (2, 5, 6, 55)
 CLACHAN_RECORDINGS = (3, 4, 'sK1')
 VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
@@ -350,6 +372,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'shore-trade', TRADE_STILL, TRADE_MOVEMENT, 0
     elif passage == 212:
         folder, protected, movement, tolerance = 'brook-question', QUESTION_STILL, QUESTION_MOVEMENT, 0
+    elif passage == 214:
+        folder, protected, movement, tolerance = 'fair-price', PRICE_STILL, PRICE_MOVEMENT, 0
     elif passage == 215:
         folder, protected, movement, tolerance = 'milling-board', BOARD_STILL, BOARD_MOVEMENT, 0
     elif passage in CLACHAN_RECORDINGS:
@@ -422,6 +446,7 @@ def check(browser, width, height):
 
     page.goto(SITE + 'docs/character-art.html#croft')
     for key, passage, folder, interview in [
+        ('angus-price', 214, 'fair-price', None),
         ('angus-question', 212, 'brook-question', None),
         ('angus-trade', 211, 'shore-trade', None),
         ('angus-axe', 210, 'spring-axe', None),
@@ -563,6 +588,10 @@ def check(browser, width, height):
                 assert 'eagle' in before and 'eagle' not in after
                 assert all(word in after for word in ('Mi’kmaw boy', 'ash', 'brook', 'Angus', 'sister', 'woman', 'basket', 'canoe'))
                 assert all(word in description for word in ('eagle', 'lake', 'brook', 'glints'))
+            elif passage == 214:
+                assert 'otter' in before and 'otter' not in after
+                assert all(word in after for word in ('Mi’kmaw boy', 'three fingers', 'basket', 'Angus', 'knife', 'woman', 'splints', 'canoe'))
+                assert all(word in description for word in ('otter', 'canoe', 'ripples', 'lake'))
             else:
                 assert all(word in description for word in ('candle', 'log wall', 'pine board'))
             assert button.get_attribute('aria-label') == 'Show still for ' + section.locator('h2').inner_text()

@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A fair price · 25 December 2026
+
+[At the basket](character-art.html#angus-price) · [Evidence and questions](graphics-review.md#a-fair-price--25-december-2026) · [#258](https://github.com/NSEducation/storygames/pull/258)
+
+Offer the knife at 212. The boy names his price in 214. Notice the three fingers, who has the knife and what the woman is doing. Try the eleven notes and the otter at phone and Chromebook sizes. Next open the glint on the stones and visit the basket maker in sA2. Check the ash work with makers and compare all three approaches to 213.
+
 ## A question by the brook · 25 December 2026
 
 [Beside the brook](character-art.html#angus-question) · [Evidence and questions](graphics-review.md#a-question-by-the-brook--25-december-2026) · [#257](https://github.com/NSEducation/storygames/pull/257)
