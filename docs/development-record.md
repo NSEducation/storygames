@@ -8,6 +8,11 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## John’s question · 27 December 2026
+
+[John’s question](character-art.html#mary-johns-question) · [Evidence and questions](graphics-review.md#johns-question--27-december-2026) · [#290](https://github.com/NSEducation/storygames/pull/290)
+
+Choose to stay through the next night. John tells Mary about his friends and asks her a question in Gaelic. Try the riddle, Word memory and the songbook. These batches now cover 91 of 117 passages. Next take the other choice and check the man from Mabou and his neighbours in 513.
 ## Witley Camp · 27 December 2026
 
 [Witley Camp](character-art.html#mary-witley) · [Evidence and questions](graphics-review.md#witley-camp--27-december-2026) · [#289](https://github.com/NSEducation/storygames/pull/289)
