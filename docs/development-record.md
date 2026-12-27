@@ -8,6 +8,11 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Witley Camp · 27 December 2026
+
+[Witley Camp](character-art.html#mary-witley) · [Evidence and questions](graphics-review.md#witley-camp--27-december-2026) · [#289](https://github.com/NSEducation/storygames/pull/289)
+
+At 511 open the glint on the right. After his recovery John visits Witley with Mary. Compare the encounter with Émile’s own story. Try both answers and return to John. The count remains 90 of 117 because this is a secret visit. Next stay with John for the conversation in 512.
 ## Beside John · 27 December 2026
 
 [Beside John](character-art.html#mary-beside-john) · [Evidence and questions](graphics-review.md#beside-john--27-december-2026) · [#288](https://github.com/NSEducation/storygames/pull/288)
