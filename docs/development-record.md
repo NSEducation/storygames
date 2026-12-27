@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The vote and the news from Halifax · 27 December 2026
+
+[The vote](character-art.html#mary-vote) · [The news from Halifax](character-art.html#mary-halifax-news) · [Evidence and questions](graphics-review.md#the-vote-and-the-news-from-halifax--27-december-2026) · [#295](https://github.com/NSEducation/storygames/pull/295)
+
+Check the order to disband, who could vote and the news of the Halifax Explosion. At 518 compare what Mary remembers after each choice in Halifax. These passages bring the painting count to 97 of 117. Next look at her arrival in France in 519 and the way into 520 and 521.
+
 ## A letter in Gaelic · 27 December 2026
 
 [The letter](character-art.html#mary-gaelic-letter) · [The songbook](character-art.html#mary-songbook) · [Evidence and questions](graphics-review.md#a-letter-in-gaelic--27-december-2026) · [#294](https://github.com/NSEducation/storygames/pull/294)
