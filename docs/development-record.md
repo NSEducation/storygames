@@ -1,12 +1,18 @@
 # Storygames development record
 
-**26 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
+**27 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
 
 [Site inventory](#site-inventory) · [Quest graphics](#graphics-in-the-209-quests) · [Artwork standards](#artwork-standards-across-all-five-games) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
+
+## Ten minutes · 27 December 2026
+
+[Ten minutes](character-art.html#mary-ten-minutes) · [Evidence and questions](graphics-review.md#ten-minutes--27-december-2026) · [#291](https://github.com/NSEducation/storygames/pull/291)
+
+When Mary returns to the ward, the patient from Mabou hears Gaelic. Who else joins in? Compare the scene and its image description with the previous drawing of a letter. Both return buttons in Medicines and Healing now restore the story position in 513, Kirsty’s 12 and Mary’s 528. Check the next choice in 12, Undo in 513 and the ending link in 528. These batches now cover 92 of 117 passages. Next compare both memories in 514 and check the bird found in London.
 
 ## John’s question · 27 December 2026
 
