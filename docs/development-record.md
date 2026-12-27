@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Every name · 27 December 2026
+
+[Every name](character-art.html#mary-every-name) · [Evidence and questions](graphics-review.md#every-name--27-december-2026) · [#293](https://github.com/NSEducation/storygames/pull/293)
+
+Read the names with Mary. Compare how much she and the reader know about Émile and Basile after each route. These batches cover 94 of 117 passages. Next take the other choice and write home in 516. Check the hidden songbook and both ways into 517.
+
 ## News from France · 27 December 2026
 
 [News from France](character-art.html#mary-news-from-france) · [Evidence and questions](graphics-review.md#news-from-france--27-december-2026) · [#292](https://github.com/NSEducation/storygames/pull/292)
