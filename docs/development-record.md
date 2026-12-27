@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## News from France · 27 December 2026
+
+[News from France](character-art.html#mary-news-from-france) · [Evidence and questions](graphics-review.md#news-from-france--27-december-2026) · [#292](https://github.com/NSEducation/storygames/pull/292)
+
+Both nights in the ward lead to the newspaper. Try finding the blackbird in London first, then again at Bramshott. These batches now cover 93 of 117 passages. Next read the lists in 515. Compare with the letter and the hidden songbook in 516.
+
 ## Ten minutes · 27 December 2026
 
 [Ten minutes](character-art.html#mary-ten-minutes) · [Evidence and questions](graphics-review.md#ten-minutes--27-december-2026) · [#291](https://github.com/NSEducation/storygames/pull/291)
