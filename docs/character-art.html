@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.84.0">
-<meta name="VERSION_LABEL" content="December 27, 2026 · The ward at Bramshott">
+<meta name="VERSION" content="1.85.0">
+<meta name="VERSION_LABEL" content="December 27, 2026 · Beside John">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -560,6 +560,17 @@ const maryBramshott={
      'Mary pauses with her pencil over a chart and turns towards a soldier holding a letter. Other men drink, read or rest in rows of beds beside a black stove.']
   ]
 };
+const maryBesideJohn={
+  id:'mary-beside-john', label:'Mary and John', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'beside-john',
+  note:'John is talking in Gaelic about the cows at home. Mary answers in Gaelic. Look at their hands. What does John do when he hears his sister’s voice?',
+  motion:{511:'Drops of water slide down the glass in two windows.'},
+  moments:[
+    [511,'Beside John','Bramshott, England · January 1917',
+     'A nurse sits by a hospital bed under a chart. A lamp lights the patient’s face. Two other men lie in beds on either side.',
+     'Mary sits beside her brother John in the lamplit ward. His eyes are closed and his hand rests over hers. Two other men lie in beds by the windows.']
+  ]
+};
 const ward={
   id:'ward', label:'Mary', game:'The Milling Table',
   slug:'milling-table', key:'mary', folder:'road-train',
@@ -802,7 +813,7 @@ const kitchen={
      'At a window in Truro, the mill worker presses her palm to the glass. A telegraph boy on a bicycle looks down towards her gate. Two children walk along the street, one carrying books.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
@@ -1382,7 +1393,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
