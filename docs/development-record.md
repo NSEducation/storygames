@@ -8,6 +8,11 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The ward at Bramshott · 27 December 2026
+
+[The ward at Bramshott](character-art.html#mary-bramshott) · [Evidence and questions](graphics-review.md#the-ward-at-bramshott--27-december-2026) · [#287](https://github.com/NSEducation/storygames/pull/287)
+
+What tells you how busy the ward is? Try Mary’s two routes from Antigonish and compare what she sees here with the hospital on the Halifax relief route. The book has 89 of 117 passages in these painting batches. Next follow John from Witley Camp in 511 and review both choices.
 ## London in the rain · 27 December 2026
 
 [London in the rain](character-art.html#mary-london) · [Evidence and questions](graphics-review.md#london-in-the-rain--27-december-2026) · [#286](https://github.com/NSEducation/storygames/pull/286)
