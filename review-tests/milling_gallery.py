@@ -920,6 +920,32 @@ EVERY_NAME_MOVEMENT = {
         'sill': (0.71936, 0.09642, 0.95984, 0.25464),
     }
 }
+GAELIC_LETTER_STILL = {
+    516: {
+        'Mary, her veil, both hands and pen': (0.33986, 0.0, 1.0, 1.0),
+        'inkwell, writing and both strokes': (0.06952, 0.48331, 0.47631, 0.77132),
+        'lower edge of the letter': (0.15448, 0.77132, 0.54068, 1.0),
+        'window where the clue appears in the story': (0.2585, 0.0, 0.33471, 0.38443),
+    },
+    'sM2': {
+        'veil, window and right page': (0.43666, 0.0, 1.0, 1.0),
+        'open pages, crease, cover and print': (0.18023, 0.29913, 0.72091, 1.0),
+        'bent corner and binding': (0.0, 0.43881, 0.21112, 1.0),
+    },
+}
+GAELIC_LETTER_MOVEMENT = {
+    516: {
+        'lamplight': (0.0, 0.0, 0.15705, 0.23239),
+        'dust and light beside the shade': (0.0, 0.23239, 0.25129, 0.48084),
+        'dust above the sill': (0.15499, 0.0, 0.25077, 0.24104),
+        'reflection on the wood': (0.0, 0.76143, 0.10968, 1.0),
+    },
+    'sM2': {
+        'brass lamp': (0.0, 0.0, 0.14933, 0.26947),
+        'dust above the book': (0.1483, 0.0, 0.43151, 0.27689),
+        'reflection on the wood': (0.0, 0.26947, 0.17405, 0.42522),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -1024,6 +1050,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'news-from-france', NEWS_STILL, NEWS_MOVEMENT, 0
     elif passage == 515:
         folder, protected, movement, tolerance = 'every-name', EVERY_NAME_STILL, EVERY_NAME_MOVEMENT, 0
+    elif passage in (516, 'sM2'):
+        folder, protected, movement, tolerance = 'a-letter-in-gaelic', GAELIC_LETTER_STILL, GAELIC_LETTER_MOVEMENT, 0
     elif passage == 'sM1':
         folder, protected, movement, tolerance = 'witley-camp', WITLEY_STILL, WITLEY_MOVEMENT, 0
     elif passage == 511:
@@ -1058,7 +1086,7 @@ def check_recording(passage):
     with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}-motion.webp') as clip:
         assert clip.size == (1056, 440) and clip.n_frames == 160 and clip.info['loop'] == 0
         first = clip.convert('RGB')
-        if passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515):
+        if passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2'):
             # The recording must retain the same framing as the standalone painting.
             with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}.webp') as painting:
                 still = painting.convert('RGB').resize(first.size)
@@ -1086,7 +1114,7 @@ def check_recording(passage):
                 for x in range(int(.77 * image.width), image.width):
                     top = int((315 + .225 * (x * 1942 / image.width - 1500)) * image.height / 809)
                     assert not delta.crop((x, top, x + 1, image.height)).getbbox(), (passage, frame, x)
-            if passage in (224, 225, 226, 227, 240, 241, 242, 245, 246, 247, 248, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515):
+            if passage in (224, 225, 226, 227, 240, 241, 242, 245, 246, 247, 248, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2'):
                 # No pixel may change outside the named areas of the setting.
                 for region in movement[passage].values():
                     box = tuple(int(x * size) for x, size in zip(region, delta.size * 2))
@@ -1111,8 +1139,9 @@ def check(browser, width, height):
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto(SITE + 'milling-table/#character=angus', timeout=90000)
     pictures = {}
-    for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 'sA1', 207, 215, 221, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 520):
-        if passage in ('sK1', 'sA1', 'sA2', 'sM1'):
+    letter_descriptions = {}
+    for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 'sA1', 207, 215, 221, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 520):
+        if passage in ('sK1', 'sA1', 'sA2', 'sM1', 'sM2'):
             page.evaluate('key => renderSecret(key)', passage)
         else:
             page.evaluate('id => render(String(id))', passage)
@@ -1236,6 +1265,15 @@ def check(browser, width, height):
             assert page.evaluate('!STORY[515].snd.length && quietPassage("515")')
             assert not art.locator('[data-animal], [data-glint], .anim-breathe, .story-lid').count()
             assert art.locator('.letter-dust').count() == 10
+        elif passage in (516, 'sM2'):
+            art = page.locator('#sheet svg.art').first
+            letter_descriptions[passage] = art.get_attribute('aria-label')
+            notes = art.locator('[data-tip]').evaluate_all(
+                'nodes => [...new Set(nodes.map(node => node.dataset.tip.split("|")[0]))]')
+            expected = {'Letter', 'Blacked-out words'} if passage == 516 else {'Songbook', 'Nurse’s veil'}
+            assert set(notes) == expected
+            assert not art.locator('[data-animal], .anim-breathe, .story-lid').count()
+            assert art.locator('[data-glint=g5]').count() == int(passage == 516)
         elif passage == 511:
             art = page.locator('#sheet svg.art').first
             notes = art.locator('[data-tip]').evaluate_all(
@@ -1309,22 +1347,24 @@ def check(browser, width, height):
                              if url.startswith('data:image/webp;base64,')}
 
     def expand_spoiler(passage, section):
-        if passage in (55, 'sK1', 'sA1', 'sA2', 'sM1'):
+        if passage in (55, 'sK1', 'sA1', 'sA2', 'sM1', 'sM2'):
             details = page.locator('#plates details')
             summary = details.locator('summary')
             assert summary.inner_text() == ('Compare an ending · Passage 55 (spoiler)' if passage == 55
                                             else 'Compare a secret location (spoiler)')
             assert not details.evaluate('d => d.open') and not section.count()
-            if passage in ('sA2', 'sM1'):
+            if passage in ('sA2', 'sM1', 'sM2'):
                 heading, folder = {
                     'sA2': ('Angus · A second secret location', 'basket-maker'),
                     'sM1': ('Mary · A secret location', 'witley-camp'),
+                    'sM2': ('Mary · A second secret location', 'a-letter-in-gaelic'),
                 }[passage]
                 assert page.locator('#heading').inner_text() == heading
                 assert page.locator('#plates').inner_text() == summary.inner_text()
                 assert not page.locator('#plates img, #plates .motion-switch').count()
                 assert not page.evaluate('''name => performance.getEntriesByType('resource')
-                    .some(entry => entry.name.includes('/review-pictures/' + name + '/'))''', folder)
+                    .some(entry => entry.name.includes('/review-pictures/' + name + '/')
+                          && (name !== 'a-letter-in-gaelic' || entry.name.includes('sM2')))''', folder)
             if phone:
                 summary.tap()
             else:
@@ -1403,6 +1443,8 @@ def check(browser, width, height):
         ('mary-ten-minutes', 513, 'ten-minutes', None),
         ('mary-news-from-france', 514, 'news-from-france', None),
         ('mary-every-name', 515, 'every-name', None),
+        ('mary-gaelic-letter', 516, 'a-letter-in-gaelic', None),
+        ('mary-songbook', 'sM2', 'a-letter-in-gaelic', None),
         ('ward', 520, 'road-train', 522),
     ]:
         page.locator('#who').select_option(key)
@@ -1412,6 +1454,7 @@ def check(browser, width, height):
             'sA2': 'Secret location · Passage 214',
             'sK1': 'Secret location · Passage 4',
             'sM1': 'Secret location · Passage 511',
+            'sM2': 'Secret location · Passage 516',
         }.get(passage, f'Passage {passage}')
         label = page.locator('.sub p', has_text=re.compile(context + '$'))
         section = page.locator('#plates section').filter(has=label)
@@ -1512,7 +1555,7 @@ def check(browser, width, height):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             print(width, key, passage, 'secret still and full-size links passed', flush=True)
             continue
-        if (folder in ('spindle', 'clachan') or passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515)
+        if (folder in ('spindle', 'clachan') or passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2')
                 or passage in VOYAGE_RECORDINGS):
             assert button.get_attribute('aria-label') == 'Play animation for ' + section.locator('h2').inner_text()
         if phone:
@@ -1975,6 +2018,29 @@ def check(browser, width, height):
             for path in (ROOT / (directory + 'earlier-515.webp'), picture):
                 with Image.open(path) as still:
                     assert still.size == (1942, 809) and still.n_frames == 1
+        if passage in (516, 'sM2'):
+            assert page.locator('#start').evaluate('a => a.href') == SITE + 'milling-table/#character=mary'
+            if passage == 516:
+                title = 'A letter in Gaelic'
+                assert page.locator('#who option:checked').inner_text() == 'Mary · A letter in Gaelic'
+                assert label.inner_text() == 'Bramshott, England · April 1917 · Passage 516'
+                note = page.locator('#plates > .note').inner_text()
+                assert all(word in note for word in ('Mary', 'mother', 'Gaelic', 'English', 'sounds'))
+                assert all(word in before for word in ('letter', 'inkwell', 'strokes'))
+                assert all(word in after for word in ('Mary', 'pen', 'letter'))
+            else:
+                title = 'The songbook'
+                assert label.inner_text() == 'Secret location · Passage 516'
+                assert all(word in before for word in ('songbook', 'cap'))
+                assert all(word in after for word in ('songbook', 'veil'))
+            assert section.locator('h2').inner_text() == title
+            assert after == letter_descriptions[passage]
+            description = updated.get_attribute('alt').removeprefix('Updated illustration. ' + after).lower()
+            assert all(word in description for word in ('dust', 'lamp', 'wood'))
+            assert button.get_attribute('aria-label') == 'Show still for ' + title
+            for path in (ROOT / (directory + f'earlier-{stem}.webp'), picture):
+                with Image.open(path) as still:
+                    assert still.size == (1942, 809) and still.n_frames == 1
         if passage in (33, 50, 58):
             animal = 'moose' if passage == 33 else 'gull'
             assert animal not in after.lower()
@@ -1985,7 +2051,7 @@ def check(browser, width, height):
         if passage == 54:
             assert 'hare' in before.lower() and 'hare' in after.lower()
             assert 'wrist' in after.lower() and 'snowshoes' in after.lower()
-        if passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515) or passage in KIRSTY_RECORDINGS:
+        if passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2') or passage in KIRSTY_RECORDINGS:
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
@@ -2016,7 +2082,7 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
-    for number in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, *KIRSTY_RECORDINGS):
+    for number in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', *KIRSTY_RECORDINGS):
         check_recording(number)
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))

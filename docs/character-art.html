@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.90.0">
-<meta name="VERSION_LABEL" content="December 27, 2026 · Every name">
+<meta name="VERSION" content="1.91.0">
+<meta name="VERSION_LABEL" content="December 27, 2026 · A letter in Gaelic">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -625,6 +625,27 @@ const maryEveryName={
      'Over Mary’s shoulder, past her white veil, we see her finger resting beside a crease in one of the newspaper’s narrow columns of names.']
   ]
 };
+const maryGaelicLetter={
+  id:'mary-gaelic-letter', label:'Mary · A letter in Gaelic', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'a-letter-in-gaelic',
+  note:'Mary and her mother speak Gaelic together. At school Mary learned to write in English. How will she get the sounds of Gaelic onto the page? How will her mother read them?',
+  motion:{516:'Dust drifts beside the lamp. The light on the wood brightens and fades.'},
+  moments:[
+    [516,'A letter in Gaelic','Bramshott, England · April 1917',
+     'Two black strokes cross lines on a letter. A pen rests in an inkwell beside it. A glint shines on the table.',
+     'Mary pauses with her pen over a letter to her mother in Gaelic. Two strokes of black ink cross the writing beside the lamp.']
+  ]
+};
+const marySongbook={
+  id:'mary-songbook', label:'Mary · A second secret location', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'a-letter-in-gaelic',
+  moments:[],
+  motion:{sM2:'Dust drifts above the book. Lamplight shifts on the wood.'},
+  summary:'Compare a secret location (spoiler)',
+  spoiler:['sM2','The songbook','Secret location · Passage 516',
+    'A songbook lies open on a wooden table beside a small white cap.',
+    'A small, worn songbook in English and Gaelic lies open in lamplight beside a nursing sister’s white veil.']
+};
 const ward={
   id:'ward', label:'Mary', game:'The Milling Table',
   slug:'milling-table', key:'mary', folder:'road-train',
@@ -867,7 +888,7 @@ const kitchen={
      'At a window in Truro, the mill worker presses her palm to the glass. A telegraph boy on a bicycle looks down towards her gate. Two children walk along the street, one carrying books.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
@@ -1447,7 +1468,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;

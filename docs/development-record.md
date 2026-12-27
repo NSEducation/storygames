@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A letter in Gaelic · 27 December 2026
+
+[The letter](character-art.html#mary-gaelic-letter) · [The songbook](character-art.html#mary-songbook) · [Evidence and questions](graphics-review.md#a-letter-in-gaelic--27-december-2026) · [#294](https://github.com/NSEducation/storygames/pull/294)
+
+Follow Mary’s first attempt to write her mother in Gaelic. Compare what she knows about Gaelic in print if she has already found John’s booklet. The letter brings the painting count to 95 of 117 passages. The songbook is a separate discovery. Next follow the two returns to packing in 517.
+
 ## Every name · 27 December 2026
 
 [Every name](character-art.html#mary-every-name) · [Evidence and questions](graphics-review.md#every-name--27-december-2026) · [#293](https://github.com/NSEducation/storygames/pull/293)
