@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## London in the rain · 27 December 2026
+
+[London in the rain](character-art.html#mary-london) · [Evidence and questions](graphics-review.md#london-in-the-rain--27-december-2026) · [#286](https://github.com/NSEducation/storygames/pull/286)
+
+Follow Mary from the ship to London. What can the nurses teach each other? What does Mary let them believe? Try finding the blackbird. The book has 88 of 117 passages in these painting batches. Next try the ward at Bramshott in 510 and both choices after 511.
+
 ## Aboard Missinabie · 27 December 2026
 
 [Aboard Missinabie](character-art.html#mary-ship) · [Evidence and questions](graphics-review.md#aboard-missinabie--27-december-2026) · [#285](https://github.com/NSEducation/storygames/pull/285)
