@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Frank’s joke and two thank-yous · 27 December 2026
+
+[Frank’s joke](character-art.html#mary-frank) · [Two thank-yous](character-art.html#mary-thanks) · [Evidence and questions](graphics-review.md#franks-joke-and-two-thank-yous--27-december-2026) · [#297](https://github.com/NSEducation/storygames/pull/297)
+
+In the hospital at Étaples try both questions at 522. Compare the people and the exchange of words with Frank’s account in The Words We Carry. These paintings bring the count to 101 of 117. Next check the later conversation about home and the family memory.
+
 ## The boots and the searchlights · 27 December 2026
 
 [The boots](character-art.html#mary-boots) · [The searchlights](character-art.html#mary-searchlights) · [Evidence and questions](graphics-review.md#the-boots-and-the-searchlights--27-december-2026) · [#296](https://github.com/NSEducation/storygames/pull/296)
