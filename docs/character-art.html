@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.91.0">
-<meta name="VERSION_LABEL" content="December 27, 2026 · A letter in Gaelic">
+<meta name="VERSION" content="1.92.0">
+<meta name="VERSION_LABEL" content="December 27, 2026 · The vote and the news from Halifax">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -646,6 +646,28 @@ const marySongbook={
     'A songbook lies open on a wooden table beside a small white cap.',
     'A small, worn songbook in English and Gaelic lies open in lamplight beside a nursing sister’s white veil.']
 };
+const maryVote={
+  id:'mary-vote', label:'Mary · The vote', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'the-vote',
+  note:'Compare this room with the busy ward where Mary turned towards a soldier with a letter. What has changed? Mary can vote in the federal election. She keeps her choice to herself.',
+  motion:{517:'Dust drifts by the windows. Light brightens and fades on the glass and the floor.'},
+  moments:[
+    [517,'The vote','Bramshott, England · autumn 1917',
+     'Two nurses stand between two beds and three closed packing cases under tall windows. Mary holds a stack of linen.',
+     'Mary carries folded linen past two stripped beds toward another nurse and a stack of packing cases.']
+  ]
+};
+const maryHalifaxNews={
+  id:'mary-halifax-news', label:'Mary · News from Halifax', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'the-vote',
+  note:'In England, Mary thinks of a girl who counted out her change at the Halifax market. How much can these two papers tell her about the girl?',
+  motion:{518:'Dust drifts through the window light. The reflection on the bare wood brightens and fades.'},
+  moments:[
+    [518,'News from Halifax','Bramshott, England · December 1917',
+     'A telegram with four lines lies beside a newspaper with a dark band across the top.',
+     'A telegram and a newspaper headline about Halifax lying on a table']
+  ]
+};
 const ward={
   id:'ward', label:'Mary', game:'The Milling Table',
   slug:'milling-table', key:'mary', folder:'road-train',
@@ -888,7 +910,7 @@ const kitchen={
      'At a window in Truro, the mill worker presses her palm to the glass. A telegraph boy on a bicycle looks down towards her gate. Two children walk along the street, one carrying books.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
@@ -1468,7 +1490,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
