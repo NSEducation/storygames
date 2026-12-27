@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.92.0">
-<meta name="VERSION_LABEL" content="December 27, 2026 · The vote and the news from Halifax">
+<meta name="VERSION" content="1.93.0">
+<meta name="VERSION_LABEL" content="December 27, 2026 · The boots and the searchlights">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -668,6 +668,28 @@ const maryHalifaxNews={
      'A telegram and a newspaper headline about Halifax lying on a table']
   ]
 };
+const maryBoots={
+  id:'mary-boots', label:'Mary · The boots', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'boots-and-searchlights',
+  note:'Where can Mary put her foot down without sinking into the mud? Compare the folded Red Ensign by the door with the white flag marked with a red cross. The artist imagined where the flags might be.',
+  motion:{519:'Snow falls between the tents. Light ripples on the puddles.'},
+  moments:[
+    [519,'The boots','Longuenesse, France · January 1918',
+     'Mary and a soldier stand in snow in front of four tents. A white flag with a red cross flies beside a curved shelter.',
+     'Mary steps over the mud onto a board as a soldier finds his footing in falling snow. A folded Red Ensign lies with the kit at the door. A separate white flag with a red cross flies below the Union flag outside the hospital tents.']
+  ]
+};
+const marySearchlights={
+  id:'mary-searchlights', label:'Mary · The searchlights', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'boots-and-searchlights',
+  note:'Follow the boards past the dark tents. What can Mary do for her patients when the lights go out? The artist imagined this view from a hospital camp near Étaples.',
+  motion:{521:'Two searchlights sweep across the sky. Light fades and returns on the clouds and stars.'},
+  moments:[
+    [521,'The searchlights','Étaples, France · May 1918',
+     'Three beams of light spread upwards behind a row of six dark tents. A low glow lights the ground between two of them.',
+     'Hospital tents in the dark, with beams of searchlights crossing a night sky above them']
+  ]
+};
 const ward={
   id:'ward', label:'Mary', game:'The Milling Table',
   slug:'milling-table', key:'mary', folder:'road-train',
@@ -910,7 +932,7 @@ const kitchen={
      'At a window in Truro, the mill worker presses her palm to the glass. A telegraph boy on a bicycle looks down towards her gate. Two children walk along the street, one carrying books.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,maryBoots,marySearchlights,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
@@ -1490,7 +1512,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews,maryBoots,marySearchlights].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
