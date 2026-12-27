@@ -600,7 +600,7 @@ def check(browser, width, height):
             choose(0, 523)
             read(524)
             assert run("trail.includes('523')")
-        assert not art.get_attribute('data-clachan')
+        assert art.get_attribute('data-clachan') == '524'
         glossary('indianagent')
         press('#sheet .story .histterm')
         hist = find('#histpop')
@@ -689,7 +689,7 @@ def check(browser, width, height):
         at(542)
         assert run("PROG.doors.includes('522') && STORY[542].end==='Who Helped'")
         assert find('#sheet .story p').all_inner_texts() == paragraphs(542)
-        assert not art.get_attribute('data-clachan')
+        assert art.get_attribute('data-clachan') == '542'
 
     for market in (False, True):
         if market:

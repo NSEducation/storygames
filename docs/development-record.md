@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Frank on home and Who Helped · 27 December 2026
+
+[Frank on home](character-art.html#mary-homeward) · [Who Helped · ending](character-art.html#mary-helped) · [Evidence and questions](graphics-review.md#frank-on-home-and-who-helped--27-december-2026) · [#298](https://github.com/NSEducation/storygames/pull/298)
+
+Follow both paths to Frank’s answer about home. Compare the separate meeting after Kirsty’s first winter at Piktuk. The book now has paintings for 103 of 117 passages. Next compare the reactions at the Armistice with the walk between the huts in spring.
+
 ## Frank’s joke and two thank-yous · 27 December 2026
 
 [Frank’s joke](character-art.html#mary-frank) · [Two thank-yous](character-art.html#mary-thanks) · [Evidence and questions](graphics-review.md#franks-joke-and-two-thank-yous--27-december-2026) · [#297](https://github.com/NSEducation/storygames/pull/297)
