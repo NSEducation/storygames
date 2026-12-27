@@ -8,6 +8,11 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Beside John · 27 December 2026
+
+[Beside John](character-art.html#mary-beside-john) · [Evidence and questions](graphics-review.md#beside-john--27-december-2026) · [#288](https://github.com/NSEducation/storygames/pull/288)
+
+In the night John hears his sister answer him in Gaelic. In the morning which language does he use? Compare both choices at the bedside and the next conversation with a patient from Mabou. The book has 90 of 117 passages in these painting batches. Next check the hidden visit from 511 to Witley Camp.
 ## The ward at Bramshott · 27 December 2026
 
 [The ward at Bramshott](character-art.html#mary-bramshott) · [Evidence and questions](graphics-review.md#the-ward-at-bramshott--27-december-2026) · [#287](https://github.com/NSEducation/storygames/pull/287)
