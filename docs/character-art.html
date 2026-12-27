@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.94.0">
-<meta name="VERSION_LABEL" content="December 27, 2026 · Frank’s joke and two thank-yous">
+<meta name="VERSION" content="1.95.0">
+<meta name="VERSION_LABEL" content="December 27, 2026 · Frank on home and Who Helped">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -712,6 +712,27 @@ const maryThanks={
      'Frank lifts one hand as he teaches Mary a word. Seated by his bed, she tries it. Laughing, the man in the next bed holds a pillow over his face.']
   ]
 };
+const maryHomeward={
+  id:'mary-homeward', label:'Mary · Frank on home', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'frank-on-home',
+  note:'Follow Frank’s gaze, then Mary’s. What work does Frank plan to do with his family at Fisher’s Grant? Which decisions does the government take away from him?',
+  motion:{524:'Light shifts on the window and its frame. Dust drifts beside it.'},
+  moments:[
+    [524,'Frank on home','Étaples, France · Summer 1918',
+     'Frank sits up in bed. Mary sits in a chair at his side. Beyond them, light from a high window falls between two beds.',
+     'Frank looks out of the window, his hands resting on the blue blanket. Mary sits watching him with her hands on a closed book. The next bed is empty.']
+  ]
+};
+const maryHelped={
+  id:'mary-helped', label:'Mary · A hidden ending', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'frank-on-home',
+  moments:[],
+  motion:{542:'Light changes on the window and sill. Dust drifts below the sill.'},
+  summary:'Compare an ending · Passage 542 (spoiler)',
+  spoiler:[542,'Who Helped','Étaples, France · End of summer 1918',
+    'Mary holds out one hand as she speaks. Frank sits up against a pillow. The window is above the bed.',
+    'Mary sits beside Frank’s bed, one hand open as she tells her family’s story. Frank turns towards her, listening. Evening light falls across the wall.']
+};
 const ward={
   id:'ward', label:'Mary', game:'The Milling Table',
   slug:'milling-table', key:'mary', folder:'road-train',
@@ -954,7 +975,7 @@ const kitchen={
      'At a window in Truro, the mill worker presses her palm to the glass. A telegraph boy on a bicycle looks down towards her gate. Two children walk along the street, one carrying books.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryHelped,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
@@ -1534,7 +1555,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
