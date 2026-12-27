@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The boots and the searchlights · 27 December 2026
+
+[The boots](character-art.html#mary-boots) · [The searchlights](character-art.html#mary-searchlights) · [Evidence and questions](graphics-review.md#the-boots-and-the-searchlights--27-december-2026) · [#296](https://github.com/NSEducation/storygames/pull/296)
+
+Compare the field outside St-Omer, the hospital train and the tents at night near Étaples. Check the flag, boots, buildings and air raid dates with historians. These two paintings bring the count to 99 of 117. Next follow both choices in 522 and the path that opens after Kirsty’s first winter.
+
 ## The vote and the news from Halifax · 27 December 2026
 
 [The vote](character-art.html#mary-vote) · [The news from Halifax](character-art.html#mary-halifax-news) · [Evidence and questions](graphics-review.md#the-vote-and-the-news-from-halifax--27-december-2026) · [#295](https://github.com/NSEducation/storygames/pull/295)
