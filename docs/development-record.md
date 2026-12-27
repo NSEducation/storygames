@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Aboard Missinabie · 27 December 2026
+
+[Aboard Missinabie](character-art.html#mary-ship) · [Evidence and questions](graphics-review.md#aboard-missinabie--27-december-2026) · [#285](https://github.com/NSEducation/storygames/pull/285)
+
+Try both Halifax choices at 505 and continue to the ship. Where did Mary last hear about speaking Gaelic? How does this conversation affect her? The book has 87 of 117 passages in these painting batches. Next follow Mary to London in 509.
+
 ## Halifax market · 26 December 2026
 
 [Halifax market](character-art.html#mary-market) · [Evidence and questions](graphics-review.md#halifax-market--26-december-2026) · [#284](https://github.com/NSEducation/storygames/pull/284)
