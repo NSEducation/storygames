@@ -1052,6 +1052,21 @@ HOME_MOVEMENT = {
         'dust': (0.3723, 0.41904, 0.50669, 0.56489),
     },
 }
+# Include the top row of sky and the cloud edge sampled when resizing the recording.
+ARMISTICE_STILL = {
+    525: {
+        'crowd, hands, clothes and both soldiers': (0.0, 0.16564, 1.0, 1.0),
+        'both nurses, faces, aprons and veils': (0.0, 0.0, 0.40577, 1.0),
+        'wave and both service caps': (0.7312, 0.0, 1.0, 1.0),
+        'middle pennants': (0.41864, 0.12237, 0.6174, 0.17923),
+    },
+}
+ARMISTICE_MOVEMENT = {
+    525: {
+        'flight': (0.41452, 0.0, 0.63337, 0.1063),
+        'cloud': (0.63388, 0.0, 0.72709, 0.08158),
+    },
+}
 BOARD_STILL = {
     215: {
         'window, Lachlan and Marion': (0, 0, .354, .545),
@@ -1083,9 +1098,9 @@ KIRSTY_RECORDINGS = (*SPINDLE_RECORDINGS, *CLACHAN_RECORDINGS, *VOYAGE_RECORDING
 def check_recording(passage):
     # Check that the surroundings move while people and the things they hold stay still.
     def bounds(image, region):
-        # The ward masks cover whole source pixels. Include the last partial
+        # The ward and Armistice masks cover whole source pixels. Include the last partial
         # pixel on both protected and moving areas when scaling to the clip.
-        if passage in (522, 523, 524, 542):
+        if passage in (522, 523, 524, 542, 525):
             return tuple(fn(x * size) for fn, x, size in zip(
                 (math.floor, math.floor, math.ceil, math.ceil), region, image.size * 2))
         return tuple(int(x * size) for x, size in zip(region, image.size * 2))
@@ -1174,6 +1189,8 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'frank-and-mary', FRANK_STILL, FRANK_MOVEMENT, 0
     elif passage in (524, 542):
         folder, protected, movement, tolerance = 'frank-on-home', HOME_STILL, HOME_MOVEMENT, 0
+    elif passage == 525:
+        folder, protected, movement, tolerance = 'armistice-day', ARMISTICE_STILL, ARMISTICE_MOVEMENT, 0
     elif passage == 'sM1':
         folder, protected, movement, tolerance = 'witley-camp', WITLEY_STILL, WITLEY_MOVEMENT, 0
     elif passage == 511:
@@ -1208,7 +1225,7 @@ def check_recording(passage):
     with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}-motion.webp') as clip:
         assert clip.size == (1056, 440) and clip.n_frames == 160 and clip.info['loop'] == 0
         first = clip.convert('RGB')
-        if passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542):
+        if passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542, 525):
             # The recording must retain the same framing as the standalone painting.
             with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}.webp') as painting:
                 still = painting.convert('RGB').resize(first.size)
@@ -1236,7 +1253,7 @@ def check_recording(passage):
                 for x in range(int(.77 * image.width), image.width):
                     top = int((315 + .225 * (x * 1942 / image.width - 1500)) * image.height / 809)
                     assert not delta.crop((x, top, x + 1, image.height)).getbbox(), (passage, frame, x)
-            if passage in (224, 225, 226, 227, 240, 241, 242, 245, 246, 247, 248, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542):
+            if passage in (224, 225, 226, 227, 240, 241, 242, 245, 246, 247, 248, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542, 525):
                 # No pixel may change outside the named areas of the setting.
                 for region in movement[passage].values():
                     delta.paste(0, bounds(delta, region))
@@ -1263,7 +1280,7 @@ def check(browser, width, height):
     letter_descriptions = {}
     vote_descriptions = {}
     france_descriptions = {}
-    for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 'sA1', 207, 215, 221, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542, 520):
+    for passage in (23, *KIRSTY_RECORDINGS, *ANGUS_RECORDINGS, 'sA1', 207, 215, 221, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542, 525, 520):
         if passage in ('sK1', 'sA1', 'sA2', 'sM1', 'sM2'):
             page.evaluate('key => renderSecret(key)', passage)
         else:
@@ -1439,6 +1456,18 @@ def check(browser, width, height):
             assert not art.locator('[data-animal], [data-glint], .anim-breathe, .story-lid').count()
             assert art.locator('.bramshott-light ellipse').count() == 2
             assert art.locator('.letter-dust').count() == (5 if passage in (524, 542) else 8)
+        elif passage == 525:
+            art = page.locator('#sheet svg.art').first
+            france_descriptions[passage] = art.get_attribute('aria-label')
+            notes = art.locator('[data-tip]').evaluate_all(
+                'nodes => [...new Set(nodes.map(node => node.dataset.tip))]')
+            assert notes == page.evaluate(
+                '[MTX.flags525, MTX.blouse, MTX.wboots, MTX.wide, MTX.jacket, MTX.mboots,'
+                ' MTX.flatcap, MTX.felt, MTX.officer, MTX.veil, MTX.tunic, MTX.puttees, MTX.peaked]')
+            assert not art.locator('[data-animal], [data-glint], .anim-breathe, .story-lid').count()
+            assert art.locator('.armistice-cloud').count() == 1
+            assert art.locator('.armistice-flight').count() == 3
+            assert art.locator('.armistice-wing').count() == 6
         elif passage == 511:
             art = page.locator('#sheet svg.art').first
             notes = art.locator('[data-tip]').evaluate_all(
@@ -1629,6 +1658,7 @@ def check(browser, width, height):
         ('mary-thanks', 523, 'frank-and-mary', None),
         ('mary-homeward', 524, 'frank-on-home', None),
         ('mary-helped', 542, 'frank-on-home', None),
+        ('mary-armistice', 525, 'armistice-day', None),
         ('ward', 520, 'road-train', 522),
     ]:
         page.locator('#who').select_option(key)
@@ -1751,7 +1781,7 @@ def check(browser, width, height):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             print(width, key, passage, 'secret still and full-size links passed', flush=True)
             continue
-        if (folder in ('spindle', 'clachan') or passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542)
+        if (folder in ('spindle', 'clachan') or passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542, 525)
                 or passage in VOYAGE_RECORDINGS):
             assert button.get_attribute('aria-label') == 'Play animation for ' + section.locator('h2').inner_text()
         if phone:
@@ -2336,6 +2366,22 @@ def check(browser, width, height):
             for path in (ROOT / (directory + f'earlier-{stem}.webp'), picture):
                 with Image.open(path) as still:
                     assert still.size == (1942, 809) and still.n_frames == 1
+        if passage == 525:
+            assert page.locator('#start').evaluate('a => a.href') == SITE + 'milling-table/#character=mary'
+            assert page.locator('#who option:checked').inner_text() == 'Mary · The Armistice'
+            assert section.locator('h2').inner_text() == 'Armistice day at Étaples'
+            assert label.inner_text() == 'Étaples, France · November 11, 1918 · Passage 525'
+            note = page.locator('#plates > .note').inner_text()
+            assert all(word in note for word in ('Mary', 'apron', 'bells', 'work'))
+            assert before == 'Mary stands with a fellow nurse under strings of flags in Étaples. A soldier waves nearby.'
+            assert after == france_descriptions[passage]
+            assert all(word in after for word in ('Mary', 'apron', 'lane', 'fellow nurse', 'waves', 'listening'))
+            description = updated.get_attribute('alt').removeprefix('Updated illustration. ' + after).lower()
+            assert all(word in description for word in ('birds', 'flags', 'cloud'))
+            assert button.get_attribute('aria-label') == 'Show still for Armistice day at Étaples'
+            for path in (ROOT / (directory + 'earlier-525.webp'), picture):
+                with Image.open(path) as still:
+                    assert still.size == (1942, 809) and still.n_frames == 1
         if passage in (33, 50, 58):
             animal = 'moose' if passage == 33 else 'gull'
             assert animal not in after.lower()
@@ -2346,7 +2392,7 @@ def check(browser, width, height):
         if passage == 54:
             assert 'hare' in before.lower() and 'hare' in after.lower()
             assert 'wrist' in after.lower() and 'snowshoes' in after.lower()
-        if passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542) or passage in KIRSTY_RECORDINGS:
+        if passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542, 525) or passage in KIRSTY_RECORDINGS:
             # Start with autoplay and then change the system setting mid-loop.
             page.emulate_media(reduced_motion='no-preference')
             page.reload()
@@ -2383,7 +2429,7 @@ def check(browser, width, height):
 
 
 if __name__ == '__main__':
-    for number in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542, *KIRSTY_RECORDINGS):
+    for number in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542, 525, *KIRSTY_RECORDINGS):
         check_recording(number)
     with sync_playwright() as pw:
         chromium = pw.chromium.launch(executable_path=shutil.which('chromium'))

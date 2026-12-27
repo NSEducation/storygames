@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Armistice day at Étaples · 27 December 2026
+
+[Armistice day at Étaples](character-art.html#mary-armistice) · [Evidence and questions](graphics-review.md#armistice-day-at-étaples--27-december-2026) · [#299](https://github.com/NSEducation/storygames/pull/299)
+
+Check 525 after asking directly about home and after the word lesson. Compare the two ways to Port Hood. The book has paintings for 104 of 117 passages. Next review the huts at Camiers in 526.
+
 ## Frank on home and Who Helped · 27 December 2026
 
 [Frank on home](character-art.html#mary-homeward) · [Who Helped · ending](character-art.html#mary-helped) · [Evidence and questions](graphics-review.md#frank-on-home-and-who-helped--27-december-2026) · [#298](https://github.com/NSEducation/storygames/pull/298)
