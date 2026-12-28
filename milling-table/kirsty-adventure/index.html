@@ -282,7 +282,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.13', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · An evening on deck';
+const VERSION='1.8.14', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Choosing in the hold of the Hector';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -442,7 +442,7 @@ function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show'
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
 // At Loch Broom and aboard the Hector, a press can uncover an answer or toolbar control
 // before the finger lifts. Ignore only the click from that same release.
-const lochInput=()=>at(1)||at(4)||at(7)||at(8)||at(9)||room===ROOMS.smhouse||room===ROOMS.home73;
+const lochInput=()=>at(1)||at(4)||at(7)||at(8)||at(9)||room===ROOMS.hhold||room===ROOMS.smhouse||room===ROOMS.home73;
 const lochPresses=new Set();
 let lochRelease=null;
 function clearLochPress(e){
@@ -1657,7 +1657,11 @@ spotAt=function(x,y){
  if(dayDeck.active&&room===ROOMS.hdeck)return dayDeck.pick(x,y);
  const L=spotsHere();let best=null,ba=Infinity;
  // the thing the quest's hint points to always takes the tap, even over a person standing in front of it
- if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);if(ts&&hitShape(ts,x,y))return t;}
+ if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);
+  // The bunks, blankets, barrels and ladder sit behind people and smaller objects.
+  // Keep the usual priority for a person named in the hint.
+  if(ts&&(room!==ROOMS.hhold||t.who)&&hitShape(ts,x,y))return t;
+ }
 for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)&&(!L[i].accepts||L[i].accepts(x,y))){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
 // 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
 {const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?"There’s a quiet pause.":t0(h);
@@ -3645,6 +3649,8 @@ ROOMS.hdeck={
 // 8: "The hold is dark and low, and nearly two hundred people live in it. Your family has one bunk, two shelves high." "The family on the
 // next shelf are the Frasers." "There is also a piper on board"  10: "You tuck your oatcakes under the bunk"  11: "You hook a tuft of wool
 // onto Seanmhair’s spindle and set it turning."  Picture boxes: bunks, mouldy oatcakes.
+// The choice itself is a reply, even if the player declines it or has read the note.
+function holdReply(n,i){MSGN++;return script(()=>offer(n,i));}
 ROOMS.hhold={
  enter(){if(at(8))resumeHectorPage(8);},
  tone:()=>kOn(12,13,14,15)?'quiet':'warm',scale:[130,.9,188,1.04],desc:()=>kOn(15)?"The hold of the Hector, in the storm.":kOn(16)?"The hold of the Hector, the last days at sea.":"The hold of the Hector.",
@@ -3660,12 +3666,17 @@ ROOMS.hhold={
    for(let k=0;k<6;k++){const bx=x0+4+Math.floor(r()*(x1-x0-30)),by=k%2?118:66;R(['#5e6a78','#7a4a3e','#4f5f3a','#8a6a3a'][k%4],bx,by+6,22,8);}}
   // the lantern
   R('#26262c',160,22,2,10);R('#3a3a40',155,32,12,12);R('#ffd070',157,34,8,8);
-  // water barrels at the foot of the ladder, a sack
-  barrel(186,124,16,22,'#5a4630');barrel(204,128,14,18,'#5a4630');poly('#8a7a5a',[[118,150],[122,132],[134,132],[138,150]]);
-  // the floor of the hold
+  // Water barrels at the foot of the ladder and a bag of wool.
+  barrel(186,124,16,22,'#5a4630');barrel(204,128,14,18,'#5a4630');
+  poly('#8a7a5a',[[118,150],[122,132],[134,132],[138,150]]);
   plankFloor(146,'#3e3226','#352a20',160,30);
+  // Keep Hugh’s sack on the other side of the ladder, beside him.
+  if(at(16)){
+   poly('#b18a5c',[[195,150],[199,131],[217,131],[221,150]]);
+   ell('#503b2c',208,131,9,2);
+  }
   // 12 to 14: blankets hung on a line across the far end, to keep the sick apart from the well (nobody is drawn sick)
-  if(kOn(12,13,14)){line('#8a7a5a',196,40,320,40);for(const[x,c]of[[198,'#6e6a5e'],[232,'#7a5a4a'],[266,'#5e6a78'],[296,'#6e6a5e']]){R(c,x,41,32,96);for(let y=46;y<137;y+=8)R(shade(c,.85),x,y,32,1);}}
+  if(kOn(12,13,14)){line('#8a7a5a',232,40,320,40);for(const[x,c]of[[232,'#7a5a4a'],[266,'#5e6a78'],[296,'#6e6a5e']]){R(c,x,41,32,96);for(let y=46;y<137;y+=8)R(shade(c,.85),x,y,32,1);}}
   // 15: in the storm, the things that slid lie on the floor
   if(kOn(15)){R('#5a4630',60,156,16,8);ell('#1e1e22',110,172,7,4);R('#8a7a5a',230,160,14,10);}
  },
@@ -3673,31 +3684,29 @@ ROOMS.hhold={
   {id:'bunks',name:'your bunk',words:['bunk','bunks','shelf','shelves','bed','our bunk','under the bunk'],shape:[0,92,130,52],
    look(){return at(8)&&untold(8).includes(0)?script(()=>upTo(8,0)):at(10)&&!untold(10).includes(1)?hov('mould')():hov('bunks')();},
    use(){if(at(8))return script(()=>offer(8,1));return say("Your family’s bunk.");}},
-  {id:'otherbunks',name:'the other bunks',words:['other bunks','families','people'],shape:[196,44,124,96],look:"Nearly two hundred people live in the hold."},
+  {id:'otherbunks',name:'the other bunks',words:['other bunks','families','people'],shape:()=>[196,44,kOn(12,13,14)?36:124,96],look:"Nearly two hundred people live in the hold."},
   {id:'hatch',name:'the hatch',words:['hatch','ladder','up','deck','daylight'],shape:[140,0,44,150],look:()=>kOn(15)?"The hatch is shut against the storm.":"The ladder, and a little daylight at the hatch.",
    use(){if(at(16))return script(()=>door(16));return say(kOn(15)?"The hatch is shut against the storm.":"Not now.");}},
   {id:'lantern',name:'the lantern',words:['lantern','light','lamp'],shape:[152,22,18,24],look:()=>kOn(15)?"The lantern swings, and swings back.":"A lantern."},
-  {id:'blankets',name:'the blankets',words:['blankets','blanket','sick','line'],when:()=>kOn(12,13,14),shape:[196,40,124,98],look:()=>at(12)&&untold(12).includes(1)?script(()=>upTo(12,1)):say("Blankets hung on a line, to keep the sick apart from the well.")},
-  {id:'sack',name:'Hugh’s sack',words:['sack','bag','hugh sack','crumbs','scraps','share'],when:()=>kOn(16),shape:[118,128,24,24],look:hov('mould'),
+  {id:'blankets',name:'the blankets',words:['blankets','blanket','sick','line'],when:()=>kOn(12,13,14),shape:[232,40,88,98],look:()=>at(12)&&untold(12).includes(1)?script(()=>upTo(12,1)):say("Blankets hung on a line, to keep the sick apart from the well.")},
+  {id:'sack',name:'Hugh’s sack',words:['sack','bag','hugh sack','crumbs','scraps','share'],when:()=>kOn(16),shape:[191,129,36,28],look:hov('mould'),
    use(){if(!at(16))return say("Not now.");return script(()=>offer(16,1));}},
-  {id:'barrels',name:'the water barrels',words:['barrels','barrel','water','cup','cups'],shape:[184,120,36,28],look:()=>kOn(12,13,14)?"The water in the barrels starts to taste of the barrels.":"The water barrels."},
+  {id:'barrels',name:'the water barrels',words:['barrels','barrel','water','cup','cups'],shape:()=>at(8)?[184,120,36,28]:[184,100,36,at(16)?29:48],look:()=>kOn(12,13,14)?"The water in the barrels starts to taste of the barrels.":"The water barrels."},
   {id:'wool',name:'a bag of wool',words:['wool','bag','sack','tuft','fleece'],shape:[116,130,24,20],look:"A bag of wool, from home.",
    use(){if(at(8))return script(()=>offer(8,2));return say("You feel the wool. It still smells of home.");}},
   per('annie',236,168,'left',null,bxPerson('annie8',{name:'Annie',words:['annie','frasers','fraser','friend','girl'],when:()=>kOn(8,10,11,16),look:"Annie Fraser.",
    talk(){return say(at(8)&&untold(8).includes(1)?"There is nowhere else to go.":at(16)?"Annie is watching Hugh’s sack.":"Annie grins at you.");}})),
   per('annie',180,170,'left','sit',bxPerson('annie13',{name:'Annie',words:['annie','friend','frasers'],when:()=>kOn(13,14,15),look:"Annie.",talk(){return say("Annie holds on to your hand.");}})),
-  per('hugh',128,168,'right',null,bxPerson('hugh16',{name:'Hugh McLeod',words:['hugh','mcleod','hugh mcleod','careful man'],when:()=>at(16),look:"Hugh McLeod. He is a careful man.",
+  per('hugh',181,168,'right',null,bxPerson('hugh16',{name:'Hugh McLeod',words:['hugh','mcleod','hugh mcleod','careful man'],when:()=>at(16),look:"Hugh McLeod. He is a careful man.",
    talk(){return say(untold(16).length?"Hugh pats his sack.":"Hugh McLeod nods to you. People will tease him about that sack for the rest of his life.");}})),
   per('piper',96,168,'right','sit',bxPerson('piper8',{name:'The piper',words:['piper','young man','pipes'],when:()=>at(8),look:"A young man who had no money for his passage.",
-   talk(){if(!at(8))return say("He nods to you.");return script(()=>{
-    // After Not yet, the choice itself is the reply. The history note has already played.
-    MSGN++;
-    return offer(8,0);});}})),
+   talk(){if(!at(8))return say("He nods to you.");return holdReply(8,0);}})),
   per('donald',58,176,'right',null,bxPerson('donald8',{name:'Donald',words:['donald','brother'],when:()=>kOn(8,10,11,12,14,15,16),look:"Donald.",
-   talk(){if(at(12))return script(()=>offer(12,1));if(at(16))return script(()=>offer(16,0));return say(at(8)?"Donald says it is like being a loaf in an oven.":kOn(14,15)?"Donald stays close to you.":"Donald is poking things.");}})),
+   pos:()=>at(10)?[86,176,'left']:null,
+   talk(){if(at(12))return holdReply(12,1);if(at(16))return holdReply(16,0);return say(at(8)?"Donald says it is like being a loaf in an oven.":kOn(14,15)?"Donald stays close to you.":"Donald is poking things.");}})),
   per('kmother',28,166,'right','sit',bxPerson('mother8',{name:'Mother',words:['mother','mum'],when:()=>kOn(8,10,11,15,16),look:"Mother.",talk(){return say(at(15)?"Mother holds on to the bunk with one hand, and to Donald with the other.":"Mother is folding the blanket into a pillow for Donald.");}})),
   per('kmother',236,166,'left',null,bxPerson('mother12',{name:'Mother',words:['mother','mum','nurse','women'],when:()=>kOn(12,13),look:"Mother and the other women nurse whoever is sick.",
-   talk(){if(at(12))return script(()=>offer(12,0));return say("Mother sends you for more water.");}})),
+   talk(){if(at(12))return holdReply(12,0);return say("Mother sends you for more water.");}})),
   per('gw2',270,164,'left','sit',bxPerson('spinner11',{name:'One of the mothers',words:['woman','one of the mothers','spinner','their mother'],when:()=>at(11),look:"One of the mothers. She says she has been spinning for thirty years.",talk(){return say("She watches your hands.");}})),
   per('gkid',212,176,'left',null,bxPerson('girls11',{name:'The other girls',words:['girls','girl','children'],when:()=>at(11),look:"Two other girls are watching.",talk(){return say("They want to try.");}}))
  ]

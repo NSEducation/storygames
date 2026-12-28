@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Whose share is it? · 28 December 2026
+
+[Review #330](https://github.com/NSEducation/storygames/pull/330) · [Kirsty’s Adventure 1.8.14](../milling-table/kirsty-adventure/) · [The hold](../milling-table/kirsty-adventure/?scene=p8) · [Checks and sources](graphics-review.md#whose-share-is-it--28-december-2026)
+
+After reading about Hugh McLeod, close the note. Take time to decide what Kirsty will do with her share. Try Not yet and come back to the question. In the storm you can look at the lantern again without leaving the hold. The wool and the sack are on opposite sides of the ladder. Next, check what happens when you restore a saved visit to the hold or start one of its later chapters again. The room still needs its painting.
+
 ## Two questions in the snow · 28 December 2026
 
 [Review #329](https://github.com/NSEducation/storygames/pull/329) · [A question at the shore](character-art.html#kirsty-bubbles) · [Trying a moose call](character-art.html#kirsty-call) · [Play Kirsty](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#two-questions-in-the-snow--28-december-2026)
