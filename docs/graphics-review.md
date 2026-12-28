@@ -6,6 +6,28 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Sam and Mercy’s walk · 28 December 2026
+
+[Review #314](https://github.com/NSEducation/storygames/pull/314) · [Gallery](character-art.html#meetinghouse) · [Story](../what-the-box-remembers/#character=sam)
+
+**For Black Loyalist families, Birchtown readers and historians.** Check the ticket in Mercy’s hand, the cut of Sam’s coat, the shawl, shoes, pit house, chimney, shore and neighbours. Compare the December scene with registration in the fall. Please check the account of Hannah’s children in 34 against their ages and whereabouts in 1. The picture is a historical interpretation. Community review remains open.
+
+[Sam and Mercy’s ticket · #228](https://github.com/NSEducation/storygames/pull/228) · [Still](review-pictures/ticket-order/35.webp) · [Gallery recording](review-pictures/ticket-order/35-motion.webp) · [Eight-second gameplay video](review-pictures/ticket-order/35-motion.mp4)
+
+**The record.** [David George](https://www.blackloyalist.com/cdc/documents/diaries/george_a_life.htm) recalls a Birchtown meeting and names given in Shelburne. [Clarkson’s account](https://blackloyalist.com/cdc/documents/diaries/mission/53-62.htm) places registration in October. Compare [the Black Loyalist Heritage Society](https://www.blackloyalist.com/cdc/story/exodus/mission.htm) and [Boston King’s memoir](https://www.blackloyalist.com/cdc/documents/diaries/king-memoirs.htm). A proposed departure date cannot establish when the couple received a ticket or what it looked like.
+
+**At walking height.** From the meetinghouse we move a few steps ahead of the couple. Mercy holds the paper, looking along the road. Sam turns towards her. Two neighbours face one another further up the path. Compare Mercy’s decision to leave with Hannah’s reasons to stay. The speakers in the meetinghouse, neighbours, petitioners and families waiting at the harbour have distinct concerns. Check the hands, lighting under brims and the scale of distant figures. Clothing and build cannot tell us how well someone eats, what they know or how they will decide.
+
+**Related drawings.** Compare 31 and 32 with the two ways out of 33. Waiting leads to 34. Following the petition leads to 45. From 34, compare 35 with staying in 36 and waiting in Halifax at 37. Follow both decisions about the box in 38 and 39. The older interiors separate the people from the object they handle. The sea chest in 39 is hard to find. Check the white flecks indoors. At 43 the finished cabins leave the building work unclear. In 129 the dock crowd repeats and Sam’s carpentry is hard to find. Ask the author to compare the marriages in 27 and 129 along the route through 29, 31, 34 and 37. The account at 34 also merits comparison with 1. These views still need work. We left the story intact.
+
+**Playback.** The first four seconds now repeat without storing a duplicate cycle. The gallery saves 362,764 bytes. The game, pictures, page versions, full video and Isaac’s recording at 227 stay unchanged. The [gallery check](../review-tests/ticket_order_gallery.py) compares the original eight seconds with two plays of the four-second cycle. All 160 decoded frames at 50 millisecond intervals and the next restart matched. Six altered samples failed. We tried both sizes, eight notes, zoom, Continue, alternate paths, automatic playback, reduced motion, the motion control, stop and fallback.
+
+**Independent review.** GPT-6.3 Astra High prepared the recording and regression test. A separate GPT-6.3 Astra Ultra reviewer inspected 31 through 39 at 390 × 844 and 1366 × 768 and replayed the related phone routes. The reviewer checked gender and racial stereotypes, individual expressions, lighting and agency, including the neighbours. Sam’s eyes read under his hat. Compare the brim in Sam and Hannah’s opening, Kirsty’s gaze in Hector 7, Émile and Papa’s handling of work objects and the harbour light at Lantern Reach. Mercy also teaches and keeps accounts. Hannah trades produce. The terms of the grants reflect discriminatory policy. Read Clarkson’s opinions as those of an official. The [Heritage Centre](https://blackloyalist.com/archaeology-history/) describes shelters in the first winter. Check continued use in 1791 with local readers.
+
+The reviewer independently decoded every frame and both seams. At phone size the snow and water are easiest to see in the first two seconds. Chimney smoke is fainter. The people, ticket and camera stay still. The review covers this recording. The older drawings at 31 to 33 need a clearer view of the work and the petition. Real phones, school Chromebooks, listening and community review remain open.
+
+**Next.** [Lizzie’s market recording](https://github.com/NSEducation/storygames/pull/313) matched on Pages. All 26 gallery drawings remain replaced. Return to Seanmhair’s fire in Kirsty’s Adventure. Check the spindle, the two questions at 2, the answers in 5 and 6, the spinning activity and the return to Clachan.
+
 ## Lizzie at Halifax City Market · 28 December 2026
 
 [Review #313](https://github.com/NSEducation/storygames/pull/313) · [Gallery](character-art.html#market) · [Story](../words-we-carry/#character=lizzie)

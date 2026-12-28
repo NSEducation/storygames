@@ -3,6 +3,7 @@
 Run python3 review-tests/ticket_order_gallery.py from the repository root.
 """
 import base64
+import hashlib
 import shutil
 
 from PIL import Image, ImageChops, ImageDraw
@@ -14,6 +15,8 @@ from milling_motion import ROOT, SITE, local
 GALLERY = SITE + 'docs/character-art.html'
 GAME = SITE + 'what-the-box-remembers/'
 DIRECTORY = 'docs/review-pictures/ticket-order/'
+# SHA-256 of all 160 composited RGBA frames from the original eight-second recording.
+TICKET_PLAYBACK = '73af4312d284cdd81bc139d6e72c896a968fd0d43b917b082c20dfe6f1b98f96'
 ROWS = {
     'meetinghouse': ('sam', [1, 2, 4, 7, 12, 20, 26, 27, 29, 31, 34, 35]),
     'office': ('isaac', [201, 205, 227]),
@@ -40,22 +43,33 @@ def check_recording(scene):
                    'ripples': (71, 83, 103, 93)}
     base = ROOT / DIRECTORY
     with Image.open(base / f'{scene}.webp') as painting, Image.open(base / f'{scene}-motion.webp') as clip:
-        assert clip.size == fixed.size and clip.info['loop'] == 0 and clip.n_frames == 160
+        assert clip.size == fixed.size and clip.info['loop'] == 0
+        assert clip.n_frames == (80 if scene == 35 else 160)
+        if scene == 35:
+            assert clip.info['background'] == (0, 0, 0, 0)
+            playback = hashlib.sha256()
         first = clip.convert('RGB')
         reference = first.resize(size)
         diff = ImageChops.difference(reference, painting.convert('RGB').resize(size))
         assert sum(diff.convert('L').histogram()[40:]) < .03 * size[0] * size[1]
         opening = Image.new('L', size)
-        for frame in range(clip.n_frames):
-            clip.seek(frame)
+        # Play the ticket’s four-second cycle twice to cover the original eight seconds.
+        for frame in range(160):
+            index = frame % clip.n_frames
+            clip.seek(index)
             rgb = clip.convert('RGB')
             assert clip.info['duration'] == 50
+            if scene == 35:
+                assert clip.info['timestamp'] == index * 50, (scene, frame)
+                playback.update(clip.convert('RGBA').tobytes())
             difference = ImageChops.difference(first, rgb)
             overlap = ImageChops.multiply(difference, fixed).getbbox()
             assert not overlap, (scene, frame, overlap)
             if frame < 40:
                 diff = ImageChops.difference(reference, rgb.resize(size))
                 opening = ImageChops.lighter(opening, diff.convert('L'))
+        if scene == 35:
+            assert playback.hexdigest() == TICKET_PLAYBACK, scene
         for effect, box in effects.items():
             assert sum(opening.crop(box).histogram()[8:]) >= 10, (scene, effect)
 

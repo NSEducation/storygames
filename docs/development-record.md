@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Sam and Mercy’s walk · 28 December 2026
+
+[Review #314](https://github.com/NSEducation/storygames/pull/314) · [Gallery](character-art.html#meetinghouse) · [Story](../what-the-box-remembers/#character=sam) · [Checks and sources](graphics-review.md#sam-and-mercys-walk--28-december-2026)
+
+The gallery recording of Mercy carrying the ticket at 35 now holds one complete cycle. This saves 362,764 bytes on Pages. It preserves every distinct frame. The story, gallery page and full eight-second video are unchanged. Compare the other choices at 34 and both decisions about the box. Ask Black Loyalist readers to check the paper, timing, clothing and buildings. Next return to Seanmhair’s house at 2, 5 and 6 in Kirsty’s Adventure.
+
 ## Lizzie at Halifax City Market · 28 December 2026
 
 [Review #313](https://github.com/NSEducation/storygames/pull/313) · [Gallery](character-art.html#market) · [Story](../words-we-carry/#character=lizzie) · [Checks and sources](graphics-review.md#lizzie-at-halifax-city-market--28-december-2026)
