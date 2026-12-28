@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.96.0">
-<meta name="VERSION_LABEL" content="December 27, 2026 · Armistice day at Étaples">
+<meta name="VERSION" content="1.97.0">
+<meta name="VERSION_LABEL" content="December 27, 2026 · Camiers and Port Hood">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -744,6 +744,28 @@ const maryArmistice={
      'Mary gathers her apron and looks back across the lane. A fellow nurse stands beside her. Under strings of flags one soldier waves and another sits listening.']
   ]
 };
+const maryCamiers={
+  id:'mary-camiers', label:'Mary · Camiers', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'camiers-and-home',
+  note:'What tells you the huts belong to a hospital? What work does Mary remember after the Armistice?',
+  motion:{526:'A Herring gull glides above the huts. A flock of birds passes in the distance as a cloud drifts by.'},
+  moments:[
+    [526,'Between the hospital huts','Camiers, France · spring 1919',
+     'Nurses walking between hospital huts in a sandy field near the sea in spring',
+     'Mary reads a folded paper as she walks between hospital huts at Camiers. Another nurse carries folded sheets. Past the tents and sandy grass, the sea shows beyond the dunes.']
+  ]
+};
+const maryPortHoodReturn={
+  id:'mary-port-hood-return', label:'Mary · Homecoming', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'camiers-and-home',
+  note:'Look at Mother’s hands. What language does she speak to Mary? How might Mary use it in each of the three paths ahead?',
+  motion:{527:'A Herring gull glides past. A flock of birds and a cloud move across the sky. Sunlight shimmers on the waves.'},
+  moments:[
+    [527,'Home in Port Hood','Port Hood, Cape Breton · summer 1919',
+     'At the door in Port Hood, Mary’s mother cups her cheek. John stands beside them with his cane.',
+     'At the Port Hood door, Mother holds Mary’s face in both hands. Mary rests a hand under Mother’s elbow. John stands on the lane with his cane. A basket sits on a shelf inside.']
+  ]
+};
 const ward={
   id:'ward', label:'Mary', game:'The Milling Table',
   slug:'milling-table', key:'mary', folder:'road-train',
@@ -986,7 +1008,7 @@ const kitchen={
      'At a window in Truro, the mill worker presses her palm to the glass. A telegraph boy on a bicycle looks down towards her gate. Two children walk along the street, one carrying books.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryHelped,maryArmistice,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryHelped,maryArmistice,maryCamiers,maryPortHoodReturn,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
@@ -1566,7 +1588,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryArmistice].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryArmistice,maryCamiers,maryPortHoodReturn].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
