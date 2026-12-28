@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Packing at home · 28 December 2026
+
+[Review #318](https://github.com/NSEducation/storygames/pull/318) · [Gallery](character-art.html#kirsty-home) · [Adventure prototype](../milling-table/kirsty-adventure/) · [Checks and sources](graphics-review.md#packing-at-home--28-december-2026)
+
+In Kirsty’s Adventure 1.8.7, watch where Donald puts the stone as the chest fills. The lamp and hearth light the room on the night before departure. The [gallery](character-art.html#kirsty-home) at 1.107.0 pairs the earlier room with a recording of play. See the book separately at [Clachan](character-art.html#kirsty-clachan). Three of the 58 adventure rooms in The Milling Table now have paintings. Next check space, then follow all routes to the church.
+
 ## Lamplight at Bramshott · 28 December 2026
 
 [Review #317](https://github.com/NSEducation/storygames/pull/317) · [Letter](character-art.html#mary-gaelic-letter) · [Songbook](character-art.html#mary-songbook) · [Story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#lamplight-at-bramshott--28-december-2026)
