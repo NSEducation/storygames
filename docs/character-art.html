@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.107.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · Packing at home">
+<meta name="VERSION" content="1.108.0">
+<meta name="VERSION_LABEL" content="December 28, 2026 · The farewell at Clachan">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1165,6 +1165,11 @@ const kirstyHome={
   slug:'milling-table/kirsty-adventure',
   storyFiles:['review-pictures/packing-at-home/earlier.jpg','review-pictures/packing-at-home/home.webp']
 };
+const kirstyFarewell={
+  id:'kirsty-farewell', label:'The farewell at Clachan', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:['review-pictures/clachan-farewell/earlier.jpg','review-pictures/clachan-farewell/farewell.webp']
+};
 const spindle={
   id:'kirsty-spindle', label:'Kirsty and the spindle', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'spindle',
@@ -1614,7 +1619,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -1835,10 +1840,27 @@ function render(){
     section.className='adventure-title';
     const note=document.createElement('p');
     note.className='note';
-    note.textContent='It’s the night before the family leaves. Watch Donald’s hand. Where does his stone go? The room is imagined. This recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look. The next comparison shows the book paintings.';
+    note.textContent='It’s the night before the family leaves. Watch Donald’s hand. Where does his stone go? The room is imagined. This recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look. Next, follow the family to the church at Clachan.';
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),'review-pictures/packing-at-home/home-motion.webp',
       'Kirsty gives the stone to Donald. Smoke rises from the fire and the lamp flickers.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyFarewell){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('Outside the church','Loch Broom, Scotland · July 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Seven small figures stand apart on the grass. Two boats wait on the shore between the church and the Hector.',
+        'An older woman holds Kirsty’s hand beside the path. To their right, Donald holds Mother’s hand. Father faces the boats. The Hector lies at anchor beyond them.'
+      ],[[1366,768],[1626,967]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='The woman who takes Kirsty’s hand is staying. Who else is holding hands? The view is imagined. We don’t know what the roof looked like in 1773. This recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look. The next comparison shows the book paintings.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),'review-pictures/clachan-farewell/farewell-motion.webp',
+      'Kirsty walks up to the woman. Their hands meet and part. Light glints on the loch.',row.label);
     pictures.replaceChildren(section);
     return;
   }
