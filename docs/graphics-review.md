@@ -6,6 +6,26 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Packing the sea chest · 28 December 2026
+
+[Review #316](https://github.com/NSEducation/storygames/pull/316) · [Adventure prototype](../milling-table/kirsty-adventure/)
+
+**For families and makers.** Look for the iron pot, blanket and Donald’s stone. [MacLean and MacLeod in An Rubha, p. 8](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/anrubha7.pdf#page=8) describe pots used for cooking in a blackhouse. The choice of luggage is the family’s story. Check the pot, the weave, Donald’s reach and the timing of his returns with Gaelic readers and local historians. This room still needs its painting.
+
+**Play both ways.** In Kirsty’s Adventure 1.8.6 use the family door on the hillside or talk to Mother. Try the exit early. Put the blanket in the sea chest and save. Pack the iron pot. Give Donald his stone and listen for the four exchanges. Ask Mother about the chest. Restore the earlier save and ask again. Pack the pot and take the stone again. Reload and Continue. Take the door to Clachan.
+
+**What changed.** The floor used to show both packed objects after they stopped responding. Now each leaves the floor when Kirsty packs it. Restoring the earlier save could give Mother her last line too soon and skip Donald’s paragraph. Continue could replay both paragraphs on leaving. The room now uses the opening and completion flags already in the save. Old saves cannot identify a line a reader missed because of the earlier bug. Donald’s stone stays available to inspect. Its four returns need clearer staging in the future painting.
+
+[Before on the left, after on the right](review-pictures/sea-chest-state/packing.webp). Compare these two details from play. Donald’s stone is still on top.
+
+**Teachers.** Type TEACHER and select The sea chest. Pack everything, then repeat that visit and try Bag. The shortcut used to leave both goods out of reach and add a tin that Kirsty’s game could not display. The new visit sets out the goods again, keeps earned points and leaves out the undefined tin. Returning to Home also clears that invalid item from an old visit. Other old rooms have separate checks. New Chapters bookmarks start before packing. An older bookmark overwritten with a completed step can still show that step. Use TEACHER to start it again.
+
+**Checks.** GPT-6.3 Astra High handled the state changes and browser checks. Compare the two arrivals, packing and both ways back into the room at 390 × 844 and 1366 × 768. Use motion on, motion off and reduced motion. Check [the regression test](../review-tests/kirsty_home.py) with a save from [the previous release](https://github.com/NSEducation/storygames/pull/315). Its gallery and room passed both live layouts.
+
+**Independent review.** A separate GPT-6.3 Astra Ultra reviewer found the teacher replay problem and checked the fixes at both sizes. The reviewer compared the earlier room, both approaches, Clachan, the book and the phone save from 1.8.5. No art credit. At twelve Kirsty knows how to help. Mother delegates and Donald keeps trying. Check why the words offer a choice while the game fixes the order. The fire dominates three crowded profiles and Mother overlaps the blanket. Check contact at Clachan and give the neighbours and rowers individual gestures. Avoid assigning care, leadership or hardship by gender, race or build. Ask [Mi’kmaw readers](https://plfn.ca/truth-and-reconciliation/) about the later encounter and reciprocal learning. Listening, physical devices and community review remain open.
+
+**Next.** All 26 original gallery replacements stand. Two of 58 adventure rooms in The Milling Table have the new artwork. Home at 3 remains first among the 56 outstanding rooms. Keep all 33 quests open. Make space on Pages before adding artwork. Preserve direct links and the full review inventory. Look from near the open chest toward Donald and Mother. Keep a clear view of the floor, hands and lamp. Compare both arrivals with 1 and 2 and all exits to 4.
+
 ## At Seanmhair’s fire · 28 December 2026
 
 [Review #315](https://github.com/NSEducation/storygames/pull/315) · [Gallery](character-art.html#kirsty-hearth) · [Adventure prototype](../milling-table/kirsty-adventure/)

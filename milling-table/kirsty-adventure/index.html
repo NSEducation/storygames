@@ -282,7 +282,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.5', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Seanmhair’s fire';
+const VERSION='1.8.6', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Packing the sea chest';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -497,7 +497,7 @@ async function craft(r){const n=val(r.n)||1;for(const[k,q]of Object.entries(r.ne
 function listDlg(title,rows,empty){dialog('<h2>'+esc(title)+'</h2>'+(rows.length?'<ul class="list">'+rows.join('')+'</ul>':'<p>'+esc(empty)+'</p>')+'<div class="btns"><button data-a="ok">OK</button></div>',{ok(){closeDialog();}},true);}
 function openChapters(){const r=lsGet('reach')||{},ids=Object.keys(SCENES).filter(id=>SCENES[id].chap&&r[id]),hs={back(){closeDialog();}};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();restoreSnap(r[id]);};});
  dialog('<h2>Chapters you have reached</h2>'+(ids.length?'':'<p>None yet.</p>')+'<div class="btns col">'+ids.map(id=>'<button data-a="c_'+id+'">'+esc(SCENES[id].chap)+'</button>').join('')+'<button data-a="back">Back</button></div>',hs,true);}
-function openAll(){const ids=Object.keys(SCENES).filter(id=>SCENES[id].chap),hs={back(){closeDialog();}},x={sip:' (Sipekne’katik)',mill:' (Millbrook)',fish18:' (Fisher’s Grant)',cove18:' (the cove)'};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();if(!has('tin'))S.inv.push('tin');S.f.counted=1;S.f.fin=0;S.f.winter=0;goScene(id);};});
+function openAll(){const ids=Object.keys(SCENES).filter(id=>SCENES[id].chap),hs={back(){closeDialog();}},x={sip:' (Sipekne’katik)',mill:' (Millbrook)',fish18:' (Fisher’s Grant)',cove18:' (the cove)'};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();if(ITEMS.tin&&!has('tin'))S.inv.push('tin');S.f.counted=1;S.f.fin=0;S.f.winter=0;goScene(id);};});
  dialog('<h2>All chapters (for teachers)</h2><div class="btns col">'+ids.map(id=>'<button data-a="c_'+id+'">'+esc(SCENES[id].chap+(x[id]||''))+'</button>').join('')+'<button data-a="back">Back</button></div>',hs,true);}
 const hintB=$('#hintb'),toastEl=$('#toast');let stuckT=0,stuckSig='',nudged=false;
 function hintNow(){const h=val(SCENES[S.scene].hint);return Array.isArray(h)?h:[h||'Look at everything (the eye), and talk to everyone (the speech bubble).'];}
@@ -2363,6 +2363,18 @@ ROOMS.smhouse={
 // 3: "The sea chest is not big, and everything your family owns is bigger." "Your little brother Donald, who is six, has already packed
 // a stone he likes. Mother takes it out. Donald puts it back. This happens four times."  At night: the fire, a small lamp.
 ROOMS.home73={
+ enter(){
+  // Chapter bookmarks precede the opening. Restore and Continue can also resume mid-packing.
+  const f=S.f;
+  // Older teacher visits put an undefined tin in the bag, breaking Bag and typed commands.
+  if(!ITEMS.tin&&has('tin'))S.inv=S.inv.filter(id=>id!=='tin');
+  // Older teacher jumps could restart the task with its next item still packed.
+  if(f.qa_3&&f.q_3<1&&f.k3blank){delete f.k3blank;this.dirty=true;}
+  if(f.qa_3&&f.q_3<2&&f.k3pot){delete f.k3pot;this.dirty=true;}
+  if(!f.st_p3){delete TOLD[3];return;}
+  // The step counter advances before Donald's paragraph. Wait for the saved completion flags.
+  TOLD[3]=new Set(f.qa_3===0&&f.qt_3===99?[0,1]:[0]);
+ },
  tone:'warm',scale:[128,.9,188,1.06],desc:"Home, the night before you leave.",
  walk:[[[8,188],[8,146],[312,146],[312,188]]],block:[rectPoly(140,150,44,12)],
  light:{tint:'#a8a0b8',glow:[[90,150,40,'#ff9a40',.24],[250,70,18,'#ffd070',.2]]},
@@ -3049,6 +3061,10 @@ page(2,{chap:'1. Seanmhair',room:'smhouse',at:[100,170,'right'],auto:false,
  async start(){await tell(2);await keep(2);}});
 // 3. Home, the night before (the story's game "Pack the sea chest" is here; it leads on to the church)
 page(3,{chap:'1. The sea chest',room:'home73',at:[240,170,'left'],manual:1,
+ setup(){
+  // A fresh visit (including TEACHER) starts before packing. Leave earned points alone.
+  for(const key of ['st_p3','q_3','qh_3','qa_3','qt_3','k3blank','k3pot'])delete S.f[key];
+ },
  hint:()=>["When you are ready, the door. Or try the Game button: pack the sea chest yourself."],
  async start(){await tell(3);}});
 // 4. The church at Clachan; then the boats row you out to the Hector
@@ -3172,8 +3188,8 @@ questify(2,{open:0,steps:[
  {talk:'seanmhair2',tell:3,hint:["She has given you something precious. What do you say?","Talk to Seanmhair again, to thank her."]}]});
 // 3. The sea chest: pack the blanket and the pot, and take Donald's stone out. Then the door, or the story's game.
 questify(3,{open:0,steps:[
- {touch:'blanket',then:()=>{S.f.k3blank=1;},say:"You fold the blanket into the chest. It takes up exactly half of it.",hint:["Mother says you can choose some of what goes in. Start with something soft.","The blanket."]},
- {touch:'pot',then:()=>{S.f.k3pot=1;},say:"The iron pot goes in on top. Now the chest is full, and almost nothing is in it.",hint:["Something heavy has to go in too.","The iron pot."]},
+ {touch:'blanket',then:()=>{S.f.k3blank=1;ROOMS.home73.dirty=true;},say:"You fold the blanket into the chest. It takes up exactly half of it.",hint:["Mother says you can choose some of what goes in. Start with something soft.","The blanket."]},
+ {touch:'pot',then:()=>{S.f.k3pot=1;ROOMS.home73.dirty=true;},say:"The iron pot goes in on top. Now the chest is full, and almost nothing is in it.",hint:["Something heavy has to go in too.","The iron pot."]},
  {touch:'stone',tell:1,say:"You take the stone out. “Here, Donald. Keep it close.”",hint:["Something in the chest was not packed by Mother.","Donald’s stone, on top of the chest."]}],
  done:async()=>{await rest(3);}});
 // 4. The last service at Clachan: say goodbye, take the boat out, and look back at the hills. Then the rail, or the hatch.
