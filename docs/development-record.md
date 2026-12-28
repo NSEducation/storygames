@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## July at Loch Broom · 28 December 2026
+
+[Review #310](https://github.com/NSEducation/storygames/pull/310) · [Pictures and checks](graphics-review.md#july-at-loch-broom--28-december-2026)
+
+Kirsty’s Adventure 1.8.3 opens with Donald, Mother and Father looking over Loch Broom. The title leaves the family and the ship clear of the buttons, even with a saved game. Smoke rises and light moves on the water. The [character gallery](character-art.html#kirsty-loch-broom) 1.104.0 pairs the earlier prototype with the painting and its recording. The next view is the playable hillside. All 17 other opening records remain open for art.
+
 ## Five recordings with identical repeats · 28 December 2026
 
 [Review #309](https://github.com/NSEducation/storygames/pull/309) · [Pictures and checks](graphics-review.md#five-recordings-with-identical-repeats--28-december-2026)

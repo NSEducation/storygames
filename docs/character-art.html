@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.103.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · Gaelic in the schools">
+<meta name="VERSION" content="1.104.0">
+<meta name="VERSION_LABEL" content="December 28, 2026 · July at Loch Broom">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -69,6 +69,7 @@ details section{margin-top:.7rem}
 .explained strong{display:table;margin-bottom:.3rem;padding:.1rem .6rem;border-radius:3px;background:#192f2c;color:#fff8ea}
 .explained figure+figure strong{background:#fae4b5;color:#212f22}
 @media print{.controls,header,footer{display:none}section{break-inside:avoid}body{background:white}}
+.adventure-title a[href$="-motion.webp"]{max-width:390px}
 .phone-views{--sample:270px}
 .phone-views figure{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center;justify-items:start;column-gap:.5rem}
 .phone-views figure a{grid-column:1/-1;width:100%;margin-top:.4rem}
@@ -1144,6 +1145,11 @@ const wards={
   ]
 };
 art.splice(art.findIndex(r=>r.id==='fishing')+1,0,wards);
+const lochBroomTitle={
+  id:'kirsty-loch-broom', label:'July at Loch Broom', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:['review-pictures/loch-broom-title/earlier-title.jpg','review-pictures/loch-broom-title/title.webp']
+};
 const spindle={
   id:'kirsty-spindle', label:'Kirsty and the spindle', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'spindle',
@@ -1593,7 +1599,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -1751,6 +1757,23 @@ function render(){
       });
       pictures.append(details);
     }
+    return;
+  }
+  if(row===lochBroomTitle){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('Kirsty’s Adventure title','Loch Broom, Scotland · July 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Small figures of Donald and his parents stand on a hillside beside a thatched house. The Hector lies at anchor below.',
+        'Donald looks up at his parents. Mother rests her hand on Father’s arm. Beyond the thatched house, the Hector lies at anchor in the loch.'
+      ],[[1366,768],[1625,968]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='Follow Donald’s gaze. Where are his parents looking? The animation shows the phone view. Select the still picture to open the full painting. If the animation is playing, choose “Show still” first.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),'review-pictures/loch-broom-title/title-motion.webp',
+      'Smoke rises from the thatch. Light glints on the water below the ship.',row.label);
+    pictures.replaceChildren(section);
     return;
   }
   if(row===armouries){
