@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Choosing at Loch Broom · 28 December 2026
+
+[Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Review #307](https://github.com/NSEducation/storygames/pull/307) · [Checks and remaining work](graphics-review.md#choosing-at-loch-broom--28-december-2026)
+
+In the prototype, dismiss the History notes at the shore. The first answer now waits for a choice. Try typing the hint about Seanmhair’s house. Decline Mother’s offer and check the reply. The pictures, all 18 opening records and both overlaps at the peats and doorway remain open for the next visual pass.
+
 ## The petition, the meeting and the school · 28 December 2026
 
 [Winter](character-art.html#mary-winter-petition) · [The meeting](character-art.html#mary-antigonish-meeting) · [Ending](character-art.html#mary-school-word) · [Evidence and questions](graphics-review.md#the-petition-the-meeting-and-the-school--28-december-2026) · [#306](https://github.com/NSEducation/storygames/pull/306)
