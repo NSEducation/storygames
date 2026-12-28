@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.105.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · Kirsty on the hillside">
+<meta name="VERSION" content="1.106.0">
+<meta name="VERSION_LABEL" content="December 28, 2026 · Seanmhair’s fire">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1155,6 +1155,11 @@ const kirstyHillside={
   slug:'milling-table/kirsty-adventure',
   storyFiles:['review-pictures/lochside/earlier.jpg','review-pictures/lochside/shore.webp']
 };
+const kirstyHearth={
+  id:'kirsty-hearth', label:'Seanmhair’s fire', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:['review-pictures/seanmhair-fire/earlier.jpg','review-pictures/seanmhair-fire/fire.webp']
+};
 const spindle={
   id:'kirsty-spindle', label:'Kirsty and the spindle', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'spindle',
@@ -1604,7 +1609,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -1795,6 +1800,23 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),'review-pictures/lochside/shore-motion.webp',
       'Kirsty walks across the grass and back. Smoke drifts from both roofs and sunlight glints on the water.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyHearth){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('Inside Seanmhair’s house','Loch Broom, Scotland · July 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Two small figures face each other across a circle of firelight. A cow stands behind a wooden rail on the right.',
+        'Kirsty faces her grandmother, Seanmhair, who sits by the peat fire. Light from the open door falls across Kirsty’s feet. A basket of wool sits between a chest and the cow’s stall.'
+      ],[[1366,768],[1629,965]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='In the adventure, walk with Kirsty and talk to Seanmhair. Where does the smoke go? The layout of the house is imagined. The recording shows the walk at phone size. Choose “Show still” and select the picture to see the full room. The next comparison shows the book paintings.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),'review-pictures/seanmhair-fire/fire-motion.webp',
+      'Kirsty walks towards the fire and back. Flames flicker and smoke rises towards the thatch.',row.label);
     pictures.replaceChildren(section);
     return;
   }

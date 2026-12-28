@@ -629,7 +629,11 @@ def check(browser, args, width, reduced=False):
             seen = evaluate('[__gp.scene(),__gp.room()]')
             assert seen == [dest, ROOMS[dest]], seen
             if not baseline:
-                assert page.locator('#cv').evaluate('c => [c.width,c.height]') == [320, 190]
+                if dest == 'p2':
+                    # The arrival now has its own painted backdrop and actors.
+                    wait('document.querySelector("#cv").width === 1629')
+                expected = [1629, 965] if dest == 'p2' else [320, 190]
+                assert page.locator('#cv').evaluate('c => [c.width,c.height]') == expected
             shot(f'{index}-{dest}')
             print(prefix, verb, x, y, *seen)
         page.reload(wait_until='load')

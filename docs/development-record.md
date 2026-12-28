@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## At Seanmhair’s fire · 28 December 2026
+
+[Review #315](https://github.com/NSEducation/storygames/pull/315) · [Gallery](character-art.html#kirsty-hearth) · [Adventure prototype](../milling-table/kirsty-adventure/) · [Checks and sources](graphics-review.md#at-seanmhairs-fire--28-december-2026)
+
+Kirsty’s Adventure 1.8.5 brings Kirsty from the hillside into the house at 2. Put peat on the fire. Watch whose hand holds the spindle. Thank Seanmhair, ask each question on a different visit and follow 5 and 6 to Clachan. The character gallery 1.106.0 places the playable room between the hillside and the book paintings. Ask Gaelic and local readers about the gift, the cow, the house and the bed. Next check space on Pages before taking the other door to the sea chest at 3.
+
 ## Sam and Mercy’s walk · 28 December 2026
 
 [Review #314](https://github.com/NSEducation/storygames/pull/314) · [Gallery](character-art.html#meetinghouse) · [Story](../what-the-box-remembers/#character=sam) · [Checks and sources](graphics-review.md#sam-and-mercys-walk--28-december-2026)
