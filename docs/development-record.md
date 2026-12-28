@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A winter quilt and the autumn rain · 27 December 2026
+
+[Mother’s quilt](character-art.html#mary-winter-quilt) · [The autumn rain](character-art.html#mary-autumn-rain) · [Evidence and questions](graphics-review.md#a-winter-quilt-and-the-autumn-rain--27-december-2026) · [#303](https://github.com/NSEducation/storygames/pull/303)
+
+Compare the winter errand with the autumn rounds. Try the alternative through Halifax at 533 and return to Port Hood. The book has paintings for 111 of 117 passages. Next check the child and the pie at 531.
+
 ## The Boston States · 27 December 2026
 
 [The Boston States](character-art.html#mary-boston-states) · [Evidence and questions](graphics-review.md#the-boston-states--27-december-2026) · [#302](https://github.com/NSEducation/storygames/pull/302)
