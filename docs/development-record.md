@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The news and the night ward · 28 December 2026
+
+[The road](character-art.html#mary-telegraph-news) · [The ward](character-art.html#mary-halifax-ward) · [Evidence and questions](graphics-review.md#the-news-and-the-night-ward--28-december-2026) · [#305](https://github.com/NSEducation/storygames/pull/305)
+
+Stay in the district at 501. Compare the choice after the news reaches Port Hood with the young patient’s question in Gaelic. The book has paintings for 114 of 117 passages. Next take the petition branch after Mary returns from overseas.
+
 ## A pie at Port Hood · 28 December 2026
 
 [The pie at Port Hood](character-art.html#mary-port-hood-pie) · [Evidence and questions](graphics-review.md#a-pie-at-port-hood--28-december-2026) · [#304](https://github.com/NSEducation/storygames/pull/304)
