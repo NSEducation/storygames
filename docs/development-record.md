@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Returning to the Hector · 28 December 2026
+
+[Review #324](https://github.com/NSEducation/storygames/pull/324) · [Kirsty’s Adventure 1.8.11](../milling-table/kirsty-adventure/) · [Single-scene preview on deck](../milling-table/kirsty-adventure/?scene=p7) · [Checks and sources](graphics-review.md#returning-to-the-hector--28-december-2026)
+
+The singer, the Frasers, the piper and the dance keep their place after Restore or Continue. The chapter bookmarks for passages 7 and 8 start at their openings even if an earlier teacher visit left a completed task there. Check older passenger notes separately. Paint the daylight deck at 4 and 7 next.
+
 ## Choosing in the hold · 28 December 2026
 
 [Review #323](https://github.com/NSEducation/storygames/pull/323) · [Kirsty’s Adventure 1.8.10](../milling-table/kirsty-adventure/) · [Start in the hold](../milling-table/kirsty-adventure/?scene=p8) · [Checks and sources](graphics-review.md#choosing-in-the-hold--28-december-2026)

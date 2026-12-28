@@ -282,7 +282,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.10', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Choosing in the hold';
+const VERSION='1.8.11', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Returning to the Hector';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -440,9 +440,9 @@ function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;const m=msgC
 function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;box.scrollTop=0;ov.classList.add('show');paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
 function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
-// At Loch Broom and in the hold, pressing a note or picture can uncover an answer or toolbar control
+// At Loch Broom and aboard the Hector, a press can uncover an answer or toolbar control
 // before the finger lifts. Ignore only the click from that same release.
-const lochInput=()=>at(1)||at(4)||at(8)||room===ROOMS.smhouse||room===ROOMS.home73;
+const lochInput=()=>at(1)||at(4)||at(7)||at(8)||at(9)||room===ROOMS.smhouse||room===ROOMS.home73;
 const lochPresses=new Set();
 let lochRelease=null;
 function clearLochPress(e){
@@ -496,7 +496,17 @@ function openInv(){
 }
 async function craft(r){const n=val(r.n)||1;for(const[k,q]of Object.entries(r.need))removeItem(k,q);addItem(r.out,n);S.f['mk_'+r.id]=(S.f['mk_'+r.id]||0)+1;if(!hush)feedback('coin');hero.pose='reach';await wait(380);hero.pose=null;await say(val(r.say)+(S.f['mk_'+r.id]===1&&r.fact?'\n\n'+r.fact:''),'You made: '+itemName(r.out));}
 function listDlg(title,rows,empty){dialog('<h2>'+esc(title)+'</h2>'+(rows.length?'<ul class="list">'+rows.join('')+'</ul>':'<p>'+esc(empty)+'</p>')+'<div class="btns"><button data-a="ok">OK</button></div>',{ok(){closeDialog();}},true);}
-function openChapters(){const r=lsGet('reach')||{},ids=Object.keys(SCENES).filter(id=>SCENES[id].chap&&r[id]),hs={back(){closeDialog();}};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();restoreSnap(r[id]);};});
+function restoreChapter(id,js){
+ // Older TEACHER visits could bookmark the previous visit's progress.
+ // A chapter always starts at the opening. A saved game can start partway through.
+ if(id==='p7'||id==='p8'){
+  const d=JSON.parse(js);
+  delete d.S.f['st_'+id];
+  js=JSON.stringify(d);
+ }
+ restoreSnap(js);
+}
+function openChapters(){const r=lsGet('reach')||{},ids=Object.keys(SCENES).filter(id=>SCENES[id].chap&&r[id]),hs={back(){closeDialog();}};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();restoreChapter(id,r[id]);};});
  dialog('<h2>Chapters you have reached</h2>'+(ids.length?'':'<p>None yet.</p>')+'<div class="btns col">'+ids.map(id=>'<button data-a="c_'+id+'">'+esc(SCENES[id].chap)+'</button>').join('')+'<button data-a="back">Back</button></div>',hs,true);}
 function openAll(){const ids=Object.keys(SCENES).filter(id=>SCENES[id].chap),hs={back(){closeDialog();}},x={sip:' (Sipekne’katik)',mill:' (Millbrook)',fish18:' (Fisher’s Grant)',cove18:' (the cove)'};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();if(ITEMS.tin&&!has('tin'))S.inv.push('tin');S.f.counted=1;S.f.fin=0;S.f.winter=0;goScene(id);};});
  dialog('<h2>All chapters (for teachers)</h2><div class="btns col">'+ids.map(id=>'<button data-a="c_'+id+'">'+esc(SCENES[id].chap+(x[id]||''))+'</button>').join('')+'<button data-a="back">Back</button></div>',hs,true);}
@@ -1529,6 +1539,7 @@ const TOLD={};
 {const t0=tell;tell=async function(n,a,b){n=String(n);const ps=ORIG[n].p,to=b===undefined?ps.length-1:b,T=TOLD[n]||(TOLD[n]=new Set());for(let i=a||0;i<=to;i++)T.add(i);return t0(n,a,b);};
  const f0=facts;facts=async function(n){n=String(n);(TOLD[n]||(TOLD[n]=new Set())).add('f');
   if(n==='4')S.f.k4note=1;
+  if(n==='8')S.f.k8note=1;
   return f0(n);};}
 const untold=n=>{n=String(n);const o=ORIG[n],T=TOLD[n]||new Set(),out=[];o.p.forEach((p,i)=>{if(!T.has(i))out.push(i);});if((o.fact||o.hnote)&&!T.has('f'))out.push('f');return out;};
 window.__told={untold,pages:()=>Object.keys(TOLD),left:[],missing:()=>Object.keys(ORIG).filter(n=>ORIG[n].end?!ENDBG[n]:!SCENES[pid(n)]),
@@ -1598,7 +1609,7 @@ async function ending(n){n=String(n);learn('p',n);const o=ORIG[n],e=ENDBG[n]||[r
  const ends=lsGet('ends')||[];if(!ends.includes(n)){ends.push(n);lsSet('ends',ends);}const r=lsGet('reach')||{},last=lsGet('lastc');
  if(!o.death)feedback('soft');
  const ids=Object.keys(SCENES).filter(id=>SCENES[id].chap&&r[id]),hs={last(){closeDialog();restoreSnap(last);},new(){closeDialog();newGame();},story(){goURL(WWC_URL);}};
- ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();restoreSnap(r[id]);};});
+ ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();restoreChapter(id,r[id]);};});
  const pool=quizPool(),show=()=>dialog('<h2>'+esc(o.end)+'</h2><p>Endings found: '+ends.length+' of '+NENDS+'\nScore: '+S.score+'</p><div class="btns col">'+(pool.length>=2?'<button data-a="quiz">Quick quiz: what do you remember?</button>':'')+(last?'<button data-a="last">Go back to your last choice</button>':'')+ids.map(id=>'<button data-a="c_'+id+'">Go back to: '+esc(SCENES[id].chap)+'</button>').join('')+'<button data-a="new">Play again from the start</button><button data-a="story">Read the story</button></div>',hs,false);
  hs.quiz=()=>quizDlg(pool,show);show();
 }
@@ -3124,8 +3135,31 @@ ROOMS.clachan={
 // singing under her breath"  9: "That evening he plays on the deck, and the people from the hold come up into the air and dance, badly,
 // because the deck tilts. Annie falls over laughing. Old men who have not danced in years show the young ones how it is done."
 const hdLand=()=>kOn(4,7),hdEve=()=>kOn(9);
+// Fresh visits (including TEACHER) get a new opening before the next task.
+function startHectorVisit(){delete S.f['st_'+S.scene];}
+function resumeHectorPage(n){
+ const f=S.f,started='st_p'+n,done=f['qa_'+n]===0;
+ // A completed deck task normally leads straight on. Older bookmarks can strand Kirsty here.
+ if(n!==8&&done)delete f[started];
+ if(!f[started]){
+  delete TOLD[n];
+  if(n===8)f.k8note=0;
+  return;
+ }
+ // The saved paragraph limit follows the words, even when a task has no paragraph.
+ // Talking to the piper on deck, for example, still leaves paragraph 1 for Annie.
+ const read=TOLD[n]=new Set([0]);
+ if(done||f['qt_'+n]>=1)read.add(1);
+ if(done)read.add(2);
+ if(n===8){
+  // Older saves have only the list of notes. It can include an earlier teacher visit.
+  if(f.k8note===undefined)f.k8note=done&&S.notes.includes(ORIG[8].fact)?1:0;
+  if(done&&f.k8note)read.add('f');
+ }
+}
 ROOMS.hdeck={
  enter(){
+  if(at(7)||at(9))return resumeHectorPage(at(7)?7:9);
   // Boarding follows the boats paragraph. The hills come before the choice of rail or hatch.
   const f=S.f;
   if(!at(4)||!f.st_p4)return;
@@ -3182,6 +3216,7 @@ ROOMS.hdeck={
 // next shelf are the Frasers." "There is also a piper on board"  10: "You tuck your oatcakes under the bunk"  11: "You hook a tuft of wool
 // onto Seanmhair’s spindle and set it turning."  Picture boxes: bunks, mouldy oatcakes.
 ROOMS.hhold={
+ enter(){if(at(8))resumeHectorPage(8);},
  tone:()=>kOn(12,13,14,15)?'quiet':'warm',scale:[130,.9,188,1.04],desc:()=>kOn(15)?"The hold of the Hector, in the storm.":kOn(16)?"The hold of the Hector, the last days at sea.":"The hold of the Hector.",
  walk:[[[8,188],[8,150],[312,150],[312,188]]],
  light:()=>kOn(15)?{tint:'#6a6a80',glow:[[160,40,30,'#ffd070',.16]]}:{tint:'#8a8090',glow:[[160,40,40,'#ffd070',.22]]},
@@ -3754,13 +3789,13 @@ page(5,{room:'smhouse',at:[100,170,'right']});
 page(6,{room:'smhouse',at:[100,170,'right'],manual:1,
  async start(){await tell(6);const r=await riddle('r1');if(r)await say(GAME.riddles.r1.win,'Seanmhair');goPage(4);}});
 // 7. Leaving Loch Broom (it leads on to the hold)
-page(7,{chap:'2. Leaving Loch Broom',room:'hdeck',at:[120,166,'right']});
+page(7,{setup:startHectorVisit,chap:'2. Leaving Loch Broom',room:'hdeck',at:[120,166,'right']});
 // 8. The hold (three ways to spend the oatcakes and the days)
-page(8,{chap:'2. The hold',room:'hhold',at:[160,172,'down'],
+page(8,{setup:startHectorVisit,chap:'2. The hold',room:'hhold',at:[160,172,'down'],
  hint:()=>["Three things you could do: share your oatcakes with the piper, tuck them under your bunk, or take out the spindle and the wool."],
  async start(){await tell(8);await facts(8);}});
 // 9. An evening of dancing on deck (it leads on to the middle of the Atlantic)
-page(9,{room:'hdeck',at:[150,170,'right']});
+page(9,{setup:startHectorVisit,room:'hdeck',at:[150,170,'right']});
 // 10. The oatcakes under the bunk
 page(10,{room:'hhold',at:[60,170,'right']});
 // 11. Spinning in the hold

@@ -6,6 +6,32 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Returning to the Hector · 28 December 2026
+
+[Review #324](https://github.com/NSEducation/storygames/pull/324) · [Kirsty’s Adventure 1.8.11](../milling-table/kirsty-adventure/) · [Single-scene preview on deck](../milling-table/kirsty-adventure/?scene=p7)
+
+**For Gaelic readers and maritime historians.** Which accounts of the piper do families know? The [1923 list reprinted in Pictou](https://haggis.mccullochcentre.ca/documents/4524) uses William. The [BC Pipers’ Association](https://bcpipers.org/bcpa-history/the-story-behind-the-bcpa-logo/) gives John. [Patterson, pp. 80–82](https://www.electriccanadian.com/history/novascotia/pictou/pictou.pdf#page=97) describes passengers sharing provisions, singing and dancing. He wrote more than a century later. The accounts leave the man’s name, age and circumstances open. The oatcake, friendship and particular evening are fiction.
+
+**Try coming back.** Open the full adventure for these checks. On the ship choose the rail. Use Menu to save and restore. Pause for a few seconds for an automatic save before reloading and choosing Continue. Manual saves have their own slot. Try each chapter again after a visit through TEACHER. A chapter should begin at its opening. A saved game should resume where the player stopped.
+
+| Where to save | What to try after returning |
+| --- | --- |
+| 7 · The last hill | Save before looking at the woman. Her singing should appear on Look. Save after looking at her. Look at the hills for the farewell. |
+| 8 · Below deck | Save on arrival. Talk to Annie and look at the piper. Both paragraphs should appear. Choose an action, read the note, decline and save. After Continue the note should stay read. |
+| 9 · The dance | Talk to the piper. Save after his reply and talk to Annie. After Donald’s joke comes the dance. Look at the old men for the last paragraph. |
+
+**What changed.** The adventure used to remember words from a visit the player had left, or forget them on a reload. The task could advance in silence. Returning to a completed chapter could leave Kirsty stuck. The game now works out the next lines from the saved steps. A tap that closes a message on deck can no longer open the menu underneath it. The book, drawings, sound, decisions, score rules and labels are unchanged.
+
+**Older saves.** New visits record whether the player read the passenger note on that visit. An earlier save after looking at the piper may contain a note from a previous teacher visit. In that case the game treats the note as read. The existing list cannot distinguish the two visits.
+
+**The setting.** Compare [Clachan](https://clht.org.uk/), [the five possible vessel types in the reconstruction account](https://htnsarchived.ca/pdf_Griffin/2003/Griffin-Vol28.4-Dec2003.pdf#page=6) and [period sail terminology](https://paulturnbull.org/project/southseas/refs/falc/1115.html). Ask shipbuilders about the rig, deck and bunks. Compare [Baile nan Gàidheal on Gaelic expression](https://highlandvillage.novascotia.ca/stories/gaelic-cultural-expression) and [the informal farewell](https://www.learngaelic.scot/sol/episodes/ep.jsp?clip=3&prog=10). Check the song, words, work, clothing and passenger numbers with Gaelic readers. Patterson’s prejudiced account cannot tell us how Mi’kmaw people felt. Read [Pictou Landing](https://plfn.ca/about/) and [Kwilmu’kw Maw-klusuaqn](https://mikmaqrights.com/?page_id=53). Neither the voyage nor [the company’s promises](https://gaelic.novascotia.ca/sites/default/files/files/Gaelic-Report.pdf#page=28) gave passengers a right to land in Mi’kma’ki.
+
+**Checks.** GPT-6.3 Astra High implemented the change and tested both approaches, all three offers, [returning to a save](../review-tests/kirsty_return.py), motion on and off and reduced motion in Chromium at 390 × 844 and 1366 × 768. The tests used real saves and chapter entries from 1.8.10. A separate GPT-6.3 Astra Ultra reviewer checked the code, before and after views, routes, motion, sources and who makes the decisions. The restored words make the woman’s song, Annie’s friendship and the older dancers’ teaching clear again. No new racial or gender stereotypes were found. People in the communities still need to assess the interpretations. Listening and physical school devices remain open.
+
+**Next.** Work on the daylight deck at 4 and 7. Compare the last hills, sail and hand on the rail with [The last hill](review-pictures/hector/7.webp). Keep the label clear of the singer’s face. Check the evening deck separately at 9, including the instrument, older dancers and learners. Give the people below deck enough light and keep Donald clear of Kirsty at 10. These are still drawings. Four of the 58 rooms have paintings. The other 54 rooms and all 33 quests in this game remain open.
+
+**A line on the horizon.** Returning from below deck can leave a dark strip above the sea. In the earlier drawing the sky stops at row 79 and the water starts at 82. Check the gap from each direction, including after Restore and Chapters, when painting 7 and 9. In the phone test only two pixels changed on each deck with motion on. Movement needs to be visible in the first seconds at normal size before either view passes the artwork review.
+
 ## Choosing in the hold · 28 December 2026
 
 [Review #323](https://github.com/NSEducation/storygames/pull/323) · [Kirsty’s Adventure 1.8.10](../milling-table/kirsty-adventure/) · [Start in the hold](../milling-table/kirsty-adventure/?scene=p8)
