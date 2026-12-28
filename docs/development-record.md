@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Daylight on the Hector · 28 December 2026
+
+[Review #325](https://github.com/NSEducation/storygames/pull/325) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [At anchor](character-art.html#kirsty-boarding) · [Leaving Loch Broom](character-art.html#kirsty-departure) · [Checks and sources](graphics-review.md#daylight-on-the-hector--28-december-2026)
+
+In Kirsty’s Adventure 1.8.12 take the boats at Clachan, then look across the water. See how many hills you can count. Choose the rail and look again. Who is beside Kirsty now? Compare going down the hatch instead. Gallery 1.109.0 shows both daylight views in play. The evening at 9 is the next view on this deck.
+
 ## Returning to the Hector · 28 December 2026
 
 [Review #324](https://github.com/NSEducation/storygames/pull/324) · [Kirsty’s Adventure 1.8.11](../milling-table/kirsty-adventure/) · [Single-scene preview on deck](../milling-table/kirsty-adventure/?scene=p7) · [Checks and sources](graphics-review.md#returning-to-the-hector--28-december-2026)
