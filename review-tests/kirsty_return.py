@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
-from kirsty_hold import HOST, ROOM, HEIGHT, OFFERS
+from kirsty_hold import HOST, ROOM, HEIGHT, OFFERS, evening_annie
 
 
 def check(browser, assets, source, width, previous):
@@ -158,7 +158,7 @@ def check(browser, assets, source, width, previous):
         act('look piper', 96, 153, 'young man')
 
     def dance():
-        act('talk Annie', 220, 150, 'That wasn', 'That evening')
+        act('talk Annie', *evening_annie(p), 'That wasn', 'That evening')
         act('look men', 252, 142, 'For one evening', 'best-known')
         line('weeks go on')
 
@@ -217,7 +217,7 @@ def check(browser, assets, source, width, previous):
         menu('restore')
         assert progress() == saved
         check_page(9, 1, [1, 2, 'f'])
-        act('talk Annie', 220, 150, 'That wasn', 'That evening')
+        act('talk Annie', *evening_annie(p), 'That wasn', 'That evening')
         resume()
         check_page(9, 2, [2, 'f'])
         act('look men', 252, 142, 'For one evening', 'best-known')

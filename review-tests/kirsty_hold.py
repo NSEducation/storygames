@@ -21,6 +21,11 @@ OFFERS = [
 ]
 
 
+def evening_annie(page):
+    """On the painted evening deck Annie stands to the left of the mast."""
+    return (128, 143) if page.evaluate('__aud.deck?.().active') else (220, 150)
+
+
 def check(browser, assets, source, width):
     phone = width == 390
     errors = []
@@ -170,7 +175,7 @@ def check(browser, assets, source, width):
                 act('use rail', 97, 119, 'hold on to the rail')
                 act('use hatch', 60, 158, 'Not now.')
                 act('talk piper', 176, 142, 'wipes the crumbs')
-                act('talk Annie', 220, 150, 'That wasn', 'That evening')
+                act('talk Annie', *evening_annie(p), 'That wasn', 'That evening')
                 act('look men', 252, 142, 'For one evening', 'best-known')
                 line('weeks go on')
             elif target == 'p10':

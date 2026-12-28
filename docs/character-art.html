@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.109.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · The daylight deck">
+<meta name="VERSION" content="1.110.0">
+<meta name="VERSION_LABEL" content="December 28, 2026 · Dancing on the Hector">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1181,6 +1181,11 @@ const kirstyDeparture={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[deckFolder+'earlier-7.jpg',deckFolder+'7.webp']
 };
+const kirstyEvening={
+  id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[deckFolder+'earlier-9.jpg',deckFolder+'9.webp']
+};
 const spindle={
   id:'kirsty-spindle', label:'Kirsty and the spindle', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'spindle',
@@ -1630,7 +1635,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyEvening,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -1893,12 +1898,30 @@ function render(){
     note.className='note';
     note.textContent=(boarding?
       'Where would Kirsty look for Seanmhair? To reach this deck, start a new game, type TEACHER and choose “1. The church at Clachan”. Talk to the old woman, then use the boats.':
-      'The woman sings under her breath. What can Kirsty still see of home? Try Look on the woman and then on the hill. The next comparison begins the book paintings.')+
+      'The woman sings under her breath. What can Kirsty still see of home? Try Look on the woman and then on the hill. Next, come back on deck at sea.')+
       ' The deck is imagined. This silent recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look.';
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),deckFolder+(boarding?'4':'7')+'-motion.webp',
       boarding?'Kirsty walks past the mast towards the rail. Sunlight flickers on the loch.':
         'Kirsty walks towards the singer. The woman moves her head as she sings. The sail stirs and whitecaps move past.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyEvening){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('Who taught you that step?',
+      'Atlantic Ocean · 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Six small figures stand under an orange sky. A black line separates sky and water.',
+        'Kirsty and Annie face each other beside the open hatch. Donald leans back on the left. Across the deck, the piper plays and a young man tries an older man’s step.'
+      ],[[1366,768],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='Start a new game, type TEACHER and choose “2. The hold”. Talk to Annie. Look at the piper, then talk to him. Share your oatcakes. On deck, talk to the piper and then to Annie. The deck is imagined. This silent recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look. The next comparison begins the book paintings.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),deckFolder+'9-motion.webp',
+      'Donald wobbles. The girls step towards each other and Annie dips. On the right the men lift their knees. Sunlight flickers on the waves.',row.label);
     pictures.replaceChildren(section);
     return;
   }
