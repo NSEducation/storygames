@@ -282,7 +282,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.9', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · The church at Clachan';
+const VERSION='1.8.10', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Choosing in the hold';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -440,9 +440,9 @@ function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;const m=msgC
 function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;box.scrollTop=0;ov.classList.add('show');paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
 function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
-// At Loch Broom a press on a note or the picture can uncover an answer or toolbar control
+// At Loch Broom and in the hold, pressing a note or picture can uncover an answer or toolbar control
 // before the finger lifts. Ignore only the click from that same release.
-const lochInput=()=>at(1)||at(4)||room===ROOMS.smhouse||room===ROOMS.home73;
+const lochInput=()=>at(1)||at(4)||at(8)||room===ROOMS.smhouse||room===ROOMS.home73;
 const lochPresses=new Set();
 let lochRelease=null;
 function clearLochPress(e){
@@ -3224,7 +3224,10 @@ ROOMS.hhold={
   per('hugh',128,168,'right',null,bxPerson('hugh16',{name:'Hugh McLeod',words:['hugh','mcleod','hugh mcleod','careful man'],when:()=>at(16),look:"Hugh McLeod. He is a careful man.",
    talk(){return say(untold(16).length?"Hugh pats his sack.":"Hugh McLeod nods to you. People will tease him about that sack for the rest of his life.");}})),
   per('piper',96,168,'right','sit',bxPerson('piper8',{name:'The piper',words:['piper','young man','pipes'],when:()=>at(8),look:"A young man who had no money for his passage.",
-   talk(){if(!at(8))return say("He nods to you.");return script(()=>offer(8,0));}})),
+   talk(){if(!at(8))return say("He nods to you.");return script(()=>{
+    // After Not yet, the choice itself is the reply. The history note has already played.
+    MSGN++;
+    return offer(8,0);});}})),
   per('donald',58,176,'right',null,bxPerson('donald8',{name:'Donald',words:['donald','brother'],when:()=>kOn(8,10,11,12,14,15,16),look:"Donald.",
    talk(){if(at(12))return script(()=>offer(12,1));if(at(16))return script(()=>offer(16,0));return say(at(8)?"Donald says it is like being a loaf in an oven.":kOn(14,15)?"Donald stays close to you.":"Donald is poking things.");}})),
   per('kmother',28,166,'right','sit',bxPerson('mother8',{name:'Mother',words:['mother','mum'],when:()=>kOn(8,10,11,15,16),look:"Mother.",talk(){return say(at(15)?"Mother holds on to the bunk with one hand, and to Donald with the other.":"Mother is folding the blanket into a pillow for Donald.");}})),
