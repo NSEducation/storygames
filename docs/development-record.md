@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Lizzie at Halifax City Market · 28 December 2026
+
+[Review #313](https://github.com/NSEducation/storygames/pull/313) · [Gallery](character-art.html#market) · [Story](../words-we-carry/#character=lizzie) · [Checks and sources](graphics-review.md#lizzie-at-halifax-city-market--28-december-2026)
+
+The recording at 7 now holds one copy of the four-second cycle. It saves 1,077,054 bytes on Pages. The gallery, game and eight-second video play as before. Both replies still lead to the fire. Compare how close the two sellers sit at 6 with the drawing. At 47 the departing customer is missing. Keep these and the other adjacent drawings open. Check the ticket recording in What the Box Remembers before the next adventure room.
+
 ## Kirsty on the hillside · 28 December 2026
 
 [Review #312](https://github.com/NSEducation/storygames/pull/312) · [Gallery](character-art.html#kirsty-hillside) · [Adventure prototype](../milling-table/kirsty-adventure/) · [Checks and sources](graphics-review.md#kirsty-on-the-hillside--28-december-2026)

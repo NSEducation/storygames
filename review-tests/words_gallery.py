@@ -1,5 +1,6 @@
 """Compare the camp and market gallery entries with The Words We Carry offline."""
 import base64
+import hashlib
 import shutil
 
 from PIL import Image, ImageChops
@@ -10,13 +11,18 @@ from milling_motion import ROOT, SITE, local
 
 SCENES = [('council', 'chickadee', 720, 721), ('market', 'lizzie', 7, 7)]
 DIRECTORY = 'docs/review-pictures/camp-market/'
+# SHA-256 of all 160 composited RGBA frames from the original eight-second recording.
+MARKET_PLAYBACK = 'a304ada78710eca01f193435fe59eb8e8cf1110121a2c1ebd1b2641306877232'
 
 
 def check_recording(passage):
     base = ROOT / DIRECTORY / str(passage)
     with Image.open(base.with_suffix('.webp')) as painting, Image.open(str(base) + '-motion.webp') as clip:
         assert painting.size == (1944 if passage == 7 else 1942, 809)
-        assert clip.info['loop'] == 0 and clip.n_frames == 160
+        assert clip.info['loop'] == 0 and clip.n_frames == (80 if passage == 7 else 160)
+        if passage == 7:
+            assert clip.size == (1056, 440) and clip.info['background'] == (0, 0, 0, 0)
+            playback = hashlib.sha256()
         first = clip.convert('L')
         # At phone size the recording should show the same scene as the still.
         size = (340, 142)
@@ -34,15 +40,22 @@ def check_recording(passage):
             people = [(61, 0, 340, 142), (0, 26, 61, 95), (32, 125, 61, 142)]
         first = first.resize(size)
         opening = Image.new('L', size)
-        for frame in range(clip.n_frames):
-            clip.seek(frame)
+        # Replay the market's four-second cycle twice, including the return to frame zero.
+        for frame in range(160):
+            index = frame % clip.n_frames
+            clip.seek(index)
             clip.load()
-            assert clip.info['duration'] == 50
+            assert clip.info['duration'] == 50, (passage, frame)
+            if passage == 7:
+                assert clip.info['timestamp'] == 50 * index, (passage, frame)
+                playback.update(clip.convert('RGBA').tobytes())
             change = ImageChops.difference(clip.convert('L').resize(size), first)
             for box in people:
                 assert not change.crop(box).getbbox(), (passage, frame, box)
             if frame < 40:
                 opening = ImageChops.lighter(opening, change)
+        if passage == 7:
+            assert playback.hexdigest() == MARKET_PLAYBACK, passage
         for detail, box in effects.items():
             assert sum(opening.crop(box).histogram()[8:]) >= 10, (passage, detail)
 
