@@ -1,12 +1,18 @@
 # Storygames development record
 
-**27 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
+**28 December 2026** · [Compare the artwork](https://nseducation.github.io/storygames/docs/quest-art.html) · [Sound assignments](sound-review.md) · [Release baseline](https://github.com/NSEducation/storygames/tree/49e959f)
 
 [Site inventory](#site-inventory) · [Quest graphics](#graphics-in-the-209-quests) · [Artwork standards](#artwork-standards-across-all-five-games) · [Lantern Reach](#lantern-reach) · [Character illustrations](#character-illustrations) · [Eleven quests](#eleven-quests-per-character) · [Eight quests](#eight-quests-per-character) · [Maps and photos](#maps-and-photos) · [Suggestions](#suggestions-and-updates) · [Opening illustrations](#opening-illustrations) · [Conversations](#conversations-on-the-walk) · [Storyline links](#storyline-links) · [Change history](#change-history) · [Open work](#open-work) · [Sound library](#sound-library) · [Release checks](#release-checks) · [Update this record](#update-this-record)
 
 The five games help Nova Scotia students aged 12–14 understand why people facing the same event might make different choices. The branching stories carry the history. An optional 3D quest lets students investigate evidence, hear a perspective and return to their original choices. Each character also has a separate walk-around adventure, still labelled a **prototype**.
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
+
+## The petition, the meeting and the school · 28 December 2026
+
+[Winter](character-art.html#mary-winter-petition) · [The meeting](character-art.html#mary-antigonish-meeting) · [Ending](character-art.html#mary-school-word) · [Evidence and questions](graphics-review.md#the-petition-the-meeting-and-the-school--28-december-2026) · [#306](https://github.com/NSEducation/storygames/pull/306)
+
+Follow the petition from 527. Try both replies in the hall and check the writing at the school. The first pass covers 117 of 117 passages. The Gaelic rooms and quests still need their own review. Begin with Kirsty at Loch Broom.
 
 ## The news and the night ward · 28 December 2026
 
