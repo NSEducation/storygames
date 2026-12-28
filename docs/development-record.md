@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two questions in the snow · 28 December 2026
+
+[Review #329](https://github.com/NSEducation/storygames/pull/329) · [A question at the shore](character-art.html#kirsty-bubbles) · [Trying a moose call](character-art.html#kirsty-call) · [Play Kirsty](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#two-questions-in-the-snow--28-december-2026)
+
+In 26, watch the rings below the girl’s mittens and look for the fox. In 28, compare the hunter’s grip on the call with Father’s fingers at his throat. Both gallery recordings are smaller. The book, stills and videos have not changed. Next, check what a child can reach in the hold of the Hector.
+
 ## Winter reflections · 28 December 2026
 
 [Review #328](https://github.com/NSEducation/storygames/pull/328) · [Play Kirsty](../milling-table/#character=kirsty) · [Winter](character-art.html#kirsty-pool) · [Summer](character-art.html#kirsty-welcome) · [Checks and sources](graphics-review.md#winter-reflections--28-december-2026)
