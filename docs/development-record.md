@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Choosing in the hold · 28 December 2026
+
+[Review #323](https://github.com/NSEducation/storygames/pull/323) · [Kirsty’s Adventure 1.8.10](../milling-table/kirsty-adventure/) · [Start in the hold](../milling-table/kirsty-adventure/?scene=p8) · [Checks and sources](graphics-review.md#choosing-in-the-hold--28-december-2026)
+
+Talk to Annie and look at the piper. Talk to him, use the bunk or use the wool. Closing the passenger note leaves the decision to the player. If you decline and ask him again, the piper offers the choice without an extra pause. Replaying the hold from a save can still skip lines. Check that next, along with 7 and 9 on deck. No paintings changed.
+
 ## Snow on the Truro road · 28 December 2026
 
 [Review #322](https://github.com/NSEducation/storygames/pull/322) · [Up to her knees](character-art.html#kirsty-road) · [A pause in the snow](character-art.html#kirsty-turn) · [Play Kirsty](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#snow-on-the-truro-road--28-december-2026)

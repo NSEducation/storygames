@@ -6,6 +6,32 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Choosing in the hold · 28 December 2026
+
+[Review #323](https://github.com/NSEducation/storygames/pull/323) · [Kirsty’s Adventure 1.8.10](../milling-table/kirsty-adventure/) · [Start in the hold](../milling-table/kirsty-adventure/?scene=p8)
+
+**For Gaelic and maritime readers.** The history note gives a range of passenger numbers. Check who the records count and how the accounts describe language, songs, dancing, food and the piper. Kirsty can share, keep her food or use her skill with a spindle. These are her choices in a story. None tells us what a particular passenger did or what a child ought to do.
+
+**Try the same action twice.** From the boats, take the rail and look at the singer and hills, or go down the hatch. Talk to Annie and look at the piper. Try one of the three actions below. Tap the middle of the note, or hold Enter. In 1.8.9 the same press could close the note and choose the first answer. In 1.8.10 the offer and “Not yet” wait for a separate action. Decline and try again.
+
+| Action in the hold | What happens after you accept |
+| --- | --- |
+| Talk to the piper | He eats the oatcake. Talk to him on deck, talk to Annie and look at the old men. |
+| Use the bunk | Kirsty keeps the oatcakes for later. |
+| Use the wool | Kirsty takes out Seanmhair’s spindle. |
+
+**Asking again.** When the piper makes the offer a second time, the game now counts it as his reply. That prevents a message about a quiet pause from interrupting the scene on deck. The patch changes no story words, art, songs, existing recordings, labels, saves, storage or network behaviour. The book keeps its own version.
+
+**Separate replay issue.** Save after the first paragraph of 8. Talk to Annie, look at the piper, speak to him, read the history note and decline. Restore in the same tab and repeat the actions. The game can remember lines from the abandoned visit, advance the task and skip the Frasers, the piper or the note. Opening chapter 2 can do the same. Check these paths next, including fresh loads, earlier saves and the visits to 7 and 9.
+
+**Checks.** GPT-6.3 Astra High prepared the change and reproduced the three unintended choices. The [regression test](../review-tests/kirsty_hold.py) starts with a new game. It goes aboard, saves on deck and tries all three actions with a tap at 390 × 844 and with the mouse, typed commands, Enter, Space and Tab at 1366 × 768. Declining keeps the score and bag. A fresh action takes the right path. There is one passenger note. The lantern moves with motion on and stays still with motion off or the device preference for reduced motion. Compare the old and new screens in the pull request.
+
+**Sources and limits.** A [list at the McCulloch Centre](https://haggis.mccullochcentre.ca/documents/4524) distinguishes 179 from Loch Broom and 10 from the Clyde. [Other accounts vary](https://archives.novascotia.ca/pdf/library/NovaScotiaHistoricalQuarterly-9-2-1979.pdf#page=11). [Later histories](https://archives.novascotia.ca/pdf/library/NovaScotiaHistoricalQuarterly-3-2-1973.pdf#page=40) recount sharing rations, dancing and spoiled food. These sources cannot establish the piper’s means or a personal debt to Kirsty. Compare [spinning](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/an_rubha_vol.15.2.pdf#page=16), [oat bread](https://highlandvillage.novascotia.ca/sites/default/files/inline/documents/an_rubha_vol.14.2_web1.pdf#page=16), [language](https://archives.novascotia.ca/pdf/library/NovaScotiaHistoricalQuarterly-1-4-1971.pdf#page=62) and [Piktuk](https://plfn.ca/about/). Ask Gaelic and Mi’kmaw readers and maritime historians about the journey, language and destination.
+
+**Independent review.** A separate GPT-6.3 Astra Ultra reviewer compared actual before and after screens, the book, the alternatives, motion and sources and replayed each branch through 12. They checked switching offers, declining twice and accepting with a fresh press. They found no new racial or gender stereotypes. The repeated poses, dim hold and hard-to-see instruments still obscure who acts. At 10 Donald hides much of Kirsty. An older dancer overlaps the barrel at 9. The singer at 7 and spinner at 11 share a figure. Give each her own attention and posture. Review the spinning, dress, care work, food, instrument and background people with human readers. AI review gives no community approval.
+
+**Next.** Check the replay issue above before painting the deck at 4 and 7 and the evening at 9. Four of 58 rooms have paintings. The other 54 and all 33 quests in this game remain open. Test on actual school devices and listen to the existing recordings.
+
 ## Snow on the Truro road · 28 December 2026
 
 [Review #322](https://github.com/NSEducation/storygames/pull/322) · [Up to her knees](character-art.html#kirsty-road) · [A pause in the snow](character-art.html#kirsty-turn) · [Play Kirsty](../milling-table/#character=kirsty)
