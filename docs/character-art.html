@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.102.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · News from the telegraph office">
+<meta name="VERSION" content="1.103.0">
+<meta name="VERSION_LABEL" content="December 28, 2026 · Gaelic in the schools">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -69,6 +69,12 @@ details section{margin-top:.7rem}
 .explained strong{display:table;margin-bottom:.3rem;padding:.1rem .6rem;border-radius:3px;background:#192f2c;color:#fff8ea}
 .explained figure+figure strong{background:#fae4b5;color:#212f22}
 @media print{.controls,header,footer{display:none}section{break-inside:avoid}body{background:white}}
+.phone-views{--sample:270px}
+.phone-views figure{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center;justify-items:start;column-gap:.5rem}
+.phone-views figure a{grid-column:1/-1;width:100%;margin-top:.4rem}
+.phone-views figure:first-child a,.phone-views a[href$="-motion.webp"]{max-width:var(--sample)}
+.story-pictures .phone-views figcaption{display:flex;align-items:center;min-height:44px}
+@media(min-width:761px){.phone-views{grid-template-columns:var(--sample) minmax(0,1fr);max-width:calc(var(--sample) + 1rem + 822px)}}
 </style>
 </head>
 <body>
@@ -850,6 +856,40 @@ const maryHalifaxWard={
      'A sleeping boy grips a fold of Mary’s sleeve. Three adults rest, read or drink near a stove. Mary is a civilian nurse. Officer and Veil compare her work clothes and cap with an army nurse’s uniform. The chart on an adult’s bed invites comparison with a label that travelled with a wounded soldier.']
   ]
 };
+const maryWinterPetition={
+  id:'mary-winter-petition', label:'Mary · Petition', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'gaelic-in-the-schools',
+  storySizes:[[270,112],[1942,809]],
+  note:'Mary is collecting names to ask for Gaelic in the schools. Follow her pencil to the page. Why might her neighbour still remember a Senate vote from thirty years ago? The Veil note compares Mary’s hat with the veil she wore as an army nurse. The earlier picture and animation show the phone view (270 × 112 pixels). For a closer look, select the still painting. If the animation is playing, choose “Show still” first.',
+  motion:{540:'Snow falls over the lane and blows across two drifts. A cloud moves above the shore and the waves catch the light.'},
+  moments:[
+    [540,'A winter petition','Port Hood, Cape Breton · winter 1920',
+     'Mary holds the petition and a pencil as she talks with an older man outside his house in the snow.',
+     'On a snowy Port Hood doorstep, Mary holds the petition and pauses with her pencil above the page. An older neighbour looks down at it as he speaks, one hand on his walking stick. A church stands above the shore. The Veil note at Mary’s hat recalls her wartime service.']
+  ]
+};
+const maryAntigonishMeeting={
+  id:'mary-antigonish-meeting', label:'Mary · Meeting', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'gaelic-in-the-schools',
+  storySizes:[[270,112],[1942,809]],
+  note:'A shopkeeper says his children need English to get ahead. A woman from Mabou answers him in Gaelic. Look over Mary’s shoulder. Where is each listener looking? What can’t a glance tell you? The Veil note compares Mary’s hat with her wartime veil. The earlier picture shows the phone view (270 × 112 pixels).',
+  moments:[
+    [543,'Who will speak next?','Antigonish · spring 1920',
+     'Mary stands facing the woman from Mabou at the front of the meeting hall. Both are standing before the seated audience.',
+     'Over Mary’s shoulder, the woman from Mabou stands facing her, one palm open and her other hand on a walking stick. Some listeners look up, others down. Two hold pages. The Veil note at Mary’s blue hat recalls her wartime service.']
+  ]
+};
+const marySchoolWord={
+  id:'mary-school-word', label:'Mary · Ending 541', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'gaelic-in-the-schools',
+  storySizes:[[270,112],[1942,809]],
+  moments:[],
+  summary:'Compare an ending · Passage 541 (spoiler)',
+  spoilerNote:'Follow the gaze of the pupil on the right. What has stopped Mary between the desks? Gaelic could now be taught as an extra subject. We don’t know who wrote the word or whether this school offered Gaelic. The Veil note compares Mary’s nursing cap with her wartime veil. The earlier picture shows the phone view (270 × 112 pixels).',
+  spoiler:[541,'The Petition of 1920','Port Hood, Cape Breton · 1921',
+    'A schoolroom with a few children at desks and a nurse visiting, with a Gaelic word written on the blackboard',
+    'Mary pauses between the desks, her nursing bag still in her hand. She looks at the single word fàilte in white chalk on the blackboard. One of the four children turns towards her. The Veil note at her white cap recalls her wartime service.']
+};
 const ward={
   id:'ward', label:'Mary', game:'The Milling Table',
   slug:'milling-table', key:'mary', folder:'road-train',
@@ -1092,7 +1132,7 @@ const kitchen={
      'At a window in Truro, the mill worker presses her palm to the glass. A telegraph boy on a bicycle looks down towards her gate. Two children walk along the street, one carrying books.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryHelped,maryArmistice,maryCamiers,maryPortHoodReturn,maryCoastalRoad,maryClinics,maryBostonStates,maryAutumnRain,maryWinterQuilt,maryPortHoodPie,maryTelegraphNews,maryHalifaxWard,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryHelped,maryArmistice,maryCamiers,maryPortHoodReturn,maryCoastalRoad,maryClinics,maryBostonStates,maryAutumnRain,maryWinterQuilt,maryPortHoodPie,maryTelegraphNews,maryHalifaxWard,maryWinterPetition,maryAntigonishMeeting,marySchoolWord,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
@@ -1672,8 +1712,12 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryArmistice,maryCamiers,maryPortHoodReturn,maryAutumnRain,maryWinterQuilt,maryTelegraphNews,maryHalifaxWard].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryArmistice,maryCamiers,maryPortHoodReturn,maryAutumnRain,maryWinterQuilt,maryTelegraphNews,maryHalifaxWard,maryWinterPetition].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
+      }
+      if(row.folder==='gaelic-in-the-schools'){
+        section.querySelector('.pair').classList.add('phone-views');
+        section.querySelectorAll('figure').forEach(figure=>figure.append(figure.querySelector('a')));
       }
       return section;
     };
@@ -1694,7 +1738,16 @@ function render(){
       details.append(summary);
       // Wait until the reader asks for the ending or secret before loading its pictures.
       details.addEventListener('toggle',()=>{
-        if(details.open&&!details.querySelector('section'))details.append(compare(row.spoiler));
+        if(details.open&&!details.querySelector('section')){
+          const section=compare(row.spoiler);
+          if(row.spoilerNote){
+            const note=document.createElement('p');
+            note.className='note';
+            note.textContent=row.spoilerNote;
+            section.querySelector('.sub').after(note);
+          }
+          details.append(section);
+        }else if(!details.open&&row.spoilerNote)details.querySelector('section')?.remove();
       });
       pictures.append(details);
     }
