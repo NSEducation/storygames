@@ -1264,6 +1264,16 @@ VOYAGE_RECORDINGS = (7, 8, 9, 10, 11)
 KIRSTY_RECORDINGS = (*SPINDLE_RECORDINGS, *CLACHAN_RECORDINGS, *VOYAGE_RECORDINGS,
                      30, 35, 33, 34, 40, 53, 50, 58, 51, 52, 54)
 
+# These WebPs store one four-second cycle. Two plays must reproduce the
+# original eight seconds of decoded RGBA bytes, including transparent pixels.
+FOUR_SECOND_LOOPS = {
+    210: '73471ac0c727d72dc7e5ffc3e97bd4120de9cb0e669add26d35c020e470f6a18',
+    211: 'd3df6ad1945f83ea41a0f9b7ca6314fb090ec642b8c680ec86e07ec0c9559142',
+    510: '8331fde34c5a233e27bf0015baa854609e68ef10ddbb921e88765cb2be6b1e97',
+    511: 'b0398bfefba304e32381e749928666fb05703d1826f76e70d2b4aa172f496a8c',
+    513: '05231ff5c34513516edf992e5e8eba86c5bd2d0c7351b8294108958e85f68b56',
+}
+
 
 def check_recording(passage):
     # Check that the surroundings move while people and the things they hold stay still.
@@ -1412,7 +1422,10 @@ def check_recording(passage):
         folder, protected, movement, tolerance = 'hector', STILL, ENVIRONMENT, 7
     with Image.open(ROOT / f'docs/review-pictures/{folder}/{stem}-motion.webp') as clip:
         expected_size = (270, 112) if passage == 540 else (1056, 440)
-        assert clip.size == expected_size and clip.n_frames == 160 and clip.info['loop'] == 0
+        expected_frames = 80 if passage in FOUR_SECOND_LOOPS else 160
+        assert clip.size == expected_size and clip.n_frames == expected_frames and clip.info['loop'] == 0
+        if passage in FOUR_SECOND_LOOPS:
+            playback = hashlib.sha256()
         first = clip.convert('RGB')
         if passage in (*ANGUS_RECORDINGS, 215, 502, 503, 505, 506, 507, 508, 509, 510, 511, 'sM1', 512, 513, 514, 515, 516, 'sM2', 517, 518, 519, 521, 522, 523, 524, 542, 525, 526, 527, 528, 535, 529, 530, 534, 531, 532, 533, 540):
             # The recording must retain the same framing as the standalone painting.
@@ -1438,10 +1451,14 @@ def check_recording(passage):
                 sky = scene.convert('L').crop((280, 2, 312, 23))
                 assert sum(sky.histogram()[:110]) > 25
         opening = Image.new('L', phone.size)
-        for frame in range(clip.n_frames):
-            clip.seek(frame)
+        for frame in range(160):
+            index = frame % clip.n_frames
+            clip.seek(index)
             image = clip.convert('RGB')
             assert clip.info['duration'] == 50
+            if passage in FOUR_SECOND_LOOPS:
+                assert clip.info['timestamp'] == 50 * index
+                playback.update(clip.convert('RGBA').tobytes())
             if passage == 540:
                 assert clip.info['timestamp'] == 50 * frame
                 recorded.update(hashlib.sha256(image.tobytes()).hexdigest().encode())
@@ -1461,6 +1478,8 @@ def check_recording(passage):
             if frame < 40:
                 change = ImageChops.difference(image.resize(phone.size), phone)
                 opening = ImageChops.lighter(opening, change.convert('L'))
+        if passage in FOUR_SECOND_LOOPS:
+            assert playback.hexdigest() == FOUR_SECOND_LOOPS[passage], passage
         if passage == 540:
             # All 160 RGB frames in order, independently checked against gameplay.
             assert recorded.hexdigest() == 'adc58c8db5c2db30803ba911ba3c160a15971cc67aa4d0f61f31775701895ad9'
