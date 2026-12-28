@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Lamplight at Bramshott · 28 December 2026
+
+[Review #317](https://github.com/NSEducation/storygames/pull/317) · [Letter](character-art.html#mary-gaelic-letter) · [Songbook](character-art.html#mary-songbook) · [Story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#lamplight-at-bramshott--28-december-2026)
+
+Two recordings of Mary’s desk from [#294](https://github.com/NSEducation/storygames/pull/294) now take 2,128,152 fewer bytes on Pages. Each keeps the eight seconds of play, every frame and the original timing. Only the moving light and dust have small colour changes. The book, gallery page, stills, videos and versions stay the same. Next paint Kirsty’s home and keep the packing states from #316.
+
 ## Packing the sea chest · 28 December 2026
 
 [Review #316](https://github.com/NSEducation/storygames/pull/316) · [Adventure prototype](../milling-table/kirsty-adventure/) · [Checks and sources](graphics-review.md#packing-the-sea-chest--28-december-2026)

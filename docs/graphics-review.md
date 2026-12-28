@@ -6,6 +6,20 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Lamplight at Bramshott · 28 December 2026
+
+[Review #317](https://github.com/NSEducation/storygames/pull/317) · [Letter](character-art.html#mary-gaelic-letter) · [Songbook](character-art.html#mary-songbook) · [Story](../milling-table/#character=mary)
+
+**For Gaelic readers and nursing historians.** What might Mary leave out of a letter home? Two dark strokes cross her writing. We cannot tell who made them. [Andrea McKenzie, pp. 12–14](https://www.ubcpress.ca/asset/13373/1/9780774832533_Excerpt.pdf#page=13) describes uneven wartime censorship. The two nurses’ surviving letters in that study have no censor’s blackouts. [Nova Scotia’s Gaelic report, p. 81](https://gaelic.novascotia.ca/sites/default/files/files/Gaelic-Report.pdf#page=87) describes differences between teachers near Mabou. Ask about Mary’s own reading and writing in Port Hood, the booklet and the veil. The marks and print are painted interpretations.
+
+**What changed.** On the writing table the bright specks travel past the lamp. Look above the left page of the songbook for the reflected light. Both [#294](https://github.com/NSEducation/storygames/pull/294) gallery recordings keep all 160 frames at 1056 × 440, one every 50 milliseconds. The first frame stays intact. In moving areas only, each colour channel can differ by one step in 255. A change between two frames can differ by two steps. The letter saves 1,229,202 bytes and the songbook saves 898,950. Stills, direct videos, enlarged views and the story are unchanged.
+
+**What to compare.** Follow Mary from the ward through John’s question or the ten minutes away. At 516, look from the pen to the crossed lines, then find the songbook. Seeing it here gives no extra copy for the later choice. Compare the list at 515 and the departure at 517. Mary has a choice of subject and language. John has knowledge to share. The close look at her hands gives way to the open book and veil. No people have been added. No single nurse can represent the experience of all who worked or sought training. [Claudine Bonner, pp. 82–83](https://www.aupress.ca/app/uploads/120323_MacKinnon_Parnaby_2024-Cape-Breton-in-the-Long-Twentieth-Century.pdf#page=92) records Black nurses’ work and barriers in Cape Breton. That later account does not identify anyone in this ward.
+
+**Checks.** GPT-6.3 Astra High prepared the files. A separate Astra Ultra review compared the old and new recordings, captures, branches, history and gender and racial bias. Decoding every frame confirmed identical positions of all changes, including the loop boundary. Mary, the pen, paper and book remain still. At 390 × 844 and 1366 × 768 the gallery showed light and dust within a second. We checked automatic play, reduced motion, manual start and stop, the hidden entry and failure back to the linked still. Physical devices, listening and community review remain open.
+
+**Next.** Paint Home in Kirsty’s adventure from the chest. Keep the packing and save checks from #316. Check space before publishing the room and its recording. Two of the 58 rooms have new paintings. All 33 quests still need review.
+
 ## Packing the sea chest · 28 December 2026
 
 [Review #316](https://github.com/NSEducation/storygames/pull/316) · [Adventure prototype](../milling-table/kirsty-adventure/)
