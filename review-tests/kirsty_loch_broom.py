@@ -2,6 +2,8 @@
 
 Run python3 review-tests/kirsty_loch_broom.py. Add --baseline to reproduce the
 old touch error against a pre-fix --page. Optional --evidence saves local images.
+Use --title-only for the July painting, including its still and fallback (needs Pillow).
+Add --before FILE to capture the previous title alongside it.
 """
 import argparse
 import hashlib
@@ -16,6 +18,12 @@ ROOM = '/milling-table/kirsty-adventure/'
 URL = 'https://offline.invalid' + ROOM
 OFFERS = {'p2': 'Go and find Seanmhair', 'p3': 'Help Mother', 'p4': 'Walk down'}
 ROOMS = {'p2': 'smhouse', 'p3': 'home73', 'p4': 'clachan'}
+HEIGHT = {320: 650, 390: 844, 650: 320, 1366: 768}
+# Native painting coordinates. Ship, three heads, Mother's hand, Donald's hands.
+DETAILS = [(814, 306, 1070, 487), (1170, 137, 1408, 357), (1370, 206, 1623, 453),
+           (1017, 475, 1218, 662), (1308, 485, 1435, 619), (1094, 834, 1251, 948)]
+SMOKE = (366, 280, 520, 425)
+WATER = (565, 490, 1014, 558)
 # Observe the same physical gesture across the replacement of a note by a choice.
 EVENTS = """window.eventsSeen = [];
 for (const kind of ['pointerdown','pointercancel','pointerup','click']) {
@@ -30,11 +38,12 @@ for (const kind of ['pointerdown','pointercancel','pointerup','click']) {
 def check(browser, args, width, reduced=False):
     phone = width < 700
     baseline = args.baseline
+    title_only = getattr(args, 'title_only', False)
     prefix = f"{'before' if baseline else 'after'}-{width}"
     if reduced:
         prefix += '-reduced'
     ctx = browser.new_context(
-        viewport={'width': width, 'height': {320: 650, 390: 844, 1366: 768}[width]},
+        viewport={'width': width, 'height': HEIGHT[width]},
         is_mobile=phone, has_touch=phone, offline=True, service_workers='block',
         reduced_motion='reduce' if reduced else 'no-preference')
     ctx.set_default_timeout(5500)
@@ -62,7 +71,8 @@ def check(browser, args, width, reduced=False):
 
     def shot(name):
         if args.evidence:
-            page.screenshot(path=args.evidence / f'{prefix}-{name}.jpg', quality=68)
+            filename = f'before-{width}-title' if name == 'before' else f'{prefix}-{name}'
+            page.screenshot(path=args.evidence / f'{filename}.jpg', quality=93 if title_only else 68)
 
     def activate(selector):
         button = page.locator(selector)
@@ -104,18 +114,35 @@ def check(browser, args, width, reduced=False):
         entry.press('Enter')
         page.wait_for_timeout(80)
 
-    def check_controls(cover=False):
+    def check_controls(cover=False, fallback=False):
+        if cover:
+            if not fallback:
+                page.locator('#screen.painted #coverArt').wait_for()
+            evaluate('document.fonts.ready')
+            assert page.get_by_role('button', name='Make a suggestion').is_visible()
+            assert evaluate('''!scrollX && !scrollY && document.documentElement.scrollWidth <= innerWidth
+                            && document.documentElement.scrollHeight <= innerHeight'''), prefix
         # Check the actual overlaid buttons, including the Read toggle when available.
         controls = evaluate("""cover => {
-          const visible = (cover ? ['sgSuggest'] : ['sgSuggest','snd','rab'])
+          const visible = (cover ? ['sgSuggest','bnew','bcont','bhow','bhub'] : ['sgSuggest','snd','rab'])
             .map(id => document.getElementById(id)).filter(b => !b.hidden);
           return visible.map(b => {
             const {x,y,width:w,height:h} = b.getBoundingClientRect();
             const top = document.elementFromPoint(x+w/2,y+h/2);
-            return [b.id,x,y,w,h,b.contains(top)];
+            return [b.id,x,y,w,h,!b.disabled && b.contains(top)];
           });
         }""", cover)
-        if cover:
+        if cover and not fallback:
+            art = page.locator('#coverArt')
+            assert art.evaluate('c => [c.width,c.height]') == [1625, 968]
+            assert art.get_attribute('role') == 'img' and 'Hector' in art.get_attribute('aria-label')
+            b = art.bounding_box()
+            assert (0 <= b['x'] <= width-b['width'] and 0 <= b['y'] <= HEIGHT[width]-b['height']), b
+            assert abs(b['height']-b['width']*968/1625) < 1
+            protected = [(b['x']+x*b['width']/1625, b['y']+y*b['height']/968,
+                          (r-x)*b['width']/1625, (d-y)*b['height']/968)
+                         for x,y,r,d in DETAILS + [SMOKE, WATER]]
+        elif cover:
             b = page.locator('#cv').bounding_box()
             # Bounding box of the Hector, from the top of the mast to the hull.
             protected = [(b['x'] + b['width'] * 186/320, b['y'] + b['height'] * 55/190,
@@ -124,6 +151,8 @@ def check(browser, args, width, reduced=False):
             b = page.locator('#box').bounding_box()
             protected = [(b['x'], b['y'], b['width'], b['height'])]
         assert controls and controls[0][0] == 'sgSuggest'
+        if cover:
+            assert {'bnew', 'bhow', 'bhub'} <= {button[0] for button in controls}
         for label, x, y, w, h, reachable in controls:
             assert reachable and min(w, h) >= 44, (label, controls)
             assert 0 <= x <= width - w and 0 <= y <= page.viewport_size['height'] - h
@@ -261,7 +290,113 @@ def check(browser, args, width, reduced=False):
         activate(f'#box [data-a={action}]')
         settle()
 
+    def painting(moving, name):
+        from io import BytesIO
+        from PIL import Image, ImageChops
+
+        check_controls(cover=True)
+        assert evaluate('__gp.motion()') == moving
+        # Compare what the student sees, including the phone's downsampling.
+        b = page.locator('#coverArt').bounding_box()
+
+        def frame():
+            return Image.open(BytesIO(page.screenshot())).convert('RGB')
+
+        first = frame()
+        page.wait_for_timeout(760)
+        delta = ImageChops.difference(first, frame())
+        shot(name)
+        counts = []
+        for x,y,r,d in [SMOKE, WATER]:
+            box = (int(b['x']+b['width']*x/1625)-1, int(b['y']+b['height']*y/968)-1,
+                   int(b['x']+b['width']*r/1625)+2, int(b['y']+b['height']*d/968)+2)
+            counts.append(sum(delta.crop(box).convert('L').histogram()[8:]))
+            if moving:
+                delta.paste(0, box)
+        print(prefix, name, 'visible smoke and water pixels', counts)
+        assert not delta.getbbox(), delta.getbbox()
+        assert min(counts) >= 10 if moving else not any(counts)
+        if width == 390 and name == 'title':
+            # Sample the full native canvas through the eight-second loop, including the join.
+            change = evaluate("""async boxes => {
+              const ctx = document.querySelector('#coverArt').getContext('2d');
+              const pixels = () => new Uint32Array(ctx.getImageData(0,0,1625,968).data.buffer);
+              const base = pixels(), start = __gp.amb(), wall = performance.now();
+              do {
+                await new Promise(done => setTimeout(done, 150));
+                const now = pixels();
+                for(let i=0;i<now.length;i++) if (now[i]!==base[i]) {
+                  const x=i%1625, y=Math.floor(i/1625);
+                  if(!boxes.some(([l,t,r,b])=>l<=x && x<r && t<=y && y<b)) return [x,y];
+                }
+                if (performance.now()-wall>20000) return 'animation stalled';
+              } while (boxes.length ? __gp.amb()-start < 8.2 : performance.now()-wall < 900);
+              return null;
+            }""", [SMOKE,WATER] if moving else [])
+            assert change is None, change
+
+    def titles():
+        if args.before and not reduced:
+            page.route(URL, lambda route: route.fulfill(path=args.before), times=1)
+            page.goto(URL)
+            evaluate('document.fonts.ready')
+            shot('before')
+        page.goto(URL)
+        assert not page.locator('#bcont').is_visible()
+        assert 'PROTOTYPE' in page.locator('#title').inner_text()
+        painting(not reduced, 'title')
+        try_controls()
+        activate('#bhow')
+        activate('#box [data-a=ok]')
+        check_controls(cover=True)
+        if reduced:
+            return
+        # Use the actual switch and autosave. Check both directions after a reload.
+        activate('#bnew')
+        enter()
+        for state in ['off', 'on']:
+            assert evaluate('[__gp.scene(),__gp.room()]') == ['p1', 'lochside']
+            activate('#bar [data-v=menu]')
+            activate('#box [data-a=motion]')
+            assert page.locator('#box [data-a=motion]').inner_text() == 'Motion: '+state
+            activate('#box [data-a=close]')
+            page.reload()
+            assert page.locator('#bcont').is_visible()
+            painting(state == 'on', 'saved-'+state)
+            activate('#bcont')
+            settle()
+            assert evaluate('__gp.scene()') == 'p1' and page.locator('#cv').is_visible()
+            assert evaluate('__gp.motion()') == (state == 'on')
+
+        # Fail just this image. Wait for a real decode error before checking the room.
+        page.add_init_script("""const source = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+          Object.defineProperty(HTMLImageElement.prototype,'src',{...source,set(url){
+            if (url.startsWith('data:image/webp;')){
+              this.addEventListener('error',()=>window.decodeFailed=true);
+              url='data:image/webp;base64,AA==';
+            }
+            source.set.call(this,url);
+          }});""")
+        page.reload()
+        wait('window.decodeFailed')
+        assert page.locator('#cv').is_visible() and not page.locator('#coverArt').is_visible()
+        check_controls(cover=True, fallback=True)
+        assert page.locator('#cv').evaluate("""c => {
+          const pixels = c.getContext('2d').getImageData(0,0,c.width,c.height);
+          return new Set(new Uint32Array(pixels.data.buffer)).size > 50;
+        }""")
+        still = page.screenshot()
+        page.wait_for_timeout(820)
+        assert still == page.screenshot(), 'The fallback room moved'
+        shot('fallback')
+        activate('#bcont')
+        settle()
+        assert evaluate('__gp.room()') == 'lochside'
+
     try:
+        if title_only:
+            titles()
+            return
         start()
         if reduced:
             t = evaluate('__gp.amb()')
@@ -405,23 +540,31 @@ def main():
     parser.add_argument('--assets', type=Path, default=ROOT)
     parser.add_argument('--baseline', action='store_true')
     parser.add_argument('--evidence', type=Path)
-    parser.add_argument('--width', type=int, choices=[320, 390, 1366])
+    parser.add_argument('--width', type=int, choices=list(HEIGHT))
+    parser.add_argument('--title-only', action='store_true')
+    parser.add_argument('--before', type=Path)
     args = parser.parse_args()
+    if not args.title_only and (args.width == 650 or args.before):
+        parser.error('Use --title-only with --width 650 or --before')
+    if args.title_only and args.baseline:
+        parser.error('Use --before instead of --baseline for title comparisons')
     args.assets = args.assets.resolve()
     if args.evidence:
         args.evidence.mkdir(parents=True, exist_ok=True)
-    print('Adventure SHA-256', hashlib.sha256(args.page.read_bytes()).hexdigest())
+    digest = hashlib.sha256(args.page.read_bytes()).hexdigest()
+    print('Adventure SHA-256', digest)
     with sync_playwright() as pw:
-        for width in ([args.width] if args.width else [390, 1366]):
+        for width in ([args.width] if args.width else HEIGHT if args.title_only else [390, 1366]):
             browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
                                          args=['--disable-dev-shm-usage',
                                                '--host-resolver-rules=MAP * ~NOTFOUND'])
             try:
                 check(browser, args, width)
-                if width != 320:
+                if args.title_only or width != 320:
                     check(browser, args, width, reduced=True)
             finally:
                 browser.close()
+    assert digest == hashlib.sha256(args.page.read_bytes()).hexdigest(), 'Adventure changed during test'
 
 
 if __name__ == '__main__':
