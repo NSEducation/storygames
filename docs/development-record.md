@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Camiers and the return to Port Hood · 27 December 2026
+
+[Camiers](character-art.html#mary-camiers) · [The return to Port Hood](character-art.html#mary-port-hood-return) · [Evidence and questions](graphics-review.md#camiers-and-the-return-to-port-hood--27-december-2026) · [#300](https://github.com/NSEducation/storygames/pull/300)
+
+Check the nurses near the sea in spring. Go back and take both paths home to the reunion at the door. The book has paintings for 106 of 117 passages. Next compare the visits at 528 and 535.
+
 ## Armistice day at Étaples · 27 December 2026
 
 [Armistice day at Étaples](character-art.html#mary-armistice) · [Evidence and questions](graphics-review.md#armistice-day-at-étaples--27-december-2026) · [#299](https://github.com/NSEducation/storygames/pull/299)
