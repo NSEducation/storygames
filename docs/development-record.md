@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Four recordings from World War I · 28 December 2026
+
+[Review #311](https://github.com/NSEducation/storygames/pull/311) · [Pictures and checks](graphics-review.md#four-recordings-from-world-war-i--28-december-2026)
+
+Four recordings repeat every four seconds. Keeping each cycle once leaves room for the next adventure on Pages. Students see the same sequence. The game, gallery pages, full paintings and eight-second videos are unchanged. Next check the playable hillside in Kirsty’s Adventure.
+
 ## July at Loch Broom · 28 December 2026
 
 [Review #310](https://github.com/NSEducation/storygames/pull/310) · [Pictures and checks](graphics-review.md#july-at-loch-broom--28-december-2026)
