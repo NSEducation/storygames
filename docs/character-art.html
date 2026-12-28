@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.106.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · Seanmhair’s fire">
+<meta name="VERSION" content="1.107.0">
+<meta name="VERSION_LABEL" content="December 28, 2026 · Packing at home">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1160,6 +1160,11 @@ const kirstyHearth={
   slug:'milling-table/kirsty-adventure',
   storyFiles:['review-pictures/seanmhair-fire/earlier.jpg','review-pictures/seanmhair-fire/fire.webp']
 };
+const kirstyHome={
+  id:'kirsty-home', label:'Packing at home', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:['review-pictures/packing-at-home/earlier.jpg','review-pictures/packing-at-home/home.webp']
+};
 const spindle={
   id:'kirsty-spindle', label:'Kirsty and the spindle', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'spindle',
@@ -1609,7 +1614,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -1813,10 +1818,27 @@ function render(){
     section.className='adventure-title';
     const note=document.createElement('p');
     note.className='note';
-    note.textContent='In the adventure, walk with Kirsty and talk to Seanmhair. Where does the smoke go? The layout of the house is imagined. The recording shows the walk at phone size. Choose “Show still” and select the picture to see the full room. The next comparison shows the book paintings.';
+    note.textContent='In the adventure, walk with Kirsty and talk to Seanmhair. Where does the smoke go? The layout of the house is imagined. The recording shows the walk at phone size. Choose “Show still” and select the picture to see the full room. Next, visit Kirsty’s house on the night before the family leaves.';
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),'review-pictures/seanmhair-fire/fire-motion.webp',
       'Kirsty walks towards the fire and back. Flames flicker and smoke rises towards the thatch.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyHome){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('The sea chest','Loch Broom, Scotland · July 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Three small figures stand to the right of a chest. Firelight spreads across the floor in front of a curtained bed.',
+        'Kirsty, Donald and Mother gather around the open chest. Donald reaches over the edge with his stone. A lamp lights the stone wall beside the bed.'
+      ],[[1366,768],[1627,967]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='It’s the night before the family leaves. Watch Donald’s hand. Where does his stone go? The room is imagined. This recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look. The next comparison shows the book paintings.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),'review-pictures/packing-at-home/home-motion.webp',
+      'Kirsty gives the stone to Donald. Smoke rises from the fire and the lamp flickers.',row.label);
     pictures.replaceChildren(section);
     return;
   }

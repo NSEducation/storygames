@@ -6,6 +6,32 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Packing at home · 28 December 2026
+
+[Review #318](https://github.com/NSEducation/storygames/pull/318) · [Gallery](character-art.html#kirsty-home) · [Adventure prototype](../milling-table/kirsty-adventure/)
+
+**For families and makers.** Would these things fit in the chest? The iron pot and the blanket take most of the room. Donald has a stone he wants to take. Ask Gaelic readers and makers about the pot’s weight and bail, the way the blanket folds, the woodwork and Donald’s reach. The [Future Museum collection](https://www.futuremuseum.co.uk/collections/life-work/social-history/home-life/housekeeping/cooking-pots) gives a comparison for the three feet and the two lugs. [MacLean and MacLeod in An Rubha, p. 8](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/anrubha7.pdf#page=8) describe cooking in a blackhouse. Neither source gives this family’s luggage.
+
+The [Scottish lamp in the Museum of English Rural Life](https://www.reading.ac.uk/adlib/Details/collect/270) has a hook, wick and two pans. A separate drip pan is hard to make out here. Ask about the fuel, hearth, smoke, box bed, walling, roof, brogues, bonnet and summer light under the door. See the [comparisons for Seanmhair’s house](#at-seanmhairs-fire--28-december-2026). This is an interpretation of one room on the night before departure.
+
+**Through Kirsty’s eyes.** From the broad hillside, come in at a child’s height a few steps from the chest. In the daylight room at 2, Seanmhair decides to stay. At home, Mother gives Kirsty a choice and Donald keeps making one of his own. Look at his hand before you pack and at Mother’s eyes when she sits back. Compare the close [book paintings at 3 and 4](character-art.html#kirsty-clachan) with the room and the walk out to Clachan. In the book the people hold still while the surroundings can move. Here the three people act in a playable adventure.
+
+**How to find it.** On the hillside look at the Hector, talk to Father and look at Seanmhair’s house. Use the family door or talk to Mother. Read both notes. Try “Not yet”, then help pack. Try leaving early or reaching for the pot first. Put in the blanket and save. Add the pot and give Donald the stone. Leave time for his four returns or advance the text. Talk to Mother before and after restoring the save. Finish and try Continue. Take the door to Clachan.
+
+**What changed.** The blanket used to meet Mother’s skirt and the iron pot was lost against the floor. Now light falls across them on either side of the chest’s left corner. In the first study the pot stood above the lid. We lowered it behind the board. In play Donald appeared to stand on Mother when she reached. We changed the order of the figures and the path of his feet, then checked the contact between his palm and Kirsty’s fingers. The hearth, smoke and lamp move independently.
+
+The reviewer spotted a gap under the load. Kirsty now looks down, supports the pot or wool on her near palm and reaches behind it with her other arm. Watch her fingers open above the chest. A gold line under the score replaces a white flash.
+
+**Checks.** In Chromium at 390 × 844 and 1366 × 768 we checked both ways in, the 13 things or people to examine, four exchanges with each speaker, hints, packing in the wrong order and the way out. We tried the teacher visit, Bag, Continue, Restore and a save made with 1.8.6. The older room still worked with a deliberately unreadable picture. In still mode the phone scene held between actions. We also tried reduced motion. After the grip change we compared 16 views of the lifts at the two sizes and checked that nine other poses matched exactly. The gallery worked at 320, 390 and 1366 pixels with playback, stop, reduced motion and an unavailable recording. Physical devices and listening still need a check.
+
+**Recording.** [Earlier screen](review-pictures/packing-at-home/earlier.jpg) · [Still from play](review-pictures/packing-at-home/home.webp) · [Watch the handoff](review-pictures/packing-at-home/home-motion.webp) · [Direct video](review-pictures/packing-at-home/home-motion.mp4)
+
+The 2.88-second excerpt starts as Kirsty approaches the chest. It shows the handoff and one return. The 36 phone frames are 80 milliseconds apart. The larger still comes from the room canvas when Donald is putting the stone back. Use “Show still” and select the picture to see it up close. The poses change quickly between Mother’s reach and Donald’s open palm. Look for the stone against the blanket. On a phone the grip is small and Kirsty can get between you and a speaker when you walk. The hillside walk is softer than her new resting pose.
+
+**Review.** GPT-6.3 Astra Ultra handled the light, objects, individual faces and poses. High integrated and tested the room and made the recording and gallery comparison. A separate Ultra reviewer compared both routes and the adjacent rooms, every frame of the two recordings, the story, historical and community sources and possible racial and gender stereotypes. No new onlookers. Mother deciding, Kirsty handling iron and wool, and Donald insisting on his choice come from the passage. Do not infer how a household shared work, who knew what or who was healthy from gender, ancestry, clothing or build. Review with families, Gaelic speakers and local historians remains open.
+
+**Next.** Three rooms have paintings in The Milling Table. Check Pages space before painting Clachan. Compare the church and path from 1, the door from 3 and both answers from Seanmhair. Keep the churchyard and the woman staying behind distinct. Check the boats, the move onto the Hector and the look back from the deck with and without the spindle. After visiting 8, a reviewer used the test controls to go back to 4 in the same tab. The boats skipped the line beginning “Afterward” on a second visit. The earlier game uses the same replay logic. Check ordinary replay and Restore separately before changing the behaviour. The other 55 rooms and the 33 quests still need review.
+
 ## Lamplight at Bramshott · 28 December 2026
 
 [Review #317](https://github.com/NSEducation/storygames/pull/317) · [Letter](character-art.html#mary-gaelic-letter) · [Songbook](character-art.html#mary-songbook) · [Story](../milling-table/#character=mary)
