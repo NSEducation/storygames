@@ -6,6 +6,24 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## The doorway and the peats · 28 December 2026
+
+[Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Review #308](https://github.com/NSEducation/storygames/pull/308)
+
+**For Gaelic speakers, families and historians.** The place of the creel and the approach to the house are interpretations. [Highland Village](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/anrubha4.pdf#page=6) describes peat as fuel. [Woven Communities](https://wovencommunities.org/collection/the-west-coast-creel/) shows how people carried it. Neither fixes this family's yard or basket. [Clachan Trust](https://clht.org.uk/) records the local tradition of communion and rowing. The [surviving church](https://her.highland.gov.uk/Monument/MHG7829) dates to 1817. Check its predecessor, the houses, boat and rig, ordinary clothes, reasons for sailing and Gaelic names and pronunciation. An agent’s promises do not give anyone title to [unceded Mi’kma’ki](https://mikmaqrights.com/?page_id=53).
+
+**Try the prototype.** Find the ship above the family. Choose New game. Use Look between the parents or type “Look at peats”. Try Use on the doorway for home and the sloping path for Clachan. Read both History notes. Try “Not yet” before choosing a journey.
+
+[Ship before](review-pictures/loch-broom-controls/before-title.jpg) · [Ship after](review-pictures/loch-broom-controls/after-title.jpg) · [Pile before](review-pictures/loch-broom-controls/before-peats.jpg) · [Pile after](review-pictures/loch-broom-controls/after-peats.jpg) · [Repeat the checks](../review-tests/kirsty_loch_broom.py)
+
+**What changed in 1.8.2.** Mother’s head covering hid part of the pile. The original pile and creel moved left into clear ground. Of 216 painted points, 120 previously selected Mother. The path took 55 of 66 door points. All 216 now select the peats, all 66 select home and all 369 sampled path points select the path. On the narrow title a corner button leaves the ship visible. Notes leave space for listening controls. We corrected a tap that could select Talk when dismissing the introduction and an overlap after scrolling in landscape.
+
+**Checks.** GPT-6.3 Astra High handled production and testing. A separate GPT-6.3 Astra Ultra reviewer examined the actual captures, choices, sources and stereotype risks and rechecked the corrections. The previous public release #307 matched the game and both captures. Replayed it at 320, 390 and 1366 pixels. Compared the new version on phones and Chromebook layouts in Chromium, including both notes, keyboard and touch, all eleven shore labels and Kirsty, the two houses, Clachan, declining, Continue, sound and both motion settings. Rechecked the story opening, map, six details, bird, enlargement and return. All 22,700 inventory keys are present. The full check still flags 803 inherited quest and preview label differences. Physical devices and classroom review remain open.
+
+**Art remains open.** The high view helps navigation. At phone size the adults still look much alike, the fire dominates Seanmhair’s house, the children crowd together at home and the group at Clachan lacks individual gestures. Compare Sam and Hannah’s different glances, Kirsty’s grip and the singer’s face in Hector 7, Émile and Papa’s separate tasks and Lantern Reach’s textured water and distance. Keep Mother’s packing decisions, Father’s report, Donald’s curiosity and Seanmhair’s choice distinct. Check background figures too. Do not assign knowledge, work, hardship or emotion by gender, race or build. No person was redrawn. Community review remains open.
+
+**Next.** All 18 opening art records still need work. Recover space for the July title and playable shore. Check both with and without a save. The pile is still a small finger target. Very short screens can require scrolling to reach lower actions. After Continue the opening narration and notes can repeat on using the door. Keep those checks with the repaint.
+
 ## Choosing at Loch Broom · 28 December 2026
 
 [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Review #307](https://github.com/NSEducation/storygames/pull/307)

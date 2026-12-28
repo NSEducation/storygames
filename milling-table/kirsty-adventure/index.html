@@ -215,12 +215,29 @@ button:enabled:hover{filter:brightness(1.1)}
  #title{background:linear-gradient(90deg,#0a2229fa,#0a2229bc 50%,transparent);align-items:flex-start;text-align:left;justify-content:center;padding:3% 6% 8%;font-size:14px}
  #title h1{font-size:6cqw}
  #title .sub{font-size:17px}
- #title .tb{justify-content:flex-start}
- #title #bhub{flex-basis:auto}
+ #title .tb{display:grid;grid-template-columns:1fr 1fr;width:min(43%,210px)}
+ #title button{padding-inline:.3em}
+ #title #bcont[hidden]~#bhub{grid-column:1/-1}
  #title .proto{left:6%;margin:0}
 }
 #sceneLabel{position:absolute;z-index:1;max-width:45%;transform:translate(-50%,-50%);pointer-events:none;border:1px solid #dcb777;border-radius:4px;padding:.28em .65em;background:#0c242df2;color:#fff0c5;box-shadow:0 3px 8px #1114;font:clamp(14px,1.5vw,18px)/1.15 Atkinson,sans-serif;text-align:center}
 #game:has(#ov.show) #sceneLabel{display:none}
+/* Reserve a single corner button on the cover. Keep it clear of How to play. */
+@media(max-width:350px){#title button{padding-inline:.45em}}
+body #game.cover #status{right:8px;top:8px;padding:0;height:auto}
+#game.cover #status>:not(#sgSuggest){display:none}
+#game.cover #status #sgSuggest,#game.lochside #status #sgSuggest{min-width:44px;min-height:44px}
+#game.cover #ov.show{padding-top:64px}
+#game.cover:has(#ov.show) #status #sgSuggest{position:fixed;inset:8px 8px auto auto}
+/* At the shore, leave the toolbar in place even when a note opens. */
+#game.lochside:has(#ov.show) #status #sgSuggest{position:relative;inset:auto;height:auto}
+@media(max-height:590px){#game.lochside #status .w{display:none}}
+#game.lochside #ov.show{padding-top:var(--reading-top,64px)}
+/* A short screen may be scrolled to reach the actions. Keep the listening controls in view. */
+@media(max-height:450px){
+ #game.lochside:has(#ov.show) #status{position:sticky;top:0;z-index:6;pointer-events:none}
+ #game.lochside:has(#ov.show) #status :is(#rab,#snd,#sgSuggest){pointer-events:auto}
+}
 </style>
 </head>
 <body>
@@ -251,7 +268,7 @@ button:enabled:hover{filter:brightness(1.1)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.1', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Choices at Loch Broom';
+const VERSION='1.8.2', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · The peats and the doorway at Loch Broom';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -385,6 +402,15 @@ GLOSS.push({k:'treaties',w:'treaties',say:'TREE-teez',mean:'Between 1725 and 177
 
 // ---------- messages, speakers, choices ----------
 const ov=$('#ov'),box=$('#box'),cardEl=$('#card');
+// On narrow screens the controls may wrap. Measure the actual space above the note.
+const readingSpace=new ResizeObserver(()=>{
+ if(room===ROOMS.lochside&&ov.classList.contains('show')){
+  const rail=$('#status').getBoundingClientRect();
+  ov.style.setProperty('--reading-top',(Math.max(rail.height,rail.bottom)+8)+'px');
+ }
+});
+readingSpace.observe(ov,{box:'border-box'});
+readingSpace.observe($('#status'));
 let msgQ=[],msgCur=null,shownAt=0,dlgOpen=false,dlgClosable=false,cardFin=null;
 function spkHtml(who){return'<div class="spk"><canvas width="64" height="64" data-p="'+who+'"></canvas><b>'+esc(val(CAST[who].name))+'</b></div>';}
 let porT=null;
@@ -400,7 +426,7 @@ function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;const m=msgC
 function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;box.scrollTop=0;ov.classList.add('show');paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
 function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
-// At Loch Broom a press on a note or the picture can uncover an answer
+// At Loch Broom a press on a note or the picture can uncover an answer or toolbar control
 // before the finger lifts. Ignore only the click from that same release.
 const lochPresses=new Set();
 let lochRelease=null;
@@ -413,12 +439,10 @@ document.addEventListener('pointercancel',clearLochPress,true);
 document.addEventListener('pointerup',e=>{
  if(lochPresses.delete(e.pointerId))lochRelease=e.pointerId;
 },true);
-ov.addEventListener('click',e=>{
+$('#game').addEventListener('click',e=>{
  if(lochRelease===null||e.pointerId!==lochRelease)return;
  lochRelease=null;
- if(!e.detail||!dlgOpen||!at(1))return;
- const b=e.target.closest('button[data-a]');
- if(b&&/^o[0-9]+$/.test(b.dataset.a)){e.preventDefault();e.stopPropagation();}
+ if(e.detail&&at(1)){e.preventDefault();e.stopPropagation();}
 },true);
 ov.addEventListener('pointerdown',e=>{
  if(dlgOpen){if(dlgClosable&&e.target===ov)closeDialog();return;}
@@ -554,6 +578,7 @@ async function startScene(id){
 }
 function prepRoom(r){if(r.swim&&(r.dirty||!r.bgc||!r.mask||r.swimKey)){const ok=r.swimOK()?(r.swimKey?r.swimKey():1):0;if(ok!==r.swimOn||!r.mask){r.swimOn=ok;r.walk0=r.walk0||r.walk;r.walk=ok?r.walk0.concat(val(r.swim)):r.walk0;r.mask=null;}}if(!r.mask)buildMask(r);if(!r.bgc||r.dirty){r.bgc=r.bgc||mk(W,H);g=r.bgc.getContext('2d',{willReadFrequently:true});g.clearRect(0,0,W,H);g.canvas.skyLine=0;g.canvas.boards=false;g.canvas.lights=[];r.bg();{const se=r.bgc._sea;r.seaM=null;if(se){const now=g.getImageData(0,se.y0,W,se.y1-se.y0).data,m=new Uint8Array(W*(se.y1-se.y0));for(let i=0;i<m.length;i++){const o=i*4;m[i]=now[o]===se.img[o]&&now[o+1]===se.img[o+1]&&now[o+2]===se.img[o+2]?1:0;}r.seaM={y0:se.y0,y1:se.y1,m};}r.aud=r.bgc._b||[];r.bgc._sea=null;r.bgc._b=null;}finishLandscape(r);r.propc=(r.props||[]).filter(p=>!p.when||p.when()).map(p=>{const c=mk(W,H);g=c.getContext('2d');p.draw();return{y:val(p.y),c};});r.dirty=false;}g=ctx;}
 function enterRoom(id,x,y,dir){
+ $('#game').classList.toggle('lochside',id==='lochside');
  clearSceneLabel();
  const old=mk(W,H);old.getContext('2d').drawImage(cv,0,0);room=ROOMS[id];S.room=id;prepRoom(room);cancelWalk();
  hero.x=x;hero.y=y;hero.dir=dir||hero.dir;hero.keyDir=null;hero.pose=null;hero.frame=0;hero.hidden=still();hero.lx=x;hero.ly=y;hero.moving=false;hero.swim=inWater(x,y)&&!!(room.swimOK&&room.swimOK());hero.boat=hero.swim&&!!(room.boatOK&&room.boatOK());holdP=null;for(const k in KEYS)delete KEYS[k];
@@ -1513,7 +1538,7 @@ window.__quiz={pool:()=>quizPool(),n:()=>typeof QUIZ==='undefined'?0:Object.keys
 spotAt=function(x,y){const L=spotsHere();let best=null,ba=Infinity;
  // the thing the quest's hint points to always takes the tap, even over a person standing in front of it
  if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);if(ts&&hitShape(ts,x,y))return t;}
-for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
+for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)&&(!L[i].accepts||L[i].accepts(x,y))){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
 // 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
 {const t0=DEF.talk,u0=DEF.use;DEF.talk=h=>h&&h.who?"There’s a quiet pause.":t0(h);
  DEF.use=h=>h&&h.who?retryTip('Use the speech bubble to talk.'):u0(h);}
@@ -1714,6 +1739,7 @@ const kHector=(x,y,s)=>{s=s||1;const q=v=>Math.round(v*s);poly('#3a2e24',[[x,y],
 // ---------- Loch Broom, July 1773 (1) ----------
 // 1: "Below you, an old ship lies at anchor in the loch. She is called the Hector." "Father says the rent on the farm has gone up
 // again" "Mother says nothing at all" "Your seanmhair, your grandmother, is not coming."  The township: blackhouses (picture box).
+const lochPath=[[250,140],[262,140],[300,100],[296,98]];
 ROOMS.lochside={
  tone:'warm',scale:[128,.86,188,1.04],desc:"Loch Broom, in the Highlands of Scotland.",
  walk:[[[8,188],[8,140],[312,140],[312,188]]],
@@ -1753,9 +1779,9 @@ ROOMS.lochside={
   kBlackhouse(14,92,48,34,r);   // Seanmhair's house, up the hill
   kBlackhouse(212,102,56,32,r);   // your own house
   // the path down to the shore and the church
-  poly('#a89a72',[[250,140],[262,140],[300,100],[296,98]]);
-  // peats stacked by your door, a creel
-  for(let k=0;k<5;k++)R(k%2?'#3a2618':'#4a3020',196+k*3,124-k%2*2,5,8);R('#8a6a3a',186,126,8,8);
+  poly('#a89a72',lochPath);
+  // Keep the pile and creel between the parents, clear of both when they turn.
+  for(let k=0;k<5;k++)R(k%2?'#3a2618':'#4a3020',170+k*3,124-k%2*2,5,8);R('#8a6a3a',160,126,8,8);
  },
  dyn(t){kSmoke(t,38,92);kSmoke(t,240,102);},
  spots:[
@@ -1768,9 +1794,13 @@ ROOMS.lochside={
    use(){if(!at(1))return say("Not now.");return script(()=>offer(1,1));}},
   {id:'church',name:'the church at Clachan',words:['church','clachan','shore','everyone','gathering'],shape:[262,74,30,22],look:"The church at Clachan, down on the shore.",
    use(){if(!at(1))return say("Not now.");return script(()=>offer(1,2));}},
-  {id:'path',name:'the path down to the shore',words:['path','road','down'],shape:[248,96,56,44],look:"The path down to the shore, and the church at Clachan.",
+  {id:'path',name:'the path down to the shore',words:['path','road','down'],shape:[248,96,56,44],
+   // Keep a broad approach, but follow the painted path across the wall.
+   // poly rounds both edges up at half pixels, so a tie belongs to the pixel on the left.
+   accepts:(x,y)=>x>=272||y>=134||inPoly(lochPath,Math.floor(x)+.5-1e-9,Math.floor(y)+.5),
+   look:"The path down to the shore, and the church at Clachan.",
    use(){if(!at(1))return say("Not now.");return script(()=>offer(1,2));}},
-  {id:'peats',name:'the peats',words:['peats','peat','creel'],shape:[184,116,30,20],look:hov('peatfire')},
+  {id:'peats',name:'the peats',words:['peats','peat','creel'],shape:[159,113,28.5,26],look:hov('peatfire')},
   per('kfather',150,160,'left',null,bxPerson('father1',{name:'Father',words:['father','dad','rent','john ross','land'],when:()=>at(1),look:"Father.",
    talk(){return script(async()=>{if(untold(1).includes(2)){await upTo(1,2);return;}await say("Father looks down at the ship.");});}})),
   per('kmother',196,152,'left',null,bxPerson('mother1',{name:'Mother',words:['mother','mum','mam'],when:()=>at(1),look:"Mother says nothing at all, which is worse.",
