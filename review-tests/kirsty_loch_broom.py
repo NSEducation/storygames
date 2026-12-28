@@ -47,6 +47,7 @@ def check(browser, args, width, reduced=False):
         is_mobile=phone, has_touch=phone, offline=True, service_workers='block',
         reduced_motion='reduce' if reduced else 'no-preference')
     ctx.set_default_timeout(5500)
+    ctx.set_default_navigation_timeout(30000)
     errors = []
 
     def local(route):
@@ -192,6 +193,79 @@ def check(browser, args, width, reduced=False):
         assert evaluate('__gp.msg()') == ('There’s a quiet pause.' if expect_pause else None)
         settle()
 
+    def hillside(moving):
+        # The backing pixels change with the room. Clicks stay in the 320 × 190 grid.
+        assert page.locator('#cv').evaluate('c => [c.width,c.height]') == [1628, 966]
+        counts = evaluate("""async moving => {
+          const c=document.querySelector('#cv'), g=c.getContext('2d');
+          const read=()=>new Uint32Array(g.getImageData(0,0,c.width,c.height).data.buffer);
+          const a=read();
+          await new Promise(resolve=>setTimeout(resolve,700));
+          const b=read();
+          if(!moving)return [a.every((pixel,i)=>pixel===b[i])];
+          // Two roofs, open water, reflection, solid hull and creel.
+          return [[26,65,62,91],[232,72,261,99],[82,86,172,101],[179,94,209,105],
+                  [190,83,227,91],[158,126,180,141]].map(([x,y,r,d])=>{
+            let n=0;
+            for(let j=Math.ceil(y*c.height/190);j<d*c.height/190;j++)
+              for(let i=Math.ceil(x*c.width/320);i<r*c.width/320;i++)
+                if(a[j*c.width+i]!==b[j*c.width+i])n++;
+            return n;
+          });
+        }""", moving)
+        if moving:
+            assert min(counts[:4]) > 50 and counts[4:] == [0, 0], counts
+        else:
+            assert counts == [True], 'Motion off changed the hillside'
+
+    def walk():
+        # Walk away even with reduced motion. The character must leave the original spot.
+        for key,goal in [('ArrowLeft','<96'),('ArrowRight','>=119')]:
+            page.keyboard.down(key)
+            try:
+                wait('__gp.hero().x'+goal)
+            finally:
+                page.keyboard.up(key)
+            assert evaluate('__gp.xy().slice(1)') == [166, 'lochside']
+            if key == 'ArrowLeft':
+                assert evaluate('__gp.hero().dir') == 'left'
+                shot('walk')
+
+    def hover_labels():
+        # A tall label must fit the canvas and the visible portion of a short screen.
+        failures = evaluate("""() => {
+          const cv=document.querySelector('#cv'), r=cv.getBoundingClientRect();
+          const label=document.querySelector('#sceneLabel');
+          return [[39,108],[176,126],[196,137],[211,79],[276,87],[279,119]].filter(([x,y])=>{
+            cv.dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',
+              clientX:r.left+x*r.width/320,clientY:r.top+y*r.height/190}));
+            const b=label.getBoundingClientRect();
+            const clear=b.bottom<=r.top+51*r.height/190 ||
+              (r.top<4 && (b.right<=r.left+179*r.width/320 || b.left>=r.left+244*r.width/320));
+            return !(b.width>0 && b.left>=Math.max(0,r.left) && b.right<=Math.min(innerWidth,r.right)
+              && b.top>=Math.max(4,r.top) && b.bottom<=Math.min(innerHeight,r.top+.5*r.height) && clear);
+          });
+        }""")
+        assert not failures, (prefix, 'Label overlaps or leaves the visible picture', failures)
+
+    def scrolled_labels():
+        activate('#bar [data-v=walk]')
+        evaluate('window.scrollTo(0,document.body.scrollHeight); document.body.scrollTop=document.body.scrollHeight')
+        wait('document.querySelector("#cv").getBoundingClientRect().top < -40')
+        page.wait_for_timeout(120)
+        hover_labels()
+        r = page.locator('#cv').bounding_box()
+        for contact, x, y, name in [(page.mouse.move, 211, 79, 'the Hector'),
+                                    (page.touchscreen.tap, 176, 126, 'the peats')]:
+            contact(r['x']+r['width']*x/320, r['y']+r['height']*y/190)
+            label = page.locator('#sceneLabel')
+            assert label.text_content() == name and label.is_visible()
+            b = label.bounding_box()
+            assert b['y'] >= 4 and b['y']+b['height'] <= r['y']+.5*r['height'], b
+        shot('scrolled-label')
+        evaluate('window.scrollTo(0,0); document.body.scrollTop=0')
+        wait('document.querySelector("#sceneLabel").hidden')
+
     def start():
         page.goto(URL, wait_until='load')
         wait('!!window.__gp')
@@ -209,11 +283,26 @@ def check(browser, args, width, reduced=False):
         if not baseline:
             assert evaluate('__gp.S().verb') == 'walk'
         shot('opening')
+        if not baseline:
+            hillside(not reduced)
+            walk()
+            hover_labels()
+
+    def sightline():
+        if baseline or width not in (390, 1366):
+            return
+        # The hull ends at y=93. All four faces, including Donald's, are above y=156.
+        view = page.locator('#cv').bounding_box()
+        box = page.locator('#box').bounding_box()
+        assert box and box['y'] >= view['y']+156*view['height']/190, (prefix, view, box)
+        assert box['y']+box['height'] <= HEIGHT[width], (prefix, box)
 
     def play():
         point('look', 211, 79)
+        sightline()
         settle()
         point('talk', 150, 140)
+        sightline()
         settle()
         assert evaluate('__aud.step().look') == 'smhouse'
         activate('#hintb')
@@ -284,6 +373,8 @@ def check(browser, args, width, reduced=False):
         page.wait_for_timeout(160)
         assert evaluate('__gp.motion()') == on
         assert (evaluate('__gp.amb()') > t) == on
+        if not baseline:
+            hillside(on)
 
     def menu(action):
         activate('#bar [data-v=menu]')
@@ -354,6 +445,8 @@ def check(browser, args, width, reduced=False):
         # Use the actual switch and autosave. Check both directions after a reload.
         activate('#bnew')
         enter()
+        if width == 650:
+            scrolled_labels()
         for state in ['off', 'on']:
             assert evaluate('[__gp.scene(),__gp.room()]') == ['p1', 'lochside']
             activate('#bar [data-v=menu]')
@@ -365,10 +458,12 @@ def check(browser, args, width, reduced=False):
             painting(state == 'on', 'saved-'+state)
             activate('#bcont')
             settle()
+            wait('document.querySelector("#cv").width === 1628')
             assert evaluate('__gp.scene()') == 'p1' and page.locator('#cv').is_visible()
             assert evaluate('__gp.motion()') == (state == 'on')
+            hover_labels()
 
-        # Fail just this image. Wait for a real decode error before checking the room.
+        # Fail all embedded WebPs. Both the title and the playable room must fall back.
         page.add_init_script("""const source = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
           Object.defineProperty(HTMLImageElement.prototype,'src',{...source,set(url){
             if (url.startsWith('data:image/webp;')){
@@ -392,6 +487,8 @@ def check(browser, args, width, reduced=False):
         activate('#bcont')
         settle()
         assert evaluate('__gp.room()') == 'lochside'
+        page.locator('#cv').wait_for()
+        assert page.locator('#cv').evaluate('c => [c.width,c.height]') == [320, 190]
 
     try:
         if title_only:
@@ -408,6 +505,12 @@ def check(browser, args, width, reduced=False):
         if not baseline and not reduced:
             # Check both the label selected at contact and the actual reply.
             for x, y, name, reply in [
+                    (211, 79, 'the Hector', 'The Hector'),
+                    (105, 94, 'Loch Broom', 'Loch Broom.'),
+                    (84, 60, 'the hills', 'The hills around Loch Broom.'),
+                    (39, 108, 'Seanmhair’s house', 'Blackhouse'),
+                    (276, 87, 'the church at Clachan', 'down on the shore'),
+                    (146, 140, 'Father', 'Father.'),
                     (164, 130, 'the peats', 'Peat fire'),
                     (176, 126, 'the peats', 'Peat fire'),
                     (185, 127, 'the peats', 'Peat fire'),
@@ -419,7 +522,12 @@ def check(browser, args, width, reduced=False):
                 assert page.locator('#sceneLabel').text_content() == name, (x, y, name)
                 assert reply in page.locator('#box').inner_text(), (x, y, reply)
                 settle()
-        # The centre of the last note sits over the first choice at phone size.
+            for x, y, line in [(176, 157, 'dragons'), (146, 140, 'looks down at the ship')]:
+                point('talk', x, y)
+                assert line in evaluate('__gp.msg()')
+                sightline()
+                settle()
+        # In the baseline the last note sits over the first choice at phone size.
         reproduce = baseline and width == 390 and not reduced
         notes(phone and not baseline or reproduce)
         if reproduce:
@@ -520,6 +628,8 @@ def check(browser, args, width, reduced=False):
             enter()
             seen = evaluate('[__gp.scene(),__gp.room()]')
             assert seen == [dest, ROOMS[dest]], seen
+            if not baseline:
+                assert page.locator('#cv').evaluate('c => [c.width,c.height]') == [320, 190]
             shot(f'{index}-{dest}')
             print(prefix, verb, x, y, *seen)
         page.reload(wait_until='load')

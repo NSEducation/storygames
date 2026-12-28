@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.104.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · July at Loch Broom">
+<meta name="VERSION" content="1.105.0">
+<meta name="VERSION_LABEL" content="December 28, 2026 · Kirsty on the hillside">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1150,6 +1150,11 @@ const lochBroomTitle={
   slug:'milling-table/kirsty-adventure',
   storyFiles:['review-pictures/loch-broom-title/earlier-title.jpg','review-pictures/loch-broom-title/title.webp']
 };
+const kirstyHillside={
+  id:'kirsty-hillside', label:'Kirsty on the hillside', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:['review-pictures/lochside/earlier.jpg','review-pictures/lochside/shore.webp']
+};
 const spindle={
   id:'kirsty-spindle', label:'Kirsty and the spindle', game:'The Milling Table',
   slug:'milling-table', key:'kirsty', folder:'spindle',
@@ -1599,7 +1604,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -1773,6 +1778,23 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),'review-pictures/loch-broom-title/title-motion.webp',
       'Smoke rises from the thatch. Light glints on the water below the ship.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyHillside){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('Kirsty’s first walk','Loch Broom, Scotland · July 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Four small figures stand between two thatched houses. The Hector and the church are visible across the hillside.',
+        'Kirsty faces Father. Donald looks up towards Mother. A creel and cut peats rest against the wall. Below, the Hector lies at anchor near the church at Clachan.'
+      ],[[1366,768],[1628,966]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='On the title, the family holds still. Choose New game to walk with Kirsty. Which path leads to the church? The view and the positions of the houses are imagined. The recording shows the walk at phone size. Choose “Show still” and select the picture to see the full scene.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),'review-pictures/lochside/shore-motion.webp',
+      'Kirsty walks across the grass and back. Smoke drifts from both roofs and sunlight glints on the water.',row.label);
     pictures.replaceChildren(section);
     return;
   }

@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Kirsty on the hillside · 28 December 2026
+
+[Review #312](https://github.com/NSEducation/storygames/pull/312) · [Gallery](character-art.html#kirsty-hillside) · [Adventure prototype](../milling-table/kirsty-adventure/) · [Checks and sources](graphics-review.md#kirsty-on-the-hillside--28-december-2026)
+
+Kirsty’s Adventure 1.8.4 opens onto a playable view of Loch Broom. Walk between two houses, look at the Hector and talk to the family. The character gallery 1.105.0 adds the walk beside the title painting. The label moves out of the way of faces and stays visible on scroll. The other rooms and the story remain unchanged. Check the creel, roofs, anchorage, ship, Gaelic and choices with local readers. Next make room on Pages for Seanmhair’s house and compare both answers there.
+
 ## Four recordings from World War I · 28 December 2026
 
 [Review #311](https://github.com/NSEducation/storygames/pull/311) · [Pictures and checks](graphics-review.md#four-recordings-from-world-war-i--28-december-2026)
