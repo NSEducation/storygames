@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Winter reflections · 28 December 2026
+
+[Review #328](https://github.com/NSEducation/storygames/pull/328) · [Play Kirsty](../milling-table/#character=kirsty) · [Winter](character-art.html#kirsty-pool) · [Summer](character-art.html#kirsty-welcome) · [Checks and sources](graphics-review.md#winter-reflections--28-december-2026)
+
+From 26 follow the glint and return the next day. Watch the trees reflected in the water as the bubbles rise. The light takes eight seconds to repeat. Compare the shorter flash over the shell at the summer landing in 58. Giving summer its own animation name restored the winter light. Both gallery recordings still fit. Next, return to the hold of the Hector.
+
 ## An evening on the Hector · 28 December 2026
 
 [Review #327](https://github.com/NSEducation/storygames/pull/327) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [The dance](character-art.html#kirsty-evening) · [Checks and sources](graphics-review.md#an-evening-on-the-hector--28-december-2026)
