@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Back to the bunks · 28 December 2026
+
+[Review #331](https://github.com/NSEducation/storygames/pull/331) · [Kirsty’s Adventure 1.8.15](../milling-table/kirsty-adventure/) · [The storm](../milling-table/kirsty-adventure/?scene=p15) · [Checks and sources](graphics-review.md#back-to-the-bunks--28-december-2026)
+
+Save before the gale. Hold on to the bunk and listen to what happens. Restore that save and try the bunk again. Kirsty should still have the gale to tell you about. In visits 10 to 16, a saved game now remembers which part of the story you have reached. We compared Restore, Continue, Chapters and the teacher menu on both screen sizes. Older games sometimes remember a history note from another visit. Keep the drawing until the bunks, people and belongings are ready to play.
+
 ## Whose share is it? · 28 December 2026
 
 [Review #330](https://github.com/NSEducation/storygames/pull/330) · [Kirsty’s Adventure 1.8.14](../milling-table/kirsty-adventure/) · [The hold](../milling-table/kirsty-adventure/?scene=p8) · [Checks and sources](graphics-review.md#whose-share-is-it--28-december-2026)

@@ -6,6 +6,24 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Back to the bunks · 28 December 2026
+
+[Review #331](https://github.com/NSEducation/storygames/pull/331) · [Kirsty’s Adventure 1.8.15](../milling-table/kirsty-adventure/) · [The storm](../milling-table/kirsty-adventure/?scene=p15)
+
+**An older bookmark.** A history note in a saved game may belong to an earlier teacher visit. At the sack, an old save can count that note as read. Reopen the chapter to read it again. The passenger note in 8 has the same limit in early saves. New saves keep these visits apart. A game cannot tell whether a player actually saw a paragraph that an earlier version skipped. Ask the editor about “You eat every crumb” before Kirsty chooses and the way an earlier visit to 9 can open the hatch to 56 on another playthrough.
+
+**Try a saved game.** Save before looking at the blankets in 12. Look, read, restore and look again. The points used to go up with no explanation of the sickness. In 15, try the bunk. Both hands took hold but then the words about the gale went missing. On 16, talk to Hugh. The sack opened but the explanation of how he kept the crumbs could disappear. [Compare the phone screens](review-pictures/hold-decisions/return.webp). Read across for the three visits, with the earlier game above and the same actions after the repair below.
+
+**When the words belong.** The first paragraph on 10 comes when Kirsty keeps the oatcakes. Donald has his own joke to make after the discovery. On 11, 13 and 14, the opening words wait for the spindle, water barrels or a story for Donald. Progress follows the words the player has unlocked. Choosing a chapter starts it again. Restore and Continue keep the saved place. Decline Hugh’s offer and come back to the choice. The note should appear once in this visit.
+
+**What the pictures still need.** At 390 × 844 the restored words fit but cover much of the room. The typing example ends off screen. At 1366 × 768 the ladder and bunks stay in view. The square lamp draws the eye away from the faces. Its halo changes in the gale but the lamp hangs straight and there is daylight at the closed hatch. Compare the worn rail on deck, Annie’s glance in the dance and the shared work in the boat at Lantern Reach. Keep the floor in view and let the hands and faces tell more of the story.
+
+**Whose experience?** On the two routes to the ship, compare Mother’s packing with Seanmhair’s parting advice. Kirsty decides what to do with her food and can show others how to spin. The older spinner is already skilled. Mother organizes care. Donald notices what Kirsty keeps from him. Annie loses a brother. The child receiving water need not be Annie. Show care without making illness a spectacle. Neither build nor skin tone tells us anyone’s health. Check the distribution of work, knowledge and decisions across the routes, including people at the edge of a scene. No new figures here. The drawing is too small to assess expressions and lighting across skin tones.
+
+**Questions for people.** [Patterson in 1877](https://www.electriccanadian.com/history/novascotia/pictou/pictou.pdf#page=97) describes sharing food, dancing, sickness, a birth and the spoiled fragments. He wrote more than a century after the crossing. His prejudices cannot tell us what Mi’kmaw people thought. Read the arrival alongside [Pictou Landing First Nation](https://plfn.ca/about/). Ask about the piper, Gaelic words, individual relationships, [spinning technique](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/an_rubha_vol.15.2.pdf#page=16), [head coverings](https://era.ed.ac.uk/bitstream/handle/1842/9568/Tuckett2011.pdf#page=81) and the [ship reconstruction](https://htnsarchived.ca/pdf_Griffin/2003/Griffin-Vol28.4-Dec2003.pdf#page=6). The details of this family and the room are interpretations.
+
+**Progress.** [The choices in the hold](https://github.com/NSEducation/storygames/pull/330) passed [on Pages](https://github.com/NSEducation/storygames/actions/runs/52382312753) at both sizes on all three paths. All 26 gallery drawings have replacements. The Milling Table has a painting pass for 117 passages and five of 58 rooms. There are still 53 rooms and 33 quests to check and paint. Start with the [two-tier study](https://github.com/NSEducation/storygames/tree/b0c7896c98fae71b1e0cb72781ee305c06128113/docs/review-pictures/hector-hold) for 8 and 10. Keep all eight visits open until the people, belongings, light and actions work together.
+
 ## Whose share is it? · 28 December 2026
 
 [Review #330](https://github.com/NSEducation/storygames/pull/330) · [Kirsty’s Adventure 1.8.14](../milling-table/kirsty-adventure/) · [The hold](../milling-table/kirsty-adventure/?scene=p8)
