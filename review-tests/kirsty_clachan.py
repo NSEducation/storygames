@@ -313,7 +313,8 @@ def check(browser, args, width, mode=None):
             line('takes your hand')
             act('use', 221 if reduced else 268, 104 if reduced else 107, 'Afterward')
         wait('__gp.idle() && __gp.room()==="hdeck" && !__aud.clachan().active')
-        assert ev('[cv.width,cv.height]') == [320,190]
+        wait('__aud.deck().active && cv.width===1344 && cv.height===798')
+        assert ev('__aud.deck().page') == 4
         act('look', 44,68, 'You look back')
         exit_name = 'rail' if reduced else 'hatch'
         note(exit_name, 'tap')
