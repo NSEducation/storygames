@@ -6,6 +6,26 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Returning to Clachan · 28 December 2026
+
+[Review #320](https://github.com/NSEducation/storygames/pull/320) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Book comparison](character-art.html#kirsty-clachan)
+
+**For families and local readers.** Where did the families gather? The opening says “in the old church”. The [West Highland Free Press, 17 July 2023](https://www.whfp.com/2023/07/17/emotional-return-nova-scotian-group-in-ullapool-to-commemorate-emigrant-voyage/) reports the visit by descendants and describes the 1773 service outdoors. The [Clachan Lochbroom Heritage Trust](https://clht.org.uk/) places a last communion here before the families rowed to the Hector. The Trust’s wording leaves open whether they were inside. Please check before changing the text. The conversation about the painted gunports belongs to the story. Please check the service, the ship and the farewell with Gaelic readers and families. The woman who holds Kirsty’s hand is staying. Seanmhair is up in the hills.
+
+**How to find the problem.** Go to the church from the hill or after packing at home. Save before talking to the woman. Take the boats, look back at the hills and try the hatch. After the communion note choose to go below. Restore the shore save from the hold. In 1.8.7 the woman still took Kirsty’s hand but the boats, the hills and the historical note could lose their words. After a reload the service could run a second time instead. A tap to dismiss the last note could also choose an exit.
+
+**What changes in 1.8.8.** The game uses the saved stage of the farewell to work out what Kirsty has heard. A new flag records the communion note for this visit. Older games use the saved notes as a guide. Dismiss the note and pause. The choice should still be waiting. Try saying no, continuing from the deck and then choosing the rail. Older teacher bookmarks could place Kirsty on shore while expecting her to look back from the deck. The game now restarts the service if the two disagree. Two older situations can look alike. A teacher bookmark written over on shore can match a save at the boats and resume there. An earlier visit can leave the note in a save made after looking at the hills. The game then counts the note as read. New teacher visits track the note separately. The words, pictures and destination of each choice stay the same.
+
+**Check both exits.** Compare the [single scene](../milling-table/kirsty-adventure/?scene=p4) and the whole adventure. At 390 × 844 a tap on the communion note used to choose the hatch. At 1366 × 768 holding Enter could do the same. Both now leave “Go below” and “Not yet” on screen. In the whole adventure try Chapters from the hold, Restore in the same tab and after a reload, Continue on deck, and a save from 1.8.7. Check the score, bag and the notes. Keep the spindle if Seanmhair gave it to Kirsty.
+
+**Results.** At each size we tried five saves from 1.8.7 and a chapter that an older teacher visit had overwritten. The damaged chapter opened at the service. The exit offered both answers and there was a single copy of the history note. Starting with an empty bag, we followed the direct church route on the phone and went through Home at Chromebook size. We also checked a return with the spindle after Seanmhair’s reply. The [browser check](../review-tests/kirsty_clachan.py) records which words are due after each step.
+
+**Review.** GPT-6.3 Astra High handled the game and regression checks. Independent Ultra review covers the routes, gameplay captures, history and bias. The woman initiates the farewell. Both parents offer their own views about the painted squares. Those moments belong to these individuals. They say nothing about the character or work of other people from any community. School devices, listening, language and community review remain open.
+
+**Separate issue in the hold.** In both 1.8.7 and 1.8.8 a phone tap on the note about the number of passengers at 8 could choose the oatcakes. Check all three choices there before the hold is accepted. This change covers 4 only.
+
+**Next.** The smaller [Port Hood recording](https://github.com/NSEducation/storygames/pull/319) matched on Pages. Three of 58 rooms in The Milling Table have paintings. Paint the visit to the church and check both pairs of gravestones, the woman’s hand and Donald’s grip on Mother’s hand. Repeat the save checks with the painted room. The shared deck at 4, 7 and 9 still needs its own review.
+
 ## On the winter road · 28 December 2026
 
 [Review #319](https://github.com/NSEducation/storygames/pull/319) · [Mary’s opening](opening-art.html#mary) · [Story](../milling-table/#character=mary)
