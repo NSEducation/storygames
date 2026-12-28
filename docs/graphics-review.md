@@ -6,6 +6,20 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## On the winter road · 28 December 2026
+
+[Review #319](https://github.com/NSEducation/storygames/pull/319) · [Mary’s opening](opening-art.html#mary) · [Story](../milling-table/#character=mary)
+
+**For local readers.** Is this a likely road from the shore in Port Hood in February 1916? Please check the track, houses, church, hat and boots. [The Casket, 25 February 1915, p. 8](https://antigonishheritage.ca/wp-content/uploads/2025/04/02-February-25-1915.pdf#page=8) has an Antigonish advertisement for button boots. [The provincial Gaelic resource guide, pp. 13–14](https://gaelic.novascotia.ca/sites/default/files/inline/documents/gaelic-nova-scotia-a-resource-guide.pdf#page=17) counts churches on Cape Breton in 1902. Neither identifies this church, road or outfit. The painting is an interpretation.
+
+**What to watch.** In [the opening gallery](opening-art.html#mary) watch the snow behind Mary, the chimney smoke and the surf. Compare her glance as she walks towards the tracks with the bag at 502 and the examination at 503. Mary is twenty-three and qualified. Neither path has been chosen yet. Ask the author about the introduction that anticipates military service and the district portrait. The [earlier comparison](https://github.com/NSEducation/storygames/pull/245) raises questions about unequal access to training. [Claudine Bonner, pp. 83–84](https://www.aupress.ca/app/uploads/120323_MacKinnon_Parnaby_2024-Cape-Breton-in-the-Long-Twentieth-Century.pdf#page=91) discusses community care in Whitney Pier and barriers to training. The 1921 photograph there belongs to another place and time. [The Casket of 10 February 1916, p. 4](https://antigonishheritage.ca/wp-content/uploads/2025/04/02-February-10-1916.pdf#page=4) reported applications for the hospital unit. Mother’s newspaper and her conversation with Mary are imagined. Check with Gaelic readers and local and Mi’kmaw historians in Unama’ki.
+
+**What changed.** The [eight seconds from play](review-pictures/port-hood/501-motion.webp) take 1,281,070 fewer bytes. All 160 frames still run at 50 milliseconds each. In every decoded frame, Mary, her clothes and all other stationary pixels stayed identical. Every position changing between frames matched, including the loop. The largest colour difference in the moving surroundings is one step in 255 at the original resolution. The [still](review-pictures/opening-milling-table-501-after.jpg), [video](review-pictures/port-hood/501-motion.mp4), story and gallery page are unchanged.
+
+**Checks.** Snow was easiest to see. At 390 × 844 and 1366 × 768 we also saw movement around the chimney and over the sea. Our first phone comparisons showed changes about a second apart. We checked playback, stop, reduced motion before and during play, Compare, keyboard, touch, the story link and the still when the recording failed. At both sizes the story opened, all five details worked and the route via 503 came back to 501. GPT-6.3 Astra High made and tested this copy. Independent Ultra review covered the actual captures, branches, motion, history and gender and racial bias. School hardware and community review remain open.
+
+**Next.** The [packing room](https://github.com/NSEducation/storygames/pull/318) and gallery matched on Pages. Three of the 58 rooms have paintings. Check the available space against a complete Clachan room, including its recording. Test the woman’s greeting, Donald’s hand in Mother’s, the spindle, the stones behind the church and both exits. Keep the replay question from #318 open until checked in ordinary play.
+
 ## Packing at home · 28 December 2026
 
 [Review #318](https://github.com/NSEducation/storygames/pull/318) · [Gallery](character-art.html#kirsty-home) · [Adventure prototype](../milling-table/kirsty-adventure/)
