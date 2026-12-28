@@ -516,7 +516,7 @@ DURATIONS = {
     51: {'river-smoke': 4000, 'otter-ring': 2000, 'harbour-gleam': 2000, 'over-the-river': 8000, 'yard-beat': 1000},
     52: {'camp-smoke': 4000, 'over-the-barn': 8000, 'yard-beat': 1000, 'autumn-leaf': 8000},
     50: {'gull-beat': 4000, 'harbour-gleam': 2000, 'hector-glide': 8000, 'camp-smoke': 4000},
-    58: {'gull-beat': 4000, 'harbour-gleam': 2000, 'arrival-gull': 8000, 'pool-light': 4000},
+    58: {'gull-beat': 4000, 'harbour-gleam': 2000, 'arrival-gull': 8000, 'summer-pool-light': 4000},
     40: {'camp-smoke': 4000, 'camp-glow': 1000, 'camp-flame': 1000, 'camp-spark': 2000, 'truro-ember': 8000},
     53: {'camp-smoke': 4000, 'camp-glow': 1000, 'camp-flame': 1000, 'camp-spark': 2000, 'truro-ember': 8000, 'truro-leaf': 8000, 'truro-turn': 2000},
     33: {**SNOW, 'winter-spruce': 8000, 'moose-ear': 8000},
