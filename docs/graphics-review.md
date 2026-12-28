@@ -6,6 +6,28 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Lizzie at Halifax City Market · 28 December 2026
+
+[Review #313](https://github.com/NSEducation/storygames/pull/313) · [Gallery](character-art.html#market) · [Story](../words-we-carry/#character=lizzie)
+
+**For Mi’kmaw and African Nova Scotian readers, including readers in Preston.** Please check the hands on each basket, the construction of the lids, handles and splints, the street, each face beneath a hat and the placement of the Coats note over a passer-by. The encounter is fictional. Local and community review remains open.
+
+[The price is the price · #221](https://github.com/NSEducation/storygames/pull/221) · [Still](review-pictures/camp-market/7.webp) · [Gallery recording](review-pictures/camp-market/7-motion.webp) · [Eight-second gameplay video](review-pictures/camp-market/7-motion.mp4)
+
+**What changed.** The gallery recording at Lizzie 7 held two copies of the same four seconds. Keeping the first cycle saves 1,077,054 bytes on Pages. The game, art, neighbouring entries, gallery page, videos and versions stay the same. The original recording of Chickadee at 720 keeps all 160 frames.
+
+**At the stall.** Compare the [street market](https://archives.novascotia.ca/communityalbums/halifaxlibrary/archives/?ID=504) and the [opening of the new building on 15 July 1916](https://culinaryhistorians.ca/wordpress/wp-content/uploads/2011/08/CC65.pdf#page=7). An earlier Saturday in July is plausible. [Sylvia Hamilton](https://www.blackhalifax.ca/portfolio/halifax-market-women/) describes Black women selling maple baskets. Compare [Wisqoq](https://wisqoq.ca/black-ash/history/) and [Margaret Pelletier’s later account](https://highlandvillage.novascotia.ca/sites/default/files/inline/images/an_rubha_2024_october.pdf#page=17) on ash work. These sources cannot identify a particular basket, seller or transaction.
+
+**What Lizzie knows.** In 6 the sellers share knowledge. Lizzie counts the money. The customer’s shoulder brings us to the table in 7. His insult and half-price offer express his prejudice. Mama sets her price with both hands on her work. Light reaches Mrs. Ward’s face beneath her brim as she grips her own basket. The words tell us she hums. Lizzie looks up, still deciding. The shoppers attend to their purchases. Their distant faces are difficult to read on a phone. Neither clothing nor build tells us what someone knows or can afford.
+
+**Both choices.** Lizzie can explain the work in 46 or stand quietly with Mama in 47. Both routes reach the evening fire at 8. The older drawings need attention. At 6 the women stand apart although the account seats them together. At 46 the words carry much of the exchange. At 47 the baskets separate mother and daughter and the departing customer is missing. At 8 the description seats the family but the figures stand. Keep all four open.
+
+**Checks and independent review.** GPT-6.3 Astra High prepared the recording and the [gallery test](../review-tests/words_gallery.py). A separate GPT-6.3 Astra Ultra reviewer compared the original and revised recordings, actual views at 390 × 844 and 1366 × 768, both choices, sources, expressions, clothing and agency. The review included gender and racial stereotypes across the sellers, customer and people in the street. Compare the light under the hats with Sam and Hannah, the grip and gaze with Kirsty on the Hector, the handling of work objects with Émile and Papa, and the receding street with the depth of Lantern Reach. The pass covers the recording alone.
+
+We compared every decoded pixel at all 160 times, 50 milliseconds apart, and at the next restart. The camera, people, clothes and baskets stay still. In the first two seconds at a width of 340 pixels the gameplay check found changes in 67 pixels in the leaves, 28 along the bird’s path and 377 on the paving. We tested 18 regions and 13 notes, zoom, Continue, both answers, motion controls, automatic play, reduced motion, return to the still and a failed load. Six altered samples failed the checks. Physical devices and listening still need human review.
+
+**Next.** [Kirsty’s hillside](https://github.com/NSEducation/storygames/pull/312) matched the public files on Pages. The 26 gallery drawings remain replaced. Check for a repeated cycle in Sam and Mercy’s ticket recording. Then return to Seanmhair’s house in Kirsty’s Adventure and follow both questions to Clachan.
+
 ## Kirsty on the hillside · 28 December 2026
 
 [Review #312](https://github.com/NSEducation/storygames/pull/312) · [Gallery](character-art.html#kirsty-hillside) · [Adventure prototype](../milling-table/kirsty-adventure/)
