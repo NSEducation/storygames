@@ -6,6 +6,30 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Five recordings with identical repeats · 28 December 2026
+
+[Review #309](https://github.com/NSEducation/storygames/pull/309)
+
+**For community readers and historians.** The pictures and their historical questions remain the same. The recordings show interpretations. Ask about the axe and timber work, Acadian fishing gear, trade in Unama’ki on [unceded Mi’kmaw land](https://mikmaqrights.com/?page_id=53), the dates and layout of the Bramshott ward, nursing practice, John’s journey and the Gaelic conversations. In 513 the existing “Wounded soldier” note and the account of influenza still need the author’s attention.
+
+**Try the five gallery entries.** Watch first, choose Show still, then Play animation. With reduced motion the painting opens still. Each link below leads to a comparison with the earlier illustration. See the original reviews for the routes and period sources.
+
+- [Mostly joking · 210](character-art.html#angus-axe) · [Review #255](https://github.com/NSEducation/storygames/pull/255) · [Recording](review-pictures/spring-axe/210-motion.webp) · [Eight-second video](review-pictures/spring-axe/210-motion.mp4)
+- [An extra fish · 211](character-art.html#angus-trade) · [Review #256](https://github.com/NSEducation/storygames/pull/256) · [Recording](review-pictures/shore-trade/211-motion.webp) · [Eight-second video](review-pictures/shore-trade/211-motion.mp4)
+- [The ward at Bramshott · 510](character-art.html#mary-bramshott) · [Review #287](https://github.com/NSEducation/storygames/pull/287) · [Recording](review-pictures/ward-at-bramshott/510-motion.webp) · [Eight-second video](review-pictures/ward-at-bramshott/510-motion.mp4)
+- [Beside John · 511](character-art.html#mary-beside-john) · [Review #288](https://github.com/NSEducation/storygames/pull/288) · [Recording](review-pictures/beside-john/511-motion.webp) · [Eight-second video](review-pictures/beside-john/511-motion.mp4)
+- [Ten minutes · 513](character-art.html#mary-ten-minutes) · [Review #291](https://github.com/NSEducation/storygames/pull/291) · [Recording](review-pictures/ten-minutes/513-motion.webp) · [Eight-second video](review-pictures/ten-minutes/513-motion.mp4)
+
+**What repeats.** Each of these five continuously playing WebPs stored two identical four-second cycles. We kept one complete cycle in its original encoding. It repeats indefinitely. This saves 3,305,472 bytes without changing any picture or moment of playback. The MP4s, story, controls, earlier pictures, full-size paintings, addresses and gallery page are unchanged. No page version changed. The London rain in 509 differed in three frames, so it retains all 160.
+
+**Checks.** GPT-6.3 Astra High compared the five originals with two plays of the smaller files. Every colour and transparency value matched at 800 positions. Frames last 50 milliseconds each. The [recording test](../review-tests/milling_gallery.py) checks timing, playback against the originals, still people and early movement at phone size. Wrong frame counts, duration, repetition and a changed playback fingerprint all failed the test. At 390 × 844 and 1366 × 768, Chromium showed the gallery opening still under reduced motion, playing by default otherwise, playing on request, restoring the same still and keeping a working painting link when an animation failed.
+
+**Independent review.** A separate GPT-6.3 Astra Ultra reviewer decoded both sets and examined the phone and Chromebook captures at play, a second frame, stop and reduced motion. Compared the originals with Kirsty on the Hector, Sam and Hannah, Émile and Papa and Lantern Reach. The close exchange at the stump opens out to a trade seen across the shingle. Check Mother's part in the exchange alongside the men’s offers. Mary takes notes in daylight, listens to John at night and turns to speak across the beds. The other patients drink, read, rest or join in. Smoke, water, firelight, rain on glass and reflections move early. Faces, hands, clothing and held objects stay still. Neither the edits nor the route comparisons introduced a new concern about gender, race, build or who has a choice.
+
+**Evidence and limits.** Compare the [land papers](https://archives.novascotia.ca/land-papers/archives/?ID=1382), [Chéticamp community history](https://www.infocheticamp.ca/en/live-here/history/) and [Gaelic cultural expression](https://highlandvillage.novascotia.ca/stories/gaelic-cultural-expression). These cannot establish a particular family’s ancestry or transaction. Check [nursing work](https://www.warmuseum.ca/firstworldwar/history/people/in-uniform/nurses/) and [Monica Connell’s experience](https://www.capebretonmilitaryhistory.com/collections/personal-profile-collections/connell-monica) alongside the unit history. Distinguish [September reassembly and November handover](https://www.gutenberg.org/files/64101/64101-h/64101-h.htm#Page_204) and [the 219th’s December move](https://www.gutenberg.org/files/64101/64101-h/64101-h.htm#Page_142) from John's January journey. Community, classroom and physical device review remain open.
+
+**Next.** [The Loch Broom controls](https://github.com/NSEducation/storygames/pull/308) and four comparison images matched the public files. All 26 drawings remain replaced. Use the recovered space for the title in Kirsty’s Adventure. Check the family, smoke, peats and ship with and without Continue before moving to the playable shore.
+
 ## The doorway and the peats · 28 December 2026
 
 [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Review #308](https://github.com/NSEducation/storygames/pull/308)

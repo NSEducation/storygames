@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Five recordings with identical repeats · 28 December 2026
+
+[Review #309](https://github.com/NSEducation/storygames/pull/309) · [Pictures and checks](graphics-review.md#five-recordings-with-identical-repeats--28-december-2026)
+
+The gallery downloads 3,305,472 fewer bytes across five recordings. Each repeats every four seconds exactly as the game did in the capture. The eight-second videos and the game stay the same. Next comes the title of Kirsty’s Adventure.
+
 ## The doorway and the peats · 28 December 2026
 
 [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Review #308](https://github.com/NSEducation/storygames/pull/308) · [Checks and remaining work](graphics-review.md#the-doorway-and-the-peats--28-december-2026)
