@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The doorway and the peats · 28 December 2026
+
+[Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Review #308](https://github.com/NSEducation/storygames/pull/308) · [Checks and remaining work](graphics-review.md#the-doorway-and-the-peats--28-december-2026)
+
+In the prototype, find the Hector on the title. Choose New game and look at the creel and the peats between the parents. Try the family door and then the path. They offer different journeys. Check the History notes with the listening controls. The scene still needs its new artwork.
+
 ## Choosing at Loch Broom · 28 December 2026
 
 [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Review #307](https://github.com/NSEducation/storygames/pull/307) · [Checks and remaining work](graphics-review.md#choosing-at-loch-broom--28-december-2026)

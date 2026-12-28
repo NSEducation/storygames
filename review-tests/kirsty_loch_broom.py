@@ -43,7 +43,7 @@ def check(browser, args, width, reduced=False):
     def local(route):
         u = urlsplit(route.request.url)
         path = args.page if u.path == ROOM else args.assets / u.path.lstrip('/')
-        asset = (path.suffix in ('.woff2', '.js')
+        asset = u.path == '/audio/bsb-1046.ogg' or (path.suffix in ('.woff2', '.js')
                  and path.resolve().parent in (args.assets / 'audio', args.assets / 'fonts'))
         if (u.netloc != 'offline.invalid' or route.request.method != 'GET'
                 or not (u.path == ROOM or asset)):
@@ -104,6 +104,46 @@ def check(browser, args, width, reduced=False):
         entry.press('Enter')
         page.wait_for_timeout(80)
 
+    def check_controls(cover=False):
+        # Check the actual overlaid buttons, including the Read toggle when available.
+        controls = evaluate("""cover => {
+          const visible = (cover ? ['sgSuggest'] : ['sgSuggest','snd','rab'])
+            .map(id => document.getElementById(id)).filter(b => !b.hidden);
+          return visible.map(b => {
+            const {x,y,width:w,height:h} = b.getBoundingClientRect();
+            const top = document.elementFromPoint(x+w/2,y+h/2);
+            return [b.id,x,y,w,h,b.contains(top)];
+          });
+        }""", cover)
+        if cover:
+            b = page.locator('#cv').bounding_box()
+            # Bounding box of the Hector, from the top of the mast to the hull.
+            protected = [(b['x'] + b['width'] * 186/320, b['y'] + b['height'] * 55/190,
+                          b['width'] * 54/320, b['height'] * 36/190)]
+        else:
+            b = page.locator('#box').bounding_box()
+            protected = [(b['x'], b['y'], b['width'], b['height'])]
+        assert controls and controls[0][0] == 'sgSuggest'
+        for label, x, y, w, h, reachable in controls:
+            assert reachable and min(w, h) >= 44, (label, controls)
+            assert 0 <= x <= width - w and 0 <= y <= page.viewport_size['height'] - h
+            for left, top, wide, high in protected:
+                assert (x+w <= left or y+h <= top or left+wide <= x or top+high <= y), (
+                    label, protected, controls)
+            protected.append((x, y, w, h))
+
+    def try_controls():
+        before = evaluate('[__gp.msg(),__gp.opts()]')
+        activate('#sgSuggest')
+        wait('document.querySelector("#sgFeedback").open')
+        activate('#sgCancel')
+        wait('!document.querySelector("#sgFeedback").open')
+        if not evaluate('document.querySelector("#game").classList.contains("cover")'):
+            for state in ['true', 'false']:
+                activate('#snd')
+                assert page.locator('#snd').get_attribute('aria-pressed') == state
+        assert evaluate('[__gp.msg(),__gp.opts()]') == before
+
     def point(verb, x, y):
         activate(f'#bar [data-v="{verb}"]')
         b = page.locator('#cv').bounding_box()
@@ -128,11 +168,17 @@ def check(browser, args, width, reduced=False):
         wait('!!window.__gp')
         evaluate('document.fonts.ready')
         assert 'PROTOTYPE' in page.locator('#title').inner_text()
+        if not baseline:
+            check_controls(cover=True)
+            try_controls()
         shot('title')
         activate('#bnew')
         enter()
         assert evaluate('[__gp.scene(),__gp.room()]') == ['p1', 'lochside']
         assert evaluate('__gp.motion()') == (not reduced)
+        # Dismissing the introduction must leave the initial Walk action selected.
+        if not baseline:
+            assert evaluate('__gp.S().verb') == 'walk'
         shot('opening')
 
     def play():
@@ -177,6 +223,11 @@ def check(browser, args, width, reduced=False):
         assert evaluate('__gp.msg()').startswith('The Hector sailed')
         dismiss(with_touch)
         assert evaluate('__gp.msg()').startswith('Why did they go?')
+        if not baseline:
+            check_controls()
+            # Leave keyboard focus in place for the desktop held-key check.
+            if phone:
+                try_controls()
         shot('last-note')
         evaluate('eventsSeen.length=0')
         if not phone and not baseline:
@@ -217,6 +268,22 @@ def check(browser, args, width, reduced=False):
             page.wait_for_timeout(180)
             assert evaluate('__gp.amb()') == t
         play()
+        if not baseline and not phone:
+            try_controls()
+        if not baseline and not reduced:
+            # Check both the label selected at contact and the actual reply.
+            for x, y, name, reply in [
+                    (164, 130, 'the peats', 'Peat fire'),
+                    (176, 126, 'the peats', 'Peat fire'),
+                    (185, 127, 'the peats', 'Peat fire'),
+                    (199, 126, 'Mother', 'Mother says'),
+                    (176, 157, 'Donald', 'Your little brother'),
+                    (250, 127, 'your house', 'Blackhouse'),
+                    (255, 137, 'the path down to the shore', 'The path down')]:
+                point('look', x, y)
+                assert page.locator('#sceneLabel').text_content() == name, (x, y, name)
+                assert reply in page.locator('#box').inner_text(), (x, y, reply)
+                settle()
         # The centre of the last note sits over the first choice at phone size.
         reproduce = baseline and width == 390 and not reduced
         notes(phone and not baseline or reproduce)
@@ -224,6 +291,11 @@ def check(browser, args, width, reduced=False):
             start()
             play()
             notes(False)
+        if not baseline:
+            point('use', 250, 127)
+            offer('p3')
+            shot('doorway')
+            decline()
         if reduced or width == 320:
             print(prefix, 'opening and deliberate decision checked')
             return
@@ -316,6 +388,8 @@ def check(browser, args, width, reduced=False):
             shot(f'{index}-{dest}')
             print(prefix, verb, x, y, *seen)
         page.reload(wait_until='load')
+        if not baseline:
+            check_controls(cover=True)
         activate('#bcont')
         settle()
         assert evaluate('[__gp.scene(),__gp.room()]') == ['p4', 'clachan']
