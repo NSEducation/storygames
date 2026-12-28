@@ -22,6 +22,8 @@ Keep painted people still and place subtle movement in the surroundings. Earlier
 
 **Review.** GPT-6.3 Astra High handled the game and regression checks. Independent Ultra review covers the routes, gameplay captures, history and bias. The woman initiates the farewell. Both parents offer their own views about the painted squares. Those moments belong to these individuals. They say nothing about the character or work of other people from any community. School devices, listening, language and community review remain open.
 
+**Separate issue in the hold.** In both 1.8.7 and 1.8.8 a phone tap on the note about the number of passengers at 8 could choose the oatcakes. Check all three choices there before the hold is accepted. This change covers 4 only.
+
 **Next.** The smaller [Port Hood recording](https://github.com/NSEducation/storygames/pull/319) matched on Pages. Three of 58 rooms in The Milling Table have paintings. Paint the visit to the church and check both pairs of gravestones, the woman’s hand and Donald’s grip on Mother’s hand. Repeat the save checks with the painted room. The shared deck at 4, 7 and 9 still needs its own review.
 
 ## On the winter road · 28 December 2026
