@@ -282,7 +282,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.14', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Choosing in the hold of the Hector';
+const VERSION='1.8.15', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Returning to the hold';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -499,7 +499,7 @@ function listDlg(title,rows,empty){dialog('<h2>'+esc(title)+'</h2>'+(rows.length
 function restoreChapter(id,js){
  // Older TEACHER visits could bookmark the previous visit's progress.
  // A chapter always starts at the opening. A saved game can start partway through.
- if(id==='p7'||id==='p8'){
+ if(['p7','p8','p12','p15','p16'].includes(id)){
   const d=JSON.parse(js);
   delete d.S.f['st_'+id];
   js=JSON.stringify(d);
@@ -1548,7 +1548,7 @@ const TOLD={};
 {const t0=tell;tell=async function(n,a,b){n=String(n);const ps=ORIG[n].p,to=b===undefined?ps.length-1:b,T=TOLD[n]||(TOLD[n]=new Set());for(let i=a||0;i<=to;i++)T.add(i);return t0(n,a,b);};
  const f0=facts;facts=async function(n){n=String(n);(TOLD[n]||(TOLD[n]=new Set())).add('f');
   if(n==='4')S.f.k4note=1;
-  if(n==='8')S.f.k8note=1;
+  if(n==='8'||n==='16')S.f['k'+n+'note']=1;
   return f0(n);};}
 const untold=n=>{n=String(n);const o=ORIG[n],T=TOLD[n]||new Set(),out=[];o.p.forEach((p,i)=>{if(!T.has(i))out.push(i);});if((o.fact||o.hnote)&&!T.has('f'))out.push('f');return out;};
 window.__told={untold,pages:()=>Object.keys(TOLD),left:[],missing:()=>Object.keys(ORIG).filter(n=>ORIG[n].end?!ENDBG[n]:!SCENES[pid(n)]),
@@ -3173,22 +3173,22 @@ const hdLand=()=>kOn(4,7),hdEve=()=>kOn(9);
 function startHectorVisit(){delete S.f['st_'+S.scene];}
 function resumeHectorPage(n){
  const f=S.f,started='st_p'+n,done=f['qa_'+n]===0;
- // A completed deck task normally leads straight on. Older bookmarks can strand Kirsty here.
- if(n!==8&&done)delete f[started];
+ // Only pages with choices can be saved after the final task.
+ if(done&&!ORIG[n].c)delete f[started];
+ const note=n===8||n===16?'k'+n+'note':null;
  if(!f[started]){
   delete TOLD[n];
-  if(n===8)f.k8note=0;
+  if(note)f[note]=0;
   return;
  }
- // The saved paragraph limit follows the words, even when a task has no paragraph.
- // Talking to the piper on deck, for example, still leaves paragraph 1 for Annie.
- const read=TOLD[n]=new Set([0]);
- if(done||f['qt_'+n]>=1)read.add(1);
- if(done)read.add(2);
- if(n===8){
+ // Use the saved paragraph limit, not the task number. On 11, 13 and 14
+ // the first words wait for an action. On 9 the piper unlocks no new words.
+ const read=TOLD[n]=new Set();
+ for(let i=0;i<ORIG[n].p.length&&i<=f['qt_'+n];i++)read.add(i);
+ if(note){
   // Older saves have only the list of notes. It can include an earlier teacher visit.
-  if(f.k8note===undefined)f.k8note=done&&S.notes.includes(ORIG[8].fact)?1:0;
-  if(done&&f.k8note)read.add('f');
+  if(f[note]===undefined)f[note]=done&&S.notes.includes(ORIG[n].fact)?1:0;
+  if(done&&f[note])read.add('f');
  }
 }
 // All visits to the Hector. The simpler drawings keep their own walking area and targets.
@@ -3652,7 +3652,7 @@ ROOMS.hdeck={
 // The choice itself is a reply, even if the player declines it or has read the note.
 function holdReply(n,i){MSGN++;return script(()=>offer(n,i));}
 ROOMS.hhold={
- enter(){if(at(8))resumeHectorPage(8);},
+ enter(){resumeHectorPage(+PG());},
  tone:()=>kOn(12,13,14,15)?'quiet':'warm',scale:[130,.9,188,1.04],desc:()=>kOn(15)?"The hold of the Hector, in the storm.":kOn(16)?"The hold of the Hector, the last days at sea.":"The hold of the Hector.",
  walk:[[[8,188],[8,150],[312,150],[312,188]]],
  light:()=>kOn(15)?{tint:'#6a6a80',glow:[[160,40,30,'#ffd070',.16]]}:{tint:'#8a8090',glow:[[160,40,40,'#ffd070',.22]]},
@@ -4236,24 +4236,23 @@ page(8,{setup:startHectorVisit,chap:'2. The hold',room:'hhold',at:[160,172,'down
 // 9. An evening of dancing on deck (it leads on to the middle of the Atlantic)
 page(9,{setup:startHectorVisit,room:'hdeck',at:[150,170,'right']});
 // 10. The oatcakes under the bunk
-page(10,{room:'hhold',at:[60,170,'right']});
+page(10,{setup:startHectorVisit,room:'hhold',at:[60,170,'right']});
 // 11. Spinning in the hold
-page(11,{room:'hhold',at:[160,172,'down'],async start(){if(!has('spindle'))addItem('spindle');await tell(11);}});
+page(11,{setup:startHectorVisit,room:'hhold',at:[160,172,'down'],async start(){if(!has('spindle'))addItem('spindle');await tell(11);}});
 
 // ---------- part 2: the rest of the voyage, and Piktuk ----------
-const hdirty=()=>{ROOMS.hhold.dirty=true;};
 // 12. The middle of the Atlantic: the sickness (a quiet page; nobody is drawn sick)
-page(12,{chap:'2. The sickness',room:'hhold',at:[150,172,'down'],setup:hdirty,
+page(12,{chap:'2. The sickness',room:'hhold',at:[150,172,'down'],setup:startHectorVisit,
  hint:()=>["Two things you could do: help Mother nurse the sick, or keep Donald busy and away from them."],
  async start(){await tell(12);}});
 // 13. Nursing (quiet; it leads on to the storm)
-page(13,{room:'hhold',at:[200,172,'left'],setup:hdirty});
+page(13,{room:'hhold',at:[200,172,'left'],setup:startHectorVisit});
 // 14. Keeping Donald busy (quiet; it leads on to the storm)
-page(14,{room:'hhold',at:[90,172,'right'],setup:hdirty});
+page(14,{room:'hhold',at:[90,172,'right'],setup:startHectorVisit});
 // 15. The storm off Newfoundland (quiet; it leads on to the last days)
-page(15,{chap:'2. The storm',room:'hhold',at:[150,172,'down'],setup:hdirty});
+page(15,{chap:'2. The storm',room:'hhold',at:[150,172,'down'],setup:startHectorVisit});
 // 16. The last days: Hugh McLeod's sack (both choices lead to the harbour; the locked choice is at the hatch)
-page(16,{chap:'2. Hugh McLeod’s sack',room:'hhold',at:[150,172,'down'],setup:hdirty,
+page(16,{chap:'2. Hugh McLeod’s sack',room:'hhold',at:[150,172,'down'],setup:startHectorVisit,
  hint:()=>["Your share: give part of it to Donald, or eat it (the sack). Or go up the ladder to the deck."],
  async start(){await tell(16);await facts(16);}});
 // 17. Piktuk Harbour
