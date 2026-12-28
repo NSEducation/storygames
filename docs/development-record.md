@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A pie at Port Hood · 28 December 2026
+
+[The pie at Port Hood](character-art.html#mary-port-hood-pie) · [Evidence and questions](graphics-review.md#a-pie-at-port-hood--28-december-2026) · [#304](https://github.com/NSEducation/storygames/pull/304)
+
+Compare both paths to the gift on the harbour road. The book has paintings for 112 of 117 passages. Next check the news at 532, then the ward at 533.
+
 ## A winter quilt and the autumn rain · 27 December 2026
 
 [Mother’s quilt](character-art.html#mary-winter-quilt) · [The autumn rain](character-art.html#mary-autumn-rain) · [Evidence and questions](graphics-review.md#a-winter-quilt-and-the-autumn-rain--27-december-2026) · [#303](https://github.com/NSEducation/storygames/pull/303)
