@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The Boston States · 27 December 2026
+
+[The Boston States](character-art.html#mary-boston-states) · [Evidence and questions](graphics-review.md#the-boston-states--27-december-2026) · [#302](https://github.com/NSEducation/storygames/pull/302)
+
+Try both approaches through the doorway at 527. The book has paintings for 109 of 117 passages. Next compare the shared drawing for the winter quilt and the autumn umbrella.
+
 ## Bluebird and the Health Caravan · 27 December 2026
 
 [Bluebird](character-art.html#mary-coastal-road) · [The Health Caravan](character-art.html#mary-clinics) · [Evidence and questions](graphics-review.md#bluebird-and-the-health-caravan--27-december-2026) · [#301](https://github.com/NSEducation/storygames/pull/301)
