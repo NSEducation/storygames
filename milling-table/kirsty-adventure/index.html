@@ -251,7 +251,7 @@ button:enabled:hover{filter:brightness(1.1)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.0', VERSION_LABEL='Kirsty’s Adventure · December 21, 2026 · Conversations and hints';
+const VERSION='1.8.1', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Choices at Loch Broom';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -400,7 +400,33 @@ function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;const m=msgC
 function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;box.scrollTop=0;ov.classList.add('show');paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
 function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
-ov.addEventListener('pointerdown',e=>{if(dlgOpen){if(dlgClosable&&e.target===ov)closeDialog();return;}e.preventDefault();dismiss();});
+// At Loch Broom a press on a note or the picture can uncover an answer
+// before the finger lifts. Ignore only the click from that same release.
+const lochPresses=new Set();
+let lochRelease=null;
+function clearLochPress(e){
+ lochPresses.delete(e.pointerId);
+ if(e.pointerId===lochRelease)lochRelease=null;
+}
+document.addEventListener('pointerdown',clearLochPress,true);
+document.addEventListener('pointercancel',clearLochPress,true);
+document.addEventListener('pointerup',e=>{
+ if(lochPresses.delete(e.pointerId))lochRelease=e.pointerId;
+},true);
+ov.addEventListener('click',e=>{
+ if(lochRelease===null||e.pointerId!==lochRelease)return;
+ lochRelease=null;
+ if(!e.detail||!dlgOpen||!at(1))return;
+ const b=e.target.closest('button[data-a]');
+ if(b&&/^o[0-9]+$/.test(b.dataset.a)){e.preventDefault();e.stopPropagation();}
+},true);
+ov.addEventListener('pointerdown',e=>{
+ if(dlgOpen){if(dlgClosable&&e.target===ov)closeDialog();return;}
+ e.preventDefault();
+ const before=msgCur;
+ dismiss();
+ if(before&&before!==msgCur&&at(1))lochPresses.add(e.pointerId);
+});
 // a conversation with choices: the player picks what Lizzie says, as often as they like, until they say goodbye.
 // topics: {q: what Lizzie says, a: what happens, when: only offered if true, k: a short key (offered once), end: closes the talk}
 async function converse(who,topics){for(;;){const live=topics.filter(t=>(!t.when||t.when())&&!(t.k&&S.f['cv_'+t.k]));const i=await choose(live.map(t=>'“'+val(t.q)+'”'),null,HERO);const t=live[i];if(!t)return;if(t.k)S.f['cv_'+t.k]=1;const r=t.a?await t.a():null;if(t.end||r==='end'||hold)return;}}
@@ -697,6 +723,12 @@ function parse(raw){
  if(SYS[t])return SYS[t]();
  const toks=t.split(' ').filter(w=>!STOP.has(w));if(!toks.length)return;
  const vw=toks[0];let verb=null;for(const k in VW)if(VW[k].includes(vw)){verb=k;break;}
+ // Three Loch Broom names contain words that usually split a command.
+ if(at(1)){
+  const first=verb?1:0, name=toks.slice(first).join(' ');
+  if(name==='house up hill'||name==='up hill')toks.splice(first,3,'seanmhair','house');
+  if(name==='down')toks[first]='path';
+ }
  if(!verb){const o=resolve(toks);if(o)return lookAt(o);return say('I don’t understand “'+raw.trim()+'”.');}
  const rest=toks.slice(1),pi=rest.findIndex(w=>PREPS.has(w)),A=(pi<0?rest:rest.slice(0,pi)).filter(w=>!PREPS.has(w)),B=pi<0?[]:rest.slice(pi+1).filter(w=>!PREPS.has(w)),Pn=A.length?A:B;
  if(verb==='look'){if(!Pn.length||Pn.every(w=>['room','here','around','about'].includes(w)))return say(val(room.desc));const o=resolve(Pn,'spot');return o?lookAt(o):say(noSee(Pn));}
@@ -734,7 +766,12 @@ document.addEventListener('keydown',e=>{
  if(mode==='title')return;
  if(cardFin){if(e.key==='Enter'||e.key===' '){e.preventDefault();cardFin();}return;}
  if(msgCur){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();dismiss();}return;}
- if(dlgOpen){if(e.key==='Escape'&&dlgClosable)closeDialog();return;}
+ if(dlgOpen){
+  // A held key can follow focus from a note or command to the first answer.
+  if(e.repeat&&(e.key==='Enter'||e.key===' ')&&/^o[0-9]+$/.test(e.target.dataset?.a)&&at(1))e.preventDefault();
+  if(e.key==='Escape'&&dlgClosable)closeDialog();
+  return;
+ }
  const typing=document.activeElement===cmdIn,K=kmap(e,typing),DIRS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},d=DIRS[K];
  if(mini){if(d||e.key===' '||e.key==='Enter'){e.preventDefault();if(mini.key)mini.key(d,e.key);}return;}
  if(document.activeElement===cmdIn){if(e.key==='Escape'){cmdIn.blur();return;}if(!d||cmdIn.value)return;}
@@ -1725,7 +1762,7 @@ ROOMS.lochside={
   {id:'ship',name:'the Hector',words:['ship','hector','boat','loch ship'],shape:[180,52,66,42],look(){return at(1)&&untold(1).includes(1)?script(()=>upTo(1,1)):hov('hector')();}},
   {id:'loch',name:'Loch Broom',words:['loch','water','loch broom'],shape:[0,74,180,22],look:"Loch Broom."},
   {id:'hills',name:'the hills',words:['hills','hill','mountains','highlands'],shape:[0,28,320,46],look:"The hills around Loch Broom."},
-  {id:'smhouse',name:'Seanmhair’s house',words:['seanmhair house','grandmother house','her house','house up the hill','up the hill'],shape:[10,86,58,42],look(){return at(1)&&untold(1).includes(3)?script(()=>upTo(1,3)):hov('blackhouse')();},
+  {id:'smhouse',name:'Seanmhair’s house',words:['seanmhair house','grandmother house','seanmhair’s house','grandmother’s house','her house','house up the hill','up the hill'],shape:[10,86,58,42],look(){return at(1)&&untold(1).includes(3)?script(()=>upTo(1,3)):hov('blackhouse')();},
    use(){if(!at(1))return say("Not now.");return script(()=>offer(1,0));}},
   {id:'myhouse',name:'your house',words:['house','home','our house','sea chest','chest','pack'],shape:[208,94,64,42],look:hov('blackhouse'),
    use(){if(!at(1))return say("Not now.");return script(()=>offer(1,1));}},
@@ -1737,7 +1774,11 @@ ROOMS.lochside={
   per('kfather',150,160,'left',null,bxPerson('father1',{name:'Father',words:['father','dad','rent','john ross','land'],when:()=>at(1),look:"Father.",
    talk(){return script(async()=>{if(untold(1).includes(2)){await upTo(1,2);return;}await say("Father looks down at the ship.");});}})),
   per('kmother',196,152,'left',null,bxPerson('mother1',{name:'Mother',words:['mother','mum','mam'],when:()=>at(1),look:"Mother says nothing at all, which is worse.",
-   talk(){return script(async()=>{if(untold(1).includes(2)){await upTo(1,2);return;}await offer(1,1);});}})),
+   talk(){return script(async()=>{
+    if(untold(1).includes(2)){await upTo(1,2);return;}
+    // Mother's offer counts as a reply even if the student chooses Not yet.
+    MSGN++;
+    await offer(1,1);});}})),
   per('donald',176,170,'right',null,bxPerson('donald1',{name:'Donald',words:['donald','brother','little brother'],when:()=>at(1),look:"Your little brother Donald.",
    talk(){return say(fun()?"“Kirsty, do you think there are dragons in Nova Scotia?” Donald asks. “Will you look first?”":"Donald holds on to your hand.");}}))
  ]
@@ -2863,7 +2904,9 @@ document.addEventListener('keyup',e=>{
  nameAt(hero.x+dx*16,hero.y-12+dy*21);
 });
 cv.addEventListener('pointerdown',e=>{e.preventDefault();ac();if(mode!=='play')return;const[x,y]=cvXY(e);if(mini){if(!msgCur&&!dlgOpen&&mini.tap)mini.tap(x,y);return;}
- const free=!locked()&&!msgCur&&!dlgOpen&&!cardFin&&!still();onTap(x,y);
+ const free=!locked()&&!msgCur&&!dlgOpen&&!cardFin&&!still();
+ if(free&&at(1))lochPresses.add(e.pointerId);
+ onTap(x,y);
  if(free&&S.verb==='walk'){holdP={x,y,last:performance.now()};try{cv.setPointerCapture(e.pointerId);}catch(err){}}});
 cv.addEventListener('pointermove',e=>{const[x,y]=cvXY(e);if(mini){if(mini.move&&!msgCur&&!dlgOpen)mini.move(x,y);return;}if(holdP){holdP.x=clamp(x,0,W-1);holdP.y=clamp(y,0,H-1);}});
 const letGo=()=>{if(!holdP)return;holdP=null;if(!locked()){++actSeq;cancelWalk();hero.keyDir=null;}};
