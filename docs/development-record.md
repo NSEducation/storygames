@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Packing the sea chest · 28 December 2026
+
+[Review #316](https://github.com/NSEducation/storygames/pull/316) · [Adventure prototype](../milling-table/kirsty-adventure/) · [Checks and sources](graphics-review.md#packing-the-sea-chest--28-december-2026)
+
+Kirsty’s Adventure 1.8.6 clears each packed object from the floor. Restore and Continue bring back the words that belong to that step. Try both paths into Home, save after packing the blanket and compare the return to Clachan. Repeat the teacher shortcut and check the fresh chapter bookmark. The new painting at 3 still needs space on Pages.
+
 ## At Seanmhair’s fire · 28 December 2026
 
 [Review #315](https://github.com/NSEducation/storygames/pull/315) · [Gallery](character-art.html#kirsty-hearth) · [Adventure prototype](../milling-table/kirsty-adventure/) · [Checks and sources](graphics-review.md#at-seanmhairs-fire--28-december-2026)
