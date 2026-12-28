@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The farewell at Clachan · 28 December 2026
+
+[Review #321](https://github.com/NSEducation/storygames/pull/321) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [From the adventure](character-art.html#kirsty-farewell) · [Book comparison](character-art.html#kirsty-clachan) · [Checks and sources](graphics-review.md#the-farewell-at-clachan--28-december-2026)
+
+In Kirsty’s Adventure 1.8.9, see who holds Kirsty’s hand on the shore. The 1.108.0 gallery pairs the earlier screen with the farewell recorded in play. Compare the family packing at home, Seanmhair’s decision and Donald beside Mother. Four of 58 rooms have paintings. Next check space and compare the rail and the hatch on the Hector.
+
 ## Returning to Clachan · 28 December 2026
 
 [Review #320](https://github.com/NSEducation/storygames/pull/320) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Book comparison](character-art.html#kirsty-clachan) · [Checks and sources](graphics-review.md#returning-to-clachan--28-december-2026)

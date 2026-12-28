@@ -1,10 +1,13 @@
 """Play Clachan with the ordinary menus, touches, mouse and keyboard in offline Chromium.
 
 Use --page FILE for a candidate. With --previous FILE, begin with a save
-from that release. The game hooks are read only. No state is injected.
+from that release. Use --details for the direct room, motion, and fallback.
+Use --evidence DIR to save JPEGs during those checks. The game hooks are read only. No state is injected.
 """
 import argparse
 import hashlib
+import re
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 import shutil
 from urllib.parse import urlsplit
@@ -18,13 +21,14 @@ NOTE = 'Hector families attended a last communion'
 EXIT = {'hatch': (60, 158, 'Go below'), 'rail': (97, 119, 'Stand at the rail')}
 
 
-def check(browser, args, width):
+def check(browser, args, width, mode=None):
     phone = width == 390
+    reduced = phone if mode is None else mode == "reduced"
     source = args.previous or args.page
     errors = []
     ctx = browser.new_context(viewport=dict(width=width, height=HEIGHT[width]),
                               is_mobile=phone, has_touch=phone, offline=True,
-                              reduced_motion='reduce' if phone else 'no-preference',
+                              reduced_motion='reduce' if reduced else 'no-preference',
                               service_workers='block')
     ctx.set_default_timeout(25000)
     ctx.set_default_navigation_timeout(90000)
@@ -35,6 +39,12 @@ def check(browser, args, width):
         if req.method == 'GET' and req.url.startswith(HOST + '/'):
             asset = (args.assets / path.lstrip('/')).resolve()
             if path == ROOM:
+                if mode == 'fallback':
+                    # Only the new cast sheet fails. The scenery and walk cycle remain readable.
+                    body, count = re.subn(r"this\.people\.src='data:image/webp;base64,[^']+'",
+                                          "this.people.src='data:image/webp;base64,MA=='", source.read_text())
+                    assert count == 1
+                    return route.fulfill(body=body, content_type='text/html; charset=utf-8')
                 return route.fulfill(path=source)
             if asset.parent in (args.assets / 'fonts', args.assets / 'audio') and asset.is_file():
                 return route.fulfill(path=asset)
@@ -157,7 +167,165 @@ def check(browser, args, width):
         wait('__gp.idle()')
         assert ev('[__gp.scene(), __gp.S().score, __told.left]') == ['p8', start+4, []]
 
+    def shot(tag):
+        if not args.evidence:
+            return
+        with NamedTemporaryFile(dir=args.evidence, delete=False) as out:
+            out.write(p.screenshot(type='jpeg', quality=69))
+        Path(out.name).replace(args.evidence / f'{width}-{mode}-{tag}.jpg')
+
+    def motion(enabled):
+        assert ev('__gp.motion()') == enabled
+        # The moving light to either side, the ship's reflection, then the whole scene.
+        delta = ev("""async () => {
+            const c = cv.getContext('2d')
+            function pixels() {
+                return [[158,74,61,19],[226,81,44,15],[284,74,33,19],[0,0,320,190]]
+                    .map(([x,y,w,h]) => c.getImageData(x*cv.width/320,y*cv.height/190,
+                        w*cv.width/320,h*cv.height/190).data)
+            }
+            const a = pixels()
+            await new Promise(resolve => setTimeout(resolve, 550))
+            return pixels().map((d,i) => {
+                let n = 0
+                for(let j=0;j<d.length;j+=4)
+                    if(d[j]!==a[i][j] || d[j+1]!==a[i][j+1] || d[j+2]!==a[i][j+2]) n++
+                return n
+            })
+        }""")
+        print(width, mode, 'motion', enabled, delta, flush=True)
+        assert (min(delta) > 10 if enabled else max(delta) == 0), delta
+
+    def walk():
+        hit('#bar [data-v=walk]')
+        if phone:
+            b = p.locator('#cv').bounding_box()
+            session = ctx.new_cdp_session(p)
+            session.send('Input.dispatchTouchEvent', dict(type='touchStart', touchPoints=[
+                dict(x=b['x']+.91*b['width'], y=b['y']+.95*b['height'])]))
+        else:
+            p.keyboard.down('ArrowRight')
+        try:
+            wait('__gp.hero().x > 264')
+        finally:
+            if phone:
+                session.send('Input.dispatchTouchEvent', dict(type='touchEnd', touchPoints=[]))
+                session.detach()
+            else:
+                p.keyboard.up('ArrowRight')
+        wait('__gp.idle()')
+        print(width, 'walked beyond Father', ev('__gp.xy()'), flush=True)
+
+    def gesture(who, x, y, box, reply):
+        # Compare the actual pixels at the joined hands or nodding head with the released pose.
+        sample = """([x,y,w,h]) => Array.from(cv.getContext('2d').getImageData(
+            x*cv.width/320,y*cv.height/190,w*cv.width/320,h*cv.height/190).data)"""
+        act('talk', x, y)
+        # Take the sample on a browser frame, including on slower machines.
+        state, middle = wait("""box => {
+            const {action, progress} = __aud.clachan()
+            if (progress < .34) return false
+            const sample = """ + sample + """
+            return [[action, progress, !!__gp.msg()], sample(box)]
+        }""", arg=box).json_value()
+        assert state[0] == who and state[1] < .7 and state[2] == reduced, state
+        if who == 'gw4':
+            assert ev('__gp.xy()') == [119, 153, 'clachan']
+            shot('clasp')
+        message(reply)
+        assert ev('__aud.clachan().progress') == (.5 if reduced else 1)
+        hit('#box p') if phone else p.keyboard.press('Enter')
+        wait('__gp.idle() && !__aud.clachan().action')
+        p.wait_for_timeout(90)
+        rest = ev(sample, box)
+        changes = sum(abs(a-b) > 15 for a,b in zip(middle, rest))
+        print(width, mode, who, state, 'changed channels', changes, flush=True)
+        assert changes > 65, changes
+        if who == 'gw4' and not reduced:
+            shot('release')
+
+    def details():
+        p.goto(HOST + ROOM + '?scene=p4')
+        line('Nearly everyone')
+        wait('__gp.idle()')
+        if mode == 'fallback':
+            assert ev('[__aud.clachan().active,cv.width,cv.height]') == [False,320,190]
+            shot('entry')
+            act('talk', 150, 138, 'holds your hand')
+            act('use', 225, 106, 'Afterward')
+        else:
+            wait('__aud.clachan().active && cv.width===1626 && cv.height===967')
+            assert ev('__gp.xy()') == [120, 170, 'clachan']
+            motion(not reduced)
+            menu('motion')
+            p.keyboard.press('Escape')
+            wait('__gp.idle()')
+            motion(reduced)
+            menu('motion')
+            p.keyboard.press('Escape')
+            wait('__gp.idle()')
+            assert ev('__gp.motion()') == (not reduced)
+            if not reduced:
+                shot('entry')
+                for x,y,label,words in [
+                    (46,35,'the old church',NOTE), (110,110,'the old church',NOTE),
+                    (83,86,'the old church',NOTE), (135,87,'the old church',NOTE),
+                    (19,104,'behind the church','grass behind'),
+                    (247,42,'the Hector','190 people'), (280,66,'the Hector','190 people'),
+                    (187,60,'the hills','Seanmhair'), (189,85,'the loch','Loch Broom'),
+                    (247,89,'the loch','Loch Broom'), (221,104,'the boats','waiting to row'),
+                    (268,107,'the boats','waiting to row'), (120,150,'yourself','Kirsty MacKay'),
+                    (99,127,'The minister','church door'), (136,134,'An old woman','staying'),
+                    (180,145,'A neighbour','best clothes'), (228,144,'Mother','best clothes'),
+                    (214,153,'Donald','Donald.'), (252,142,'Father','Father.')
+                ]:
+                    act('look', x, y)
+                    actual = p.locator('#sceneLabel').text_content()
+                    assert actual == label, (x, y, actual, label)
+                    line(words)
+                print(width, '19 look targets passed', flush=True)
+                for x,y in ((221,104),(268,107)):
+                    act('use', x, y, 'Not yet.')
+                stones = [(12,97),(23,99),(163,100),(173,103)]
+                if phone:
+                    stones.reverse()
+                for i,(x,y) in enumerate(stones):
+                    lines = ('Old stones',) if i else ('While the families','Some of these','Clachan Church')
+                    act('use', x, y, *lines)
+                    assert p.locator('#sceneLabel').text_content() == 'behind the church'
+                wait('__gp.idle()')
+                assert ev('[__gp.S().f.sec_sK1,__gp.S().score]') == [1,4]
+                walk()
+                gesture('minister', 99,127, [94,108,13,12], 'He nods')
+                gesture('gm2', 180,145, [174,124,13,12], 'He nods')
+                act('talk', 228,144, 'Mother holds')
+                act('talk', 214,153, 'Donald holds')
+                act('talk', 252,142, 'Father is looking')
+            gesture('gw4', 136,134, [124,131,8,6], 'holds your hand')
+            assert ev('[__gp.S().f.q_4,__gp.S().score]') == [1, 2 if reduced else 5]
+            act('talk', 150,138)
+            if not reduced:
+                wait('__aud.clachan().progress > .1')
+                if phone:
+                    tap(*centre('#cv'))
+                else:
+                    p.keyboard.press('Escape')
+            line('takes your hand')
+            act('use', 221 if reduced else 268, 104 if reduced else 107, 'Afterward')
+        wait('__gp.idle() && __gp.room()==="hdeck" && !__aud.clachan().active')
+        assert ev('[cv.width,cv.height]') == [320,190]
+        act('look', 44,68, 'You look back')
+        exit_name = 'rail' if reduced else 'hatch'
+        note(exit_name, 'tap')
+        answer('o0')
+        wait('!!__gp.story().last')
+        assert ev('__gp.story().last.next') == ('p7' if reduced else 'p8')
+        assert not ev('__told.left') and not errors, errors
+        print(width, mode, 'direct room passed', flush=True)
+
     try:
+        if mode:
+            return details()
         p.goto(HOST + ROOM)
         hit('#bnew')
         line('Kirsty MacKay')
@@ -234,16 +402,22 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--assets', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--page', type=Path)
-    parser.add_argument('--previous', type=Path)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--previous', type=Path)
+    group.add_argument('--details', action='store_true')
+    parser.add_argument('--evidence', type=Path)
     parser.add_argument('--width', type=int, choices=list(HEIGHT))
     args = parser.parse_args()
+    if args.evidence:
+        args.evidence.mkdir(parents=True, exist_ok=True)
     args.assets = args.assets.resolve()
     args.page = args.page or args.assets / ROOM.strip('/') / 'index.html'
     print('Adventure SHA-256', hashlib.sha256(args.page.read_bytes()).hexdigest())
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
-                                     args=['--host-resolver-rules=MAP * ~NOTFOUND',
+                                     args=['--disable-gpu', '--host-resolver-rules=MAP * ~NOTFOUND',
                                            '--disk-cache-size=1', '--media-cache-size=1'])
         for width in ([args.width] if args.width else HEIGHT):
-            check(browser, args, width)
+            for mode in (('normal', 'reduced', 'fallback') if args.details else (None,)):
+                check(browser, args, width, mode)
         browser.close()
