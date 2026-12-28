@@ -9,6 +9,7 @@ from PIL import Image, ImageChops, ImageDraw
 from playwright.sync_api import sync_playwright
 
 from milling_motion import ROOT, SITE, local
+from war_playback import recording_frames
 
 
 GAME = SITE + 'world-war-one/'
@@ -34,16 +35,13 @@ def check_recording(scene):
     base = ROOT / DIRECTORY
     size = (340, 142)  # Reading size in the book on a 390 px phone
     with Image.open(base / f'{scene}.webp') as painting, Image.open(base / f'{scene}-motion.webp') as clip:
-        assert clip.size == fixed.size and clip.info['loop'] == 0 and clip.n_frames == 160
+        assert clip.size == fixed.size
         first = clip.convert('RGB')
         reference = first.resize(size)
         diff = ImageChops.difference(reference, painting.convert('RGB').resize(size))
         assert sum(diff.convert('L').histogram()[40:]) < .03 * size[0] * size[1]
         opening = Image.new('L', size)
-        for frame in range(clip.n_frames):
-            clip.seek(frame)
-            rgb = clip.convert('RGB')
-            assert clip.info['duration'] == 50
+        for frame, rgb in recording_frames(scene, clip):
             overlap = ImageChops.multiply(ImageChops.difference(first, rgb), fixed).getbbox()
             assert not overlap, (scene, frame, overlap)
             if frame < 40:

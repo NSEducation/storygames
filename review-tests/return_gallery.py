@@ -9,6 +9,7 @@ from PIL import Image, ImageChops, ImageDraw
 from playwright.sync_api import sync_playwright
 
 from milling_motion import ROOT, SITE, local
+from war_playback import recording_frames
 
 
 GAME = SITE + 'world-war-one/'
@@ -20,6 +21,14 @@ ROUTES = {
     321: [301, 303, 304, 305, 307, 308, 310, 311, 313, 314, 316, 317, 318, 320, 321]
 }
 MOTION = {57: ('steam', 'smoke', 'sparrow'), 321: ('rain', 'rook', 'flag', 'ripples')}
+
+
+def check_gallery_options(page):
+    # The gallery appends one option per entry, grouped by game in reading order.
+    ids = page.evaluate('art.map(row => row.id)')
+    values = page.locator('#who option').evaluate_all('options => options.map(o => o.value)')
+    assert len(ids) >= 135 and len(set(ids)) == len(ids), ids
+    assert values == ids, (values, ids)
 
 
 def compare_still(scene, image):
@@ -47,15 +56,12 @@ def check_recording(scene):
         effects = {'flag': (264, 11, 288, 32), 'rain': (261, 50, 340, 73),
                    'rook': (298, 0, 338, 23), 'ripples': (282, 110, 340, 138)}
     with Image.open(ROOT / DIRECTORY / f'{scene}-motion.webp') as clip:
-        assert clip.size == fixed.size and clip.info['loop'] == 0 and clip.n_frames == 160
+        assert clip.size == fixed.size
         first = clip.convert('RGB')
         compare_still(scene, first)
         reference = first.resize((340, 142))
         opening = Image.new('L', reference.size)
-        for frame in range(clip.n_frames):
-            clip.seek(frame)
-            rgb = clip.convert('RGB')
-            assert clip.info['duration'] == 50
+        for frame, rgb in recording_frames(scene, clip):
             overlap = ImageChops.multiply(ImageChops.difference(first, rgb), fixed).getbbox()
             assert not overlap, (scene, frame, overlap)
             if frame < 40:
@@ -119,7 +125,7 @@ def check(browser, width, height):
         page.evaluate('document.fonts.ready')
         version = find('meta[name="VERSION"]').get_attribute('content')
         assert tuple(map(int, version.split('.'))) >= (1, 31, 0)
-        assert find('#who option').count() == 63
+        check_gallery_options(page)
         assert find('#start').evaluate('a => a.href') == GAME + '#character=' + key
         talk, panel, cover = find('#plates section').all()
         assert talk.locator('h2').inner_text() == '3D interview'

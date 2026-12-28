@@ -6,6 +6,33 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Four recordings from World War I · 28 December 2026
+
+[Review #311](https://github.com/NSEducation/storygames/pull/311)
+
+**For local readers and historians.** These four pictures are historical interpretations. Please check the timetable, station, uniform, apple blossom and family reunion with Valley families. Ask Springhill readers about the slope, headframe, tub, clothing and positions at the gate. Ask Truro families about the kitchen, railway sightline, gate numbers, bicycle and delivery route. The records do not identify these fictional people or establish their ancestry.
+
+**What changed.** The four gallery recordings each stored the same four seconds twice. Keeping one complete cycle saves 2,085,818 bytes. The same frames still play in the same order, for the same time, on a continuous loop. No image was redrawn or re-encoded. The street in 201 and the receiving tent in 321 have distinct second halves. Both keep all eight seconds. The games, gallery pages, paintings, links and eight-second videos stay the same. No page version changed.
+
+**Try the comparisons.** Watch the first two seconds. Choose Show still and then Play animation. With reduced motion each picture opens still. Each comparison also includes the earlier drawing.
+
+- [Home on the Valley train · 57](character-art.html#hall1914) · [Review #232](https://github.com/NSEducation/storygames/pull/232) · [Recording](review-pictures/return/57-motion.webp) · [Eight-second video](review-pictures/return/57-motion.mp4)
+- [The argument at the pithead · 203](character-art.html#office1915) · [Review #230](https://github.com/NSEducation/storygames/pull/230) · [Recording](review-pictures/springhill/203-motion.webp) · [Eight-second video](review-pictures/springhill/203-motion.mp4)
+- [Waiting at the window · 419](character-art.html#kitchen) · [Review #231](https://github.com/NSEducation/storygames/pull/231) · [Recording](review-pictures/truro/419-motion.webp) · [Eight-second video](review-pictures/truro/419-motion.mp4)
+- [Tom comes home · 401](opening-art.html#home) · [Review #231](https://github.com/NSEducation/storygames/pull/231) · [Recording](review-pictures/truro/401-motion.webp) · [Eight-second video](review-pictures/truro/401-motion.mp4)
+
+**Evidence.** Compare the [Middleton Railway Museum’s station history](https://middletonrailwaymuseum.ca/middleton-station/) with the [earlier station](https://archives.novascotia.ca/communityalbums/middleton/archives/?ID=626). Compare the [Springhill drawing](https://archives.novascotia.ca/meninmines/archives/?ID=676) with the [account of the slopes](https://novascotia.ca/natr/meb/data/pubs/79paper02/79paper02.pdf#page=10). Read [Millbrook’s history](https://www.millbrookfn.ca/history) and the [Colchester Historeum on families and railway work](https://colchesterhistoreum.ca/cmsb/uploads/african-nova-scotian-history-part-i-and-part-ii-combined-9-august-2023.pdf#page=19). The family at the window is one household in a larger community.
+
+**Playback checks.** GPT-6.3 Astra High compared every colour and transparency value at all 640 positions over eight seconds. The [playback check](../review-tests/war_playback.py) checks the exact sequence, repetition and 50 milliseconds per frame for all six recordings. It rejected each of 16 test copies with a missing frame, timing error, limited playback or wrong last image. The three existing gallery checks still cover early movement, still people, controls and links. Chromium at 390 × 844 and 1366 × 768 showed motion by default, the still under reduced motion, manual play and stop, and a working link to the still if the recording failed.
+
+**Independent review.** A separate GPT-6.3 Astra Ultra reviewer checked all 640 positions, 64 before and after browser captures, phone routes and source evidence. Compared with Kirsty on the Hector, Sam and Hannah, Émile and Papa and Lantern Reach. Look for the sparrow and smoke outdoors, steam at the station and the kettle, and light at the lamp. The camera, people, clothes, held objects and reflections of people stay still. Two earlier checks still expected a menu of 63. They now compare every entry with the gallery in order, check for duplicates and require at least the current 135. The reviewer rechecked the correction.
+
+**The routes.** At Middleton the soldier and his mother reach for each other. Grandmother brings the map she taught from in 2. Compare 54 and 61 with 55 and 56, then the orchard and memorial after the reunion. [Library and Archives Canada](https://www.canada.ca/content/dam/lac-bac/documents/collection/research-help/military-history/first-world-war/sources-relating-units-canadian-expeditionary-force/infantry%20battalions.pdf#page=137) gives 16 May 1919 for the 25th Battalion’s return to Canada. At [Springhill](https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=1907), look over Jenkins’s shoulder to hear Mrs. Doucette’s point. Compare the sister reading and the newspaper route. The family memory remains unnamed. Check her hat against the adventure kerchief.
+
+**At home.** In 401 the worker counts the cost as Tom holds his cap, Ellie listens, Hugh draws and Grandmother turns. Follow both paths to Lena. In 419 we see past the worker’s hand to the messenger. Only the other path through 418 reveals Walter’s name. Compare her offer of help, two ways of spending time with Ellie’s family and Grandmother opening their own message. [April telegrams](https://manitoba.ca/chc/archives/ww1blog/2017/2017-04_apr.html) give context. The reviewer found no new racial or gender stereotype in work, care, knowledge or appearance, including among the people in the background. Some neighbouring drawings still repeat poses and move people. Those scenes, physical devices and community review remain open.
+
+**Next.** The [July title](https://github.com/NSEducation/storygames/pull/310) matched its public files on Pages. New game and Continue both worked. The 26 gallery drawings remain replaced. Return to the walkable hillside, July card and first choice in Kirsty’s Adventure. Seventeen of the 18 opening records remain open for art. This batch changes no completion count.
+
 ## July at Loch Broom · 28 December 2026
 
 [Review #310](https://github.com/NSEducation/storygames/pull/310) · [Gallery](character-art.html#kirsty-loch-broom) · [Adventure prototype](../milling-table/kirsty-adventure/)
