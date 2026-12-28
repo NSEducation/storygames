@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Snow on the Truro road · 28 December 2026
+
+[Review #322](https://github.com/NSEducation/storygames/pull/322) · [Up to her knees](character-art.html#kirsty-road) · [A pause in the snow](character-art.html#kirsty-turn) · [Play Kirsty](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#snow-on-the-truro-road--28-december-2026)
+
+Watch the snow and spruce tips in these two smaller gallery recordings. Kirsty and Father stay still. Compare taking the long walk with and without the snowshoes. The recordings take 2,366,774 fewer bytes together. Check that the shared deck at 4, 7 and 9 will fit with all its views.
+
 ## The farewell at Clachan · 28 December 2026
 
 [Review #321](https://github.com/NSEducation/storygames/pull/321) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [From the adventure](character-art.html#kirsty-farewell) · [Book comparison](character-art.html#kirsty-clachan) · [Checks and sources](graphics-review.md#the-farewell-at-clachan--28-december-2026)
