@@ -282,7 +282,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.7', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · At home in Loch Broom';
+const VERSION='1.8.8', VERSION_LABEL='Kirsty’s Adventure · December 28, 2026 · Returning to Clachan';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -442,6 +442,7 @@ function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show'
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
 // At Loch Broom a press on a note or the picture can uncover an answer or toolbar control
 // before the finger lifts. Ignore only the click from that same release.
+const lochInput=()=>at(1)||at(4)||room===ROOMS.smhouse||room===ROOMS.home73;
 const lochPresses=new Set();
 let lochRelease=null;
 function clearLochPress(e){
@@ -456,14 +457,14 @@ document.addEventListener('pointerup',e=>{
 $('#game').addEventListener('click',e=>{
  if(lochRelease===null||e.pointerId!==lochRelease)return;
  lochRelease=null;
- if(e.detail&&(at(1)||room===ROOMS.smhouse||room===ROOMS.home73)){e.preventDefault();e.stopPropagation();}
+ if(e.detail&&lochInput()){e.preventDefault();e.stopPropagation();}
 },true);
 ov.addEventListener('pointerdown',e=>{
  if(dlgOpen){if(dlgClosable&&e.target===ov)closeDialog();return;}
  e.preventDefault();
  const before=msgCur;
  dismiss();
- if(before&&before!==msgCur&&(at(1)||room===ROOMS.smhouse||room===ROOMS.home73))lochPresses.add(e.pointerId);
+ if(before&&before!==msgCur&&lochInput())lochPresses.add(e.pointerId);
 });
 // a conversation with choices: the player picks what Lizzie says, as often as they like, until they say goodbye.
 // topics: {q: what Lizzie says, a: what happens, when: only offered if true, k: a short key (offered once), end: closes the talk}
@@ -826,7 +827,7 @@ document.addEventListener('keydown',e=>{
  if(msgCur){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();dismiss();}return;}
  if(dlgOpen){
   // A held key can follow focus from a note or command to the first answer.
-  if(e.repeat&&(e.key==='Enter'||e.key===' ')&&/^o[0-9]+$/.test(e.target.dataset?.a)&&(at(1)||room===ROOMS.smhouse||room===ROOMS.home73))e.preventDefault();
+  if(e.repeat&&(e.key==='Enter'||e.key===' ')&&/^o[0-9]+$/.test(e.target.dataset?.a)&&lochInput())e.preventDefault();
   if(e.key==='Escape'&&dlgClosable)closeDialog();
   return;
  }
@@ -1519,7 +1520,9 @@ const hov=k=>()=>{const h=HOV[k];return script(()=>say(h[1],h[0].replace(/\s*\([
 // TOLD remembers which of a page's paragraphs have been shown, so a test can prove that no words are skipped.
 const TOLD={};
 {const t0=tell;tell=async function(n,a,b){n=String(n);const ps=ORIG[n].p,to=b===undefined?ps.length-1:b,T=TOLD[n]||(TOLD[n]=new Set());for(let i=a||0;i<=to;i++)T.add(i);return t0(n,a,b);};
- const f0=facts;facts=async function(n){n=String(n);(TOLD[n]||(TOLD[n]=new Set())).add('f');return f0(n);};}
+ const f0=facts;facts=async function(n){n=String(n);(TOLD[n]||(TOLD[n]=new Set())).add('f');
+  if(n==='4')S.f.k4note=1;
+  return f0(n);};}
 const untold=n=>{n=String(n);const o=ORIG[n],T=TOLD[n]||new Set(),out=[];o.p.forEach((p,i)=>{if(!T.has(i))out.push(i);});if((o.fact||o.hnote)&&!T.has('f'))out.push('f');return out;};
 window.__told={untold,pages:()=>Object.keys(TOLD),left:[],missing:()=>Object.keys(ORIG).filter(n=>ORIG[n].end?!ENDBG[n]:!SCENES[pid(n)]),
  page:n=>{if(dlgOpen)closeDialog();S.f.fin=0;hold=false;goPage(n);},spots:()=>spotsHere().map(s=>val(s.name))};   // for tests: jump straight to a page or an ending
@@ -2820,6 +2823,15 @@ ROOMS.home73={
 // "the boats row you out across the loch to the Hector"  sK1 (the story's secret): "you slip around behind the church. There are old
 // gravestones in the grass"  Picture box: Clachan church.
 ROOMS.clachan={
+ enter(){
+  // A chapter bookmark precedes the service. A save on shore can also follow the farewell.
+  const f=S.f;
+  // An old TEACHER bookmark can place a deck task on shore, where it cannot be completed.
+  if(f.q_4>=2||f.qa_4===0)delete f.st_p4;
+  f.k4note=0;
+  if(f.st_p4)TOLD[4]=new Set([0]);
+  else delete TOLD[4];
+ },
  tone:'quiet',scale:[128,.86,188,1.04],desc:"The church at Clachan, on the shore of Loch Broom.",
  walk:[[[8,188],[8,146],[300,146],[300,188]]],
  bg(){const r=rng(4);
@@ -2860,6 +2872,16 @@ ROOMS.clachan={
 // because the deck tilts. Annie falls over laughing. Old men who have not danced in years show the young ones how it is done."
 const hdLand=()=>kOn(4,7),hdEve=()=>kOn(9);
 ROOMS.hdeck={
+ enter(){
+  // Boarding follows the boats paragraph. The hills come before the choice of rail or hatch.
+  const f=S.f;
+  if(!at(4)||!f.st_p4)return;
+  const done=f.qa_4===0&&f.qt_4===99;
+  TOLD[4]=new Set(done?[0,1,2]:[0,1]);
+  // Older saves have only the list of notes. It can include a previous teacher visit.
+  if(f.k4note===undefined)f.k4note=done&&S.notes.includes(ORIG[4].fact)?1:0;
+  if(done&&f.k4note)TOLD[4].add('f');
+ },
  tone:()=>hdEve()?'warm':'quiet',scale:[128,.88,188,1.04],desc:()=>hdEve()?"The deck of the Hector, an evening at sea.":at(4)?"The deck of the Hector, at anchor in Loch Broom.":"On the deck of the Hector, leaving Loch Broom.",
  walk:[[[16,188],[16,144],[304,144],[304,188]]],block:[rectPoly(150,150,10,8)],
  light:()=>hdEve()?{tint:'#e8b890'}:null,
@@ -3464,6 +3486,10 @@ page(3,{chap:'1. The sea chest',room:'home73',at:[240,170,'left'],manual:1,
  async start(){await tell(3);}});
 // 4. The church at Clachan; then the boats row you out to the Hector
 page(4,{chap:'1. The church at Clachan',room:'clachan',at:[120,170,'right'],
+ setup(){
+  // TEACHER can revisit Clachan with the same score, bag and history notes.
+  for(const key of ['st_p4','q_4','qh_4','qa_4','qt_4'])delete S.f[key];
+ },
  hint:()=>[room.id==='hdeck'?"Two things you could do: stand at the rail, or go down the hatch to the hold.":"The boats are waiting."],
  async start(){await tell(4,0,1);enterRoom('hdeck',200,166,'left');await upTo(4,2);await facts(4);}});
 // 5. "No," Seanmhair says (it leads on to the church)
@@ -3864,7 +3890,7 @@ document.addEventListener('keyup',e=>{
 });
 cv.addEventListener('pointerdown',e=>{e.preventDefault();ac();if(mode!=='play')return;const[x,y]=cvXY(e);if(mini){if(!msgCur&&!dlgOpen&&mini.tap)mini.tap(x,y);return;}
  const free=!locked()&&!msgCur&&!dlgOpen&&!cardFin&&!still();
- if(free&&(at(1)||room===ROOMS.smhouse||room===ROOMS.home73))lochPresses.add(e.pointerId);
+ if(free&&lochInput())lochPresses.add(e.pointerId);
  onTap(x,y);
  if(free&&S.verb==='walk'){holdP={x,y,last:performance.now()};try{cv.setPointerCapture(e.pointerId);}catch(err){}}});
 cv.addEventListener('pointermove',e=>{const[x,y]=cvXY(e);if(mini){if(mini.move&&!msgCur&&!dlgOpen)mini.move(x,y);return;}if(holdP){holdP.x=clamp(x,0,W-1);holdP.y=clamp(y,0,H-1);}});

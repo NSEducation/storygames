@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Returning to Clachan · 28 December 2026
+
+[Review #320](https://github.com/NSEducation/storygames/pull/320) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Book comparison](character-art.html#kirsty-clachan) · [Checks and sources](graphics-review.md#returning-to-clachan--28-december-2026)
+
+In Kirsty’s Adventure 1.8.8, save at the church, row to the Hector and look back at the hills. You can now come back to that save without skipping the next words. Dismissing the communion note leaves the choice of the rail or the hatch open. The paintings and game text are unchanged. Next paint Clachan and check the farewell in play.
+
 ## On the winter road · 28 December 2026
 
 [Review #319](https://github.com/NSEducation/storygames/pull/319) · [Mary’s opening](opening-art.html#mary) · [Story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#on-the-winter-road--28-december-2026)
