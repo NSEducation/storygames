@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Bluebird and the Health Caravan · 27 December 2026
+
+[Bluebird](character-art.html#mary-coastal-road) · [The Health Caravan](character-art.html#mary-clinics) · [Evidence and questions](graphics-review.md#bluebird-and-the-health-caravan--27-december-2026) · [#301](https://github.com/NSEducation/storygames/pull/301)
+
+Compare the roadside visit at 528 with the clinic route through 533 to 535. With the replay hint visible at the Boston and hidden endings, enlarge the map and check that the button now says Smaller map. The book has paintings for 108 of 117 passages. Next follow both routes through the Port Hood door to Boston at 529.
+
 ## Camiers and the return to Port Hood · 27 December 2026
 
 [Camiers](character-art.html#mary-camiers) · [The return to Port Hood](character-art.html#mary-port-hood-return) · [Evidence and questions](graphics-review.md#camiers-and-the-return-to-port-hood--27-december-2026) · [#300](https://github.com/NSEducation/storygames/pull/300)
