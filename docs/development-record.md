@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Snowshoes and winter words · 28 December 2026
+
+[Review #326](https://github.com/NSEducation/storygames/pull/326) · [On top of the snow](character-art.html#kirsty-snowshoes) · [The next winter](character-art.html#kirsty-winter-words) · [Play Kirsty](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#snowshoes-and-winter-words--28-december-2026)
+
+Look at the tracks behind Kirsty in 33 and the strand of wool her friend wears in 54. Watch the moose on the trail and the light on the harbour. Both gallery recordings are smaller. The book, stills and videos have not changed. The evening dance on the Hector is next.
+
 ## Daylight on the Hector · 28 December 2026
 
 [Review #325](https://github.com/NSEducation/storygames/pull/325) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [At anchor](character-art.html#kirsty-boarding) · [Leaving Loch Broom](character-art.html#kirsty-departure) · [Checks and sources](graphics-review.md#daylight-on-the-hector--28-december-2026)
