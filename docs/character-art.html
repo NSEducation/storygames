@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.101.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · Mary · Ending 531">
+<meta name="VERSION" content="1.102.0">
+<meta name="VERSION_LABEL" content="December 28, 2026 · News from the telegraph office">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -828,6 +828,28 @@ const maryPortHoodPie={
     'A child brings Mary a pie on the road by the harbour. John and neighbours stand nearby.',
     'A child offers Mary a pie in both hands. Mary puts a hand to her chest. John smiles at them. Two neighbours talk by the harbour. Mary wears a short white headcloth as a civilian nurse. Veil describes army dress.']
 };
+const maryTelegraphNews={
+  id:'mary-telegraph-news', label:'Mary · The news', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'news-from-the-telegraph-office',
+  note:'From the lane, look up with Mother. Who needs Mary in Port Hood? Who needs her in Halifax? She is a civilian district nurse. The Officer and Veil notes compare her coat and hat with what army nurses wore.',
+  motion:{532:'Two gulls glide across the sky. A wisp of cloud drifts past and small waves catch the light.'},
+  moments:[
+    [532,'News from the telegraph office','Port Hood, Cape Breton · December 1917',
+     'Mary and her mother look at each other in silence on the road by their house.',
+     'Mary and her mother look at each other in silence by the road. Mother braces a hand on the step. Mary holds her case and touches her scarf. She is a civilian district nurse. Officer and Veil compare her coat and hat with an army nurse’s uniform.']
+  ]
+};
+const maryHalifaxWard={
+  id:'mary-halifax-ward', label:'Mary · Halifax ward', game:'The Milling Table',
+  slug:'milling-table', key:'mary', folder:'news-from-the-telegraph-office',
+  note:'Look over Mary’s shoulder. Where do the stripes on her sleeve meet? The boy asked his question in Gaelic. Mary is still a civilian nurse. Officer and Veil compare her dress and cap with what army nurses wore. At the chart on an adult’s bed, the “Wounded soldier” note describes a label that travelled with a soldier. We don’t know whether any patient saw military service.',
+  motion:{533:'The lamp brightens and dims. Light from the coals in the stove flickers across the floorboards.'},
+  moments:[
+    [533,'A night in the Halifax ward','Halifax · December 1917',
+     'A long hospital ward with rows of beds, a nurse in a blue dress and white veil walking between them',
+     'A sleeping boy grips a fold of Mary’s sleeve. Three adults rest, read or drink near a stove. Mary is a civilian nurse. Officer and Veil compare her work clothes and cap with an army nurse’s uniform. The chart on an adult’s bed invites comparison with a label that travelled with a wounded soldier.']
+  ]
+};
 const ward={
   id:'ward', label:'Mary', game:'The Milling Table',
   slug:'milling-table', key:'mary', folder:'road-train',
@@ -1070,7 +1092,7 @@ const kitchen={
      'At a window in Truro, the mill worker presses her palm to the glass. A telegraph boy on a bicycle looks down towards her gate. Two children walk along the street, one carrying books.']
   ]
 };
-const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryHelped,maryArmistice,maryCamiers,maryPortHoodReturn,maryCoastalRoad,maryClinics,maryBostonStates,maryAutumnRain,maryWinterQuilt,maryPortHoodPie,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
+const art=[council,market,farm,classroom,modern,shore,harvest,river,fishing,{"id":"winter","label":"Kirsty","game":"The Milling Table","slug":"milling-table","key":"kirsty","place":"Piktuk · winter 1773","quest":24,"passage":23,"speaker":"Kirsty"},croft,schoolhouse,districtNurse,antigonish,marySchool,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryWitley,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,marySongbook,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryHelped,maryArmistice,maryCamiers,maryPortHoodReturn,maryCoastalRoad,maryClinics,maryBostonStates,maryAutumnRain,maryWinterQuilt,maryPortHoodPie,maryTelegraphNews,maryHalifaxWard,ward,meetinghouse,office,hall,hall1914,office1915,ward1917,kitchen];
 const wards={
   id:'emile-wards', label:'Émile, Frank and Fabien', game:'The Day the Soldiers Came',
   slug:'day-the-soldiers-came', key:'emile',
@@ -1650,7 +1672,7 @@ function render(){
       const section=plate(title,where,[picture('earlier-'+id),picture(id)],[before,after],row.storySizes||[1942,809]);
       if(row.motion?.[id]){
         const recording=picture(id+'-motion',row.motionVersion);
-        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryArmistice,maryCamiers,maryPortHoodReturn,maryAutumnRain,maryWinterQuilt].includes(row);
+        const nameButton=row.spoiler||row.motionVersion||[familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,districtNurse,antigonish,maryStation,maryLetter,maryMarket,maryShip,maryLondon,maryBramshott,maryBesideJohn,maryJohnsQuestion,maryTenMinutes,maryNewsFromFrance,maryEveryName,maryGaelicLetter,maryVote,maryHalifaxNews,maryBoots,marySearchlights,maryFrank,maryThanks,maryHomeward,maryArmistice,maryCamiers,maryPortHoodReturn,maryAutumnRain,maryWinterQuilt,maryTelegraphNews,maryHalifaxWard].includes(row);
         addMotion(section.querySelector('figure:last-child'),recording,row.motion[id],nameButton?title:null);
       }
       return section;
