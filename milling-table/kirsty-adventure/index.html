@@ -291,7 +291,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.22', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · Reaching the wool';
+const VERSION='1.8.23', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · Looking from the bow';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -427,7 +427,7 @@ GLOSS.push({k:'treaties',w:'treaties',say:'TREE-teez',mean:'Between 1725 and 177
 const ov=$('#ov'),box=$('#box'),cardEl=$('#card');
 // On narrow screens the controls may wrap. Measure the actual space above the note.
 const readingSpace=new ResizeObserver(()=>{
- if((room===ROOMS.lochside||room===ROOMS.smhouse||room===ROOMS.home73||room===ROOMS.clachan||room===ROOMS.hdeck||belowDeck.active)&&ov.classList.contains('show')){
+ if((room===ROOMS.lochside||room===ROOMS.smhouse||room===ROOMS.home73||room===ROOMS.clachan||room===ROOMS.hdeck||room===ROOMS.hbow||belowDeck.active)&&ov.classList.contains('show')){
   const rail=$('#status').getBoundingClientRect();
   ov.style.setProperty('--reading-top',(Math.max(rail.height,rail.bottom)+8)+'px');
  }
@@ -445,13 +445,13 @@ const say=(text,title)=>pushMsg({text,title});
 const talk=(who,text)=>pushMsg({text,who});
 function note(text,title){if(S&&!S.notes.includes(text))S.notes.push(text);return pushMsg({text,title:title||'History note',cls:'note'});}
 function nextMsg(){msgCur=msgQ.shift()||null;if(!msgCur){if(!dlgOpen)ov.classList.remove('show');return;}const m=msgCur;box.className='box'+(m.cls?' '+m.cls:quiet()?' quiet':'');box.innerHTML=(m.who?spkHtml(m.who):m.title?'<h2>'+esc(m.title)+'</h2>':'')+'<p>'+esc(m.text)+'</p>'+glossHtml(m.text)+'<span class="more" aria-hidden="true">&#9660;</span>';paintPortraits();box.scrollTop=0;ov.classList.add('show');shownAt=performance.now();}
-function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;const m=msgCur;msgCur=null;m.res();nextMsg();}
+function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;if(bowScroll())box.scrollTop=0;const m=msgCur;msgCur=null;m.res();nextMsg();}
 function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;box.scrollTop=0;ov.classList.add('show');paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
 function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
 // At Loch Broom and aboard the Hector, a press can uncover an answer or toolbar control
 // before the finger lifts. Ignore only the click from that same release.
-const lochInput=()=>at(1)||at(4)||at(7)||at(8)||at(9)||room===ROOMS.hhold||room===ROOMS.smhouse||room===ROOMS.home73;
+const lochInput=()=>at(1)||at(4)||at(7)||at(8)||at(9)||room===ROOMS.hbow||room===ROOMS.hhold||room===ROOMS.smhouse||room===ROOMS.home73;
 const lochPresses=new Set();
 let lochRelease=null;
 function clearLochPress(e){
@@ -468,7 +468,14 @@ $('#game').addEventListener('click',e=>{
  lochRelease=null;
  if(e.detail&&lochInput()){e.preventDefault();e.stopPropagation();}
 },true);
+// A swipe through a long passage is for reading. Let the browser scroll,
+// and advance on a click only when the gesture was a tap.
+const bowScroll=()=>room===ROOMS.hbow&&msgCur&&box.scrollHeight>box.clientHeight;
+box.addEventListener('click',e=>{
+ if(bowScroll()){e.stopPropagation();dismiss();}
+});
 ov.addEventListener('pointerdown',e=>{
+ if(bowScroll()&&box.contains(e.target))return;
  if(dlgOpen){if(dlgClosable&&e.target===ov)closeDialog();return;}
  e.preventDefault();
  const before=msgCur;
@@ -508,7 +515,7 @@ function listDlg(title,rows,empty){dialog('<h2>'+esc(title)+'</h2>'+(rows.length
 function restoreChapter(id,js){
  // Older TEACHER visits could bookmark the previous visit's progress.
  // A chapter always starts at the opening. A saved game can start partway through.
- if(['p7','p8','p12','p15','p16'].includes(id)){
+ if(['p7','p8','p12','p15','p16','p17'].includes(id)){
   const d=JSON.parse(js);
   delete d.S.f['st_'+id];
   js=JSON.stringify(d);
@@ -867,10 +874,14 @@ document.addEventListener('keydown',e=>{
  if(mode==='title')return;
  if(cardFin){if(e.key==='Enter'||e.key===' '){e.preventDefault();cardFin();}return;}
  if(!e.repeat&&['Enter',' ','Escape'].includes(e.key)&&(clachan.skip()||deckDance.skip()||belowDeck.skip())){e.preventDefault();return;}
+ if(msgCur&&bowScroll()){
+  const dy={ArrowUp:-40,ArrowDown:40,PageUp:40-box.clientHeight,PageDown:box.clientHeight-40,Home:-box.scrollHeight,End:box.scrollHeight}[e.key];
+  if(typeof dy==='number'){e.preventDefault();box.scrollTop+=dy;return;}
+ }
  if(msgCur){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();dismiss();}return;}
  if(dlgOpen){
   // A held key can follow focus from a note or command to the first answer.
-  if(e.repeat&&(e.key==='Enter'||e.key===' ')&&/^o[0-9]+$/.test(e.target.dataset?.a)&&lochInput())e.preventDefault();
+  if(e.repeat&&(e.key==='Enter'||e.key===' ')&&lochInput()&&(ended(56)||/^o[0-9]+$/.test(e.target.dataset?.a)))e.preventDefault();
   if(e.key==='Escape'&&dlgClosable)closeDialog();
   return;
  }
@@ -1575,7 +1586,7 @@ const TOLD={};
 {const t0=tell;tell=async function(n,a,b){n=String(n);const ps=ORIG[n].p,to=b===undefined?ps.length-1:b,T=TOLD[n]||(TOLD[n]=new Set());for(let i=a||0;i<=to;i++)T.add(i);return t0(n,a,b);};
  const f0=facts;facts=async function(n){n=String(n);(TOLD[n]||(TOLD[n]=new Set())).add('f');
   if(n==='4')S.f.k4note=1;
-  if(n==='8'||n==='16')S.f['k'+n+'note']=1;
+  if(n==='8'||n==='16'||n==='17')S.f['k'+n+'note']=1;
   return f0(n);};}
 const untold=n=>{n=String(n);const o=ORIG[n],T=TOLD[n]||new Set(),out=[];o.p.forEach((p,i)=>{if(!T.has(i))out.push(i);});if((o.fact||o.hnote)&&!T.has('f'))out.push('f');return out;};
 window.__told={untold,pages:()=>Object.keys(TOLD),left:[],missing:()=>Object.keys(ORIG).filter(n=>ORIG[n].end?!ENDBG[n]:!SCENES[pid(n)]),
@@ -1688,7 +1699,8 @@ spotAt=function(x,y){
  if(typeof qStep==='function'&&S){const st=qStep(PG());const tid=st&&(st.talk||st.look||st.on||st.touch);const t=tid&&L.find(h=>h.id===tid);const ts=t&&shapeOf(t);
   // The bunks, blankets, barrels and ladder sit behind people and smaller objects.
   // Keep the usual priority for a person named in the hint.
-  if(ts&&(room!==ROOMS.hhold||t.who)&&hitShape(ts,x,y))return t;
+  // At the bow let the smaller houses and shore win over the trees.
+  if(ts&&room!==ROOMS.hbow&&(room!==ROOMS.hhold||t.who)&&hitShape(ts,x,y))return t;
  }
 for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)&&(!L[i].accepts||L[i].accepts(x,y))){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
 // 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
@@ -3205,7 +3217,7 @@ function resumeHectorPage(n){
  const f=S.f,started='st_p'+n,done=f['qa_'+n]===0;
  // Only pages with choices can be saved after the final task.
  if(done&&!ORIG[n].c)delete f[started];
- const note=n===8||n===16?'k'+n+'note':null;
+ const note=n===8||n===16||n===17?'k'+n+'note':null;
  if(!f[started]){
   delete TOLD[n];
   if(note)f[note]=0;
@@ -3217,7 +3229,7 @@ function resumeHectorPage(n){
  for(let i=0;i<ORIG[n].p.length&&i<=f['qt_'+n];i++)read.add(i);
  if(note){
   // Older saves have only the list of notes. It can include an earlier teacher visit.
-  if(f[note]===undefined)f[note]=done&&S.notes.includes(ORIG[n].fact)?1:0;
+  if(f[note]===undefined)f[note]=done&&S.notes.includes(ORIG[n].fact||ORIG[n].hnote)?1:0;
   if(done&&f[note])read.add('f');
  }
 }
@@ -5288,8 +5300,16 @@ const pkShelter=(x,y,w,h,r,snow)=>{poly('#3a4a30',[[x,y],[x+w/2,y-h],[x+w,y]]);f
 // right down to the water, all the way round. You see no fields, and only a few houses, belonging to people who came from somewhere
 // else a few years ago." "Some Mi’kmaw people are on the shore when the ship comes in. The piper starts to play. By the time you
 // look again, you can no longer see the people on shore."  56: "the piper plays the ship into the harbour, standing in the bow. You stand beside him"
-const hbShore=()=>at(17)&&untold(17).includes(2);   // the Mi'kmaw people are on the shore until the piper plays
+// The people remain in view while the shore passage is open. After it
+// closes she can no longer see them. Check the current visit on every draw.
+const hbShore=()=>at(17)&&(!S.f.st_p17||S.f.qa_17!==0);
 ROOMS.hbow={
+ enter(){
+  // Keep holds on the bottom plank on the canvas, as on the other deck.
+  if(!cv.onclick)cv.onclick=dayDeck.keepPress;
+  $('#game').classList.add('lochside','hearth','visits');
+  if(at(17))resumeHectorPage(17);
+ },
  tone:'warm',scale:[128,.88,188,1.04],desc:()=>ended(56)?"The deck of the Hector, the last day.":"Piktuk (Pictou Harbour), from the deck of the Hector.",
  walk:[[[16,188],[16,146],[300,146],[300,188]]],
  bg(){const r=rng(17);
@@ -5298,7 +5318,7 @@ ROOMS.hbow={
   poly('#3e5a44',[[0,50],[60,44],[140,50],[220,42],[320,48],[320,76],[0,76]]);pkForest(76,r,70);
   // a few houses on the far shore (people who came a few years ago), with a little cleared ground
   R('#6e7a4a',196,70,40,8);for(const x of[200,222]){R('#8a6e4a',x,64,12,9);poly('#4a3a2a',[[x-2,65],[x+6,59],[x+14,65]]);}
-  // the near shore below the trees: a strip of beach, and (drawn as props) the people on it
+  // the near shore below the trees: a strip of beach, and the people on it
   R('#a89a7a',0,76,W,4);
   vgrad(['#5e7e96','#7c9aae'],0,80,W,36);for(let k=0;k<18;k++)R('#9ab2c2',Math.floor(r()*300),82+Math.floor(r()*32),12,1);
   // the bow of the Hector: the rail coming to a point, the bowsprit, a line of rigging
@@ -5307,20 +5327,27 @@ ROOMS.hbow={
   plankFloor(128,'#8a7050','#7a6244',150,40);
   R('#3a2e24',250,148,30,14);R('#1a1410',253,151,24,8);   // the hatch
  },
- props:[{y:78,draw(){if(!S||!hbShore())return;   // three small far figures on the shore, from the story's table for 1773 (plain clothes)
-   for(const[x,c,h]of[[92,'#7a2e2a',9],[100,'#2e4a6e',10],[108,'#5e4a3a',8]]){R(c,x,76-h,3,h-2);R('#9a6644',x,74-h,3,2);R('#17110d',x,73-h,3,1);}}}],
+ // Endings suspend the walking player. In 56 Kirsty stands beside the piper.
+ actors:()=>ended(56)?[{y:154,d:()=>drawFig(HERO,174,154,'right',0,null,0,0)}]:[],
+ dyn(){if(!S||!hbShore())return;   // three small far figures on the shore, from the story's table for 1773 (plain clothes)
+   for(const[x,c,h]of[[92,'#7a2e2a',9],[100,'#2e4a6e',10],[108,'#5e4a3a',8]]){R(c,x,76-h,3,h-2);R('#9a6644',x,74-h,3,2);R('#17110d',x,73-h,3,1);}},
  spots:[
   {id:'trees',name:'the trees',words:['trees','forest','woods','tree'],shape:[0,40,320,38],look(){return at(17)&&untold(17).includes(1)?script(()=>upTo(17,1)):say("The trees come right down to the water, all the way round.");}},
-  {id:'houses',name:'a few houses',words:['houses','house','fields','field'],shape:[194,56,46,22],look:"Only a few houses, belonging to people who came from somewhere else a few years ago."},
-  {id:'shore',name:'the shore',words:['shore','beach','people','mikmaq','mi’kmaq','mikmaw'],shape:[0,66,320,14],
-   look(){return at(17)&&untold(17).includes(2)?script(()=>upTo(17,2)):say(at(17)?"The shore at Piktuk.":"The shore.");},
+  {id:'houses',name:'a few houses',words:['houses','house','fields','field'],shape:[194,56,46,20],look:"Only a few houses, belonging to people who came from somewhere else a few years ago."},
+  {id:'shore',name:'the shore',words:['shore','beach','people','mikmaq','mi’kmaq','mikmaw'],shape:[0,63,320,17],
+   // Include the tops of the three distant figures while they are in sight.
+   accepts:(x,y)=>y>=66||hbShore()&&x>=90&&x<113,
+   look(){
+    if(at(17)&&qStep(17)?.look==='trees')return qWait(17);
+    return say(at(17)?"The shore at Piktuk.":"The shore.");
+   },
    use(){if(at(17))return script(()=>offer(17,1));return say("Not now.");}},
   {id:'harbour',name:'the harbour',words:['harbour','harbor','water','piktuk'],shape:[0,80,320,32],look:hov('hector19')},
   {id:'hatch',name:'the hatch',words:['hatch','hold','below'],shape:[248,146,34,18],look:"The hatch."},
   per('piper',196,152,'left',null,bxPerson('piper17',{name:'The piper',words:['piper','pipes','music'],when:()=>at(17)||ended(56),look:()=>ended(56)?"The piper, standing in the bow.":"The piper.",
    talk(){return say(ended(56)?"He plays.":"He has his pipes ready.");}})),
   per('kfather',90,160,'right',null,bxPerson('father17',{name:'Father',words:['father','dad','shelter','build'],when:()=>at(17),look:"Father.",
-   talk(){if(!at(17))return say("He nods to you.");return script(()=>offer(17,0));}})),
+   talk(){if(!at(17))return say("He nods to you.");return holdReply(17,0);}})),
   per('kmother',120,170,'right',null,bxPerson('mother17',{name:'Mother',words:['mother','mum'],when:()=>at(17),look:"Mother, on deck to look.",talk(){return say("Mother looks at the trees for a long time.");}})),
   per('donald',140,176,'right',null,bxPerson('donald17',{name:'Donald',words:['donald','brother'],when:()=>at(17),look:"Donald.",talk(){return say(fun()?"“Can you see any houses, Kirsty?” Donald asks. You look along the shore together.":"Donald holds the rail.");}})),
   per('annie',240,170,'left',null,bxPerson('annie17',{name:'Annie',words:['annie','friend'],when:()=>at(17),look:"Annie.",talk(){return say("Annie is looking at the trees too.");}}))
@@ -5817,7 +5844,7 @@ page(16,{chap:'2. Hugh McLeod’s sack',room:'hhold',at:[150,172,'down'],setup:s
  hint:()=>["Your share: give part of it to Donald, or eat it (the sack). Or go up the ladder to the deck."],
  async start(){await tell(16);await facts(16);}});
 // 17. Piktuk Harbour
-page(17,{chap:'3. Piktuk',room:'hbow',at:[150,170,'right'],
+page(17,{chap:'3. Piktuk',room:'hbow',at:[150,170,'right'],setup:startHectorVisit,
  hint:()=>["Two things you could do: help Father build a shelter, or walk along the shore."],
  async start(){await tell(17);}});
 // 18. Building the shelters (it leads on to October)

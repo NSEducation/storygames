@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Looking from the bow · 29 December 2026
+
+[Review #345](https://github.com/NSEducation/storygames/pull/345) · [Kirsty’s Adventure 1.8.23](../milling-table/kirsty-adventure/?scene=p17) · [Earlier and updated play](review-pictures/hold-decisions/bow.webp) · [Checks and sources](graphics-review.md#looking-from-the-bow--29-december-2026)
+
+Look at the houses before looking at the trees. Save and come back to see the shore. Try closing each note without making a choice. Compare the view from the rail with the piper’s ending. Both still need their paintings.
+
 ## A shell, snowshoe tracks and the spring planting · 29 December 2026
 
 [Review #344](https://github.com/NSEducation/storygames/pull/344) · [A shell in Kirsty’s hand](character-art.html#kirsty-shells) · [Following the tracks](character-art.html#kirsty-tracks) · [Mother asks Kirsty](character-art.html#kirsty-spring) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#a-shell-snowshoe-tracks-and-the-spring-planting--29-december-2026)
