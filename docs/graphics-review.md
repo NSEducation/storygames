@@ -6,6 +6,46 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Two paths through Truro · 29 December 2026
+
+[Review #337](https://github.com/NSEducation/storygames/pull/337) · [The walk home](character-art.html#kirsty-potatoes) · [At the kitchen table](character-art.html#kirsty-words) · [Kirsty’s story](../milling-table/#character=kirsty)
+
+**For readers in Truro, Piktuk and Gaelic and Mi’kmaw communities.** Look at who did the work in each picture and who taught whom on the way to Truro. Ask about the kind of service the family arranged, how English and Gaelic are heard in this house, the township, the shape and bindings of the snowshoes, the loads and how people carried them. Keep the farm and the walk home in the context of unceded Mi’kma’ki.
+
+**Two different paths.** Compare the gap in the fence with the space across the table. In one picture we are behind the two travellers. Kirsty’s glance takes us back into the yard. In the other we are close enough to follow the woman’s gesture with Kirsty.
+
+* [34 · The walk home](review-pictures/hector/34.webp) · [Gameplay](review-pictures/hector/34-motion.webp) · [Video](review-pictures/hector/34-motion.mp4). Look for the water pail, the woodpile and what has changed in the two sacks. Watch the chimney and the falling snow.
+* [40 · At the kitchen table](review-pictures/hector/40.webp) · [Gameplay](review-pictures/hector/40-motion.webp) · [Video](review-pictures/hector/40-motion.mp4). Trace the line from the woman’s finger to the spill. Look back at Kirsty’s eyes. Watch the steam, fire and reflected light on the table.
+
+The two gallery recordings use 1,135,518 fewer bytes. The full-size stills, videos, book and all the choices remain unchanged.
+
+**Where the roads lead.** On the snowshoe path compare the work of the friend who made the shoes with Kirsty teaching her to spin in 25. Father follows her in 33. On the other road in 35 he carries her. Compare the wider view at the farm gate in 34 with the close view of their faces in 35 on the other path. Compare [Kekina’muek on the work of making snowshoes](https://www.mikmaweydebert.ca/home/wp-content/uploads/2015/06/Pg_9_DOC_Kekinamuek_LearningAbouttheMikmaq.pdf#page=63), [Pictou Landing First Nation](https://plfn.ca/about/) and [Millbrook First Nation](https://www.millbrookfn.ca/history).
+
+From the storehouse at 20 go to work in Truro. Try asking to go home in 40, then go back and stay. The spill and the kitchen are imagined. Compare [Bittermann’s discussion of children in service, note 10](https://www.lltjournal.ca/index.php/llt/article/download/4873/5746/8412#page=3) with the two days of work for potatoes in 34. The pointing hand belongs to this exchange across languages. Check the memory in 53 on the path that missed 25. Ask Gaelic readers about the choices of language in the family.
+
+At 1056 × 440, both recordings kept all 160 frames and their timings, the opening, fixed pixels and every position of change, including the return to the beginning. Where the scene moves a visible colour may change by one level in 255. Colours hidden by complete transparency can differ. We compared the reduced views separately because resizing blends neighbouring colours.
+
+**Changes at reading size.** With Lanczos resizing we measured differences of at most two levels at phone size and three at Chromebook size. After resizing, tiny differences can occur at different positions. All 21 sample areas on the people and objects stayed still. The five places we checked in the snow, smoke, steam, fire and reflection all moved by the half-second frame. In the 390 × 844 gallery, on-screen changes in the smaller recordings appeared by 0.41 and 0.73 seconds after the first sample. At 1366 × 768 the times were 1.21 and 0.52 seconds. Check the snow at the edge of the yard and the firelight at the far right of the table. The spill stays still. The snow already extended a few recording pixels beyond the mathematical outline of its area. Changing the file size kept those positions.
+
+[Patterson, pp. 86–87](https://www.electriccanadian.com/history/novascotia/pictou/pictou.pdf#page=103) describes service, hiring out and journeys for food. He wrote about a hundred years later. Compare his description of a return taking three days with the outward journey before dark in 33. Ask which conditions might apply on each trip. His account cannot tell us what this child carried, how much work she did or whether she could decide to stay or leave.
+
+
+**Look closer.** At 250% on a phone “Two sacks” puts Kirsty’s sack in the middle and clips part of Father’s load. Fit brings both back. At 150% a centred view can lose the pail, the pot or the edge of a face. Try the names of the objects and return to Fit to compare the pictures. Review where to centre a pair of objects on small screens.
+
+The phone and Chromebook routes included a fresh start, the storehouse and both options at the kitchen, two approaches to 24, all three replies and both questions, the secret and the return, both snowy roads and the hidden winter ending with the extra word from Angus or Mary. On the direct route from 20 to 40 and then 53 the ending remembers a lesson the player has not visited. Please check this with the author. Both gallery versions kept the switch, reduced motion, enlarged files, labels and still fallback. The wrapper changed while the first run was finishing. We checked all eight completed results, the corrected wrapper and the separate comparisons.
+
+**Whose work counts in the riddle?** The arithmetic in 34 counts only Father’s days. Compare Kirsty’s work carrying water and scrubbing with Father’s work splitting wood. On the other road Father carries her. Compare Mother’s part in the decisions in 21 and 32. In the kitchen, check how the two hands and the spill tell us who has the power to give instructions. Look across these pictures for a pattern in who cleans, works, teaches and cares.
+
+**Whose name does Kate hear?** In 55, compare “every name” with “the girl on the snow”. Going home through 40, 32 and 50 can bring us here without the meeting in 25. Talk about the skills and decisions of both friends in 25 and 54. Ask Mi’kmaw readers where the girl and her family get to speak for themselves. Keep the farm and the journey in the context of [unceded Mi’kma’ki](https://mikmaqrights.com/?p=581). Ask makers about frames, mesh, bindings and tracks. Check the winter head covering against [Tuckett on head coverings](https://era.ed.ac.uk/bitstream/handle/1842/9568/Tuckett2011.pdf#page=81) and the bow against [snuid](https://www.dsl.ac.uk/entry/snd/snuid). Check the ending with Gaelic readers alongside [Highland Village](https://highlandvillage.novascotia.ca/stories/gaelic-nova-scotia).
+
+On both screens the book checks included all 32 picture regions, 28 notes, 43 points in the pictures, the word card about being bound out, all the named details, the optional arithmetic and the return through 50 to 55. The extra checks did not change the book or its answers.
+
+**Review of the two recordings.** GPT-6.3 Astra High prepared and tested the recordings. A separate GPT-6.3 Astra Ultra reviewer decoded both loops, compared every transition and checked captures, different routes, sources, corrected notes, gender and racial stereotyping. No movement crossed the people or what they carry. On the two routes consider which child leads, who is learning and how one family’s decisions affect another child. A separate software-rendered check of Lantern Reach included rowing and using the spyglass. Human and community review, listening and physical school device checks are open.
+
+**Progress.** The [blankets in the hold](https://github.com/NSEducation/storygames/pull/336) reached [Pages](https://github.com/NSEducation/storygames/actions/runs/52431499811). All 18 public game, gallery and media files matched their reviewed copies. The earlier bunks, evening and spinning lesson passed at both sizes with motion on and reduced. After looking at Kirsty, the test waits for the temporary “yourself” label to close before comparing the whole picture. Every stopped comparison in the lesson then matched. The review records the live checks.
+
+Sixteen smaller recordings have freed 13,315,950 bytes in all. The 26 gallery drawings are replaced. Five of 58 rooms have had the full painting pass. The hold is one of the 53 remaining rooms, with four of its eight visits painted. All 33 quests in The Milling Table still need the full pass. Next follow both choices from the blankets to Annie and then the gale and Hugh’s sack.
+
 ## The blankets in the hold · 29 December 2026
 
 [Review #336](https://github.com/NSEducation/storygames/pull/336) · [Kirsty’s Adventure 1.8.18](../milling-table/kirsty-adventure/?scene=p12) · [Character illustrations](character-art.html#kirsty-blankets)
