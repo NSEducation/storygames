@@ -5,6 +5,7 @@ fonts and sounds. No state injection, game commands are entered in the game.
 """
 import argparse
 import json
+import re
 from base64 import b64decode
 from hashlib import sha256
 from pathlib import Path
@@ -14,6 +15,25 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 from kirsty_hold import HEIGHT, HOST, ROOM
+
+
+def bow_page(page, fallback=False):
+    html = page.read_bytes()
+    if fallback:
+        # Damage one local image in memory. Keep the route, labels and engine untouched.
+        html, count = re.subn(rb"(this\.plate\.src=')data:image/webp;base64,[^']+",
+                              rb"\1data:image/webp;base64,AAAA", html)
+        assert count == 1, count
+    return html
+
+
+def shore_marks(page):
+    # Read a point on each coat, clear of the water and the gunwale.
+    return page.evaluate("""() => {
+        const g=cv.getContext('2d'), scale=cv.width/320
+        return (scale===1?[93,101,109]:[85,100,113]).map(x=>
+            Array.from(g.getImageData(x*scale,70*scale,1,1).data).slice(0,3))
+    }""")
 
 
 def capture(p, path, key):
@@ -55,7 +75,9 @@ def capture(p, path, key):
 
 
 def play(browser, args, route, width, reduced):
-    html = args.page.read_bytes()
+    html = bow_page(args.page, args.fallback)
+    painted = b'const piktuk={' in html
+    painted = painted and not args.fallback
     phone = width == 390
     prefix = f"{width}-{'reduced' if reduced else 'on'}-{route}"
     errors = []
@@ -90,7 +112,7 @@ def play(browser, args, route, width, reduced):
 
     def shot(key):
         if key and args.evidence:
-            if key in ('56','56-story','look-again','idle') and not ev('__gp.fs()'):
+            if key in ('56','56-story','look-again','idle','shore') and not ev('__gp.fs()') and (route=='direct' or key.startswith('56')):
                 # The dialog can obscure both figures. Capture the displayed screen and
                 # the exact browser canvas underneath it, without touching the page.
                 png = ev("document.querySelector('#cv').toDataURL().split(',')[1]")
@@ -155,11 +177,14 @@ def play(browser, args, route, width, reduced):
             picture = cv.bounding_box()
             top = (panel['y'] - picture['y']) * 190 / picture['height']
             print(prefix,key,'panel begins at',round(top,1),'of 190')
+        if key == 'shore':
+            assert marks() == coats
         shot(key)
         if args.largest and key in ('history','shore','trees','question','document'):
             scroll_text(key,text)
         if phone:
-            if args.baseline and key in ('history','56-note'):
+            # Outside this chapter a touch on the note can land on the winter choice.
+            if key=='20-note' or args.baseline and key in ('history','56-note'):
                 p.touchscreen.tap(5,110)
             else:
                 hit('#box p')
@@ -185,6 +210,12 @@ def play(browser, args, route, width, reduced):
 
     def act(text, x, y, *words, label=None, key=''):
         idle()
+        if painted and label:
+            x,y = {
+                'yourself':(131,116),'Mother':(69,107),'Donald':(98,94),
+                'Father':(48,88),'Annie':(151,101),'The piper':(220,89),
+                'the hatch':(259,150),'the harbour':(138,88)
+            }.get(label,(x,y))
         if phone or ' ' not in text:
             hit('#bar [data-v='+text.split()[0]+']')
             (p.touchscreen.tap if phone else p.mouse.click)(*point(x,y))
@@ -361,16 +392,16 @@ def play(browser, args, route, width, reduced):
                 assert share == 0
             else:
                 assert share, (name,share)
-        assert ev('__gp.xy()') == [150,170,'hbow']
-        if not args.baseline:
+        if painted:
+            assert ev('__aud.bow().active && cv.width===1344 && cv.height===798')
+            assert shares[6] == 100 and shares[8] >= 25, shares
+        else:
+            assert ev('__gp.xy()') == [150,170,'hbow']
+        if not painted and not args.baseline:
             assert shares[6] == 100 and shares[8] >= 70, shares
 
     def marks():
-        # Sample each of the three tiny coats separately, within the canvas.
-        return ev("""() => {
-            const g=cv.getContext('2d')
-            return [93,101,109].map(x=>Array.from(g.getImageData(x,70,1,1).data))
-        }""")
+        return shore_marks(p)
 
     def movement():
         # Compare surroundings, water and figures separately, in the canvas
@@ -383,14 +414,14 @@ def play(browser, args, route, width, reduced):
             assert on == (reduced if i == 1 else not reduced)
             result = ev("""async () => {
                 const g=cv.getContext('2d'), start=__gp.amb()
-                const read=()=>g.getImageData(0,0,320,190).data
+                const read=()=>g.getImageData(0,0,cv.width,cv.height).data
                 const frame=read(), tally=[0,0,0,0]
                 for(let i=0;i<7;i++){
                     await new Promise(r=>setTimeout(r,255))
                     const data=read(), counts=[0,0,0,0]
                     for(let j=0;j<data.length;j+=4){
                         if(data[j]===frame[j] && data[j+1]===frame[j+1] && data[j+2]===frame[j+2])continue
-                        let y=j/1280
+                        let y=j/(cv.width*4)*190/cv.height
                         counts[y<40?0:y<80?1:y<110?2:3]++
                     }
                     counts.forEach((n,i)=>tally[i]=Math.max(tally[i],n))
@@ -401,6 +432,10 @@ def play(browser, args, route, width, reduced):
             assert bool(result[0]) == on
             if not on:
                 assert not any(result[1])
+            elif painted:
+                # Smoke and the water move throughout. The passengers sometimes
+                # hold a pose for longer than the 1.8 s sample.
+                assert result[1][1] and result[1][2], result
         hit('#bar [data-v=walk]')
         hit('#spdb')
         if phone:
@@ -430,6 +465,28 @@ def play(browser, args, route, width, reduced):
         assert pos == ev('__gp.xy()')
         print(prefix,'stopped',pos)
         shot('walked')
+        menu('save')
+        if phone:
+            cdp = ctx.new_cdp_session(p)
+            x,y = point(32,183)
+            cdp.send('Input.dispatchTouchEvent',dict(type='touchStart',touchPoints=[dict(x=x,y=y)]))
+            try:
+                wait('__gp.holding() && __gp.hero().x<40',timeout=16000)
+            finally:
+                cdp.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+                cdp.detach()
+        else:
+            p.keyboard.down('ArrowLeft')
+            try:
+                wait('__gp.hero().x<40')
+            finally:
+                p.keyboard.up('ArrowLeft')
+        idle()
+        assert ev('__gp.hero().x<42')
+        shot('return')
+        menu('restore')
+        assert ev('__gp.xy()') == pos
+        shot('restored')
 
     def document():
         menu('docs')
@@ -455,7 +512,13 @@ def play(browser, args, route, width, reduced):
             ('use hatch',263,154,'the hatch','Try the eye'),
             ('look water',48,96,'the harbour','September 15, 1773')]:
             act(text,x,y,phrase,label=label)
-        if not args.baseline:
+        if painted:
+            for x,y in [(240,66),(265,68)]:
+                act('look',x,y,'Only a few houses',label='a few houses')
+            for x,y in [(85,63.5),(101,65),(113,65),(85,70),(100,70),(113,70),(124,76),(245,73)]:
+                print(prefix,'early tap',x,y)
+                act('look',x,y,'Look at the trees',label='the shore')
+        elif not args.baseline:
             act('look house',206,65,'Only a few houses',label='a few houses')
             act('look people',93,71,'Look at the trees',label='the shore')
             # The middle of each person's head and the beach below the houses.
@@ -465,9 +528,21 @@ def play(browser, args, route, width, reduced):
         act('talk Father',90,142,'Look at the trees',label='Father')
         act('use shore',115,79,'Look at the trees',label='the shore')
 
+    coats = None
+
     def test():
+        nonlocal coats
         visit(route)
+        wait('__gp.carding() || !!__gp.msg()')
+        if ev('__gp.carding()'):
+            p.wait_for_timeout(640)
+            assert 'Piktuk (Pictou Harbour)' in p.locator('#card').text_content()
+            shot('card')
         line('fifteenth','17')
+        if painted:
+            wait('__aud.bow().active && cv.width===1344',timeout=10000)
+        else:
+            assert ev('cv.width===320')
         start = state()
         print(prefix,'start',start)
         assert start[:2] == ['p17',0] and start[-1] == [1,2,'f']
@@ -489,7 +564,7 @@ def play(browser, args, route, width, reduced):
                 line(phrase)
         else:
             act('talk Donald',138,163,'Can you see any houses',label='Donald',key='donald')
-        act('look trees',147,52,'You do not know yet',label='the trees',key='trees')
+        act('look trees',66 if painted else 147,52,'You do not know yet',label='the trees',key='trees')
         partial = state()
         assert partial[:3] == ['p17',1,start[2]+1] and partial[-1] == [2,'f']
         check_targets(1)
@@ -499,25 +574,27 @@ def play(browser, args, route, width, reduced):
                 hit('#hintb')
                 line(phrase)
             if not args.baseline:
-                act('look',229,69,'Only a few houses',label='a few houses')
+                act('look',265 if painted else 229,69,'Only a few houses',label='a few houses')
             act('talk Father',90,142,'Look at the shore',label='Father')
             act('use shore',93,72,'Look at the shore',label='the shore')
         act('look shore',93,72,'This is Piktuk',label='the shore',key='shore')
         done = state()
+        p.wait_for_timeout(200)
         check_targets(2)
         print(prefix,'shore',coats,marks())
         assert done[:3] == ['p17',2,start[2]+2] and done[-1] == ['f']
         assert done[4:6] == start[4:6] and 'piktuk' in done[7]
-        assert (marks() == coats) == args.baseline
+        assert all((a == b) == args.baseline for a,b in zip(marks(),coats))
         shot('look-again')
         if route == 'direct':
-            for x,y in [(100,70),(109,70),(24,76),(310,74)]:
+            points = [(99,76),(110,76),(26,79),(245,73)] if painted else [(100,70),(109,70),(24,76),(310,74)]
+            for x,y in points:
                 act('look',x,y,'The shore at Piktuk.',label='the shore')
-            if not args.baseline:
+            if not args.baseline and not painted:
                 act('look',215,77,'The shore at Piktuk.',label='the shore')
                 for x,y in [(101,64),(93,65),(109,65)]:
                     act('look',x,y,'all the way round.',label='the trees')
-            for x,y in [(206,64),(228,68)]:
+            for x,y in ([(240,66),(265,68)] if painted else [(206,64),(228,68)]):
                 act('look',x,y,'Only a few houses',label='a few houses')
             act('look forest',156,48,'all the way round.',label='the trees')
             act('talk piper',196,134,'his pipes ready',label='The piper')
@@ -529,7 +606,7 @@ def play(browser, args, route, width, reduced):
 
         def request(on_shore):
             if on_shore:
-                act('use shore',100,71,label='the shore')
+                act('use shore',100,76 if painted else 71,label='the shore')
             else:
                 act('talk Father',90,142,label='Father')
         request(use)
@@ -560,13 +637,28 @@ def play(browser, args, route, width, reduced):
         if use:
             line('The beach is covered','19')
             assert state()[0] == 'p19'
+            shot('19-view')
             document()
             assert state()[2] == declined[2]+3
+            act('use shells',82,127,'in your pocket',key='19-shell')
+            act('look posts',171,144,'People live here now.',key='19-posts')
+            act('look trees',248,72,'Mother calls you back',key='19-trees')
         else:
             wait('__gp.scene()==="p18"')
             assert state()[2] == declined[2]+1
             shot('18')
             act('use branches',49,133,'You drag a spruce branch','There is no shelter for you here')
+            act('talk Father',150,146,'Then the bad news','We cannot clear',key='18-news')
+        line('will not give out','20')
+        assert state()[0] == 'p20'
+        shot('20-view')
+        act('talk Father',176,142,'So they take the food')
+        act('use list',122,136,'Father lets you keep',key='20-list')
+        act('talk writer',138,146,'Someone in Halifax')
+        act('use shelter',212,111,'Truro captain',key='20-note')
+        answer('Stay at Piktuk with Mother and Donald for the winter',True,key='20-winter')
+        idle()
+        assert not ev('__told.untold(20)')
         assert not errors and not ev('__told.left')
     try:
         test()
@@ -587,6 +679,7 @@ if __name__ == '__main__':
     parser.add_argument('--motion', choices=['on','reduced'])
     parser.add_argument('--evidence', type=Path)
     parser.add_argument('--visit', choices=['direct','teacher','eat','give'])
+    parser.add_argument('--fallback',action='store_true',help='Simulate a broken bow image and check the original drawing')
     parser.add_argument('--baseline',action='store_true',help='Allow known 1.8.22 overlaps and dismiss the history note outside the answer buttons')
     parser.add_argument('--capture',type=Path,help='On the give route, record 56 at normal and largest type with opposite motion settings')
     parser.add_argument('--largest',action='store_true',help='Scroll to the last words in the direct scene at largest type')

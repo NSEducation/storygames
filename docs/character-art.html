@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.116.0">
-<meta name="VERSION_LABEL" content="December 29, 2026 · Hugh’s offer in the hold">
+<meta name="VERSION" content="1.117.0">
+<meta name="VERSION_LABEL" content="December 29, 2026 · From the bow at Piktuk">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1286,6 +1286,11 @@ const kirstyOffer={
   movement:'Hugh opens his sack. The children step back and then come closer. The lamp sways above them.',
   storyFiles:[holdFolder+'earlier-16.jpg',holdFolder+'16.webp']
 };
+const kirstyBow={
+  id:'kirsty-bow', label:'From the bow at Piktuk', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[deckFolder+'earlier-17.jpg',deckFolder+'17.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1740,7 +1745,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2026,6 +2031,24 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),holdFolder+row.holdVisit+'-motion.webp',
       row.movement,row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyBow){
+    start.href+='?scene=p17';
+    start.textContent='Open the bow in the prototype →';
+    const section=plate('Who can Kirsty see on shore?','Piktuk · September 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Kirsty stands near Donald on deck. Across the harbour three people stand to the left of two houses.',
+        'Beyond the rail, three people are with a canoe. One holds a paddle. Two hold the side of the canoe. Two houses stand among trees farther along the shore.'
+      ],[[1366,768],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='Look at the trees, then the shore. Look again. What can Kirsty tell from this far away? This is an imagined view of Piktuk in Mi’kma’ki. The silent recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),deckFolder+'17-motion.webp',
+      'Kirsty walks towards Donald. He turns to speak. Light shifts on the water between the Hector and the shore.',row.label);
     pictures.replaceChildren(section);
     return;
   }

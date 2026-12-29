@@ -13,6 +13,7 @@ import threading
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
+from kirsty_bow import bow_page, shore_marks
 
 ROOT = Path(__file__).resolve().parents[1]
 SK = 'mt-kirsty-adv1-'
@@ -45,12 +46,13 @@ class PlayerFiles(BaseHTTPRequestHandler):
         pass
 
 
-def exercise(page, server, new, old):
+def exercise(page, server, new, old, fallback):
     url = 'http://127.0.0.1:%d/milling-table/kirsty-adventure/' % server.server_port
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda e: errors.append(e.text) if e.type == 'error' else None)
     ev = page.evaluate
+    painted = b'const piktuk={' in new and not fallback
 
     def opening():
         page.goto(url + '?scene=p17')
@@ -82,22 +84,29 @@ def exercise(page, server, new, old):
             assert ev('__gp.opts()') == ['Walk along the shore while the others unload', 'Not yet']
             ev('__gp.pickOpt(1)')
 
-    def verify(stage):
+    def ready():
         page.wait_for_function('__gp.idle()')
+        if painted:
+            page.wait_for_function('__aud.bow().active && cv.width===1344')
         ev('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))')
+
+    def verify(stage):
+        ready()
         actual = ev("""() => {
-          const g=__gp, s=g.S(), c=document.querySelector('#cv').getContext('2d')
-          const samples=[92,100,108].map(x=>[...c.getImageData(x,72,1,1).data].slice(0,3))
-          return [s.scene,s.score,s.notes.length,__told.untold(17),samples]
+          const s=__gp.S()
+          return [s.scene,s.score,s.notes.length,__told.untold(17)]
         }""")
         unread = [[1,2,'f'],[2,'f'],['f'],[]][stage]
-        assert actual[:4] == ['p17',min(3,stage+1),int(stage == 3),unread], (stage, actual)
-        assert all((a == colour) == (stage < 2) for a,colour in zip(actual[4], FIGURES)), actual
+        assert actual == ['p17',min(3,stage+1),int(stage == 3),unread], (stage, actual)
+        samples=shore_marks(page)
+        assert all((a == colour) == (stage < 2) for a,colour in zip(samples, figures)), (stage, samples, figures)
 
     # Restore a bookmark taken after the trees, before the piper plays.
     server.game = new
     opening()
     read('On the fifteenth')
+    ready()
+    figures = shore_marks(page) if painted else FIGURES
     next_step(1)
     checkpoint()
     next_step(2)
@@ -151,6 +160,30 @@ def exercise(page, server, new, old):
             verify(3)
 
         if legacy:
+            if painted:
+                # Older saves allowed walking over the hatch and through people.
+                # Restore those legal locations and walk off the nearest safe plank.
+                for x,y in [(263,154),(69,158),(90,183)]:
+                    position = dict(saves[1],hx=x,hy=y)
+                    page.goto(url)
+                    ev("""([prefix,state])=>localStorage.setItem(prefix+'auto',
+                       JSON.stringify(JSON.stringify(state)))""", [SK,position])
+                    page.click('#bcont')
+                    verify(1)
+                    here = ev('__gp.xy().slice(0,2)')
+                    print('Older position', [x,y], 'resumed at', here)
+                    assert (here == [x,y]) == (y == 183)
+                    page.keyboard.down('ArrowDown')
+                    try:
+                        page.wait_for_function('__gp.hero().y>=183',timeout=12000)
+                    finally:
+                        page.keyboard.up('ArrowDown')
+                    page.keyboard.down('a')
+                    try:
+                        page.wait_for_function('__gp.hero().x<39',timeout=16000)
+                    finally:
+                        page.keyboard.up('a')
+                    verify(1)
             # A former teacher visit saved its previous completion as the chapter opening.
             ev("""([prefix,state])=>localStorage.setItem(prefix+'reach',
               JSON.stringify({p17:JSON.stringify(state)}))""", [SK,saves[3]])
@@ -189,6 +222,7 @@ if __name__ == '__main__':
     parser.add_argument('--page', type=Path, default=ROOT/'milling-table/kirsty-adventure/index.html')
     parser.add_argument('--assets', type=Path, default=ROOT)
     parser.add_argument('--legacy', type=Path)
+    parser.add_argument('--fallback', action='store_true',help='Break the painting in memory to check drawing saves')
     parser.add_argument('--width', type=int, choices=[390,1366])
     args = parser.parse_args()
     with ThreadingHTTPServer(('127.0.0.1',0),PlayerFiles) as server, sync_playwright() as play:
@@ -199,7 +233,7 @@ if __name__ == '__main__':
             for w in ([args.width] if args.width else (390,1366)):
                 page = browser.new_page(viewport={'width':w,'height':844 if w==390 else 768},
                     is_mobile=w==390,has_touch=w==390,reduced_motion='reduce' if w==390 else 'no-preference')
-                exercise(page,server,args.page.read_bytes(),args.legacy and args.legacy.read_bytes())
+                exercise(page,server,bow_page(args.page,args.fallback),args.legacy and args.legacy.read_bytes(),args.fallback)
                 page.close()
                 print(w,'Continue, Restore, chapter, teacher and legacy saves passed.')
         finally:
