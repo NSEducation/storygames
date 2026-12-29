@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Tracks by the shelter · 29 December 2026
+
+[Review #363](https://github.com/NSEducation/storygames/pull/363) · [Kirsty’s Adventure 1.8.34](../milling-table/kirsty-adventure/) · [Compare the tracks](character-art.html#kirsty-winter-shelter) · [Watch the game](review-pictures/snow-by-the-shelter/21-motion.mp4) · [Checks and sources](graphics-review.md#tracks-by-the-shelter--29-december-2026)
+
+Look past the blanket door to the prints in the snow. Ask Donald what made them. Compare following the tracks with staying inside. Next check space for the walk beside the trees at 22 and the inside of the shelter at 23. Check all three later visits outside.
+
 ## A vote, a headline and a night sky · 29 December 2026
 
 [Review #362](https://github.com/NSEducation/storygames/pull/362) · [The vote](character-art.html#mary-vote) · [News from Halifax](character-art.html#mary-halifax-news) · [Searchlights](character-art.html#mary-searchlights) · [Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#a-vote-a-headline-and-a-night-sky--29-december-2026)

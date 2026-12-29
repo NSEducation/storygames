@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.121.0">
-<meta name="VERSION_LABEL" content="December 29, 2026 · The list at Piktuk">
+<meta name="VERSION" content="1.122.0">
+<meta name="VERSION_LABEL" content="December 29, 2026 · Tracks by the shelter">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1313,6 +1313,12 @@ const kirstyStorehouse={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[listFolder+'earlier-20.jpg',listFolder+'20.webp']
 };
+const snowYardFolder='review-pictures/snow-by-the-shelter/';
+const kirstyFirstSnow={
+  id:'kirsty-winter-shelter', label:'Tracks by the shelter', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[snowYardFolder+'earlier-21.jpg',snowYardFolder+'21.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1767,7 +1773,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2125,6 +2131,24 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),landingFolder+'19-motion.webp',
       'Kirsty reaches for a shell as the water moves behind her.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyFirstSnow){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('What made these tracks?',
+      'Piktuk in Mi’kma’ki · November 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Smoke rises from one of three shelters. Round marks cross the snow on the right.',
+        'Kirsty bends to examine six broad prints in the snow near a blanket door. Donald raises a mitten and Mother holds sticks beside the harbour.'
+      ],[[908,540],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='In a new game, type TEACHER and choose “4. The first snow”. Talk to Donald. Look at the shelter and then the footprints. Talk to him again. Try following the prints. At the trees type USE TRACKS, then LOOK END. Play again and wait inside instead. Type TALK MOTHER. Who hears or sees the visitors first on each route? Whose knowledge of this place is missing from Donald’s guess? This scene is a historical interpretation. The silent recording shows the game at phone size. Choose “Show still” for the painting and select it for a closer look.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),snowYardFolder+'21-motion.webp',
+      'Kirsty walks towards the tracks and bends to look at the prints. Smoke rises above the roof.',row.label);
     pictures.replaceChildren(section);
     return;
   }
