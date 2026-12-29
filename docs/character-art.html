@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.110.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · Dancing on the Hector">
+<meta name="VERSION" content="1.111.0">
+<meta name="VERSION_LABEL" content="December 28, 2026 · Below deck on the Hector">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1181,6 +1181,17 @@ const kirstyDeparture={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[deckFolder+'earlier-7.jpg',deckFolder+'7.webp']
 };
+const holdFolder='review-pictures/hector-hold/';
+const kirstyBelow={
+  id:'kirsty-below', label:'Below deck on the Hector', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[holdFolder+'earlier-8.jpg',holdFolder+'8.webp']
+};
+const kirstyBunk={
+  id:'kirsty-bunk', label:'Kirsty’s oatcakes', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[holdFolder+'earlier-10.jpg',holdFolder+'10.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1635,7 +1646,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyEvening,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -1898,12 +1909,39 @@ function render(){
     note.className='note';
     note.textContent=(boarding?
       'Where would Kirsty look for Seanmhair? To reach this deck, start a new game, type TEACHER and choose “1. The church at Clachan”. Talk to the old woman, then use the boats.':
-      'The woman sings under her breath. What can Kirsty still see of home? Try Look on the woman and then on the hill. Next, come back on deck at sea.')+
+      'The woman sings under her breath. What can Kirsty still see of home? Try Look on the woman and then on the hill. Next, climb down into the hold.')+
       ' The deck is imagined. This silent recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look.';
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),deckFolder+(boarding?'4':'7')+'-motion.webp',
       boarding?'Kirsty walks past the mast towards the rail. Sunlight flickers on the loch.':
         'Kirsty walks towards the singer. The woman moves her head as she sings. The sail stirs and whitecaps move past.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyBelow||row===kirstyBunk){
+    const first=row===kirstyBelow;
+    if(first)start.href+='?scene=p8';
+    start.textContent=first?'Open the hold in the prototype →':'Open Kirsty’s Adventure prototype →';
+    const section=plate(first?'Which family has the next shelf?':'What does Donald see on the oatcakes?',
+      'Aboard the Hector · 1773 · Prototype, not ready for play',
+      row.storyFiles,first?[
+        'Five small figures form a row below the bunks. A lantern hangs over the ladder.',
+        'Kirsty faces Annie at the foot of the ladder. On the left, Donald points up beside Mother and the seated piper. His pipes rest against him.'
+      ]:[
+        'Kirsty and Donald stand close together below the left bunks. Annie stands across the hold.',
+        'Kirsty bends down beside Donald. Between them, the oatcakes lie open on the edge of the bunk. Mother sits just behind him.'
+      ],[[1366,768],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent=(first?
+      'Talk to Annie. Look at the piper. Will Kirsty share her oatcakes, keep them or take out her spindle? The next picture follows her onto the deck if she shares.':
+      'Start a new game, type TEACHER and choose “2. The hold”. Talk to Annie. Look at the piper. Use your bunk and choose to keep the oatcakes. Use your bunk again to see what happens two weeks later. Talk to Donald.')+
+      ' The layout of the hold is imagined. The silent recording shows the adventure at phone size. If it’s playing, choose “Show still”. Select the picture for a closer look.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),holdFolder+(first?'8':'10')+'-motion.webp',
+      first?'Donald points up. Mother lowers the blanket. The lantern swings and its reflection shifts on the boards.':
+        'Donald reaches out to touch the mould on an oatcake. Kirsty leans towards him. The lantern sways above them.',row.label);
     pictures.replaceChildren(section);
     return;
   }
@@ -1918,7 +1956,7 @@ function render(){
     section.className='adventure-title';
     const note=document.createElement('p');
     note.className='note';
-    note.textContent='Start a new game, type TEACHER and choose “2. The hold”. Talk to Annie. Look at the piper, then talk to him. Share your oatcakes. On deck, talk to the piper and then to Annie. The deck is imagined. This silent recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look. The next comparison begins the book paintings.';
+    note.textContent='Start a new game, type TEACHER and choose “2. The hold”. Talk to Annie. Look at the piper, then talk to him. Share your oatcakes. On deck, talk to the piper and then to Annie. The deck is imagined. This silent recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look. Next, see what happens if Kirsty keeps her oatcakes.';
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),deckFolder+'9-motion.webp',
       'Donald wobbles. The girls step towards each other and Annie dips. On the right the men lift their knees. Sunlight flickers on the waves.',row.label);

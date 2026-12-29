@@ -65,6 +65,9 @@ def check(browser, args, width):
         s = state()
         assert s[:2] == [f'p{n}', step], s
         assert not errors and not ev('__told.left'), errors
+        if 11 <= n <= 16:
+            assert ev('[!!__aud.hold?.().active,cv.width,cv.height,cv.onclick]') == [
+                False, 320, 190, None]
         print(width, s, flush=True)
         snap(f'{n}-{step}')
 
@@ -172,14 +175,17 @@ def check(browser, args, width):
         choose(OFFERS[1][3])
         line('tuck your oatcakes', '10-open')
         at(10)
+        painted = ev('!!__aud.hold?.().active')
         if earlier:
             act('look', 60, 157, 'Donald', 'Donald.')
         else:
-            act('look', 60, 157, 'yourself', 'Kirsty')
-            act('look', 28, 141, 'Mother', 'Mother.')
+            act('look', *((102, 130) if painted else (60, 157)), 'yourself', 'Kirsty')
+            act('look', *((30, 121) if painted else (28, 141)), 'Mother', 'Mother.')
             act('look', 128, 139, 'a bag of wool', 'wool')
-        act('use', 64, 112, 'your bunk', 'fuzzy', 'grey and furry')
-        act('talk', 58 if earlier else 86, 161, 'Donald', 'beard')
+        bunk = (71, 118) if painted else (64, 112)
+        donald = (53, 126) if painted else (58 if earlier else 86, 161)
+        act('use', *bunk, 'your bunk', 'fuzzy', 'grey and furry')
+        act('talk', *donald, 'Donald', 'beard')
 
     def spin():
         act('use', 128, 139, 'a bag of wool')

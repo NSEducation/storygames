@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The upper shelf and the oatcakes · 28 December 2026
+
+[Review #332](https://github.com/NSEducation/storygames/pull/332) · [Kirsty’s Adventure 1.8.16](../milling-table/kirsty-adventure/) · [At the ladder](character-art.html#kirsty-below) · [At the bunk](character-art.html#kirsty-bunk) · [Checks and sources](graphics-review.md#the-upper-shelf-and-the-oatcakes--28-december-2026)
+
+Watch where Donald points when he compares himself to a loaf. Try keeping the oatcakes. Look for his hand again when Kirsty brings them out. The light falls on two tiers of bunks and there is room to walk over to either family. A saved game that would put Kirsty in a barrel or under a bunk brings her back to a clear board nearby. The six later visits and the backup drawing still need work.
+
 ## Back to the bunks · 28 December 2026
 
 [Review #331](https://github.com/NSEducation/storygames/pull/331) · [Kirsty’s Adventure 1.8.15](../milling-table/kirsty-adventure/) · [The storm](../milling-table/kirsty-adventure/?scene=p15) · [Checks and sources](graphics-review.md#back-to-the-bunks--28-december-2026)

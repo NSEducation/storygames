@@ -205,8 +205,17 @@ def check(browser, args, width):
         act('look',45,69,'the hills','Beannachd',True)
         line('hold is dark')
         wait('__gp.idle()')
-        assert ev('[__gp.scene(),__aud.deck().active,cv.width,cv.height,__told.left]') == ['p8',False,320,190,[]]
-        assert ev('cv.onclick===null')
+        assert ev('[__gp.scene(),__aud.deck().active,__told.left]') == ['p8', False, []]
+        # A missing singer on deck should not prevent the hold from loading.
+        if ev('!!__aud.hold'):
+            wait('__aud.hold().active')
+            assert ev('[__aud.hold().page,cv.width,cv.height]') == [8, 1344, 798]
+            assert ev('typeof cv.onclick === "function"')
+        else:
+            assert ev('[cv.width,cv.height,cv.onclick]') == [320, 190, None]
+        act('look', 160, 74, 'the hatch', 'ladder')
+        wait('__gp.idle()')
+        assert not ev('__gp.dlg()')
         assert not errors, errors
         print(width,'both decks passed',flush=True)
     except Exception:
