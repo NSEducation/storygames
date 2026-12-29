@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Holding on in the gale · 29 December 2026
+
+[Review #340](https://github.com/NSEducation/storygames/pull/340) · [Kirsty’s Adventure 1.8.20](../milling-table/kirsty-adventure/?scene=p15) · [Holding on in the gale](character-art.html#kirsty-storm) · [Checks and sources](graphics-review.md#holding-on-in-the-gale--29-december-2026)
+
+Follow Donald’s free hand across the boards. Watch how Kirsty braces herself. Try the lamp and the hatch before and after she gets hold of the post. What can she still do for Annie? Seven visits now share the painted room. Next make space for Hugh and his sack on 16.
+
 ## The first snow and the first field · 29 December 2026
 
 [Review #339](https://github.com/NSEducation/storygames/pull/339) · [The first snow](character-art.html#kirsty-snow) · [The first field of oats](character-art.html#kirsty-riverfarm) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#the-first-snow-and-the-first-field--29-december-2026)

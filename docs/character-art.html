@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.114.0">
-<meta name="VERSION_LABEL" content="December 29, 2026 · Water and stories in the hold">
+<meta name="VERSION" content="1.115.0">
+<meta name="VERSION_LABEL" content="December 29, 2026 · The gale in the hold">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1260,6 +1260,19 @@ const kirstyStories={
   movement:'Kirsty lifts an open palm as she tells the story. Donald raises his hand too. The lantern swings above the floor.',
   storyFiles:[holdFolder+'earlier-14.jpg',holdFolder+'14.webp']
 };
+const kirstyStorm={
+  id:'kirsty-storm', label:'Holding on in the gale', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  holdVisit:15,
+  question:'What can Kirsty hold on to?',
+  views:[
+    'Kirsty stands below a hanging lamp. Mother and Donald are by the bunks on the left. Annie sits to the right.',
+    'Kirsty braces her feet and grips a post with both hands. Mother has hold of Donald and the next post. A lamp lights the boards beneath the closed hatch.'
+  ],
+  directions:'Choose Use and select your bunk. Look at the lamp, then look at the hatch.',
+  movement:'Kirsty reaches for the post. The lantern swings and a box, a bowl and a bundle slide across the boards.',
+  storyFiles:[holdFolder+'earlier-15.jpg',holdFolder+'15.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1714,7 +1727,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -1987,7 +2000,7 @@ function render(){
     return;
   }
   if(row.holdVisit){
-    const chapter=row===kirstyBelow||row===kirstyScreen;
+    const chapter=row===kirstyBelow||row===kirstyScreen||row===kirstyStorm;
     if(chapter)start.href+='?scene=p'+row.holdVisit;
     start.textContent=chapter?'Open the hold in the prototype →':'Open Kirsty’s Adventure prototype →';
     const section=plate(row.question,'Aboard the Hector · 1773 · Prototype, not ready for play',

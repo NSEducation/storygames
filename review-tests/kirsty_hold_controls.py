@@ -65,7 +65,7 @@ def check(browser, args, width):
         s = state()
         assert s[:2] == [f'p{n}', step], s
         assert not errors and not ev('__told.left'), errors
-        if n in (11, 12, 13, 14) and not earlier:
+        if n in (11, 12, 13, 14, 15) and not earlier:
             wait('__aud.hold().active')
             assert ev('[__aud.hold().page,cv.width,cv.height]') == [n, 1344, 798]
             assert ev('typeof cv.onclick === "function"')
@@ -259,15 +259,15 @@ def check(browser, args, width):
         line('nearly there', '15-open')
         at(15)
         if not earlier:
-            act('look', 28, 141, 'Mother', 'Mother.')
-            act('look', 128, 139, 'a bag of wool', 'wool')
-        act('look', 161, 38, 'the lantern', 'swings')
-        act('use', 64, 112, 'your bunk', 'both hands', 'gale')
+            act('look', 30, 116, 'Mother', 'Mother.')
+            act('look', 128, 127, 'a bag of wool', 'wool')
+        act('look', 161 if earlier else 116, 38 if earlier else 48, 'the lantern', 'swings')
+        act('use', 64 if earlier else 41, 112 if earlier else 66, 'your bunk', 'both hands', 'gale')
         at(15, 1)
         if not earlier:
-            act('look', 180, 146, 'Annie', 'Annie.')
-            act('look', 150, 143, 'yourself', 'Kirsty')
-            act('look', 161, 38, 'the lantern', 'swings')
+            act('look', 265, 110, 'Annie', 'Annie.')
+            act('look', 98, 140, 'yourself', 'Kirsty')
+            act('look', 116, 48, 'the lantern', 'swings')
             assert state()[1] == 1
         act('look', 161, 38 if earlier else 80, 'the hatch', 'blows itself out', 'Newfoundland')
 
