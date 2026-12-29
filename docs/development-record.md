@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two views of the harbour · 29 December 2026
+
+[Review #341](https://github.com/NSEducation/storygames/pull/341) · [The shore at Piktuk](character-art.html#kirsty-piktuk) · [The Piper’s Passage](character-art.html#kirsty-piper) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#two-views-of-the-harbour--29-december-2026)
+
+Follow the canoe to the edge of the water. Then take the route through the piper’s ending and look back from the ship. Who is doing the looking in each view? The two smaller gallery recordings leave the book, stills and answers in place. Next meet Hugh on the last visit to the hold.
+
 ## Holding on in the gale · 29 December 2026
 
 [Review #340](https://github.com/NSEducation/storygames/pull/340) · [Kirsty’s Adventure 1.8.20](../milling-table/kirsty-adventure/?scene=p15) · [Holding on in the gale](character-art.html#kirsty-storm) · [Checks and sources](graphics-review.md#holding-on-in-the-gale--29-december-2026)
