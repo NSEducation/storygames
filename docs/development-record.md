@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From the bow at Piktuk · 29 December 2026
+
+[Review #347](https://github.com/NSEducation/storygames/pull/347) · [Kirsty’s Adventure 1.8.24](../milling-table/kirsty-adventure/?scene=p17) · [From the bow](character-art.html#kirsty-bow) · [Checks and sources](graphics-review.md#from-the-bow-at-piktuk--29-december-2026)
+
+Ask Donald what he can see. Look for two houses, then the trees and the people with a canoe. Look at the shore again. Compare the visit from each of Hugh’s choices with the view after Kirsty climbs the ladder to the piper. That ending still needs its painting. Check how a tap on the history note at the list on 20 can choose a winter route.
+
 ## A voice outside and two endings · 29 December 2026
 
 [Review #346](https://github.com/NSEducation/storygames/pull/346) · [A voice outside](character-art.html#kirsty-door) · [Kirsty and her children](character-art.html#kirsty-children) · [Fàilte on the shore](character-art.html#kirsty-welcome) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#a-voice-outside-and-two-endings--29-december-2026)
