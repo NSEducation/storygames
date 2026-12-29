@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The list at Piktuk · 29 December 2026
+
+[Review #361](https://github.com/NSEducation/storygames/pull/361) · [Kirsty’s Adventure 1.8.33](../milling-table/kirsty-adventure/) · [Compare the storehouse](character-art.html#kirsty-storehouse) · [Watch the game](review-pictures/the-list/20-motion.mp4) · [Checks and sources](graphics-review.md#the-list-at-piktuk--29-december-2026)
+
+Watch Donald count the barrels. Find the page under the quill and the copy Kirsty keeps. Compare work for a family in Truro with Father’s proposal. Next check publication space and the first snow at 21. Follow all four visits to the winter shelter.
+
 ## Mary on the road and on the ward · 29 December 2026
 
 [Review #360](https://github.com/NSEducation/storygames/pull/360) · [Port Hood](character-art.html#mary-district) · [London](character-art.html#mary-london) · [The ward](character-art.html#mary-frank) · [Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#mary-on-the-road-and-on-the-ward--29-december-2026)

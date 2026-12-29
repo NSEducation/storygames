@@ -97,8 +97,12 @@ def check(browser, assets, source, previous, width, args):
             assert not ev('__gp.motion()')
         ev('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))')
         strip = p.locator('#cv').evaluate("""c => {
-            const a = c.getContext('2d').getImageData(0,84,190,40).data
-            return btoa(String.fromCharCode(...a))
+            const k = c.width/320, y = Math.floor(84*k)
+            const a = c.getContext('2d').getImageData(0,y,Math.ceil(190*k),Math.ceil(124*k)-y).data
+            let pixels = ''
+            for (let i=0; i<a.length; i+=16384)
+                pixels += String.fromCharCode(...a.subarray(i, i+16384))
+            return btoa(pixels)
         }""")
         if moving:
             hit('#box [data-a=motion]')
