@@ -17,11 +17,15 @@ from playwright.sync_api import sync_playwright
 from kirsty_hold import HEIGHT, HOST, ROOM
 
 
-def bow_page(page, fallback=False):
+def bow_page(page, fallback=False, piper_fallback=False):
     html = page.read_bytes()
     if fallback:
         # Damage one local image in memory. Keep the route, labels and engine untouched.
         html, count = re.subn(rb"(this\.plate\.src=')data:image/webp;base64,[^']+",
+                              rb"\1data:image/webp;base64,AAAA", html)
+        assert count == 1, count
+    if piper_fallback:
+        html, count = re.subn(rb"(this\.view\.src=')data:image/webp;base64,[^']+",
                               rb"\1data:image/webp;base64,AAAA", html)
         assert count == 1, count
     return html
@@ -34,6 +38,40 @@ def shore_marks(page):
         return (scale===1?[93,101,109]:[85,100,113]).map(x=>
             Array.from(g.getImageData(x*scale,70*scale,1,1).data).slice(0,3))
     }""")
+
+
+def check_passage(p, painted):
+    """Compare the still rail with both people, pipes and water under the first paragraph."""
+    assert p.evaluate('[cv.width,cv.height]') == ([1344,798] if painted else [320,190])
+    if not painted:
+        return
+    result = p.evaluate("""async () => {
+        const g = cv.getContext('2d'), on = __gp.motion();
+        // Motion off must keep the entire picture steady. During play read small
+        // samples instead of saving a full-resolution PNG on every refresh.
+        const boxes = on ? {
+            water:[20,430,270,104], kirsty:[190,595,50,55], eyes:[664,238,96,70],
+            hands:[810,470,284,190], drones:[1165,65,120,179], rail:[160,713,191,48]
+        } : {picture:[0,0,cv.width,cv.height]};
+        const read = rect => new Uint32Array(g.getImageData(...rect).data.buffer);
+        const prior = {}, changed = {};
+        for (const [name,rect] of Object.entries(boxes)) prior[name] = read(rect);
+        const start = performance.now(), amb = __gp.amb();
+        do {
+            await new Promise(requestAnimationFrame);
+            for (const [name,rect] of Object.entries(boxes)) {
+                if (name in changed) continue;
+                const pixels = read(rect);
+                if (pixels.some((v,i)=>v!==prior[name][i])) changed[name] = __gp.amb()-amb;
+            }
+        } while (performance.now()-start < 20000 &&
+                 (on ? __gp.amb()-amb < 3.3 : performance.now()-start < 1300));
+        return {on,changed};
+    }""")
+    print('Ending 56, first changes in game seconds', result, flush=True)
+    expected = {'water','kirsty','eyes','hands','drones'} if result['on'] else set()
+    assert set(result['changed']) == expected, result
+    return result
 
 
 def capture(p, path, key):
@@ -75,7 +113,8 @@ def capture(p, path, key):
 
 
 def play(browser, args, route, width, reduced):
-    html = bow_page(args.page, args.fallback)
+    html = bow_page(args.page, args.fallback, args.piper_fallback)
+    underway = b'const passage={' in html and not args.piper_fallback
     painted = b'const piktuk={' in html
     painted = painted and not args.fallback
     phone = width == 390
@@ -170,7 +209,14 @@ def play(browser, args, route, width, reduced):
         assert text and words in text, (words, text, ev('__gp.opts()'))
         print(prefix, key, text, flush=True)
         p.wait_for_timeout(220)
-        if key=='56' and args.capture:
+        if key=='56':
+            result = check_passage(p, underway)
+            if underway and args.capture:
+                label = prefix + ('-max' if ev('__gp.fs()') == 2 else '')
+                args.capture.mkdir(parents=True, exist_ok=True)
+                (args.capture/f'{label}.json').write_text(json.dumps(result,indent=2))
+                p.screenshot(path=args.capture/f'{label}-screen.png')
+        if key=='56' and args.capture and not underway:
             capture(p,args.capture,prefix+('-max' if ev('__gp.fs()')==2 else ''))
         if key in ('56','56-story','56-note','history','17','trees','shore'):
             panel = p.locator('#box').bounding_box()
@@ -680,8 +726,9 @@ if __name__ == '__main__':
     parser.add_argument('--evidence', type=Path)
     parser.add_argument('--visit', choices=['direct','teacher','eat','give'])
     parser.add_argument('--fallback',action='store_true',help='Simulate a broken bow image and check the original drawing')
+    parser.add_argument('--piper-fallback', action='store_true', help='Damage only the ending painting and check the drawing on 56')
     parser.add_argument('--baseline',action='store_true',help='Allow known 1.8.22 overlaps and dismiss the history note outside the answer buttons')
-    parser.add_argument('--capture',type=Path,help='On the give route, record 56 at normal and largest type with opposite motion settings')
+    parser.add_argument('--capture',type=Path,help='On the give route, repeat 56 at largest type with the opposite motion setting. Store first changes for the painting or frames for the drawing.')
     parser.add_argument('--largest',action='store_true',help='Scroll to the last words in the direct scene at largest type')
     args = parser.parse_args()
     args.assets = args.assets.resolve()
