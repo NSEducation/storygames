@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two visits and a question · 29 December 2026
+
+[Review #351](https://github.com/NSEducation/storygames/pull/351) · [The greeting](character-art.html#kirsty-greeting) · [The third thread](character-art.html#kirsty-thread) · [The paper](character-art.html#kirsty-paper) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#two-visits-and-a-question--29-december-2026)
+
+Compare who says hello, who teaches and who asks about the land. Try the map instead of the paper. The three shorter files play for the same eight, four and four seconds. Next paint the shelter at 18 in the adventure and compare the shore at 19.
+
 ## The winter decision · 29 December 2026
 
 [Review #350](https://github.com/NSEducation/storygames/pull/350) · [Kirsty’s Adventure 1.8.26](../milling-table/kirsty-adventure/?scene=p20) · [Phone comparison](review-pictures/hold-decisions/winter.webp) · [Checks and sources](graphics-review.md#the-winter-decision--29-december-2026)
