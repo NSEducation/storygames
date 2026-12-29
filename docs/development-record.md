@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The winter decision · 29 December 2026
+
+[Review #350](https://github.com/NSEducation/storygames/pull/350) · [Kirsty’s Adventure 1.8.26](../milling-table/kirsty-adventure/?scene=p20) · [Phone comparison](review-pictures/hold-decisions/winter.webp) · [Checks and sources](graphics-review.md#the-winter-decision--29-december-2026)
+
+At the storehouse, the tap or key that closes the captain’s note now leaves the decision to the player. Check the offer at the shelter and the different offers from Father and the girls. Save, restore and come back. The older drawing still needs its painting. Check space on Pages before working on the two routes from the ship.
+
 ## Beside the piper · 29 December 2026
 
 [Review #349](https://github.com/NSEducation/storygames/pull/349) · [Kirsty’s Adventure 1.8.25](../milling-table/kirsty-adventure/) · [Beside the piper](character-art.html#kirsty-passage) · [Checks and sources](graphics-review.md#beside-the-piper--29-december-2026)
