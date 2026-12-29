@@ -65,7 +65,7 @@ def check(browser, args, width):
         s = state()
         assert s[:2] == [f'p{n}', step], s
         assert not errors and not ev('__told.left'), errors
-        if n in (11, 12, 13, 14, 15) and not earlier:
+        if 11 <= n <= 16 and not earlier:
             wait('__aud.hold().active')
             assert ev('[__aud.hold().page,cv.width,cv.height]') == [n, 1344, 798]
             assert ev('typeof cv.onclick === "function"')
@@ -275,26 +275,26 @@ def check(browser, args, width):
         arrival()
         line('Everyone is on short rations', '16-open')
         at(16)
-        hugh, sack = (128, 128) if earlier else (181, 208)
-        act('talk', hugh, 148, 'Hugh McLeod', 'opens the sack', 'careful')
+        hugh, sack = (128, 128) if earlier else (254, 248)
+        act('talk', hugh, 148 if earlier else 116, 'Hugh McLeod', 'opens the sack', 'careful')
         at(16, 1)
-        act('look', sack, 139, 'Hugh’s sack', 'They taste')
+        act('look', sack, 139 if earlier else 151, 'Hugh’s sack', 'They taste')
         at(16, 2)
         if earlier:
-            act('use', sack, 139, 'Hugh McLeod', 'speech bubble')
+            act('use', sack, 139 if earlier else 151, 'Hugh McLeod', 'speech bubble')
         else:
-            act('look', 128, 139, 'a bag of wool', 'wool')
-            act('look', 208, 139, 'Hugh’s sack', 'mould')
+            act('look', 122, 130, 'a bag of wool', 'wool')
+            act('look', 248, 151, 'Hugh’s sack', 'mould')
         if path == 'give':
             act('use', 161, 82, 'the hatch')
             line('real passenger')
             line('Share your food')
             for decline in (True, False):
-                act('talk', 58, 161, 'Donald')
+                act('talk', 58 if earlier else 63, 161 if earlier else 133, 'Donald')
                 choose('Give part of your share to Donald', decline)
         else:
             if path == 'eat':
-                act('use', 141 if earlier else 208, 131 if earlier else 139, 'Hugh’s sack')
+                act('use', 141 if earlier else 248, 131 if earlier else 151, 'Hugh’s sack')
             else:
                 act('use', 161, 82, 'the hatch')
             line('real passenger', path+'-note', repeat=True)
@@ -305,7 +305,7 @@ def check(browser, args, width):
                 choose('Eat your share' if path == 'eat' else 'Go up on deck to stand beside the piper', True)
                 if path == 'eat':
                     if phone:
-                        act('use', 208, 139, 'Hugh’s sack')
+                        act('use', 248, 151, 'Hugh’s sack')
                     else:
                         command('use sack')
                     choose('Eat your share')

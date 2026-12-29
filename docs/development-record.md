@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Hugh opens his sack · 29 December 2026
+
+[Review #342](https://github.com/NSEducation/storygames/pull/342) · [Kirsty’s Adventure 1.8.21](../milling-table/kirsty-adventure/?scene=p16) · [Hugh opens his sack](character-art.html#kirsty-offer) · [Checks and sources](graphics-review.md#hugh-opens-his-sack--29-december-2026)
+
+Watch the children as Hugh opens his sack. Look at the crumbs. Talk to Donald and read the note before deciding what to do. Try again after sharing with the piper. All eight visits to the hold now have paintings. Next improve access to the wool on 8 and 10. Then compare the two views from the bow.
+
 ## Two views of the harbour · 29 December 2026
 
 [Review #341](https://github.com/NSEducation/storygames/pull/341) · [The shore at Piktuk](character-art.html#kirsty-piktuk) · [The Piper’s Passage](character-art.html#kirsty-piper) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#two-views-of-the-harbour--29-december-2026)
