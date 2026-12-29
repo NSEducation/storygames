@@ -86,11 +86,22 @@ def check(browser, assets, source, previous, width):
         assert end['scene'] == 'p20' and end['room'] == 'pstore', end
         # Opaque pixels can still contain a beach. Compare the actual colours
         # behind the sacks and barrels across approaches, after the transition.
-        p.wait_for_timeout(400)
+        # The writer's blink at (140,123) and Father's idle poses reach into
+        # this strip. Pause them through the menu for the comparison only.
+        moving = ev('__gp.motion()')
+        if moving:
+            hit('#bar [data-v=menu]')
+            hit('#box [data-a=motion]')
+            assert not ev('__gp.motion()')
+        ev('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))')
         strip = p.locator('#cv').evaluate("""c => {
             const a = c.getContext('2d').getImageData(0,84,190,40).data
             return btoa(String.fromCharCode(...a))
         }""")
+        if moving:
+            hit('#box [data-a=motion]')
+            hit('#box [data-a=close]')
+            assert ev('__gp.motion()')
         print(width, name, end['score'], end['inv'], sha256(strip.encode()).hexdigest()[:12])
         return end, strip
 
