@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## After the spruce branches · 29 December 2026
+
+[Review #352](https://github.com/NSEducation/storygames/pull/352) · [Kirsty’s Adventure 1.8.27](../milling-table/kirsty-adventure/) · [Phone comparison](review-pictures/hold-decisions/shelter.webp) · [Checks and sources](graphics-review.md#after-the-spruce-branches--29-december-2026)
+
+Save after using the spruce branches. Try Continue, then restore the bookmark from the list. Father’s news and his own words belong on both paths. The picture still needs work. Next check space and paint the shelter at 18.
+
 ## Two visits and a question · 29 December 2026
 
 [Review #351](https://github.com/NSEducation/storygames/pull/351) · [The greeting](character-art.html#kirsty-greeting) · [The third thread](character-art.html#kirsty-thread) · [The paper](character-art.html#kirsty-paper) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#two-visits-and-a-question--29-december-2026)

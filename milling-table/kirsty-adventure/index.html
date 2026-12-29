@@ -291,7 +291,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.26', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · The winter decision';
+const VERSION='1.8.27', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · Building the shelter';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -449,9 +449,9 @@ function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;if(readingSc
 function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;box.scrollTop=0;ov.classList.add('show');paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
 function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
-// At Loch Broom, aboard the Hector and at the storehouse, a press can uncover an answer or toolbar control
+// At Loch Broom, aboard the Hector, at the shelter and at the storehouse, a press can uncover an answer or toolbar control
 // before the finger lifts. Ignore only the click from that same release.
-const lochInput=()=>at(1)||at(4)||at(7)||at(8)||at(9)||room===ROOMS.hbow||room===ROOMS.hhold||room===ROOMS.pstore||room===ROOMS.smhouse||room===ROOMS.home73;
+const lochInput=()=>at(1)||at(4)||at(7)||at(8)||at(9)||room===ROOMS.hbow||room===ROOMS.hhold||room===ROOMS.pshore||room===ROOMS.pstore||room===ROOMS.smhouse||room===ROOMS.home73;
 const lochPresses=new Set();
 let lochRelease=null;
 function clearLochPress(e){
@@ -470,7 +470,7 @@ $('#game').addEventListener('click',e=>{
 },true);
 // A swipe through a long passage is for reading. Let the browser scroll,
 // and advance on a click only when the gesture was a tap.
-const readingScroll=()=>(room===ROOMS.hbow||room===ROOMS.pstore)&&msgCur&&box.scrollHeight>box.clientHeight;
+const readingScroll=()=>(room===ROOMS.hbow||room===ROOMS.pshore||room===ROOMS.pstore)&&msgCur&&box.scrollHeight>box.clientHeight;
 box.addEventListener('click',e=>{
  if(readingScroll()){e.stopPropagation();dismiss();}
 });
@@ -883,7 +883,14 @@ document.addEventListener('keydown',e=>{
   const dy={ArrowUp:-40,ArrowDown:40,PageUp:40-box.clientHeight,PageDown:box.clientHeight-40,Home:-box.scrollHeight,End:box.scrollHeight}[e.key];
   if(typeof dy==='number'){e.preventDefault();box.scrollTop+=dy;return;}
  }
- if(msgCur){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();dismiss();}return;}
+ if(msgCur){
+  if(e.key==='Enter'||e.key===' '||e.key==='Escape'){
+   e.preventDefault();
+   // A key held through the branch or Father’s reply must not skip the next paragraph.
+   if(!e.repeat||room!==ROOMS.pshore)dismiss();
+  }
+  return;
+ }
  if(dlgOpen){
   // A held key can follow focus from a note or command to the first answer.
   if(e.repeat&&(e.key==='Enter'||e.key===' ')&&lochInput()&&(ended(56)||/^o[0-9]+$/.test(e.target.dataset?.a)))e.preventDefault();
@@ -5598,6 +5605,7 @@ ROOMS.hbow={
 // branches. By dark there is a row of rough shelters along the shore, like a village made by birds." "The food and the farm tools you
 // were promised are not here." "“We cannot clear that before winter,” Father says."  Picture box: shelter.
 ROOMS.pshore={
+ enter(){resumeHectorPage(18);},
  tone:'warm',scale:[128,.88,188,1.04],desc:"The forest at Piktuk.",
  walk:[[[8,188],[8,146],[312,146],[312,188]]],
  bg(){const r=rng(18);
@@ -6377,7 +6385,7 @@ page(17,{chap:'3. Piktuk',room:'hbow',at:[150,170,'right'],setup:startHectorVisi
  hint:()=>["Two things you could do: help Father build a shelter, or walk along the shore."],
  async start(){await tell(17);}});
 // 18. Building the shelters (it leads on to October)
-page(18,{room:'pshore',at:[180,170,'left']});
+page(18,{setup:startHectorVisit,room:'pshore',at:[180,170,'left']});
 // 19. The shore (the clam shell is here; it leads on to October)
 page(19,{room:'pbeach',at:[60,166,'right'],manual:1,
  hint:()=>["Mother will call you back to work soon."],
