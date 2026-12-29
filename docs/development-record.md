@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Water and stories in the hold · 29 December 2026
+
+[Review #338](https://github.com/NSEducation/storygames/pull/338) · [Kirsty’s Adventure 1.8.19](../milling-table/kirsty-adventure/) · [A cup of water](character-art.html#kirsty-cup) · [Stories for Donald](character-art.html#kirsty-tales) · [Checks and sources](graphics-review.md#water-and-stories-in-the-hold--29-december-2026)
+
+Start from the blankets. Help Mother bring water or tell Donald stories. Talk to Annie on each path. Compare what Kirsty tells her brother with what he notices for himself. Six visits to the hold now use the painting. Next follow both paths into the gale and meet Hugh.
+
 ## Two paths through Truro · 29 December 2026
 
 [Review #337](https://github.com/NSEducation/storygames/pull/337) · [The walk home](character-art.html#kirsty-potatoes) · [At the kitchen table](character-art.html#kirsty-words) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#two-paths-through-truro--29-december-2026)

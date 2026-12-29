@@ -280,7 +280,11 @@ def check(browser, args, width, reduced):
             after = state()
             assert after[:3] == [f'p{n}',0,before[2]+1] and after[3:5] == before[3:5]
             assert ev('__told.untold('+str(n)+')') == ([0,1,2,'f'] if n == 13 else [0,1,'f'])
-            assert ev('[!!__aud.hold().active,cv.width,cv.height,cv.onclick]') == [False,320,190,None]
+            if args.drawing or args.fallback:
+                assert ev('[!!__aud.hold().active,cv.width,cv.height,cv.onclick]') == [False,320,190,None]
+            else:
+                assert ev('[__aud.hold().active,__aud.hold().page,cv.width,cv.height,typeof cv.onclick]') == [
+                    True,n,1344,798,'function']
             print(prefix, key, after[:5], after[-1])
             shot(key+'-exit')
 
@@ -365,13 +369,14 @@ def check(browser, args, width, reduced):
             offer(n, True, f'teacher-{n}')
         saved = save()
         offer(13, False, 'teacher-13')
-        action('use barrels', (200,113), 'the water barrels', 'carry water', key='nurse')
-        action('talk Annie', (180,154), 'Annie', 'little brother', 'Eighteen', 'smallpox')
+        annie = (65,110) if painted else (180,154)
+        action('use barrels', (194,123) if painted else (200,113), 'the water barrels', 'carry water', key='nurse')
+        action('talk Annie', annie, 'Annie', 'little brother', 'Eighteen', 'smallpox')
         line('nearly there')
         restore(saved)
         offer(14, False, 'teacher-14')
-        action('talk Donald', (58,161), 'Donald', 'tell him', key='stories')
-        action('talk Annie', (180,154), 'Annie', 'very quiet', 'smallpox')
+        action('talk Donald', (18,134) if painted else (58,161), 'Donald', 'tell him', key='stories')
+        action('talk Annie', annie, 'Annie', 'very quiet', 'smallpox')
         line('nearly there')
         idle()
         shot('15')
