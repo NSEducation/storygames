@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 from kirsty_hold import HEIGHT, HOST, ROOM, OFFERS
 
@@ -65,9 +65,9 @@ def check(browser, args, width):
         s = state()
         assert s[:2] == [f'p{n}', step], s
         assert not errors and not ev('__told.left'), errors
-        if n == 11 and not earlier:
+        if n in (11, 12) and not earlier:
             wait('__aud.hold().active')
-            assert ev('[__aud.hold().page,cv.width,cv.height]') == [11, 1344, 798]
+            assert ev('[__aud.hold().page,cv.width,cv.height]') == [n, 1344, 798]
             assert ev('typeof cv.onclick === "function"')
         elif 11 <= n <= 16:
             assert ev('[!!__aud.hold?.().active,cv.width,cv.height,cv.onclick]') == [
@@ -129,7 +129,12 @@ def check(browser, args, width):
         p.wait_for_timeout(680)
         if ev('__gp.carding()'):
             if phone:
-                hit('#card')
+                try:
+                    p.locator('#card.show').tap(timeout=1600)
+                except PlaywrightTimeoutError:
+                    # The title card also closes by itself after 2.9 seconds.
+                    if ev('__gp.carding()'):
+                        raise
             else:
                 p.keyboard.press('Enter')
 
@@ -218,21 +223,23 @@ def check(browser, args, width):
         line('weeks go on', '12-open')
         at(12)
         if not earlier:
-            act('look', 236, 135, 'Mother', 'Mother and the other women')
+            act('look', 260, 120, 'Mother', 'Mother and the other women')
             assert state()[1] == 0
-        act('look', 270, 85, 'the blankets', 'sickness')
+        act('look', 270 if earlier else 302, 85, 'the blankets', 'sickness')
         at(12, 1)
         if earlier:
             act('look', 270, 85, 'the other bunks', 'Nearly')
             act('look', 270, 41, 'the blankets', 'Blankets hung')
         else:
-            act('look', 270, 85, 'the blankets', 'Blankets hung')
-            act('look', 212, 72, 'the other bunks', 'Nearly')
-            act('look', 200, 112, 'the water barrels', 'taste of the barrels')
+            act('look', 302, 85, 'the blankets', 'Blankets hung')
+            act('look', 217, 87, 'the other bunks', 'Nearly')
+            act('look', 215, 124, 'the water barrels', 'taste of the barrels')
         if help_mother:
-            x, y, who, offer = 236, 150, 'Mother', 'Help Mother nurse the sick'
+            x, y = (236, 150) if earlier else (260, 120)
+            who, offer = 'Mother', 'Help Mother nurse the sick'
         else:
-            x, y, who, offer = 58, 161, 'Donald', 'Keep Donald away from the sick, and keep him busy'
+            x, y = (58, 161) if earlier else (48, 120)
+            who, offer = 'Donald', 'Keep Donald away from the sick, and keep him busy'
         for decline in (True, False):
             act('talk', x, y, who)
             choose(offer, decline)

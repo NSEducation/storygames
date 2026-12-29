@@ -153,7 +153,7 @@ def check(browser, args, width):
         line({8: 'hold is dark', 12: 'weeks go on', 15: 'nearly there', 16: 'short rations'}[n])
 
     def blankets():
-        act('look blankets', 270, 85, 'Then the sickness')
+        act('look blankets', 302, 85, 'Then the sickness')
 
     def bunk():
         act('use bunk', 64, 112, 'both hands', 'gale')
@@ -179,12 +179,12 @@ def check(browser, args, width):
         # No opening words on either route. The first action unlocks paragraph zero.
         at(12, 1, [])
         if n == 13:
-            act('talk Mother', 236, 150)
+            act('talk Mother', 260, 120)
             answer('Help Mother nurse the sick')
             first = ('use barrels', 200, 113, 'carry water')
             last = ('little brother', 'Eighteen', 'smallpox')
         else:
-            act('talk Donald', 58, 161)
+            act('talk Donald', 48, 120)
             answer('Keep Donald away from the sick, and keep him busy')
             first = ('talk Donald', 58, 161, 'tell him')
             last = ('very quiet', 'smallpox')

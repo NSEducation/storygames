@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The blankets in the hold · 29 December 2026
+
+[Review #336](https://github.com/NSEducation/storygames/pull/336) · [Kirsty’s Adventure 1.8.18](../milling-table/kirsty-adventure/?scene=p12) · [Character illustrations](character-art.html#kirsty-blankets) · [Checks and sources](graphics-review.md#the-blankets-in-the-hold--29-december-2026)
+
+Look at the blankets in the hold. Talk to Mother, choose “Not yet” and come back to Donald. What does Kirsty know about each of them when she makes her choice? The book shows the view from the rail. The adventure keeps us with the family below. Next check both paths from this decision, then the gale and the sack of crumbs.
+
 ## A hiding game and a map in the snow · 29 December 2026
 
 [Review #335](https://github.com/NSEducation/storygames/pull/335) · [A hiding game](character-art.html#kirsty-peek) · [A map in the snow](character-art.html#kirsty-snow-map) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#a-hiding-game-and-a-map-in-the-snow--29-december-2026)

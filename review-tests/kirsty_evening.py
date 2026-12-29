@@ -341,8 +341,9 @@ def check(browser, args, width, reduced):
         line('best-known')
         line('weeks go on')
         idle()
-        assert ev('[__gp.scene(),__aud.deck().active,cv.width,cv.height,cv.onclick,__told.left]') == [
-            'p12',False,320,190,None,[]]
+        assert ev('[__gp.scene(),__aud.deck().active,__told.left]') == ['p12',False,[]]
+        assert ev('[__aud.hold().active,__aud.hold().page,cv.width,cv.height,typeof cv.onclick]') == [
+            True,12,1344,798,'function']
         assert not errors, errors
         print(prefix,'passed',args.fault or args.previous or 'painted',flush=True)
     except Exception:
