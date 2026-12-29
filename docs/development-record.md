@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A return to the shore · 29 December 2026
+
+[Review #357](https://github.com/NSEducation/storygames/pull/357) · [Kirsty’s Adventure 1.8.30](../milling-table/kirsty-adventure/) · [Compare the arrivals](review-pictures/hold-decisions/shore.webp) · [Checks and sources](graphics-review.md#a-return-to-the-shore--29-december-2026)
+
+Save on the shore, then return to the posts. Read through Mother’s call and check behind the barrels at the list. Next paint the autumn shore at 19 and keep the winter visits separate.
+
 ## The spindle changes hands · 29 December 2026
 
 [Review #356](https://github.com/NSEducation/storygames/pull/356) · [Kirsty and the spindle](character-art.html#kirsty-spindle) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#the-spindle-changes-hands--29-december-2026)
