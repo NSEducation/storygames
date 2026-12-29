@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Donald and the stone · 29 December 2026
+
+[Review #353](https://github.com/NSEducation/storygames/pull/353) · [Packing at home](character-art.html#kirsty-clachan) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#donald-and-the-stone--29-december-2026)
+
+Mother and Kirsty watch Donald slip a stone into the chest. The gallery keeps eight seconds of fire and smoke in a smaller file. Next check the History overlay, then paint the shelter on the way to the list.
+
 ## After the spruce branches · 29 December 2026
 
 [Review #352](https://github.com/NSEducation/storygames/pull/352) · [Kirsty’s Adventure 1.8.27](../milling-table/kirsty-adventure/) · [Phone comparison](review-pictures/hold-decisions/shelter.webp) · [Checks and sources](graphics-review.md#after-the-spruce-branches--29-december-2026)
