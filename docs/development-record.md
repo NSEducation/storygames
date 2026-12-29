@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The path to the kirk · 29 December 2026
+
+[Review #333](https://github.com/NSEducation/storygames/pull/333) · [The two views of Clachan](character-art.html#kirsty-clachan) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#the-path-to-the-kirk--29-december-2026)
+
+Follow Donald’s hand to Kirsty’s sleeve, then find the glint at the kirk. In the churchyard, watch the sun on the water. Two smaller gallery recordings save 1,055,254 bytes for more pictures and keep the same eight seconds of play. The book and its pictures are unchanged. Next, follow Kirsty’s hands as she spins in the hold.
+
 ## The upper shelf and the oatcakes · 28 December 2026
 
 [Review #332](https://github.com/NSEducation/storygames/pull/332) · [Kirsty’s Adventure 1.8.16](../milling-table/kirsty-adventure/) · [At the ladder](character-art.html#kirsty-below) · [At the bunk](character-art.html#kirsty-bunk) · [Checks and sources](graphics-review.md#the-upper-shelf-and-the-oatcakes--28-december-2026)
