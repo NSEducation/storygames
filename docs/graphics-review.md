@@ -6,6 +6,26 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## The list at Piktuk · 29 December 2026
+
+[Review #361](https://github.com/NSEducation/storygames/pull/361) · [Kirsty’s Adventure 1.8.33](../milling-table/kirsty-adventure/) · [Compare the storehouse](character-art.html#kirsty-storehouse) · [Watch the game](review-pictures/the-list/20-motion.mp4)
+
+**What can a list tell us?** In [Kirsty’s Adventure](../milling-table/kirsty-adventure/) start a new game, type TEACHER and choose “3. The list”. In the yard, look past Donald’s hand. What is he counting? Talk to Father. Use the list, then look at the copy in the bag. What stays under the quill? Talk to the writer. Who says the families are in rebellion? What does the captain decide?
+
+**Which way next?** Use the shelter, speak to Father again or talk to either of the girls. Read the History note. Try “Not yet” before deciding. Compare staying at Piktuk with the walk to trade work for potatoes and going to work for another family in Truro. What could each child refuse? Listen for who gets to set the terms in 40. Come back through 18 and 19. Look for the shell on just one route.
+
+**Who had a say?** Begin with [Pictou Landing First Nation](https://plfn.ca/about/) and [Zabrina Whitman on rights and title](https://mikmaqrights.com/?p=581). This view in unceded Mi’kma’ki follows one family at a company store. Other people’s knowledge and authority lie outside the frame. The company could make demands about the lots it offered. What could that offer tell us about Mi’kmaw title? Compare the work by the canoe in 17, the marks on the shore in 19 and the lessons at 28 and 31.
+
+**How certain is the History note?** [Patterson, printed pages 84–87](https://archive.org/stream/historyofcountyo00pattuoft/historyofcountyo00pattuoft_djvu.txt), writing a century later, reports the story of Captain Tom. The repayment claim comes from one supplier about his own advances. Compare [a Thomas Archibald in the 1771 Truro census](https://archives.novascotia.ca/census/RG1v443/returns/?ID=1545). A name on a return cannot establish his rank, identity as the captain or an order to march. Ask whether the note and quiz sound more certain than the evidence. Compare the cash, sale of clothing, force, guards and promise to pay in [Kennedy, printed pages 67–68](https://gaelic.novascotia.ca/sites/default/files/files/Gaelic-Report.pdf#page=73). Patterson describes boys and girls bound out until they came of age. Playing a choice can make the children seem freer than they were.
+
+**What could someone remember?** [James MacGregor’s diary, transcript page 9](https://loyalist.lib.unb.ca/sites/default/files/MacGregor%20Diary%20Transcription%20%28pre%201791%29.pdf#page=6) relates an account he heard after the arrival. Look for the moves to Truro and the difficulty of carrying supplies without roads. The month, path, yard, paper, writer, copy and family actions are interpretations. Check hair and head coverings against [Vicki Quimby’s discussion of later evidence on page 17](https://highlandvillage.novascotia.ca/sites/default/files/inline/images/anrubha8_.pdf#page=17). Ask local, Mi’kmaw, Gaelic and historical readers, teachers and students to review these interpretations.
+
+**Compare the two views.** [The storehouse](character-art.html#kirsty-storehouse) shows the yard before Kirsty takes her copy and the moment she reaches for it. Watch the quill, the barrel, the smoke and Kirsty’s steps in the silent recording of play. Try Motion off and reduced motion. Compare this scene with [the book](review-pictures/hector/20.webp), where the people stay still. The prototype remains in review.
+
+**Where to look closely.** Free walking and an older saved position can put Kirsty in front of someone. Try moving a few steps. Check the quill tip, feet and hands at phone size, the small area beside the barrel and the lower edge of the History note at the largest print size. If art fails to load, the earlier drawing still hides much of the paper, represents both girls with one figure and can crowd Donald and Kirsty together. That fallback remains open for visual work.
+
+**Next.** The three recordings in [#360](https://github.com/NSEducation/storygames/pull/360) matched the public files. All 26 gallery drawings have replacements and all 117 book passages have had a first pass. Ten of 58 Milling Table rooms now have a new painting on at least one visit. The other 48, return visits, earlier work and 33 quests remain. Check publishing space before the first snow at 21. Follow the tracks and the way inside. Compare the same ground at 24, 27 and 28. The winter shore at 26, 31 and ending 54 still needs work.
+
 ## Mary on the road and on the ward · 29 December 2026
 
 [Review #360](https://github.com/NSEducation/storygames/pull/360) · [Port Hood](character-art.html#mary-district) · [London](character-art.html#mary-london) · [The ward](character-art.html#mary-frank) · [Mary’s story](../milling-table/#character=mary)

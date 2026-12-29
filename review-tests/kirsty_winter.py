@@ -119,16 +119,19 @@ def check(browser, assets, source, width):
         p.goto(HOST + ROOM + '?scene=p20&node=20')
         line('will not give out')
         assert state()[-1] == [1, 2, 'f']
-        act('talk Father', 176, 142, 'So they take the food')
-        act('use list', 122, 136, 'Father lets you keep')
-        act('talk writer', 138, 146, 'Someone in Halifax')
+        # The earlier drawing and the fallback have their own targets.
+        painted = ev('!!__aud.store?.().active')
+        father = (160, 77) if painted else (176, 142)
+        act('talk Father', *father, 'So they take the food')
+        act('use list', *((109, 116) if painted else (122, 136)), 'Father lets you keep')
+        act('talk writer', *((104, 92) if painted else (138, 146)), 'Someone in Halifax')
         ready = state()
         assert ready[:2] == ['p20', 6] and ready[-3:] == [3, [], ['f']], ready
         menu('save')
         routes = [
-            ('use shelter', 212, 111, 'Stay at Piktuk with Mother and Donald for the winter', 'p21', 'Enter'),
-            ('talk Father', 176, 142, 'Go with Father on the long walk to Truro, to trade work for potatoes', 'p30', 'Space'),
-            ('talk girl', 276, 155, 'Go to work for a family in Truro, as some of the girls are doing', 'p40', 'mouse'),
+            ('use shelter', *((200, 84) if painted else (212, 111)), 'Stay at Piktuk with Mother and Donald for the winter', 'p21', 'Enter'),
+            ('talk Father', *father, 'Go with Father on the long walk to Truro, to trade work for potatoes', 'p30', 'Space'),
+            ('talk girl', *((273, 87) if painted else (276, 155)), 'Go to work for a family in Truro, as some of the girls are doing', 'p40', 'mouse'),
         ]
         for cmd, x, y, label, destination, key in routes:
             act(cmd, x, y)
@@ -182,7 +185,7 @@ def run(assets, source, width=None):
     print('Adventure SHA-256', hashlib.sha256(source).hexdigest(), flush=True)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
-                                     args=['--disable-gpu', '--host-resolver-rules=MAP * ~NOTFOUND',
+                                     args=['--disable-gpu', '--mute-audio', '--host-resolver-rules=MAP * ~NOTFOUND',
                                            '--disk-cache-size=1', '--media-cache-size=1'])
         for w in [width] if width else HEIGHT:
             check(browser, assets, source, w)
