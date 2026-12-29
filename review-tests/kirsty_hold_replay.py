@@ -160,10 +160,10 @@ def check(browser, args, width):
         act('use bunk', *xy, 'both hands', 'gale')
 
     def hugh():
-        act('talk Hugh', 181, 148, 'opens the sack', 'careful man')
+        act('talk Hugh', 254, 116, 'opens the sack', 'careful man')
 
     def sack(note):
-        act('use sack', 208, 139)
+        act('use sack', 248, 151)
         if note:
             line('real passenger', '16-note')
         answer('Eat your share', True)
@@ -216,7 +216,7 @@ def check(browser, args, width):
             jump(15, True)
             jump(16, True)
             hugh()
-            act('look sack', 208, 139, 'taste terrible')
+            act('look sack', 248, 151, 'taste terrible')
             sack(True)
             old = save()
             jump(16, True)
@@ -270,7 +270,7 @@ def check(browser, args, width):
         hugh()
         resume()
         at(16, 1, [2, 'f'])
-        act('look sack', 208, 139, 'taste terrible')
+        act('look sack', 248, 151, 'taste terrible')
         saved = save()
         sack(True)
         restore(saved)
@@ -310,7 +310,7 @@ def check(browser, args, width):
             at(n, 0, left)
             first()
         # An earlier entry in Notes must not hide Hugh's note on this visit.
-        act('look sack', 208, 139, 'taste terrible')
+        act('look sack', 248, 151, 'taste terrible')
         resume()
         at(16, 2, ['f'])
         sack(True)

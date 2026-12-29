@@ -294,7 +294,11 @@ def check(browser, args, width, reduced):
             assert s[:3] == ['p16',0,entry[2]+3] and s[3] == entry[3], s
             assert s[4][:-1] == entry[4] and 'storm off Newfoundland' in s[4][-1]
             assert ev('__told.untold(16)') == [1,2,'f']
-            assert ev('[!!__aud.hold().active,cv.width,cv.height,cv.onclick]') == [False,320,190,None]
+            if args.drawing:
+                assert ev('[!!__aud.hold().active,cv.width,cv.height,cv.onclick]') == [False,320,190,None]
+            else:
+                assert ev('[__aud.hold().active,__aud.hold().page,cv.width,cv.height,typeof cv.onclick]') == [
+                    True,16,1344,798,'function']
             assert not ev('__told.left') and not errors, errors
             shot(key+tag+'-16')
             return s
