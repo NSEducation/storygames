@@ -685,9 +685,10 @@ def play(browser, args, route, width, reduced):
             shot('19-view')
             document()
             assert state()[2] == declined[2]+3
+            painted_beach = ev('!!__aud.beach?.().active')
             act('use shells',82,127,'in your pocket',key='19-shell')
-            act('look posts',171,144,'People live here now.',key='19-posts')
-            act('look trees',248,72,'Mother calls you back',key='19-trees')
+            act('look posts', *((171, 106) if painted_beach else (171, 144)),'People live here now.',key='19-posts')
+            act('look trees', *((285, 45) if painted_beach else (248, 72)),'Mother calls you back',key='19-trees')
         else:
             wait('__gp.scene()==="p18"')
             assert state()[2] == declined[2]+1
