@@ -6,6 +6,25 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## The spindle changes hands · 29 December 2026
+
+[Review #356](https://github.com/NSEducation/storygames/pull/356) · [Kirsty and the spindle](character-art.html#kirsty-spindle) · [Kirsty’s story](../milling-table/#character=kirsty)
+
+**What does each hand tell you?** Compare [the gift](review-pictures/spindle/2-motion.mp4), [the reply about staying](review-pictures/spindle/5-motion.mp4) and [the question about a welcome](review-pictures/spindle/6-motion.mp4). The spindle leads your eye from the older woman to the child. Asking her to come along brings the two hands and the two faces closer. Continue from 5 to the farewell in 4. From 4 choose Undo twice to return to 2, then ask what to say when meeting someone. The room opens out and Seanmhair lifts a finger. The hearth moves from the left of the first picture to the right of the second, then between the two figures. Could the change of position help a reader tell the two answers apart? Review the geography of the byre, hearth and shoes together.
+
+**For Gaelic speakers and spinners.** Compare the tool in 2, 11, 25 and 50 with [An Rubha, pages 16–17](https://highlandvillage.novascotia.ca/sites/default/files/2025-10/an_rubha_vol.15.2.pdf#page=16). Look for the whorl, the taper, the winding and the support for the fibre. The account describes more than one kind of spindle. Check this interpretation with makers who know the work. Ask about the indoor cow in July in light of [Ullapool Museum’s account of summer grazing, page 22](https://www.ullapoolmuseum.co.uk/wp-content/uploads/2021/11/LIB20-004-Lost-Invelael-Rapid-Walkover-Survey-Report.pdf#page=22). Compare the jobs in the family with [Highland Village’s account of shared work and oral tradition](https://highlandvillage.novascotia.ca/stories/gaelic-cultural-expression). Family members pass on particular skills. Other families could share work differently.
+
+**Who is at the door?** [LearnGaelic](https://www.learngaelic.scot/sounds/ai.jsp) gives *fàilte* as welcome. In 6, read the second part of Seanmhair’s advice. Compare who speaks first and whose home this is on the paths through 23, 24 and 29. A welcome gives no title to land. Read [Pictou Landing First Nation](https://plfn.ca/about/) and [Kwilmu’kw Maw-klusuaqn on rights and title](https://mikmaqrights.com/?p=581). In 24 check the attribution to Pictou Landing First Nation separately. Wording about returning kindness already appears in [George Patterson’s 1877 account, printed page 92](https://www.electriccanadian.com/history/novascotia/pictou/pictou.pdf#page=109). The passage contains racial and gender stereotypes. Do not treat his views as community testimony. Ask local readers to check the 2018 account cited in the game and who said what. In 29, what does Kirsty remember if she did not ask the question or take the walk at the shore?
+
+<details>
+<summary>Compare an ending · 55</summary>
+
+Watch [the next handover](review-pictures/spindle/55-motion.mp4) beside the wheel at West River. Compare the three pairs of hands mentioned in 2, the friend who tries the spindle in 25 and the fourth pair in 55. Compare what Kate says in 218 with what she carries in 245. Does the count describe everyone who used the spindle or only those who owned it? Who has passed on the spindle? Whose names are spoken? Try going from 18 through 20, 40, 32 and 50. On this path a player can reach Kate without meeting the girl in the snow. Review that memory alongside the promise to give every name and the unnamed friend. These questions remain open for the author, community and classroom reviewers.
+
+</details>
+
+**After [#240](https://github.com/NSEducation/storygames/pull/240).** The same four eight-second recordings of the book now take 1,845,918 fewer bytes together. The book, stills and videos are unchanged. Check the fire and smoke in the first three, and the fire and sparks at West River. Compare people, sleeves, hands and the spindle with motion on and off. Next paint 19 in Kirsty’s Adventure. Keep the two landing routes, the return to Mother, the shell and the separate winter uses at 26, 31 and 54. Check both approaches to 20. Eight of 58 rooms have had a first painting pass. The 33 quests remain open.
+
 ## A shelter at Piktuk · 29 December 2026
 
 [Review #355](https://github.com/NSEducation/storygames/pull/355) · [Kirsty’s Adventure 1.8.29](../milling-table/kirsty-adventure/) · [See the shelter](character-art.html#kirsty-branches) · [Watch the game](review-pictures/piktuk-landing/18-motion.mp4)
