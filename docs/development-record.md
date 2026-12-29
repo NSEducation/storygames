@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A vote, a headline and a night sky · 29 December 2026
+
+[Review #362](https://github.com/NSEducation/storygames/pull/362) · [The vote](character-art.html#mary-vote) · [News from Halifax](character-art.html#mary-halifax-news) · [Searchlights](character-art.html#mary-searchlights) · [Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#a-vote-a-headline-and-a-night-sky--29-december-2026)
+
+Compare who can vote, how news reaches Mary and the view of the night sky over the hospital. Three smaller recordings keep the timing of the book. Next paint the first snow in Kirsty’s Adventure.
+
 ## The list at Piktuk · 29 December 2026
 
 [Review #361](https://github.com/NSEducation/storygames/pull/361) · [Kirsty’s Adventure 1.8.33](../milling-table/kirsty-adventure/) · [Compare the storehouse](character-art.html#kirsty-storehouse) · [Watch the game](review-pictures/the-list/20-motion.mp4) · [Checks and sources](graphics-review.md#the-list-at-piktuk--29-december-2026)
