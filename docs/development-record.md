@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Mary on the road and on the ward · 29 December 2026
+
+[Review #360](https://github.com/NSEducation/storygames/pull/360) · [Port Hood](character-art.html#mary-district) · [London](character-art.html#mary-london) · [The ward](character-art.html#mary-frank) · [Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#mary-on-the-road-and-on-the-ward--29-december-2026)
+
+Compare Mary’s work in Port Hood and overseas. The three smaller gallery recordings keep their timing. Next paint the storehouse at 20 in Kirsty’s Adventure and check every route to the list.
+
 ## A map in the snow · 29 December 2026
 
 [Review #359](https://github.com/NSEducation/storygames/pull/359) · [Kirsty’s Adventure 1.8.32](../milling-table/kirsty-adventure/) · [Compare the two steps](review-pictures/hold-decisions/map.webp) · [Watch the game](review-pictures/hold-decisions/map-motion.mp4) · [Checks and sources](graphics-review.md#a-map-in-the-snow--29-december-2026)
