@@ -291,7 +291,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.21', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · Hugh’s offer in the hold';
+const VERSION='1.8.22', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · Reaching the wool';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -977,6 +977,7 @@ function render(){
   if(r.actors)for(const a of r.actors(tAmb))L.push(a);
   if(r.crit)for(const c of r.crit)if(!c.when||c.when()){const ct=critT(c),p=c.pos(ct);L.push({y:c.z===undefined?p[1]:c.z,d:()=>{g=ctx;c.draw(p[0],p[1],ct);}});}
   if(mode==='play'&&!hero.hidden)L.push({y:hero.y,d:drawHero});
+  if(belowDeck.active&&belowDeck.behindWool())L.push({y:148,d:()=>belowDeck.drawWool()});
   L.sort((a,b)=>a.y-b.y);for(const a of L){g=ctx;a.d();}
   g=ctx;if(r.over)r.over(tAmb);if(mode==='play'&&r.hud&&!msgCur){g=ctx;r.hud(tAmb);}
   if(mode==='play'&&!hero.hidden&&!locked()&&!msgCur)for(const ex of r.exits||[]){if(ex.door||(ex.open&&!ex.open()))continue;const left=ex.zone[0]<160,b=Math.floor(tAmb*2.5)%2,x=left?2+b:W-3-b,y=ex.zone[1]+Math.round(ex.zone[3]*.5),d=left?1:-1;poly('#1a1420',[[x-d,y],[x+8*d,y-8],[x+8*d,y+8]]);poly('#ffe27a',[[x+d,y],[x+6*d,y-5],[x+6*d,y+5]]);}
@@ -3811,6 +3812,9 @@ const belowDeck={
    if(this.page===13&&(hitShape(this.targets.mother12,x,y)||hitShape([233,101,20,16],x,y)))return findSpot('mother12');
    if(this.page===12&&(hitShape(this.targets.mother12,x,y)||inPoly([[237,75],[250,84],[258,95],[254,112],[236,110]],x,y)))return findSpot('mother12');
    if(hitShape(this.targets.wool,x,y))return findSpot('wool');
+  }else if(this.page===8&&hero.x>=112&&hero.x<122&&x<112&&(y<119||hero.y>=176)&&ME.when()&&hitShape(this.shape(ME),x,y)){
+   // The piper's pipes are to the left of Kirsty's face at the turn.
+   return ME;
   }else for(const id of ['donald8','mother8','annie8','piper8']){
    if((id!=='piper8'||this.page===8)&&hitShape(this.targets[id],x,y))return findSpot(id);
   }
@@ -3820,6 +3824,18 @@ const belowDeck={
    if(hitShape(this.targets.spinner11,x,y))return findSpot('spinner11');
    // Keep the bag accessible if Kirsty is standing between us and the wool.
    if(hitShape(this.targets.wool,x,y))return findSpot('wool');
+  }
+  if(this.page===8||this.page===10){
+   // Along the far side of the bag, the fleece hides part of Kirsty's skirt.
+   // On the near boards her face and body come first. Allow the exposed edges.
+   if(this.behindWool()&&hitShape(this.targets.wool,x,y))return findSpot('wool');
+   if(hero.y>=176&&hero.x>=112&&hero.x<152){
+    const right=this.page===8?140:143;
+    if(Math.abs(x-hero.x)>=7&&x>=112&&x<right&&y>=119&&y<150)return findSpot('wool');
+   }else{
+    const edge=this.page===8?117:hero.x<116?120:115;
+    if(hitShape([edge,126,20,22],x,y))return findSpot('wool');
+   }
   }
   // Keep a thumb's width on the more exposed cask as Kirsty passes between them.
   const [left,top,width]=this.targets.barrels;
@@ -3903,6 +3919,13 @@ const belowDeck={
   }else{
    floor.block.push(rectPoly(8,144,ten?68:104,24),rectPoly(228,144,spin?84:40,24));
    if(!ten)floor.block.push(rectPoly(40,168,40,8));
+   if(!spin){
+    // Leave a path behind the wool and another across the near boards.
+    // Leave room for the approach to the bunk and the one to the piper.
+    floor.walk=[...floor.walk,rectPoly(112,140,40,12)];
+    floor.block.push(rectPoly(108,148,4,4),rectPoly(152,148,4,4));
+    floor.block[0]=rectPoly(116,148,28,28);
+   }
   }
   buildMask(floor);
   room.mask=floor.mask;room.grid=floor.grid;
@@ -4054,6 +4077,14 @@ const belowDeck={
   }
   ctx.drawImage(this.gear,187,0,115,141,183+shift,107,24,29);
   ctx.drawImage(this.gear,77,0,106,134,202+shift,111,26.5,33.5);
+  if(!this.behindWool())this.drawWool();
+  if(gale)this.looseThings(s);
+ },
+ behindWool(){
+  return (this.page===8||this.page===10)&&hero.y<148;
+ },
+ drawWool(){
+  const [bagX,,bagW]=this.targets.wool;
   // Follow the curls of the loose wool. Bring the near fold across
   // the end of the drawstring from the pouch beside it in the book.
   ctx.save();ctx.translate(bagX,119);ctx.scale(bagW/129,30/142);ctx.translate(-1,-154);
@@ -4062,7 +4093,6 @@ const belowDeck={
   ctx.clip(new Path2D('M63 291Q69 285 70 274Q77 263 84 243L95 243Q99 266 89 282L85 290Z'));
   ctx.drawImage(this.gear,89,243,30,46,60,242,40,50);
   ctx.restore();
-  if(gale)this.looseThings(s);
  }
 };
 

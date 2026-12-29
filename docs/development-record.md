@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Reaching the wool · 29 December 2026
+
+[Review #343](https://github.com/NSEducation/storygames/pull/343) · [Kirsty’s Adventure 1.8.22](../milling-table/kirsty-adventure/?scene=p8) · [Below deck](character-art.html#kirsty-below) · [Kirsty’s oatcakes](character-art.html#kirsty-bunk) · [Checks and sources](graphics-review.md#reaching-the-wool--29-december-2026)
+
+Try walking behind the fleece. Can you still examine the bag and Kirsty separately? Try the path to the family bunk and back. Next compare both ways of seeing the harbour from the bow.
+
 ## Hugh opens his sack · 29 December 2026
 
 [Review #342](https://github.com/NSEducation/storygames/pull/342) · [Kirsty’s Adventure 1.8.21](../milling-table/kirsty-adventure/?scene=p16) · [Hugh opens his sack](character-art.html#kirsty-offer) · [Checks and sources](graphics-review.md#hugh-opens-his-sack--29-december-2026)
