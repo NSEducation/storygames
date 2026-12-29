@@ -141,6 +141,11 @@ def check(browser, args, width, reduced):
             assert ev('typeof cv.onclick === "function"')
             assert sorted(p['id'] for p in ev('__aud.people()')) == [
                 'annie8', 'donald8', 'girls11', 'mother8', 'spinner11']
+        elif n == 12 and painted:
+            wait('__aud.hold().active')
+            assert ev('[__aud.hold().page,cv.width,cv.height]') == [12, 1344, 798]
+            assert ev('typeof cv.onclick === "function"')
+            assert sorted(p['id'] for p in ev('__aud.people()')) == ['donald8', 'mother12']
         elif n in (8, 10, 11, 12):
             assert ev('[!!__aud.hold?.().active,cv.width,cv.height,cv.onclick]') == [
                 False, 320, 190, None]

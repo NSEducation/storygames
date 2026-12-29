@@ -302,6 +302,8 @@ def check(browser, args, width, reduced):
         if painted:
             assert first[-1] == [154,157,'hhold']
             act('look', (154,104), 'Kirsty', label='yourself')
+            # A tap label can outlast the Look reply and cover part of the canvas.
+            wait('document.querySelector("#sceneLabel").hidden')
         motion('11-1')
         restore(initial)
         assert check_step(0, '11-restored') == start
@@ -323,7 +325,11 @@ def check(browser, args, width, reduced):
         line('weeks go on', '12-entry')
         finish = state()
         assert finish[:2] == ['p12',0] and ev('__told.untold(12)') == [1]
-        assert ev('[!!__aud.hold().active,cv.width,cv.height,cv.onclick]') == [False,320,190,None]
+        if args.drawing:
+            assert ev('[!!__aud.hold().active,cv.width,cv.height,cv.onclick]') == [False,320,190,None]
+        else:
+            assert ev('[__aud.hold().active,__aud.hold().page,cv.width,cv.height,typeof cv.onclick]') == [
+                True,12,1344,798,'function']
         shot('12')
         assert not errors, errors
         print(prefix, 'passed', finish[:5], finish[-1])
