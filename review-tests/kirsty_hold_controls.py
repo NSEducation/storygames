@@ -65,7 +65,7 @@ def check(browser, args, width):
         s = state()
         assert s[:2] == [f'p{n}', step], s
         assert not errors and not ev('__told.left'), errors
-        if n in (11, 12) and not earlier:
+        if n in (11, 12, 13, 14) and not earlier:
             wait('__aud.hold().active')
             assert ev('[__aud.hold().page,cv.width,cv.height]') == [n, 1344, 798]
             assert ev('typeof cv.onclick === "function"')
@@ -244,15 +244,15 @@ def check(browser, args, width):
             act('talk', x, y, who)
             choose(offer, decline)
         move_on(13 if help_mother else 14)
-        act('look', 270, 41 if earlier else 85, 'the blankets', 'Blankets hung')
+        act('look', 270 if earlier else 302, 41 if earlier else 85, 'the blankets', 'Blankets hung')
         if help_mother:
             if not earlier:
-                act('look', 200, 143, 'yourself', 'Kirsty')
-            act('use', 200, 132 if earlier else 113, 'the water barrels', 'carry water')
-            act('talk', 180, 154, 'Annie', 'little brother', 'Eighteen', 'smallpox')
+                act('look', 164, 143, 'yourself', 'Kirsty')
+            act('use', 200 if earlier else 194, 132 if earlier else 123, 'the water barrels', 'carry water')
+            act('talk', 180 if earlier else 65, 154 if earlier else 110, 'Annie', 'little brother', 'Eighteen', 'smallpox')
         else:
-            act('talk', 58, 161, 'Donald', 'tell him')
-            act('talk', 180, 154, 'Annie', 'quiet', 'smallpox')
+            act('talk', 58 if earlier else 18, 161 if earlier else 134, 'Donald', 'tell him')
+            act('talk', 180 if earlier else 65, 154 if earlier else 110, 'Annie', 'quiet', 'smallpox')
 
     def storm():
         arrival()

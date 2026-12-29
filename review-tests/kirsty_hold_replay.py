@@ -181,12 +181,12 @@ def check(browser, args, width):
         if n == 13:
             act('talk Mother', 260, 120)
             answer('Help Mother nurse the sick')
-            first = ('use barrels', 200, 113, 'carry water')
+            first = ('use barrels', 194, 123, 'carry water')
             last = ('little brother', 'Eighteen', 'smallpox')
         else:
             act('talk Donald', 48, 120)
             answer('Keep Donald away from the sick, and keep him busy')
-            first = ('talk Donald', 58, 161, 'tell him')
+            first = ('talk Donald', 18, 134, 'tell him')
             last = ('very quiet', 'smallpox')
         wait('n => __gp.scene()==="p"+n', arg=n)
         tail = [1, 2, 'f'] if n == 13 else [1, 'f']
@@ -198,7 +198,7 @@ def check(browser, args, width):
         act(*first)
         resume()
         at(n, 1, tail)
-        act('talk Annie', 180, 154, *last)
+        act('talk Annie', 65, 110, *last)
         line('nearly there')
 
     try:
