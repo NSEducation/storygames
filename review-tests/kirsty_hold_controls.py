@@ -65,7 +65,11 @@ def check(browser, args, width):
         s = state()
         assert s[:2] == [f'p{n}', step], s
         assert not errors and not ev('__told.left'), errors
-        if 11 <= n <= 16:
+        if n == 11 and not earlier:
+            wait('__aud.hold().active')
+            assert ev('[__aud.hold().page,cv.width,cv.height]') == [11, 1344, 798]
+            assert ev('typeof cv.onclick === "function"')
+        elif 11 <= n <= 16:
             assert ev('[!!__aud.hold?.().active,cv.width,cv.height,cv.onclick]') == [
                 False, 320, 190, None]
         print(width, s, flush=True)
@@ -193,8 +197,10 @@ def check(browser, args, width):
         move_on(11)
         assert ev('__gp.count("spindle")') == 1
         act('item', 128, 139, 'a bag of wool', 'tuft')
-        act('talk', 212, 160, 'The other girls', 'Annie watches')
-        act('talk', 270, 149, 'One of the mothers', 'storm', 'wrong about that')
+        girls = (212, 160) if earlier else (247, 120)
+        spinner = (270, 149) if earlier else (294, 120)
+        act('talk', *girls, 'The other girls', 'Annie watches')
+        act('talk', *spinner, 'One of the mothers', 'storm', 'wrong about that')
 
     def dance():
         act('talk', 96, 153, 'The piper')

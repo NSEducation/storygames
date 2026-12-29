@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.111.0">
-<meta name="VERSION_LABEL" content="December 28, 2026 · Below deck on the Hector">
+<meta name="VERSION" content="1.112.0">
+<meta name="VERSION_LABEL" content="December 29, 2026 · Spinning in the hold">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1185,12 +1185,41 @@ const holdFolder='review-pictures/hector-hold/';
 const kirstyBelow={
   id:'kirsty-below', label:'Below deck on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
+  holdVisit:8,
+  question:'Which family has the next shelf?',
+  views:[
+    'Five small figures form a row below the bunks. A lantern hangs over the ladder.',
+    'Kirsty faces Annie at the foot of the ladder. On the left, Donald points up beside Mother and the seated piper. His pipes rest against him.'
+  ],
+  directions:'Talk to Annie. Look at the piper. Will Kirsty share her oatcakes, keep them or take out her spindle? The next picture follows her onto the deck if she shares.',
+  movement:'Donald points up. Mother lowers the blanket. The lantern swings and its reflection shifts on the boards.',
   storyFiles:[holdFolder+'earlier-8.jpg',holdFolder+'8.webp']
 };
 const kirstyBunk={
   id:'kirsty-bunk', label:'Kirsty’s oatcakes', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
+  holdVisit:10,
+  question:'What does Donald see on the oatcakes?',
+  views:[
+    'Kirsty and Donald stand close together below the left bunks. Annie stands across the hold.',
+    'Kirsty bends down beside Donald. Between them, the oatcakes lie open on the edge of the bunk. Mother sits just behind him.'
+  ],
+  directions:'Start a new game, type TEACHER and choose “2. The hold”. Talk to Annie. Look at the piper. Use your bunk and choose to keep the oatcakes. Use your bunk again to see what happens two weeks later. Talk to Donald.',
+  movement:'Donald reaches out to touch the mould on an oatcake. Kirsty leans towards him. The lantern sways above them.',
   storyFiles:[holdFolder+'earlier-10.jpg',holdFolder+'10.webp']
+};
+const kirstySpin={
+  id:'kirsty-spinning', label:'Spinning in the hold', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  holdVisit:11,
+  question:'Who learns from whom?',
+  views:[
+    'Small figures gather in front of the bunks on either side of the ladder.',
+    'Annie watches from the left as Kirsty draws out the wool. The spindle hangs from the thread. Three other girls and a seated woman are on the right.'
+  ],
+  directions:'Start a new game, type TEACHER and choose “2. The hold”. Talk to Annie and look at the piper. Use the bag of wool and choose to spin. Select the spindle and use it on the wool. Talk to the other girls, then to the woman beside them.',
+  movement:'Kirsty draws the wool into thread as the spindle turns. The lantern swings above the bunks.',
+  storyFiles:[holdFolder+'earlier-11.jpg',holdFolder+'11.webp']
 };
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
@@ -1646,7 +1675,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -1918,30 +1947,19 @@ function render(){
     pictures.replaceChildren(section);
     return;
   }
-  if(row===kirstyBelow||row===kirstyBunk){
-    const first=row===kirstyBelow;
-    if(first)start.href+='?scene=p8';
-    start.textContent=first?'Open the hold in the prototype →':'Open Kirsty’s Adventure prototype →';
-    const section=plate(first?'Which family has the next shelf?':'What does Donald see on the oatcakes?',
-      'Aboard the Hector · 1773 · Prototype, not ready for play',
-      row.storyFiles,first?[
-        'Five small figures form a row below the bunks. A lantern hangs over the ladder.',
-        'Kirsty faces Annie at the foot of the ladder. On the left, Donald points up beside Mother and the seated piper. His pipes rest against him.'
-      ]:[
-        'Kirsty and Donald stand close together below the left bunks. Annie stands across the hold.',
-        'Kirsty bends down beside Donald. Between them, the oatcakes lie open on the edge of the bunk. Mother sits just behind him.'
-      ],[[1366,768],[1344,798]]);
+  if(row.holdVisit){
+    if(row===kirstyBelow)start.href+='?scene=p8';
+    start.textContent=row===kirstyBelow?'Open the hold in the prototype →':'Open Kirsty’s Adventure prototype →';
+    const section=plate(row.question,'Aboard the Hector · 1773 · Prototype, not ready for play',
+      row.storyFiles,row.views,[[1366,768],[1344,798]]);
     section.className='adventure-title';
     const note=document.createElement('p');
     note.className='note';
-    note.textContent=(first?
-      'Talk to Annie. Look at the piper. Will Kirsty share her oatcakes, keep them or take out her spindle? The next picture follows her onto the deck if she shares.':
-      'Start a new game, type TEACHER and choose “2. The hold”. Talk to Annie. Look at the piper. Use your bunk and choose to keep the oatcakes. Use your bunk again to see what happens two weeks later. Talk to Donald.')+
+    note.textContent=row.directions+
       ' The layout of the hold is imagined. The silent recording shows the adventure at phone size. If it’s playing, choose “Show still”. Select the picture for a closer look.';
     section.querySelector('.sub').after(note);
-    addMotion(section.querySelector('figure:last-child'),holdFolder+(first?'8':'10')+'-motion.webp',
-      first?'Donald points up. Mother lowers the blanket. The lantern swings and its reflection shifts on the boards.':
-        'Donald reaches out to touch the mould on an oatcake. Kirsty leans towards him. The lantern sways above them.',row.label);
+    addMotion(section.querySelector('figure:last-child'),holdFolder+row.holdVisit+'-motion.webp',
+      row.movement,row.label);
     pictures.replaceChildren(section);
     return;
   }

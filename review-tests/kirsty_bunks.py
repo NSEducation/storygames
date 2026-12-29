@@ -2,7 +2,7 @@
 
 Compare both approaches. Play through Home and down the hatch, or visit
 Seanmhair and watch the hills from the rail. Try --drawing against the
-previous game and --fallback to exercise missing WebP images below deck.
+1.8.15 game and --fallback to exercise missing WebP images below deck.
 Supply --evidence DIR for screenshots. No game state is injected.
 """
 import argparse
@@ -135,6 +135,12 @@ def check(browser, args, width, reduced):
             for target in actors + ['bunks', 'otherbunks', 'lantern', 'barrels', 'wool', 'hatch']:
                 data = ev('id=>__aud.tapPoint(id)', target)
                 assert data.get('share', 0), (target, data)
+        elif n == 11 and painted:
+            wait('__aud.hold().active')
+            assert ev('[__aud.hold().page,cv.width,cv.height]') == [11, 1344, 798]
+            assert ev('typeof cv.onclick === "function"')
+            assert sorted(p['id'] for p in ev('__aud.people()')) == [
+                'annie8', 'donald8', 'girls11', 'mother8', 'spinner11']
         elif n in (8, 10, 11, 12):
             assert ev('[!!__aud.hold?.().active,cv.width,cv.height,cv.onclick]') == [
                 False, 320, 190, None]
@@ -308,8 +314,10 @@ def check(browser, args, width, reduced):
         scene(11)
         assert ev('__gp.count("spindle")') == 1
         act('item', (128,139), 'tuft')
-        act('talk', (212,160), 'Annie watches')
-        act('talk', (270,149), 'storm', 'wrong about that')
+        scene(11, 1)
+        act('talk', (247,120) if painted else (212,160), 'Annie watches')
+        scene(11, 2)
+        act('talk', (294,120) if painted else (270,149), 'storm', 'wrong about that')
 
     def dance():
         choose(0)
