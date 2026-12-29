@@ -156,7 +156,8 @@ def check(browser, args, width):
         act('look blankets', 302, 85, 'Then the sickness')
 
     def bunk():
-        act('use bunk', 64, 112, 'both hands', 'gale')
+        xy = (41, 66) if html is args.page else (64, 112)
+        act('use bunk', *xy, 'both hands', 'gale')
 
     def hugh():
         act('talk Hugh', 181, 148, 'opens the sack', 'careful man')

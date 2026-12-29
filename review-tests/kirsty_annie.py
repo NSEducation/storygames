@@ -73,18 +73,16 @@ def check(browser, args, width, reduced):
         print(prefix, key, text)
         p.wait_for_timeout(200)
         if key and (painted or args.fallback):
-            # The two conversations use the new panel, including with the old
-            # drawing on image failure. The storm uses the original overlay.
+            # The gale continues the lower reading panel after either visit.
             scene = ev('__gp.scene()')
             picture = cv.bounding_box()
             panel = p.locator('#box').bounding_box()
             top = (panel['y']-picture['y'])*190/picture['height']
-            if key.endswith('-gale'):
-                assert scene == 'p15' and not ev('!!document.querySelector("#game.visits")')
-                assert 0 < top < 180, (picture, panel)
+            assert scene in (('p15',) if key.endswith('-gale') else ('p13','p14'))
+            if key.endswith("-gale") and args.fallback:
+                assert not ev('!!document.querySelector("#game.visits")') and 0 < top < 180
             else:
-                assert scene in ('p13','p14') and ev('!!document.querySelector("#game.visits")')
-                assert top >= 180, (key, picture, panel)
+                assert ev('!!document.querySelector("#game.visits")') and top >= 180, (key, picture, panel)
         if key:
             shot(key)
         hit('#box p') if phone else p.keyboard.press('Enter')
@@ -322,7 +320,11 @@ def check(browser, args, width, reduced):
             print(prefix, key+tag+'-gale', after[:5], after[-1])
             assert after[:3] == ['p15',0,7] and after[3] == entry[3], after
             assert len(after[4]) == 1 and not ev('__told.left')
-            assert ev('[!!__aud.hold().active,cv.width,cv.height,cv.onclick]') == [False,320,190,None]
+            if args.drawing or args.fallback:
+                assert ev('[!!__aud.hold().active,cv.width,cv.height,cv.onclick]') == [False,320,190,None]
+            else:
+                assert ev('[__aud.hold().active,__aud.hold().page,cv.width,cv.height,typeof cv.onclick]') == [
+                    True,15,1344,798,'function']
             shot(key+tag+'-15')
             return after
 
