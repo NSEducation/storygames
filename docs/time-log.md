@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 247 | 747–947 |
+| Prompts or tasks | 500–700 | 248 | 748–948 |
 | Hands-on time | 30–50 hours | 452 minutes | 37 h 32 min to 57 h 32 min |
 | Active days | 29 | 8 new dates | 37 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 39 min to 59 h 25 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The five scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment, project planning and illustration questions add thirty-two minutes. The twenty-nine automatic follow-on batches on December 22 add twenty-nine tasks and no hands-on minutes. The five automatic batches on December 25 add five tasks, one active day and no hands-on minutes. The twenty-six automatic batches on December 26 add twenty-six tasks, one active day and no hands-on minutes. The nineteen automatic batches on December 27 add nineteen tasks, one active day and no hands-on minutes. The twenty-nine automatic batches on December 28 add twenty-nine tasks, one active day and no hands-on minutes. The eleven automatic batches on December 29 add eleven tasks, one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 39 min to 59 h 25 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The five scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment, project planning and illustration questions add thirty-two minutes. The twenty-nine automatic follow-on batches on December 22 add twenty-nine tasks and no hands-on minutes. The five automatic batches on December 25 add five tasks, one active day and no hands-on minutes. The twenty-six automatic batches on December 26 add twenty-six tasks, one active day and no hands-on minutes. The nineteen automatic batches on December 27 add nineteen tasks, one active day and no hands-on minutes. The twenty-nine automatic batches on December 28 add twenty-nine tasks, one active day and no hands-on minutes. The twelve automatic batches on December 29 add twelve tasks, one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -228,6 +228,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-29 | Codex (automatic) | 1 | 0 | Checked the view from the canoe and the piper’s ending and reduced the size of the two recordings. | [#341](https://github.com/NSEducation/storygames/pull/341) |
 | 2026-12-29 | Codex (automatic) | 1 | 0 | Painted Hugh opening his sack, checked the three routes and recorded the offer in play. | [#342](https://github.com/NSEducation/storygames/pull/342) |
 | 2026-12-29 | Codex (automatic) | 1 | 0 | Checked how Kirsty passes the wool in the hold and made it easier to reach on two visits. | [#343](https://github.com/NSEducation/storygames/pull/343) |
+| 2026-12-29 | Codex (automatic) | 1 | 0 | Checked three smaller gallery recordings from the shore, the snowy woods and the spring garden. | [#344](https://github.com/NSEducation/storygames/pull/344) |
 
 ## Starting point
 

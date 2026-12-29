@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A shell, snowshoe tracks and the spring planting · 29 December 2026
+
+[Review #344](https://github.com/NSEducation/storygames/pull/344) · [A shell in Kirsty’s hand](character-art.html#kirsty-shells) · [Following the tracks](character-art.html#kirsty-tracks) · [Mother asks Kirsty](character-art.html#kirsty-spring) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#a-shell-snowshoe-tracks-and-the-spring-planting--29-december-2026)
+
+Take the way along the shore, the path in the snow and the way to the spring garden. Compare the water and wildlife in each recording and look for the people behind the traces Kirsty notices. The three smaller gallery recordings leave the book, stills and answers in place. Next compare the harbour from the bow after each decision in the hold.
+
 ## Reaching the wool · 29 December 2026
 
 [Review #343](https://github.com/NSEducation/storygames/pull/343) · [Kirsty’s Adventure 1.8.22](../milling-table/kirsty-adventure/?scene=p8) · [Below deck](character-art.html#kirsty-below) · [Kirsty’s oatcakes](character-art.html#kirsty-bunk) · [Checks and sources](graphics-review.md#reaching-the-wool--29-december-2026)
