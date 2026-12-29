@@ -6,6 +6,22 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## A return to the shore · 29 December 2026
+
+[Review #357](https://github.com/NSEducation/storygames/pull/357) · [Kirsty’s Adventure 1.8.30](../milling-table/kirsty-adventure/) · [Compare the arrivals](review-pictures/hold-decisions/shore.webp)
+
+**Whose home?** Start [Kirsty’s Adventure](../milling-table/kirsty-adventure/). In a new game type TEACHER and choose “3. Piktuk”. Look at the trees and then the shore. Use the shore to follow Kirsty down to the shells. Read the opening line. Save before picking up the shell, then try another save after picking it up. Look at the posts and try once more. Compare Continue after reloading with Restore from the list.
+
+**Read what comes next.** In the earlier game Continue could repeat the opening. Restore could skip what Kirsty thinks about the people living here now, or leave out Mother’s call. After the correction the posts lead to Kirsty’s thought, then the trees bring her back to work. After a save at the posts only Mother’s call and the thought that comes with it remain. Check the shell in the bag and the score on both returns.
+
+**Walking and the bag.** On a phone, choose Walk, then press and hold the ground near each end of the shore’s lower edge. A touch here could select a slot in the bag. After walking, pick up the clam shell, choose Look, then tap the shell in the inventory. Compare its description with the shells on the sand. Check the bottom of other rooms separately, starting with the shelter.
+
+**Compare the arrivals.** In the phone comparison the previous game is on the left and the correction on the right. The top row follows the walk on the beach. The bottom row starts at the list. Look behind the barrels in October. Compare the route above with the route helping Donald in [#355](https://github.com/NSEducation/storygames/pull/355) and with [starting at the list](../milling-table/kirsty-adventure/?scene=p20). The earlier view could leave sand and shells in the storehouse picture. The storehouse now paints its own ground. A player coming by the beach can still have a shell in the bag. Check the words of the captain, the list, the three offers and History notes. The writer still obscures part of the list.
+
+**For local readers.** What does the shore tell Kirsty and what is she guessing? Compare the people at work by the canoe in 17 with the different directions of the two walks. Kirsty can no longer see the people working by the canoe. Their knowledge and rights do not depend on what she can see. [Pictou Landing First Nation](https://plfn.ca/about/) names Piktuk. Read [Zabrina Whitman on unceded rights and title](https://mikmaqrights.com/?p=581). Compare the memories of digging and cooking clams at A’se’k in [Story Layer 1, coauthored by the Pictou Landing Native Women’s Group](https://muse.jhu.edu/article/661289/pdf#page=5). Those memories concern a different time. They cannot locate Kirsty’s fictional walk or identify the makers of these particular posts and fires. Keep the question of whose account a student hears open.
+
+**Next.** Paint the September shore in 19. Keep the old fire sites distinct, clear the overlap of the shells and the posts and compare the view with [the book](review-pictures/hector/19.webp). Check the rack, the tree line, working hands, water and distant ship. Recheck the winter visits, including the bubbles and their secret in 26, the map and toboggan in 31 and the ending at 54. The drawing still needs its painting. Eight of 58 rooms have had a first painting pass, with 50 remaining and all 33 quests still open. Keep community, historical, Gaelic, maritime, classroom and accessibility review open.
+
 ## The spindle changes hands · 29 December 2026
 
 [Review #356](https://github.com/NSEducation/storygames/pull/356) · [Kirsty and the spindle](character-art.html#kirsty-spindle) · [Kirsty’s story](../milling-table/#character=kirsty)

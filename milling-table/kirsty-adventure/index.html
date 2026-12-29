@@ -298,7 +298,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.29', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · The spruce branches';
+const VERSION='1.8.30', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · The clam shell';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -5713,10 +5713,6 @@ const camp18={
   cv.width=show?this.clearing.naturalWidth:W;cv.height=show?this.clearing.naturalHeight:H;
   cv.style.imageRendering=show?'auto':'';
   ctx.scale(cv.width/W,cv.height/H);ctx.imageSmoothingEnabled=show;
-  // A fresh canvas has no floor below the gaps in the old storehouse drawing.
-  if(!show&&room===ROOMS.pstore){
-   ctx.fillStyle='#7a6a4a';ctx.fillRect(0,0,W,H);
-  }
  },
  // Match the nearer braid, raised chin and the sunlight of the joint lift,
  // including the corresponding eye overlays, on a room-local copy of the walk.
@@ -5996,6 +5992,12 @@ ROOMS.pshore={
 // square, very small, near the edge of her map."  54: "The next winter, she comes back. She has your thread wound around her wrist"
 const pbWin=()=>kOn(26,31)||ended(54);
 ROOMS.pbeach={
+ enter(){
+  if(!at(19))return;
+  // Keep a hold on the lower beach from reaching the inventory bar on phones.
+  if(!cv.onclick)cv.onclick=dayDeck.keepPress;
+  resumeHectorPage(19);
+ },
  tone:'quiet',scale:[128,.88,188,1.04],desc:()=>ended(54)?"The shore at Piktuk, winter 1775.":at(31)?"The shore at Piktuk, late winter.":pbWin()?"The shore at Piktuk, winter.":"The shore at Piktuk.",
  walk:[[[8,188],[8,140],[312,140],[312,188]]],
  light:()=>pbWin()?{tint:'#c8d0dc'}:null,
@@ -6047,6 +6049,8 @@ ROOMS.pstore={
  tone:'warm',scale:[128,.88,188,1.04],desc:"Piktuk, October 1773.",
  walk:[[[8,188],[8,146],[312,146],[312,188]]],
  bg(){const r=rng(20);
+  // Cover the ground behind the sacks and barrels on every approach.
+  R('#7a6a4a',0,0,W,H);
   kSky(['#9aa8b8','#c8ccc8','#e4d8b8'],60);cloud(60,16,36,'#eeeee8','#d4d4d0');
   poly('#3e5a44',[[0,56],[160,48],[320,54],[320,82],[0,82]]);pkForest(84,r,30,'#3a4a2e','#5a6a34');
   for(let k=0;k<10;k++)ell(k%2?'#b8642e':'#c8a03a',Math.floor(r()*320),66+Math.floor(r()*12),5,4);   // October: a few hardwoods turning
@@ -6738,7 +6742,7 @@ page(17,{chap:'3. Piktuk',room:'hbow',at:[150,170,'right'],setup:startHectorVisi
 // 18. Building the shelters (it leads on to October)
 page(18,{setup:startHectorVisit,room:'pshore',at:[180,170,'left']});
 // 19. The shore (the clam shell is here; it leads on to October)
-page(19,{room:'pbeach',at:[60,166,'right'],manual:1,
+page(19,{setup:startHectorVisit,room:'pbeach',at:[60,166,'right'],manual:1,
  hint:()=>["Mother will call you back to work soon."],
  async start(){await tell(19);await keep(19);goPage(20);}});
 // 20. October: the company's food, and the list (the list is a keepsake)
