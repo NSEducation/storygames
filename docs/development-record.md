@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Spinning in the hold · 29 December 2026
+
+[Review #334](https://github.com/NSEducation/storygames/pull/334) · [Kirsty’s Adventure 1.8.17](../milling-table/kirsty-adventure/) · [Who learns from whom?](character-art.html#kirsty-spinning) · [Checks and sources](graphics-review.md#spinning-in-the-hold--29-december-2026)
+
+Choose the wool below deck. Kirsty reaches into the bag, turns and shows the other girls how she draws out a thread. A woman who has spun for thirty years watches her hands. Listen to what each of them thinks of the weather. The picture counts Annie among the four girls. Please check the count and the shape and handling of the spindle. Five more visits to this room remain, beginning at the blanket screen in 12.
+
 ## The path to the kirk · 29 December 2026
 
 [Review #333](https://github.com/NSEducation/storygames/pull/333) · [The two views of Clachan](character-art.html#kirsty-clachan) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#the-path-to-the-kirk--29-december-2026)
