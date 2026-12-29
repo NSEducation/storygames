@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The first snow and the first field · 29 December 2026
+
+[Review #339](https://github.com/NSEducation/storygames/pull/339) · [The first snow](character-art.html#kirsty-snow) · [The first field of oats](character-art.html#kirsty-riverfarm) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#the-first-snow-and-the-first-field--29-december-2026)
+
+Compare Donald trying to read the tracks with Kirsty trying to read Mother’s face. Who has a chance to name what they see? The two new copies of the recordings save 938,294 bytes. The paintings, book and answers stay the same. Next follow both branches into the gale.
+
 ## Water and stories in the hold · 29 December 2026
 
 [Review #338](https://github.com/NSEducation/storygames/pull/338) · [Kirsty’s Adventure 1.8.19](../milling-table/kirsty-adventure/) · [A cup of water](character-art.html#kirsty-cup) · [Stories for Donald](character-art.html#kirsty-tales) · [Checks and sources](graphics-review.md#water-and-stories-in-the-hold--29-december-2026)
