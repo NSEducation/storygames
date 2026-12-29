@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The spruce roof and the list · 29 December 2026
+
+[Review #348](https://github.com/NSEducation/storygames/pull/348) · [A roof before dark](character-art.html#kirsty-shelter) · [The list at the storehouse](character-art.html#kirsty-list) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#the-spruce-roof-and-the-list--29-december-2026)
+
+Compare how Kirsty helps at the shelter and what she notices on the shore. Both routes reach the same dispute. The gallery keeps the original four seconds at the shelter and eight at the list. Next check the view beside the piper in the adventure.
+
 ## From the bow at Piktuk · 29 December 2026
 
 [Review #347](https://github.com/NSEducation/storygames/pull/347) · [Kirsty’s Adventure 1.8.24](../milling-table/kirsty-adventure/?scene=p17) · [From the bow](character-art.html#kirsty-bow) · [Checks and sources](graphics-review.md#from-the-bow-at-piktuk--29-december-2026)
