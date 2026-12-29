@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Beside the piper · 29 December 2026
+
+[Review #349](https://github.com/NSEducation/storygames/pull/349) · [Kirsty’s Adventure 1.8.25](../milling-table/kirsty-adventure/) · [Beside the piper](character-art.html#kirsty-passage) · [Checks and sources](graphics-review.md#beside-the-piper--29-december-2026)
+
+Share the oatcakes in the hold. After the dance, sickness and storm, talk to Hugh, look at his sack and use the hatch. Stand with the piper. Return to the sack and follow the other choices to the wider view at anchor. Both visits to the bow now have paintings. Next check closing the history note on 20 before the winter decision.
+
 ## The spruce roof and the list · 29 December 2026
 
 [Review #348](https://github.com/NSEducation/storygames/pull/348) · [A roof before dark](character-art.html#kirsty-shelter) · [The list at the storehouse](character-art.html#kirsty-list) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#the-spruce-roof-and-the-list--29-december-2026)

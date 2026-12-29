@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.117.0">
-<meta name="VERSION_LABEL" content="December 29, 2026 · From the bow at Piktuk">
+<meta name="VERSION" content="1.118.0">
+<meta name="VERSION_LABEL" content="December 29, 2026 · Beside the piper">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1291,6 +1291,11 @@ const kirstyBow={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[deckFolder+'earlier-17.jpg',deckFolder+'17.webp']
 };
+const kirstyPassage={
+  id:'kirsty-passage', label:'Beside the piper on the Hector', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[deckFolder+'earlier-56.jpg',deckFolder+'56.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1745,7 +1750,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2049,6 +2054,24 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),deckFolder+'17-motion.webp',
       'Kirsty walks towards Donald. He turns to speak. Light shifts on the water between the Hector and the shore.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyPassage){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('What does the piper remember?',
+      'Approaching Piktuk · September 1773 · Hidden ending · Prototype, not ready for play',
+      row.storyFiles,[
+        'Two small figures stand together on the deck. A wooded shore stretches across the water.',
+        'Kirsty rests her hand by two small shoes on the rail. She looks up at the piper, who glances her way as he plays. Beyond her, sunlight glints on the water below the trees.'
+      ],[[1366,768],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='In a new game, type TEACHER and choose “2. The hold”. Talk to Annie. Look at the piper, talk to him and share your oatcakes. On deck, talk to the piper and then to Annie. Look at the old men. Below deck, look at the blankets. Talk to Mother and choose to help. Use the water barrels and talk to Annie. In the storm, use the bunk and look at the hatch. Talk to Hugh, look at his sack and use the hatch. Choose to stand beside the piper. This is an imagined view. The silent recording shows the adventure at phone size. Choose “Show still” and select the picture for a closer look.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),deckFolder+'56-motion.webp',
+      'Kirsty glances down as the piper lifts his fingers from the chanter. Sunlight shifts on the water.',row.label);
     pictures.replaceChildren(section);
     return;
   }
