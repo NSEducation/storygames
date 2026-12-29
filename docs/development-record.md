@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A map in the snow · 29 December 2026
+
+[Review #359](https://github.com/NSEducation/storygames/pull/359) · [Kirsty’s Adventure 1.8.32](../milling-table/kirsty-adventure/) · [Compare the two steps](review-pictures/hold-decisions/map.webp) · [Watch the game](review-pictures/hold-decisions/map-motion.mp4) · [Checks and sources](graphics-review.md#a-map-in-the-snow--29-december-2026)
+
+Use the trail at 28. Ask the grandmother. Look at the drawing twice and compare a saved return. The winter shore still needs paintings. Next check the size of Mary’s gallery recordings before painting the storehouse at 20.
+
 ## A shell at Piktuk · 29 December 2026
 
 [Review #358](https://github.com/NSEducation/storygames/pull/358) · [Kirsty’s Adventure 1.8.31](../milling-table/kirsty-adventure/) · [See the shell](character-art.html#kirsty-clam) · [Watch the game](review-pictures/piktuk-landing/19-motion.mp4) · [Checks and sources](graphics-review.md#a-shell-at-piktuk--29-december-2026)
