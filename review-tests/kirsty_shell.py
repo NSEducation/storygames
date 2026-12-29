@@ -1,11 +1,13 @@
 """Play the shore in offline Chromium. Use --previous OLD to save in a previous
 release and --page FILE to load those saves in a candidate. All progress comes
-from game controls. Check the printed paragraphs as well as the saved state.
+from game controls. For the painted visit use --painting or --missing sand
+or --missing child. Check the printed paragraphs as well as the saved state.
 """
 import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import shutil
 from urllib.parse import urlsplit
 
@@ -17,7 +19,7 @@ ROOM = '/milling-table/kirsty-adventure/'
 HEIGHT = {390: 844, 1366: 768}
 
 
-def check(browser, assets, source, previous, width):
+def check(browser, assets, source, previous, width, args):
     phone = width == 390
     ctx = browser.new_context(viewport=dict(width=width, height=HEIGHT[width]),
                               is_mobile=phone, has_touch=phone, offline=True,
@@ -132,6 +134,133 @@ def check(browser, assets, source, previous, width):
         command(('take shell', 'look posts', 'look trees')[k])
         line(('in your pocket', words[1], words[2])[k])
 
+    def picture():
+        idle()
+        cv = p.locator('#cv')
+        painted = not args.missing
+        if painted:
+            wait('__aud.beach().active')
+            assert cv.evaluate('c => c.width') >= 960
+        else:
+            assert not ev('__aud.beach().active') and cv.evaluate('c => c.width') == 320
+            assert ev('__gp.xy().slice(0, 2)') == [60, 166]
+
+        def shot(key):
+            if args.capture:
+                p.screenshot(path=args.capture / f'{width}-{key}.jpg', quality=94)
+
+        def tap(verb, x, y, label, phrase):
+            idle()
+            hit(f'#bar [data-v={verb}]')
+            r = cv.bounding_box()
+            point = (r['x'] + x*r['width']/320, r['y'] + y*r['height']/190)
+            if phone:
+                p.touchscreen.tap(*point)
+            else:
+                p.mouse.move(*point)
+                assert p.is_visible('#sceneLabel')
+                p.mouse.click(*point)
+            assert p.text_content('#sceneLabel') == label, (x, y, p.text_content('#sceneLabel'))
+            if phrase:
+                line(phrase)
+
+        def coverage():
+            # Under Use, shells at her feet still take the hand. Check
+            # ordinary identification with Look before and after the lift.
+            hit('#bar [data-v=look]')
+            ids = ['shells', 'posts', 'rings', 'trees', 'harbour', 'back', 'me']
+            shares = ev('ids => ids.map(id => __aud.tapPoint(id).share)', ids)
+            assert shares == [100] * len(ids), dict(zip(ids, shares))
+
+        def motion():
+            hit('#bar [data-v=menu]')
+            hit('#box [data-a=motion]')
+            hit('#box [data-a=close]')
+            idle()
+
+        shot(args.missing or 'shore')
+        if painted:
+            coverage()
+            # Compare the ship reflection, moving edge, timber and entire frame.
+            changes = """async () => {
+                const c = cv.getContext('2d'), k = cv.width/320
+                const areas = [[25,84,58,20],[4,119,20,8],[169,86,3,14],[0,0,320,190]]
+                const read = a => c.getImageData(...a.map(n => n*k)).data
+                const before = areas.map(read)
+                await new Promise(r => setTimeout(r, 1050))
+                return areas.map((a,i) => {
+                    const now = read(a)
+                    let n = 0
+                    for (let j = 0; j < now.length; j += 4) {
+                        if (now[j] !== before[i][j]) n++
+                    }
+                    return n
+                })
+            }"""
+            assert ev('__gp.motion()') == (not phone)
+            if not phone:
+                motion()
+            assert not any(ev(changes))
+            motion()
+            delta = ev(changes)
+            print(width, 'reflection, wash, post, frame', delta)
+            assert delta[0] and delta[1] and not delta[2]
+            if phone:
+                motion()
+            for x, y in [(171, 106), (210, 69), (244, 96)]:
+                tap('look', x, y, 'the posts', 'Posts stuck')
+            for x in (202, 274):
+                tap('look', x, 132, 'the black rings', 'Black rings of old fires.')
+            tap('look', 285, 45, 'the trees', 'People live here now')
+            tap('look', 62, 60, 'the harbour', 'The harbour.')
+            tap('use', 9, 167, 'the way back', 'Not yet.')
+            tap('look', 132, 124, 'yourself', 'Kirsty')
+            tap('look', 94, 149, 'the clam shells', 'Archaeologists')
+        else:
+            tap('look', 171, 150, 'the posts', 'Posts stuck')
+        tap('look', 82, 127, 'the clam shells', 'Archaeologists')
+        tap('use', 82, 127, 'the clam shells', None)
+        wait('!!__gp.msg()')
+        if painted:
+            assert ev('__aud.beach().phase') == 'lift'
+            b = cv.bounding_box()
+            assert p.locator('#box').bounding_box()['y'] > b['y'] + b['height']*151/190
+            shot('lift')
+        line('in your pocket')
+        idle()
+        if painted:
+            coverage()
+            assert ev('__gp.xy().slice(0, 2)') == [72, 151]
+            shot('raised')
+            # The player can still walk with motion off. Use both edges and
+            # the lowest row. Come back to the upright from the other side.
+            hit('#bar [data-v=walk]')
+            hit('#spdb')
+            for key, stop in [('ArrowDown', 'y >= 184'), ('ArrowLeft', 'x < 37'),
+                              ('ArrowRight', 'x > 293'), ('ArrowUp', 'y < 149')]:
+                p.keyboard.down(key)
+                try:
+                    wait('() => {const {x,y}=__gp.hero(); return ' + stop + '}')
+                finally:
+                    p.keyboard.up(key)
+                idle()
+                shot(key)
+            hit('#spdb')
+            saved = state()
+            command('save')
+            line('Game saved.')
+            command('restore')
+            line('Game restored.')
+            assert state() == saved
+        command('take shell')
+        line('There are thousands')
+        bag()
+        tap('look', 171, 106 if painted else 144, 'the posts', words[1])
+        tap('look', 285 if painted else 248, 45 if painted else 72, 'the trees', words[2])
+        normal, _ = store('shore')
+        assert normal['score'] == 11 and normal['inv'] == ['shell'] and not normal['unread']
+        assert not ev('__aud.beach().active') and cv.evaluate('c => c.width') == 320
+
     def walk():
         idle()
         hit('#bar [data-v=walk]')
@@ -186,6 +315,9 @@ def check(browser, assets, source, previous, width):
         hit('#bnew')
         line('Kirsty MacKay')
         land(True)
+        if args.painting or args.missing:
+            picture()
+            return
         walk()
         step(0)
         bag()
@@ -247,10 +379,23 @@ if __name__ == '__main__':
     parser.add_argument('--page', type=Path)
     parser.add_argument('--previous', type=Path)
     parser.add_argument('--width', type=int, choices=list(HEIGHT))
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--painting', action='store_true', help='Check the interactive painting only')
+    group.add_argument('--missing', choices=['sand', 'child'], help='Check the earlier drawing only')
+    parser.add_argument('--capture', type=Path)
     args = parser.parse_args()
+    if args.capture:
+        args.capture.mkdir(parents=True, exist_ok=True)
     source = (args.page or args.assets / ROOM.strip('/') / 'index.html').read_bytes()
     previous = args.previous.read_bytes() if args.previous else None
     print('Adventure SHA-256', sha256(source).hexdigest())
+    if args.missing:
+        page, plate = source.split(b'const beach19=', 1)
+        pattern = rb"this\." + args.missing.encode() + rb"\.src='data:image/webp;base64,[^']*';"
+        plate, count = re.subn(pattern, b'', plate, count=1)
+        assert count
+        source = page + b'const beach19=' + plate
+        print('Missing', args.missing)
     if previous:
         print('Saving on SHA-256', sha256(previous).hexdigest())
     with sync_playwright() as pw:
@@ -259,5 +404,5 @@ if __name__ == '__main__':
                                            '--host-resolver-rules=MAP * ~NOTFOUND',
                                            '--disk-cache-size=1', '--media-cache-size=1'])
         for width in [args.width] if args.width else HEIGHT:
-            check(browser, args.assets.resolve(), source, previous, width)
+            check(browser, args.assets.resolve(), source, previous, width, args)
         browser.close()
