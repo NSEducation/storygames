@@ -6,6 +6,22 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Mary on the road and on the ward · 29 December 2026
+
+[Review #360](https://github.com/NSEducation/storygames/pull/360) · [Port Hood](character-art.html#mary-district) · [London](character-art.html#mary-london) · [The ward](character-art.html#mary-frank) · [Mary’s story](../milling-table/#character=mary)
+
+**What is Mary stepping around?** Compare her raised hem on the [Port Hood road](review-pictures/the-district-nurse/502-motion.mp4) with her step into the [rain in London](review-pictures/london-rain/509-motion.mp4). At 501 these are alternative futures. On the district route follow the bag and the direction of Mother’s gaze. At 509 bring the other nurse’s book and the carter into the conversation. In each place, what might another person hear and what would Mary choose to let them think?
+
+**Who makes the ward laugh?** In [Frank’s joke](review-pictures/frank-and-mary/522-motion.mp4), look along the beds. What does the man beside Frank decide to tell Mary? Who is resting? Follow the other reply as well as 523. In *The Words We Carry*, compare Frank working with his father at 900, the humour at 905 and the exchange at 942. His knowledge and choices extend well beyond Mary’s story. After meeting the girl on Kirsty’s route, check the door to 542.
+
+**Questions for readers.** What can we tell about local nursing in Port Hood from the [history of visiting nurses](https://parks.canada.ca/culture/designation/evenement-event/infirmieres-ordre-victoria-victorian-order-nurses)? Check the local arrangements and the date of [the lifeboat work](https://cbww1.ca/eng/stories/helen-kendall.php). Mary’s employer is unnamed. [Nova Scotia’s Part in the Great War, pp. 203–204](https://www.gutenberg.org/files/64101/64101-h/64101-h.htm#Page_203) describes nurses reporting to London for assignments in England. Mary’s posting and this particular street are imagined.
+
+**Which paths meet?** Frank’s choice to teach in England at 944 keeps him there through the Armistice. His return through 946 leaves room for a meeting in France. Neither path records this fever. The man in the next bed is unnamed. Check with [Pictou Landing First Nation](https://plfn.ca/about/), other Mi’kmaw readers and Gaelic speakers how the joke, the exchange at 523 and the uncertain family connection at 542 come across. Compare [the two languages on page 23](https://novascotia.ca/treaty-education/treaty-education-brochure-gaelic.pdf#page=23). What does a reader miss about land and language by taking the hidden route past 524? Keep local, historical, cultural, language and classroom review open.
+
+**Check the recordings.** These smaller gallery files follow [#279](https://github.com/NSEducation/storygames/pull/279), [#286](https://github.com/NSEducation/storygames/pull/286) and [#297](https://github.com/NSEducation/storygames/pull/297). The book, still paintings and MP4 videos are unchanged. Watch the sky and water at 502, drops and ripples at 509 and window light and dust at 522. Pause the linked videos in the first two seconds. In the gallery choose “Show still”. Compare hands, hems, faces, the reins and the man under the blanket. People stay still. Each loop still lasts eight seconds. The gallery saves 2,150,800 bytes across the three recordings.
+
+**Next.** [The snow map at 31](https://github.com/NSEducation/storygames/pull/359) leaves the winter shore open for painting. Nine of 58 rooms have a new painting on at least one visit. Next paint the October storehouse at 20. Follow the shelter and shore routes and try a chapter start. Look for Donald counting, the old man writing, the list on the table and all three offers. Check what the people can choose and why the families keep a record. Keep the copy of the list and the words about the captain available on every route.
+
 ## A map in the snow · 29 December 2026
 
 [Review #359](https://github.com/NSEducation/storygames/pull/359) · [Kirsty’s Adventure 1.8.32](../milling-table/kirsty-adventure/) · [Compare the two steps](review-pictures/hold-decisions/map.webp) · [Watch the game](review-pictures/hold-decisions/map-motion.mp4)
