@@ -6,6 +6,26 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## The winter decision · 29 December 2026
+
+[Review #350](https://github.com/NSEducation/storygames/pull/350) · [Kirsty’s Adventure 1.8.26](../milling-table/kirsty-adventure/?scene=p20) · [Phone comparison](review-pictures/hold-decisions/winter.webp)
+
+**Before using the captain’s story.** Ask the class how we know what happened at the storehouse in Piktuk. In [Patterson, printed pages 85–86](https://archive.org/stream/historyofcountyo00pattuoft/historyofcountyo00pattuoft_djvu.txt) the order to march is reported as a story. The statement about payment comes from one supplier speaking of his own credit. Check the captain’s identity, the governor’s role and the dates with local historians. Compare [Kennedy, pages 67–68](https://gaelic.novascotia.ca/sites/default/files/files/Gaelic-Report.pdf#page=73) on the cash option and the use of force with the words in the adventure. The story, history note and quiz still need that review.
+
+**Three possible winters.** At [the list](../milling-table/kirsty-adventure/?scene=p20), talk to Father, use the list and talk to the writer. Use the shelter to stay at Piktuk. Talk to Father to walk to Truro for potatoes. Talk to the girls about going to work for another family. Each is a separate offer. Close the history note once. Read both buttons. Try “Not yet”, then another offer. In a full game the choice takes you to the next part of the story. In a single scene you can see where the choice leads and stay in the scene.
+
+**What changed.** On a 390 × 844 phone layout at the teacher chapter, one tap near the middle of the paragraph also chose the answer underneath it. The score went from seven to eight and the first snow began. With the correction the score is still seven. Both answers wait for the player. Holding Enter could also choose immediately. The wider view with an ordinary mouse click already waited. Compare the [phone screens](review-pictures/hold-decisions/winter.webp). No illustration changed here.
+
+**A second problem with the note.** Save before reading it. Decline the first offer and restore the bookmark. The unread note could disappear. Continuing a saved game could bring back the three paragraphs already read. The game now remembers the paragraph and whether the note was read on this visit. In an older save the game can only use the list of notes it finds. An earlier chapter visit may make a note count as read. Reopen the chapter to read it again.
+
+**What the offers mean.** [Patterson, pages 86–87](https://archive.org/stream/historyofcountyo00pattuoft/historyofcountyo00pattuoft_djvu.txt) describes mothers hiring out and boys and girls bound until they came of age. Ask who could agree to terms, leave or earn pay. A button in the game cannot answer those questions. Ask whose labour, writing and negotiations we see and whose we hear about. The fires and posts on the shore and the people seen from the ship matter. Neither absence from this picture nor later help implies consent to settlement in unceded Mi’kma’ki.
+
+**The older pictures.** Compare the close view beside the piper with the wider bow, then the ways ashore at 18 and 19. Small upright figures make postures, faces and attention hard to read. Kirsty can overlap Donald. One child stands for the girls. The writer covers the list. Look under the trees when arriving from a chapter, the shelters or the beach. Earlier buildings, dark patches, water or shells remain in a strip behind the storehouse. Keep these pictures open. Check the fallback drawings, the edges and every arrival when painting the shore.
+
+**Checks.** At 390 × 844 and 1366 × 768 in Chromium, try all three offers, decline, change the answer, save before the note and after it, restore and continue. On the way to work, listen for an extra pause that used to follow a repeated offer. The offer now counts as the reply. The story, notes, quiz, labels, score rules, audio, storage key and pictures are unchanged. Human historical, Gaelic, Mi’kmaw and classroom review, listening, a screen reader and physical devices remain open.
+
+**Whose account survives?** Read [Pictou Landing First Nation’s account of Piktuk](https://plfn.ca/about/), [land and water use in the community newsletter, page 7](https://plfn.ca/wp-content/uploads/2022/05/PIKTUK-AKNUTMAQNIssue7.2022.pdf#page=7) and [Kwilmu’kw Maw-klusuaqn on rights and title](https://mikmaqrights.com/?p=581). These provide context for continuing knowledge, livelihood and decisions. They cannot supply a particular person’s actions that day. Check the governor’s dates separately from the reported order. Compare the unnamed commander in Kennedy with the name given in the note. Recheck the later references to a shell at 29 after taking 18, and a lesson at 53 after work at 40.
+
 ## Beside the piper · 29 December 2026
 
 [Review #349](https://github.com/NSEducation/storygames/pull/349) · [Kirsty’s Adventure 1.8.25](../milling-table/kirsty-adventure/) · [Beside the piper](character-art.html#kirsty-passage)

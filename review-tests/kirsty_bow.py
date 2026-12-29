@@ -229,8 +229,7 @@ def play(browser, args, route, width, reduced):
         if args.largest and key in ('history','shore','trees','question','document'):
             scroll_text(key,text)
         if phone:
-            # Outside this chapter a touch on the note can land on the winter choice.
-            if key=='20-note' or args.baseline and key in ('history','56-note'):
+            if args.baseline and key in ('history','56-note','20-note'):
                 p.touchscreen.tap(5,110)
             else:
                 hit('#box p')
