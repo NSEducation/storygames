@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A hiding game and a map in the snow · 29 December 2026
+
+[Review #335](https://github.com/NSEducation/storygames/pull/335) · [A hiding game](character-art.html#kirsty-peek) · [A map in the snow](character-art.html#kirsty-snow-map) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#a-hiding-game-and-a-map-in-the-snow--29-december-2026)
+
+Look past Kirsty’s shoulder as her friend peeks out in return. Later, find the little square her grandmother marks in the snow. The two smaller gallery recordings save 1,202,340 bytes. The book, paintings and videos stay the same. The next stop in Kirsty’s Adventure is the blanket screen.
+
 ## Spinning in the hold · 29 December 2026
 
 [Review #334](https://github.com/NSEducation/storygames/pull/334) · [Kirsty’s Adventure 1.8.17](../milling-table/kirsty-adventure/) · [Who learns from whom?](character-art.html#kirsty-spinning) · [Checks and sources](graphics-review.md#spinning-in-the-hold--29-december-2026)
