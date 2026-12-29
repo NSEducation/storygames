@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Reading the history at the list · 29 December 2026
+
+[Review #354](https://github.com/NSEducation/storygames/pull/354) · [Kirsty’s Adventure 1.8.28](../milling-table/kirsty-adventure/) · [Phone comparison](review-pictures/hold-decisions/history.webp) · [Checks and sources](graphics-review.md#reading-the-history-at-the-list--29-december-2026)
+
+At the list open History notes and check the first line and the controls. Try it from both landings, enlarge the writing and turn the screen. Next paint 18 and check the shore at 19.
+
 ## Donald and the stone · 29 December 2026
 
 [Review #353](https://github.com/NSEducation/storygames/pull/353) · [Packing at home](character-art.html#kirsty-clachan) · [Kirsty’s story](../milling-table/#character=kirsty) · [Checks and sources](graphics-review.md#donald-and-the-stone--29-december-2026)

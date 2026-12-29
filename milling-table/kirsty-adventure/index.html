@@ -221,13 +221,13 @@ button:enabled:hover{filter:brightness(1.1)}
 body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:auto;z-index:6}
 #game.cover #status #sgSuggest{position:relative;inset:auto}
 #game.cover #status>:not(#sgSuggest){display:none}
-#game.cover #status #sgSuggest,#game.lochside #status #sgSuggest{min-width:44px;min-height:44px}
+#game.cover #status #sgSuggest,#game.lochside #status #sgSuggest,#game:has(#ov.show) #status #sgSuggest{min-width:44px;min-height:44px}
 #game.cover #ov.show{padding-top:64px}
 #game.cover:has(#ov.show) #status #sgSuggest{position:fixed;inset:8px 8px auto auto}
-/* At the shore, leave the toolbar in place even when a note opens. */
-#game.lochside:has(#ov.show) #status #sgSuggest{position:relative;inset:auto;height:auto}
+/* Keep the listening and suggestion buttons above the reading area in every room. */
+#game:not(.cover):has(#ov.show) #status #sgSuggest{position:relative;inset:auto;height:auto}
 @media(max-height:590px){#game.lochside #status .w{display:none}}
-#game.lochside #ov.show{padding-top:var(--reading-top,64px)}
+#game:not(.cover) #ov.show{padding-top:var(--reading-top,64px)}
 /* Keep the ship and the family in view during the hillside conversation. */
 @media(min-height:591px){
  #game.lochside #ov.show:has(.more,[data-a=o0]){align-items:flex-end}
@@ -257,8 +257,8 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 }
 /* A short screen may be scrolled to reach the actions. Keep the listening controls in view. */
 @media(max-height:450px){
- #game.lochside:has(#ov.show) #status{position:sticky;top:0;z-index:6;pointer-events:none}
- #game.lochside:has(#ov.show) #status :is(#rab,#snd,#sgSuggest){pointer-events:auto}
+ #game:not(.cover):has(#ov.show) #status{position:sticky;top:0;z-index:6;pointer-events:none}
+ #game:not(.cover):has(#ov.show) #status :is(#rab,#snd,#sgSuggest){pointer-events:auto}
 }
 </style>
 </head>
@@ -291,7 +291,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.27', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · Building the shelter';
+const VERSION='1.8.28', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · Reading History notes';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -427,9 +427,10 @@ GLOSS.push({k:'treaties',w:'treaties',say:'TREE-teez',mean:'Between 1725 and 177
 const ov=$('#ov'),box=$('#box'),cardEl=$('#card');
 // On narrow screens the controls may wrap. Measure the actual space above the note.
 const readingSpace=new ResizeObserver(()=>{
- if((room===ROOMS.lochside||room===ROOMS.smhouse||room===ROOMS.home73||room===ROOMS.clachan||room===ROOMS.hdeck||room===ROOMS.hbow||belowDeck.active)&&ov.classList.contains('show')){
+ if(ov.classList.contains('show')){
   const rail=$('#status').getBoundingClientRect();
   ov.style.setProperty('--reading-top',(Math.max(rail.height,rail.bottom)+8)+'px');
+  raLift();
  }
 });
 readingSpace.observe(ov,{box:'border-box'});
@@ -444,14 +445,14 @@ function pushMsg(m){return new Promise(res=>{m.res=res;msgQ.push(m);if(!msgCur&&
 const say=(text,title)=>pushMsg({text,title});
 const talk=(who,text)=>pushMsg({text,who});
 function note(text,title){if(S&&!S.notes.includes(text))S.notes.push(text);return pushMsg({text,title:title||'History note',cls:'note'});}
-function nextMsg(){msgCur=msgQ.shift()||null;if(!msgCur){if(!dlgOpen)ov.classList.remove('show');return;}const m=msgCur;box.className='box'+(m.cls?' '+m.cls:quiet()?' quiet':'');box.innerHTML=(m.who?spkHtml(m.who):m.title?'<h2>'+esc(m.title)+'</h2>':'')+'<p>'+esc(m.text)+'</p>'+glossHtml(m.text)+'<span class="more" aria-hidden="true">&#9660;</span>';paintPortraits();box.scrollTop=0;ov.classList.add('show');shownAt=performance.now();}
+function nextMsg(){msgCur=msgQ.shift()||null;if(!msgCur){if(!dlgOpen)ov.classList.remove('show');return;}const m=msgCur;box.className='box'+(m.cls?' '+m.cls:quiet()?' quiet':'');box.innerHTML=(m.who?spkHtml(m.who):m.title?'<h2>'+esc(m.title)+'</h2>':'')+'<p>'+esc(m.text)+'</p>'+glossHtml(m.text)+'<span class="more" aria-hidden="true">&#9660;</span>';paintPortraits();ov.classList.add('show');box.scrollTop=0;shownAt=performance.now();}
 function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;if(readingScroll())box.scrollTop=0;const m=msgCur;msgCur=null;m.res();nextMsg();}
-function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;box.scrollTop=0;ov.classList.add('show');paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
+function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;ov.classList.add('show');box.scrollTop=0;paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
 function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
-// At Loch Broom, aboard the Hector, at the shelter and at the storehouse, a press can uncover an answer or toolbar control
+// In any room, a press on the shared reading panel can uncover an answer or toolbar control
 // before the finger lifts. Ignore only the click from that same release.
-const lochInput=()=>at(1)||at(4)||at(7)||at(8)||at(9)||room===ROOMS.hbow||room===ROOMS.hhold||room===ROOMS.pshore||room===ROOMS.pstore||room===ROOMS.smhouse||room===ROOMS.home73;
+const lochInput=()=>at(1)||at(4)||at(7)||at(8)||at(9)||at(50)||room===ROOMS.hbow||room===ROOMS.hhold||room===ROOMS.pshore||room===ROOMS.pstore||room===ROOMS.smhouse||room===ROOMS.home73;
 const lochPresses=new Set();
 let lochRelease=null;
 function clearLochPress(e){
@@ -466,11 +467,11 @@ document.addEventListener('pointerup',e=>{
 $('#game').addEventListener('click',e=>{
  if(lochRelease===null||e.pointerId!==lochRelease)return;
  lochRelease=null;
- if(e.detail&&lochInput()){e.preventDefault();e.stopPropagation();}
+ if(e.detail){e.preventDefault();e.stopPropagation();}
 },true);
 // A swipe through a long passage is for reading. Let the browser scroll,
 // and advance on a click only when the gesture was a tap.
-const readingScroll=()=>(room===ROOMS.hbow||room===ROOMS.pshore||room===ROOMS.pstore)&&msgCur&&box.scrollHeight>box.clientHeight;
+const readingScroll=()=>msgCur&&box.scrollHeight>box.clientHeight;
 box.addEventListener('click',e=>{
  if(readingScroll()){e.stopPropagation();dismiss();}
 });
@@ -480,7 +481,7 @@ ov.addEventListener('pointerdown',e=>{
  e.preventDefault();
  const before=msgCur;
  dismiss();
- if(before&&before!==msgCur&&lochInput())lochPresses.add(e.pointerId);
+ if(before&&before!==msgCur)lochPresses.add(e.pointerId);
 });
 // a conversation with choices: the player picks what Lizzie says, as often as they like, until they say goodbye.
 // topics: {q: what Lizzie says, a: what happens, when: only offered if true, k: a short key (offered once), end: closes the talk}
@@ -886,14 +887,14 @@ document.addEventListener('keydown',e=>{
  if(msgCur){
   if(e.key==='Enter'||e.key===' '||e.key==='Escape'){
    e.preventDefault();
-   // A key held through the branch or Father’s reply must not skip the next paragraph.
-   if(!e.repeat||room!==ROOMS.pshore)dismiss();
+   // A key held through a reply must not skip the next paragraph.
+   if(!e.repeat)dismiss();
   }
   return;
  }
  if(dlgOpen){
   // A held key can follow focus from a note or command to the first answer.
-  if(e.repeat&&(e.key==='Enter'||e.key===' ')&&lochInput()&&(ended(56)||/^o[0-9]+$/.test(e.target.dataset?.a)))e.preventDefault();
+  if(e.repeat&&(e.key==='Enter'||e.key===' ')&&(S.f.fin||/^o[0-9]+$/.test(e.target.dataset?.a)))e.preventDefault();
   if(e.key==='Escape'&&dlgClosable)closeDialog();
   return;
  }
