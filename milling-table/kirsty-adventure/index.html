@@ -251,6 +251,18 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 #game.visits #box:has(.more){max-width:min(100%,48em);padding:.48em .65em;line-height:1.21}
 #game.visits #box:has(.more) :is(p,.more){display:inline}
 #game.visits #box .more{margin-left:.3em}
+/* Keep the map visible above a phone's text or below a wide screen's text. */
+#game.snow31 #ov.show:has(.more){align-items:flex-end;padding-inline:6px;padding-bottom:6px}
+#game.snow31 #box:has(.more){
+ max-width:min(100%,48em);padding:.48em .65em;line-height:1.21;
+ max-height:clamp(7em,calc(100dvh - var(--reading-top,64px) - var(--gw)*190/320),100%);
+}
+#game.snow31 #box:has(.more) :is(p,.more){display:inline}
+#game.snow31 #box .more{margin-left:.3em}
+@media(min-width:700px),(max-height:529px){
+ #game.snow31 #ov.show:has(.more){align-items:flex-start}
+ #game.snow31 #box:has(.more){max-height:clamp(3.5em,calc(var(--gw)*100/320 - 12px),100%)}
+}
 /* At the shelter this one line accompanies the children's joined grip. */
 @media(min-width:700px) and (min-height:591px){
  #game #ov.show:has(#box.lift18){align-items:flex-end;padding-bottom:6px}
@@ -298,7 +310,7 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.31', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · Signs on the shore';
+const VERSION='1.8.32', VERSION_LABEL='Kirsty’s Adventure · December 29, 2026 · The map in the snow';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -635,8 +647,13 @@ async function startScene(id){
  checkpoint=snap();lsSet('auto',checkpoint);if(sc.chap){const r=lsGet('reach')||{};r[id]=checkpoint;lsSet('reach',r);}
  hold=false;if(sc.start)await runStart(sc);else S.f['st_'+id]=1;
 }
-function prepRoom(r){if(r.swim&&(r.dirty||!r.bgc||!r.mask||r.swimKey)){const ok=r.swimOK()?(r.swimKey?r.swimKey():1):0;if(ok!==r.swimOn||!r.mask){r.swimOn=ok;r.walk0=r.walk0||r.walk;r.walk=ok?r.walk0.concat(val(r.swim)):r.walk0;r.mask=null;}}if(!r.mask)buildMask(r);if(!r.bgc||r.dirty){r.bgc=r.bgc||mk(W,H);g=r.bgc.getContext('2d',{willReadFrequently:true});g.clearRect(0,0,W,H);g.canvas.skyLine=0;g.canvas.boards=false;g.canvas.lights=[];r.bg();{const se=r.bgc._sea;r.seaM=null;if(se){const now=g.getImageData(0,se.y0,W,se.y1-se.y0).data,m=new Uint8Array(W*(se.y1-se.y0));for(let i=0;i<m.length;i++){const o=i*4;m[i]=now[o]===se.img[o]&&now[o+1]===se.img[o+1]&&now[o+2]===se.img[o+2]?1:0;}r.seaM={y0:se.y0,y1:se.y1,m};}r.aud=r.bgc._b||[];r.bgc._sea=null;r.bgc._b=null;}finishLandscape(r);r.propc=(r.props||[]).filter(p=>!p.when||p.when()).map(p=>{const c=mk(W,H);g=c.getContext('2d');p.draw();return{y:val(p.y),c};});r.dirty=false;}g=ctx;}
+function prepRoom(r){if(r.swim&&(r.dirty||!r.bgc||!r.mask||r.swimKey)){const ok=r.swimOK()?(r.swimKey?r.swimKey():1):0;if(ok!==r.swimOn||!r.mask){r.swimOn=ok;r.walk0=r.walk0||r.walk;r.walk=ok?r.walk0.concat(val(r.swim)):r.walk0;r.mask=null;}}if(!r.mask)buildMask(r);if(!r.bgc||r.dirty){r.bgc=r.bgc||mk(W,H);g=r.bgc.getContext('2d',{willReadFrequently:true});g.clearRect(0,0,W,H);g.canvas.skyLine=0;g.canvas.boards=false;g.canvas.lights=[];r.bg();{const se=r.bgc._sea;r.seaM=null;if(se){const now=g.getImageData(0,se.y0,W,se.y1-se.y0).data,m=new Uint8Array(W*(se.y1-se.y0));for(let i=0;i<m.length;i++){const o=i*4;m[i]=now[o]===se.img[o]&&now[o+1]===se.img[o+1]&&now[o+2]===se.img[o+2]?1:0;}r.seaM={y0:se.y0,y1:se.y1,m};}r.aud=r.bgc._b||[];r.bgc._sea=null;r.bgc._b=null;}finishLandscape(r);r.propc=(r.props||[]).filter(p=>!p.when||p.when()).map(p=>{
+  // A prop that changes during a visit keeps its place in the draw order.
+  if(p.live)return{y:val(p.y),d:p.draw};
+  const c=mk(W,H);g=c.getContext('2d');p.draw();return{y:val(p.y),c};
+ });r.dirty=false;}g=ctx;}
 function enterRoom(id,x,y,dir){
+ $('#game').classList.toggle('snow31',id==='pbeach'&&at(31));
  $('#game').classList.toggle('lochside',id==='lochside'||id==='smhouse'||id==='home73'||id==='clachan'||id==='hdeck');
  $('#game').classList.toggle('hearth',id==='smhouse'||id==='home73'||id==='clachan'||id==='hdeck');
  clearSceneLabel();
@@ -1026,7 +1043,7 @@ function render(){
   else if(camp18.active)camp18.paint(tAmb);
   else if(beach19.active)beach19.paint(tAmb);
   else{ctx.drawImage(r.bgc,0,0);g=ctx;if(r.dyn)r.dyn(tAmb);}
-  const L=home.active?[]:r.propc.map(p=>({y:p.y,d:()=>ctx.drawImage(p.c,0,0)}));
+  const L=home.active?[]:r.propc.map(p=>p.d?p:{y:p.y,d:()=>ctx.drawImage(p.c,0,0)});
   for(const s of r.spots)if(s.who&&(!s.when||s.when())&&!s.hide){const a=s.anim?s.anim(tAmb):null;L.push({y:s.y+(s.sort||0),d:()=>drawFig(s.who,s.x,s.y,(a&&a.dir)||s.dir,a&&a.frame!==undefined?a.frame:s.frame||0,a&&a.pose!==undefined?a.pose:s.pose,0,fxOf(s.who,s.home[0],!s.mv))});}
   if(r.actors)for(const a of r.actors(tAmb))L.push(a);
   if(r.crit)for(const c of r.crit)if(!c.when||c.when()){const ct=critT(c),p=c.pos(ct);L.push({y:c.z===undefined?p[1]:c.z,d:()=>{g=ctx;c.draw(p[0],p[1],ct);}});}
@@ -1746,7 +1763,8 @@ spotAt=function(x,y){
   // The bunks, blankets, barrels and ladder sit behind people and smaller objects.
   // Keep the usual priority for a person named in the hint.
   // At the bow let the smaller houses and shore win over the trees.
-  if(ts&&room!==ROOMS.hbow&&(room!==ROOMS.hhold||t.who)&&hitShape(ts,x,y))return t;
+  // The snow map lies under the girl, her grandmother and Kirsty.
+  if(ts&&!(room===ROOMS.pbeach&&tid==='map')&&room!==ROOMS.hbow&&(room!==ROOMS.hhold||t.who)&&hitShape(ts,x,y))return t;
  }
 for(let i=L.length-1;i>=0;i--){const s=shapeOf(L[i]);if(s&&hitShape(s,x,y)&&(!L[i].accepts||L[i].accepts(x,y))){if(L[i].who)return L[i];const a=Array.isArray(s)&&s.length===4?Math.abs(s[2]*s[3]):1e7;if(a<ba){best=L[i];ba=a;}}}return best;};
 // 2. A person with nothing more to say is never answered as a thing ("There is nothing to say to it.").
@@ -1837,6 +1855,12 @@ async function qDo(n,st){const k=(S.f['q_'+n]||0)+1;S.f['q_'+n]=k;S.f['qh_'+n]=0
  else if(n==='18'&&st.touch&&camp18.active)await pushMsg({text:val(st.say),cls:'lift18'});
  else if(st.say)await say(val(st.say));
  if(n==='18'&&st.touch&&camp18.active)await camp18.release();
+ // Let Kirsty step clear if the player has walked over the shelter's place.
+ if(n==='31'&&st.tell===2&&hero.x>=145&&hero.x<=171&&hero.y>=160){
+  holdP=null;hero.keyDir=null;cancelWalk();
+  if(!motionOff)await walkTo(108,140);
+  hero.x=hero.lx=108;hero.y=hero.ly=140;hero.dir='right';hero.moving=false;hero.frame=0;
+ }
  if(st.tell!==undefined)await upTo(n,st.tell);
  if(st.gain&&!has(st.gain))addItem(st.gain);
  if(st.lose&&has(st.lose))removeItem(st.lose);
@@ -6181,6 +6205,7 @@ const beach19={
 const pbWin=()=>kOn(26,31)||ended(54);
 ROOMS.pbeach={
  enter(){
+  if(at(31))return resumeHectorPage(31);
   if(!at(19))return;
   // Keep a hold on the lower beach from reaching the inventory bar on phones.
   if(!cv.onclick)cv.onclick=dayDeck.keepPress;
@@ -6203,8 +6228,10 @@ ROOMS.pbeach={
   for(const x of[150,172,194]){R('#6e5a40',x,134,3,26);R('#8a7458',x,134,3,2);}line('#6e5a40',151,138,196,138);
  },
  dyn(t){if(at(26)||ended(54))for(let k=0;k<3;k++){const p=((t*.6+k*.33)%1);P('#eef4f8',122+k*9,86-Math.floor(p*8));}},
- props:[{y:130,draw(){if(S&&at(31)&&!untold(31).includes(1)){line('#4a5660',60,150,150,146);line('#4a5660',150,146,170,132);line('#4a5660',150,146,176,160);line('#4a5660',90,148,84,132);line('#4a5660',120,147,128,170);   // the map in the snow: the harbour and its rivers
-   if(!untold(31).includes(2))R('#5a6670',160,164,3,3);}}},   // and, last of all, your shelter: a small square near the edge
+ props:[{y:130,live:true,draw(){
+   if(!at(31)||!TOLD[31]?.has(1))return;
+   line('#4a5660',60,150,150,146);line('#4a5660',150,146,170,132);line('#4a5660',150,146,176,160);line('#4a5660',90,148,84,132);line('#4a5660',120,147,128,170);   // the map in the snow: the harbour and its rivers
+   if(TOLD[31].has(2))R('#5a6670',160,164,3,3);}},   // and, last of all, your shelter: a small square near the edge
   {y:168,draw(){if(S&&at(31))kToboggan(220,168);}}],
  spots:[
   {id:'shells',name:'the clam shells',words:['shells','shell','clam','clams','heap','midden'],when:()=>!pbWin(),shape:[10,118,170,26],look:hov('shellheap'),
@@ -6220,7 +6247,7 @@ ROOMS.pbeach={
    look(){return untold(31).includes(1)?script(()=>upTo(31,1)):untold(31).includes(2)?script(()=>upTo(31,2)):say("The harbour, its rivers, and a very small square near the edge.");}},
   {id:'toboggan',name:'the toboggan',words:['toboggan','sled'],when:()=>at(31),shape:[216,156,40,14],look:hov('toboggan')},
   {id:'back',name:'the way back',words:['back','camp','mother','work','way back'],shape:[0,140,14,48],look:"The way back to the others.",use(){if(at(26)&&!qOn('26'))return script(async()=>{await rest(26);goPage(28);});return say("Not yet.");}},
-  per('mikgirl',150,170,'left',null,bxPerson('girl26',{name:'The girl',words:['girl','friend','mi’kmaw girl','mikmaw girl'],when:()=>kOn(26,31)||ended(54),look:()=>ended(54)?"She has your thread wound around her wrist, like a bracelet.":"The girl.",
+  per('mikgirl',150,170,'left',null,bxPerson('girl26',{name:'The girl',words:['girl','friend','mi’kmaw girl','mikmaw girl'],pos:()=>at(31)?[134,140,'left']:null,when:()=>kOn(26,31)||ended(54),look:()=>ended(54)?"She has your thread wound around her wrist, like a bracelet.":"The girl.",
    talk(){return say(at(26)&&untold(26).length?"She points at the water.":"She laughs at you.");}})),
   per('mikelder',190,166,'left',null,bxPerson('elder31',{name:'The grandmother',words:['grandmother','old woman','woman','mi’kmaw grandmother'],when:()=>at(31),look:"The Mi’kmaw grandmother.",
    talk(){return say(untold(31).length?"She picks up a stick.":"She looks at you to see if you understand.");}})),
@@ -6965,7 +6992,7 @@ page(28,{chap:'4. Whose land?',room:'pwinter',at:[150,172,'right'],setup:young,
 // 29. Father and the paper (it leads on to spring)
 page(29,{room:'pinside',at:[140,172,'right'],setup:young});
 // 31. The map in the snow (FOR REVIEW; it leads on to spring)
-page(31,{room:'pbeach',at:[90,170,'right'],setup:young});
+page(31,{room:'pbeach',at:[45,161,'right'],setup(){young();startHectorVisit();}});
 // 30. The road to Truro (with the snowshoes, the story takes you to 33; without, to 35)
 page(30,{chap:'4. The road to Truro',room:'troad',at:[160,170,'right'],setup:young});
 // 35. Too deep (it leads on to spring)
@@ -7249,7 +7276,7 @@ function clearSceneLabel(){
  sceneLabel.hidden=true;
 }
 addEventListener('scroll',()=>{
- if((shore.active||hearth.active||home.active||clachan.active||dayDeck.page||belowDeck.active||piktuk.active||camp18.active||beach19.active)&&!sceneLabel.hidden)clearSceneLabel();
+ if((shore.active||hearth.active||home.active||clachan.active||dayDeck.page||belowDeck.active||piktuk.active||camp18.active||beach19.active||at(31))&&!sceneLabel.hidden)clearSceneLabel();
 },{capture:true,passive:true});
 function nameAt(x,y){
  if(mode!=='play'||cardFin||msgCur||dlgOpen||mini||frameEl||locked()||still()||hero.hidden)return clearSceneLabel();
@@ -7258,12 +7285,12 @@ function nameAt(x,y){
  const name=val(target.name);
  if(!name)return clearSceneLabel();
  sceneLabel.textContent=name;
- sceneLabel.style.width=shore.active||hearth.active||home.active||clachan.active||dayDeck.page||belowDeck.active||piktuk.active||camp18.active||beach19.active?'max-content':'';
+ sceneLabel.style.width=shore.active||hearth.active||home.active||clachan.active||dayDeck.page||belowDeck.active||piktuk.active||camp18.active||beach19.active||at(31)?'max-content':'';
  sceneLabel.style.left=clamp(x/W*100,23,77)+'%';
- sceneLabel.style.top=dayDeck.page?'19%':clachan.active?'10%':shore.active||hearth.active||home.active||clachan.active||dayDeck.page||belowDeck.active||piktuk.active||camp18.active||beach19.active?'15%':(y>H*.37?y/H*100-15:y/H*100+15)+'%';
+ sceneLabel.style.top=dayDeck.page?'19%':clachan.active?'10%':shore.active||hearth.active||home.active||clachan.active||dayDeck.page||belowDeck.active||piktuk.active||camp18.active||beach19.active||at(31)?'15%':(y>H*.37?y/H*100-15:y/H*100+15)+'%';
  sceneLabel.hidden=false;
  // On a short, scrolled screen the sky can be above the viewport.
- if((shore.active||hearth.active||home.active||clachan.active||dayDeck.page||belowDeck.active||piktuk.active||camp18.active||beach19.active)&&(scrollY||document.body.scrollTop)){
+ if((shore.active||hearth.active||home.active||clachan.active||dayDeck.page||belowDeck.active||piktuk.active||camp18.active||beach19.active||at(31))&&(scrollY||document.body.scrollTop)){
   const r=cv.getBoundingClientRect();
   if(r.top<4){
    const b=sceneLabel.getBoundingClientRect();
