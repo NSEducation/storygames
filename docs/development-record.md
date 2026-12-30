@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## By three fires · 30 December 2026
+
+[Review #365](https://github.com/NSEducation/storygames/pull/365) · [The names Angus carries](character-art.html#angus-names) · [A winter visitor](character-art.html#angus-visitor) · [Close to the floor](character-art.html#angus-dance) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#by-three-fires--30-december-2026)
+
+Three smaller gallery recordings keep the smoke, light and still hands. Compare the net, the arrival and the dancers. Check the edges near the bow and the fire on a phone. Next check the view from inside the shelter in Kirsty’s Adventure at 23. Compare the same room at 25 and 29.
+
 ## At the edge of the trees · 29 December 2026
 
 [Review #364](https://github.com/NSEducation/storygames/pull/364) · [Kirsty’s Adventure 1.8.35](../milling-table/kirsty-adventure/) · [Look at the two versions](character-art.html#kirsty-forest-edge) · [Watch the game](review-pictures/at-the-trees/22-motion.mp4) · [Checks and sources](graphics-review.md#at-the-edge-of-the-trees--29-december-2026)
