@@ -251,7 +251,7 @@ button:enabled:hover{filter:brightness(1.1)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.0', VERSION_LABEL='Mary’s Adventure · December 21, 2026 · Conversations and hints';
+const VERSION='1.8.1', VERSION_LABEL='Mary’s Adventure · December 30, 2026 · The bag after a chapter jump';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -433,7 +433,7 @@ async function craft(r){const n=val(r.n)||1;for(const[k,q]of Object.entries(r.ne
 function listDlg(title,rows,empty){dialog('<h2>'+esc(title)+'</h2>'+(rows.length?'<ul class="list">'+rows.join('')+'</ul>':'<p>'+esc(empty)+'</p>')+'<div class="btns"><button data-a="ok">OK</button></div>',{ok(){closeDialog();}},true);}
 function openChapters(){const r=lsGet('reach')||{},ids=Object.keys(SCENES).filter(id=>SCENES[id].chap&&r[id]),hs={back(){closeDialog();}};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();restoreSnap(r[id]);};});
  dialog('<h2>Chapters you have reached</h2>'+(ids.length?'':'<p>None yet.</p>')+'<div class="btns col">'+ids.map(id=>'<button data-a="c_'+id+'">'+esc(SCENES[id].chap)+'</button>').join('')+'<button data-a="back">Back</button></div>',hs,true);}
-function openAll(){const ids=Object.keys(SCENES).filter(id=>SCENES[id].chap),hs={back(){closeDialog();}},x={sip:' (Sipekne’katik)',mill:' (Millbrook)',fish18:' (Fisher’s Grant)',cove18:' (the cove)'};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();if(!has('tin'))S.inv.push('tin');S.f.counted=1;S.f.fin=0;S.f.winter=0;goScene(id);};});
+function openAll(){const ids=Object.keys(SCENES).filter(id=>SCENES[id].chap),hs={back(){closeDialog();}},x={sip:' (Sipekne’katik)',mill:' (Millbrook)',fish18:' (Fisher’s Grant)',cove18:' (the cove)'};ids.forEach(id=>{hs['c_'+id]=()=>{closeDialog();if(ITEMS.tin&&!has('tin'))S.inv.push('tin');S.f.counted=1;S.f.fin=0;S.f.winter=0;goScene(id);};});
  dialog('<h2>All chapters (for teachers)</h2><div class="btns col">'+ids.map(id=>'<button data-a="c_'+id+'">'+esc(SCENES[id].chap+(x[id]||''))+'</button>').join('')+'<button data-a="back">Back</button></div>',hs,true);}
 const hintB=$('#hintb'),toastEl=$('#toast');let stuckT=0,stuckSig='',nudged=false;
 function hintNow(){const h=val(SCENES[S.scene].hint);return Array.isArray(h)?h:[h||'Look at everything (the eye), and talk to everyone (the speech bubble).'];}
@@ -500,7 +500,19 @@ function updateReadNotes(state){
  return true;
 }
 // End saved history note updates.
-function restoreSnap(js,msg){const d=JSON.parse(js);if(updateReadNotes(d.S))js=JSON.stringify(d);S=d.S;resetFx();for(const r of Object.values(ROOMS))r.dirty=true;const sc=SCENES[S.scene];hush=!!sc.silent;enterRoom(S.room,d.hx,d.hy,d.hd);checkpoint=js;lsSet('auto',js);updStatus();updBar();updCursor();if(!S.f['st_'+S.scene]&&sc.start)runStart(sc);else if(msg)say(msg);}
+function restoreSnap(js,msg){
+ const d=JSON.parse(js),state=d.S;
+ let changed=updateReadNotes(state);
+ // Older TEACHER jumps added a tin with no item definition. Repair it before the bar or a command reads it.
+ if(!ITEMS.tin&&(state.inv.includes('tin')||state.hot?.includes('tin')||state.item==='tin'||state.cnt?.tin!==undefined)){
+  state.inv=state.inv.filter(id=>id!=='tin');
+  if(state.hot)state.hot=state.hot.filter(id=>id!=='tin');
+  if(state.cnt)delete state.cnt.tin;
+  if(state.item==='tin'){state.item=null;if(state.verb==='item')state.verb='walk';}
+  changed=true;
+ }
+ if(changed)js=JSON.stringify(d);
+ S=state;resetFx();for(const r of Object.values(ROOMS))r.dirty=true;const sc=SCENES[S.scene];hush=!!sc.silent;enterRoom(S.room,d.hx,d.hy,d.hd);checkpoint=js;lsSet('auto',js);updStatus();updBar();updCursor();if(!S.f['st_'+S.scene]&&sc.start)runStart(sc);else if(msg)say(msg);}
 function goScene(id){audio?.stop();if(story.scene&&S.scene===story.scene&&S.f['st_'+S.scene]){backToStory({next:id,nextNode:(NEXTNODE[S.scene]||{})[id]||null});return;}hold=true;setTimeout(()=>startScene(id),0);}
 // ---------- the way back to the story ----------
 // These scenes are meant to sit inside the main choose-your-own-adventure game. The main game can open ONE scene
