@@ -4,11 +4,11 @@
 
 | Measure | Starting estimate | Logged since baseline | Combined |
 | --- | --- | --- | --- |
-| Prompts or tasks | 500–700 | 290 | 790–990 |
+| Prompts or tasks | 500–700 | 291 | 791–991 |
 | Hands-on time | 30–50 hours | 452 minutes | 37 h 32 min to 57 h 32 min |
 | Active days | 29 | 9 new dates | 38 |
 
-The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 39 min to 59 h 25 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The five scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment, project planning and illustration questions add thirty-two minutes. The twenty-nine automatic follow-on batches on December 22 add twenty-nine tasks and no hands-on minutes. The five automatic batches on December 25 add five tasks, one active day and no hands-on minutes. The twenty-six automatic batches on December 26 add twenty-six tasks, one active day and no hands-on minutes. The nineteen automatic batches on December 27 add nineteen tasks, one active day and no hands-on minutes. The twenty-nine automatic batches on December 28 add twenty-nine tasks, one active day and no hands-on minutes. The thirty-two automatic batches on December 29 add thirty-two tasks, one active day and no hands-on minutes. The twenty-two automatic tasks on December 30 add twenty-two tasks, one active day and no hands-on minutes.
+The combined time adds the default estimate for each new entry to the original range. At 3–5 minutes per prompt, the wider range is **35 h 39 min to 59 h 25 min**. December 19 already counts as an active day. The scheduled tasks on December 20 add one active day and no hands-on minutes. The twenty-nine December 21 prompts add one active day and 116 estimated minutes. The six scheduled artwork runs on December 21 add no hands-on minutes. The five scheduled runs on December 22 add one active day and no hands-on minutes. The gallery report, screenshot and follow-up add three prompts and twelve estimated minutes. Two scheduling questions and the request to continue add twelve more minutes. The recruitment, project planning and illustration questions add thirty-two minutes. The twenty-nine automatic follow-on batches on December 22 add twenty-nine tasks and no hands-on minutes. The five automatic batches on December 25 add five tasks, one active day and no hands-on minutes. The twenty-six automatic batches on December 26 add twenty-six tasks, one active day and no hands-on minutes. The nineteen automatic batches on December 27 add nineteen tasks, one active day and no hands-on minutes. The twenty-nine automatic batches on December 28 add twenty-nine tasks, one active day and no hands-on minutes. The thirty-two automatic batches on December 29 add thirty-two tasks, one active day and no hands-on minutes. The twenty-three automatic tasks on December 30 add twenty-three tasks, one active day and no hands-on minutes.
 
 ## Work since the baseline
 
@@ -271,6 +271,7 @@ The combined time adds the default estimate for each new entry to the original r
 | 2026-12-30 | Codex (automatic) | 1 | 0 | Painted and tested the return of the two friends at Piktuk and the end card. | [#383](https://github.com/NSEducation/storygames/pull/383) |
 | 2026-12-30 | Codex (automatic) | 1 | 0 | Fixed the bag on the way to the two thank-yous in Angus’s and Mary’s adventures. | [#384](https://github.com/NSEducation/storygames/pull/384) |
 | 2026-12-30 | Codex (automatic) | 1 | 0 | Checked seven smaller recordings of Mary from Frank’s lesson to Port Hood. | [#385](https://github.com/NSEducation/storygames/pull/385) |
+| 2026-12-30 | Codex (automatic) | 1 | 0 | Painted spring at Piktuk and checked Mother’s question and the different paths through the clearing. | [#386](https://github.com/NSEducation/storygames/pull/386) |
 
 ## Starting point
 

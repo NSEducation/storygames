@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.132.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · A Word in Mi’kmaw">
+<meta name="VERSION" content="1.133.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · Spring at Piktuk">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1363,6 +1363,12 @@ const kirstySnowshoe={
 };
 const fireFolder='review-pictures/question-by-the-fire/';
 const mapShoreFolder='review-pictures/map-on-the-shore/';
+const springClearingFolder='review-pictures/spring-clearing/';
+const kirstySpringClearing={
+  id:'kirsty-spring-clearing', label:'Spring at Piktuk in the adventure', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[springClearingFolder+'earlier-32.jpg',springClearingFolder+'32.webp']
+};
 const nextWinterFolder='review-pictures/next-winter/';
 const kirstyNextWinter={
   id:'kirsty-next-winter', label:'The next winter in the adventure', game:'The Milling Table',
@@ -1837,6 +1843,7 @@ art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,k
 art.splice(art.findIndex(r=>r.id==='kirsty-call')+1,0,kirstySnowshoe);
 art.splice(art.findIndex(r=>r.id==='kirsty-paper')+1,0,kirstyQuestion);
 art.splice(art.findIndex(r=>r.id==='kirsty-snow-map')+1,0,kirstyShoreMap);
+art.splice(art.findIndex(r=>r.id==='kirsty-spring')+1,0,kirstySpringClearing);
 art.splice(art.findIndex(r=>r.id==='kirsty-winter-words')+1,0,kirstyNextWinter);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
@@ -2338,6 +2345,26 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),snowshoeFolder+'28-motion.webp',
       'A Mi’kmaw hunter gestures towards the snow. The man learning to walk on snowshoes lifts one foot and sets it down. The hunter laughs.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstySpringClearing){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const where='Piktuk in unceded Mi’kma’ki · Spring 1774 · Room 32 · Prototype, not ready for play';
+    const section=plate('Spring at Piktuk',where,row.storyFiles,[
+      'Four small figures stand beside rows of potatoes. Birds fly over the trees and a brook crosses the clearing.',
+      'Beside the potato shoots, Mother holds out a hand to Kirsty. Kirsty looks up at her, one hand on her chest. Father leans on his spade. Donald looks up at the birds.'
+    ],[[320,190],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='For the first time, Mother asks Kirsty what their family should do. What do you see in Kirsty’s face? On one path here Kirsty asks about the land with her hands on the shore. On another she asks Father by the fire. What does the grandmother show her? How does Father answer? The Mi’kmaq never gave up their land.';
+    const route=document.createElement('p');
+    route.className='note';
+    route.textContent='In a new game, type TEACHER and choose “5. Spring 1774”. Look at the potatoes, then talk to Mother. Choose Use and tap the harbour, the brook or the path to Truro. Read the history note before you decide. Try “Not yet” to explore another choice. To reach the next winter at 54, first learn wela’lin (“thank you”) with Angus at 214 or Mary at 523 in the same browser. Follow Kirsty’s spindle lesson at 25 before spring, then try Use on the shore. If the picture moves, choose “Show still” for a closer look.';
+    section.querySelector('.sub').after(note,route);
+    addMotion(section.querySelector('figure:last-child'),springClearingFolder+'32-motion.webp',
+      'In the silent recording from the game, Donald points. Father bends over his spade. Mother turns and Kirsty lifts a hand to her chest.',row.label);
     pictures.replaceChildren(section);
     return;
   }
