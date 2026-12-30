@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Three endings after the schoolhouse · 30 December 2026
+
+[Review #374](https://github.com/NSEducation/storygames/pull/374) · [Whose Are We?](character-art.html#angus-family) · [The Petition](character-art.html#angus-letter) · [Back Land](character-art.html#angus-backland) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#three-endings-after-the-schoolhouse--30-december-2026)
+
+Compare three endings after Angus chooses whether to speak. What does Kate tell the children? What do the people of We’koqma’q ask Angus to write? What does he remember when his grandson asks about the schoolhouse? Three smaller gallery recordings make room for the girls’ game at the shelter in Kirsty’s Adventure.
+
 ## Bubbles at the winter shore · 30 December 2026
 
 [Review #373](https://github.com/NSEducation/storygames/pull/373) · [Kirsty’s Adventure 1.8.39](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-winter-shore) · [Watch the answer](review-pictures/winter-shore/26-motion.mp4) · [Watch the return (spoiler)](review-pictures/winter-shore/sK2-motion.mp4) · [Checks and sources](graphics-review.md#bubbles-at-the-winter-shore--30-december-2026)
