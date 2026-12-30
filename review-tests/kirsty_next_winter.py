@@ -115,7 +115,7 @@ def check(browser, phone):
     layout()
     choose('last')
     wait('__gp.idle()')
-    assert ev("__gp.room()==='pspring' && !__aud.word54().active && cv.width===320")
+    assert ev("__gp.room()==='pspring' && !__aud.word54().active && __aud.spring32().active && cv.width===1344")
     assert ev('__gp.S().score') == score
     ctx.close()
     assert not errors, errors
