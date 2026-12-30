@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.126.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · Two lessons by the fire">
+<meta name="VERSION" content="1.127.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · Bubbles at the winter shore">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1343,6 +1343,12 @@ const kirstySpindleLesson={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[insideFolder+'25.webp',spindleLessonFolder+'25.webp']
 };
+const winterShoreFolder='review-pictures/winter-shore/';
+const kirstyWinterShore={
+  id:'kirsty-winter-shore', label:'Bubbles at the winter shore', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[winterShoreFolder+'earlier-26.jpg',winterShoreFolder+'26.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1797,7 +1803,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,kirstyGreetingSnow,kirstySpindleLesson,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,kirstyGreetingSnow,kirstySpindleLesson,kirstyWinterShore,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2228,6 +2234,43 @@ function render(){
     addMotion(section.querySelector('figure:last-child'),spindleLessonFolder+'25-motion.webp',
       'The girl takes a turn with the spindle. Two threads break. She holds up the third and laughs. Kirsty joins in.',row.label);
     pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyWinterShore){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const where='Piktuk in Mi’kma’ki · Winter 1773–74 · Prototype, not ready for play';
+    const section=plate('How can you ask a question without words?',where,row.storyFiles,[
+      'Two small figures stand on the snow. Pale dots mark a patch of water behind them.',
+      'Kirsty leans towards her Mi’kmaw friend. The girl spreads her mittens as bubbles rise beside the snowy bank.'
+    ],[[320,190],[1184,703]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='In a new game, type TEACHER and choose “4. The first snow”. Look at the shelter and the footprints. Stay inside and talk to Mother. Outside, look at the toboggan and talk to the girl twice. Type USE GROUND and choose to ask what this place is called. Look at the harbour, then at the bubbles. What does each girl do with her hands? The meeting is fictional. The silent recordings show the adventure at phone size.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),winterShoreFolder+'26-motion.webp',
+      'The girl points to the water and opens her hands. Rings spread across the harbour.',row.label);
+    const details=document.createElement('details'),summary=document.createElement('summary');
+    summary.textContent='Compare a secret location (spoiler)';
+    details.append(summary);
+    details.addEventListener('toggle',()=>{
+      if(!details.open){details.querySelector('section')?.remove();return}
+      if(details.querySelector('section'))return;
+      const name='Where the water breathes';
+      const visit=plate(name,where,[winterShoreFolder+'earlier-sK2.jpg',winterShoreFolder+'sK2.webp'],[
+        'Kirsty and the girl stand beside a flat strip of grey water.',
+        'Kirsty kneels at the edge of the harbour and dips her bare fingers in the water. Her friend bends towards her, laughing.'
+      ],[[320,190],[1184,703]]);
+      visit.className='adventure-title';
+      const hint=document.createElement('p');
+      hint.className='note';
+      hint.textContent='Choose Use and touch the bubbles. Where do you see rings form? Choose Use and the way back to continue.';
+      visit.querySelector('.sub').after(hint);
+      addMotion(visit.querySelector('figure:last-child'),winterShoreFolder+'sK2-motion.webp',
+        'Bubbles break the surface and ripples spread from Kirsty’s fingers.',name);
+      details.append(visit);
+    });
+    pictures.replaceChildren(section,details);
     return;
   }
   if(row===kirstyFirstSnow){

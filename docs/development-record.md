@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Bubbles at the winter shore · 30 December 2026
+
+[Review #373](https://github.com/NSEducation/storygames/pull/373) · [Kirsty’s Adventure 1.8.39](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-winter-shore) · [Watch the answer](review-pictures/winter-shore/26-motion.mp4) · [Watch the return (spoiler)](review-pictures/winter-shore/sK2-motion.mp4) · [Checks and sources](graphics-review.md#bubbles-at-the-winter-shore--30-december-2026)
+
+Use the ground at 24 and ask about the place. Look at the harbour. Watch how the girl answers. Find the bubbles and try Use. After both Looks, save and continue. The way back takes you to 28. Next check space and compare the joke behind Mother at 27 with the meetings in 24, 25 and 26. Keep 31 and 54 as separate visits.
+
 ## From the wedding to the winter meal · 30 December 2026
 
 [Review #372](https://github.com/NSEducation/storygames/pull/372) · [Wedding](character-art.html#angus-wedding) · [First winter](character-art.html#angus-winter-house) · [Who helped](character-art.html#angus-helped) · [After the rain](character-art.html#angus-harvest) · [Meal](character-art.html#angus-meal) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#from-the-wedding-to-the-winter-meal--30-december-2026)
