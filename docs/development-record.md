@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Along the brook and back home · 30 December 2026
+
+[Review #371](https://github.com/NSEducation/storygames/pull/371) · [The brook](character-art.html#angus-question) · [The price](character-art.html#angus-price) · [The maker](character-art.html#angus-maker) · [The board](character-art.html#angus-board) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#along-the-brook-and-back-home--30-december-2026)
+
+Compare the boy’s directions by the brook with the way he sets his price. Find the maker at the shore. Try all three ways back to the long board. The smaller recordings leave more room on Pages. Next check the winter harbour at 26 in Kirsty’s Adventure, the bubbles and the extra visit.
+
 ## Two lessons by the fire · 30 December 2026
 
 [Review #370](https://github.com/NSEducation/storygames/pull/370) · [Kirsty’s Adventure 1.8.38](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-spindle-lesson) · [Watch the game](review-pictures/thread-by-the-fire/25-motion.mp4) · [Checks and sources](graphics-review.md#two-lessons-by-the-fire--30-december-2026)
