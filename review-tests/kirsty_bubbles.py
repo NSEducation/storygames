@@ -187,7 +187,9 @@ def run(browser, args, source, width):
         line('By the end of winter')
         idle()
         assert ev('__gp.scene()==="p28" && !__aud.bay().active')
-        wait('document.getElementById("cv").width===320')
+        wait('__aud.snowshoe().active')
+        assert cv.evaluate('c=>[c.width,c.height]') == [1344,798]
+        assert ev('__aud.step().look') == 'hunter28'
 
     def lower_snow():
         # Chrome may redirect touches close to the canvas edge to the bag.

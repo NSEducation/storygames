@@ -173,7 +173,13 @@ def run(browser, args, source, width):
             line('By the end of winter')
             idle()
             assert ev('__gp.scene()==="p28" && !__aud.inside().active')
-            wait('document.getElementById("cv").width===320')
+            late = not args.drawing and args.missing not in ('wrap','kin','girl')
+            if late:
+                wait('__aud.snowshoe().active')
+            if not args.drawing:
+                assert ev('__aud.snowshoe().active') == late
+            assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if late else [320,190])
+            assert ev('__aud.step().look') == 'hunter28'
         else:
             check(i+1)
 

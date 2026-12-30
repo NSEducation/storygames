@@ -100,12 +100,10 @@ def check(browser, width, source):
         line(story['28']['p'][0])
         for command, text in zip(('look hunter', 'talk neighbour'), story['28']['p'][1:]):
             cmd(command)
-            # On repeat TEACHER visits 28 can remember the two follow-ups.
-            if repeat:
-                wait('__gp.idle() || __gp.msg()')
-                if ev('__gp.idle()'):
-                    continue
             line(text)
+        if repeat:
+            idle()
+            assert ev('[__gp.S().score,__told.untold(28),__aud.step()]') == [8, [], None]
         cmd('use trail')
         hit('[data-a=o0]')
         wait('__gp.msg()')
