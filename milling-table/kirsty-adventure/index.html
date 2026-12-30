@@ -7691,6 +7691,8 @@ const inside23={
    this.original=null;
   }
   this.lesson=id==='pinside'&&at(25);
+  // Keep touches on the lower floor from reaching the inventory bar on phones.
+  if(this.lesson&&!cv.onclick)cv.onclick=dayDeck.keepPress;
   this.page=this.lesson||id==='pinside'&&at(23);this.phase=null;
   $('#game').classList.toggle('lesson25',this.lesson);
   $('#game').classList.toggle('inside23',this.page);
