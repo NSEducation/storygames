@@ -221,7 +221,7 @@ def run(browser, args, source, width):
         line('It is moose', 'welcome' if name == 'reveal' else None)
         idle()
         assert ev('__gp.scene()') == 'p24' and ev('__gp.S().score') == 8
-        assert not ev('__aud.woods?.().active') and cv.evaluate('c=>c.width') == 320
+        assert not ev('__aud.woods?.().active') and cv.evaluate('c=>c.width') == (1344 if ev('__aud.greeting?.().active') else 320)
 
     current = source
     try:

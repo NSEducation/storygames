@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A greeting on the snow · 30 December 2026
+
+[Review #368](https://github.com/NSEducation/storygames/pull/368) · [Kirsty’s Adventure 1.8.37](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-greeting-snow) · [Watch the game](review-pictures/greeting-in-the-snow/24-motion.mp4) · [Checks and sources](graphics-review.md#a-greeting-on-the-snow--30-december-2026)
+
+Come from the edge of the trees or through the blanket door. At 24 look at the toboggan and talk to the girl twice. Compare both greetings. Next check publishing space, then take the spindle to 25 and compare the other paths to 26 and 27. The visits to the snow at 27 and 28 and the later map at 31 are still open.
+
 ## The ship, the fire and the brook · 30 December 2026
 
 [Review #367](https://github.com/NSEducation/storygames/pull/367) · [Angus above Kinloch](character-art.html#angus-hill) · [Angus at the cèilidh](character-art.html#angus-tale) · [Angus by the brook](character-art.html#angus-brook) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#the-ship-the-fire-and-the-brook--30-december-2026)
