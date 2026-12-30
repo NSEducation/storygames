@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The road to Truro · 30 December 2026
+
+[Review #389](https://github.com/NSEducation/storygames/pull/389) · [Kirsty’s Adventure 1.8.46](../milling-table/kirsty-adventure/) · [The long walk](character-art.html#kirsty-road-to-truro) · [Turning back](character-art.html#kirsty-turning-back) · [Walking on the snow](character-art.html#kirsty-on-the-snow) · [Checks and sources](graphics-review.md#the-road-to-truro--30-december-2026)
+
+Compare the depth of the steps in the woods. How does Father decide to turn back? On the other path, whose lesson does Kirsty remember and what makes Father laugh?
+
 ## Mary in Boston and at home · 30 December 2026
 
 [Review #388](https://github.com/NSEducation/storygames/pull/388) · [The Boston States](character-art.html#mary-boston-states) · [The autumn rain](character-art.html#mary-autumn-rain) · [A pie at Port Hood](character-art.html#mary-port-hood-pie) · [News from the telegraph office](character-art.html#mary-telegraph-news) · [A night in the Halifax ward](character-art.html#mary-halifax-ward) · [Mother’s best quilt](character-art.html#mary-winter-quilt) · [The Health Caravan](character-art.html#mary-clinics) · [Read Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#mary-in-boston-and-at-home--30-december-2026)

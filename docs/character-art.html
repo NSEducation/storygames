@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.133.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · Spring at Piktuk">
+<meta name="VERSION" content="1.134.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · The road to Truro">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1363,6 +1363,36 @@ const kirstySnowshoe={
 };
 const fireFolder='review-pictures/question-by-the-fire/';
 const mapShoreFolder='review-pictures/map-on-the-shore/';
+const roadFolder='review-pictures/through-the-woods/';
+const roadVisits=[
+  {
+    id:'kirsty-road-to-truro', label:'The road to Truro in the adventure', page:30, book:'kirsty-road',
+    title:'How deep is the snow?',
+    note:'Start at Kirsty’s knee and follow the marks back through the snow. What has each step cost her by noon? Why are the sacks empty?',
+    route:'In a new game, type TEACHER and choose “4. The road to Truro”. Look at the woods and talk to Father. Choose Use and tap the snow.',
+    earlier:'Kirsty and Father stand on a grey path in front of a row of trees. Small dots lead to their feet.',
+    later:'Kirsty leans forward, one mitten reaching down into deep snow. Father follows with an empty sack over his shoulder.',
+    motion:'Kirsty pushes through the snow, then bends low. Father watches her.'
+  },
+  {
+    id:'kirsty-turning-back', label:'Turning back in the adventure', page:35, book:'kirsty-turn',
+    title:'How much daylight is left?',
+    note:'Look at the break in the clouds. What does Father have to decide while there is still light? Look at his hands and Kirsty’s. What is each holding?',
+    route:'In a new game, type TEACHER and choose “4. The road to Truro”. Choose Use and tap the snow. When Father carries Kirsty, look at the sky, then talk to him. Who goes with him the next week?',
+    earlier:'Kirsty and Father still stand apart on the grey path.',
+    later:'Father carries Kirsty on his back and raises his chin to look at the sky. She leans over his shoulder, clutching the loose cloth.',
+    motion:'Father takes a few steps with Kirsty on his back, stops and looks up.'
+  },
+  {
+    id:'kirsty-on-the-snow', label:'On top of the snow in the adventure', page:33, book:'kirsty-snowshoes',
+    title:'Whose steps leave shallow prints?',
+    note:'Kirsty showed her Mi’kmaw friend how to spin. Her friend made these snowshoes and taught Kirsty to walk in them. What does Father see that makes him laugh?',
+    earlier:'Two small figures stand in the snow. Wide marks lead up to Kirsty.',
+    later:'Standing on broad, webbed snowshoes, Kirsty looks back at Father. He laughs, his knees still buried in the snow.',
+    motion:'Kirsty bends to fasten the snowshoes and steps onto the snow. Father watches her, then laughs.'
+  }
+].map(visit=>({...visit,game:'The Milling Table',slug:'milling-table/kirsty-adventure',
+  storyFiles:[roadFolder+'earlier-'+visit.page+'.jpg',roadFolder+visit.page+'.webp']}));
 const springClearingFolder='review-pictures/spring-clearing/';
 const kirstySpringClearing={
   id:'kirsty-spring-clearing', label:'Spring at Piktuk in the adventure', game:'The Milling Table',
@@ -1843,6 +1873,7 @@ art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,k
 art.splice(art.findIndex(r=>r.id==='kirsty-call')+1,0,kirstySnowshoe);
 art.splice(art.findIndex(r=>r.id==='kirsty-paper')+1,0,kirstyQuestion);
 art.splice(art.findIndex(r=>r.id==='kirsty-snow-map')+1,0,kirstyShoreMap);
+for(const visit of roadVisits)art.splice(art.findIndex(r=>r.id===visit.book)+1,0,visit);
 art.splice(art.findIndex(r=>r.id==='kirsty-spring')+1,0,kirstySpringClearing);
 art.splice(art.findIndex(r=>r.id==='kirsty-winter-words')+1,0,kirstyNextWinter);
 const armouries={
@@ -2345,6 +2376,32 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),snowshoeFolder+'28-motion.webp',
       'A Mi’kmaw hunter gestures towards the snow. The man learning to walk on snowshoes lifts one foot and sets it down. The hunter laughs.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(roadVisits.includes(row)){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const where='Between Piktuk and Truro in unceded Mi’kma’ki · January 1774 · Passage '+row.page+' · Prototype, not ready for play';
+    const section=plate(row.title,where,row.storyFiles,[row.earlier,row.later],[[320,190],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent=row.note+' The silent recording shows the game at phone size. If it moves, choose “Show still” to inspect the picture.';
+    const route=document.createElement(row.route?'p':'details');
+    route.className='note';
+    if(row.route)route.textContent=row.route;
+    else{
+      const summary=document.createElement('summary');
+      summary.textContent='How to take the snowshoes on this walk (spoiler)';
+      const hint=document.createElement('p');
+      hint.textContent='Use the chapter shortcut for this comparison. First follow the spindle lesson at 25. When you have the small snowshoes in your bag, type TEACHER and choose “4. The road to Truro”. Choose Use and tap the snow. Then type USE SNOWSHOES ON SNOW. Talk to Father. Starting a new game at the road skips the lesson.';
+      const lesson=document.createElement('a');
+      lesson.href='#kirsty-spindle-lesson';
+      lesson.textContent='Find the spindle lesson in the adventure';
+      route.append(summary,hint,lesson);
+    }
+    section.querySelector('.sub').after(note,route);
+    addMotion(section.querySelector('figure:last-child'),roadFolder+row.page+'-motion.webp',row.motion,row.label);
     pictures.replaceChildren(section);
     return;
   }
