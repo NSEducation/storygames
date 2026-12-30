@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Choosing a reply · 30 December 2026
+
+[Review #387](https://github.com/NSEducation/storygames/pull/387) · [Angus’s Adventure 1.8.2](../milling-table/angus-adventure/) · [Mary’s Adventure 1.8.2](../milling-table/mary-adventure/) · [Kirsty’s ending](character-art.html#kirsty-next-winter) · [Checks and sources](graphics-review.md#choosing-a-reply--30-december-2026)
+
+Mary can tap Frank to talk and read both replies before choosing one. In both adventures Save and Restore remember which lines have been read on the current visit. Check the conversations on the way to Kirsty’s winter ending.
+
 ## Spring at Piktuk · 30 December 2026
 
 [Review #386](https://github.com/NSEducation/storygames/pull/386) · [Kirsty’s Adventure 1.8.45](../milling-table/kirsty-adventure/) · [The playable clearing](character-art.html#kirsty-spring-clearing) · [Mother asks Kirsty in the book](character-art.html#kirsty-spring) · [Still](review-pictures/spring-clearing/32.webp) · [Animation](review-pictures/spring-clearing/32-motion.webp) · [Video](review-pictures/spring-clearing/32-motion.mp4) · [Checks and sources](graphics-review.md#spring-at-piktuk--30-december-2026)
