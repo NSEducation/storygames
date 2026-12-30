@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From Frank’s lesson to Port Hood · 30 December 2026
+
+[Review #385](https://github.com/NSEducation/storygames/pull/385) · [Two thank-yous](character-art.html#mary-thanks) · [Frank on home](character-art.html#mary-homeward) · [Who Helped](character-art.html#mary-helped) · [Armistice](character-art.html#mary-armistice) · [Camiers](character-art.html#mary-camiers) · [Port Hood](character-art.html#mary-port-hood-return) · [The coastal road](character-art.html#mary-coastal-road) · [Read Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#from-franks-lesson-to-port-hood--30-december-2026)
+
+Follow Frank’s two conversations and compare what Mary remembers in Port Hood with the choices she made earlier. Seven smaller recordings make room for spring at Piktuk in Kirsty’s Adventure.
+
 ## The bag after a chapter jump · 30 December 2026
 
 [Review #384](https://github.com/NSEducation/storygames/pull/384) · [Angus’s Adventure 1.8.1](../milling-table/angus-adventure/) · [Mary’s Adventure 1.8.1](../milling-table/mary-adventure/) · [Kirsty’s ending](character-art.html#kirsty-next-winter) · [Checks and sources](graphics-review.md#the-bag-after-a-chapter-jump--30-december-2026)
