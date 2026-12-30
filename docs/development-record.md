@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From the wedding to the winter meal · 30 December 2026
+
+[Review #372](https://github.com/NSEducation/storygames/pull/372) · [Wedding](character-art.html#angus-wedding) · [First winter](character-art.html#angus-winter-house) · [Who helped](character-art.html#angus-helped) · [After the rain](character-art.html#angus-harvest) · [Meal](character-art.html#angus-meal) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#from-the-wedding-to-the-winter-meal--30-december-2026)
+
+Follow Kate and Angus from a wedding to the loss of the crop. Listen to what each person remembers. Compare the two routes from the field and check which meetings Angus has had before the visitor arrives. Five smaller recordings leave room for the winter shore at 26 in Kirsty’s Adventure.
+
 ## Along the brook and back home · 30 December 2026
 
 [Review #371](https://github.com/NSEducation/storygames/pull/371) · [The brook](character-art.html#angus-question) · [The price](character-art.html#angus-price) · [The maker](character-art.html#angus-maker) · [The board](character-art.html#angus-board) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#along-the-brook-and-back-home--30-december-2026)
