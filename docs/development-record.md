@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## When Mother lifts the blanket · 30 December 2026
+
+[Review #366](https://github.com/NSEducation/storygames/pull/366) · [Kirsty’s Adventure 1.8.36](../milling-table/kirsty-adventure/) · [Compare the views](character-art.html#kirsty-blanket) · [Watch the game](review-pictures/inside-the-shelter/23-motion.mp4) · [Checks and sources](graphics-review.md#when-mother-lifts-the-blanket--30-december-2026)
+
+In 23, talk to Mother and look through the opening. Return at 25 to see the spruce root after the spinning lesson. Next check publishing space and the greeting at 24 from both approaches. The later visits at 25 and 29 need their own paintings.
+
 ## By three fires · 30 December 2026
 
 [Review #365](https://github.com/NSEducation/storygames/pull/365) · [The names Angus carries](character-art.html#angus-names) · [A winter visitor](character-art.html#angus-visitor) · [Close to the floor](character-art.html#angus-dance) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#by-three-fires--30-december-2026)
