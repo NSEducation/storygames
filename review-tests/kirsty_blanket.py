@@ -344,7 +344,14 @@ def run(browser, args, source, width):
         line('company’s','night')
         idle()
         shot('inside29')
-        assert not ev('__aud.inside().active') and cv.evaluate('c=>c.width') == 320
+        # A missing visitor or a torn lifting pose at 23 does not affect
+        # the closed shelter at 29. The room, blanket and walk are shared.
+        night = not args.drawing and args.missing not in ('room','wool','girl')
+        if night:
+            wait('__aud.inside().night && __aud.inside().active')
+            assert ev('__aud.inside().seated')
+        assert bool(ev('__aud.inside().active')) == night
+        assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if night else [320,190])
         assert ev('__aud.people().map(h=>h.id)') == ['donald23','father29']
         assert not ev('__aud.tapPoint("root").share')
         say('talk donald','Donald is asleep.')

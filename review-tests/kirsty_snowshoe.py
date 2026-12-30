@@ -236,6 +236,15 @@ def run(browser, args, source, width):
         idle()
         assert ev('__gp.scene()') == 'p'+n
         assert not ev('__aud.snowshoe().active')
+        # The only drawing shared by the walk outside and the night is
+        # Kirsty's indoor dress. The other branch keeps the map in the snow.
+        night = father and args.missing != 'girl'
+        if night:
+            wait('__aud.inside().active && __aud.inside().night')
+            assert ev('__aud.inside().seated')
+        assert ev('__aud.inside().active') == night
+        assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if night else [320,190])
+        assert ev('n=>__told.untold(n)',n) == ([1,2,3,4,'f'] if father else [1,2,'f'])
 
     current = args.previous.read_bytes() if args.previous else source
     try:
