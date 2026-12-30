@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.125.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · A greeting on the snow">
+<meta name="VERSION" content="1.126.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · Two lessons by the fire">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1337,6 +1337,12 @@ const kirstyGreetingSnow={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[greetingSnowFolder+'earlier-24.jpg',greetingSnowFolder+'24.webp']
 };
+const spindleLessonFolder='review-pictures/thread-by-the-fire/';
+const kirstySpindleLesson={
+  id:'kirsty-spindle-lesson', label:'Two lessons by the fire', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[insideFolder+'25.webp',spindleLessonFolder+'25.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1791,7 +1797,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,kirstyGreetingSnow,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,kirstyGreetingSnow,kirstySpindleLesson,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2203,6 +2209,24 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),greetingSnowFolder+'24-motion.webp',
       'The woman offers the bundle. Mother takes it, then rests a hand on her heart.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstySpindleLesson){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('Whose turn is it to teach?',
+      'Piktuk in Mi’kma’ki · Winter 1773–74 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Four small figures gather by the fire. The birchbark and cords lie to the right of the girl.',
+        'A Mi’kmaw girl holds up an uneven thread. Kirsty leans towards her, laughing with the spindle in her hand. Mother watches from the doorway. Donald looks towards the door.'
+      ],[[320,190],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='In a new game, type TEACHER and choose “4. The first snow”. Look at the shelter and the footprints. Stay inside and talk to Mother. Outside, look at the toboggan and talk to the girl twice. Talk to her again and choose to show her the spindle. Inside, use the spindle on the girl. What happens to her third thread? Look at the spruce root, then talk to her twice. This meeting is fictional. The silent recording shows the game at phone size.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),spindleLessonFolder+'25-motion.webp',
+      'The girl takes a turn with the spindle. Two threads break. She holds up the third and laughs. Kirsty joins in.',row.label);
     pictures.replaceChildren(section);
     return;
   }
