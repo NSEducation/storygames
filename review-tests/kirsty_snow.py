@@ -211,7 +211,7 @@ def run(browser, args, source, width):
         idle()
         assert ev('__gp.scene()') == 'p24'
         assert ev('!__aud.snow?.().active')
-        assert cv.evaluate('c=>c.width') == 320
+        assert cv.evaluate('c=>c.width') == (1344 if ev('__aud.greeting?.().active') else 320)
         say('look toboggan', 'piled with meat')
         say('talk girl', 'kwe')
         say('talk girl', 'Fàilte')

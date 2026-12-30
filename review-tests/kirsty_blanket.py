@@ -218,7 +218,7 @@ def run(browser, args, source, width):
         line('It is moose', 'first')
         idle()
         assert state()[:5] == ['p24', 'pwinter', 7, 1, []]
-        assert cv.evaluate('c=>c.width') == 320
+        assert cv.evaluate('c=>c.width') == (1344 if ev('__aud.greeting?.().active') else 320)
 
     current = args.previous.read_bytes() if args.previous else source
     try:

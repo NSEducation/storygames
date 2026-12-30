@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.124.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · When Mother lifts the blanket">
+<meta name="VERSION" content="1.125.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · A greeting on the snow">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1331,6 +1331,12 @@ const kirstyBlanket={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[insideFolder+'earlier-23.jpg',insideFolder+'23.webp']
 };
+const greetingSnowFolder='review-pictures/greeting-in-the-snow/';
+const kirstyGreetingSnow={
+  id:'kirsty-greeting-snow', label:'A greeting on the snow', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[greetingSnowFolder+'earlier-24.jpg',greetingSnowFolder+'24.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1785,7 +1791,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,kirstyGreetingSnow,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2179,6 +2185,24 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),insideFolder+'23-motion.webp',
       'Mother lifts the blanket. Through the opening Kirsty sees a woman and a girl waiting in the snow with a toboggan.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyGreetingSnow){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('Who speaks first?',
+      'Piktuk in Mi’kma’ki · Winter 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Five figures stand on the snow in front of three shelters. A small loaded toboggan is on the right.',
+        'Kirsty and a Mi’kmaw girl look at each other beside a loaded toboggan. Behind them, Mother takes a bundle of moose meat from a Mi’kmaw woman. Donald stands beside Mother.'
+      ],[[908,540],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='In a new game, type TEACHER and choose “4. The first snow”. Look at the shelter and then the footprints. Follow the prints to the trees or wait inside and talk to Mother. Outside, watch the women’s hands. Look at the toboggan, then talk to the girl twice. Why does Kirsty feel foolish after she answers? The picture is a historical interpretation. The silent recording shows the game at phone size.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),greetingSnowFolder+'24-motion.webp',
+      'The woman offers the bundle. Mother takes it, then rests a hand on her heart.',row.label);
     pictures.replaceChildren(section);
     return;
   }
