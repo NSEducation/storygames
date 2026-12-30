@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Teaching at the door and speaking to the trees · 30 December 2026
+
+[Review #391](https://github.com/NSEducation/storygames/pull/391) · [Spinning on the doorstep](character-art.html#kirsty-doorstep) · [Gaelic at the edge of town](character-art.html#kirsty-gaelic) · [Checks and sources](graphics-review.md#teaching-at-the-door-and-speaking-to-the-trees--30-december-2026)
+
+Follow the harbour and Truro paths. Whom can Kirsty teach at home? Where does she find a place to speak Gaelic?
+
 ## Above Loch Broom and Kinloch · 30 December 2026
 
 [Review #390](https://github.com/NSEducation/storygames/pull/390) · [Spinning above Loch Broom](opening-art.html#kirsty) · [Watching the cattle on Rum](opening-art.html#angus) · [Checks and sources](graphics-review.md#above-loch-broom-and-kinloch--30-december-2026)
