@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From the matron to the ship · 30 December 2026
+
+[Review #380](https://github.com/NSEducation/storygames/pull/380) · [No. 9 Stationary Hospital](character-art.html#mary-antigonish) · [Antigonish station](character-art.html#mary-station) · [John’s letter](character-art.html#mary-letter) · [The price of a basket](character-art.html#mary-market) · [Aboard Missinabie](character-art.html#mary-ship) · [Read Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#from-the-matron-to-the-ship--30-december-2026)
+
+Compare the meeting in Antigonish with the farewell and the two paths to the ship. Five smaller recordings make room for the next shore visit in Kirsty’s Adventure.
+
 ## A question by the fire · 30 December 2026
 
 [Review #379](https://github.com/NSEducation/storygames/pull/379) · [Kirsty’s Adventure 1.8.42](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-question-by-the-fire) · [Watch the game](review-pictures/question-by-the-fire/29-motion.mp4) · [Checks and sources](graphics-review.md#a-question-by-the-fire--30-december-2026)
