@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The bag after a chapter jump · 30 December 2026
+
+[Review #384](https://github.com/NSEducation/storygames/pull/384) · [Angus’s Adventure 1.8.1](../milling-table/angus-adventure/) · [Mary’s Adventure 1.8.1](../milling-table/mary-adventure/) · [Kirsty’s ending](character-art.html#kirsty-next-winter) · [Checks and sources](graphics-review.md#the-bag-after-a-chapter-jump--30-december-2026)
+
+In Angus’s and Mary’s adventures the TEACHER shortcut put a tin into the bag that neither game could identify. Opening the bag or typing a command could fail. Try the same conversations on the way to Kirsty’s winter ending after opening a chapter or loading an earlier save.
+
 ## A Word in Mi’kmaw · 30 December 2026
 
 [Review #383](https://github.com/NSEducation/storygames/pull/383) · [Kirsty’s Adventure 1.8.44](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-next-winter) · [Watch the game](review-pictures/next-winter/54-motion.mp4) · [Checks and sources](graphics-review.md#a-word-in-mikmaw--30-december-2026)
