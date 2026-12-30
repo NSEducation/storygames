@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## At the edge of the trees · 29 December 2026
+
+[Review #364](https://github.com/NSEducation/storygames/pull/364) · [Kirsty’s Adventure 1.8.35](../milling-table/kirsty-adventure/) · [Look at the two versions](character-art.html#kirsty-forest-edge) · [Watch the game](review-pictures/at-the-trees/22-motion.mp4) · [Checks and sources](graphics-review.md#at-the-edge-of-the-trees--29-december-2026)
+
+The trail ends at a neighbour’s door. Check where the text sits when Kirsty sees two people and a toboggan. Try the exact words in Hint. Next check publishing space, then the other way to meet at 23 and the greeting at 24.
+
 ## Tracks by the shelter · 29 December 2026
 
 [Review #363](https://github.com/NSEducation/storygames/pull/363) · [Kirsty’s Adventure 1.8.34](../milling-table/kirsty-adventure/) · [Compare the tracks](character-art.html#kirsty-winter-shelter) · [Watch the game](review-pictures/snow-by-the-shelter/21-motion.mp4) · [Checks and sources](graphics-review.md#tracks-by-the-shelter--29-december-2026)
