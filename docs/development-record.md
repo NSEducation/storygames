@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The ship, the fire and the brook · 30 December 2026
+
+[Review #367](https://github.com/NSEducation/storygames/pull/367) · [Angus above Kinloch](character-art.html#angus-hill) · [Angus at the cèilidh](character-art.html#angus-tale) · [Angus by the brook](character-art.html#angus-brook) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#the-ship-the-fire-and-the-brook--30-december-2026)
+
+Three smaller copies of Angus’s gallery recordings make space for the next visit in Kirsty’s Adventure. Compare the rock, the listeners at the peat fire and the family building by the brook. Check the antler clue and the fox. Next visit 24 from 22 and 23, look at the toboggan and speak to the girl twice.
+
 ## When Mother lifts the blanket · 30 December 2026
 
 [Review #366](https://github.com/NSEducation/storygames/pull/366) · [Kirsty’s Adventure 1.8.36](../milling-table/kirsty-adventure/) · [Compare the views](character-art.html#kirsty-blanket) · [Watch the game](review-pictures/inside-the-shelter/23-motion.mp4) · [Checks and sources](graphics-review.md#when-mother-lifts-the-blanket--30-december-2026)
