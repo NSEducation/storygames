@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.123.0">
-<meta name="VERSION_LABEL" content="December 29, 2026 · At the edge of the trees">
+<meta name="VERSION" content="1.124.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · When Mother lifts the blanket">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1325,6 +1325,12 @@ const kirstyForestEdge={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[forestEdgeFolder+'earlier-22.jpg',forestEdgeFolder+'22.webp']
 };
+const insideFolder='review-pictures/inside-the-shelter/';
+const kirstyBlanket={
+  id:'kirsty-blanket', label:'When Mother lifts the blanket', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[insideFolder+'earlier-23.jpg',insideFolder+'23.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1779,7 +1785,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2155,6 +2161,24 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),forestEdgeFolder+'22-motion.webp',
       'Kirsty follows the prints to the end of the trail. Two people and a loaded toboggan come into view.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyBlanket){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const section=plate('Who is waiting outside?',
+      'Piktuk in Mi’kma’ki · November 1773 · Prototype, not ready for play',
+      row.storyFiles,[
+        'Donald, Mother and Kirsty stand near a fire. A blanket covers the doorway on the right.',
+        'From beside the fire, Kirsty and Donald see Mother lift the blanket. A Mi’kmaw woman and a girl about Kirsty’s age wait outside beside a loaded toboggan.'
+      ],[[908,540],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='In a new game, type TEACHER and choose “4. The first snow”. Look at the shelter and then the footprints. Use the door and stay inside. What can Kirsty learn before she sees who is outside? Talk to Mother. Compare this meeting with the one at the edge of the trees. Whose shelter is it in each case? The picture is a historical interpretation. The silent recording shows the game at phone size.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),insideFolder+'23-motion.webp',
+      'Mother lifts the blanket. Through the opening Kirsty sees a woman and a girl waiting in the snow with a toboggan.',row.label);
     pictures.replaceChildren(section);
     return;
   }
