@@ -313,7 +313,9 @@ def run(browser, args, source, width):
         shot('inside25')
         assert ev('__aud.people().map(h=>h.id)') == ['mother23','donald23','girl25']
         assert not ev('__aud.tapPoint("root").share')
-        cord = [208,147,35,6]
+        lesson = ev('__aud.inside().lesson && __aud.inside().active')
+        cord = ev('__aud.inside().targets.root') if lesson else [208,147,35,6]
+        assert cv.evaluate('c=>c.width') == (1344 if lesson else 320)
         absent = pixels(cord)
         save()
         say('look root','don’t see')
@@ -342,6 +344,7 @@ def run(browser, args, source, width):
         line('company’s','night')
         idle()
         shot('inside29')
+        assert not ev('__aud.inside().active') and cv.evaluate('c=>c.width') == 320
         assert ev('__aud.people().map(h=>h.id)') == ['donald23','father29']
         assert not ev('__aud.tapPoint("root").share')
         say('talk donald','Donald is asleep.')

@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two lessons by the fire · 30 December 2026
+
+[Review #370](https://github.com/NSEducation/storygames/pull/370) · [Kirsty’s Adventure 1.8.38](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-spindle-lesson) · [Watch the game](review-pictures/thread-by-the-fire/25-motion.mp4) · [Checks and sources](graphics-review.md#two-lessons-by-the-fire--30-december-2026)
+
+At 24 choose the spindle. Look at the root after the girl tries her hand at spinning. Talk to her twice. Visit the same room when Mother hears a voice in 23 and later for Father’s reply in 29. Next check space for the winter shore at 26. Compare the joke at 27 and keep both ways into 28 and the map at 31 in view.
+
 ## Sailing from Kinloch · 30 December 2026
 
 [Review #369](https://github.com/NSEducation/storygames/pull/369) · [Effie and the dog](character-art.html#angus-shore) · [Counting the days](character-art.html#angus-string) · [A familiar voice](character-art.html#croft) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#sailing-from-kinloch--30-december-2026)
