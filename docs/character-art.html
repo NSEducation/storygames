@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.134.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · The road to Truro">
+<meta name="VERSION" content="1.135.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · At the well in Truro">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1393,6 +1393,28 @@ const roadVisits=[
   }
 ].map(visit=>({...visit,game:'The Milling Table',slug:'milling-table/kirsty-adventure',
   storyFiles:[roadFolder+'earlier-'+visit.page+'.jpg',roadFolder+visit.page+'.webp']}));
+const truroFolder='review-pictures/at-the-well/';
+const truroVisits=[
+  {
+    id:'kirsty-at-the-well', label:'At the well in the adventure', page:34, book:'kirsty-potatoes',
+    title:'Whose work buys the potatoes?', date:'January 1774', size:[1232,732],
+    note:'The farmer’s wife speaks so quickly that Kirsty catches about one word in five. Read the question. Whose work does it count? Whose work can you see?',
+    route:'First follow the spindle lesson at 25. When the snowshoes are in Kirsty’s bag, type TEACHER and choose “4. The road to Truro”. Use the snow, then type USE SNOWSHOES ON SNOW. Talk to Father. At the farm, use the well and talk to the farmer’s wife.',
+    earlier:'Three small figures stand below a well, a house and a barn in a snowy yard.',
+    later:'Kirsty carries a wooden pail towards the farmer’s wife, who holds a cloth. Father splits a log beside the well.',
+    motion:'Father swings his axe. Kirsty walks to the well, lifts the pail and carries it across the snow.'
+  },
+  {
+    id:'kirsty-truro-return', label:'Truro and Back in the adventure', page:52, book:'kirsty-gaelic',
+    title:'Who hears Kirsty speak Gaelic?', date:'1775', size:[1000,594],
+    note:'Donald is already correcting Kirsty’s English. On Sundays she walks to the edge of town. What does she want to remember? Where does her family go seven years later?',
+    route:'Type TEACHER and choose “5. Spring 1774”. Look at the potatoes. Talk to Mother, use the path and choose to leave for Truro.',
+    earlier:'A house and barn stand beyond a well and a woodpile. Grass covers the yard.',
+    later:'Kirsty puts a hand to the bark of a birch. Across a muddy road are a well, a log house and a barn.',
+    motion:'Kirsty looks up, then touches the bark as she speaks. A leaf turns in the air and light gleams in the wheel ruts.'
+  }
+].map(visit=>({...visit,game:'The Milling Table',slug:'milling-table/kirsty-adventure',
+  storyFiles:[truroFolder+'earlier-'+visit.page+'.jpg',truroFolder+visit.page+'.webp']}));
 const springClearingFolder='review-pictures/spring-clearing/';
 const kirstySpringClearing={
   id:'kirsty-spring-clearing', label:'Spring at Piktuk in the adventure', game:'The Milling Table',
@@ -1873,7 +1895,7 @@ art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,k
 art.splice(art.findIndex(r=>r.id==='kirsty-call')+1,0,kirstySnowshoe);
 art.splice(art.findIndex(r=>r.id==='kirsty-paper')+1,0,kirstyQuestion);
 art.splice(art.findIndex(r=>r.id==='kirsty-snow-map')+1,0,kirstyShoreMap);
-for(const visit of roadVisits)art.splice(art.findIndex(r=>r.id===visit.book)+1,0,visit);
+for(const visit of [...roadVisits,...truroVisits])art.splice(art.findIndex(r=>r.id===visit.book)+1,0,visit);
 art.splice(art.findIndex(r=>r.id==='kirsty-spring')+1,0,kirstySpringClearing);
 art.splice(art.findIndex(r=>r.id==='kirsty-winter-words')+1,0,kirstyNextWinter);
 const armouries={
@@ -2379,17 +2401,30 @@ function render(){
     pictures.replaceChildren(section);
     return;
   }
-  if(roadVisits.includes(row)){
+  if(roadVisits.includes(row)||truroVisits.includes(row)){
+    const truro=truroVisits.includes(row);
     start.textContent='Open Kirsty’s Adventure prototype →';
-    const where='Between Piktuk and Truro in unceded Mi’kma’ki · January 1774 · Passage '+row.page+' · Prototype, not ready for play';
-    const section=plate(row.title,where,row.storyFiles,[row.earlier,row.later],[[320,190],[1344,798]]);
+    const place=truro?'Truro in unceded Mi’kma’ki · '+row.date:'Between Piktuk and Truro in unceded Mi’kma’ki · January 1774';
+    const where=place+' · Passage '+row.page+' · Prototype, not ready for play';
+    const section=plate(row.title,where,row.storyFiles,[row.earlier,row.later],[[320,190],row.size||[1344,798]]);
     section.className='adventure-title';
     const note=document.createElement('p');
     note.className='note';
     note.textContent=row.note+' The silent recording shows the game at phone size. If it moves, choose “Show still” to inspect the picture.';
-    const route=document.createElement(row.route?'p':'details');
+    const reveal=!row.route||truro;
+    const route=document.createElement(reveal?'details':'p');
     route.className='note';
-    if(row.route)route.textContent=row.route;
+    if(!reveal)route.textContent=row.route;
+    else if(truro){
+      const summary=document.createElement('summary');
+      summary.textContent='How to reach this '+(row.page===52?'ending':'farm')+' (spoiler)';
+      const hint=document.createElement('p');
+      hint.textContent=row.route;
+      const entry=document.createElement('a');
+      entry.href=row.page===52?'#kirsty-spring-clearing':'#kirsty-spindle-lesson';
+      entry.textContent=row.page===52?'See the spring clearing':'Find the spindle lesson';
+      route.append(summary,hint,entry);
+    }
     else{
       const summary=document.createElement('summary');
       summary.textContent='How to take the snowshoes on this walk (spoiler)';
@@ -2401,7 +2436,7 @@ function render(){
       route.append(summary,hint,lesson);
     }
     section.querySelector('.sub').after(note,route);
-    addMotion(section.querySelector('figure:last-child'),roadFolder+row.page+'-motion.webp',row.motion,row.label);
+    addMotion(section.querySelector('figure:last-child'),(truro?truroFolder:roadFolder)+row.page+'-motion.webp',row.motion,row.label);
     pictures.replaceChildren(section);
     return;
   }

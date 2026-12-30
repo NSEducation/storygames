@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## At the well in Truro · 30 December 2026
+
+[Review #392](https://github.com/NSEducation/storygames/pull/392) · [Kirsty’s Adventure 1.8.47](../milling-table/kirsty-adventure/) · [The well](character-art.html#kirsty-at-the-well) · [Checks and sources](graphics-review.md#at-the-well-in-truro--30-december-2026)
+
+Compare the work at the well with the long walk home. How much of the question can Kirsty follow? What does she work out for herself?
+
 ## Teaching at the door and speaking to the trees · 30 December 2026
 
 [Review #391](https://github.com/NSEducation/storygames/pull/391) · [Spinning on the doorstep](character-art.html#kirsty-doorstep) · [Gaelic at the edge of town](character-art.html#kirsty-gaelic) · [Checks and sources](graphics-review.md#teaching-at-the-door-and-speaking-to-the-trees--30-december-2026)
