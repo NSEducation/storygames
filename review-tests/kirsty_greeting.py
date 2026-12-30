@@ -302,8 +302,21 @@ def run(browser, args, source, width):
         line('By the end of winter')
         idle()
         assert ev('__gp.scene()==="p28" && !__aud.greeting().active && !__aud.peek().active')
-        assert cv.evaluate('c=>c.width') == 320
+        late = args.missing not in ('snow','wrap','girl','kin')
+        if late:
+            wait('__aud.snowshoe().active')
+        assert ev('__aud.snowshoe().active') == late
+        assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if late else [320,190])
+        assert ev('__aud.step().look') == 'hunter28'
         assert not ev('__aud.tapPoint("toboggan").share')
+        if late and painted:
+            # A quick Restore must switch targets before the next animation frame.
+            assert ev("""() => {
+                __gp.parse('restore')
+                return __gp.scene()==='p24' && !__aud.snowshoe().active && __aud.greeting().active
+            }""")
+            line('Game restored')
+            offer('talk girl', 0)
         assert not errors and not ev('__told.left.length'), errors
         print(width, 'passed')
     except Exception:

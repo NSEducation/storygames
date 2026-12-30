@@ -183,7 +183,13 @@ def run(browser, args, source, width):
         assert ev('__gp.S().score') == score+2
         assert ev('__gp.S().inv') == ['spindle']
         assert not ev('__aud.tapPoint("toboggan").share')
-        assert cv.evaluate('c=>c.width===320 && !c.onclick')
+        late = args.missing != 'elders'
+        if late:
+            wait('__aud.snowshoe().active')
+        assert ev('__aud.snowshoe().active') == late
+        assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if late else [320,190])
+        assert cv.evaluate('c=>!!c.onclick')
+        assert ev('__aud.step().look') == 'hunter28'
 
     def walk():
         idle()

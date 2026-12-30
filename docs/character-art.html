@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.128.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · Who peeks first?">
+<meta name="VERSION" content="1.129.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · The snowshoe lesson">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1355,6 +1355,12 @@ const kirstyPeeking={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[peekFolder+'earlier-27.jpg',peekFolder+'27.webp']
 };
+const snowshoeFolder='review-pictures/snowshoe-lesson/';
+const kirstySnowshoe={
+  id:'kirsty-snowshoe-lesson', label:'The snowshoe lesson', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[snowshoeFolder+'earlier-28.jpg',snowshoeFolder+'28.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1810,6 +1816,7 @@ const millingBoard={
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,kirstyGreetingSnow,kirstySpindleLesson,kirstyWinterShore,kirstyPeeking,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='kirsty-call')+1,0,kirstySnowshoe);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2293,6 +2300,23 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),peekFolder+'27-motion.webp',
       'Kirsty ducks behind Mother. The girl copies her, peeks out and laughs with her.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstySnowshoe){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const where='Piktuk in Mi’kma’ki · Late winter 1774 · Prototype, not ready for play';
+    const section=plate('One foot at a time',where,row.storyFiles,[
+      'Six small figures stand in a snowy clearing in front of three shelters.',
+      'A Mi’kmaw hunter holds one mitten low. A man from the Hector spreads his arms and lifts a snowshoe. Kirsty watches. Donald, Father and a neighbour are near the shelter.'
+    ],[[320,190],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='Watch the hunter’s mitten. What does the man from the Hector try next? In a new game, type TEACHER and choose “4. Whose land?” Look at the hunter, then talk to the neighbour. At night, who speaks and who stays quiet? Ask Father about the land, or use the trail to ask the Mi’kmaw grandmother. The Mi’kmaq never gave up their land in the Peace and Friendship Treaties. This lesson is imagined. The silent recording shows the adventure at phone size.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),snowshoeFolder+'28-motion.webp',
+      'A Mi’kmaw hunter gestures towards the snow. The man learning to walk on snowshoes lifts one foot and sets it down. The hunter laughs.',row.label);
     pictures.replaceChildren(section);
     return;
   }
