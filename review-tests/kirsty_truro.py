@@ -63,7 +63,7 @@ def check(browser, phone):
             click('#hot [data-id=snowshoes]')
         else:
             click('#bar [data-v='+verb+']')
-        x, y = ev('id=>{const [x,y,w,h]=__aud.road().targets[id];return [x+w*.5,y+h*.5]}', target)
+        x, y = ev('id=>{const [x,y,w,h]=(__aud.yard().active?__aud.yard():__aud.road()).targets[id];return [x+w*.5,y+h*.5]}', target)
         if target == 'snow':
             x = 281
         b = p.locator('#cv').bounding_box()
@@ -117,6 +117,22 @@ def check(browser, phone):
     def paragraph(page, i=0):
         return story[str(page)]['p'][i]
 
+    def truro_ending():
+        say('look potatoes', paragraph(32, 1))
+        say('talk mother', paragraph(32, 2))
+        say('use path', story['32']['fact'])
+        before = ev('[__gp.S().inv,__gp.S().score]')
+        choices(32, 2)
+        wait('__aud.yard().active && __aud.yard().page===52')
+        assert ev('[__aud.people(),__gp.hero().hidden,__aud.still()]') == [[], True, True]
+        for text in story['52']['p']:
+            line(text)
+        line(story['52']['note'])
+        click('#box [data-a=last]')
+        wait('__gp.idle()')
+        assert ev('[__gp.S().inv,__gp.S().score]') == before
+        assert ev('[__gp.scene(),__told.untold(32),__told.left]') == ['p32', [], []]
+
     p.goto(url)
     click('#bnew')
     line(paragraph(1))
@@ -159,6 +175,7 @@ def check(browser, phone):
     line(paragraph(32))
     wait('__gp.idle()')
     assert ev('[__gp.scene(),__told.left]') == ['p32', []]
+    truro_ending()
     print('Passed the turn home', 'phone' if phone else 'Chromebook')
 
     # A new chapter 4 with snowshoes uses the pair given in the shelter.
@@ -212,7 +229,49 @@ def check(browser, phone):
     line(paragraph(33, 2), 'step')
     line(paragraph(34))
     wait('__gp.idle()')
-    assert ev('[__gp.scene(),cv.width,__told.left,__gp.S().score]') == ['p34', 320, [], score+4]
+    wait('__aud.yard().active && __aud.yard().page===34')
+    assert ev('[__gp.scene(),__told.left,__gp.S().score]') == ['p34', [], score+4]
+    assert ev("""()=>['house','woodpile','well','barn','father34','wife34','me']
+                     .every(id=>__aud.tapPoint(id).pt)""")
+    say('talk father', 'Father is splitting wood.')
+    tap('use', 'well', 'the well')
+    line('You carry water until your arms feel twice as long.')
+    wait('__gp.idle()')
+    bag = ev('__gp.S().inv')
+    say('save', 'Game saved.')
+    say('restore', 'Game restored.')
+    p.reload()
+    click('#bcont')
+    for answer in (None, '3' if phone else 'three days', '  THREE! ' if phone else ' 3  DAYS. '):
+        if answer:
+            say('restore', 'Game restored.')
+        wait('__gp.idle() && __aud.yard().active')
+        assert ev('__told.untold(34)') == [1, 'f']
+        tap('talk', 'wife34', 'The farmer’s wife')
+        line(paragraph(34, 1))
+        line(story['34']['fact'])
+        click('#box [data-a=hint]')
+        assert game['riddles']['r2']['hint'] in p.text_content('#rmsg')
+        for wrong in ('', '!', '2', '37', 'days', '4 days', '3.2', '.3', '-3', '+3', 'three weeks'):
+            p.fill('#rin', wrong)
+            click('#box [data-a=go]')
+            assert p.text_content('#rmsg')
+            assert ev('[__gp.S().score,!!__gp.S().f.rid_r2,__gp.S().inv]') == [score+6, False, bag]
+        if answer:
+            p.fill('#rin', answer)
+            p.keyboard.press('Enter')
+            wait('__gp.msg()')
+            assert p.text_content('#box h2') == 'The farmer’s wife'
+            line(game['riddles']['r2']['win'])
+        else:
+            click('#box [data-a=no]')
+        line(game['search']['34'][1])
+        line(paragraph(32))
+        wait('__gp.idle()')
+        assert ev('__gp.S().score') == score+8+(3 if answer else 0)
+        assert ev('__gp.S().inv') == bag+['potatoes']
+        assert ev('!!__gp.S().f.rid_r2') == bool(answer)
+    truro_ending()
     ctx.close()
     assert not errors, errors
     print('Passed the snowshoe lesson', 'phone' if phone else 'Chromebook')
