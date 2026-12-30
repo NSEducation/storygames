@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Mary in Boston and at home · 30 December 2026
+
+[Review #388](https://github.com/NSEducation/storygames/pull/388) · [The Boston States](character-art.html#mary-boston-states) · [The autumn rain](character-art.html#mary-autumn-rain) · [A pie at Port Hood](character-art.html#mary-port-hood-pie) · [News from the telegraph office](character-art.html#mary-telegraph-news) · [A night in the Halifax ward](character-art.html#mary-halifax-ward) · [Mother’s best quilt](character-art.html#mary-winter-quilt) · [The Health Caravan](character-art.html#mary-clinics) · [Read Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#mary-in-boston-and-at-home--30-december-2026)
+
+Compare what Mary does at home and away with the people who give care in each ending. Seven smaller recordings keep the original pictures and their movement and make space for the road to Truro.
+
 ## Choosing a reply · 30 December 2026
 
 [Review #387](https://github.com/NSEducation/storygames/pull/387) · [Angus’s Adventure 1.8.2](../milling-table/angus-adventure/) · [Mary’s Adventure 1.8.2](../milling-table/mary-adventure/) · [Kirsty’s ending](character-art.html#kirsty-next-winter) · [Checks and sources](graphics-review.md#choosing-a-reply--30-december-2026)
