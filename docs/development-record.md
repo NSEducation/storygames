@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Sailing from Kinloch · 30 December 2026
+
+[Review #369](https://github.com/NSEducation/storygames/pull/369) · [Effie and the dog](character-art.html#angus-shore) · [Counting the days](character-art.html#angus-string) · [A familiar voice](character-art.html#croft) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#sailing-from-kinloch--30-december-2026)
+
+Three smaller gallery recordings make room for the next visit inside Kirsty’s shelter. Follow the family from the dog on the shore to the greeting on Unama’ki. In Kirsty’s Adventure, check both ways into 24. Next follow the spindle into 25 and look at the root after the girl has her turn.
+
 ## A greeting on the snow · 30 December 2026
 
 [Review #368](https://github.com/NSEducation/storygames/pull/368) · [Kirsty’s Adventure 1.8.37](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-greeting-snow) · [Watch the game](review-pictures/greeting-in-the-snow/24-motion.mp4) · [Checks and sources](graphics-review.md#a-greeting-on-the-snow--30-december-2026)
