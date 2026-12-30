@@ -287,7 +287,12 @@ def run(browser, args, source, width):
         line('You hide behind Mother','hide')
         idle()
         assert ev('__gp.scene()==="p27" && !__aud.greeting().active')
-        assert cv.evaluate('c=>c.width') == 320
+        # The hiding game reuses the setting, gait and sled but has its own people.
+        hiding = args.missing not in ('snow','wrap','girl','loadSled')
+        if hiding:
+            wait('__aud.peek().active')
+        assert ev('__aud.peek().active') == hiding
+        assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if hiding else [320,190])
         say('restore', 'Game restored')
         assert state()[4] == []
         offer('talk girl', 0)
@@ -296,7 +301,7 @@ def run(browser, args, source, width):
         say('look girl','You laugh')
         line('By the end of winter')
         idle()
-        assert ev('__gp.scene()==="p28" && !__aud.greeting().active')
+        assert ev('__gp.scene()==="p28" && !__aud.greeting().active && !__aud.peek().active')
         assert cv.evaluate('c=>c.width') == 320
         assert not ev('__aud.tapPoint("toboggan").share')
         assert not errors and not ev('__told.left.length'), errors

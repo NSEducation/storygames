@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.127.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · Bubbles at the winter shore">
+<meta name="VERSION" content="1.128.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · Who peeks first?">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1349,6 +1349,12 @@ const kirstyWinterShore={
   slug:'milling-table/kirsty-adventure',
   storyFiles:[winterShoreFolder+'earlier-26.jpg',winterShoreFolder+'26.webp']
 };
+const peekFolder='review-pictures/peek-in-the-snow/';
+const kirstyPeeking={
+  id:'kirsty-peek-in-the-snow', label:'Who peeks first?', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[peekFolder+'earlier-27.jpg',peekFolder+'27.webp']
+};
 const kirstyEvening={
   id:'kirsty-evening', label:'Dancing on the Hector', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1803,7 +1809,7 @@ const millingBoard={
 };
 art.splice(art.findIndex(r=>r.id==='winter'),0,millingBoard);
 art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShore,knottedString,winterVisitor,backlandBrook,springAxe,shoreTrade,brookQuestion,fairPrice,longBoard,kitchenDance,weddingCrossings,firstWinter,whoHelped,afterTheRain,mealInTheBarrel,boardAgainstTheWall,unsignedPetition,thatIsWhy,standingToSpeak,roadInTheDark,whoseAreWe,thePetition,backLand,acrossTheStrait,lettersFromBoston,moneyInYourBoot,theMillingBoard,emptyTownship,basketMaker);
-art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,kirstyGreetingSnow,kirstySpindleLesson,kirstyWinterShore,spindle,clachan,hector,hold,...atSea);
+art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,kirstyGreetingSnow,kirstySpindleLesson,kirstyWinterShore,kirstyPeeking,spindle,clachan,hector,hold,...atSea);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2271,6 +2277,23 @@ function render(){
       details.append(visit);
     });
     pictures.replaceChildren(section,details);
+    return;
+  }
+  if(row===kirstyPeeking){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const where='Piktuk in Mi’kma’ki · Winter 1773–74 · Prototype, not ready for play';
+    const section=plate('A joke at the shelter',where,row.storyFiles,[
+      'Four small figures stand in the snow beside the shelter and the toboggan.',
+      'Kirsty peeks around Mother’s skirt. The Mi’kmaw girl in a red wrap leans out from behind her grandmother to look back at Kirsty.'
+    ],[[320,190],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='In a new game, type TEACHER and choose “4. The first snow”. Look at the shelter and the footprints. Stay inside and talk to Mother. Outside, look at the toboggan and talk to the girl twice. Talk to Mother and choose to hide. Look at the girl. Who starts the game? How can you tell when the other girl joins in? This meeting is fictional. The silent recording shows the adventure at phone size.';
+    section.querySelector('.sub').after(note);
+    addMotion(section.querySelector('figure:last-child'),peekFolder+'27-motion.webp',
+      'Kirsty ducks behind Mother. The girl copies her, peeks out and laughs with her.',row.label);
+    pictures.replaceChildren(section);
     return;
   }
   if(row===kirstyFirstSnow){

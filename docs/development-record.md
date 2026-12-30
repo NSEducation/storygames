@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Who peeks first? · 30 December 2026
+
+[Review #375](https://github.com/NSEducation/storygames/pull/375) · [Kirsty’s Adventure 1.8.40](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-peek-in-the-snow) · [Watch the game](review-pictures/peek-in-the-snow/27-motion.mp4) · [Checks and sources](graphics-review.md#who-peeks-first--30-december-2026)
+
+After the greeting at 24, talk to Mother and choose to hide. Watch the other girl. When does she see what Kirsty is doing? Try talking to her grandmother. Look at the girl and watch who laughs first. Compare the three ways to meet her, then follow the lesson in 28.
+
 ## Three endings after the schoolhouse · 30 December 2026
 
 [Review #374](https://github.com/NSEducation/storygames/pull/374) · [Whose Are We?](character-art.html#angus-family) · [The Petition](character-art.html#angus-letter) · [Back Land](character-art.html#angus-backland) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#three-endings-after-the-schoolhouse--30-december-2026)
