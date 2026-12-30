@@ -251,7 +251,7 @@ button:enabled:hover{filter:brightness(1.1)}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.1', VERSION_LABEL='Mary’s Adventure · December 30, 2026 · The bag after a chapter jump';
+const VERSION='1.8.2', VERSION_LABEL='Mary’s Adventure · December 30, 2026 · Choosing a reply';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -400,6 +400,24 @@ function dismiss(){if(!msgCur||performance.now()-shownAt<180)return;const m=msgC
 function dialog(html,handlers,closable){dlgOpen=true;dlgClosable=!!closable;box.className='box';box.innerHTML=html;box.scrollTop=0;ov.classList.add('show');paintPortraits();box.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const h=handlers[b.dataset.a];if(h)h(b);}));const f=box.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true});}
 function closeDialog(){dlgOpen=false;box.innerHTML='';ov.classList.remove('show');if(msgQ.length&&!msgCur)nextMsg();}
 function choose(opts,text,who,title){return new Promise(res=>{const go=()=>{const hs={};opts.forEach((o,i)=>{hs['o'+i]=()=>{closeDialog();res(i);};});dialog((who?spkHtml(who):title?'<h2>'+esc(title)+'</h2>':'')+(text?'<p>'+esc(text)+'</p>':'')+'<div class="btns col">'+opts.map((o,i)=>'<button data-a="o'+i+'">'+esc(o)+'</button>').join('')+'</div>',hs,false);};if(msgCur||msgQ.length)waitFor(()=>!msgCur&&!msgQ.length).then(go);else go();});}
+// The picture and reading panel act on press. A touch can then click a
+// newly revealed answer on release. Keep fresh taps and keyboard clicks.
+const gamePresses=new Set();
+let gameRelease=null;
+document.addEventListener('pointerdown',e=>{
+ gameRelease=null;
+ if(e.target===cv||cardEl.contains(e.target)||(!dlgOpen&&ov.contains(e.target)))gamePresses.add(e.pointerId);
+ else gamePresses.delete(e.pointerId);
+},true);
+document.addEventListener('pointercancel',e=>gamePresses.delete(e.pointerId),true);
+document.addEventListener('pointerup',e=>{
+ gameRelease=gamePresses.delete(e.pointerId)?e.pointerId:null;
+},true);
+$('#game').addEventListener('click',e=>{
+ if(!e.detail||gameRelease===null||(e.pointerId!==undefined&&e.pointerId!==gameRelease))return;
+ gameRelease=null;
+ e.preventDefault();e.stopPropagation();
+},true);
 ov.addEventListener('pointerdown',e=>{if(dlgOpen){if(dlgClosable&&e.target===ov)closeDialog();return;}e.preventDefault();dismiss();});
 // a conversation with choices: the player picks what Lizzie says, as often as they like, until they say goodbye.
 // topics: {q: what Lizzie says, a: what happens, when: only offered if true, k: a short key (offered once), end: closes the talk}
@@ -471,7 +489,11 @@ function updCursor(){const key=S.verb==='item'&&S.item?'i'+S.item:S.verb,ic=S.ve
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ac();if(mode!=='play')return;if(msgCur){dismiss();return;}if(dlgOpen||locked()||cardFin||still())return;const v=b.dataset.v;if(v==='inv')openInv();else if(v==='menu')openMenu();else if(v==='help')openHelp();else setVerb(v);});
 
 // ---------- saves and scenes ----------
-function snap(){return JSON.stringify({S,hx:hero.x,hy:hero.y,hd:hero.dir});}
+function snap(){
+ // The notebook can include a previous visit to this chapter.
+ const noteShown=!!TOLD[PG()]?.has('f');
+ return JSON.stringify({S,hx:hero.x,hy:hero.y,hd:hero.dir,noteShown});
+}
 function resetFx(){audio?.stop();raStop();unstick();flash=null;shake=0;mini=null;hero.pose=null;busy=false;hold=false;msgQ=[];msgCur=null;dlgOpen=false;box.innerHTML='';ov.classList.remove('show');}
 function runStart(sc){return script(async()=>{await sc.start();S.f['st_'+sc.id]=1;});}
 // Begin saved history note updates.
@@ -512,7 +534,7 @@ function restoreSnap(js,msg){
   changed=true;
  }
  if(changed)js=JSON.stringify(d);
- S=state;resetFx();for(const r of Object.values(ROOMS))r.dirty=true;const sc=SCENES[S.scene];hush=!!sc.silent;enterRoom(S.room,d.hx,d.hy,d.hd);checkpoint=js;lsSet('auto',js);updStatus();updBar();updCursor();if(!S.f['st_'+S.scene]&&sc.start)runStart(sc);else if(msg)say(msg);}
+ S=state;resumeReading(d.noteShown);resetFx();for(const r of Object.values(ROOMS))r.dirty=true;const sc=SCENES[S.scene];hush=!!sc.silent;enterRoom(S.room,d.hx,d.hy,d.hd);checkpoint=js;lsSet('auto',js);updStatus();updBar();updCursor();if(!S.f['st_'+S.scene]&&sc.start)runStart(sc);else if(msg)say(msg);}
 function goScene(id){audio?.stop();if(story.scene&&S.scene===story.scene&&S.f['st_'+S.scene]){backToStory({next:id,nextNode:(NEXTNODE[S.scene]||{})[id]||null});return;}hold=true;setTimeout(()=>startScene(id),0);}
 // ---------- the way back to the story ----------
 // These scenes are meant to sit inside the main choose-your-own-adventure game. The main game can open ONE scene
@@ -538,7 +560,10 @@ function playScene(id){mode='play';$('#title').style.display='none';$('#game').c
 addEventListener('message',e=>{const d=e.data;if(d&&d.wwc==='play'&&typeof d.scene==='string'&&SCENES[d.scene]&&SCENES[d.scene].chap){story.scene=d.scene;story.node=d.node==null?null:String(d.node);playScene(d.scene);}});
 async function startScene(id){
  audio?.stop();
- const sc=SCENES[id];hold=true;S.scene=id;if(sc.setup)sc.setup();hush=!!sc.silent;for(const r of Object.values(ROOMS))r.dirty=true;
+ const sc=SCENES[id];hold=true;S.scene=id;
+ // New visits, including TEACHER, bookmark the page before its opening.
+ delete S.f['st_'+id];delete TOLD[sc.page];
+ if(sc.setup)sc.setup();hush=!!sc.silent;for(const r of Object.values(ROOMS))r.dirty=true;
  const enter=()=>{enterRoom(sc.room,sc.at[0],sc.at[1],sc.at[2]||'down');updBar();updCursor();};
  const c=val(sc.card);if(c){if(!hush&&val(ROOMS[sc.room].tone)!=='quiet')feedback('soft');await titleCard(c[0],c[1],enter);}else enter();
  checkpoint=snap();lsSet('auto',checkpoint);if(sc.chap){const r=lsGet('reach')||{};r[id]=checkpoint;lsSet('reach',r);}
@@ -754,7 +779,12 @@ document.addEventListener('keydown',e=>{
  if(mode==='title')return;
  if(cardFin){if(e.key==='Enter'||e.key===' '){e.preventDefault();cardFin();}return;}
  if(msgCur){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();dismiss();}return;}
- if(dlgOpen){if(e.key==='Escape'&&dlgClosable)closeDialog();return;}
+ if(dlgOpen){
+  // Holding the key that opened a choice must not pick the focused answer.
+  if(e.repeat&&(e.key==='Enter'||e.key===' ')&&/^o[0-9]+$/.test(e.target.dataset?.a))e.preventDefault();
+  if(e.key==='Escape'&&dlgClosable)closeDialog();
+  return;
+ }
  const typing=document.activeElement===cmdIn,K=kmap(e,typing),DIRS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},d=DIRS[K];
  if(mini){if(d||e.key===' '||e.key==='Enter'){e.preventDefault();if(mini.key)mini.key(d,e.key);}return;}
  if(document.activeElement===cmdIn){if(e.key==='Escape'){cmdIn.blur();return;}if(!d||cmdIn.value)return;}
@@ -1389,6 +1419,17 @@ const hov=k=>()=>{const h=HOV[k];return script(()=>say(h[1],h[0].replace(/\s*\([
 // ---------- telling a page ----------
 // TOLD remembers which of a page's paragraphs have been shown, so a test can prove that no words are skipped.
 const TOLD={};
+function resumeReading(noteShown){
+ const n=PG(),o=ORIG[n],f=S.f;
+ delete TOLD[n];
+ if(!o||!f['st_'+S.scene])return;
+ // A step can reveal several paragraphs. Use the saved paragraph
+ // limit, including -1 when the first line waits for an action.
+ const read=TOLD[n]=new Set();
+ for(let i=0;i<o.p.length&&i<=f['qt_'+n];i++)read.add(i);
+ // Earlier saves have only the notebook. Notes wait until the tasks end.
+ if(f['qa_'+n]===0&&(noteShown??S.notes.includes(o.fact||o.hnote)))read.add('f');
+}
 {const t0=tell;tell=async function(n,a,b){n=String(n);const ps=ORIG[n].p,to=b===undefined?ps.length-1:b,T=TOLD[n]||(TOLD[n]=new Set());for(let i=a||0;i<=to;i++)T.add(i);return t0(n,a,b);};
  const f0=facts;facts=async function(n){n=String(n);(TOLD[n]||(TOLD[n]=new Set())).add('f');return f0(n);};}
 const untold=n=>{n=String(n);const o=ORIG[n],T=TOLD[n]||new Set(),out=[];o.p.forEach((p,i)=>{if(!T.has(i))out.push(i);});if((o.fact||o.hnote)&&!T.has('f'))out.push('f');return out;};
