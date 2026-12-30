@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The long walk and the schoolhouse · 30 December 2026
+
+[Review #378](https://github.com/NSEducation/storygames/pull/378) · [Forty miles on foot](character-art.html#schoolhouse) · [The board against the wall](character-art.html#angus-farewell) · [The unsigned petition](character-art.html#angus-petition) · [That is why](character-art.html#angus-refusal) · [Standing to speak](character-art.html#angus-speaks) · [The road in the dark](character-art.html#angus-silent) · [Read Angus’s story](../milling-table/#character=angus) · [Checks and sources](graphics-review.md#the-long-walk-and-the-schoolhouse--30-december-2026)
+
+Follow the neighbours on the road and compare their choices at the schoolhouse. Smaller recordings of these six paintings make room for the next visit in Kirsty’s Adventure.
+
 ## Whose land? · 30 December 2026
 
 [Review #377](https://github.com/NSEducation/storygames/pull/377) · [Kirsty’s Adventure 1.8.41](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-snowshoe-lesson) · [Watch the game](review-pictures/snowshoe-lesson/28-motion.mp4) · [Checks and sources](graphics-review.md#whose-land--30-december-2026)
