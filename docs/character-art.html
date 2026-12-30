@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.131.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · The map in the snow">
+<meta name="VERSION" content="1.132.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · A Word in Mi’kmaw">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1363,6 +1363,12 @@ const kirstySnowshoe={
 };
 const fireFolder='review-pictures/question-by-the-fire/';
 const mapShoreFolder='review-pictures/map-on-the-shore/';
+const nextWinterFolder='review-pictures/next-winter/';
+const kirstyNextWinter={
+  id:'kirsty-next-winter', label:'The next winter in the adventure', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[nextWinterFolder+'earlier-54.jpg',nextWinterFolder+'54.webp']
+};
 const kirstyShoreMap={
   id:'kirsty-map-on-the-shore', label:'The map on the shore', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1831,6 +1837,7 @@ art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,k
 art.splice(art.findIndex(r=>r.id==='kirsty-call')+1,0,kirstySnowshoe);
 art.splice(art.findIndex(r=>r.id==='kirsty-paper')+1,0,kirstyQuestion);
 art.splice(art.findIndex(r=>r.id==='kirsty-snow-map')+1,0,kirstyShoreMap);
+art.splice(art.findIndex(r=>r.id==='kirsty-winter-words')+1,0,kirstyNextWinter);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2331,6 +2338,26 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),snowshoeFolder+'28-motion.webp',
       'A Mi’kmaw hunter gestures towards the snow. The man learning to walk on snowshoes lifts one foot and sets it down. The hunter laughs.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyNextWinter){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const where='Piktuk in unceded Mi’kma’ki · Winter 1775 · Prototype, not ready for play';
+    const section=plate('A Word in Mi’kmaw',where,row.storyFiles,[
+      'Two small figures face each other in the snow beside the harbour.',
+      'Kirsty leans towards her Mi’kmaw friend, who laughs and turns her palm up. Wool circles her wrist. A pair of snowshoes rises behind Kirsty’s shoulder.'
+    ],[[320,190],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='Can you find the thread from their spinning lesson? Each girl tries the other’s words. Kirsty knows her friend’s name. Why don’t we hear it? This meeting is imagined. Their friendship gives settlers no right to Mi’kmaw land.';
+    const route=document.createElement('p');
+    route.className='note';
+    route.textContent='First learn wela’lin in Angus’s or Mary’s adventure in the same browser. In a new game with Kirsty, type TEACHER and choose “4. The girl on the snow”. Look at the toboggan, talk to the girl three times and choose to show her the spindle. Follow the lesson. Ask Father or the grandmother about the land. In spring, look at the potatoes, talk to Mother and type USE SHORE. Choose to wait. Watch their hands in the silent recording from the game.';
+    section.querySelector('.sub').after(note,route);
+    addMotion(section.querySelector('figure:last-child'),nextWinterFolder+'54-motion.webp',
+      'Her friend raises her wrist. Kirsty glances down and back up. They take turns speaking and laughing as bubbles rise in the harbour.',row.label);
     pictures.replaceChildren(section);
     return;
   }
