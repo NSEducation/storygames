@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From Witley to the train · 30 December 2026
+
+[Review #382](https://github.com/NSEducation/storygames/pull/382) · [Witley Camp](character-art.html#mary-witley) · [John’s question](character-art.html#mary-johns-question) · [News from France](character-art.html#mary-news-from-france) · [Every name](character-art.html#mary-every-name) · [The boots](character-art.html#mary-boots) · [Moving the hospital](character-art.html#ward) · [Read Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#from-witley-to-the-train--30-december-2026)
+
+Follow the two paths through the ward. Compare the letter, the newspaper and the orders to move. Six smaller recordings make room for the next winter visit in Kirsty’s Adventure.
+
 ## The map in the snow · 30 December 2026
 
 [Review #381](https://github.com/NSEducation/storygames/pull/381) · [Kirsty’s Adventure 1.8.43](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-map-on-the-shore) · [Watch the game](review-pictures/map-on-the-shore/31-motion.mp4) · [Checks and sources](graphics-review.md#the-map-in-the-snow--30-december-2026)
