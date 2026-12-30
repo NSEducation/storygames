@@ -17,7 +17,10 @@ parser.add_argument('--capture', type=Path, metavar='DIR')
 args = parser.parse_args()
 if args.capture:
     args.capture.mkdir(parents=True, exist_ok=True)
-story = json.JSONDecoder().raw_decode(args.page.read_text().split('const ORIG=', 1)[1])[0]
+document = args.page.read_text()
+story = json.JSONDecoder().raw_decode(document.split('const ORIG=', 1)[1])[0]
+# Identify only the map background so we can test a late or failed decode.
+prefix = document.split('const map31={', 1)[1].split("this.bank.src='", 1)[1][:90]
 snow = story['31']
 hints = ['The grandmother picks up a stick.', 'She is not finished yet.']
 places = ['Look at what she draws in the snow.', 'Look at the map again.']
@@ -51,6 +54,15 @@ def check(browser, width, source):
         Object.assign(localStorage, JSON.parse(sessionStorage.fixture))
         delete sessionStorage.fixture
     }""")
+    p.add_init_script("""if (sessionStorage.delayBank) {
+        delete sessionStorage.delayBank
+        const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')
+        Object.defineProperty(HTMLImageElement.prototype, 'src', {...d, set(url) {
+            if (url.startsWith(""" + json.dumps(prefix) + """)) {
+                window.releaseBank = () => d.set.call(this, url)
+            } else d.set.call(this, url)
+        }})
+    }""")
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda m: errors.append(m.text[:200]) if m.type == 'error' else None)
     ev, wait = p.evaluate, p.wait_for_function
@@ -68,23 +80,33 @@ def check(browser, width, source):
         ev('s=>__gp.parse(s)', text)
 
     def marks(k, tag=None):
-        # Sample identical unoccupied snow on every frame, including under the reading panel.
-        ev('()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))')
+        if current != args.page:
+            if args.capture and tag:
+                p.screenshot(path=args.capture/f'{width}-old-{tag}.png')
+            return
+        wait('__aud.map31().active')
+        wait("""k=>{
+           const d=__aud.map31().pose
+           return d.stage===k && (!k || (k===1?d.elder===4:d.elder===5))
+        }""", arg=k)
+        # Detect the shaded edges of all three rivers, the opening
+        # and the four sides of the square against the snow.
         ink, clear = ev("""()=>{
           const c=document.querySelector('#cv'), b=c.getBoundingClientRect(),
                 t=document.querySelector('#box').getBoundingClientRect(), g=c.getContext('2d')
-          const red=(x,y)=>g.getImageData(x,y,1,1).data[0]
-          return [[red(60,150),red(70,150),...Array.from({length:9},(_,i)=>red(160+i%3,164+Math.floor(i/3)))],
-                  t.bottom<=b.top+b.height*132/190 || t.top>=b.top+b.height*171/190]
+          const red=(x,y)=>{
+            const pixels=g.getImageData(Math.round(c.width*x/320)-4,Math.round(c.height*y/190)-4,9,9).data
+            return Math.min(...pixels.filter((_,i)=>!(i%4)))
+          }
+          return [[red(111,146),red(137,175),red(198,172),red(179,130),
+                   red(121,126.5),red(125,128),red(122,131),red(119,129)],
+                  !t.width || t.top>=b.bottom-1]
         }""")
         if args.capture and tag:
-            p.screenshot(path=args.capture/f'{width}-{"old" if current != args.page else "new"}-{tag}.png')
-        if current != args.page:
-            print('previous', tag, ink, 'clear', clear, flush=True)
-            return
+            p.screenshot(path=args.capture/f'{width}-new-{tag}.png')
         assert clear, ('panel covers map', tag)
-        assert all(50 <= r <= 65 if k else r > 150 for r in ink[:2]), (tag, k, ink)
-        assert all(65 < r < 80 if k == 2 else r > 150 for r in ink[2:]), (tag, k, ink)
+        assert all((r < 105) == bool(k) for r in ink[:4]), (tag, k, ink)
+        assert all((r < 105) == (k == 2) for r in ink[4:]), (tag, k, ink)
 
     def line(expected, k=None, tag=None):
         wait('__gp.msg() || __gp.opts().length')
@@ -119,12 +141,12 @@ def check(browser, width, source):
     def targets(k):
         for verb, replies in [('look', ['Kirsty MacKay', 'The girl.', 'The Mi’kmaw grandmother.']),
                               ('talk', ['nothing to say to yourself', 'She laughs at you.', 'She picks up a stick.'])]:
-            for (x, y), text in zip([(45, 142), (134, 130), (186, 150)], replies):
+            for (x, y), text in zip([(45, 108), (115, 48), (193, 55)], replies):
                 act(verb, x, y)
                 line(text)
                 assert ev('__aud.step()?.k') == k
-        for x, y, reply in [(235, 166, 'toboggans for winter travel'), (250, 70, 'deep in snow'),
-                            (60, 80, 'The harbour.'), (8, 165, 'way back')]:
+        for x, y, reply in [(279, 90, 'toboggans for winter travel'), (285, 12, 'deep in snow'),
+                            (30, 25, 'The harbour.'), (8, 165, 'way back')]:
             act('look', x, y)
             line(reply)
         act('use', 8, 165)
@@ -140,7 +162,7 @@ def check(browser, width, source):
     def finish(k, tap=False):
         for step in range(k, 2):
             if tap:
-                act('look', 70, 150)
+                act('look', 70 if current != args.page else 155, 150)
             else:
                 cmd(('look snow', 'look rivers')[step])
             line(snow['p'][step+1], step+1, ('rivers', 'square')[step] if tap else None)
@@ -162,6 +184,22 @@ def check(browser, width, source):
         marks(k, ('blank', 'rivers-idle')[k])
         if not old:
             targets(k)
+            # Try both speeds against the upper edge of the snow.
+            # The original walk mask is shared with the other visits.
+            for speed in (1, 2):
+                assert ev('__gp.speed()') == speed
+                idle()
+                p.keyboard.down('w')
+                wait('__gp.hero().y < 151')
+                p.keyboard.up('w')
+                assert ev('__gp.hero().y >= 140')
+                p.keyboard.down('d')
+                wait('__gp.hero().x > 105')
+                p.keyboard.up('d')
+                cmd('talk grandmother')
+                line('She picks up a stick.')
+                assert ev('__gp.xy().slice(0,2)') == [45, 161]
+                hit('#spdb')
         cmd('hint')
         line(hints[k])
         cmd('save')
@@ -174,7 +212,7 @@ def check(browser, width, source):
         }""", arg=k)
         saves.append(ctx.storage_state())
         if not k:
-            act('look', 70, 150)
+            act('look', 70 if old else 155, 150)
             line(snow['p'][1], 1, 'rivers')
             idle()
     finish(1, tap=True)
@@ -194,6 +232,8 @@ def check(browser, width, source):
             print(width, k, how, flush=True)
             if how != 'Restore from spring':
                 ev('s=>sessionStorage.fixture=JSON.stringify(s)', slots)
+                if how == 'Continue':
+                    ev('sessionStorage.delayBank=1')
                 p.reload()
                 hit('#bcont' if how == 'Continue' else '#bnew')
                 if how == 'Restore':
@@ -201,6 +241,11 @@ def check(browser, width, source):
             if how != 'Continue':
                 cmd('restore')
                 line('Game restored.')
+            if how == 'Continue':
+                idle()
+                assert ev('[cv.width,cv.height,__aud.map31().active]') == [320, 190, False]
+                assert ev('__told.untold(31)') == [1, 2, 'f'][k:]
+                ev('releaseBank()')
             verify(k)
             slot = 'auto' if how == 'Continue' else 'save'
             data = json.loads(json.loads(slots['mt-kirsty-adv1-'+slot]))
@@ -215,9 +260,21 @@ def check(browser, width, source):
                 line('Motion is off')
                 assert not ev('__gp.motion()')
             if k and how == 'Restore from spring':
-                # Simulate a walk directly over the shelter before the last Look.
+                # Check the skippable approach from the middle of the map.
                 ev('__gp.put(161,170)')
             finish(k)
+    if not old:
+        # Keep the original 320 by 190 drawing playable if one sheet never arrives.
+        ev('s=>{sessionStorage.fixture=JSON.stringify(s);sessionStorage.delayBank=1}',
+           {s['name']: s['value'] for s in saves[0]['origins'][0]['localStorage']})
+        p.reload()
+        hit('#bcont')
+        for k in (1, 2):
+            act('look', 70, 150)
+            line(snow['p'][k])
+            assert not ev('__aud.map31().active')
+        line(snow['hnote'])
+        line(story['32']['p'][0])
     ctx.close()
     assert not errors, errors
 

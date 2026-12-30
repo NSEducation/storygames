@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The map in the snow · 30 December 2026
+
+[Review #381](https://github.com/NSEducation/storygames/pull/381) · [Kirsty’s Adventure 1.8.43](../milling-table/kirsty-adventure/) · [Compare the pictures](character-art.html#kirsty-map-on-the-shore) · [Watch the game](review-pictures/map-on-the-shore/31-motion.mp4) · [Checks and sources](graphics-review.md#the-map-in-the-snow--30-december-2026)
+
+Ask the grandmother on the shore. Follow the stick from the mouth of the harbour to the rivers. Look again. What does the last small mark tell Kirsty?
+
 ## From the matron to the ship · 30 December 2026
 
 [Review #380](https://github.com/NSEducation/storygames/pull/380) · [No. 9 Stationary Hospital](character-art.html#mary-antigonish) · [Antigonish station](character-art.html#mary-station) · [John’s letter](character-art.html#mary-letter) · [The price of a basket](character-art.html#mary-market) · [Aboard Missinabie](character-art.html#mary-ship) · [Read Mary’s story](../milling-table/#character=mary) · [Checks and sources](graphics-review.md#from-the-matron-to-the-ship--30-december-2026)

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.130.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · A question by the fire">
+<meta name="VERSION" content="1.131.0">
+<meta name="VERSION_LABEL" content="December 30, 2026 · The map in the snow">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1362,6 +1362,12 @@ const kirstySnowshoe={
   storyFiles:[snowshoeFolder+'earlier-28.jpg',snowshoeFolder+'28.webp']
 };
 const fireFolder='review-pictures/question-by-the-fire/';
+const mapShoreFolder='review-pictures/map-on-the-shore/';
+const kirstyShoreMap={
+  id:'kirsty-map-on-the-shore', label:'The map on the shore', game:'The Milling Table',
+  slug:'milling-table/kirsty-adventure',
+  storyFiles:[mapShoreFolder+'earlier-31.jpg',mapShoreFolder+'31.webp']
+};
 const kirstyQuestion={
   id:'kirsty-question-by-the-fire', label:'A question by the fire', game:'The Milling Table',
   slug:'milling-table/kirsty-adventure',
@@ -1824,6 +1830,7 @@ art.splice(art.indexOf(croft),0,familyNames,kinlochHill,unfinishedTale,effieShor
 art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,kirstyHearth,kirstyHome,kirstyFarewell,kirstyBoarding,kirstyDeparture,kirstyBelow,kirstyEvening,kirstyBunk,kirstySpin,kirstyScreen,kirstyWater,kirstyStories,kirstyStorm,kirstyOffer,kirstyBow,kirstyPassage,kirstyBranches,kirstyClam,kirstyStorehouse,kirstyFirstSnow,kirstyForestEdge,kirstyBlanket,kirstyGreetingSnow,kirstySpindleLesson,kirstyWinterShore,kirstyPeeking,spindle,clachan,hector,hold,...atSea);
 art.splice(art.findIndex(r=>r.id==='kirsty-call')+1,0,kirstySnowshoe);
 art.splice(art.findIndex(r=>r.id==='kirsty-paper')+1,0,kirstyQuestion);
+art.splice(art.findIndex(r=>r.id==='kirsty-snow-map')+1,0,kirstyShoreMap);
 const armouries={
   id:'isaac-armouries', label:'Isaac at the Armouries', game:'What the Box Remembers',
   slug:'what-the-box-remembers', key:'isaac'
@@ -2324,6 +2331,26 @@ function render(){
     section.querySelector('.sub').after(note);
     addMotion(section.querySelector('figure:last-child'),snowshoeFolder+'28-motion.webp',
       'A Mi’kmaw hunter gestures towards the snow. The man learning to walk on snowshoes lifts one foot and sets it down. The hunter laughs.',row.label);
+    pictures.replaceChildren(section);
+    return;
+  }
+  if(row===kirstyShoreMap){
+    start.textContent='Open Kirsty’s Adventure prototype →';
+    const where='Piktuk in unceded Mi’kma’ki · Late winter 1774 · Prototype, not ready for play';
+    const section=plate('The map in the snow',where,row.storyFiles,[
+      'Three figures stand around lines drawn in the snow. A toboggan rests to the right.',
+      'The Mi’kmaw grandmother draws the harbour in the snow with a stick. Her granddaughter and Kirsty follow the lines.'
+    ],[[320,190],[1344,798]]);
+    section.className='adventure-title';
+    const note=document.createElement('p');
+    note.className='note';
+    note.textContent='The grandmother names the rivers, points and coves of her home. How much does Kirsty understand? The meeting and sketch are imagined. The Mi’kmaq never gave up their land in the Peace and Friendship Treaties.';
+    const route=document.createElement('p');
+    route.className='note';
+    route.textContent='In a new game, type TEACHER and choose “4. Whose land?” Look at the hunter and talk to the neighbour. Type USE TRAIL and choose to ask the grandmother. Type LOOK MAP twice. Watch for the tiny square in the silent recording from the game.';
+    section.querySelector('.sub').after(note,route);
+    addMotion(section.querySelector('figure:last-child'),mapShoreFolder+'31-motion.webp',
+      'She traces the rivers, gestures to herself and her granddaughter, then adds a small square for Kirsty’s shelter and looks up at Kirsty.',row.label);
     pictures.replaceChildren(section);
     return;
   }
