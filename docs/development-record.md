@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Above Loch Broom and Kinloch · 30 December 2026
+
+[Review #390](https://github.com/NSEducation/storygames/pull/390) · [Spinning above Loch Broom](opening-art.html#kirsty) · [Watching the cattle on Rum](opening-art.html#angus) · [Checks and sources](graphics-review.md#above-loch-broom-and-kinloch--30-december-2026)
+
+Compare the two openings. What does each child notice before you find the gull and the eagle?
+
 ## The road to Truro · 30 December 2026
 
 [Review #389](https://github.com/NSEducation/storygames/pull/389) · [Kirsty’s Adventure 1.8.46](../milling-table/kirsty-adventure/) · [The long walk](character-art.html#kirsty-road-to-truro) · [Turning back](character-art.html#kirsty-turning-back) · [Walking on the snow](character-art.html#kirsty-on-the-snow) · [Checks and sources](graphics-review.md#the-road-to-truro--30-december-2026)
