@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 from kirsty_hold import HEIGHT, HOST, ROOM
+from kirsty_spruce import check_panel
 
 
 def bow_page(page, fallback=False, piper_fallback=False):
@@ -144,6 +145,7 @@ def play(browser, args, route, width, reduced):
     p.on('console', lambda m: errors.append(m.text[:150]) if m.type == 'error' else None)
     ev, wait = p.evaluate, p.wait_for_function
     cv = p.locator('#cv')
+    bow_view = None
 
     def idle():
         wait('__gp.idle()')
@@ -209,7 +211,10 @@ def play(browser, args, route, width, reduced):
         assert text and words in text, (words, text, ev('__gp.opts()'))
         print(prefix, key, text, flush=True)
         p.wait_for_timeout(220)
+        if ev('__gp.scene()') == 'p17' and not args.baseline:
+            check_panel(p, bow_view, rotate=key in ('shore', 'history'))
         if key=='56':
+            assert not p.locator('#game.landing').count()
             result = check_passage(p, underway)
             if underway and args.capture:
                 label = prefix + ('-max' if ev('__gp.fs()') == 2 else '')
@@ -225,9 +230,13 @@ def play(browser, args, route, width, reduced):
             print(prefix,key,'panel begins at',round(top,1),'of 190')
         if key == 'shore':
             assert marks() == coats
+            if route == 'direct' and not args.baseline:
+                assert 'Piktuk (say it:' in p.locator('#box').inner_text()
         shot(key)
         if args.largest and key in ('history','shore','trees','question','document'):
             scroll_text(key,text)
+            if key == 'shore':
+                assert marks() == coats
         if phone:
             if args.baseline and key in ('history','56-note','20-note'):
                 p.touchscreen.tap(5,110)
@@ -275,6 +284,8 @@ def play(browser, args, route, width, reduced):
     def answer(label, decline=False, key=''):
         wait('__gp.opts().length>0 || !!__gp.msg()')
         assert ev('__gp.opts()') == [label,'Not yet'], ev('[__gp.opts(),__gp.msg()]')
+        if ev('__gp.scene()') == 'p17' and not args.baseline:
+            check_panel(p, bow_view, rotate=route == 'direct' and decline)
         assert ev('document.activeElement.dataset.a') == 'o0'
         shot(key)
         if phone:
@@ -576,7 +587,7 @@ def play(browser, args, route, width, reduced):
     coats = None
 
     def test():
-        nonlocal coats
+        nonlocal coats, bow_view
         visit(route)
         wait('__gp.carding() || !!__gp.msg()')
         if ev('__gp.carding()'):
@@ -597,6 +608,7 @@ def play(browser, args, route, width, reduced):
             hit('#box [data-a=tsize]')
             hit('#box [data-a=close]')
             assert ev('__gp.fs()') == 2
+        bow_view = cv.bounding_box()
         shot('idle')
         check_targets(0)
         coats = marks()
@@ -738,7 +750,7 @@ if __name__ == '__main__':
     print('Adventure SHA-256', sha256(args.page.read_bytes()).hexdigest(), flush=True)
     with sync_playwright() as pw:
         br = pw.chromium.launch(executable_path=shutil.which('chromium'),
-                                args=['--disable-gpu', '--disable-accelerated-2d-canvas', '--host-resolver-rules=MAP * ~NOTFOUND',
+                                args=['--mute-audio', '--disable-gpu', '--disable-accelerated-2d-canvas', '--host-resolver-rules=MAP * ~NOTFOUND',
                                       '--disk-cache-size=1', '--media-cache-size=1'])
         for w in [args.width] if args.width else HEIGHT:
             for reduced in [args.motion=='reduced'] if args.motion else [True,False]:

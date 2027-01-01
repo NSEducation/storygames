@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Looking towards Piktuk · 1 January 2027
+
+[Review #403](https://github.com/NSEducation/storygames/pull/403) · [Kirsty’s Adventure 1.8.53](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/17-before.avif) · [After](review-pictures/reading-at-piktuk/17-after.avif) · [Action](review-pictures/hector-deck/17-motion.mp4) · [Checks and sources](graphics-review.md#looking-towards-piktuk--1-january-2027)
+
+The long passages and pronunciation at 17 now leave the deck and shore visible. Swipe up inside the text or use End to read to the last line. Try a second look and compare both ways ashore. The piper ending, words and pictures are unchanged.
+
 ## What Kirsty carries · 1 January 2027
 
 [Review #402](https://github.com/NSEducation/storygames/pull/402) · [Kirsty’s Adventure 1.8.52](../milling-table/kirsty-adventure/) · [Before](review-pictures/what-kirsty-carries/bag-before.webp) · [Gameplay](review-pictures/what-kirsty-carries/bag-motion.webp) · [Video](review-pictures/what-kirsty-carries/bag-motion.mp4) · [Checks and sources](graphics-review.md#what-kirsty-carries--1-january-2027)

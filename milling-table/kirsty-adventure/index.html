@@ -565,7 +565,7 @@ body:has(#game.word54){padding-top:0}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.52', VERSION_LABEL='Kirsty’s Adventure · January 1, 2027 · What Kirsty carries';
+const VERSION='1.8.53', VERSION_LABEL='Kirsty’s Adventure · January 1, 2027 · Looking towards Piktuk';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -6149,7 +6149,7 @@ ROOMS.hbow={
  enter(){
   // Keep holds on the bottom plank on the canvas, as on the other deck.
   if(!cv.onclick)cv.onclick=dayDeck.keepPress;
-  $('#game').classList.add('lochside','hearth','visits');
+  $('#game').classList.add('lochside',at(17)?'landing':'hearth','visits');
   if(at(17))resumeHectorPage(17);
  },
  tone:'warm',scale:[128,.88,188,1.04],desc:()=>ended(56)?"The deck of the Hector, the last day.":"Piktuk (Pictou Harbour), from the deck of the Hector.",
