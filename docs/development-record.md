@@ -12,7 +12,7 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 [Review #406](https://github.com/NSEducation/storygames/pull/406) · [Kirsty’s Adventure 1.8.55](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/27-before.avif) · [After](review-pictures/reading-at-piktuk/27-after.avif) · [Title checks](../review-tests/kirsty_winter_titles.py) · [Checks and sources](graphics-review.md#from-the-hiding-game-to-the-fireside--1-january-2027)
 
-Turn the phone sideways during the hiding game. Both girls stay in sight beside the words. Follow them through the snowshoe lesson to the fire. Compare carrying the small snowshoes from the thread lesson with coming back from the water. The three routes keep their own discoveries. See the review for the family’s land question and the other route to the map.
+Turn the phone sideways during the hiding game. Both girls stay in sight beside the words. Follow Kirsty through the snowshoe lesson to the fire. Compare carrying the small snowshoes from the thread lesson with coming back from the water. The three routes keep their own discoveries. See the review for the family’s land question and the other route to the map.
 
 ## Beside the piper · 1 January 2027
 
