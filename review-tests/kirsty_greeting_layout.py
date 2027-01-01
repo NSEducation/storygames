@@ -41,17 +41,26 @@ def play(browser, server, args):
     ev, wait, press = p.evaluate, p.wait_for_function, p.keyboard.press
     cv, box = p.locator('#cv'), p.locator('#box')
     if args.delay:
-        # Hold exactly one image per room in this temporary browser.
-        prefixes = [server.game.split(key, 1)[1].split(b'data:image/webp;base64,', 1)[1][:80].decode()
-                    for key in (b'const greeting24={', b'const yard34={')]
+        # Hold the greeting and both encodings of the lane. Match whole
+        # image URLs, since the two AVIF files share a long header.
+        greeting_art = server.game.split(b'const greeting24={', 1)[1]
+        yard_art = server.game.split(b'const yard34={', 1)[1].split(b'ROOMS.truroyard=', 1)[0]
+        groups = [[re.search(rb"this.handover.src='([^']+)'", greeting_art)[1].decode()],
+                  [re.search(rb"this.edge\?\?=load\('([^']+)'", yard_art)[1].decode()]]
+        for image in re.findall(rb"if\(name==='edge'\)image.src='([^']+)'", yard_art):
+            groups[1].append(image.decode())
         p.add_init_script("""{
-            const prefixes = """ + json.dumps(prefixes) + """
+            const groups = """ + json.dumps(groups) + """
             const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')
-            window.releaseImage = []
+            const waiting = [[], []]
+            window.releaseImage = i => {
+                groups[i] = []
+                for (const resume of waiting[i]) resume()
+            }
             Object.defineProperty(HTMLImageElement.prototype, 'src', {...src, set(url) {
-                const i = prefixes.findIndex(prefix => url.startsWith('data:image/webp;base64,' + prefix))
+                const i = groups.findIndex(group => group.includes(url))
                 if (i < 0) src.set.call(this, url)
-                else releaseImage[i] = () => src.set.call(this, url)
+                else waiting[i].push(() => src.set.call(this, url))
             }})
         }""")
 
@@ -116,7 +125,7 @@ def play(browser, server, args):
                 press('End')
                 scroll = ev('box.scrollTop')
                 image = cv.bounding_box()
-                ev('i=>releaseImage[i]()', i)
+                ev('i=>releaseImage(i)', i)
             wait('__aud.yard().active' if i else '__aud.greeting().active')
             assert ev('[cv.width,cv.height]') == ([1000, 594] if i else [1344, 798])
             assert ev('__gp.msg()') == text

@@ -6,6 +6,29 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Kirsty at the birch · 1 January 2027
+
+[Review #418](https://github.com/NSEducation/storygames/pull/418) · [Kirsty’s Adventure 1.8.61](../milling-table/kirsty-adventure/) · [By the birch](review-pictures/at-the-well/52-backup-birch.webp) · [Phone recording](review-pictures/at-the-well/52-backup-motion.mp4)
+
+At 32, look at the potatoes, talk to Mother and use the path. Try staying once, then choose Truro. The old [drawing](review-pictures/at-the-well/52-earlier.webp) showed the same empty yard during three different readings if a picture failed. Compare [Kirsty raising her hand](review-pictures/at-the-well/52-backup-arrival.webp), [speaking Gaelic at the birch](review-pictures/at-the-well/52-backup-birch.webp) and [the lane seven years later](review-pictures/at-the-well/52-backup-lane.webp). Each change follows the reader. There is no portrait on the later lane or the note.
+
+| View with both original images blocked | Before | After |
+| --- | --- | --- |
+| 390 × 844 | [Yard](review-pictures/at-the-well/52-390-before.avif) | [Sunday](review-pictures/at-the-well/52-390-after.avif) |
+| 1366 × 768 | [Yard](review-pictures/at-the-well/52-1366-before.avif) | [Sunday](review-pictures/at-the-well/52-1366-after.avif) |
+
+The [phone recording](review-pictures/at-the-well/52-backup-motion.webp) and [silent video](review-pictures/at-the-well/52-backup-motion.mp4) show three seconds of each actual game view at 390 × 232. Time spent waiting to tap between readings was cut. Follow a leaf at the left and sunlight in the wheel ruts in the first second. Smoke is fainter. Kirsty’s face, fingers, pail and the bark stay still within each reading. All 72 WebP frames matched the capture. The normal [visit at 34](review-pictures/at-the-well/34-motion.webp) still has walking, work and choices.
+
+The backup uses the existing #392 lane and two poses at their original size. Each layer can load independently after failure, a size error or 120 ms of waiting. The original takes precedence when ready. The two embedded AVIFs preserve the figure’s transparency exactly. Colour differs slightly. The adventure grows by 478,271 bytes. With both formats unavailable the less detailed drawing still lacks Kirsty and has a dark gap at the horizon. It needs another pass. The tall final menu still covers part of the lane. Compare the earlier visit at 34 on a short sideways phone where the old text panel can hide faces.
+
+Compare the wide spring conversation with this closer view from beside the tree. Kirsty looks up, then directs her attention to the curl in the bark. The light on her lowered eyelids, the braid against her sleeve and the wet road behind her remain readable on the phone. Her outline is softer than the bark at full size. Compare with [the last hill](review-pictures/hector/7.webp), Sam and Hannah, Émile with Papa and Lantern Reach. Recheck the pail grip and the scale of the load with local readers. The pose, ribbon, dress, lane and buildings are interpretations.
+
+Kirsty speaks her own language. Mother asks for her judgment in spring. At the earlier visit the family share the work. No new people or roles were added. Judge the children, workers and people in the background across both routes by their actions. Gender, race and build give no evidence of skill, health or hardship. This one lane in unceded Mi’kma’ki cannot stand for all the people who lived or worked there. Read [Millbrook](https://www.millbrookfn.ca/history), [Pictou Landing](https://plfn.ca/about/), [Mi’kmaq Rights Initiative](https://mikmaqrights.com/?p=581), [Colchester Historeum](https://colchesterhistoreum.ca/our-history.php) and the [Nova Scotia Archives](https://archives.novascotia.ca/african-heritage/archives/?ID=712) alongside the story.
+
+[Patterson, pp. 86–87 and 92–93](https://archive.org/stream/historyofcountyo00pattuoft/historyofcountyo00pattuoft_djvu.txt) describes a majority of those who left returning over time. This leaves “half” of all families and seven years unconfirmed. The imperfect return for 1 January 1775 counts the settlement. It cannot establish 78 Hector passengers growing crops in 1774. Work for potatoes is recorded but the daily rate needs checking. Read the author’s prejudices critically. Ask the author, Gaelic speakers, Mi’kmaw readers and local historians about the language, dates, labour and material details. AI review gives no community approval.
+
+Next check both approaches to 24 when the people fail to load. Keep #415’s landscape reading space. Compare the canoe at 17, the shoes at 56 and the earlier winter panel at 34. Allow for the Pages size limit before adding large files.
+
 ## The same paintings in a smaller book · 1 January 2027
 
 [Review #417](https://github.com/NSEducation/storygames/pull/417) · [The Milling Table](../milling-table/) · [Phone at 2](review-pictures/milling-book/390-2.avif) · [Chromebook at 4](review-pictures/milling-book/1366-4.avif)
