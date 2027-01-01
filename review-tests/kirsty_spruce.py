@@ -246,7 +246,10 @@ def check(browser, args, source, width):
         idle()
         picture = cv.bounding_box()
         assert ev('__gp.motion()') == (not phone)
-        if args.missing:
+        # Kirsty's complete second walk can serve the shelter, but the
+        # other layers are unique to the scene. The store still needs her original.
+        painted_shelter = args.missing in (None, 'girl')
+        if not painted_shelter:
             assert not ev('__aud.shelter().active') and cv.evaluate('c=>c.width') == 320
             assert ev('__gp.xy().slice(0,2)') == [180, 170]
             shot(args.missing)
@@ -288,7 +291,7 @@ def check(browser, args, source, width):
             line('Game saved.')
         assert ev('__gp.S().score') == 5
         command('drag the spruce branches' if phone else 'drag branches')
-        if not args.missing:
+        if painted_shelter:
             for phase in ('grip', 'lift'):
                 wait('s=>__aud.shelter().phase===s', arg=phase)
                 shot(phase)
@@ -298,7 +301,7 @@ def check(browser, args, source, width):
         assert ev('[__gp.S().f.q_18,__gp.S().score,__told.untold(18)]') == [1, 6, [1, 2]]
         print(width, 'after drag', ev('__gp.hero()'))
         shot('after')
-        if not args.missing:
+        if painted_shelter:
             # Return to the opposite edge. Skip the long walk with one
             # deliberate press and check the held key cannot skip the text.
             command('restore')
