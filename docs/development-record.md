@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Pack the sea chest · 1 January 2027
+
+[Review #409](https://github.com/NSEducation/storygames/pull/409) · [Try packing](../milling-table/#game=chest) · [Earlier](review-pictures/sea-chest/390-before.avif) · [Revised](review-pictures/sea-chest/390-after.avif) · [Watch the choices](review-pictures/sea-chest/packing-motion.webp) · [Video](review-pictures/sea-chest/packing-motion.mp4) · [Sources and checks](graphics-review.md#pack-the-sea-chest--1-january-2027)
+
+Lean over the lock and choose what goes into eight spaces. Pack by touch, mouse or keyboard. Undo a choice by taking it out. Turning motion off now stops the drop. The full item names stay with the choices. The home puzzle and the quest are separate. Check the chair and the time of day with the author.
+
 ## From the whale to Hugh’s offer · 1 January 2027
 
 [Review #408](https://github.com/NSEducation/storygames/pull/408) · [Whale](character-art.html#kirsty-whale) · [A cup of water](character-art.html#kirsty-water) · [The gale](character-art.html#kirsty-gale) · [Hugh’s offer](character-art.html#kirsty-crumbs) · [Checks and sources](graphics-review.md#from-the-whale-to-hughs-offer--1-january-2027)
