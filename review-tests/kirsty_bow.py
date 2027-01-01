@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
+from kirsty_pictures import AVIF
 from kirsty_hold import HEIGHT, HOST, ROOM
 from kirsty_spruce import check_panel
 
@@ -58,8 +59,8 @@ def bow_page(page, fallback=False, piper_fallback=False, piper_backup=False, pip
         assert match, key
         html = html[:match.start()] + match.expand(substitute) + html[match.end():]
         if (fallback or deck_failure) and b"case 'plate':image.src=" in html:
-            backup = rb"(case '" + name + rb"':image.src=')data:image/avif;base64,[^']+"
-            html, count = re.subn(backup, rb"\1data:image/avif;base64,AAAA", html)
+            backup = rb"(case '" + name + rb"':image\.src=)" + AVIF
+            html, count = re.subn(backup, rb"\1'data:image/avif;base64,AAAA'", html)
             assert count == 1, (key, count)
     if piper_fallback or piper_backup:
         html, count = re.subn(rb"(this\.view\.src=')data:image/webp;base64,[^']+",
@@ -67,8 +68,8 @@ def bow_page(page, fallback=False, piper_fallback=False, piper_backup=False, pip
         assert count == 1, count
     if piper_fallback and b'this.spare.src=' in html:
         # The earlier drawing still has to work when neither format can load.
-        html, count = re.subn(rb"(this\.spare\.src=')data:image/avif;base64,[^']+",
-                              rb"\1data:image/avif;base64,AAAA", html)
+        html, count = re.subn(rb"(this\.spare\.src=)" + AVIF,
+                              rb"\1'data:image/avif;base64,AAAA'", html)
         assert count == 1, count
     if piper_delay:
         # Hold only the original until the test releases it. Observe the actual

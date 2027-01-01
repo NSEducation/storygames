@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
+from kirsty_pictures import AVIF
 from kirsty_hold import HEIGHT, HOST, ROOM
 
 
@@ -353,8 +354,8 @@ if __name__ == '__main__':
         source, count = re.subn(pattern.encode(), rb'\g<1>MA==', source, count=1, flags=re.S)
         assert count == 1
     if args.fallback:
-        pattern = rb"(case 'handover':image\.src='data:image/avif;base64,)[^']+"
-        source, count = re.subn(pattern, rb'\g<1>MA==', source)
+        pattern = rb"(case 'handover':image\.src=)" + AVIF
+        source, count = re.subn(pattern, rb"\1'data:image/avif;base64,MA=='", source)
         assert count == 1
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
