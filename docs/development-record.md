@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From fleece to cloth · 1 January 2027
+
+[Review #416](https://github.com/NSEducation/storygames/pull/416) · [Play From fleece to cloth](../milling-table/#game=fleece) · [Follow the answers](review-pictures/fleece-to-cloth/steps-motion.webp) · [Video](review-pictures/fleece-to-cloth/steps-motion.mp4) · [Sources and questions](graphics-review.md#from-fleece-to-cloth--1-january-2027)
+
+Look for three burrs in the fleece and two rolls below the cards. Follow the stripe from weaving to milling. Compare the spindle in Kirsty’s bag. From the book try both 2 and 55. In the adventure take the game at 2. Ask whether it belongs at the ending too. Next make space for the fallback at the birch.
+
 ## The greeting and the birch · 1 January 2027
 
 [Review #415](https://github.com/NSEducation/storygames/pull/415) · [Kirsty’s Adventure 1.8.60](../milling-table/kirsty-adventure/) · [At the greeting](review-pictures/reading-at-piktuk/24-landscape-after.avif) · [At the birch](review-pictures/reading-at-piktuk/52-birch-landscape-after.avif) · [Sources and questions](graphics-review.md#the-greeting-and-the-birch--1-january-2027)
