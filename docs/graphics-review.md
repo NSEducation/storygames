@@ -6,6 +6,30 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Reading by the well · 1 January 2027
+
+[Review #420](https://github.com/NSEducation/storygames/pull/420) · [Kirsty’s Adventure 1.8.63](../milling-table/kirsty-adventure/) · [The first reading](review-pictures/at-the-well/34-visit-after.avif) · [Game recording](review-pictures/at-the-well/34-motion.mp4)
+
+Walk over the snow at 33. In the yard at 34, look from Father’s axe past the pails to the two people speaking. Use the well, then talk to the farmer’s wife. Compare with the route through 35 and the later Truro ending at 52. The [painting](review-pictures/at-the-well/34.webp) and the recorded [work at the well](review-pictures/at-the-well/34-motion.webp) · [video](review-pictures/at-the-well/34-motion.mp4) come from #392. The recording shows the action in the canvas. The screenshots show the changed reading layout.
+
+| Largest print at 568 × 320 | Earlier | Now |
+| --- | --- | --- |
+| Arrival | [Across the yard](review-pictures/at-the-well/34-visit-before.avif) | [Beside the yard](review-pictures/at-the-well/34-visit-after.avif) |
+| Carrying water | [Earlier](review-pictures/at-the-well/34-well-before.avif) | [Now](review-pictures/at-the-well/34-well-after.avif) |
+| Talking about the sacks | [Earlier](review-pictures/at-the-well/34-wife34-before.avif) | [Now](review-pictures/at-the-well/34-wife34-after.avif) |
+| History note | [Earlier](review-pictures/at-the-well/34-end-before.avif) | [Now](review-pictures/at-the-well/34-end-after.avif) |
+| Leaving | [Earlier](review-pictures/at-the-well/34-loads-before.avif) | [Now](review-pictures/at-the-well/34-loads-after.avif) |
+
+At [ordinary size on a 568 × 320 phone](review-pictures/at-the-well/34-question-after.jpg), the question, field and all three buttons fit beside the yard. The heading and spaces around it are smaller. The body type stays the same. Try the [largest print at 844 × 390](review-pictures/at-the-well/34-answer-after.avif) and scroll inside the panel for the buttons. Try a hint, an incorrect answer, Not now and a correct answer from the same save. Check what reaches spring in the bag. At 568 × 320 the picture gets smaller while the panel is open. It leaves six pixels of space between the words and the picture. Return to play to use the full walking area. Compare the earlier drawing if the artwork fails. The title and the visibility of small faces and hands still need a classroom check.
+
+This wide view lets the reader follow the people, pails and distance to the well. Compare it with the closer reading at the birch in 52. Look for the expression of the person giving the question and the stance of the child doing the arithmetic. The snow and roofs give the yard depth. Fine details of wool, hands and eyes are harder to see here than on Kirsty aboard the Hector or Sam and Hannah. Compare with Émile and Papa and the working harbour at Lantern Reach. The camera, moving people and tools and environmental detail stay as in #392.
+
+**For the author.** [Patterson, pp. 86–87](https://archive.org/stream/historyofcountyo00pattuoft/historyofcountyo00pattuoft_djvu.txt) describes work for a bushel or two, transport on a person’s back or a hand sled, and a journey of three days and two nights. The riddle sets its own rate. Check the journey at 30 and 33, the two days at 34, the history note and quiz 34f separately. The source cannot establish a daily wage or a child’s load. The 1775 return at 32 and the fraction and interval at 52 still need checking. No story, quiz or answer changes.
+
+The girl’s snowshoe knowledge lets Kirsty reach Truro. Kirsty works and solves the problem. The woman asks it and Father works away from them. These actions belong to these individuals. Language, race, gender and build cannot tell a reader what anyone knows, can carry or ought to do. The English conversation represents one household. Read [Millbrook](https://www.millbrookfn.ca/history), [Pictou Landing](https://plfn.ca/about/), [Kwilmu’kw Maw-klusuaqn](https://mikmaqrights.com/?p=581) and [Colchester Historeum](https://colchesterhistoreum.ca/our-history.php) alongside the scene in unceded Mi’kma’ki. Ask Mi’kmaw and Gaelic readers, makers and local historians about the language, work, ages, axe clearance, clothes, equipment, settlement and season. AI review gives no community approval.
+
+Next check the size available for publishing. At 17 and 56 compare the canoe and the shoes when a picture fails. Retain the working bow controls, the reading space and the existing player choices. Keep the questions at 21, 22 and 24 for the author.
+
 ## The winter greeting · 1 January 2027
 
 [Review #419](https://github.com/NSEducation/storygames/pull/419) · [Kirsty’s Adventure 1.8.62](../milling-table/kirsty-adventure/) · [The greeting](review-pictures/greeting-in-the-snow/24-backup-greeting.webp) · [Phone recording](review-pictures/greeting-in-the-snow/24-backup-motion.mp4)
