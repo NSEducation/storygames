@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Reading by the well · 1 January 2027
+
+[Review #420](https://github.com/NSEducation/storygames/pull/420) · [Kirsty’s Adventure 1.8.63](../milling-table/kirsty-adventure/) · [The first reading](review-pictures/at-the-well/34-visit-after.avif) · [Game recording](review-pictures/at-the-well/34-motion.mp4) · [Sources and questions](graphics-review.md#reading-by-the-well--1-january-2027)
+
+Compare the first reading at 34, the journey with the pail, the question and the sacks. Close the reading to walk again. Turn the phone and reach spring and the birch at 52. The previous release (#419) restored the exchange in the snow from both approaches. Next check the available space, then follow the canoe at 17 and the shoes at 56 if a picture fails.
+
 ## The winter greeting · 1 January 2027
 
 [Review #419](https://github.com/NSEducation/storygames/pull/419) · [Kirsty’s Adventure 1.8.62](../milling-table/kirsty-adventure/) · [The greeting](review-pictures/greeting-in-the-snow/24-backup-greeting.webp) · [Phone recording](review-pictures/greeting-in-the-snow/24-backup-motion.mp4) · [Sources and questions](graphics-review.md#the-winter-greeting--1-january-2027)
