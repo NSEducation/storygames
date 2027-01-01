@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The trail and the smallest mark · 1 January 2027
+
+[Review #400](https://github.com/NSEducation/storygames/pull/400) · [First snow](character-art.html#kirsty-snow) · [Two trails](character-art.html#kirsty-tracks) · [Hiding](character-art.html#kirsty-peek) · [The map](character-art.html#kirsty-snow-map) · [Checks and sources](graphics-review.md#the-trail-and-the-smallest-mark--1-january-2027)
+
+Compare the shallow prints with the deep furrow behind Kirsty. Look for a hare by the trail. At the shelter, whose face comes into view? On the shore, look where the stick meets the snow. The four gallery recordings now use less space.
+
 ## From the shelter to the map in the snow · 1 January 2027
 
 [Review #399](https://github.com/NSEducation/storygames/pull/399) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Snowshoe checks](../review-tests/kirsty_snowshoe.py) · [Checks and sources](graphics-review.md#from-the-shelter-to-the-map-in-the-snow--1-january-2027)
