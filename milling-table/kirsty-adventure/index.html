@@ -251,10 +251,6 @@ body #game.cover #status{left:calc(var(--panel) + 8px);padding:8px 0 0;height:au
 #game.visits #box:has(.more){max-width:min(100%,48em);padding:.48em .65em;line-height:1.21}
 #game.visits #box:has(.more) :is(p,.more){display:inline}
 #game.visits #box .more{margin-left:.3em}
-/* At the company store keep the people and the list above the winter answers. */
-#game.store20 #ov.show:has([data-a=o0]){align-items:flex-end;padding-inline:6px;padding-bottom:6px}
-#game.store20 #box:has([data-a=o0]){max-width:min(100%,47em);padding:.58em .85em;line-height:1.25}
-#game.store20 #ov.show:has(.more,[data-a=o0]){background:#0c20291a}
 /* In November, read beneath the family and six prints on a phone. */
 #game.snow21 #ov.show:has(.more,[data-a=o0]){background:#0c20291a;align-items:flex-end;padding-inline:6px;padding-bottom:6px}
 #game.snow21 #box:has([data-a=o0]){max-width:min(100%,47em);padding:.55em .8em;line-height:1.2}
@@ -349,26 +345,26 @@ body:has(#game.word54){padding-top:0}
 #game.word54 #ov.show::before{content:"";position:fixed;inset:0;z-index:-1}
 /* A lifted finger can leave Chrome’s blue button highlight on the next line. */
 #game:is(.farm40,.harbour50) :is(#bar,#hot) button{-webkit-tap-highlight-color:transparent}
-/* Read the exchange and make the decision below the clearing.
+/* Read the exchange and make the decision below the picture.
    At larger sizes the same scrollable panel keeps the picture steady. */
-#game:is(.spring32,.road30,.yard34,.farm40,.harbour50) #ov.show:has(.more,[data-a=o0]){
+#game:is(.landing,.spring32,.road30,.yard34,.farm40,.harbour50) #ov.show:has(.more,[data-a=o0]){
  align-items:flex-start;background:transparent;padding-inline:6px;padding-bottom:6px;
  padding-top:min(calc(var(--reading-top,64px) + var(--gw)*190/320),calc(100dvh - 145px))
 }
-#game:is(.spring32,.road30,.yard34,.farm40,.harbour50) #box:has(.more,[data-a=o0]){
+#game:is(.landing,.spring32,.road30,.yard34,.farm40,.harbour50) #box:has(.more,[data-a=o0]){
  max-width:min(100%,50em);padding:.46em .65em;line-height:1.22;
  max-height:100%;overscroll-behavior:contain
 }
-#game:is(.spring32,.road30,.yard34,.farm40,.harbour50) #box:has(.more,[data-a=o0]) h2{margin-bottom:.12em}
-#game:is(.spring32,.road30,.yard34,.farm40,.harbour50) .btns:has([data-a=o0]){margin-top:.22em;gap:6px}
-#game:is(.spring32,.road30,.yard34,.farm40,.harbour50) #box:has(.more) :is(p,.more){display:inline}
-#game:is(.spring32,.road30,.yard34,.farm40,.harbour50) .more{margin-left:.3em}
+#game:is(.landing,.spring32,.road30,.yard34,.farm40,.harbour50) #box:has(.more,[data-a=o0]) h2{margin-bottom:.12em}
+#game:is(.landing,.spring32,.road30,.yard34,.farm40,.harbour50) .btns:has([data-a=o0]){margin-top:.22em;gap:6px}
+#game:is(.landing,.spring32,.road30,.yard34,.farm40,.harbour50) #box:has(.more) :is(p,.more){display:inline}
+#game:is(.landing,.spring32,.road30,.yard34,.farm40,.harbour50) .more{margin-left:.3em}
 @media(min-width:700px){
- #game:is(.spring32,.road30,.yard34,.farm40,.harbour50) .btns:has([data-a=o0]){flex-direction:row;flex-wrap:nowrap}
- #game:is(.spring32,.road30,.yard34,.farm40,.harbour50) .btns:has([data-a=o0]) button:last-child{flex:none}
+ #game:is(.landing,.spring32,.road30,.yard34,.farm40,.harbour50) .btns:has([data-a=o0]){flex-direction:row;flex-wrap:nowrap}
+ #game:is(.landing,.spring32,.road30,.yard34,.farm40,.harbour50) .btns:has([data-a=o0]) button:last-child{flex:none}
 }
 /* The reading surface already takes taps over these controls. */
-#game:is(.spring32,.road30,.yard34,.farm40,.harbour50):has(#box :is(.more,[data-a=o0])):has(#ov.show) :is(#hot,#bar,#cmd){visibility:hidden}
+#game:is(.landing,.spring32,.road30,.yard34,.farm40,.harbour50):has(#box :is(.more,[data-a=o0])):has(#ov.show) :is(#hot,#bar,#cmd){visibility:hidden}
 #game:is(.yard34,.farm40,.harbour50) #ov.show:has(#rin,[data-a=last]){
  align-items:flex-end;background:transparent;padding:var(--reading-top,64px) 6px 6px
 }
@@ -449,16 +445,42 @@ body:has(#game.word54){padding-top:0}
 @media(max-width:699px) and (min-height:530px){
  #game.map31 #box:has(.more){max-height:clamp(7em,calc(50dvh - var(--gw)*95/320 + 36px),100%)}
 }
-/* At the shelter this one line accompanies the children's joined grip. */
-@media(min-width:700px) and (min-height:591px){
- #game #ov.show:has(#box.lift18){align-items:flex-end;padding-bottom:6px}
- #game #box.lift18{max-width:min(100%,48em);padding:.48em .65em;line-height:1.21}
- #game #box.lift18 :is(p,.more){display:inline}
- #game #box.lift18 .more{margin-left:.3em}
-}
 /* In a narrow portrait window, use more of the space above the room. */
 @media(max-width:360px) and (orientation:portrait){
- body:has(#game.visits){align-items:flex-start;padding-top:max(0px,calc(50vh - 280px))}
+ body:has(#game.visits,#game.landing){align-items:flex-start;padding-top:max(0px,calc(50vh - 280px))}
+}
+/* Leave the room in place when the top row wraps or the list enters the bag. */
+#game.landing #status #sgSuggest{min-width:44px;min-height:44px}
+#game.landing #hot canvas{display:block}
+#game.landing #box{overflow-wrap:anywhere;scroll-padding-block:6px}
+#game.landing #box:has([data-a=o0]) button{padding-inline:.4em}
+/* Keep the note heading on the first line in wide windows. */
+@media(min-width:920px) and (min-height:481px){
+ #game.landing #box.note:has(.more){padding-block:.23em}
+ #game.landing #box.note:has(.more) h2{display:inline;margin-right:.4em;border:0}
+}
+/* Some narrow embeds are also short. Allow for a second row of buttons. */
+@media(max-width:479px) and (max-height:480px){
+ #game.landing{--picture-height:min(calc(var(--gw)*190/320),max(80px,100dvh - 254px))}
+ #game.landing #screen{width:calc(var(--picture-height)*320/190);margin-inline:auto}
+ #game.landing #ov.show:has(.more,[data-a=o0]){padding-top:calc(var(--reading-top,64px) + var(--picture-height))}
+}
+/* In a short landscape window, use the same space beside the picture
+   for the controls and the reading panel. Keep the room still between turns. */
+@media(min-width:480px) and (max-height:480px){
+ #game.landing{
+  --picture:min(52vw,max(47vw,100vw - 300px),calc((100dvh - 105px)*320/190));
+  width:100vw;height:100dvh;display:grid;grid-template-columns:var(--picture) 1fr;
+  grid-template-rows:auto auto 1fr auto
+ }
+ #game.landing #status{grid-column:1/-1}
+ #game.landing #screen{grid-row:2/5;align-self:center}
+ #game.landing #bar{display:grid;grid-template-columns:repeat(4,1fr);align-content:center}
+ #game.landing #ov.show:has(.more,[data-a=o0]){
+  align-items:center;padding:var(--reading-top,64px) 6px 6px calc(var(--picture) + 6px)
+ }
+ #game.landing #box:has([data-a=o0]){padding:.32em .4em}
+ #game.landing .btns:has([data-a=o0]){flex-direction:column}
 }
 /* A short screen may be scrolled to reach the actions. Keep the listening controls in view. */
 @media(max-height:450px){
@@ -496,7 +518,7 @@ body:has(#game.word54){padding-top:0}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.50', VERSION_LABEL='Kirsty’s Adventure · January 1, 2027 · By the wheel and up the river';
+const VERSION='1.8.51', VERSION_LABEL='Kirsty’s Adventure · January 1, 2027 · At the branches and the store';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -843,6 +865,8 @@ function prepRoom(r){if(r.swim&&(r.dirty||!r.bgc||!r.mask||r.swimKey)){const ok=
   const c=mk(W,H);g=c.getContext('2d');p.draw();return{y:val(p.y),c};
  });r.dirty=false;}g=ctx;}
 function enterRoom(id,x,y,dir){
+ // Reserve the reading space before the pictures load, including the backup drawings.
+ $('#game').classList.toggle('landing',id==='pshore'&&at(18)||id==='pstore'&&at(20));
  $('#game').classList.toggle('snow31',id==='pbeach'&&at(31));
  $('#game').classList.toggle('lochside',id==='lochside'||id==='smhouse'||id==='home73'||id==='clachan'||id==='hdeck');
  $('#game').classList.toggle('hearth',id==='smhouse'||id==='home73'||id==='clachan'||id==='hdeck');
@@ -2265,7 +2289,6 @@ async function qDo(n,st){const k=(S.f['q_'+n]||0)+1;S.f['q_'+n]=k;S.f['qh_'+n]=0
  }
  if(hearth.active&&st.talk==='seanmhair2')await hearth.approach();
  if(clachan.active&&st.talk==='staying4')await clachan.greet('gw4',val(st.say));
- else if(n==='18'&&st.touch&&camp18.active)await pushMsg({text:val(st.say),cls:'lift18'});
  else if(st.say)await say(val(st.say));
  if(n==='18'&&st.touch&&camp18.active)await camp18.release();
  if(yard34.active&&st.touch)await yard34.approach('wife34');
