@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From the rail to the bunk · 1 January 2027
+
+[Review #393](https://github.com/NSEducation/storygames/pull/393) · [At the rail](character-art.html#kirsty-hector) · [At the bunk](character-art.html#kirsty-hold) · [Dancing](character-art.html#kirsty-dance) · [Oatcakes](character-art.html#kirsty-oatcakes) · [Spinning](character-art.html#kirsty-lesson) · [Checks and sources](graphics-review.md#from-the-rail-to-the-bunk--1-january-2027)
+
+What does Donald point to? Compare what happens if Kirsty goes up on deck, checks the food or gives a lesson.
+
 ## At the well in Truro · 30 December 2026
 
 [Review #392](https://github.com/NSEducation/storygames/pull/392) · [Kirsty’s Adventure 1.8.47](../milling-table/kirsty-adventure/) · [The well](character-art.html#kirsty-at-the-well) · [Checks and sources](graphics-review.md#at-the-well-in-truro--30-december-2026)
