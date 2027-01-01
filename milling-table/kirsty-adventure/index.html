@@ -565,7 +565,7 @@ body:has(#game.word54){padding-top:0}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.53', VERSION_LABEL='Kirsty’s Adventure · January 1, 2027 · Looking towards Piktuk';
+const VERSION='1.8.54', VERSION_LABEL='Kirsty’s Adventure · January 1, 2027 · Beside the piper';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
@@ -2147,6 +2147,8 @@ const NENDS=Object.values(ORIG).filter(o=>o.end).length;
 async function ending(n){n=String(n);learn('p',n);const o=ORIG[n],e=ENDBG[n]||[room.id];hold=true;S.f.fin=1;audio?.stop();S.f.endpg=n;hush=!!o.death;if(e[1])e[1]();for(const r of Object.values(ROOMS))r.dirty=true;
  await titleCard(o.end,window.STORY_LINE||HERO_NAME+'’s story',()=>enterRoom(e[0],160,174,'down'));hold=false;
  await tell(n);if(o.fact||o.hnote)await facts(n);if(o.note)await note(o.note,'What happened next');for(const k of Object.keys(DOCS))if(DOCS[k].at.map(String).includes(n))await doc(k);award('ending');
+ // Quiz answers use the same buttons as story choices. Give them the full panel again.
+ if(n==='56')$('#game').classList.replace('landing','hearth');
  const ends=lsGet('ends')||[];if(!ends.includes(n)){ends.push(n);lsSet('ends',ends);}const r=lsGet('reach')||{},last=lsGet('lastc');
  if(!o.death)feedback('soft');
  const ids=Object.keys(SCENES).filter(id=>SCENES[id].chap&&r[id]),hs={last(){closeDialog();restoreSnap(last);},new(){closeDialog();newGame();},story(){goURL(WWC_URL);}};
@@ -6149,7 +6151,7 @@ ROOMS.hbow={
  enter(){
   // Keep holds on the bottom plank on the canvas, as on the other deck.
   if(!cv.onclick)cv.onclick=dayDeck.keepPress;
-  $('#game').classList.add('lochside',at(17)?'landing':'hearth','visits');
+  $('#game').classList.add('lochside','landing','visits');
   if(at(17))resumeHectorPage(17);
  },
  tone:'warm',scale:[128,.88,188,1.04],desc:()=>ended(56)?"The deck of the Hector, the last day.":"Piktuk (Pictou Harbour), from the deck of the Hector.",
