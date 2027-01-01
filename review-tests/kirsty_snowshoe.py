@@ -1,8 +1,8 @@
 """Check page 28, both endings, manual saves, timed Continue and fresh TEACHER visits.
 
-Pass --previous FILE to make a mid-visit save with 1.8.40. To exercise
-the drawing or a delayed decode, use --missing NAME or --late. All
-assets are local. Chromium runs muted.
+Pass --previous FILE to make a mid-visit save with an earlier release.
+Use --missing NAME for a failed image or --late to delay an image in
+each of 28, 29 and 31. All assets are local. Chromium runs muted.
 """
 import json
 import argparse
@@ -16,10 +16,12 @@ from playwright.sync_api import sync_playwright
 
 from kirsty_hold import HEIGHT, HOST, ROOM
 
+LESSON = ['hunter','stride','hearth','elders','kin','wrap','snow','girl']
+
 
 def run(browser, args, source, width):
     phone = width == 390
-    painted = not args.missing
+    painted = args.missing not in LESSON
     ctx = browser.new_context(viewport=dict(width=width, height=HEIGHT[width]),
                               has_touch=phone, is_mobile=phone, offline=True,
                               reduced_motion='reduce' if phone else 'no-preference',
@@ -167,17 +169,23 @@ def run(browser, args, source, width):
         }""")
         assert changed == expected
 
+    def panel_clear():
+        area, box = cv.bounding_box(), p.locator('#box').bounding_box()
+        assert area['y']+area['height'] <= box['y']+1, (area, box)
+
     def paragraph(i, name=None):
         wait('__gp.msg()')
         if current == source:
-            area, box = cv.bounding_box(), p.locator('#box').bounding_box()
-            assert area['y']+area['height'] <= box['y']+1, (area, box)
+            panel_clear()
+            if args.late and name == 'opening':
+                view(False, False)
             if args.late and not ev('__aud.snowshoe().active'):
-                assert cv.evaluate('c=>c.width') == 320
+                view(False, False)
                 shot('pending')
                 ev('finishSheet()')
             if painted:
                 wait('__aud.snowshoe().active')
+                panel_clear()
                 if i == 2:
                     wait('__aud.snowshoe().pose.night===1')
                     assert ev('__aud.snowshoe().pose.father') == 1
@@ -220,6 +228,39 @@ def run(browser, args, source, width):
           return data.S.scene==='p28' && data.S.f.st_p28 && data.S.f.q_28===k
         }""", arg=k, timeout=30000)
 
+    def view(night, shore):
+        assert ev('[__aud.snowshoe().active,__aud.inside().active,__aud.map31().active]') == [
+            False, night, shore]
+        assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if night or shore else [320,190])
+
+    def marks(shore, k):
+        # Both drawings start with clear snow. The first look adds the
+        # waterways and only the second adds the shelter.
+        if k:
+            if shore:
+                wait('k=>__aud.map31().pose.stage===k && __aud.map31().pose.elder===k+3', arg=k)
+                panel_clear()
+            else:
+                # The older drawing puts the words over the sky on wide
+                # screens. Check that the map itself remains clear.
+                area, box = cv.bounding_box(), p.locator('#box').bounding_box()
+                assert (box['y']+box['height'] <= area['y'] + area['height']*124/190 or
+                        box['y'] >= area['y'] + area['height']*176/190), (area, box)
+        view(False, shore)
+        red = cv.evaluate("""async (c, painted)=>{
+            await new Promise(requestAnimationFrame)
+            const g=c.getContext('2d')
+            const shade=(x,y)=>{
+                const pixels=g.getImageData(Math.round(x*c.width/320)-4,Math.round(y*c.height/190)-4,9,9)
+                return Math.min(...pixels.data.filter((_,i)=>i%4===0))
+            }
+            return painted ? [shade(111,146),shade(137,175),shade(198,172),shade(179,130),
+                              shade(121,126.5),shade(125,128),shade(122,131),shade(119,129)]
+                           : [shade(70,150),shade(84,132),shade(128,170),shade(170,132),shade(161,165)]
+        }""", shore)
+        assert all((r < 105) == (k >= 1) for r in red[:4]), (shore, k, red)
+        assert all((r < 105) == (k == 2) for r in red[4:]), (shore, k, red)
+
     def next_page(father):
         if painted:
             if father:
@@ -232,19 +273,45 @@ def run(browser, args, source, width):
         assert ev('__gp.opts()') == [story['28']['c'][0 if father else 1], 'Not yet']
         accept()
         n = '29' if father else '31'
+        # Kirsty's dress is shared by all three views. Her wrap is also
+        # needed on the shore, while the lesson's other sheets stay behind.
+        night = father and args.missing not in ('girl', 'father')
+        shore = not father and args.missing not in ('girl', 'wrap', 'bank')
+        wait('__gp.msg()')
+        if args.late:
+            view(False, False)
+            shot('pending'+n)
+            ev('finishNight()' if father else 'finishBank()')
+        if night:
+            wait('__aud.inside().active && __aud.inside().night')
+        if shore:
+            wait('__aud.map31().active && __aud.map31().pose.stage===0')
+        view(night, shore)
+        if night or shore:
+            panel_clear()
         line(story[n]['p'][0], 'page'+n)
         idle()
         assert ev('__gp.scene()') == 'p'+n
-        assert not ev('__aud.snowshoe().active')
-        # The only drawing shared by the walk outside and the night is
-        # Kirsty's indoor dress. The other branch keeps the map in the snow.
-        night = father and args.missing != 'girl'
+        view(night, shore)
         if night:
-            wait('__aud.inside().active && __aud.inside().night')
-            assert ev('__aud.inside().seated')
-        assert ev('__aud.inside().active') == night
-        assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if night else [320,190])
+            assert ev('__aud.inside().night && __aud.inside().seated')
         assert ev('n=>__told.untold(n)',n) == ([1,2,3,4,'f'] if father else [1,2,'f'])
+        if father:
+            assert ev('__aud.step().talk') == 'father29'
+            return
+        marks(shore, 0)
+        say('talk grandmother', 'She picks up a stick.')
+        for k in (1, 2):
+            assert ev('[__gp.S().score,__aud.step().look]') == [4+k, 'map']
+            act('look', 155 if shore else 70, 150, 'the map in the snow')
+            wait('__gp.msg()')
+            marks(shore, k)
+            line(story[n]['p'][k], ('rivers','square')[k-1])
+        line(story[n]['hnote'], 'treaties')
+        line(story['32']['p'][0], 'spring')
+        idle()
+        assert ev('[__gp.scene(),__gp.S().score,__told.untold(31),__aud.map31().active]') == [
+            'p32', 8, [], False]
 
     current = args.previous.read_bytes() if args.previous else source
     try:
@@ -351,7 +418,7 @@ if __name__ == '__main__':
     parser.add_argument('--previous', type=Path)
     parser.add_argument('--width', choices=list(HEIGHT), type=int)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--missing', choices=['hunter','stride','hearth','elders','kin','wrap','snow','girl'])
+    mode.add_argument('--missing', choices=LESSON + ['father','bank'])
     mode.add_argument('--late', action='store_true')
     args = parser.parse_args()
     args.assets = args.assets.resolve()
@@ -360,16 +427,18 @@ if __name__ == '__main__':
     source = (args.page or args.assets/ROOM.strip('/')/'index.html').read_bytes()
     print('Adventure SHA-256', sha256(source).hexdigest())
     if args.missing:
-        obj = {'elders':'peek27','girl':'shore','kin':'snow21','wrap':'snow21','snow':'snow21'}.get(
-            args.missing, 'snowshoe28')
+        obj = {'elders':'peek27','girl':'shore','kin':'snow21','wrap':'snow21','snow':'snow21',
+               'father':'firelight29','bank':'map31'}.get(args.missing, 'snowshoe28')
         pattern = rf"(const {obj}=\{{.*?this\.{args.missing}\.src='data:image/webp;base64,)[^']+"
         source, count = re.subn(pattern.encode(), rb'\g<1>MA==', source, count=1, flags=re.S)
         assert count == 1
     if args.late:
-        # Leave exactly one sheet pending until the first paragraph ends.
-        marker = b"const snowshoe28={"
-        before,after = source.split(marker)
-        source = before + marker + after.replace(b"this.stride.src=", b"window.finishSheet=()=>this.stride.src=", 1)
+        for obj, image, release in [('snowshoe28','stride','finishSheet'),
+                                    ('firelight29','father','finishNight'), ('map31','bank','finishBank')]:
+            marker = f'const {obj}={{'.encode()
+            before, after = source.split(marker)
+            setter = f'this.{image}.src='.encode()
+            source = before + marker + after.replace(setter, f'window.{release}=()=>'.encode() + setter, 1)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
                                      args=['--mute-audio', '--disable-gpu', '--disable-accelerated-2d-canvas',
