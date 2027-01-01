@@ -19,28 +19,45 @@ from kirsty_spruce import check_panel
 
 
 BOW_LAYERS = ('plate', 'workers', 'canoe')
+# These originals also belong to earlier and later scenes. Damage them
+# on a direct visit so a different room's drawing can't mask a regression.
+DECK_PEOPLE = {
+    'girl': (b'const shore={', b'girl'),
+    'family': (b'const shore={', b'atlas'),
+    'annie': (b'const belowDeck={', b'people'),
+    'piper': (b'const deckDance={', b'people'),
+}
+
+
+def blocked_layers(selection):
+    if selection == 'all':  # The original three on 1.8.65 and 1.8.66
+        return BOW_LAYERS
+    if selection == 'people':
+        return tuple(DECK_PEOPLE)
+    if selection == 'seven':
+        return (*BOW_LAYERS, *DECK_PEOPLE)
+    return (selection,) if selection else ()
 
 
 def bow_page(page, fallback=False, piper_fallback=False, piper_backup=False, piper_delay=None,
-             bow_backup=None, bow_size=None, bow_delay=None):
+             bow_backup=None, bow_size=None, bow_delay=None, deck_failure=None):
     html = page.read_bytes()
-    damage = 'all' if fallback or bow_delay else bow_backup or bow_size
-    for key in BOW_LAYERS:
-        if damage not in ('all', key):
-            continue
-        # Touch only these three sources in the test copy. The other four
-        # images used on deck also belong to earlier rooms.
+    damage = bow_backup or bow_size or deck_failure or ('all' if fallback or bow_delay else None)
+    for key in blocked_layers(damage):
         name = key.encode()
-        source = rb"this\." + name + rb"\.src=('data:image/webp;base64,[^']+')"
+        marker, prop = DECK_PEOPLE.get(key, (b'', name))
+        start = html.index(marker)
+        source = rb"this\." + prop + rb"\.src=('data:image/webp;base64,[^']+')"
         if bow_delay:
-            substitute = rb"holdBow(this." + name + rb",\1)"
+            substitute = rb"holdBow(this." + prop + rb",\1)"
         else:
             url = (b'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='
                    if bow_size else b'data:image/webp;base64,AAAA')
-            substitute = b"this." + name + b".src='" + url + b"'"
-        html, count = re.subn(source, substitute, html)
-        assert count == 1, (key, count)
-        if fallback and b"case 'plate':image.src=" in html:
+            substitute = b"this." + prop + b".src='" + url + b"'"
+        match = re.compile(source).search(html, start)
+        assert match, key
+        html = html[:match.start()] + match.expand(substitute) + html[match.end():]
+        if (fallback or deck_failure) and b"case 'plate':image.src=" in html:
             backup = rb"(case '" + name + rb"':image.src=')data:image/avif;base64,[^']+"
             html, count = re.subn(backup, rb"\1data:image/avif;base64,AAAA", html)
             assert count == 1, (key, count)
@@ -150,14 +167,17 @@ def capture(p, path, key):
 
 def play(browser, args, route, width, reduced):
     html = bow_page(args.page, args.fallback, args.piper_fallback, args.piper_backup, args.piper_delay,
-                    args.bow_backup, args.bow_size, args.bow_delay)
+                    args.bow_backup, args.bow_size, args.bow_delay, args.deck_failure)
     check_layers = b"case 'plate':image.src=" in html
+    check_people = b"case 'girl':image.src=" in html
     if check_layers:
         # Observe image identity and the room in this test copy only.
-        html = html.replace(b"ROOMS.hbow={", b"window.bowArt=piktuk;window.bowRoom=()=>room;ROOMS.hbow={")
+        html = html.replace(b"ROOMS.hbow={", b"window.bowArt=piktuk;window.bowRoom=()=>room;"
+                            b"window.deckOriginals=()=>({girl:shore.girl,family:shore.atlas,"
+                            b"annie:belowDeck.people,piper:deckDance.people});ROOMS.hbow={")
     underway = b'const passage={' in html and not args.piper_fallback
     painted = b'const piktuk={' in html
-    painted = painted and not args.fallback
+    painted = painted and not args.fallback and not args.deck_failure
     phone = width == 390
     prefix = f"{width}-{'reduced' if reduced else 'on'}-{route}"
     errors = []
@@ -266,16 +286,17 @@ def play(browser, args, route, width, reduced):
         if not check_layers:
             return
         selected = ev("""keys => keys.map(k => {
-            const a = bowArt.art[k];
-            return [k, !a ? 'drawing' : a===bowArt[k] ? 'webp' : a===bowArt.spare[k] ? 'avif' : '?',
-                    !!bowArt.spare[k],bowArt[k].naturalWidth];
-        })""", BOW_LAYERS)
+            const a = bowArt.art[k], original = deckOriginals()[k] || bowArt[k];
+            return [k, !a ? 'drawing' : a===original ? 'webp' : a===bowArt.spare[k] ? 'avif' : '?',
+                    !!bowArt.spare[k],original.naturalWidth];
+        })""", (*BOW_LAYERS, *DECK_PEOPLE) if check_people else BOW_LAYERS)
         print(prefix,'bow layers',selected,flush=True)
         for name, source, spare, width in selected:
-            damaged = args.bow_backup or args.bow_size
-            broken = args.fallback or args.bow_delay or damaged in ('all', name)
+            both = args.deck_failure or ('all' if args.fallback else None)
+            damaged = args.bow_backup or args.bow_size or both or ('all' if args.bow_delay else None)
+            broken = name in blocked_layers(damaged)
             assert spare == bool(broken)
-            assert source == ('drawing' if args.fallback else 'avif' if broken and not released else 'webp')
+            assert source == ('drawing' if both and broken else 'avif' if broken and not released else 'webp')
             if args.bow_size and broken:
                 assert width == 1
 
@@ -923,9 +944,11 @@ if __name__ == '__main__':
     parser.add_argument('--visit', choices=['direct','teacher','eat','give'])
     bow = parser.add_mutually_exclusive_group()
     bow.add_argument('--fallback', action='store_true', help='Block both formats on 17 and check the drawing')
-    bow.add_argument('--bow-backup', choices=(*BOW_LAYERS,'all'), help='Block these originals on 17')
-    bow.add_argument('--bow-size', choices=(*BOW_LAYERS,'all'), help='Replace these originals on 17 with a 1x1 image')
-    bow.add_argument('--bow-delay', choices=['before','look','walk'], help='Release the originals before Look, after Look or while walking on the direct visit')
+    layers = (*BOW_LAYERS, 'all', *DECK_PEOPLE, 'people', 'seven')
+    bow.add_argument('--deck-failure', choices=(*DECK_PEOPLE, 'people'), help='Block both formats for these people')
+    bow.add_argument('--bow-backup', choices=layers, help='Block these originals on 17')
+    bow.add_argument('--bow-size', choices=layers, help='Replace these originals on 17 with a 1x1 image')
+    parser.add_argument('--bow-delay', choices=['before','look','walk'], help='Hold the three scenery originals or those selected with --bow-backup, then release them')
     piper = parser.add_mutually_exclusive_group()
     piper.add_argument('--piper-fallback', action='store_true', help='Block both ending images and check the drawing on 56')
     piper.add_argument('--piper-backup', action='store_true', help='Block only the original on 56 and check the backup')
@@ -934,6 +957,12 @@ if __name__ == '__main__':
     parser.add_argument('--capture',type=Path,help='On the give route, repeat 56 at largest type with the opposite motion setting. Store first changes for the painting or frames for the drawing.')
     parser.add_argument('--largest',action='store_true',help='Scroll to the last words in the direct scene at largest type')
     args = parser.parse_args()
+    if args.bow_delay and (args.bow_size or args.deck_failure or args.fallback):
+        parser.error('Select late originals with --bow-backup')
+    if args.deck_failure or (args.bow_backup or args.bow_size) in (*DECK_PEOPLE, 'people', 'seven'):
+        if args.visit and args.visit != 'direct':
+            parser.error('Blocking shared pictures requires the direct visit')
+        args.visit = 'direct'
     if args.bow_delay == 'walk':
         if args.visit and args.visit != 'direct':
             parser.error('--bow-delay walk requires the direct visit')
