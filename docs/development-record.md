@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From the whale to Hugh’s offer · 1 January 2027
+
+[Review #408](https://github.com/NSEducation/storygames/pull/408) · [Whale](character-art.html#kirsty-whale) · [A cup of water](character-art.html#kirsty-water) · [The gale](character-art.html#kirsty-gale) · [Hugh’s offer](character-art.html#kirsty-crumbs) · [Checks and sources](graphics-review.md#from-the-whale-to-hughs-offer--1-january-2027)
+
+Follow the two cups in the hold or keep Donald company. Both paths go through the gale. The recordings at 13 and 16 use 326,930 fewer bytes. The whale and storm recordings are unchanged. Check the source questions and a small colour change at the outer sleeve in the older whale clip.
+
 ## Reading the Piktuk accounts · 1 January 2027
 
 [Review #407](https://github.com/NSEducation/storygames/pull/407) · [Kirsty’s Adventure 1.8.56](../milling-table/kirsty-adventure/) · [At the shore before](review-pictures/reading-at-piktuk/document-19-before.avif) · [After](review-pictures/reading-at-piktuk/document-19-after.avif) · [Checks](../review-tests/kirsty_documents.py) · [Sources and questions](graphics-review.md#reading-the-piktuk-accounts--1-january-2027)
