@@ -60,13 +60,18 @@ def check_passage(p, painted):
         const start = performance.now(), amb = __gp.amb();
         do {
             await new Promise(requestAnimationFrame);
+            const elapsed = __gp.amb()-amb;
             for (const [name,rect] of Object.entries(boxes)) {
                 if (name in changed) continue;
+                // A sample can start in Kirsty's five-second pause between blinks.
+                // Only her eyes get extra time. Keep watching the rail throughout.
+                if (on && elapsed > 3.3 && name !== 'eyes' && name !== 'rail') continue;
                 const pixels = read(rect);
-                if (pixels.some((v,i)=>v!==prior[name][i])) changed[name] = __gp.amb()-amb;
+                if (pixels.some((v,i)=>v!==prior[name][i])) changed[name] = elapsed;
             }
         } while (performance.now()-start < 20000 &&
-                 (on ? __gp.amb()-amb < 3.3 : performance.now()-start < 1300));
+                 (on ? __gp.amb()-amb < ('eyes' in changed ? 3.3 : 5.7)
+                     : performance.now()-start < 1300));
         return {on,changed};
     }""")
     print('Ending 56, first changes in game seconds', result, flush=True)
@@ -145,7 +150,7 @@ def play(browser, args, route, width, reduced):
     p.on('console', lambda m: errors.append(m.text[:150]) if m.type == 'error' else None)
     ev, wait = p.evaluate, p.wait_for_function
     cv = p.locator('#cv')
-    bow_view = None
+    bow_view = passage_view = None
 
     def idle():
         wait('__gp.idle()')
@@ -206,6 +211,7 @@ def play(browser, args, route, width, reduced):
         shot(key+'-bottom')
 
     def line(words, key='', hold=False):
+        nonlocal passage_view
         wait('!!__gp.msg() || __gp.opts().length>0')
         text = ev('__gp.msg()')
         assert text and words in text, (words, text, ev('__gp.opts()'))
@@ -213,8 +219,12 @@ def play(browser, args, route, width, reduced):
         p.wait_for_timeout(220)
         if ev('__gp.scene()') == 'p17' and not args.baseline:
             check_panel(p, bow_view, rotate=key in ('shore', 'history'))
+        if key.startswith('56') and not args.baseline:
+            if key == '56':
+                passage_view = cv.bounding_box()
+            check_panel(p, passage_view, rotate=True)
+            assert ev('__gp.msg()') == text
         if key=='56':
-            assert not p.locator('#game.landing').count()
             result = check_passage(p, underway)
             if underway and args.capture:
                 label = prefix + ('-max' if ev('__gp.fs()') == 2 else '')
@@ -233,6 +243,9 @@ def play(browser, args, route, width, reduced):
             if route == 'direct' and not args.baseline:
                 assert 'Piktuk (say it:' in p.locator('#box').inner_text()
         shot(key)
+        if key.startswith('56') and not args.baseline:
+            scroll_text(key,text)
+            assert cv.bounding_box() == passage_view
         if args.largest and key in ('history','shore','trees','question','document'):
             scroll_text(key,text)
             if key == 'shore':
@@ -311,6 +324,30 @@ def play(browser, args, route, width, reduced):
             const {scene,room,f,score,inv,notes,got,words} = __gp.S()
             return [scene, f.q_17, score, room, inv, notes, got, words, __gp.xy(), __told.untold(17)]
         }""")
+
+    def quiz():
+        # The answer buttons share their names with the choices at the rail.
+        # Make sure questions get the full dialog again, including on a revisit.
+        ending = ev('__gp.dlg()')
+        hit('#box [data-a=quiz]')
+        hit('#box [data-a=back]')
+        assert ev('__gp.dlg()') == ending
+        hit('#box [data-a=quiz]')
+        hit('#box [data-a=go]')
+        count = min(6, ev('__quiz.pool().length'))
+        for i in range(count):
+            assert f'Question {i+1} of {count}' in p.locator('.qzc').inner_text()
+            assert not p.locator('#game.landing').count()
+            assert ev('document.activeElement.dataset.a') == 'o0'
+            assert ev('box.scrollWidth<=box.clientWidth')
+            if i == 0:
+                shot('56-question')
+            hit('#box [data-a=o0]')
+            assert p.locator('.qzs').inner_text() in ev('__gp.S().notes')
+            hit('#box [data-a=next]')
+        assert f'of {count}.' in p.locator('#box h2').inner_text()
+        hit('#box [data-a=back]')
+        assert ev('__gp.dlg()') == ending
 
     def visit(route):
         if route == 'direct':
@@ -405,8 +442,8 @@ def play(browser, args, route, width, reduced):
             assert ev('JSON.parse(localStorage.getItem("mt-kirsty-adv1-ends"))') == ['56']
             assert not ev('__told.untold(56)')
             shot('56-ending')
-            hit('#box [data-a=quiz]')
-            hit('#box [data-a=back]')
+            quiz()
+            assert ev('__gp.S().score') == saved[0]+5
             hit('#box [data-a=last]')
             idle()
             assert ev('[__gp.S().score,__gp.S().inv,__gp.S().notes,__gp.S().words,__gp.xy()]') == saved
@@ -424,6 +461,8 @@ def play(browser, args, route, width, reduced):
                 line('For the rest of your life','56-story')
                 line('The piper of the Hector','56-note',hold=True)
                 wait('__gp.opts().length>0')
+                shot('56-ending')
+                quiz()
                 assert ev('__gp.S().score') == saved[0]+5
                 hit('#box [data-a=last]')
                 menu('motion')
@@ -710,10 +749,11 @@ def play(browser, args, route, width, reduced):
         line('will not give out','20')
         assert state()[0] == 'p20'
         shot('20-view')
-        act('talk Father',176,142,'So they take the food')
-        act('use list',122,136,'Father lets you keep',key='20-list')
-        act('talk writer',138,146,'Someone in Halifax')
-        act('use shelter',212,111,'Truro captain',key='20-note')
+        yard = ev('!!__aud.store?.().active')
+        act('talk Father', *((166,90) if yard else (176,142)), 'So they take the food')
+        act('use list', *((110,114) if yard else (122,136)), 'Father lets you keep',key='20-list')
+        act('talk writer', *((104,90) if yard else (138,146)), 'Someone in Halifax')
+        act('use shelter', *((203,85) if yard else (212,111)), 'Truro captain',key='20-note')
         answer('Stay at Piktuk with Mother and Donald for the winter',True,key='20-winter')
         idle()
         assert not ev('__told.untold(20)')

@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Beside the piper · 1 January 2027
+
+[Review #405](https://github.com/NSEducation/storygames/pull/405) · [Kirsty’s Adventure 1.8.54](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/56-before.avif) · [After](review-pictures/reading-at-piktuk/56-after.avif) · [Action](review-pictures/hector-deck/56-motion.mp4) · [Checks and sources](graphics-review.md#beside-the-piper--1-january-2027)
+
+After the dance, take the hatch from the hold to the piper. The view stays clear through both paragraphs and What happened next. Try the quiz and return to the last choice. The readings scroll independently when needed. The quiz still uses the full panel.
+
 ## Five views of Piktuk · 1 January 2027
 
 [Review #404](https://github.com/NSEducation/storygames/pull/404) · [Canoe](character-art.html#kirsty-piktuk) · [Piper](character-art.html#kirsty-piper) · [Shelter](character-art.html#kirsty-shelter) · [Shell](character-art.html#kirsty-shells) · [List](character-art.html#kirsty-list) · [Checks and sources](graphics-review.md#five-views-of-piktuk--1-january-2027)
