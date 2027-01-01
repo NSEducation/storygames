@@ -2,7 +2,8 @@
 
 Run with local Chromium, Python Playwright and the repository's assets.
 Pass --previous an older HTML file to continue an earlier chapter and save.
-Use --drawing on an old release or --missing to remove a single image.
+Use --drawing on an old release, --missing NAME (or all) to check the
+spare pictures, or --fallback to try the drawing without either format.
 """
 import argparse
 from hashlib import sha256
@@ -13,12 +14,13 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
+from kirsty_pictures import AVIF
 from kirsty_hold import HEIGHT, HOST, ROOM
 
 
 def run(browser, args, source, width):
     phone = width == 390
-    painted = not (args.drawing or args.missing)
+    painted = not (args.drawing or args.fallback)
     ctx = browser.new_context(viewport=dict(width=width, height=HEIGHT[width]),
                               has_touch=phone, is_mobile=phone, offline=True,
                               reduced_motion='reduce' if phone else 'no-preference',
@@ -211,6 +213,8 @@ def run(browser, args, source, width):
         idle()
         assert ev('__gp.scene()') == 'p24'
         assert ev('!__aud.snow?.().active')
+        if not args.drawing:
+            assert ev('__aud.greeting().active') == painted
         assert cv.evaluate('c=>c.width') == (1344 if ev('__aud.greeting?.().active') else 320)
         say('look toboggan', 'piled with meat')
         say('talk girl', 'kwe')
@@ -227,7 +231,7 @@ def run(browser, args, source, width):
         idle()
         assert ev('__gp.scene()') == 'p28'
         assert ev('!__aud.snow?.().active')
-        late = not (args.missing or args.drawing)
+        late = painted and not args.missing
         if late:
             wait('__aud.snowshoe().active')
         if not args.drawing:
@@ -379,18 +383,27 @@ if __name__ == '__main__':
     parser.add_argument('--width', choices=list(HEIGHT), type=int)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--drawing', action='store_true')
-    mode.add_argument('--missing', choices=['snow','kin','wrap','girl'])
+    layers = ['snow','kin','wrap','girl']
+    mode.add_argument('--missing', choices=layers + ['all'])
+    mode.add_argument('--fallback', action='store_true')
     args = parser.parse_args()
     args.assets = args.assets.resolve()
     if args.capture:
         args.capture.mkdir(exist_ok=True, parents=True)
     source = (args.page or args.assets/ROOM.strip('/')/'index.html').read_bytes()
     print('Adventure SHA-256', sha256(source).hexdigest())
-    if args.missing:
-        obj = 'shore' if args.missing == 'girl' else 'snow21'
-        pattern = rf"(const {obj}=\{{.*?this\.{args.missing}\.src='data:image/webp;base64,)[^']+"
+    missing = [args.missing] if args.missing else []
+    if args.fallback or args.missing == 'all':
+        missing = layers
+    for name in missing:
+        obj = 'shore' if name == 'girl' else 'snow21'
+        pattern = rf"(const {obj}=\{{.*?this\.{name}\.src='data:image/webp;base64,)[^']+"
         source, count = re.subn(pattern.encode(), rb'\g<1>MA==', source, count=1, flags=re.S)
         assert count == 1
+    if args.fallback:
+        pattern = rb"(case '(?:snow|kin|wrap|hems)':image\.src=)" + AVIF
+        source, count = re.subn(pattern, rb"\1'data:image/avif;base64,MA=='", source)
+        assert count == len(layers)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
                                      args=['--mute-audio', '--disable-gpu', '--disable-accelerated-2d-canvas',

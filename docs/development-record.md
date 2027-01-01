@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Six marks in the snow · 1 January 2027
+
+[Review #428](https://github.com/NSEducation/storygames/pull/428) · [Kirsty’s Adventure 1.8.71](../milling-table/kirsty-adventure/) · [Still, phone gameplay, comparisons and sources](graphics-review.md#six-marks-in-the-snow--1-january-2027)
+
+At 21 the family and six impressions stay visible when the usual four pictures fail. The choices and text leave the picture clear. The spare walking frames at 21, 22 and 24 lose a line under Kirsty’s boots. Check the shelter and tracks, Continue and both ways to the greeting. Next check the view behind the blanket at 23 and its shared pictures at 25 and 29.
+
 ## Room for winter · 1 January 2027
 
 [Review #427](https://github.com/NSEducation/storygames/pull/427) · [Kirsty’s Adventure 1.8.70](../milling-table/kirsty-adventure/) · [Comparisons and sources](graphics-review.md#room-for-winter--1-january-2027)
