@@ -1,8 +1,8 @@
 """Read the January visit in landscape, then try both ways out of the question."""
 import argparse
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 import shutil
-from http.server import ThreadingHTTPServer
 import threading
 
 from playwright.sync_api import sync_playwright
@@ -10,7 +10,6 @@ from playwright.sync_api import sync_playwright
 from kirsty_bow_saves import PlayerFiles
 
 ROOT = Path(__file__).resolve().parents[1]
-
 
 
 def check(browser, args, size, origin):
@@ -43,6 +42,16 @@ def check(browser, args, size, origin):
                     d.scrollWidth<=innerWidth && d.scrollHeight<=innerHeight &&
                     box.scrollWidth<=box.clientWidth && !box.scrollTop
             }"""), (size, label, w, p.locator('#cv').bounding_box(), p.locator('#box').bounding_box())
+            if label == 'question' and not size:
+                # The three choices and the focus ring should fit before any scrolling.
+                assert ev("""()=>{
+                    const b=box.getBoundingClientRect()
+                    return box.scrollHeight<=box.clientHeight && ['go','hint','no'].every(key=>{
+                        const t=box.querySelector('[data-a='+key+']'), r=t.getBoundingClientRect()
+                        return r.width>=44 && r.height>=44 && r.top>=b.top+2 && r.bottom<=b.bottom-2 &&
+                            document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===t
+                    })
+                }"""), (label, w)
             if args.capture:
                 p.screenshot(path=args.capture / f'{label}-{size}-{w}.jpg', quality=92)
             if ev('__gp.msg() && box.scrollHeight>box.clientHeight'):
@@ -109,6 +118,16 @@ def check(browser, args, size, origin):
     read('history', 'An old history')
     p.wait_for_selector('#rin')
     panel('question')
+    # Large text can push the buttons onto another row. Tab must reach them all.
+    press('Shift+Tab')
+    assert ev("document.activeElement.id==='rin'")
+    for key in ('go', 'hint', 'no'):
+        press('Tab')
+        assert ev("""key=>{
+            const t=document.activeElement, r=t.getBoundingClientRect(), b=box.getBoundingClientRect()
+            return t.dataset.a===key && r.width>=44 && r.height>=44 && r.top>=b.top && r.bottom<=b.bottom+1 &&
+                document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===t
+        }""", key), key
     p.tap('#box [data-a=hint]')
     assert 'One day' in p.inner_text('#rmsg')
     p.fill('#rin', '2')
