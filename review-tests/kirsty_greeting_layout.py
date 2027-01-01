@@ -45,7 +45,7 @@ def play(browser, server, args):
         # image URLs, since the two AVIF files share a long header.
         greeting_art = server.game.split(b'const greeting24={', 1)[1]
         yard_art = server.game.split(b'const yard34={', 1)[1].split(b'ROOMS.truroyard=', 1)[0]
-        groups = [[re.search(rb"this.friend.src='([^']+)'", greeting_art)[1].decode()],
+        groups = [[re.search(rb"this.handover.src='([^']+)'", greeting_art)[1].decode()],
                   [re.search(rb"this.edge\?\?=load\('([^']+)'", yard_art)[1].decode()]]
         for image in re.findall(rb"if\(name==='edge'\)image.src='([^']+)'", yard_art):
             groups[1].append(image.decode())
