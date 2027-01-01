@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## At anchor at Piktuk · 1 January 2027
+
+[Review #422](https://github.com/NSEducation/storygames/pull/422) · [Kirsty’s Adventure 1.8.65](../milling-table/kirsty-adventure/) · [First Look](https://raw.githubusercontent.com/NSEducation/storygames/44e292326fecda30748075739ace65dea8ac20c3/docs/review-pictures/hector-deck/17-shore-motion.webp) · [Look again](https://raw.githubusercontent.com/NSEducation/storygames/44e292326fecda30748075739ace65dea8ac20c3/docs/review-pictures/hector-deck/17-again-motion.webp) · [Before, after and historical questions](graphics-review.md#at-anchor-at-piktuk--1-january-2027)
+
+The adventure can keep the deck, people at work ashore and canoe when three original pictures fail. From 16, try both choices and the return from 56. Save before and after the shore reading. Close the page and choose Continue each time. Compare the landings at 18 and 19. The book and gallery keep their existing views. The previous live batch matched all 172 files checked. Next make room on Pages and check the other four pictures shared with earlier rooms.
+
 ## The shoes on the rail · 1 January 2027
 
 [Review #421](https://github.com/NSEducation/storygames/pull/421) · [Kirsty’s Adventure 1.8.64](../milling-table/kirsty-adventure/) · [Recovered picture](review-pictures/hector-deck/56-backup.webp) · [Gameplay](review-pictures/hector-deck/56-backup-motion.webp) · [Video](review-pictures/hector-deck/56-backup-motion.mp4) · [Review notes](graphics-review.md#the-shoes-on-the-rail--1-january-2027)
