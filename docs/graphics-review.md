@@ -6,6 +6,30 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## The same paintings in a smaller book · 1 January 2027
+
+[Review #417](https://github.com/NSEducation/storygames/pull/417) · [The Milling Table](../milling-table/) · [Phone at 2](review-pictures/milling-book/390-2.avif) · [Chromebook at 4](review-pictures/milling-book/1366-4.avif)
+
+**For community readers and teachers.** The 120 paintings and their interpretations are the same. Keep the history and community questions beside the individual pictures. In particular, compare both routes to [the greeting](#the-greeting-and-the-birch--1-january-2027), the account of the return from Truro, [the walk to the schoolhouse](#the-long-walk-and-the-schoolhouse--30-december-2026) and [the hospital dates and both replies to Frank](#from-franks-lesson-to-port-hood--30-december-2026). Who knows the land? Who names a price, teaches a word or holds a listening audience? What changes when an earlier meeting has been missed? All three stories touch unceded Mi’kma’ki. Check the interpretations with Gaelic and Mi’kmaw readers, historians and families.
+
+At 224 keep the neighbour’s claim separate from the evidence. Read the two petitions from Whycocomagh [in 1855](https://archives.novascotia.ca/mikmaq/archives/?ID=526) and [in 1856](https://archives.novascotia.ca/mikmaq/archives/?ID=945). Start with what the Mi’kmaw petitioners sought. On Mary’s route ask about 19 and 20 June 1916 at 508 and the timing of the December 1917 news at 518. Compare the [unit guide, printed p. 67](https://www.canada.ca/content/dam/lac-bac/documents/collection/research-help/military-history/first-world-war/sources-relating-units-canadian-expeditionary-force/canadian%20army%20medical%20corps.pdf#page=71). A hospital’s dates alone cannot settle Mary’s movements.
+
+**What changed.** The site was within 161,467 bytes of 1 GiB. The page now takes 90,468,462 bytes instead of 97,288,500. It opens each picture when needed and keeps the last one handy for Look closer. The file still contains the pictures. No download from another site, new sound, account or tracking. For later edits use [the picture tool](../review-tests/milling_pictures.cjs) to take out the pictures, put them back and check the result. The book plays without the tool.
+
+**What to try.** Follow the light along the spindle from Seanmhair’s fingers to Kirsty’s palm at 2. At 4 look beyond Donald’s hand on the sleeve to the boats. Try going via 3 instead. Compare the wider view of the hills and the closer rail at 7. Play the wool activity from both 2 and 55 and go back. Try the seal, the map and a hidden scene. Compare the shore at 4 in the Leaving preview.
+
+[Phone at 2](review-pictures/milling-book/390-2.avif) · [Phone at 4](review-pictures/milling-book/390-4.avif) · [Chromebook at 2](review-pictures/milling-book/1366-2.avif) · [Chromebook at 4](review-pictures/milling-book/1366-4.avif)
+
+These four examples each show both versions. At the same size the two original screenshots matched pixel for pixel before export. The examples show reduced motion. Check [the fire in the gallery](character-art.html#kirsty-spindle) and [the shore at Clachan](#three-recordings-at-loch-broom--1-january-2027) with movement on. The recordings and the games outside the book are unchanged.
+
+**Three journeys.** Kirsty’s question and the girl’s answer, the price set by the boy at 214 and Frank teaching Mary at 523 each turn on different knowledge. Compare the women speaking across the doorway, the woman working behind the basket and the neighbour hiding a smile in the hospital. Compare where a person stands or looks, who takes the initiative and who is left unnamed. Look for patterns that assign work or feeling by race or gender, including among the other people in the scene. Clothing, expression and build cannot establish a person’s health or situation. Check the view from both sides of the exchange. Compare the hands, light, smoke, water and cloth with Sam and Hannah, Émile and Papa, Kirsty at 7 and playable Lantern Reach.
+
+**Coverage.** The storage change covers 43 Kirsty passages, 33 Angus passages, 38 Mary passages and two secret scenes each. The three openings at 1, 201 and 501 were already stored separately. The inventory keeps the original painting review numbers. Independent byte comparisons recovered all 66,519,488 bytes of picture data in the same order. The code outside the picture storage and the two version lines matched. Every recovered picture also opened in Chromium through the standard and older browser methods.
+
+**Performance.** We tried two ways to read a picture in older browsers. In a comparison alternating between the two with the same twelve pictures, the median time to prepare one fell from 62.5 to 15.3 milliseconds. The current browser took 8.85 milliseconds in that trial. A separate run on a busy computer with all 120 took longer. Neither measures time to display on school hardware. A repeat view can reuse the last picture. Check first visits and returns on a classroom Chromebook and on older phones.
+
+**Next.** Restore the birch and both poses of Kirsty when the adventure pictures at 52 fail. Preserve the empty lane when the account moves ahead seven years. Check 34 at the well again. Then compare both approaches to 24. No new history, cultural, device or classroom approval follows from a storage test.
+
 ## From fleece to cloth · 1 January 2027
 
 [Review #416](https://github.com/NSEducation/storygames/pull/416) · [Play From fleece to cloth](../milling-table/#game=fleece) · [Follow the answers](review-pictures/fleece-to-cloth/steps-motion.webp) · [Video](review-pictures/fleece-to-cloth/steps-motion.mp4)

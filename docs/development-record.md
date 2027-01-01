@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The same paintings in a smaller book · 1 January 2027
+
+[Review #417](https://github.com/NSEducation/storygames/pull/417) · [The Milling Table](../milling-table/) · [Phone at 2](review-pictures/milling-book/390-2.avif) · [Chromebook at 4](review-pictures/milling-book/1366-4.avif) · [Checks and questions](graphics-review.md#the-same-paintings-in-a-smaller-book--1-january-2027)
+
+The book takes 6,820,038 fewer bytes. Each of the 120 stored pictures opens at its original size and quality. Compare the gift at 2 with the departure at 4. Try the wool activity from the hearth and from the ending at 55. Next restore the figures and birch in the backup for adventure ending 52.
+
 ## From fleece to cloth · 1 January 2027
 
 [Review #416](https://github.com/NSEducation/storygames/pull/416) · [Play From fleece to cloth](../milling-table/#game=fleece) · [Follow the answers](review-pictures/fleece-to-cloth/steps-motion.webp) · [Video](review-pictures/fleece-to-cloth/steps-motion.mp4) · [Sources and questions](graphics-review.md#from-fleece-to-cloth--1-january-2027)
