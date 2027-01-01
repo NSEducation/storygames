@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From the hiding game to the fireside · 1 January 2027
+
+[Review #406](https://github.com/NSEducation/storygames/pull/406) · [Kirsty’s Adventure 1.8.55](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/27-before.avif) · [After](review-pictures/reading-at-piktuk/27-after.avif) · [Title checks](../review-tests/kirsty_winter_titles.py) · [Checks and sources](graphics-review.md#from-the-hiding-game-to-the-fireside--1-january-2027)
+
+Turn the phone sideways during the hiding game. Both girls stay in sight beside the words. Follow them through the snowshoe lesson to the fire. Compare carrying the small snowshoes from the thread lesson with coming back from the water. The three routes keep their own discoveries. See the review for the family’s land question and the other route to the map.
+
 ## Beside the piper · 1 January 2027
 
 [Review #405](https://github.com/NSEducation/storygames/pull/405) · [Kirsty’s Adventure 1.8.54](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/56-before.avif) · [After](review-pictures/reading-at-piktuk/56-after.avif) · [Action](review-pictures/hector-deck/56-motion.mp4) · [Checks and sources](graphics-review.md#beside-the-piper--1-january-2027)
