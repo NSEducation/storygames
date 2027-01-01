@@ -6,6 +6,31 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Counting the barrels · 1 January 2027
+
+[Review #426](https://github.com/NSEducation/storygames/pull/426) · [Kirsty’s Adventure 1.8.69](../milling-table/kirsty-adventure/)
+
+Follow either landing to 20. Look left from the quill to the rolled sleeve and barrel hoop. Tap Donald’s body to talk. His fingertip reaches beyond the barrel and outside the talk area. Ask Father about the food. Use the list, check the two sheets, save and reopen the bag. Talk to the writer, then to the girls. Choose Not yet and try the three winter paths.
+
+[Still](https://raw.githubusercontent.com/NSEducation/storygames/437c3674b554319e8aad66c545dc175527b77c39/docs/review-pictures/kirsty-landings/20.avif) · [Phone gameplay](https://raw.githubusercontent.com/NSEducation/storygames/437c3674b554319e8aad66c545dc175527b77c39/docs/review-pictures/kirsty-landings/20-motion.webp) · [Download MP4](https://raw.githubusercontent.com/NSEducation/storygames/437c3674b554319e8aad66c545dc175527b77c39/docs/review-pictures/kirsty-landings/20-motion.mp4)
+
+| Both shared pictures missing | Before | After |
+| --- | --- | --- |
+| Phone | [Drawing](https://raw.githubusercontent.com/NSEducation/storygames/437c3674b554319e8aad66c545dc175527b77c39/docs/review-pictures/kirsty-landings/20-390-before.avif) | [Donald counting](https://raw.githubusercontent.com/NSEducation/storygames/437c3674b554319e8aad66c545dc175527b77c39/docs/review-pictures/kirsty-landings/20-390-after.avif) |
+| Chromebook | [Drawing](https://raw.githubusercontent.com/NSEducation/storygames/437c3674b554319e8aad66c545dc175527b77c39/docs/review-pictures/kirsty-landings/20-1366-before.avif) | [Donald counting](https://raw.githubusercontent.com/NSEducation/storygames/437c3674b554319e8aad66c545dc175527b77c39/docs/review-pictures/kirsty-landings/20-1366-after.avif) |
+
+The 6½ seconds of muted gameplay follow a phone tap, with 52 frames at eight per second. Watch the walk, Donald’s fingers and the turn back towards the barrel. The seven files are on the evidence branch. The adventure opens without them.
+
+The store uses the walk from #424 and a separate copy of Donald’s two poses from the hold if the usual pictures fail or arrive late. The partial copies stay in their own scenes. Check the [saved games](../review-tests/kirsty_counting.py), [two landings](../review-tests/kirsty_spruce.py) and [list](../review-tests/kirsty_list.py). The earlier drawing remains if a room layer or both copies of one child fail. It loses one girl and obscures the paper.
+
+A wide view across the yard shows Mother watching Donald, Father carrying a sack and two girls exchanging a look to the right of the writer. The open doorway, smoke and ridge separate the work in front from the shelters. Compare the hands in Sam and Hannah, the light on the dory at 701, the harbour at Lantern Reach and [The last hill](review-pictures/hector/7.webp). At phone size the pointing arm reads better than the fingers. The walking face looks softer than the others. Check Father’s gaze, the join at Mother’s shoulder when she turns and the brief overlap between Kirsty and the writer as she crosses.
+
+**Questions before teaching.** The October date, desk, quill, writer, copy and children’s gestures are interpretations. [Patterson, pp. 83–86](https://archive.org/stream/historyofcountyo00pattuoft/historyofcountyo00pattuoft_djvu.txt) describes the agents being bound, people weighing food and an account for each recipient. The Donald McDonald in that account does not establish the actions of a six-year-old. Discuss coercion, who got credit and whose work went unrecorded, including women’s work and boys and girls bound into service. Compare the woman and man facing each other over the sack in the book with the men who explain it here. The girls speak to one another, yet the player has less access to their judgment. Check who teaches, counts, decides and carries supplies across 17–21. Avoid assigning ability, power or work by race, gender or build.
+
+Compare [Kennedy, pp. 22 and 67–68](https://gaelic.novascotia.ca/sites/default/files/files/Gaelic-Report.pdf#page=28) and the [October Assembly record](https://archives.novascotia.ca/assembly/archives/?ID=666). Ask Gaelic readers and historians to check the captain’s reported words, Campbell’s role, government orders, the timing and who paid before using the history note and quiz. The Assembly names Legge but cannot identify the person who ordered supplies. The newcomers’ list establishes neither consent nor title in unceded Mi’kma’ki. Read [Pictou Landing](https://plfn.ca/about/) and [Zabrina Whitman](https://mikmaqrights.com/?p=581). Ask Mi’kmaw readers about whose voices are missing. Community, classroom, accessibility, listening and physical device reviews remain open.
+
+**Next.** All 178 files checked after #425 matched. Make room before adding pictures. Preserve the public links, verify every decoded copy and replay the missing picture cases, then resume both winter rooms. Keep the older drawings open.
+
 ## The two landings · 1 January 2027
 
 [Review #425](https://github.com/NSEducation/storygames/pull/425) · [Kirsty’s Adventure 1.8.68](../milling-table/kirsty-adventure/)

@@ -19,7 +19,7 @@ from kirsty_spruce import SIZES, check_panel, set_size
 
 def run(browser, args, source, width):
     phone = width == 390
-    painted = not (args.drawing or args.missing)
+    painted = not args.drawing and args.missing in (None, 'girl', 'people')
     ctx = browser.new_context(viewport=dict(width=width, height=HEIGHT[width]),
                               has_touch=phone, is_mobile=phone, offline=True,
                               reduced_motion='reduce' if phone else 'no-preference',
