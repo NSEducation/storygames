@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## People on deck · 1 January 2027
+
+[Review #424](https://github.com/NSEducation/storygames/pull/424) · [Kirsty’s Adventure 1.8.67](../milling-table/kirsty-adventure/) · [Kirsty crossing the deck](https://raw.githubusercontent.com/NSEducation/storygames/c73573deaefd2a6ddf3d0d4e5805263a0bba9d6e/docs/review-pictures/hector-deck/17-deck.avif) · [Recorded walk](https://raw.githubusercontent.com/NSEducation/storygames/c73573deaefd2a6ddf3d0d4e5805263a0bba9d6e/docs/review-pictures/hector-deck/17-deck-motion.webp) · [Video](review-pictures/hector-deck/17-deck-motion.mp4) · [Comparisons and historical questions](graphics-review.md#people-on-deck--1-january-2027)
+
+All seven pictures at anchor now have a second version inside the adventure. Read about the shore, then walk past Annie towards the piper. Try both landings and return to a save on deck. All 175 checks of the previous public files passed. Next check space and reuse Kirsty’s poses on the two landings. Continue to track the lower shore and the list when shared pictures fail.
+
 ## Making room for the deck · 1 January 2027
 
 [Review #423](https://github.com/NSEducation/storygames/pull/423) · [Kirsty’s Adventure 1.8.66](../milling-table/kirsty-adventure/) · [Compare the pictures and check the route](graphics-review.md#making-room-for-the-deck--1-january-2027)
