@@ -247,7 +247,7 @@ def check(browser, args, source, width):
         picture = cv.bounding_box()
         assert ev('__gp.motion()') == (not phone)
         # Kirsty's complete second walk can serve the shelter, but the
-        # other layers are unique to the scene. The store still needs her original.
+        # other layers are unique to the scene.
         painted_shelter = args.missing in (None, 'girl')
         if not painted_shelter:
             assert not ev('__aud.shelter().active') and cv.evaluate('c=>c.width') == 320
@@ -331,11 +331,10 @@ def check(browser, args, source, width):
         idle()
         shot('list')
         assert ev('__gp.scene()==="p20" && __gp.S().score===8 && !__aud.shelter().active')
-        # Only Kirsty's walk sheet is shared with the store. Removing the
-        # shelter or branch alone must still lead to the painted store.
-        painted = args.missing not in ('girl', 'all')
-        assert ev('__aud.store().active') == painted
-        assert cv.evaluate('c=>[c.width,c.height]') == ([1344, 798] if painted else [320, 190])
+        # Even with the shelter and the shared walk missing, the store
+        # can still use Kirsty's full set of spare poses.
+        assert ev('__aud.store().active')
+        assert cv.evaluate('c=>[c.width,c.height]') == [1344, 798]
         assert cv.bounding_box() == picture
         # No transparent gap behind the barrels after the transition.
         assert cv.evaluate('''c=>c.getContext("2d").getImageData(

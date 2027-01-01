@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Counting the barrels · 1 January 2027
+
+[Review #426](https://github.com/NSEducation/storygames/pull/426) · [Kirsty’s Adventure 1.8.69](../milling-table/kirsty-adventure/) · [Pictures, recording and sources](graphics-review.md#counting-the-barrels--1-january-2027)
+
+At 20 Kirsty can walk over to Donald and pick up the list even when the two shared pictures fail. Try both landings and Continue with the copy in the bag. Check the counting hand with and without motion. Both earlier landings matched the live game at phone and Chromebook sizes. Next recover publishing space and check the winter conversations.
+
 ## The two landings · 1 January 2027
 
 [Review #425](https://github.com/NSEducation/storygames/pull/425) · [Kirsty’s Adventure 1.8.68](../milling-table/kirsty-adventure/) · [Lifting together](https://raw.githubusercontent.com/NSEducation/storygames/23fa5188dd0c2403969fe1baffd8dc0479edee1f/docs/review-pictures/kirsty-landings/18-motion.webp) · [Picking up the shell](https://raw.githubusercontent.com/NSEducation/storygames/23fa5188dd0c2403969fe1baffd8dc0479edee1f/docs/review-pictures/kirsty-landings/19-motion.webp) · [Comparisons, video downloads and sources](graphics-review.md#the-two-landings--1-january-2027)
