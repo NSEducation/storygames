@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Following the tracks to Truro · 1 January 2027
+
+[Review #395](https://github.com/NSEducation/storygames/pull/395) · [Up to her knees](character-art.html#kirsty-road) · [A pause in the snow](character-art.html#kirsty-turn) · [On top of the snow](character-art.html#kirsty-snowshoes) · [Checks and sources](graphics-review.md#following-the-tracks-to-truro--1-january-2027)
+
+Take the long walk from the store. Whose tracks do you see? Try again after the lesson in the snow. How do the tracks change?
+
 ## Inside the Truro farmhouse · 1 January 2027
 
 [Review #394](https://github.com/NSEducation/storygames/pull/394) · [Kirsty’s Adventure 1.8.48](../milling-table/kirsty-adventure/) · [The kitchen](character-art.html#kirsty-truro-house) · [The window](character-art.html#kirsty-truro-night) · [Ending spoiler](character-art.html#kirsty-bound-out) · [Checks and sources](graphics-review.md#inside-the-truro-farmhouse--1-january-2027)
