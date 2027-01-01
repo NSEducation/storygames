@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The two landings · 1 January 2027
+
+[Review #425](https://github.com/NSEducation/storygames/pull/425) · [Kirsty’s Adventure 1.8.68](../milling-table/kirsty-adventure/) · [Lifting together](https://raw.githubusercontent.com/NSEducation/storygames/23fa5188dd0c2403969fe1baffd8dc0479edee1f/docs/review-pictures/kirsty-landings/18-motion.webp) · [Picking up the shell](https://raw.githubusercontent.com/NSEducation/storygames/23fa5188dd0c2403969fe1baffd8dc0479edee1f/docs/review-pictures/kirsty-landings/19-motion.webp) · [Comparisons, video downloads and sources](graphics-review.md#the-two-landings--1-january-2027)
+
+Kirsty’s spare poses keep both landings visible if the original picture is missing. Talk to Father or use the shore after both looks at 17. Check the branch at 18 and the shell, rack and fires at 19. Reopen a save on each path. All 176 files checked after the earlier deck change matched. Next check the store and list at 20 after either landing.
+
 ## People on deck · 1 January 2027
 
 [Review #424](https://github.com/NSEducation/storygames/pull/424) · [Kirsty’s Adventure 1.8.67](../milling-table/kirsty-adventure/) · [Kirsty crossing the deck](https://raw.githubusercontent.com/NSEducation/storygames/c73573deaefd2a6ddf3d0d4e5805263a0bba9d6e/docs/review-pictures/hector-deck/17-deck.avif) · [Recorded walk](https://raw.githubusercontent.com/NSEducation/storygames/c73573deaefd2a6ddf3d0d4e5805263a0bba9d6e/docs/review-pictures/hector-deck/17-deck-motion.webp) · [Video](review-pictures/hector-deck/17-deck-motion.mp4) · [Comparisons and historical questions](graphics-review.md#people-on-deck--1-january-2027)
