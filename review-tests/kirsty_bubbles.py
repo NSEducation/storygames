@@ -1,7 +1,8 @@
 """Check the name route at 24, the two Looks at 26 and the extra visit.
 
 Supply --previous FILE to write the bookmarks in 1.8.38, and --missing
-NAME to check the drawing when a painting fails. Requests stay local.
+NAME to omit one image (or all for both shared WebPs). Use --fallback
+to try the drawing with both formats unavailable. Requests stay local.
 """
 import json
 import argparse
@@ -9,18 +10,25 @@ from hashlib import sha256
 from pathlib import Path
 import re
 import shutil
-from urllib.parse import urlsplit
+from http.server import ThreadingHTTPServer
+import threading
 
 from playwright.sync_api import sync_playwright
 
-from kirsty_hold import HEIGHT, HOST, ROOM
+from kirsty_bow_saves import PlayerFiles
+from kirsty_hold import HEIGHT, ROOM
+from kirsty_pictures import AVIF
+
+SHARED = ['wrap', 'girl']
+SHORE = ['shore', 'friend', 'kirsty', 'touch']
 
 
-def run(browser, args, source, width):
+def run(browser, server, args, source, width):
+    origin = f'http://127.0.0.1:{server.server_port}'
     phone = width == 390
-    painted = not args.missing
+    painted = not (args.fallback or args.missing in SHORE)
     ctx = browser.new_context(viewport=dict(width=width, height=HEIGHT[width]),
-                              has_touch=phone, is_mobile=phone, offline=True,
+                              has_touch=phone, is_mobile=phone,
                               reduced_motion='reduce' if phone else 'no-preference',
                               service_workers='block')
     ctx.set_default_timeout(180000)
@@ -29,13 +37,8 @@ def run(browser, args, source, width):
 
     def local(route):
         req = route.request
-        if req.method == 'GET' and req.url.startswith(HOST + '/'):
-            path = urlsplit(req.url).path
-            if path == ROOM:
-                return route.fulfill(body=current, content_type='text/html; charset=utf-8')
-            asset = (args.assets/path.lstrip('/')).resolve()
-            if asset.parent in (args.assets/'fonts', args.assets/'audio') and asset.is_file():
-                return route.fulfill(path=asset)
+        if req.method == 'GET' and req.url.startswith(origin + '/'):
+            return route.continue_()
         errors.append(req.url[:120])
         route.abort()
 
@@ -110,12 +113,14 @@ def run(browser, args, source, width):
         idle()
 
     def reload():
-        p.goto(HOST + ROOM)
+        server.game = current
+        p.goto(origin + ROOM)
         hit('#bcont')
         idle()
 
     def start(page):
-        p.goto(HOST + ROOM)
+        server.game = current
+        p.goto(origin + ROOM)
         hit('#bnew')
         line('Kirsty MacKay')
         command('teacher')
@@ -187,8 +192,12 @@ def run(browser, args, source, width):
         line('By the end of winter')
         idle()
         assert ev('__gp.scene()==="p28" && !__aud.bay().active')
-        wait('__aud.snowshoe().active')
-        assert cv.evaluate('c=>[c.width,c.height]') == [1344,798]
+        # The hunters still use the original walking pictures.
+        winter = not (args.fallback or args.missing in SHARED + ['all'])
+        if winter:
+            wait('__aud.snowshoe().active')
+        assert ev('__aud.snowshoe().active') == winter
+        assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if winter else [320,190])
         assert ev('__aud.step().look') == 'hunter28'
 
     def lower_snow():
@@ -335,23 +344,37 @@ if __name__ == '__main__':
     parser.add_argument('--capture', type=Path)
     parser.add_argument('--previous', type=Path)
     parser.add_argument('--width', choices=list(HEIGHT), type=int)
-    parser.add_argument('--missing', choices=['shore','friend','kirsty','touch'])
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--missing', choices=SHORE + SHARED + ['all'])
+    mode.add_argument('--fallback', action='store_true')
     args = parser.parse_args()
     args.assets = args.assets.resolve()
     if args.capture:
         args.capture.mkdir(exist_ok=True, parents=True)
     source = (args.page or args.assets/ROOM.strip('/')/'index.html').read_bytes()
     print('Adventure SHA-256', sha256(source).hexdigest())
-    if args.missing:
-        obj = "bay26"
-        pattern = rf"(const {obj}=\{{.*?this\.{args.missing}\.src='data:image/webp;base64,)[^']+"
+    omitted = [args.missing] if args.missing else []
+    if args.fallback or args.missing == 'all':
+        omitted = SHARED
+    for name in omitted:
+        obj = 'bay26' if name in SHORE else 'shore' if name == 'girl' else 'snow21'
+        pattern = rf"(const {obj}=\{{.*?this\.{name}\.src='data:image/webp;base64,)[^']+"
         source, count = re.subn(pattern.encode(), rb'\g<1>MA==', source, count=1, flags=re.S)
         assert count == 1
-    with sync_playwright() as pw:
+    if args.fallback:
+        pattern = rb"(case '(?:wrap|hems)':image\.src=)" + AVIF
+        source, count = re.subn(pattern, rb"\1'data:image/avif;base64,MA=='", source)
+        assert count == len(SHARED)
+    with ThreadingHTTPServer(('127.0.0.1', 0), PlayerFiles) as server, sync_playwright() as pw:
+        server.assets = args.assets
+        threading.Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
                                      args=['--mute-audio', '--disable-gpu', '--disable-accelerated-2d-canvas',
-                                           '--host-resolver-rules=MAP * ~NOTFOUND',
+                                           '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
                                            '--disk-cache-size=1', '--media-cache-size=1'])
-        for width in [args.width] if args.width else HEIGHT:
-            run(browser, args, source, width)
-        browser.close()
+        try:
+            for width in [args.width] if args.width else HEIGHT:
+                run(browser, server, args, source, width)
+        finally:
+            browser.close()
+            server.shutdown()

@@ -6,6 +6,39 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## Asking at the winter shore · 1 January 2027
+
+[Review #431](https://github.com/NSEducation/storygames/pull/431) · [Kirsty’s Adventure 1.8.74](../milling-table/kirsty-adventure/) · [Original visit](https://github.com/NSEducation/storygames/pull/373)
+
+From either route to 24 inspect the toboggan and talk to the girl twice. Use the ground. Decline once, then accept. Follow Kirsty’s question from ground to water to trees. Look at the harbour and then the bubbles. Save, use the bubbles for the extra visit, then try the way back. Restore and compare leaving without the extra visit.
+
+| Scene | Still | Phone gameplay | Download |
+| --- | --- | --- | --- |
+| Kirsty asks | [Picture](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-ask.avif) | [Watch](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-ask-motion.webp) | [MP4](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-ask-motion.mp4) |
+| The girl answers | [Picture](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26.avif) | [Watch](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-motion.webp) | [MP4](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-motion.mp4) |
+| Where the water breathes | [Picture](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-bubbles.avif) | [Watch](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-bubbles-motion.webp) | [MP4](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-bubbles-motion.mp4) |
+
+| Compare | Before | After |
+| --- | --- | --- |
+| Phone, three shared pictures missing | [Before](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-390-before.avif) | [After](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-390-after.avif) |
+| Chromebook, same three missing | [Before](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-1366-before.avif) | [After](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-1366-after.avif) |
+| 568 × 320, largest type, reply | [Before](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-568-hands-before.png) | [After](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-568-hands-after.png) |
+| 844 × 390, largest type, reply | [Before](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-844-hands-before.png) | [After](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-844-hands-after.png) |
+| 568 × 320, largest type, return | [Before](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-568-dip-before.png) | [After](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-568-dip-after.png) |
+| 844 × 390, largest type, return | [Before](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-844-dip-before.png) | [After](https://raw.githubusercontent.com/NSEducation/storygames/218a5f3a5888d8a9194544882f4ce061855114aa/docs/review-pictures/room-for-winter/26-844-dip-after.png) |
+
+The view from the snowy bank keeps both girls and the open harbour in sight. On the left watch the rings under the reflected light. In the reply clip the player taps the harbour at half a second. The girl indicates the water, then opens her mittens apart. The last clip starts with Kirsty’s hand already in the water. Watch the ripple reach her fingers. The recordings show 33, 37 and 25 frames of phone play at eight per second. The WebPs repeat.
+
+Compare the wide space on the left with the hearth at 25 and the covered door at 23. Look for the girl’s changing gaze and Kirsty leaning in. Compare the faces in [The last hill](review-pictures/hector/7.webp), Sam and Hannah, Émile with Papa at 701 and the water at Lantern Reach. The book takes a different view from beside a log. Ask whose snowshoes are there, since this path skips the gift. The book and gallery stay unchanged.
+
+At 26 and on [the return](../review-tests/kirsty_bubbles.py) Kirsty can use the spare wrap and walking frames. When the usual walk failed, the earlier drawing kept her on dry snow even while the words described her fingers touching the water. Try [Continue](../review-tests/kirsty_bubbles_layers.py) with a late or missing picture. The earlier drawing remains available if both copies fail or a picture unique to the scene is missing. [Turn the phone](../review-tests/kirsty_bubbles_layout.py) at the largest print. Scroll the reading on a short screen.
+
+At 25 each child teaches a skill. Here the girl understands the question, names the place and brings Kirsty back. Compare her knowledge and humour with the grandmother’s use of the stick at 31. Ask whose name the player gets to hear and whose explanation comes later. The older Kirsty supplies the gloss. Avoid assigning knowledge, health, work or feeling by race, gender or build. Learning a place name gives no title in unceded Mi’kma’ki.
+
+Compare [Ta’n Weji-sqalia’tiek](https://mikmawplacenames.ca/cultural-landscapes/) on Epekwitk aq Piktuk, the [Boat Harbour Mi’kmaq Ecological Knowledge Study, table 3](https://iaac-aeic.gc.ca/050/documents/p80164/137891E.pdf#page=32) and [Pictou Landing First Nation](https://plfn.ca/about/). The study distinguishes Piktuk or Piwktuk for Pictou from Puknipkejk for Pictou Harbour. Ask local speakers about the spelling, boundaries, gloss and which place the girl might mean. These sources cannot establish the exact pool, cause of bubbles, ice or this meeting in winter 1773–74. This is a historical interpretation. Discuss cold water safety before teaching. Leave the exact words at 24 and 26, the mittens, clothing, depth of snow and winter light open for local, language and historical review. Classroom, listening, accessibility and physical device checks remain open.
+
+**Next.** From 24 talk to Mother and compare both sides of the shelter at 27. Then recover the two lighting states at 28, Donald asleep at 29, the grandmother’s map at 31 and the returns at 32.
+
 ## Two teachers by the fire · 1 January 2027
 
 [Review #430](https://github.com/NSEducation/storygames/pull/430) · [Kirsty’s Adventure 1.8.73](../milling-table/kirsty-adventure/) · [Original scene](https://github.com/NSEducation/storygames/pull/370)
