@@ -1,7 +1,8 @@
 """Check the first meeting at the trees using local Chromium and Playwright.
 
 Pass --drawing with the 1.8.34 game, --previous FILE to bring forward its
-bookmarks, or --missing NAME to exercise the original drawing.
+bookmarks, or --missing NAME (or all) to try the spare paintings.
+Use --fallback to exercise the drawing if neither format works.
 """
 import argparse
 from hashlib import sha256
@@ -17,7 +18,7 @@ from kirsty_hold import HEIGHT, HOST, ROOM
 
 def run(browser, args, source, width):
     phone = width == 390
-    painted = not (args.drawing or args.missing)
+    painted = not (args.drawing or args.fallback)
     ctx = browser.new_context(viewport=dict(width=width, height=HEIGHT[width]),
                               has_touch=phone, is_mobile=phone, offline=True,
                               reduced_motion='reduce' if phone else 'no-preference',
@@ -191,7 +192,21 @@ def run(browser, args, source, width):
         print(width, 'Motion', on, 'visitors' if reveal else 'all, snow, smoke, fire', changes)
         assert all(changes) if on else not any(changes)
 
+    def last_mark():
+        # Read the last impression and a patch inside the load. Keep the
+        # print intact when both visitors and the toboggan first appear.
+        return cv.evaluate('''async c => {
+            await new Promise(requestAnimationFrame)
+            const g = c.getContext('2d')
+            const sample = (...area) => Array.from(g.getImageData(...area).data)
+            return c.width === 320
+                ? [sample(180,168,9,5), sample(225,171,10,4)]
+                : [sample(700,723,36,24), sample(950,705,70,18)]
+        }''')
+
     def reveal(command_text=None, name='reveal'):
+        if not args.drawing:
+            mark, snow = last_mark()
         if command_text:
             command(command_text)
         else:
@@ -210,6 +225,11 @@ def run(browser, args, source, width):
             for who in ['woman22', 'girl22']:
                 assert ev('id=>__aud.tapPoint(id).share', who)
         if not args.drawing:
+            after, load = last_mark()
+            assert mark == after, 'The last impression was covered'
+            assert load != snow, 'The load did not appear beside the visitors'
+            if painted:
+                assert ev('__gp.xy()') == [134, 163, 'pwoods']
             area = cv.bounding_box()
             box = p.locator('#box').bounding_box()
             print(width, name, 'text size', ev('__gp.fs()'), 'box', box)
@@ -217,11 +237,25 @@ def run(browser, args, source, width):
                 assert area['y']+area['height'] <= box['y']+1
             else:
                 assert box['y']+box['height'] <= area['y']+area['height']*65/190
+            if phone:
+                p.set_viewport_size(dict(width=568, height=320))
+                wait("document.querySelector('#cv').getBoundingClientRect().right + 5 <= "
+                     "document.querySelector('#box').getBoundingClientRect().left")
+                shot(name + '-landscape')
+                p.set_viewport_size(dict(width=568, height=481))
+                wait("document.querySelector('#cv').getBoundingClientRect().bottom + 5 <= "
+                     "document.querySelector('#box').getBoundingClientRect().top")
+                shot(name + '-below')
+                p.set_viewport_size(dict(width=width, height=HEIGHT[width]))
         line('At the end of the tracks', name)
         line('It is moose', 'welcome' if name == 'reveal' else None)
         idle()
         assert ev('__gp.scene()') == 'p24' and ev('__gp.S().score') == 8
         assert not ev('__aud.woods?.().active') and cv.evaluate('c=>c.width') == (1344 if ev('__aud.greeting?.().active') else 320)
+        if not args.drawing:
+            # Room 24 still uses the original walk, wrap and load.
+            shared = args.fallback or args.missing in ('girl', 'wrap', 'loadSled', 'all')
+            assert ev('__aud.greeting().active') == (not shared)
 
     current = source
     try:
@@ -241,6 +275,11 @@ def run(browser, args, source, width):
             say('look tracks', 'An old history')
             reveal('look end', 'continued')
         arrive()
+        if phone and not args.drawing:
+            # The route from the store puts the list in slot one. On a
+            # touchscreen that used to divert tap three to the bag.
+            ev("__gp.give('foodlist')")
+            assert p.locator('#hot [data-id=foodlist]').is_visible()
         entry = state()
         print(width, 'entry', entry[:6], entry[-1])
         assert entry[:5] == ['p22', 'pwoods', 5, 0, [0, 1]]
@@ -354,18 +393,27 @@ if __name__ == '__main__':
     parser.add_argument('--width', choices=list(HEIGHT), type=int)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--drawing', action='store_true')
-    mode.add_argument('--missing', choices=['wood','visitors','loadSled','wrap','girl'])
+    layers = ['wood', 'visitors', 'loadSled', 'wrap', 'girl']
+    mode.add_argument('--missing', choices=layers + ['all'])
+    mode.add_argument('--fallback', action='store_true')
     args = parser.parse_args()
     args.assets = args.assets.resolve()
     if args.capture:
         args.capture.mkdir(exist_ok=True, parents=True)
     source = (args.page or args.assets/ROOM.strip('/')/'index.html').read_bytes()
     print('Adventure SHA-256', sha256(source).hexdigest())
-    if args.missing:
-        obj = 'shore' if args.missing == 'girl' else 'snow21' if args.missing=='wrap' else 'woods22'
-        pattern = rf"(const {obj}=\{{.*?this\.{args.missing}\.src='data:image/webp;base64,)[^']+"
+    missing = [args.missing] if args.missing else []
+    if args.fallback or args.missing == 'all':
+        missing = layers
+    for name in missing:
+        obj = 'shore' if name == 'girl' else 'snow21' if name == 'wrap' else 'woods22'
+        pattern = rf"(const {obj}=\{{.*?this\.{name}\.src='data:image/webp;base64,)[^']+"
         source, count = re.subn(pattern.encode(), rb'\g<1>MA==', source, count=1, flags=re.S)
         assert count == 1
+    if args.fallback:
+        pattern = rb"(image\.src='data:image/avif;base64,)[^']+"
+        source, count = re.subn(pattern, rb'\g<1>MA==', source)
+        assert count == len(layers)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
                                      args=['--mute-audio', '--disable-gpu', '--disable-accelerated-2d-canvas',
