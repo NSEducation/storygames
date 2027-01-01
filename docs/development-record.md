@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Winter water and words at Piktuk · 1 January 2027
+
+[Review #397](https://github.com/NSEducation/storygames/pull/397) · [At the bank](character-art.html#kirsty-bubbles) · [Hidden pool](character-art.html#kirsty-pool) · [Trying a call](character-art.html#kirsty-call) · [Ending spoiler](character-art.html#kirsty-winter-words) · [Checks and sources](graphics-review.md#winter-water-and-words-at-piktuk--1-january-2027)
+
+Watch the water below the mittens. Who knows where to look? Follow the questions about the harbour and the lesson in the woods. Can you find the thread again the next winter?
+
 ## By the harbour at Piktuk · 1 January 2027
 
 [Review #396](https://github.com/NSEducation/storygames/pull/396) · [Kirsty’s Adventure 1.8.49](../milling-table/kirsty-adventure/) · [The farm](character-art.html#kirsty-harbour-farm) · [Ending spoiler](character-art.html#kirsty-shore-welcome) · [Checks and sources](graphics-review.md#by-the-harbour-at-piktuk--1-january-2027)
