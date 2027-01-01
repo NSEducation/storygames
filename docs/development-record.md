@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Room for winter · 1 January 2027
+
+[Review #427](https://github.com/NSEducation/storygames/pull/427) · [Kirsty’s Adventure 1.8.70](../milling-table/kirsty-adventure/) · [Comparisons and sources](graphics-review.md#room-for-winter--1-january-2027)
+
+The same 20 backup pictures take 246,584 fewer bytes. Compared all 81 stored pictures in the reader, followed the tracks to the greeting and checked the list after Restore. All 180 files checked after #426 matched. Next recover the first snow at 21 and test both routes to 24.
+
 ## Counting the barrels · 1 January 2027
 
 [Review #426](https://github.com/NSEducation/storygames/pull/426) · [Kirsty’s Adventure 1.8.69](../milling-table/kirsty-adventure/) · [Pictures, recording and sources](graphics-review.md#counting-the-barrels--1-january-2027)

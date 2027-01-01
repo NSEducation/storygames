@@ -7,6 +7,7 @@ import shutil
 import threading
 
 from playwright.sync_api import sync_playwright
+from kirsty_pictures import AVIF
 from kirsty_bow import HEIGHT, ROOM
 from kirsty_bow_saves import PlayerFiles
 
@@ -26,7 +27,7 @@ def damage(source, fault):
         source = source[:match.start()] + replace + source[match.end():]
     if fault in ('noWalk', 'noCount'):
         spare = b"case 'girl':image" if fault == 'noWalk' else b'this.counting'
-        source, count = re.subn(re.escape(spare) + rb"\.src='data:image/avif;base64,[^']+'",
+        source, count = re.subn(re.escape(spare) + rb"\.src=" + AVIF,
                                 spare + b".src='data:image/avif;base64,AAAA'", source)
         assert count == 1
     return source.replace(b'ROOMS.pstore={', b'''

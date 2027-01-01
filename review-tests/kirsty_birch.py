@@ -9,6 +9,7 @@ import threading
 
 from playwright.sync_api import sync_playwright
 
+from kirsty_pictures import avif_urls
 from kirsty_bow_saves import PlayerFiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,10 +19,11 @@ def check(browser, server, fault):
     origin = f'http://127.0.0.1:{server.server_port}'
     story = json.loads(re.search(rb'\nconst ORIG=(.*?);\r?\n', server.game)[1])
     yard = server.game.split(b'const yard34={', 1)[1].split(b'ROOMS.truroyard=', 1)[0]
-    urls = re.findall(rb"data:image/webp;base64,[^']+", yard)[:2] + re.findall(rb"data:image/avif;base64,[^']+", yard)
-    assert len(urls) == 4 and len(set(urls)) == 4
     p = browser.new_page(viewport=dict(width=390, height=844), has_touch=True, is_mobile=True,
                          service_workers='block', reduced_motion='reduce')
+    urls = [u.decode() for u in re.findall(rb"data:image/webp;base64,[^']+", yard)[:2]]
+    urls += avif_urls(p, server.game, yard)
+    assert len(urls) == 4 and len(set(urls)) == 4
     errors = []
     p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin+'/') else r.abort())
     p.on('pageerror', lambda e: errors.append(str(e)))
@@ -30,7 +32,7 @@ def check(browser, server, fault):
     # Track the actual source and crop used for the last canvas frame. Match
     # the four complete URLs, including the shared headers of the AVIF files.
     p.add_init_script("""{
-        const urls = """ + json.dumps([u.decode() for u in urls]) + """
+        const urls = """ + json.dumps(urls) + """
         const fault = """ + json.dumps(fault) + """
         const names = ['edge','sunday','lane','poses']
         const art = new WeakMap(), held = new Map()

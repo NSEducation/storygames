@@ -13,6 +13,7 @@ import threading
 
 from playwright.sync_api import sync_playwright
 
+from kirsty_pictures import avif_urls
 from kirsty_bow_saves import PlayerFiles
 from kirsty_spruce import set_size
 
@@ -47,10 +48,9 @@ def play(browser, server, args):
         yard_art = server.game.split(b'const yard34={', 1)[1].split(b'ROOMS.truroyard=', 1)[0]
         groups = [[re.search(rb"this.handover.src='([^']+)'", greeting_art)[1].decode()],
                   [re.search(rb"this.edge\?\?=load\('([^']+)'", yard_art)[1].decode()]]
-        for image in re.findall(rb"case 'handover':image.src='([^']+)'", greeting_art):
-            groups[0].append(image.decode())
-        for image in re.findall(rb"if\(name==='edge'\)image.src='([^']+)'", yard_art):
-            groups[1].append(image.decode())
+        groups[0] += avif_urls(p, server.game, greeting_art, rb"case 'handover':image\.src=")
+        groups[1] += avif_urls(p, server.game, yard_art, rb"if\(name==='edge'\)image\.src=")
+        assert all(len(set(group)) == len(group) == 2 for group in groups)
         p.add_init_script("""{
             const groups = """ + json.dumps(groups) + """
             const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')
