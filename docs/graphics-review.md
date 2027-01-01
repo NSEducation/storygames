@@ -6,6 +6,36 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## A voice outside · 1 January 2027
+
+[Review #429](https://github.com/NSEducation/storygames/pull/429) · [Kirsty’s Adventure 1.8.72](../milling-table/kirsty-adventure/) · [Original scene](https://github.com/NSEducation/storygames/pull/366)
+
+Type TEACHER and choose “4. The first snow”. Look at the shelter and tracks. Use the door and stay inside. Save after the voice. Look at the chest, smoke and blanket. Talk to Donald, then Mother. Restore and try again. Compare the moment of recognition with the other route through the trees.
+
+[Still](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23.avif) · [Phone gameplay](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-motion.webp) · [Download MP4](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-motion.mp4)
+
+| Five usual pictures missing | Before | After |
+| --- | --- | --- |
+| Phone | [Earlier drawing](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-390-before.avif) | [Mother lifts the blanket](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-390-after.avif) |
+| Chromebook | [Earlier drawing](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-1366-before.avif) | [Two visitors and a toboggan](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-1366-after.avif) |
+
+| Usual pictures, largest type | Before | After |
+| --- | --- | --- |
+| 568 × 320 | [Load hidden](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-568-before.png) | [Scroll beside the hearth](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-568-after.png) |
+| 844 × 390 | [Feet hidden](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-844-before.png) | [Read the whole paragraph](https://raw.githubusercontent.com/NSEducation/storygames/0726c149fe2e163ed3ec8c87a4e0923dfc358780/docs/review-pictures/room-for-winter/23-844-after.png) |
+
+Watch the smoke above the hearth. Half a second into the phone recording the player taps Mother with Talk selected. Kirsty steps and turns. A strip of light shows under the fold before Mother holds it high. The younger visitor turns towards the room. The WebP repeats 46 frames of play at eight per second. The adventure loads none of the recordings.
+
+From low beside the fire, the light picks out Donald’s open mitten and the edge of the chest. Look from Kirsty to the hand above the door, then to the woman’s clasped mittens and the girl’s face. Snow separates the load from their clothes. Compare the closer views in [The last hill](review-pictures/hector/7.webp), Sam and Hannah, Émile and Papa at 701 and the light at Lantern Reach. The three stages of the lift are distinct. Check where the knuckles meet the fold. Fine eyes and lashings are harder to read on the phone.
+
+At 23 the [door and people](../review-tests/kirsty_blanket.py) can use five spare pictures from earlier work. Try [Continue with one missing picture](../review-tests/kirsty_blanket_layers.py) and again when it arrives late. The earlier drawing remains if neither format works or the room, wool, lifting pose or Mother fails. [Turn the phone](../review-tests/kirsty_blanket_layout.py) before dismissing Mother’s paragraph. It now fits beside the picture at 844 × 390. At 568 × 320 the entire picture remains visible. Scroll the words to reach the end. Check the small faces, the boots behind the load and the clearance around the fire. No new book or gallery painting.
+
+Compare the outside approach at 22 with waiting behind the blanket. At 23 the family hears a voice before seeing anyone. At 24 the woman speaks and offers food. The girl opens the exchange with Kirsty. At 25 both girls teach and learn. Later the grandmother draws her map. Whose words can the player understand? Who gets named? Read “as if this were a proper door” as Kirsty’s judgment. Keep work, authority, health and knowledge specific to each person. No role follows from race, gender or build.
+
+Read [Pictou Landing First Nation](https://plfn.ca/about/), [Mi’kmawey Debert on knowledge and place](https://www.mikmaweydebert.ca/ror-unit/introduction-to-mikmaki/) and [Zabrina Whitman on rights and title](https://mikmaqrights.com/?p=581). An offer of food gives no title in unceded Mi’kma’ki. [Patterson, pp. 86–87 and 92](https://archive.org/stream/historyofcountyo00pattuoft/historyofcountyo00pattuoft_djvu.txt) wrote in 1877. Compare his language and assumptions with the shorter [newsletter excerpt, January 2021, p. 5](https://mikmaqrights.com/wp-content/uploads/2021/01/KMK-Newsletter_January-2021.pdf#page=5). The words on reciprocity already appear in Patterson. Ask about the 2018 attribution at 24. These accounts do not establish this meeting or a family relationship between the visitors. Compare the [Nova Scotia Museum on winter travel](https://museum.novascotia.ca/sites/default/files/inline/documents/mikmaq1.pdf#page=4). Check the blanket, smoke outlet, mittens, sled, bindings and wraps with Mi’kmaw and Gaelic readers and makers. [Highland Village](https://highlandvillagemuseum.wordpress.com/2015/06/12/mar-a-bha-sinn-air-eideadh-early-dress-of-gaels-in-nova-scotia/) offers a comparison for dress. The pictures are historical interpretations. Community, author, classroom, listening, accessibility and physical device checks remain open.
+
+**Next.** At 25 losing the shared pictures makes the two lessons difficult to follow. Recover the turns at the spindle and the split root. Check the other exits from 24, the lesson at 28 and Donald asleep at 29.
+
 ## Six marks in the snow · 1 January 2027
 
 [Review #428](https://github.com/NSEducation/storygames/pull/428) · [Kirsty’s Adventure 1.8.71](../milling-table/kirsty-adventure/) · [Original scene](https://github.com/NSEducation/storygames/pull/363)

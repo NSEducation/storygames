@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## A voice outside · 1 January 2027
+
+[Review #429](https://github.com/NSEducation/storygames/pull/429) · [Kirsty’s Adventure 1.8.72](../milling-table/kirsty-adventure/) · [Still, phone gameplay, comparisons and sources](graphics-review.md#a-voice-outside--1-january-2027)
+
+At 23 even when five pictures fail, Mother lifts the blanket. Both visitors, the load, the children and the hearth remain in view on a portrait phone and Chromebook. Rotate at the largest print and scroll beside the picture on a small phone. From the first snow choose to wait inside. Compare the greeting after taking the other path. Next check both lessons at 25 and the same room at night.
+
 ## Six marks in the snow · 1 January 2027
 
 [Review #428](https://github.com/NSEducation/storygames/pull/428) · [Kirsty’s Adventure 1.8.71](../milling-table/kirsty-adventure/) · [Still, phone gameplay, comparisons and sources](graphics-review.md#six-marks-in-the-snow--1-january-2027)
