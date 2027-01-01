@@ -1,7 +1,8 @@
 """Check 25 from 24, the spindle and root, two visits and the return to 28.
 
 Use --previous FILE for actual bookmarks in 1.8.37, --drawing to check
-that release, and --missing NAME to test the fallback. No external requests.
+that release and --missing NAME (or all) to omit a shared original.
+Use --fallback to lose both formats of all three shared pictures.
 """
 import json
 import argparse
@@ -14,11 +15,15 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 from kirsty_hold import HEIGHT, HOST, ROOM
+from kirsty_pictures import AVIF
+
+SHARED = ['wrap', 'kin', 'girl']
+LESSON = ['friend', 'kirsty', 'door', 'room', 'wool']
 
 
 def run(browser, args, source, width):
     phone = width == 390
-    painted = not (args.drawing or args.missing)
+    painted = not (args.drawing or args.fallback or args.missing in LESSON)
     ctx = browser.new_context(viewport=dict(width=width, height=HEIGHT[width]),
                               has_touch=phone, is_mobile=phone, offline=True,
                               reduced_motion='reduce' if phone else 'no-preference',
@@ -173,7 +178,8 @@ def run(browser, args, source, width):
             line('By the end of winter')
             idle()
             assert ev('__gp.scene()==="p28" && !__aud.inside().active')
-            late = not args.drawing and args.missing not in ('wrap','kin','girl')
+            # The hunters still need the three original pictures.
+            late = not (args.drawing or args.fallback or args.missing in SHARED + ['all'])
             if late:
                 wait('__aud.snowshoe().active')
             if not args.drawing:
@@ -316,18 +322,29 @@ if __name__ == '__main__':
     parser.add_argument('--width', choices=list(HEIGHT), type=int)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--drawing', action='store_true')
-    mode.add_argument('--missing', choices=['friend','kirsty','door','room','wool','wrap','kin','girl'])
+    mode.add_argument('--missing', choices=LESSON + SHARED + ['all'])
+    mode.add_argument('--fallback', action='store_true')
     args = parser.parse_args()
     args.assets = args.assets.resolve()
     if args.capture:
         args.capture.mkdir(exist_ok=True, parents=True)
     source = (args.page or args.assets/ROOM.strip('/')/'index.html').read_bytes()
     print('Adventure SHA-256', sha256(source).hexdigest())
-    if args.missing:
-        obj = 'shore' if args.missing == 'girl' else 'snow21' if args.missing in ['wrap','kin','snow'] else 'inside23' if args.missing in ['room','wool'] else 'spindle25'
-        pattern = rf"(const {obj}=\{{.*?this\.{args.missing}\.src='data:image/webp;base64,)[^']+"
+    omitted = [args.missing] if args.missing else []
+    if args.fallback or args.missing == 'all':
+        omitted = SHARED
+    for name in omitted:
+        if name in SHARED:
+            obj = 'shore' if name == 'girl' else 'snow21'
+        else:
+            obj = 'inside23' if name in ('room', 'wool') else 'spindle25'
+        pattern = rf"(const {obj}=\{{.*?this\.{name}\.src='data:image/webp;base64,)[^']+"
         source, count = re.subn(pattern.encode(), rb'\g<1>MA==', source, count=1, flags=re.S)
         assert count == 1
+    if args.fallback:
+        pattern = rb"(case '(?:kin|wrap|hems)':image\.src=)" + AVIF
+        source, count = re.subn(pattern, rb"\1'data:image/avif;base64,MA=='", source)
+        assert count == len(SHARED)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
                                      args=['--mute-audio', '--disable-gpu', '--disable-accelerated-2d-canvas',

@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Two teachers by the fire · 1 January 2027
+
+[Review #430](https://github.com/NSEducation/storygames/pull/430) · [Kirsty’s Adventure 1.8.73](../milling-table/kirsty-adventure/) · [Five stills, four gameplay recordings, comparisons and sources](graphics-review.md#two-teachers-by-the-fire--1-january-2027)
+
+At 25 the two girls can take turns by the fire even if three usual pictures fail. Turn the phone at the largest print to see the root and later snowshoes beside the words. Next try the winter shore at 26 and the optional visit to the bubbles.
+
 ## A voice outside · 1 January 2027
 
 [Review #429](https://github.com/NSEducation/storygames/pull/429) · [Kirsty’s Adventure 1.8.72](../milling-table/kirsty-adventure/) · [Still, phone gameplay, comparisons and sources](graphics-review.md#a-voice-outside--1-january-2027)
