@@ -290,11 +290,8 @@ def run(browser, args, source, width):
         idle()
         assert ev('__gp.scene()==="p27" && !__aud.greeting().active')
         # The hiding game reuses the setting, gait and sled but has its own people.
-        hiding = args.missing not in ('snow','wrap','girl','loadSled','all')
-        if hiding:
-            wait('__aud.peek().active')
-        assert ev('__aud.peek().active') == hiding
-        assert cv.evaluate('c=>[c.width,c.height]') == ([1344,798] if hiding else [320,190])
+        wait('__aud.peek().active')
+        assert cv.evaluate('c=>[c.width,c.height]') == [1344,798]
         say('restore', 'Game restored')
         assert state()[4] == []
         offer('talk girl', 0)
