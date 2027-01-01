@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Three recordings at Loch Broom · 1 January 2027
+
+[Review #410](https://github.com/NSEducation/storygames/pull/410) · [Compare the family and the churchyard](character-art.html#kirsty-clachan) · [Checks and sources](graphics-review.md#three-recordings-at-loch-broom--1-january-2027)
+
+Donald’s stone, the farewell and the hidden path to the kirk use 1,273,214 fewer bytes in the gallery. The original eight seconds of gameplay remain in each. Ask Loch Broom readers about the service and the earlier kirk. Check the separate choice about asking Father in Kirsty’s winter adventure at 28 next.
+
 ## Pack the sea chest · 1 January 2027
 
 [Review #409](https://github.com/NSEducation/storygames/pull/409) · [Try packing](../milling-table/#game=chest) · [Earlier](review-pictures/sea-chest/390-before.avif) · [Revised](review-pictures/sea-chest/390-after.avif) · [Watch the choices](review-pictures/sea-chest/packing-motion.webp) · [Video](review-pictures/sea-chest/packing-motion.mp4) · [Sources and checks](graphics-review.md#pack-the-sea-chest--1-january-2027)
