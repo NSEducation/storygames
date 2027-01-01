@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Making room for the deck · 1 January 2027
+
+[Review #423](https://github.com/NSEducation/storygames/pull/423) · [Kirsty’s Adventure 1.8.66](../milling-table/kirsty-adventure/) · [Compare the pictures and check the route](graphics-review.md#making-room-for-the-deck--1-january-2027)
+
+The adventure uses 764,139 fewer bytes to carry the same 61 pictures. The title and 44 numbered views matched on each screen size. Check the hearth, the snow map and the return to the harbour. All 174 files checked after the canoe update matched the public site. Next cover failure of the four shared pictures of people at 17 and test their other appearances.
+
 ## At anchor at Piktuk · 1 January 2027
 
 [Review #422](https://github.com/NSEducation/storygames/pull/422) · [Kirsty’s Adventure 1.8.65](../milling-table/kirsty-adventure/) · [First Look](https://raw.githubusercontent.com/NSEducation/storygames/44e292326fecda30748075739ace65dea8ac20c3/docs/review-pictures/hector-deck/17-shore-motion.webp) · [Look again](https://raw.githubusercontent.com/NSEducation/storygames/44e292326fecda30748075739ace65dea8ac20c3/docs/review-pictures/hector-deck/17-again-motion.webp) · [Before, after and historical questions](graphics-review.md#at-anchor-at-piktuk--1-january-2027)
