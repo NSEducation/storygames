@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Reading the Piktuk accounts · 1 January 2027
+
+[Review #407](https://github.com/NSEducation/storygames/pull/407) · [Kirsty’s Adventure 1.8.56](../milling-table/kirsty-adventure/) · [At the shore before](review-pictures/reading-at-piktuk/document-19-before.avif) · [After](review-pictures/reading-at-piktuk/document-19-after.avif) · [Checks](../review-tests/kirsty_documents.py) · [Sources and questions](graphics-review.md#reading-the-piktuk-accounts--1-january-2027)
+
+Open Real documents on deck or at the shore. Read the question about help and settlement with the harbour in view. Compare the second account in spring and at the farm. Reopening either one keeps the points already earned. The quotations, dates and attributions still need checking against original sources. See the review before using them in class.
+
 ## From the hiding game to the fireside · 1 January 2027
 
 [Review #406](https://github.com/NSEducation/storygames/pull/406) · [Kirsty’s Adventure 1.8.55](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/27-before.avif) · [After](review-pictures/reading-at-piktuk/27-after.avif) · [Title checks](../review-tests/kirsty_winter_titles.py) · [Checks and sources](graphics-review.md#from-the-hiding-game-to-the-fireside--1-january-2027)
