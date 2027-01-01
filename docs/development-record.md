@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From the map to spring · 1 January 2027
+
+[Review #413](https://github.com/NSEducation/storygames/pull/413) · [Kirsty’s Adventure 1.8.58](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/31-square-landscape-before.avif) · [After](review-pictures/reading-at-piktuk/31-square-landscape-after.avif) · [Watch the map](review-pictures/map-on-the-shore/31-motion.mp4) · [Watch the clearing](review-pictures/spring-clearing/32-motion.mp4) · [Sources and questions](graphics-review.md#from-the-map-to-spring--1-january-2027)
+
+Turn a phone sideways while the grandmother draws a map. Keep the waterways visible and read to the last line. At 32 watch Mother ask Kirsty what she thinks, then compare staying with leaving. The family’s choices do not settle questions of title. Check the date of the count with historians. Next check the last footprint in the backup drawing at 22.
+
 ## The spindle at two hearths · 1 January 2027
 
 [Review #412](https://github.com/NSEducation/storygames/pull/412) · [Compare the gift and the ending](character-art.html#kirsty-spindle) · [Checks and sources](graphics-review.md#the-spindle-at-two-hearths--1-january-2027)
