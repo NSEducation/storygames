@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Five views of Piktuk · 1 January 2027
+
+[Review #404](https://github.com/NSEducation/storygames/pull/404) · [Canoe](character-art.html#kirsty-piktuk) · [Piper](character-art.html#kirsty-piper) · [Shelter](character-art.html#kirsty-shelter) · [Shell](character-art.html#kirsty-shells) · [List](character-art.html#kirsty-list) · [Checks and sources](graphics-review.md#five-views-of-piktuk--1-january-2027)
+
+Who can see the people at the canoe? Compare the view from the water with the view from the ship. In the book try both routes to the list and the separate meeting at the rail. The five gallery recordings now use less space.
+
 ## Looking towards Piktuk · 1 January 2027
 
 [Review #403](https://github.com/NSEducation/storygames/pull/403) · [Kirsty’s Adventure 1.8.53](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/17-before.avif) · [After](review-pictures/reading-at-piktuk/17-after.avif) · [Action](review-pictures/hector-deck/17-motion.mp4) · [Checks and sources](graphics-review.md#looking-towards-piktuk--1-january-2027)
