@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## What Kirsty carries · 1 January 2027
+
+[Review #402](https://github.com/NSEducation/storygames/pull/402) · [Kirsty’s Adventure 1.8.52](../milling-table/kirsty-adventure/) · [Before](review-pictures/what-kirsty-carries/bag-before.webp) · [Gameplay](review-pictures/what-kirsty-carries/bag-motion.webp) · [Video](review-pictures/what-kirsty-carries/bag-motion.mp4) · [Checks and sources](graphics-review.md#what-kirsty-carries--1-january-2027)
+
+Look at what Kirsty carries. Select Look and tap a numbered box to see the object up close. Open the bag to hold it. All five things have paintings. Two openings in the snowshoes let the toes dip as the heels rise. Ask local makers to compare the pair with the lesson and walk. Keep the discussion of the shell and the account of the food with the scenes where Kirsty found them.
+
 ## At the branches and the store · 1 January 2027
 
 [Review #401](https://github.com/NSEducation/storygames/pull/401) · [Kirsty’s Adventure 1.8.51](../milling-table/kirsty-adventure/) · [A shelter at Piktuk](character-art.html#kirsty-branches) · [The list](character-art.html#kirsty-storehouse) · [Checks and sources](graphics-review.md#at-the-branches-and-the-store--1-january-2027)
