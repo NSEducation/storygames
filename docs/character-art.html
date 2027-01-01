@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.137.0">
-<meta name="VERSION_LABEL" content="January 1, 2027 · By the harbour at Piktuk">
+<meta name="VERSION" content="1.138.0">
+<meta name="VERSION_LABEL" content="January 1, 2027 · By the wheel and up the river">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1470,6 +1470,29 @@ const harbourVisits=[
   }
 ].map(visit=>({...visit,game:'The Milling Table',slug:'milling-table/kirsty-adventure',
   storyFiles:[harbourFolder+'earlier-'+visit.file+'.jpg',harbourFolder+visit.file+'.webp']}));
+const endingFolder='review-pictures/last-stories/';
+const endingRoute='In a new game, type TEACHER and choose “5. Spring 1774”. Look at the potatoes and talk to Mother. ';
+const endingVisits=[
+  {
+    id:'kirsty-fourth-pair', label:'Grandmother of the Spindle in the adventure', file:'55', page:55, book:'kirsty-spindle',
+    title:'The fourth pair of hands', place:'West River, Pictou County', date:'1832', size:[1600,950],
+    note:'Kate asks Kirsty to tell the story of the Hector again. Whose names do you hear? Look at the spindle in Kate’s palm. Where is she looking?',
+    route:endingRoute+'Use the harbour, read the history note and choose to stay. Talk to Kirsty’s husband and look at the harbour. Use the bench by the door and choose to teach Kate.',
+    earlier:'Two small figures stand on either side of a spinning wheel in a room with a hearth and a window.',
+    later:'Kate looks up at Kirsty. Beside the spinning wheel, Kirsty lowers the wooden hand spindle into Kate’s palm.',
+    motion:'Flames flicker under the pot. Sparks rise and firelight changes on the floorboards.'
+  },
+  {
+    id:'kirsty-loch-broom-again', label:'Loch Broom Again in the adventure', file:'51', page:51, book:'kirsty-riverfarm',
+    title:'What does Mother see?', place:'Up the river from Piktuk', date:'1776', size:[1376,817],
+    note:'Father names the farm after Loch Broom in Scotland. What does Mother say about the name? Read the last note. Whose history does the name leave out?',
+    route:endingRoute+'Use the brook, read the history note and choose to move up the river.',
+    earlier:'Green rows, four stumps and a log house stand in front of a narrow strip of river and tall trees.',
+    later:'Kirsty holds a handful of plants by the roots and watches Mother touch her cheek. Father leans on a stump. Green oats grow above a bend in the river.',
+    motion:'Two birds cross the sky. Smoke drifts from the chimney and light ripples on the river.'
+  }
+].map(visit=>({...visit,game:'The Milling Table',slug:'milling-table/kirsty-adventure',
+  storyFiles:[endingFolder+'earlier-'+visit.file+'.jpg',endingFolder+visit.file+'.webp']}));
 const springClearingFolder='review-pictures/spring-clearing/';
 const kirstySpringClearing={
   id:'kirsty-spring-clearing', label:'Spring at Piktuk in the adventure', game:'The Milling Table',
@@ -1950,7 +1973,7 @@ art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,k
 art.splice(art.findIndex(r=>r.id==='kirsty-call')+1,0,kirstySnowshoe);
 art.splice(art.findIndex(r=>r.id==='kirsty-paper')+1,0,kirstyQuestion);
 art.splice(art.findIndex(r=>r.id==='kirsty-snow-map')+1,0,kirstyShoreMap);
-for(const visit of [...roadVisits,...truroVisits,...houseVisits.slice().reverse(),...harbourVisits])art.splice(art.findIndex(r=>r.id===visit.book)+1,0,visit);
+for(const visit of [...roadVisits,...truroVisits,...houseVisits.slice().reverse(),...harbourVisits,...endingVisits])art.splice(art.findIndex(r=>r.id===visit.book)+1,0,visit);
 art.splice(art.findIndex(r=>r.id==='kirsty-spring')+1,0,kirstySpringClearing);
 art.splice(art.findIndex(r=>r.id==='kirsty-winter-words')+1,0,kirstyNextWinter);
 const armouries={
@@ -2456,24 +2479,24 @@ function render(){
     pictures.replaceChildren(section);
     return;
   }
-  const house=houseVisits.includes(row),harbour=harbourVisits.includes(row);
-  if(roadVisits.includes(row)||truroVisits.includes(row)||house||harbour){
+  const house=houseVisits.includes(row),harbour=harbourVisits.includes(row),ending=endingVisits.includes(row);
+  if(roadVisits.includes(row)||truroVisits.includes(row)||house||harbour||ending){
     const truro=truroVisits.includes(row)||house;
     start.textContent='Open Kirsty’s Adventure prototype →';
-    const place=harbour?'Piktuk in unceded Mi’kma’ki · '+row.date:truro?'Truro in unceded Mi’kma’ki · '+row.date:'Between Piktuk and Truro in unceded Mi’kma’ki · January 1774';
+    const place=ending?row.place+' in unceded Mi’kma’ki · '+row.date:harbour?'Piktuk in unceded Mi’kma’ki · '+row.date:truro?'Truro in unceded Mi’kma’ki · '+row.date:'Between Piktuk and Truro in unceded Mi’kma’ki · January 1774';
     const where=place+' · Passage '+row.page+' · Prototype, not ready for play';
     const section=plate(row.title,where,row.storyFiles,[row.earlier,row.later],[[320,190],row.size||[1344,798]]);
     section.className='adventure-title';
     const note=document.createElement('p');
     note.className='note';
     note.textContent=row.note+' The silent recording shows the game at phone size. If it moves, choose “Show still” to inspect the picture.';
-    const reveal=!row.route||truro||harbour;
+    const reveal=!row.route||truro||harbour||ending;
     const route=document.createElement(reveal?'details':'p');
     route.className='note';
     if(!reveal)route.textContent=row.route;
-    else if(truro||harbour){
+    else if(truro||harbour||ending){
       const summary=document.createElement('summary');
-      summary.textContent='How to reach this '+([52,53,58].includes(row.page)?'ending':house?'scene':'farm')+' (spoiler)';
+      summary.textContent='How to reach this '+(ending||[52,53,58].includes(row.page)?'ending':house?'scene':'farm')+' (spoiler)';
       const hint=document.createElement('p');
       hint.textContent=row.route;
       const entry=document.createElement('a');
@@ -2487,7 +2510,17 @@ function render(){
         entry.href=row.page===58?'#kirsty-harbour-farm':'#kirsty-spring-clearing';
         entry.textContent=row.page===58?'See the farm in the 1780s':'Compare the clearing in 1774';
       }
+      if(ending){
+        entry.href=row.page===55?'#kirsty-harbour-farm':'#kirsty-spring-clearing';
+        entry.textContent=row.page===55?'See the bench at the harbour':'See the brook in spring';
+      }
       route.append(summary,hint,entry);
+      if(ending){
+        const book=document.createElement('a');
+        book.href='#'+row.book;
+        book.textContent=row.page===55?'In the book, open “Compare an ending · Passage 55”':'Compare passage 51 in the book';
+        route.append(' · ',book);
+      }
     }
     else{
       const summary=document.createElement('summary');
@@ -2500,7 +2533,7 @@ function render(){
       route.append(summary,hint,lesson);
     }
     section.querySelector('.sub').after(note,route);
-    addMotion(section.querySelector('figure:last-child'),(harbour?harbourFolder+row.file:house?houseFolder+row.file:(truro?truroFolder:roadFolder)+row.page)+'-motion.webp',row.motion,row.label);
+    addMotion(section.querySelector('figure:last-child'),(ending?endingFolder+row.file:harbour?harbourFolder+row.file:house?houseFolder+row.file:(truro?truroFolder:roadFolder)+row.page)+'-motion.webp',row.motion,row.label);
     pictures.replaceChildren(section);
     return;
   }
