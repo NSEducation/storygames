@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Asking Father · 1 January 2027
+
+[Review #411](https://github.com/NSEducation/storygames/pull/411) · [Kirsty’s Adventure 1.8.57](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/father-28-390-before.avif) · [After](review-pictures/reading-at-piktuk/father-28-390-after.avif) · [Watch the lesson](review-pictures/snowshoe-lesson/28-motion.mp4) · [Sources and questions](graphics-review.md#asking-father--1-january-2027)
+
+Both choices at 28 leave the snowshoes in sight. Compare asking Father with taking the trail. In a short landscape window both buttons fit beside the lesson. The neighbour speaks for himself. Keep the account and attribution open for community review. Next compare the four original spindle recordings with the current gallery copies.
+
 ## Three recordings at Loch Broom · 1 January 2027
 
 [Review #410](https://github.com/NSEducation/storygames/pull/410) · [Compare the family and the churchyard](character-art.html#kirsty-clachan) · [Checks and sources](graphics-review.md#three-recordings-at-loch-broom--1-january-2027)

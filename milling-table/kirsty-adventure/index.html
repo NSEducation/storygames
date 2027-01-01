@@ -495,6 +495,34 @@ body:has(#game.word54){padding-top:0}
  }
  #game.winterVisit:has(#ov.show :is(.more,[data-a=o0])) :is(#hot,#bar,#cmd){visibility:hidden}
 }
+/* At 28 leave the snowshoe lesson in view for either question.
+   In short landscape windows keep the panel beside the lesson. */
+#game.snowshoe28 #box:has([data-a=o0]){
+ max-width:min(100%,50em);padding:.32em .4em;line-height:1.17;
+ overscroll-behavior:contain;overflow-wrap:anywhere
+}
+#game.snowshoe28 #box:has([data-a=o0]) h2{margin-bottom:0;font-size:1.15em;line-height:1.08}
+#game.snowshoe28 .btns:has([data-a=o0]){margin-top:.22em;gap:6px}
+#game.snowshoe28 .btns:has([data-a=o0]) button{padding-inline:.4em}
+@media(max-width:479px),(min-height:481px){
+ #game.snowshoe28 #ov.show:has([data-a=o0]){
+  align-items:flex-start;background:transparent;
+  padding:calc(var(--reading-top,64px) + var(--lesson,var(--gw)*190/320)) 6px 6px
+ }
+ #game.snowshoe28:has(#ov.show [data-a=o0]) :is(#hot,#bar,#cmd){visibility:hidden}
+}
+/* Reserve room below the snow even when a narrow window loses height. */
+@media(max-width:479px) and (max-height:560px){
+ #game.snowshoe28:has(#ov.show [data-a=o0]){
+  --lesson:min(calc(var(--gw)*190/320),max(80px,100dvh - 324px));height:100dvh
+ }
+ #game.snowshoe28:has(#ov.show [data-a=o0]) #screen{width:calc(var(--lesson)*320/190);margin-inline:auto}
+ #game.snowshoe28:has(#ov.show [data-a=o0]) :is(#hot,#bar,#cmd){display:none}
+}
+@media(min-width:480px) and (min-height:481px){
+ #game.snowshoe28 .btns:has([data-a=o0]){flex-flow:row nowrap}
+ #game.snowshoe28 .btns:has([data-a=o0]) button:last-child{flex:none}
+}
 /* Keep the numbers legible on the lighter objects. */
 #hot [data-id] b{top:0;left:0;padding:0 1px;line-height:1;background:#102e34ed;color:#ffeac6;border-radius:2px;font-weight:bold}
 #hot button{min-width:0}
@@ -612,7 +640,7 @@ body:has(#ov.show #box.document){padding-top:0;align-items:safe center}
 <script src="../../audio/adventures.js"></script>
 <script>
 (()=>{'use strict';
-const VERSION='1.8.56', VERSION_LABEL='Kirsty’s Adventure · January 1, 2027 · Real documents';
+const VERSION='1.8.57', VERSION_LABEL='Kirsty’s Adventure · January 1, 2027 · Asking Father';
 let hush=false;
 const W=320,H=190;
 const $=s=>document.querySelector(s);
