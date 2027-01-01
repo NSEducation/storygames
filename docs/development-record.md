@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The greeting and the birch · 1 January 2027
+
+[Review #415](https://github.com/NSEducation/storygames/pull/415) · [Kirsty’s Adventure 1.8.60](../milling-table/kirsty-adventure/) · [At the greeting](review-pictures/reading-at-piktuk/24-landscape-after.avif) · [At the birch](review-pictures/reading-at-piktuk/52-birch-landscape-after.avif) · [Sources and questions](graphics-review.md#the-greeting-and-the-birch--1-january-2027)
+
+At 24 look from the children to the bundle passing between the women. At 52 look at Kirsty’s face and hand as she speaks. Turn the phone during each reading. Compare the language and the return to Pictou with the sources. Next check From fleece to cloth in the book, from 2 and the unused link at 55.
+
 ## The last footprint · 1 January 2027
 
 [Review #414](https://github.com/NSEducation/storygames/pull/414) · [Kirsty’s Adventure 1.8.59](../milling-table/kirsty-adventure/) · [Before](review-pictures/at-the-trees/22-before.webp) · [After](review-pictures/at-the-trees/22-backup.webp) · [Watch the backup in play](review-pictures/at-the-trees/22-backup-motion.mp4) · [Sources and questions](graphics-review.md#the-last-footprint--1-january-2027)
