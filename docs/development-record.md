@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Inside the Truro farmhouse · 1 January 2027
+
+[Review #394](https://github.com/NSEducation/storygames/pull/394) · [Kirsty’s Adventure 1.8.48](../milling-table/kirsty-adventure/) · [The kitchen](character-art.html#kirsty-truro-house) · [The window](character-art.html#kirsty-truro-night) · [Ending spoiler](character-art.html#kirsty-bound-out) · [Checks and sources](graphics-review.md#inside-the-truro-farmhouse--1-january-2027)
+
+Watch the woman’s hand, then look at each child. What can Kirsty understand before she knows the words? When she speaks Gaelic to herself, what does she want to keep? Compare the two choices at the end of the day.
+
 ## From the rail to the bunk · 1 January 2027
 
 [Review #393](https://github.com/NSEducation/storygames/pull/393) · [At the rail](character-art.html#kirsty-hector) · [At the bunk](character-art.html#kirsty-hold) · [Dancing](character-art.html#kirsty-dance) · [Oatcakes](character-art.html#kirsty-oatcakes) · [Spinning](character-art.html#kirsty-lesson) · [Checks and sources](graphics-review.md#from-the-rail-to-the-bunk--1-january-2027)

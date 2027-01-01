@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="VERSION" content="1.135.0">
-<meta name="VERSION_LABEL" content="December 30, 2026 · At the well in Truro">
+<meta name="VERSION" content="1.136.0">
+<meta name="VERSION_LABEL" content="January 1, 2027 · Inside the Truro farmhouse">
 <title>Character illustrations · Storygames</title>
 <link rel="icon" href="data:,">
 <style>
@@ -1415,6 +1415,38 @@ const truroVisits=[
   }
 ].map(visit=>({...visit,game:'The Milling Table',slug:'milling-table/kirsty-adventure',
   storyFiles:[truroFolder+'earlier-'+visit.page+'.jpg',truroFolder+visit.page+'.webp']}));
+const houseFolder='review-pictures/truro-house/';
+const houseRoute='Type TEACHER and choose “4. Bound out”. Talk to the woman of the house. Look at the older child, then look at the window.';
+const houseVisits=[
+  {
+    id:'kirsty-truro-house', label:'Inside the Truro farmhouse in the adventure', file:'40', page:40, book:'kirsty-words',
+    title:'What does the woman mean?', date:'1774', size:[1280,760],
+    note:'Kirsty is twelve and learning English. Follow the woman’s hand. What does Kirsty work out? What are the two children doing behind the woman’s back?',
+    route:houseRoute,
+    earlier:'A woman stands near a brick fireplace. Two children stand between the woman and Kirsty.',
+    later:'The woman holds a bowl and points to a spill. Kirsty looks up, a cloth in her hand. Two children stand near the door.',
+    motion:'Kirsty watches the woman point, then wipes the spill. Behind them the older child leans in and whispers. The younger girl giggles.'
+  },
+  {
+    id:'kirsty-truro-night', label:'At the window in the adventure', file:'40-night', page:40, book:'kirsty-words',
+    title:'Who hears her Gaelic at night?', date:'1774', size:[1280,760],
+    note:'The children have been copying the sounds of Kirsty’s Gaelic. What does she do to keep speaking it? Compare this night with her Sunday walks on a different route.',
+    route:houseRoute,
+    earlier:'Kirsty and the family stand in the same bright room as before.',
+    later:'At night, firelight catches Kirsty’s cheek and fingers as she speaks to herself beside the window.',
+    motion:'Kirsty raises her eyes and lifts a hand from her braid to her neck. Snow falls beyond the glass.'
+  },
+  {
+    id:'kirsty-bound-out', label:'Bound Out in the adventure', file:'53', page:53, book:'kirsty-children',
+    title:'What have Kirsty’s children learned?', date:'1780s', size:[1248,741],
+    note:'In this ending Kirsty stays in Truro. Her husband tries to sing in Gaelic. Their children speak English. What can they tell you about the girl who crossed the ocean?',
+    route:houseRoute+' Talk to the woman again and choose to stay. Read the history note after the ending.',
+    earlier:'A spinning wheel stands beside the table. No one is in the room.',
+    later:'Grown Kirsty listens to her husband sing while their children work with fibres beside a spinning wheel.',
+    motion:'The younger child looks down at the wool. The singing stops. Kirsty watches the children, and the older one lifts a thread to inspect it.'
+  }
+].map(visit=>({...visit,game:'The Milling Table',slug:'milling-table/kirsty-adventure',
+  storyFiles:[houseFolder+'earlier-'+visit.file+'.jpg',houseFolder+visit.file+'.webp']}));
 const springClearingFolder='review-pictures/spring-clearing/';
 const kirstySpringClearing={
   id:'kirsty-spring-clearing', label:'Spring at Piktuk in the adventure', game:'The Milling Table',
@@ -1895,7 +1927,7 @@ art.splice(art.findIndex(r=>r.id==='winter')+1,0,lochBroomTitle,kirstyHillside,k
 art.splice(art.findIndex(r=>r.id==='kirsty-call')+1,0,kirstySnowshoe);
 art.splice(art.findIndex(r=>r.id==='kirsty-paper')+1,0,kirstyQuestion);
 art.splice(art.findIndex(r=>r.id==='kirsty-snow-map')+1,0,kirstyShoreMap);
-for(const visit of [...roadVisits,...truroVisits])art.splice(art.findIndex(r=>r.id===visit.book)+1,0,visit);
+for(const visit of [...roadVisits,...truroVisits,...houseVisits.slice().reverse()])art.splice(art.findIndex(r=>r.id===visit.book)+1,0,visit);
 art.splice(art.findIndex(r=>r.id==='kirsty-spring')+1,0,kirstySpringClearing);
 art.splice(art.findIndex(r=>r.id==='kirsty-winter-words')+1,0,kirstyNextWinter);
 const armouries={
@@ -2401,8 +2433,9 @@ function render(){
     pictures.replaceChildren(section);
     return;
   }
-  if(roadVisits.includes(row)||truroVisits.includes(row)){
-    const truro=truroVisits.includes(row);
+  const house=houseVisits.includes(row);
+  if(roadVisits.includes(row)||truroVisits.includes(row)||house){
+    const truro=truroVisits.includes(row)||house;
     start.textContent='Open Kirsty’s Adventure prototype →';
     const place=truro?'Truro in unceded Mi’kma’ki · '+row.date:'Between Piktuk and Truro in unceded Mi’kma’ki · January 1774';
     const where=place+' · Passage '+row.page+' · Prototype, not ready for play';
@@ -2417,12 +2450,16 @@ function render(){
     if(!reveal)route.textContent=row.route;
     else if(truro){
       const summary=document.createElement('summary');
-      summary.textContent='How to reach this '+(row.page===52?'ending':'farm')+' (spoiler)';
+      summary.textContent='How to reach this '+(row.page===52||row.page===53?'ending':house?'scene':'farm')+' (spoiler)';
       const hint=document.createElement('p');
       hint.textContent=row.route;
       const entry=document.createElement('a');
       entry.href=row.page===52?'#kirsty-spring-clearing':'#kirsty-spindle-lesson';
       entry.textContent=row.page===52?'See the spring clearing':'Find the spindle lesson';
+      if(house){
+        entry.href=row.page===53?'#kirsty-truro-night':row.file==='40-night'?'#kirsty-truro-return':'#kirsty-at-the-well';
+        entry.textContent=row.page===53?'See Kirsty at the window':row.file==='40-night'?'Compare her Sunday walk':'Compare the work at the well';
+      }
       route.append(summary,hint,entry);
     }
     else{
@@ -2436,7 +2473,7 @@ function render(){
       route.append(summary,hint,lesson);
     }
     section.querySelector('.sub').after(note,route);
-    addMotion(section.querySelector('figure:last-child'),(truro?truroFolder:roadFolder)+row.page+'-motion.webp',row.motion,row.label);
+    addMotion(section.querySelector('figure:last-child'),(house?houseFolder+row.file:(truro?truroFolder:roadFolder)+row.page)+'-motion.webp',row.motion,row.label);
     pictures.replaceChildren(section);
     return;
   }
