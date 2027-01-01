@@ -18,16 +18,27 @@ from kirsty_hold import HEIGHT, HOST, ROOM
 from kirsty_spruce import check_panel
 
 
-def bow_page(page, fallback=False, piper_fallback=False):
+def bow_page(page, fallback=False, piper_fallback=False, piper_backup=False, piper_delay=None):
     html = page.read_bytes()
     if fallback:
         # Damage one local image in memory. Keep the route, labels and engine untouched.
         html, count = re.subn(rb"(this\.plate\.src=')data:image/webp;base64,[^']+",
                               rb"\1data:image/webp;base64,AAAA", html)
         assert count == 1, count
-    if piper_fallback:
+    if piper_fallback or piper_backup:
         html, count = re.subn(rb"(this\.view\.src=')data:image/webp;base64,[^']+",
                               rb"\1data:image/webp;base64,AAAA", html)
+        assert count == 1, count
+    if piper_fallback and b'this.spare.src=' in html:
+        # The earlier drawing still has to work when neither format can load.
+        html, count = re.subn(rb"(this\.spare\.src=')data:image/avif;base64,[^']+",
+                              rb"\1data:image/avif;base64,AAAA", html)
+        assert count == 1, count
+    if piper_delay:
+        # Hold only the original until the test releases it. Observe the actual
+        # moving layer and clock without setting any game state.
+        html, count = re.subn(rb"this\.view\.src=('data:image/webp;base64,[^']+')",
+                              rb"holdView(this,\1)", html)
         assert count == 1, count
     return html
 
@@ -51,7 +62,7 @@ def check_passage(p, painted):
         // Motion off must keep the entire picture steady. During play read small
         // samples instead of saving a full-resolution PNG on every refresh.
         const boxes = on ? {
-            water:[20,430,270,104], kirsty:[190,595,50,55], eyes:[664,238,96,70],
+            smoke:[146,337,54,73], water:[20,430,270,104], kirsty:[190,595,50,55], eyes:[664,238,96,70],
             hands:[810,470,284,190], drones:[1165,65,120,179], rail:[160,713,191,48]
         } : {picture:[0,0,cv.width,cv.height]};
         const read = rect => new Uint32Array(g.getImageData(...rect).data.buffer);
@@ -75,7 +86,7 @@ def check_passage(p, painted):
         return {on,changed};
     }""")
     print('Ending 56, first changes in game seconds', result, flush=True)
-    expected = {'water','kirsty','eyes','hands','drones'} if result['on'] else set()
+    expected = {'smoke','water','kirsty','eyes','hands','drones'} if result['on'] else set()
     assert set(result['changed']) == expected, result
     return result
 
@@ -119,7 +130,7 @@ def capture(p, path, key):
 
 
 def play(browser, args, route, width, reduced):
-    html = bow_page(args.page, args.fallback, args.piper_fallback)
+    html = bow_page(args.page, args.fallback, args.piper_fallback, args.piper_backup, args.piper_delay)
     underway = b'const passage={' in html and not args.piper_fallback
     painted = b'const piktuk={' in html
     painted = painted and not args.fallback
@@ -146,6 +157,17 @@ def play(browser, args, route, width, reduced):
 
     ctx.route('**/*', local)
     p = ctx.new_page()
+    if args.piper_delay:
+        p.add_init_script("""window.holdView = (art,url) => {
+            window.art = art;
+            Object.defineProperty(art.view,'complete',{configurable:true,value:false});
+            window.releaseView = async () => {
+                delete art.view.complete;
+                art.view.src = url;
+                await art.view.decode();
+                await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+            };
+        }""")
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda m: errors.append(m.text[:150]) if m.type == 'error' else None)
     ev, wait = p.evaluate, p.wait_for_function
@@ -210,6 +232,21 @@ def play(browser, args, route, width, reduced):
         print(prefix,key,'reached bottom of text',box.evaluate('b=>b.scrollTop'))
         shot(key+'-bottom')
 
+    def release_original(here):
+        state = '[__gp.xy(),__gp.msg(),__gp.S().score,__told.untold(56),art.start,cv.width,cv.height]'
+        before = ev(state)
+        assert ev('art.active') == here
+        if here:
+            assert ev('art.picture()===art.spare && (!__gp.motion() || art.sourceView===art.spare)')
+        ev('releaseView()')
+        assert ev(state) == before and ev('art.active') == here
+        if here:
+            assert ev('art.picture()===art.view && (!__gp.motion() || art.sourceView===art.view)')
+        else:
+            assert ev('!art.source && !art.sourceView')
+            assert ev('__aud.bow().active') == painted
+        print(prefix,'late original released on',ev('__aud.pg()'),flush=True)
+
     def line(words, key='', hold=False):
         nonlocal passage_view
         wait('!!__gp.msg() || __gp.opts().length>0')
@@ -225,7 +262,11 @@ def play(browser, args, route, width, reduced):
             check_panel(p, passage_view, rotate=True)
             assert ev('__gp.msg()') == text
         if key=='56':
+            if underway:
+                wait('cv.width===1344 && cv.height===798',timeout=10000)
             result = check_passage(p, underway)
+            if args.piper_delay == 'here' and not ev('art.view.complete'):
+                release_original(True)
             if underway and args.capture:
                 label = prefix + ('-max' if ev('__gp.fs()') == 2 else '')
                 args.capture.mkdir(parents=True, exist_ok=True)
@@ -650,6 +691,8 @@ def play(browser, args, route, width, reduced):
         bow_view = cv.bounding_box()
         shot('idle')
         check_targets(0)
+        if args.piper_delay == 'away' and route == 'give':
+            release_original(False)
         coats = marks()
         assert len(set(tuple(c) for c in coats)) == 3
         if route == 'direct':
@@ -778,7 +821,10 @@ if __name__ == '__main__':
     parser.add_argument('--evidence', type=Path)
     parser.add_argument('--visit', choices=['direct','teacher','eat','give'])
     parser.add_argument('--fallback',action='store_true',help='Simulate a broken bow image and check the original drawing')
-    parser.add_argument('--piper-fallback', action='store_true', help='Damage only the ending painting and check the drawing on 56')
+    piper = parser.add_mutually_exclusive_group()
+    piper.add_argument('--piper-fallback', action='store_true', help='Block both ending images and check the drawing on 56')
+    piper.add_argument('--piper-backup', action='store_true', help='Block only the original on 56 and check the backup')
+    piper.add_argument('--piper-delay', choices=['here','away'], help='Release the original on 56 or after returning to 17')
     parser.add_argument('--baseline',action='store_true',help='Allow known 1.8.22 overlaps and dismiss the history note outside the answer buttons')
     parser.add_argument('--capture',type=Path,help='On the give route, repeat 56 at largest type with the opposite motion setting. Store first changes for the painting or frames for the drawing.')
     parser.add_argument('--largest',action='store_true',help='Scroll to the last words in the direct scene at largest type')

@@ -6,6 +6,27 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## The shoes on the rail · 1 January 2027
+
+[Review #421](https://github.com/NSEducation/storygames/pull/421) · [Kirsty’s Adventure 1.8.64](../milling-table/kirsty-adventure/) · [Recovered picture](review-pictures/hector-deck/56-backup.webp) · [Gameplay](review-pictures/hector-deck/56-backup-motion.webp) · [Video](review-pictures/hector-deck/56-backup-motion.mp4)
+
+Share the oatcake in the hold, join the dance and continue to Hugh’s sack at 16. Use the hatch and choose the piper. Look at Kirsty’s fingertips on the small shoes. Compare what Mother carried on [the last hill](review-pictures/hector/7.webp). Finish the two paragraphs, read the note, try the quiz and go back to the last choice. At anchor on 17 look past the passengers to the canoe.
+
+| Original image unavailable at 56 | Earlier | Now |
+| --- | --- | --- |
+| Phone | [Two distant figures](review-pictures/hector-deck/56-390-before.avif) | [Beside the rail](review-pictures/hector-deck/56-390-after.avif) |
+| Chromebook | [The open deck](review-pictures/hector-deck/56-1366-before.avif) | [The shoes and chanter](review-pictures/hector-deck/56-1366-after.avif) |
+
+The painting from [#349](https://github.com/NSEducation/storygames/pull/349) now has a second format in the adventure. If the first image fails, has the wrong size or takes longer than 120 milliseconds, the game can open the other copy. A late original takes over without starting the movement again. When neither opens, the small drawing keeps the ending playable but loses facial detail, the contact with the shoes and much of the light on the water. The book and gallery keep their existing pictures and recordings.
+
+The wide evening dance gives way to the light at the ladder. Hugh’s open hand leads into a closer view from near Kirsty’s eye level. She chooses to share and later tells the story. The piper plays and glances down. The light on both faces, the worn rail and the line of smoke survive at phone size. Compare Sam and Hannah’s hands, Émile and Papa’s grip and the water in Lantern Reach. The finger positions are harder to read at 268 pixels across. In this playable adventure, the hands, eyes, pipes, smoke and water move. The rail stays still. The recording follows five seconds of play with the original blocked. The [bow check](../review-tests/kirsty_bow.py) also covers reduced motion and the game’s motion control.
+
+**For human review.** Compare [Kennedy](https://gaelic.novascotia.ca/sites/default/files/files/Gaelic-Report.pdf#page=165) with [Patterson, pp. 80–82](https://archive.org/stream/historyofcountyo00pattuoft/historyofcountyo00pattuoft_djvu.txt) on fare and rations. [Grimble, p. 147](https://open.journals.ed.ac.uk/ScottishStudies/article/download/297/323#page=19) and the [1923 list](https://haggis.mccullochcentre.ca/documents/4524) disagree about the name. Ask Gaelic readers, pipers, makers and maritime historians about age, grip, drones, shoes, rigging and when the piper played. The exchange with Kirsty is imagined. Neither gender nor build establishes skill, means or responsibility.
+
+At 56 no one ashore is close enough to see. At 17 three people work beside the canoe in the adventure and two in the closer book painting. Read [MacDonald on the piper tradition](https://research.library.mun.ca/13295/1/MacDonald_ShamusYork_doctoral.pdf#page=99) alongside [Pictou Landing First Nation](https://plfn.ca/about/). Losing sight of someone tells us nothing about their feelings, welcome or consent to settlement in unceded Mi’kma’ki. Ask Mi’kmaw readers about the views and the order of events. AI review gives no community approval.
+
+**Next.** All 164 checked files from [#420](https://github.com/NSEducation/storygames/pull/420) matched the live site. Check publishing space before the seven layers at 17. Test the canoe before and after Look and both landings if the picture or a shared figure fails. Keep both readings, the quiz, the hatch and Last choice working. The two winter rooms, 39 Angus and Mary rooms and 33 Gaelic quests still need work.
+
 ## Reading by the well · 1 January 2027
 
 [Review #420](https://github.com/NSEducation/storygames/pull/420) · [Kirsty’s Adventure 1.8.63](../milling-table/kirsty-adventure/) · [The first reading](review-pictures/at-the-well/34-visit-after.avif) · [Game recording](review-pictures/at-the-well/34-motion.mp4)

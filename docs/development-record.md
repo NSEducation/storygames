@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The shoes on the rail · 1 January 2027
+
+[Review #421](https://github.com/NSEducation/storygames/pull/421) · [Kirsty’s Adventure 1.8.64](../milling-table/kirsty-adventure/) · [Recovered picture](review-pictures/hector-deck/56-backup.webp) · [Gameplay](review-pictures/hector-deck/56-backup-motion.webp) · [Video](review-pictures/hector-deck/56-backup-motion.mp4) · [Review notes](graphics-review.md#the-shoes-on-the-rail--1-january-2027)
+
+At 56 the existing piper painting can now recover after an image failure. Follow the hand on the small shoes. Check the quiz and Last choice, then compare the view at 17 after both choices about Hugh’s sack. The earlier drawing remains if neither picture opens. The previous live batch at the well matched all 164 files checked. Next check publishing space and the seven layers at anchor.
+
 ## Reading by the well · 1 January 2027
 
 [Review #420](https://github.com/NSEducation/storygames/pull/420) · [Kirsty’s Adventure 1.8.63](../milling-table/kirsty-adventure/) · [The first reading](review-pictures/at-the-well/34-visit-after.avif) · [Game recording](review-pictures/at-the-well/34-motion.mp4) · [Sources and questions](graphics-review.md#reading-by-the-well--1-january-2027)
