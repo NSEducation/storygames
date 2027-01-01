@@ -320,8 +320,8 @@ def run(browser, args, source, width):
         assert not ev('__aud.tapPoint("root").share')
         lesson = ev('__aud.inside().lesson && __aud.inside().active')
         if not args.drawing:
-            # These later visits keep their own readiness checks.
-            assert bool(lesson) == (not set(args.omitted) & {'room','wool','kin','wrap','girl'})
+            # The lesson can also use the spare family and walking sheets.
+            assert bool(lesson) == (not args.fallback and args.missing not in ('room','wool'))
         cord = ev('__aud.inside().targets.root') if lesson else [208,147,35,6]
         assert cv.evaluate('c=>c.width') == (1344 if lesson else 320)
         absent = pixels(cord)
