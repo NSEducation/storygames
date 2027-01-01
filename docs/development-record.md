@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## At the branches and the store · 1 January 2027
+
+[Review #401](https://github.com/NSEducation/storygames/pull/401) · [Kirsty’s Adventure 1.8.51](../milling-table/kirsty-adventure/) · [A shelter at Piktuk](character-art.html#kirsty-branches) · [The list](character-art.html#kirsty-storehouse) · [Checks and sources](graphics-review.md#at-the-branches-and-the-store--1-january-2027)
+
+Keep the branch in view as Father speaks, then follow the list as you read about the store. Try the largest print and turn the phone. Long passages scroll independently of the picture. The adventure keeps the paintings, actions and all the words. Ask who tells the story of the food and whose evidence survives. The older drawings and the reading space on the ship at 17 still need attention.
+
 ## The trail and the smallest mark · 1 January 2027
 
 [Review #400](https://github.com/NSEducation/storygames/pull/400) · [First snow](character-art.html#kirsty-snow) · [Two trails](character-art.html#kirsty-tracks) · [Hiding](character-art.html#kirsty-peek) · [The map](character-art.html#kirsty-snow-map) · [Checks and sources](graphics-review.md#the-trail-and-the-smallest-mark--1-january-2027)

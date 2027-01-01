@@ -51,6 +51,53 @@ CHANGES = """async ms => {
 }"""
 
 
+SIZES = ('normal', 'large', 'largest')
+
+
+def set_size(page, hit, size):
+    if size != 'normal':
+        page.wait_for_function('__gp.idle()')
+        hit('#bar [data-v=menu]')
+        for _ in range(SIZES.index(size)):
+            hit('#box [data-a=tsize]')
+        hit('#box [data-a=close]')
+    assert page.evaluate('__gp.fs()') == SIZES.index(size)
+
+
+def check_panel(page, picture, rotate=False):
+    # Wait for the status bar to wrap after a resize. Even the emergency
+    # drawing must be entirely visible above or beside the reading panel.
+    home = page.viewport_size
+    views = [home]
+    if rotate and home['width'] == 390:
+        views += [dict(width=320, height=568), dict(width=568, height=320), home]
+    box, cv = page.locator('#box'), page.locator('#cv')
+    for size in views:
+        if size != page.viewport_size:
+            page.set_viewport_size(size)
+        page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))')
+        image, panel = cv.bounding_box(), box.bounding_box()
+        assert image and panel, (image, panel)
+        if size == home and picture:
+            assert image == picture, (image, picture)
+        for rect in (image, panel):
+            assert rect['x'] >= 0 and rect['x'] + rect['width'] <= size['width']
+            assert rect['y'] >= 0 and rect['y'] + rect['height'] <= size['height']
+        assert (panel['y'] >= image['y'] + image['height'] or
+                panel['x'] >= image['x'] + image['width']), (image, panel)
+        assert box.evaluate('b=>b.scrollWidth<=b.clientWidth && b.scrollTop===0')
+        if not page.evaluate('__gp.msg()'):
+            # Show both the offer and the option to decline, before any scrolling.
+            assert box.evaluate('b=>b.scrollHeight<=b.clientHeight'), size
+        elif box.evaluate('b=>b.scrollHeight>b.clientHeight'):
+            text = box.inner_text()
+            page.keyboard.press('End')
+            assert box.evaluate('b=>b.scrollTop+b.clientHeight>=b.scrollHeight-1')
+            assert box.inner_text() == text and cv.bounding_box() == image
+            page.keyboard.press('Home')
+            assert box.evaluate('b=>b.scrollTop===0')
+
+
 def check(browser, args, source, width):
     phone = width == 390
     errors = []
@@ -78,6 +125,7 @@ def check(browser, args, source, width):
     p.on('console', lambda m: errors.append(m.text[:150]) if m.type == 'error' else None)
     ev, wait = p.evaluate, p.wait_for_function
     cv = p.locator('#cv')
+    picture = None
 
     def shot(key):
         if args.capture:
@@ -101,10 +149,8 @@ def check(browser, args, source, width):
         wait('!!__gp.msg() || __gp.opts().length')
         msg = ev('__gp.msg()')
         assert msg and (words in msg or words == "Take the other end" and msg == "Donald holds a branch."), (words, msg, ev('__gp.opts()'))
-        if key == 'drag' and not args.missing:
-            # Even when motion is reduced, keep the actual lift visible.
-            r = cv.bounding_box()
-            assert p.locator('#box').bounding_box()['y'] > r['y']+r['height']*171/190
+        if ev('__gp.scene()') in ('p18', 'p20'):
+            check_panel(p, picture, rotate=key == 'news')
         if key:
             shot(key)
         p.wait_for_timeout(220)
@@ -185,6 +231,7 @@ def check(browser, args, source, width):
         p.goto(HOST+ROOM, timeout=120000)
         hit('#bnew')
         line('Kirsty MacKay')
+        set_size(p, hit, args.size)
         command('teacher')
         hit('#box [data-a=c_p17]')
         line('drops her anchor')
@@ -197,6 +244,7 @@ def check(browser, args, source, width):
         hit('#box [data-a=o0]')
         wait('__gp.scene()==="p18" && __gp.idle()')
         idle()
+        picture = cv.bounding_box()
         assert ev('__gp.motion()') == (not phone)
         if args.missing:
             assert not ev('__aud.shelter().active') and cv.evaluate('c=>c.width') == 320
@@ -280,11 +328,15 @@ def check(browser, args, source, width):
         idle()
         shot('list')
         assert ev('__gp.scene()==="p20" && __gp.S().score===8 && !__aud.shelter().active')
-        assert cv.evaluate('c=>c.width') == 320
-        if not args.missing:
-            # Confirm the transparent gap behind the barrels does not retain
-            # the higher resolution image after the transition.
-            assert cv.evaluate("c=>c.getContext('2d').getImageData(16,100,1,1).data[3]") == 255
+        # Only Kirsty's walk sheet is shared with the store. Removing the
+        # shelter or branch alone must still lead to the painted store.
+        painted = args.missing not in ('girl', 'all')
+        assert ev('__aud.store().active') == painted
+        assert cv.evaluate('c=>[c.width,c.height]') == ([1344, 798] if painted else [320, 190])
+        assert cv.bounding_box() == picture
+        # No transparent gap behind the barrels after the transition.
+        assert cv.evaluate('''c=>c.getContext("2d").getImageData(
+            16*c.width/320, 100*c.height/190, 1, 1).data[3]''') == 255
         print(width, 'pass', args.missing or 'painting')
     finally:
         ctx.close()
@@ -295,6 +347,7 @@ def check(browser, args, source, width):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--assets', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--size', choices=SIZES, default='normal', help='Reading size in the game menu')
     parser.add_argument('--page', type=Path)
     parser.add_argument('--capture', type=Path)
     parser.add_argument('--width', type=int, choices=list(HEIGHT))
@@ -312,7 +365,7 @@ if __name__ == '__main__':
             source = source[:match.start()] + b'this.' + tag.encode() + b".src=''" + source[match.end():]
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
-                                     args=['--disable-gpu', '--host-resolver-rules=MAP * ~NOTFOUND',
+                                     args=['--mute-audio', '--disable-gpu', '--host-resolver-rules=MAP * ~NOTFOUND',
                                            '--disk-cache-size=1', '--media-cache-size=1'])
         for width in [args.width] if args.width else HEIGHT:
             check(browser, args, source, width)

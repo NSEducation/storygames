@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 from kirsty_hold import HEIGHT, HOST, ROOM
+from kirsty_spruce import SIZES, check_panel, set_size
 
 
 def run(browser, args, source, width):
@@ -45,6 +46,7 @@ def run(browser, args, source, width):
     p.on('console', lambda m: errors.append(m.text[:150]) if m.type == 'error' else None)
     ev, wait = p.evaluate, p.wait_for_function
     cv = p.locator('#cv')
+    picture = None
 
     def shot(name):
         if args.capture:
@@ -64,6 +66,8 @@ def run(browser, args, source, width):
         msg = ev('__gp.msg()')
         assert msg and words in msg, (words, msg, ev('__gp.opts()'))
         p.wait_for_timeout(210)
+        if not args.drawing and ev('__gp.scene()') == 'p20':
+            check_panel(p, picture, rotate=name == 'captain')
         if name:
             shot(name)
         if name == 'copy' and painted:
@@ -161,10 +165,12 @@ def run(browser, args, source, width):
         p.goto(HOST + ROOM)
         hit('#bnew')
         line('Kirsty MacKay')
+        set_size(p, hit, args.size)
         command('teacher')
         hit('#box [data-a=c_p20]')
         line('will not give out', 'opening')
         entry = status()
+        picture = cv.bounding_box()
         print(width, 'entry', entry)
         assert entry[:6] == ['p20', 'pstore', 2, 0, [], [1, 2, 'f']]
         assert entry[-1] == [200, 170, 'pstore']
@@ -237,6 +243,12 @@ def run(browser, args, source, width):
         line('Truro captain', 'captain')
         wait('__gp.opts().length')
         assert ev('__gp.opts()[1]') == 'Not yet'
+        if not args.drawing:
+            check_panel(p, picture, rotate=True)
+            assert ev('document.activeElement.dataset.a') == 'o0'
+            p.keyboard.press('Tab')
+            assert ev('document.activeElement.dataset.a') == 'o1'
+            assert cv.bounding_box() == picture
         hit('#box [data-a=o1]')
         read = status()
         assert read[2:6] == [7, 3, ['foodlist'], []] and len(read[6]) == 1
@@ -254,6 +266,7 @@ def run(browser, args, source, width):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--size', choices=SIZES, default='normal', help='Reading size in the game menu')
     parser.add_argument('--page', type=Path)
     parser.add_argument('--assets', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--capture', type=Path)
