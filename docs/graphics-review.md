@@ -6,6 +6,29 @@
 
 Keep painted people still and place subtle movement in the surroundings. Earlier entries describe the releases students saw at the time. Use their faces, materials and lighting as references. Apply the current motion rules whenever those pictures are revised.
 
+## The winter greeting · 1 January 2027
+
+[Review #419](https://github.com/NSEducation/storygames/pull/419) · [Kirsty’s Adventure 1.8.62](../milling-table/kirsty-adventure/) · [The greeting](review-pictures/greeting-in-the-snow/24-backup-greeting.webp) · [Phone recording](review-pictures/greeting-in-the-snow/24-backup-motion.mp4)
+
+Compare the view [beneath the branches](review-pictures/at-the-trees/22.webp) with the one [behind the blanket](review-pictures/inside-the-shelter/23.webp). Both approaches lead to 24. With the original pictures of the women and girls unavailable, the [drawing](review-pictures/greeting-in-the-snow/24-earlier.webp) kept five figures but lost the exchange. Look first at [the parcel between the women](review-pictures/greeting-in-the-snow/24-backup-offer.webp), then at [the girls](review-pictures/greeting-in-the-snow/24-backup-greeting.webp). Follow the smaller figure of Donald at the edge of the group. Compare the tracks and the load with the scene at 22. The girls have their own conversation.
+
+| Both original pictures blocked | Before | After |
+| --- | --- | --- |
+| 390 × 844 | [Phone](review-pictures/greeting-in-the-snow/24-390-before.avif) | [Phone](review-pictures/greeting-in-the-snow/24-390-after.avif) |
+| 1366 × 768 | [Chromebook](review-pictures/greeting-in-the-snow/24-1366-before.avif) | [Chromebook](review-pictures/greeting-in-the-snow/24-1366-after.avif) |
+
+Watch [the phone recording](review-pictures/greeting-in-the-snow/24-backup-motion.webp) or [the silent video](review-pictures/greeting-in-the-snow/24-backup-motion.mp4). The first three seconds show the food changing hands. The next three follow the first Talk after inspecting the load. The cut skips the time between actions. Watch the snow on the right and the rising smoke. In this playable adventure the women’s gestures, the girl’s expression, footsteps and environmental motion belong to the game. Try Motion off, then the system’s reduced motion setting.
+
+The observer stands back far enough to see both conversations, the toboggan and the ground between them. Compare the light on the five faces, the mittens, woven wraps, distant shore and individual branches with [Kirsty on the Hector](review-pictures/hector/7.webp), Sam and Hannah, Émile and Papa and Lantern Reach. At 568 × 320 the figures are smaller than in portrait. The note scrolls beside them. The three separate poses show an exchange in steps. Ask students which gestures they can read at that size.
+
+The Mi’kmaw woman acts and speaks. Mother responds. The girl speaks first to Kirsty. Compare her teaching, the exchange at the spindle, the hiding game and her grandmother’s map. Avoid assuming that women or girls are responsible for care, or that the visitors exist only to help newcomers. Nothing about a person’s race, gender or build establishes their knowledge, work, feelings or health. The gesture and smile are Kirsty’s interpretation. An offer of food conveys no title to unceded Mi’kma’ki.
+
+Compare [Mi’kmawey Debert](https://www.mikmaweydebert.ca/home/wp-content/uploads/2025/11/F10-Memory-Facts-Sheet.pdf), [Treaty Education in Gaelic](https://novascotia.ca/treaty-education/treaty-education-brochure-gaelic.pdf#page=23) and [Pictou Landing First Nation](https://plfn.ca/about/). Ask speakers about the difference between a greeting and a welcome, the pronunciation and whose home this is. Check the attribution at 24 against [Patterson, p. 92](https://archive.org/stream/historyofcountyo00pattuoft/historyofcountyo00pattuoft_djvu.txt) and [the shorter excerpt on page 5](https://mikmaqrights.com/wp-content/uploads/2021/01/KMK-Newsletter_January-2021.pdf#page=5). Read Patterson’s prejudices critically. Leave the name, relationships, shelter construction, clothing, load, tracks and gestures open for Mi’kmaw, Gaelic and local review. The restoration is a historical interpretation. AI review gives no community approval.
+
+Four alternate images join the three already used at 22. Each of the seven can recover separately. Compare [the original gameplay](review-pictures/greeting-in-the-snow/24-motion.webp). With both formats down, the simple drawing still lacks the detail of the painting. In the failed-picture test above, mean channel differences from the healthy game across five reduced-motion views at both sizes stayed below 0.4 on a scale to 255.
+
+Next check publishing space and the first visit at 34 on a sideways phone. Keep the family visible while reading at the well. Check the other winter actions and the return to spring and 52. The earlier dialogue at 21 and 22 still needs the author.
+
 ## Kirsty at the birch · 1 January 2027
 
 [Review #418](https://github.com/NSEducation/storygames/pull/418) · [Kirsty’s Adventure 1.8.61](../milling-table/kirsty-adventure/) · [By the birch](review-pictures/at-the-well/52-backup-birch.webp) · [Phone recording](review-pictures/at-the-well/52-backup-motion.mp4)

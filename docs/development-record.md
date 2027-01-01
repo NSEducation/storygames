@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The winter greeting · 1 January 2027
+
+[Review #419](https://github.com/NSEducation/storygames/pull/419) · [Kirsty’s Adventure 1.8.62](../milling-table/kirsty-adventure/) · [The greeting](review-pictures/greeting-in-the-snow/24-backup-greeting.webp) · [Phone recording](review-pictures/greeting-in-the-snow/24-backup-motion.mp4) · [Sources and questions](graphics-review.md#the-winter-greeting--1-january-2027)
+
+At 24 compare both ways in, the parcel, the load, the two girls and the choices if a picture fails. Watch the snow, the handover and the steps. Compare the movement with Motion off and with reduced motion. The preceding Truro release (#418) matched all 137 published files checked. Next make room before adding more large pictures, then check the sideways reading at the well at 34. See the winter room in the inventory.
+
 ## Kirsty at the birch · 1 January 2027
 
 [Review #418](https://github.com/NSEducation/storygames/pull/418) · [Kirsty’s Adventure 1.8.61](../milling-table/kirsty-adventure/) · [By the birch](review-pictures/at-the-well/52-backup-birch.webp) · [Phone recording](review-pictures/at-the-well/52-backup-motion.mp4) · [Sources and questions](graphics-review.md#kirsty-at-the-birch--1-january-2027)

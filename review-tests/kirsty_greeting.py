@@ -1,7 +1,8 @@
 """Check the handover, the two greetings and five points to save in 24.
 
 Use --previous FILE for bookmarks made in 1.8.36, --drawing to record that
-version, or --missing NAME to check a damaged image. No external requests.
+version, or --missing NAME (or all) for damaged originals.
+Use --fallback to break both encodings of the exchange. No external requests.
 """
 import argparse
 from hashlib import sha256
@@ -17,7 +18,7 @@ from kirsty_hold import HEIGHT, HOST, ROOM
 
 def run(browser, args, source, width):
     phone = width == 390
-    painted = not (args.drawing or args.missing)
+    painted = not (args.drawing or args.fallback)
     ctx = browser.new_context(viewport=dict(width=width, height=HEIGHT[width]),
                               has_touch=phone, is_mobile=phone, offline=True,
                               reduced_motion='reduce' if phone else 'no-preference',
@@ -288,7 +289,7 @@ def run(browser, args, source, width):
         idle()
         assert ev('__gp.scene()==="p27" && !__aud.greeting().active')
         # The hiding game reuses the setting, gait and sled but has its own people.
-        hiding = args.missing not in ('snow','wrap','girl','loadSled')
+        hiding = args.missing not in ('snow','wrap','girl','loadSled','all')
         if hiding:
             wait('__aud.peek().active')
         assert ev('__aud.peek().active') == hiding
@@ -302,7 +303,7 @@ def run(browser, args, source, width):
         line('By the end of winter')
         idle()
         assert ev('__gp.scene()==="p28" && !__aud.greeting().active && !__aud.peek().active')
-        late = args.missing not in ('snow','wrap','girl','kin')
+        late = args.missing not in ('snow','wrap','girl','kin','all')
         if late:
             wait('__aud.snowshoe().active')
         assert ev('__aud.snowshoe().active') == late
@@ -336,17 +337,24 @@ if __name__ == '__main__':
     parser.add_argument('--width', choices=list(HEIGHT), type=int)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--drawing', action='store_true')
-    mode.add_argument('--missing', choices=['handover','girls','snow','wrap','kin','loadSled','girl'])
+    layers = ['handover','girls','snow','wrap','kin','loadSled','girl']
+    mode.add_argument('--missing', choices=layers + ['all'])
+    mode.add_argument('--fallback', action='store_true')
     args = parser.parse_args()
     args.assets = args.assets.resolve()
     if args.capture:
         args.capture.mkdir(exist_ok=True, parents=True)
     source = (args.page or args.assets/ROOM.strip('/')/'index.html').read_bytes()
     print('Adventure SHA-256', sha256(source).hexdigest())
-    if args.missing:
-        obj = 'shore' if args.missing == 'girl' else 'snow21' if args.missing in ['wrap','kin','snow'] else 'woods22' if args.missing == 'loadSled' else 'greeting24'
-        pattern = rf"(const {obj}=\{{.*?this\.{args.missing}\.src='data:image/webp;base64,)[^']+"
+    missing = ['handover'] if args.fallback else [args.missing] if args.missing else []
+    for name in layers if args.missing == 'all' else missing:
+        obj = 'shore' if name == 'girl' else 'snow21' if name in ['wrap','kin','snow'] else 'woods22' if name == 'loadSled' else 'greeting24'
+        pattern = rf"(const {obj}=\{{.*?this\.{name}\.src='data:image/webp;base64,)[^']+"
         source, count = re.subn(pattern.encode(), rb'\g<1>MA==', source, count=1, flags=re.S)
+        assert count == 1
+    if args.fallback:
+        pattern = rb"(case 'handover':image\.src='data:image/avif;base64,)[^']+"
+        source, count = re.subn(pattern, rb'\g<1>MA==', source)
         assert count == 1
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),

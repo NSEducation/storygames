@@ -41,12 +41,14 @@ def play(browser, server, args):
     ev, wait, press = p.evaluate, p.wait_for_function, p.keyboard.press
     cv, box = p.locator('#cv'), p.locator('#box')
     if args.delay:
-        # Hold the greeting and both encodings of the lane. Match whole
+        # Hold both encodings of the offer and the lane. Match whole
         # image URLs, since the two AVIF files share a long header.
         greeting_art = server.game.split(b'const greeting24={', 1)[1]
         yard_art = server.game.split(b'const yard34={', 1)[1].split(b'ROOMS.truroyard=', 1)[0]
         groups = [[re.search(rb"this.handover.src='([^']+)'", greeting_art)[1].decode()],
                   [re.search(rb"this.edge\?\?=load\('([^']+)'", yard_art)[1].decode()]]
+        for image in re.findall(rb"case 'handover':image.src='([^']+)'", greeting_art):
+            groups[0].append(image.decode())
         for image in re.findall(rb"if\(name==='edge'\)image.src='([^']+)'", yard_art):
             groups[1].append(image.decode())
         p.add_init_script("""{
@@ -120,7 +122,7 @@ def play(browser, server, args):
         if label in ('offer', 'birch'):
             i = int(label == 'birch')
             if args.delay:
-                assert ev('[cv.width,cv.height]') == [320, 190]
+                wait('cv.width===320 && cv.height===190')
                 rotate(label + '-drawing')
                 press('End')
                 scroll = ev('box.scrollTop')
