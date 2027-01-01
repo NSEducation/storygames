@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## By the harbour at Piktuk · 1 January 2027
+
+[Review #396](https://github.com/NSEducation/storygames/pull/396) · [Kirsty’s Adventure 1.8.49](../milling-table/kirsty-adventure/) · [The farm](character-art.html#kirsty-harbour-farm) · [Ending spoiler](character-art.html#kirsty-shore-welcome) · [Checks and sources](graphics-review.md#by-the-harbour-at-piktuk--1-january-2027)
+
+Watch the girl with the thread. What does she want to learn? Ask Kirsty’s husband what he can do. Then look past the fence. Who does Kirsty look for in winter? Try the house and the bench to compare the two endings.
+
 ## Following the tracks to Truro · 1 January 2027
 
 [Review #395](https://github.com/NSEducation/storygames/pull/395) · [Up to her knees](character-art.html#kirsty-road) · [A pause in the snow](character-art.html#kirsty-turn) · [On top of the snow](character-art.html#kirsty-snowshoes) · [Checks and sources](graphics-review.md#following-the-tracks-to-truro--1-january-2027)
