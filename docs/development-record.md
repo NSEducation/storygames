@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## From the shelter to the map in the snow · 1 January 2027
+
+[Review #399](https://github.com/NSEducation/storygames/pull/399) · [Kirsty’s Adventure](../milling-table/kirsty-adventure/) · [Snowshoe checks](../review-tests/kirsty_snowshoe.py) · [Checks and sources](graphics-review.md#from-the-shelter-to-the-map-in-the-snow--1-january-2027)
+
+Follow the tracks or wait inside. Ask Father about the land or follow the shore. The test now checks when the waterways and the little square appear on the painted shore and in the backup drawing. The game and gallery are unchanged. The three rooms still have questions for review, including where Mother is at the first snow.
+
 ## By the wheel and up the river · 1 January 2027
 
 [Review #398](https://github.com/NSEducation/storygames/pull/398) · [Kirsty’s Adventure 1.8.50](../milling-table/kirsty-adventure/) · [Spindle ending](character-art.html#kirsty-fourth-pair) · [River ending](character-art.html#kirsty-loch-broom-again) · [Checks and sources](graphics-review.md#by-the-wheel-and-up-the-river--1-january-2027)
