@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## Kirsty at the birch · 1 January 2027
+
+[Review #418](https://github.com/NSEducation/storygames/pull/418) · [Kirsty’s Adventure 1.8.61](../milling-table/kirsty-adventure/) · [By the birch](review-pictures/at-the-well/52-backup-birch.webp) · [Phone recording](review-pictures/at-the-well/52-backup-motion.mp4) · [Sources and questions](graphics-review.md#kirsty-at-the-birch--1-january-2027)
+
+At 32 choose Truro. With the original pictures blocked, compare the hand raised, the fingertips on bark and the lane seven years later. Recheck the visit at 34 separately. The preceding book release (#417) matched all 126 published files checked. Next restore the people at 24 if those pictures fail. Keep the reading panel clear of the figures both ways into that meeting.
+
 ## The same paintings in a smaller book · 1 January 2027
 
 [Review #417](https://github.com/NSEducation/storygames/pull/417) · [The Milling Table](../milling-table/) · [Phone at 2](review-pictures/milling-book/390-2.avif) · [Chromebook at 4](review-pictures/milling-book/1366-4.avif) · [Checks and questions](graphics-review.md#the-same-paintings-in-a-smaller-book--1-january-2027)
