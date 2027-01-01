@@ -253,9 +253,8 @@ def run(browser, args, source, width):
         assert ev('__gp.scene()') == 'p24' and ev('__gp.S().score') == 8
         assert not ev('__aud.woods?.().active') and cv.evaluate('c=>c.width') == (1344 if ev('__aud.greeting?.().active') else 320)
         if not args.drawing:
-            # Room 24 still uses the original walk, wrap and load.
-            shared = args.fallback or args.missing in ('girl', 'wrap', 'loadSled', 'all')
-            assert ev('__aud.greeting().active') == (not shared)
+            # The two meetings share the spare walk, wrap and load.
+            assert ev('__aud.greeting().active') == (not args.fallback)
 
     current = source
     try:
@@ -411,7 +410,7 @@ if __name__ == '__main__':
         source, count = re.subn(pattern.encode(), rb'\g<1>MA==', source, count=1, flags=re.S)
         assert count == 1
     if args.fallback:
-        pattern = rb"(image\.src='data:image/avif;base64,)[^']+"
+        pattern = rb"(case '(?:wood|visitors|loadSled|wrap|hems)':image\.src='data:image/avif;base64,)[^']+"
         source, count = re.subn(pattern, rb'\g<1>MA==', source)
         assert count == len(layers)
     with sync_playwright() as pw:
