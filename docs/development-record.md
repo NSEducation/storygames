@@ -8,6 +8,12 @@ The five games help Nova Scotia students aged 12–14 understand why people faci
 
 **Sitewide** covers every storyline and every character, including supporting figures, in all five games and any future main story. Include the home page, teacher tools, quest preview, maps, mini-games and adventure pages when relevant. MooreLand, Growing Futures and Slides and Cue Cards are separate projects. Check links to shared materials without altering those projects.
 
+## The spindle at two hearths · 1 January 2027
+
+[Review #412](https://github.com/NSEducation/storygames/pull/412) · [Compare the gift and the ending](character-art.html#kirsty-spindle) · [Checks and sources](graphics-review.md#the-spindle-at-two-hearths--1-january-2027)
+
+Compare the gift at 2 and the ending with Kate at 55. The gallery uses smaller recordings for the gift, both replies and the ending. Check routes that can miss the first exchange. Next check readings with the map at 31 and in spring at 32 on short screens.
+
 ## Asking Father · 1 January 2027
 
 [Review #411](https://github.com/NSEducation/storygames/pull/411) · [Kirsty’s Adventure 1.8.57](../milling-table/kirsty-adventure/) · [Before](review-pictures/reading-at-piktuk/father-28-390-before.avif) · [After](review-pictures/reading-at-piktuk/father-28-390-after.avif) · [Watch the lesson](review-pictures/snowshoe-lesson/28-motion.mp4) · [Sources and questions](graphics-review.md#asking-father--1-january-2027)
